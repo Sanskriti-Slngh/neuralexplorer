@@ -5,6 +5,7 @@
 - No earlier experiment, result file or decision criterion has been changed. Earlier documents get dated addenda only.
 - The controls approved earlier (`research/rsi_phase5_controls_plan.md`) keep running unchanged and under their own fixed rules.
 - Nothing has been retrained.
+- Section 6 (added 2026-12-23 15:30, after the controls finished) reports the controls under their fixed rules.
 
 **Code and outputs.**
 
@@ -142,7 +143,52 @@ From here on, every claim is reported under one of these headings, each with its
 | Claim | Contrast that tests it | Status |
 |---|---|---|
 | A. Long-run training improves **within-family** adaptation at n = 25–100 | L against S and Lc (5k, seed 0) | observed, single seed; cause not isolated (section 3) |
-| B. The **learned editor** matters (rate, direction, gradient and allocation nets against fixed 1/n rules) | L against omL, both at 480; omS against S | pending (controls) |
-| C. **Writable representations** matter (adapter writes against frozen features) | L against fixL, both at 480; drift interventions | pending (controls, drift rule 4) |
-| D. **Long-range credit assignment** matters | L against Ltrunc (identical forward pass, section 2) | pending (controls, rule 3) |
+| B. The **learned editor** matters (rate, direction, gradient and allocation nets against fixed 1/n rules) | L against omL, both at 480; omS against S | **rule 1 met, seed 0**: L − omL −0.056 [−0.064, −0.048], 4/4 kinds; but fixL − omL is −0.041, so most of this gap is the bank structure; replication awaiting approval (section 6) |
+| C. **Writable representations** matter (adapter writes against frozen features) | L against fixL, both at 480; drift interventions | **rule 1 not met, seed 0**: L − fixL −0.015 [−0.020, −0.009], 2/4 kinds; drift rule 4 partial: L's write size is tuned, not "smaller is better" (section 6) |
+| D. **Long-range credit assignment** matters | L against Ltrunc (identical forward pass, section 2) | **rule 3: contributes, seed 0**: L − Ltrunc −0.084 [−0.094, −0.073]; an upper bound (section 6) |
 | E. **Cross-family adaptation**: unrelated prior experience helps or hurts on a new family | paired P48 − P0, section 4 | **no positive transfer in any model**; 480-example training (L, Lc, Llate alike) reduces lasting harm; 5k arms single seed |
+
+## 6. Controls results (seed 0, single seed, exploratory; 2026-12-23 15:30)
+
+All runs: 5,000 steps, 28.8 M training examples. Report: `results/rsi/p5/controls_report.txt`; cross-family: `results/rsi/p5/cross_report.txt`. Primary metric: paired absolute early error at n = 25, 50, 100 (negative = first arm better). Relative gains are in the report, separately.
+
+| Contrast | Early-error difference [95% CI] | Kinds lower | Rule outcome |
+|---|---|---|---|
+| L − omL (conventional online mixture, 480) | −0.056 [−0.064, −0.048] | 4/4 | rule 1 **met** |
+| L − fixL (fixed-feature bank, 480) | −0.015 [−0.020, −0.009] | 2/4 (sine, sine-two) | rule 1 **not met** (needs ≤ −0.02 and ≥ 3/4) |
+| L − Ltrunc (gradient cut every 60 examples) | −0.084 [−0.094, −0.073] | 4/4 | rule 3: credit assignment **contributes** |
+| L − S | −0.040 [−0.048, −0.032] | 4/4 | reference gap G |
+| fixL − fixS | −0.026 [−0.033, −0.019] | 4/4 | (descriptive) |
+| omL − omS | +0.004 [+0.000, +0.008] | 0/4 | (descriptive) |
+| fixL − omL | −0.041 [−0.049, −0.034] | 4/4 | (descriptive) |
+
+Compute (CPU-hours): S 1.50, L 2.47, Lc 2.46, Llate 2.02, Ltrunc 2.19, omS 1.36, omL 1.75, fixS 0.74, fixL 1.54.
+
+**Reading, kept per claim.**
+
+- **B (learned editor).** At matched lifetime, the bank clearly beats the conventional online mixture. The mixture also gains nothing from long-lifetime training (omL ≈ omS), whereas both banks do. But fixL beats omL by almost as much (−0.041), so most of this gap belongs to the bank structure with fixed features, not to the learned writes.
+- **C (writable representations).** The learned writes add −0.015 on top of the fixed-feature bank, concentrated on sine (−0.042) and sine-two (−0.020); it is essentially 0 on relu (+0.002) and relu-wide (+0.001). This is below the pre-registered threshold. About 64% of the L − S long-lifetime gain also appears in the fixed-feature bank (fixL − fixS −0.026 against −0.040).
+- **D (credit assignment).** The rule is met by a wide margin, but Ltrunc is worse than S at n = 50–100 (0.607 and 0.639 against 0.558 and 0.592). Truncation removes long-range gradients and also leaves the late-lifetime state untrained as a target of credit, so this is an upper bound on the credit-assignment contribution, not a clean measurement of it. A truncated run with a longer window (for example 240) would bound it more tightly. That is a new run and is not part of the plan.
+- **Drift (rule 4, approval item 3).** Writes were scaled by c at evaluation time:
+  - (a) S with c = 1/3 recovers 44% of G (−0.018), short of 50%.
+  - (b) L with c = 3 loses 65% of G (+0.026).
+  - The rule outcome is **partial**.
+  - **Smaller writes are not uniformly better for L.** L gets worse with c = 1/3 (+0.005) and with c = 0 (+0.021, no writes at all).
+  - **S improves under every reduction, including c = 0** (−0.007).
+  - **Interpretation.** S over-writes, and reducing its drift buys part of L's advantage, so drift is partly causal for S's deficit. L's own write size is calibrated, though: L's advantage is not just "drift is smaller".
+  - Scaling only from task 25 (`at25`) gives about the same effect as scaling from the start, so the effect sits in the later tasks.
+- **E (cross-family, P48 − P0, unannounced, n_t = 12).**
+
+  | Model | P48 − P0 |
+  |---|---|
+  | L | +0.014 |
+  | fixL | +0.009 |
+  | Ltrunc | +0.067 |
+  | omL | +0.041 |
+  | fixS | +0.070 |
+  | S | +0.072 |
+
+  - The reduced lasting harm needs untruncated long-lifetime training of a bank. The learned features are not needed: fixL matches L.
+  - No model shows positive transfer.
+
+**Replication (rule 2).** As written, rule 2 is triggered because rule 1 holds for omL. It calls for seeds 1 and 2 of L, omL and S: 6 trainings, about 11.4 CPU-hours, roughly 4–5 hours of wall time at 3 jobs. It has **not** been started. The approval said to report first, and the review said to investigate before further large-scale training. fixL is not covered by rule 2, because rule 1 failed for it.

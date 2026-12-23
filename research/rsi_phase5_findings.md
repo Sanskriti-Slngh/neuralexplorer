@@ -167,3 +167,14 @@ See `research/rsi_phase5_review.md`.
 
 - **A training-only bug was confirmed** in `p4_model.Multi`: at a task boundary, the next task's zero-shot query was begun with the old task's family marker. It affects about 2% of the training loss weight; trained models are insensitive to it (≤ 0.00002 loss for banks); evaluation is unaffected. The results above stand as measured, with that caveat.
 - **Correction to section 3, point 1:** "the benefit comes from uninterrupted runs of one family" is not isolated. L and Lc also differ in hazard persistence, task-length persistence, forced switches and within-family training depth. Only "not from a longer lifetime" is supported.
+
+## Addendum 3 (2026-12-23 15:30, controls, seed 0)
+
+The full results are in `research/rsi_phase5_review.md`, section 6. Rules from `research/rsi_phase5_controls_plan.md`, unchanged:
+
+- **Rule 1:** met against the conventional online mixture (L − omL −0.056). Not met against the fixed-feature bank (L − fixL −0.015, 2/4 kinds).
+- **Rule 3:** long-range credit assignment contributes (L − Ltrunc −0.084, an upper bound; see the caveat in the review).
+- **Rule 4:** partial. Less drift helps S (44% of G at c = 1/3), but L is tuned to its own write size.
+- **Rule 2:** replication is triggered for L, omL and S, and is awaiting approval.
+
+All of this is single seed.

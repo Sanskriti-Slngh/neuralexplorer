@@ -1,0 +1,68 @@
+
+######## seed 0 (single seed: exploratory)
+== compute and observation budget
+   S       cpu h 1.50 | steps 5000 | examples 28,800,000 | streams/step 96 | objective full | final val (Phase 4 60-ex) 0.4896
+   L       cpu h 2.47 | steps 5000 | examples 28,800,000 | streams/step 12 | objective full | final val (Phase 4 60-ex) 0.5039
+   Lc      cpu h 2.46 | steps 5000 | examples 28,800,000 | streams/step 12 | objective full | final val (Phase 4 60-ex) 0.5181
+   Llate   cpu h 2.02 | steps 5000 | examples 28,800,000 | streams/step 12 | objective late | final val (Phase 4 60-ex) 0.5223
+   Ltrunc  cpu h 2.19 | steps 5000 | examples 28,800,000 | streams/step 12 | objective trunc60 | final val (Phase 4 60-ex) 0.5145
+   omS     cpu h 1.36 | steps 5000 | examples 28,800,000 | streams/step 96 | objective full | final val (Phase 4 60-ex) 0.5367
+   omL     cpu h 1.75 | steps 5000 | examples 28,800,000 | streams/step 12 | objective full | final val (Phase 4 60-ex) 0.5602
+   fixS    cpu h 0.74 | steps 5000 | examples 28,800,000 | streams/step 96 | objective full | final val (Phase 4 60-ex) 0.4884
+   fixL    cpu h 1.54 | steps 5000 | examples 28,800,000 | streams/step 12 | objective full | final val (Phase 4 60-ex) 0.5035
+== absolute early error, mean of 4 kinds, by n (0, 1, 4, 8, 12, 25, 50, 100)  | relative gain % (secondary)
+   S       [0.716, 0.702, 0.662, 0.63, 0.606, 0.558, 0.558, 0.592] | gain% [0.0, 1.9, 7.4, 11.8, 15.1, 21.8, 21.8, 17.0]
+   L       [0.707, 0.696, 0.664, 0.632, 0.611, 0.554, 0.518, 0.515] | gain% [0.0, 1.6, 6.0, 10.4, 13.4, 21.3, 26.4, 26.7]
+   Lc      [0.709, 0.697, 0.674, 0.659, 0.647, 0.602, 0.544, 0.551] | gain% [0.0, 1.7, 4.8, 7.0, 8.7, 15.0, 23.0, 21.8]
+   Llate   [0.708, 0.701, 0.681, 0.658, 0.639, 0.579, 0.525, 0.517] | gain% [0.0, 1.0, 3.8, 7.0, 9.6, 18.1, 25.5, 26.5]
+   Ltrunc  [0.704, 0.701, 0.674, 0.651, 0.631, 0.593, 0.607, 0.639] | gain% [0.0, 0.5, 4.2, 7.4, 10.2, 15.6, 13.6, 8.9]
+   omS     [0.716, 0.716, 0.696, 0.673, 0.659, 0.616, 0.582, 0.546] | gain% [0.0, 0.0, 2.7, 5.8, 7.8, 13.8, 18.4, 23.4]
+   omL     [0.722, 0.72, 0.704, 0.677, 0.666, 0.618, 0.587, 0.549] | gain% [0.0, 0.2, 2.4, 6.2, 7.6, 14.2, 18.4, 23.6]
+   fixS    [0.721, 0.706, 0.666, 0.635, 0.611, 0.566, 0.556, 0.587] | gain% [0.0, 2.1, 7.6, 11.7, 15.0, 21.2, 22.6, 18.4]
+   fixL    [0.712, 0.698, 0.672, 0.646, 0.629, 0.578, 0.536, 0.518] | gain% [0.0, 1.9, 5.6, 9.1, 11.4, 18.5, 24.4, 26.8]
+== primary: paired early-error differences A - B (negative = A better), n = 25, 50, 100
+   L      - S      late -0.0402 [-0.0484, -0.0322] per kind relu -0.061 sine -0.044 relu-wide -0.028 sine-two -0.028
+                   n=4-12 +0.0030 [-0.0026, +0.0086]
+   L      - omL    late -0.0561 [-0.0643, -0.0478] per kind relu -0.062 sine -0.081 relu-wide -0.034 sine-two -0.048
+                   n=4-12 -0.0466 [-0.0556, -0.0383]
+   L      - fixL   late -0.0148 [-0.0200, -0.0094] per kind relu +0.002 sine -0.042 relu-wide +0.001 sine-two -0.020
+                   n=4-12 -0.0132 [-0.0157, -0.0106]
+   L      - Ltrunc late -0.0841 [-0.0943, -0.0734] per kind relu -0.088 sine -0.096 relu-wide -0.074 sine-two -0.078
+                   n=4-12 -0.0165 [-0.0225, -0.0103]
+   omL    - omS    late +0.0038 [+0.0001, +0.0075] per kind relu -0.000 sine +0.006 relu-wide +0.004 sine-two +0.006
+                   n=4-12 +0.0066 [+0.0029, +0.0104]
+   fixL   - fixS   late -0.0258 [-0.0334, -0.0187] per kind relu -0.050 sine -0.015 relu-wide -0.020 sine-two -0.018
+                   n=4-12 +0.0116 [+0.0064, +0.0168]
+   S      - omS    late -0.0120 [-0.0219, -0.0028] per kind relu -0.000 sine -0.030 relu-wide -0.003 sine-two -0.014
+                   n=4-12 -0.0430 [-0.0512, -0.0348]
+   S      - fixS   late -0.0004 [-0.0085, +0.0077] per kind relu +0.014 sine -0.013 relu-wide +0.009 sine-two -0.011
+                   n=4-12 -0.0046 [-0.0072, -0.0020]
+   fixL   - omL    late -0.0412 [-0.0491, -0.0337] per kind relu -0.064 sine -0.038 relu-wide -0.035 sine-two -0.028
+                   n=4-12 -0.0334 [-0.0426, -0.0249]
+   L      - Lc     late -0.0367 [-0.0432, -0.0308] per kind relu -0.028 sine -0.075 relu-wide -0.011 sine-two -0.033
+                   n=4-12 -0.0242 [-0.0278, -0.0203]
+   Lc     - S      late -0.0036 [-0.0112, +0.0040] per kind relu -0.034 sine +0.031 relu-wide -0.017 sine-two +0.005
+                   n=4-12 +0.0272 [+0.0201, +0.0343]
+== decision rules (fixed before the runs)
+   rule 1, meaningful bank advantage over omL: YES (diff -0.0561, upper -0.0478, kinds lower 4/4)
+   rule 1, meaningful bank advantage over fixL: no (diff -0.0148, upper -0.0094, kinds lower 2/4)
+   rule 3, L vs Ltrunc: long-range credit assignment contributes (diff -0.0841 [-0.0943, -0.0734])
+== rule 4: is the smaller adapter drift responsible? (evaluation-time write scaling of trained S and L)
+   reference gap G = e(S) - e(L) = +0.0402
+   S.w0.33      minus its unmodified model: -0.0179 [-0.0237, -0.0116] per kind relu -0.043 sine -0.012 relu-wide -0.015 sine-two -0.002 | share of G +44% | drift at task 25/50/100: 0.023/0.047/0.108 (unmodified 0.072/0.152/0.388)
+                n=4-12 change +0.0019 [+0.0010, +0.0028]
+   S.w0.5       minus its unmodified model: -0.0142 [-0.0197, -0.0089] per kind relu -0.030 sine -0.013 relu-wide -0.012 sine-two -0.002 | share of G +35% | drift at task 25/50/100: 0.035/0.071/0.168 (unmodified 0.072/0.152/0.388)
+                n=4-12 change +0.0013 [+0.0007, +0.0020]
+   S.w0         minus its unmodified model: -0.0070 [-0.0137, +0.0002] per kind relu -0.024 sine +0.010 relu-wide -0.020 sine-two +0.005 | share of G +17% | drift at task 25/50/100: 0.000/0.000/0.000 (unmodified 0.072/0.152/0.388)
+                n=4-12 change +0.0031 [+0.0017, +0.0045]
+   S.w0.33at25  minus its unmodified model: -0.0175 [-0.0233, -0.0121] per kind relu -0.032 sine -0.021 relu-wide -0.013 sine-two -0.004 | share of G +44% | drift at task 25/50/100: 0.072/0.095/0.158 (unmodified 0.072/0.152/0.388)
+                n=4-12 change +0.0000 [+0.0000, +0.0000]
+   L.w3         minus its unmodified model: +0.0264 [+0.0211, +0.0316] per kind relu +0.034 sine +0.028 relu-wide +0.028 sine-two +0.016 | share of G +65% | drift at task 25/50/100: 0.105/0.167/0.355 (unmodified 0.038/0.064/0.110)
+                n=4-12 change -0.0084 [-0.0104, -0.0064]
+   L.w0.33      minus its unmodified model: +0.0051 [+0.0026, +0.0076] per kind relu -0.006 sine +0.019 relu-wide -0.003 sine-two +0.010 | share of G +13% | drift at task 25/50/100: 0.014/0.024/0.043 (unmodified 0.038/0.064/0.110)
+                n=4-12 change +0.0054 [+0.0045, +0.0066]
+   L.w0         minus its unmodified model: +0.0214 [+0.0172, +0.0258] per kind relu -0.002 sine +0.065 relu-wide -0.003 sine-two +0.025 | share of G +53% | drift at task 25/50/100: 0.000/0.000/0.000 (unmodified 0.038/0.064/0.110)
+                n=4-12 change +0.0087 [+0.0073, +0.0106]
+   L.w3at25     minus its unmodified model: +0.0276 [+0.0222, +0.0323] per kind relu +0.031 sine +0.045 relu-wide +0.017 sine-two +0.017 | share of G +69% | drift at task 25/50/100: 0.038/0.112/0.287 (unmodified 0.038/0.064/0.110)
+                n=4-12 change +0.0000 [+0.0000, +0.0000]
+   (a) S at c=1/3 recovers >= 50% of G: False; (b) L at c=3 loses >= 50% of G: True -> partial
