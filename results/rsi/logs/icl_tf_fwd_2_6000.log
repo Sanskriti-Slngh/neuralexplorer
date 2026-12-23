@@ -1,0 +1,7 @@
+tf fwd 2 0 1.1268
+tf fwd 2 1000 0.4757
+tf fwd 2 2000 0.4546
+tf fwd 2 3000 0.4241
+tf fwd 2 4000 0.4954
+tf fwd 2 5000 0.4208
+done tf fwd 2 268 s 0.5093

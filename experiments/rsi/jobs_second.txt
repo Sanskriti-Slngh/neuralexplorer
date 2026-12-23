@@ -1,0 +1,9 @@
+# Is MALTML's loss to MAML my reading of Eq. 2? Is SRWM undertrained? Plus a one-seed pilot of E3(b)
+icl srwm fwd 0 20000 0.001
+icl delta stream 0 10000 0.001
+icl tf stream 0 10000 0.001
+sine maltml_mean 0 70000
+sine maltml_mean 1 70000
+sine maltml_mean 2 70000
+icl srwm fwd 0 6000 0.003
+icl srwm fwd 0 6000 0.0003

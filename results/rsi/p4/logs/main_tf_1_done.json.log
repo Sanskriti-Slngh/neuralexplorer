@@ -1,0 +1,9 @@
+tuning {'0.0003': 0.6544, '0.001': 0.5936, '0.003': 0.5751} -> 0.003
+tf switch 1 2500 0.6099 val 0.6131 694 cpu s
+tf switch 1 5000 0.587 val 0.5928 1413 cpu s
+tf switch 1 7500 0.5686 val 0.5766 2121 cpu s
+tf switch 1 10000 0.5566 val 0.5674 2825 cpu s
+tf switch 1 12500 0.5425 val 0.5547 3527 cpu s
+tf switch 1 15000 0.5398 val 0.5446 4232 cpu s
+tf switch 1 17500 0.5338 val 0.5382 4925 cpu s
+tf switch 1 20000 0.5325 val 0.5371 5596 cpu s

@@ -1,0 +1,8 @@
+delta stay 0 2500 0.6602 val 0.6466 864 cpu s
+delta stay 0 5000 0.6291 val 0.6207 1722 cpu s
+delta stay 0 7500 0.5973 val 0.5959 2588 cpu s
+delta stay 0 10000 0.5877 val 0.5828 3447 cpu s
+delta stay 0 12500 0.5123 val 0.5089 4302 cpu s
+delta stay 0 15000 0.494 val 0.4853 5154 cpu s
+delta stay 0 17500 0.4849 val 0.4765 6020 cpu s
+delta stay 0 20000 0.4834 val 0.4748 6878 cpu s

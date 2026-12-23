@@ -1,0 +1,7 @@
+
+linked:ellipse  short=3  (early error = mean after 1, 2, 3 examples; settled = after 6)
+   told the family: early 0.157 settled 0.001
+   ceiling  n=0: 0.461 (+0%±0) 0.008 n=3: 0.349 (+24%±7) 0.006 n=6: 0.242 (+47%±8) 0.004 n=12: 0.207 (+55%±8) 0.003
+   train    n=0: 0.472 (+0%±0) 0.008 n=3: 0.373 (+21%±7) 0.008 n=6: 0.273 (+42%±9) 0.004 n=12: 0.208 (+56%±8) 0.003
+   weight on kinds at n=max: [1.0]
+seconds 913

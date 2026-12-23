@@ -1,0 +1,9 @@
+double_srwm_switch_0/done.json | p2_train.py srwm switch 0 40000 0.003 3 {P2}/double_srwm_switch_0
+double_srwm_switch_1/done.json | p2_train.py srwm switch 1 40000 0.003 3 {P2}/double_srwm_switch_1
+double_srwm_switch_2/done.json | p2_train.py srwm switch 2 40000 0.003 3 {P2}/double_srwm_switch_2
+double_delta_switch_0/done.json | p2_train.py delta switch 0 40000 0.001 3 {P2}/double_delta_switch_0
+double_delta_switch_1/done.json | p2_train.py delta switch 1 40000 0.001 3 {P2}/double_delta_switch_1
+double_delta_switch_2/done.json | p2_train.py delta switch 2 40000 0.001 3 {P2}/double_delta_switch_2
+double_tf_switch_0/done.json | p2_train.py tf switch 0 40000 0.003 3 {P2}/double_tf_switch_0
+double_tf_switch_1/done.json | p2_train.py tf switch 1 40000 0.003 3 {P2}/double_tf_switch_1
+double_tf_switch_2/done.json | p2_train.py tf switch 2 40000 0.003 3 {P2}/double_tf_switch_2

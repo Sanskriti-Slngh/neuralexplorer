@@ -1,0 +1,7 @@
+
+linked:mix  short=3  (early error = mean after 1, 2, 3 examples; settled = after 6)
+   told the family: early 0.100 settled 0.001
+   ceiling  n=0: 0.544 (+0%±0) 0.007 n=3: 0.477 (+12%±12) 0.009 n=6: 0.319 (+41%±11) 0.006 n=12: 0.231 (+58%±11) 0.003
+   train    n=0: 0.528 (+0%±0) 0.008 n=3: 0.479 (+9%±8) 0.010 n=6: 0.343 (+35%±10) 0.006 n=12: 0.236 (+55%±9) 0.003
+   weight on kinds at n=max: [1.0]
+seconds 959

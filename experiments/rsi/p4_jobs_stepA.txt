@@ -1,0 +1,38 @@
+tune_p4-om_0.0003/done.json | p4_train.py p4-om-9 9 5000 0.0003 {P2}/tune_p4-om_0.0003
+tune_p4-om_0.001/done.json | p4_train.py p4-om-9 9 5000 0.001 {P2}/tune_p4-om_0.001
+tune_p4-om_0.003/done.json | p4_train.py p4-om-9 9 5000 0.003 {P2}/tune_p4-om_0.003
+refs_dev.pt | p4_refs.py {P2}/refs_dev.pt dev 1000
+tune_p3-full_0.0003/done.json | p4_train.py p3-full-9 9 5000 0.0003 {P2}/tune_p3-full_0.0003
+tune_p3-full_0.001/done.json | p4_train.py p3-full-9 9 5000 0.001 {P2}/tune_p3-full_0.001
+tune_p3-full_0.003/done.json | p4_train.py p3-full-9 9 5000 0.003 {P2}/tune_p3-full_0.003
+tune_p4-mos_0.0003/done.json | p4_train.py p4-mos-9 9 5000 0.0003 {P2}/tune_p4-mos_0.0003
+tune_p4-mos_0.001/done.json | p4_train.py p4-mos-9 9 5000 0.001 {P2}/tune_p4-mos_0.001
+tune_p4-mos_0.003/done.json | p4_train.py p4-mos-9 9 5000 0.003 {P2}/tune_p4-mos_0.003
+tune_tf_0.0003/done.json | p4_train.py tf 9 5000 0.0003 {P2}/tune_tf_0.0003
+tune_tf_0.001/done.json | p4_train.py tf 9 5000 0.001 {P2}/tune_tf_0.001
+tune_tf_0.003/done.json | p4_train.py tf 9 5000 0.003 {P2}/tune_tf_0.003
+eval_b6/eval.pt | p4_eval.py p3-hand none {P2}/eval_b6/eval.pt dev 1000
+main_p4-om_0/done.json | p4_train.py p4-om-0 0 20000 auto {P2}/main_p4-om_0 | after=tune_p4-om_0.0003/done.json,tune_p4-om_0.001/done.json,tune_p4-om_0.003/done.json
+main_p4-om_1/done.json | p4_train.py p4-om-1 1 20000 auto {P2}/main_p4-om_1 | after=tune_p4-om_0.0003/done.json,tune_p4-om_0.001/done.json,tune_p4-om_0.003/done.json
+main_p4-om_2/done.json | p4_train.py p4-om-2 2 20000 auto {P2}/main_p4-om_2 | after=tune_p4-om_0.0003/done.json,tune_p4-om_0.001/done.json,tune_p4-om_0.003/done.json
+main_p3-full_0/done.json | p4_train.py p3-full-0 0 20000 auto {P2}/main_p3-full_0 | after=tune_p3-full_0.0003/done.json,tune_p3-full_0.001/done.json,tune_p3-full_0.003/done.json
+main_p3-full_1/done.json | p4_train.py p3-full-1 1 20000 auto {P2}/main_p3-full_1 | after=tune_p3-full_0.0003/done.json,tune_p3-full_0.001/done.json,tune_p3-full_0.003/done.json
+main_p3-full_2/done.json | p4_train.py p3-full-2 2 20000 auto {P2}/main_p3-full_2 | after=tune_p3-full_0.0003/done.json,tune_p3-full_0.001/done.json,tune_p3-full_0.003/done.json
+main_p4-mos_0/done.json | p4_train.py p4-mos-0 0 20000 auto {P2}/main_p4-mos_0 | after=tune_p4-mos_0.0003/done.json,tune_p4-mos_0.001/done.json,tune_p4-mos_0.003/done.json
+main_p4-mos_1/done.json | p4_train.py p4-mos-1 1 20000 auto {P2}/main_p4-mos_1 | after=tune_p4-mos_0.0003/done.json,tune_p4-mos_0.001/done.json,tune_p4-mos_0.003/done.json
+main_p4-mos_2/done.json | p4_train.py p4-mos-2 2 20000 auto {P2}/main_p4-mos_2 | after=tune_p4-mos_0.0003/done.json,tune_p4-mos_0.001/done.json,tune_p4-mos_0.003/done.json
+main_tf_0/done.json | p4_train.py tf 0 20000 auto {P2}/main_tf_0 | after=tune_tf_0.0003/done.json,tune_tf_0.001/done.json,tune_tf_0.003/done.json
+main_tf_1/done.json | p4_train.py tf 1 20000 auto {P2}/main_tf_1 | after=tune_tf_0.0003/done.json,tune_tf_0.001/done.json,tune_tf_0.003/done.json
+main_tf_2/done.json | p4_train.py tf 2 20000 auto {P2}/main_tf_2 | after=tune_tf_0.0003/done.json,tune_tf_0.001/done.json,tune_tf_0.003/done.json
+main_p4-om_0/eval.pt | p4_eval.py p4-om-0 {P2}/main_p4-om_0/step_020000.pt {P2}/main_p4-om_0/eval.pt dev 1000 | after=main_p4-om_0/done.json
+main_p4-om_1/eval.pt | p4_eval.py p4-om-1 {P2}/main_p4-om_1/step_020000.pt {P2}/main_p4-om_1/eval.pt dev 1000 | after=main_p4-om_1/done.json
+main_p4-om_2/eval.pt | p4_eval.py p4-om-2 {P2}/main_p4-om_2/step_020000.pt {P2}/main_p4-om_2/eval.pt dev 1000 | after=main_p4-om_2/done.json
+main_p3-full_0/eval.pt | p4_eval.py p3-full-0 {P2}/main_p3-full_0/step_020000.pt {P2}/main_p3-full_0/eval.pt dev 1000 | after=main_p3-full_0/done.json
+main_p3-full_1/eval.pt | p4_eval.py p3-full-1 {P2}/main_p3-full_1/step_020000.pt {P2}/main_p3-full_1/eval.pt dev 1000 | after=main_p3-full_1/done.json
+main_p3-full_2/eval.pt | p4_eval.py p3-full-2 {P2}/main_p3-full_2/step_020000.pt {P2}/main_p3-full_2/eval.pt dev 1000 | after=main_p3-full_2/done.json
+main_p4-mos_0/eval.pt | p4_eval.py p4-mos-0 {P2}/main_p4-mos_0/step_020000.pt {P2}/main_p4-mos_0/eval.pt dev 1000 | after=main_p4-mos_0/done.json
+main_p4-mos_1/eval.pt | p4_eval.py p4-mos-1 {P2}/main_p4-mos_1/step_020000.pt {P2}/main_p4-mos_1/eval.pt dev 1000 | after=main_p4-mos_1/done.json
+main_p4-mos_2/eval.pt | p4_eval.py p4-mos-2 {P2}/main_p4-mos_2/step_020000.pt {P2}/main_p4-mos_2/eval.pt dev 1000 | after=main_p4-mos_2/done.json
+main_tf_0/eval.pt | p4_eval.py tf {P2}/main_tf_0/step_020000.pt {P2}/main_tf_0/eval.pt dev 1000 | after=main_tf_0/done.json
+main_tf_1/eval.pt | p4_eval.py tf {P2}/main_tf_1/step_020000.pt {P2}/main_tf_1/eval.pt dev 1000 | after=main_tf_1/done.json
+main_tf_2/eval.pt | p4_eval.py tf {P2}/main_tf_2/step_020000.pt {P2}/main_tf_2/eval.pt dev 1000 | after=main_tf_2/done.json

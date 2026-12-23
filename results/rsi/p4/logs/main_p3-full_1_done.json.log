@@ -1,0 +1,9 @@
+tuning {'0.0003': 0.5453, '0.001': 0.5353, '0.003': 0.529} -> 0.003
+p3-full-1 switch 1 2500 0.5323 val 0.5364 1074 cpu s
+p3-full-1 switch 1 5000 0.5288 val 0.532 2155 cpu s
+p3-full-1 switch 1 7500 0.5243 val 0.5291 3214 cpu s
+p3-full-1 switch 1 10000 0.5218 val 0.5277 4275 cpu s
+p3-full-1 switch 1 12500 0.5138 val 0.5269 5349 cpu s
+p3-full-1 switch 1 15000 0.5223 val 0.5242 6408 cpu s
+p3-full-1 switch 1 17500 0.5222 val 0.5237 7461 cpu s
+p3-full-1 switch 1 20000 0.5218 val 0.5234 8513 cpu s

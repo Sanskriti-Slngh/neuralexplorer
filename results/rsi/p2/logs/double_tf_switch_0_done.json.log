@@ -1,0 +1,16 @@
+tf switch 0 2500 0.5427 val 0.541 519 cpu s
+tf switch 0 5000 0.5022 val 0.504 1033 cpu s
+tf switch 0 7500 0.4825 val 0.4848 1548 cpu s
+tf switch 0 10000 0.4778 val 0.4795 2071 cpu s
+tf switch 0 12500 0.4675 val 0.4645 2587 cpu s
+tf switch 0 15000 0.4544 val 0.4581 3118 cpu s
+tf switch 0 17500 0.4565 val 0.4497 3640 cpu s
+tf switch 0 20000 0.449 val 0.4438 4129 cpu s
+tf switch 0 22500 0.4425 val 0.4407 4628 cpu s
+tf switch 0 25000 0.4358 val 0.4377 5134 cpu s
+tf switch 0 27500 0.4366 val 0.4334 5644 cpu s
+tf switch 0 30000 0.4363 val 0.4291 6137 cpu s
+tf switch 0 32500 0.4296 val 0.4262 6629 cpu s
+tf switch 0 35000 0.4258 val 0.4245 7053 cpu s
+tf switch 0 37500 0.4296 val 0.423 7474 cpu s
+tf switch 0 40000 0.4266 val 0.423 7896 cpu s

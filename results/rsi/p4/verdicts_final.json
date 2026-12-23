@@ -1,0 +1,10 @@
+{
+ "testable_dev": [
+  "relu-tanh",
+  "tree-oblique",
+  "sine-relu",
+  "axis-lines",
+  "three-lines"
+ ],
+ "entry": {}
+}

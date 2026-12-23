@@ -1,0 +1,1 @@
+eval_sp-hand/eval.pt | p2_eval.py sp-hand 3 {P2}/static_sp-hand.pt {P2}/eval_sp-hand/eval.pt

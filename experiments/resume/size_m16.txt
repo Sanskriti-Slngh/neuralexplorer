@@ -1,0 +1,5 @@
+gru --m 16
+slots --m 16
+scratch --m 16
+tf --m 16 --steps 40000
+loop --m 16 --steps 40000

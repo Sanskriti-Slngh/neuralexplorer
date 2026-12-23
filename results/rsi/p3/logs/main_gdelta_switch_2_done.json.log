@@ -1,0 +1,8 @@
+gdelta switch 2 2500 0.5823 val 0.578 853 cpu s
+gdelta switch 2 5000 0.5029 val 0.495 1703 cpu s
+gdelta switch 2 7500 0.4845 val 0.4856 2555 cpu s
+gdelta switch 2 10000 0.4759 val 0.4707 3406 cpu s
+gdelta switch 2 12500 0.4662 val 0.463 4260 cpu s
+gdelta switch 2 15000 0.4596 val 0.4573 5110 cpu s
+gdelta switch 2 17500 0.4575 val 0.4531 5919 cpu s
+gdelta switch 2 20000 0.4592 val 0.4523 6695 cpu s

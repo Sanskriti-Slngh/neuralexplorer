@@ -1,0 +1,28 @@
+{
+ "testable_dev": [
+  "relu-wide",
+  "tree-deep",
+  "sine-two",
+  "mixture"
+ ],
+ "entry": {
+  "P3": false,
+  "MoS": true,
+  "OM": true,
+  "TF": true,
+  "B6 hand-coded": false
+ },
+ "p3_like_b6": false,
+ "mos_beats_p3": [
+  "tree-deep"
+ ],
+ "transfer": [],
+ "trigger_kinds": [
+  "relu-wide",
+  "tree-deep",
+  "sine-two",
+  "mixture"
+ ],
+ "trigger": true,
+ "stop": false
+}

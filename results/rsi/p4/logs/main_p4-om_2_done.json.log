@@ -1,0 +1,9 @@
+tuning {'0.0003': 0.5389, '0.001': 0.5409, '0.003': 0.5399} -> 0.0003
+p4-om-2 switch 2 2500 0.5369 val 0.5411 2134 cpu s
+p4-om-2 switch 2 5000 0.5378 val 0.5365 4187 cpu s
+p4-om-2 switch 2 7500 0.5384 val 0.5359 6257 cpu s
+p4-om-2 switch 2 10000 0.5284 val 0.5333 8283 cpu s
+p4-om-2 switch 2 12500 0.5304 val 0.5336 10345 cpu s
+p4-om-2 switch 2 15000 0.5354 val 0.5323 12394 cpu s
+p4-om-2 switch 2 17500 0.5284 val 0.5328 14453 cpu s
+p4-om-2 switch 2 20000 0.5321 val 0.5327 16497 cpu s

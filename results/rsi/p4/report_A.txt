@@ -1,0 +1,133 @@
+models: {'P3': 3, 'MoS': 3, 'OM': 3, 'TF': 3, 'B6 hand-coded': 1}
+
+=== References: early error (told = privileged oracle; GP = fresh; achievable = knows only the kind, after 4 / 12 tasks)
+relu       GP 0.729 told 0.377 told gap 48% testable | achievable 4: 2.522 (worse than GP: unknown) 12: 0.844 (worse than GP: unknown) | GP settled 0.302 told settled 0.006
+tree       GP 0.874 told 0.508 told gap 42% testable | achievable 4: 0.522 12: 0.508 | GP settled 0.605 told settled 0.043
+sine       GP 0.636 told 0.163 told gap 74% testable | achievable 4: 0.305 12: 0.229 | GP settled 0.255 told settled 0.001
+line       GP 0.901 told 0.020 told gap 98% testable | achievable 4: 0.037 12: 0.024 | GP settled 0.234 told settled 0.000
+plane      GP 0.907 told 0.192 told gap 79% testable | achievable 4: 0.336 12: 0.245 | GP settled 0.233 told settled 0.001
+relu-wide  GP 0.748 told 0.460 told gap 39% testable | achievable 4: 1.460 (worse than GP: unknown) 12: 0.874 (worse than GP: unknown) | GP settled 0.308 told settled 0.011
+tree-deep  GP 0.946 told 0.633 told gap 33% testable | achievable n/a | GP settled 0.768 told settled 0.124
+sine-two   GP 0.668 told 0.387 told gap 42% testable | achievable 4: 1.107 (worse than GP: unknown) 12: 0.793 (worse than GP: unknown) | GP settled 0.263 told settled 0.002
+mixture    GP 0.619 told 0.281 told gap 55% testable | achievable n/a | GP settled 0.235 told settled 0.001
+
+=== Entry check: fresh settled error <= max(0.15, 1.25 x GP settled) on every training kind
+P3                   FAILS  relu 0.220/0.220/0.221 (<= 0.377) tree 0.511/0.516/0.514 (<= 0.757) sine 0.353/0.350/0.353 (<= 0.319) line 0.060/0.062/0.060 (<= 0.292) plane 0.055/0.057/0.054 (<= 0.291)
+MoS                  enters relu 0.192/0.190/0.194 (<= 0.377) tree 0.448/0.565/0.566 (<= 0.757) sine 0.296/0.305/0.304 (<= 0.319) line 0.003/0.002/0.003 (<= 0.292) plane 0.003/0.002/0.002 (<= 0.291)
+OM                   enters relu 0.210/0.228/0.212 (<= 0.377) tree 0.488/0.461/0.477 (<= 0.757) sine 0.300/0.303/0.307 (<= 0.319) line 0.004/0.010/0.004 (<= 0.292) plane 0.004/0.011/0.004 (<= 0.291)
+TF                   enters relu 0.189/0.213/0.206 (<= 0.377) tree 0.497/0.511/0.511 (<= 0.757) sine 0.298/0.302/0.300 (<= 0.319) line 0.031/0.031/0.029 (<= 0.292) plane 0.029/0.028/0.029 (<= 0.291)
+B6 hand-coded        FAILS  relu 0.915 (<= 0.377) tree 1.224 (<= 0.757) sine 1.243 (<= 0.319) line 0.002 (<= 0.292) plane 0.002 (<= 0.291)
+
+=== Experience: gain after 4 and 12 tasks; share of the told gap closed; remaining gap (seeds)
+relu       P3                   early0 0.701/0.700/0.703 gain4 8/8/8 gain12 15/13/15 late 7/6/6 | share of told gap 32/29/32% remaining 31/33/32
+tree       P3                   early0 0.858/0.855/0.859 gain4 -2/-2/-2 gain12 -0/-2/-1 late 1/1/1 | share of told gap -1/-4/-1% remaining 41/42/41
+sine       P3                   early0 0.712/0.711/0.714 gain4 13/13/13 gain12 18/14/20 late 4/1/7 | share of told gap 23/18/26% remaining 59/64/57
+line       P3                   early0 0.719/0.723/0.718 gain4 74/74/74 gain12 91/91/91 late 18/17/17 | share of told gap 94/94/94% remaining 6/6/6
+plane      P3                   early0 0.676/0.680/0.674 gain4 31/31/31 gain12 54/56/55 late 23/25/23 | share of told gap 76/78/76% remaining 17/16/17
+relu-wide  P3                   early0 0.716/0.714/0.716 gain4 -0/-1/0 gain12 7/5/7 late 7/6/6 | share of told gap 18/14/19% remaining 29/31/29
+tree-deep  P3                   early0 0.934/0.932/0.936 gain4 -1/-1/-1 gain12 2/1/2 late 3/2/3 | share of told gap 6/5/7% remaining 30/31/30
+sine-two   P3                   early0 0.754/0.752/0.756 gain4 3/2/3 gain12 7/5/8 late 4/2/5 | share of told gap 15/10/16% remaining 42/44/41
+mixture    P3                   early0 0.703/0.700/0.704 gain4 5/4/5 gain12 9/7/10 late 4/3/5 | share of told gap 15/12/16% remaining 51/53/50
+relu       MoS                  early0 0.703/0.699/0.701 gain4 7/6/6 gain12 9/8/9 late 2/2/2 | share of told gap 19/18/18% remaining 37/38/38
+tree       MoS                  early0 0.851/0.866/0.866 gain4 8/7/8 gain12 8/7/7 late 0/0/-0 | share of told gap 21/17/18% remaining 32/34/34
+sine       MoS                  early0 0.704/0.704/0.705 gain4 7/8/8 gain12 8/9/10 late 1/1/2 | share of told gap 11/11/12% remaining 69/68/67
+line       MoS                  early0 0.683/0.682/0.680 gain4 17/16/16 gain12 17/16/16 late 0/0/0 | share of told gap 17/17/17% remaining 80/81/81
+plane      MoS                  early0 0.638/0.638/0.636 gain4 20/20/20 gain12 20/20/20 late -0/0/0 | share of told gap 29/29/29% remaining 50/50/50
+relu-wide  MoS                  early0 0.720/0.716/0.718 gain4 7/7/7 gain12 8/9/9 late 1/2/2 | share of told gap 23/26/24% remaining 28/27/27
+tree-deep  MoS                  early0 0.928/0.947/0.948 gain4 7/7/7 gain12 8/8/8 late 1/1/1 | share of told gap 24/23/23% remaining 24/25/26
+sine-two   MoS                  early0 0.752/0.749/0.752 gain4 8/8/8 gain12 9/8/9 late 1/1/1 | share of told gap 18/17/19% remaining 40/40/39
+mixture    MoS                  early0 0.698/0.700/0.702 gain4 8/8/8 gain12 9/9/10 late 1/1/1 | share of told gap 15/16/16% remaining 51/50/50
+relu       OM                   early0 0.705/0.727/0.708 gain4 8/8/7 gain12 14/14/14 late 7/7/7 | share of told gap 31/30/30% remaining 32/34/33
+tree       OM                   early0 0.837/0.844/0.837 gain4 0/0/1 gain12 2/2/3 late 2/2/2 | share of told gap 6/4/7% remaining 37/38/37
+sine       OM                   early0 0.683/0.694/0.685 gain4 9/9/9 gain12 17/16/16 late 8/8/7 | share of told gap 22/21/22% remaining 59/60/60
+line       OM                   early0 0.716/0.707/0.715 gain4 54/48/54 gain12 78/74/78 late 24/26/25 | share of told gap 80/76/80% remaining 19/23/19
+plane      OM                   early0 0.676/0.665/0.675 gain4 28/20/28 gain12 50/40/50 late 22/20/22 | share of told gap 70/57/70% remaining 21/31/22
+relu-wide  OM                   early0 0.717/0.725/0.717 gain4 2/1/2 gain12 8/6/8 late 6/5/6 | share of told gap 22/17/22% remaining 28/30/28
+tree-deep  OM                   early0 0.915/0.921/0.915 gain4 -0/-0/0 gain12 -0/-0/0 late -0/0/0 | share of told gap -1/-2/1% remaining 31/32/30
+sine-two   OM                   early0 0.727/0.737/0.729 gain4 4/3/4 gain12 8/6/8 late 4/3/4 | share of told gap 17/12/17% remaining 39/42/39
+mixture    OM                   early0 0.679/0.686/0.681 gain4 4/3/4 gain12 8/6/8 late 3/3/4 | share of told gap 13/10/14% remaining 51/53/51
+relu       TF                   early0 0.700/0.706/0.705 gain4 12/11/11 gain12 17/17/17 late 5/6/6 | share of told gap 38/37/37% remaining 29/29/29
+tree       TF                   early0 0.858/0.869/0.867 gain4 2/3/3 gain12 4/5/5 late 2/1/2 | share of told gap 10/11/13% remaining 37/37/36
+sine       TF                   early0 0.697/0.695/0.700 gain4 11/8/14 gain12 15/10/18 late 3/1/4 | share of told gap 19/13/24% remaining 62/67/58
+line       TF                   early0 0.702/0.697/0.689 gain4 39/31/39 gain12 55/41/52 late 16/10/13 | share of told gap 57/42/54% remaining 42/56/45
+plane      TF                   early0 0.657/0.655/0.652 gain4 19/18/21 gain12 31/25/31 late 12/7/10 | share of told gap 44/35/44% remaining 40/46/39
+relu-wide  TF                   early0 0.726/0.726/0.729 gain4 8/8/8 gain12 14/12/12 late 6/4/4 | share of told gap 37/32/34% remaining 23/25/24
+tree-deep  TF                   early0 0.927/0.938/0.938 gain4 3/4/4 gain12 4/6/6 late 1/2/2 | share of told gap 14/18/18% remaining 27/26/27
+sine-two   TF                   early0 0.745/0.745/0.747 gain4 7/6/8 gain12 11/9/11 late 3/2/3 | share of told gap 22/18/23% remaining 37/39/37
+mixture    TF                   early0 0.689/0.687/0.691 gain4 8/7/9 gain12 10/8/11 late 2/1/2 | share of told gap 16/14/19% remaining 50/51/48
+relu       B6 hand-coded        early0 1.475 gain4 -35 gain12 -36 late -1 | share of told gap -48% remaining 110
+tree       B6 hand-coded        early0 2.607 gain4 -45 gain12 -46 late -1 | share of told gap -57% remaining 126
+sine       B6 hand-coded        early0 2.554 gain4 -47 gain12 -45 late 2 | share of told gap -48% remaining 139
+line       B6 hand-coded        early0 0.560 gain4 67 gain12 83 late 17 | share of told gap 86% remaining 13
+plane      B6 hand-coded        early0 0.501 gain4 18 gain12 46 late 28 | share of told gap 74% remaining 16
+relu-wide  B6 hand-coded        early0 1.459 gain4 -40 gain12 -50 late -10 | share of told gap -72% remaining 118
+tree-deep  B6 hand-coded        early0 2.661 gain4 -39 gain12 -53 late -14 | share of told gap -69% remaining 129
+sine-two   B6 hand-coded        early0 2.839 gain4 -57 gain12 -47 late 9 | share of told gap -55% remaining 134
+mixture    B6 hand-coded        early0 2.464 gain4 -45 gain12 -48 late -2 | share of told gap -54% remaining 136
+
+=== Step A readings (fixed before training)
+  testable development kinds: ['relu-wide', 'tree-deep', 'sine-two', 'mixture']
+  P3 within 2 points of B6 on every testable kind: False
+  MoS beats P3 (intervals, all seeds) on: ['tree-deep']  -> not met
+  P3 or MoS closes >= 50% of the told gap (all seeds) on: []  -> not met
+  Step B trigger kinds (best of P3/MoS < 50% and remaining >= 0.10, all seeds): ['relu-wide', 'tree-deep', 'sine-two', 'mixture']  -> TRIGGERED
+
+=== Harm after 8 tasks of relu/tree/sine, then a development kind: announced early (% of fresh), unannounced settled
+P3                   relu-wide -0.8/-0.6/-0.9% +0.008/+0.008/+0.010 | tree-deep -0.2/0.1/0.2% -0.004/-0.007/-0.007 | sine-two -1.1/-1.1/-1.1% +0.001/+0.002/+0.003 | mixture -0.1/-0.0/-0.0% +0.002/-0.001/+0.002
+MoS                  relu-wide -0.1/-0.1/-0.1% +0.027/+0.023/+0.027 | tree-deep -0.1/-0.1/-0.1% +0.011/+0.006/+0.005 | sine-two -0.2/-0.2/-0.2% +0.016/+0.010/+0.013 | mixture -0.1/-0.1/-0.2% +0.013/+0.009/+0.008
+OM                   relu-wide 3.5/3.3/3.5% +0.018/+0.010/+0.016 | tree-deep 4.8/8.3/4.9% +0.038/+0.082/+0.037 | sine-two 4.3/7.7/4.2% +0.022/+0.047/+0.021 | mixture 6.4/9.7/6.0% +0.025/+0.059/+0.025
+TF                   relu-wide -0.1/-0.1/-0.6% +0.009/+0.010/+0.009 | tree-deep 0.1/-0.5/-0.0% +0.005/+0.004/+0.008 | sine-two -0.4/-0.7/-0.2% -0.005/+0.001/+0.002 | mixture 0.2/-0.3/0.0% +0.005/+0.009/+0.008
+B6 hand-coded        relu-wide 5.2% -0.000 | tree-deep 10.6% -0.000 | sine-two 15.4% -0.000 | mixture 17.1% +0.000
+
+=== Editor swap on identical fresh targets (% of fresh early error): strategy effect with K fresh / K experienced; knowledge effect; matched probe (mechanism) for every model
+relu       P3                   strategy 14,14/12,12/14,14  knowledge 0/0/0  probe mechanism -0/0/0
+tree       P3                   strategy -1,-1/-3,-3/-1,-1  knowledge -0/-0/-0  probe mechanism -0/-0/-0
+sine       P3                   strategy 17,17/12,12/19,19  knowledge 0/0/0  probe mechanism -0/-0/-0
+line       P3                   strategy 93,93/93,93/93,93  knowledge 0/-0/0  probe mechanism 0/0/0
+plane      P3                   strategy 56,56/58,58/56,56  knowledge 0/0/0  probe mechanism -0/-0/-0
+relu-wide  P3                   strategy 6,6/4,4/6,6  knowledge 0/0/0  probe mechanism 0/0/0
+tree-deep  P3                   strategy 2,2/0,0/2,2  knowledge 0/0/0  probe mechanism 0/0/0
+sine-two   P3                   strategy 6,6/4,4/7,7  knowledge -0/-0/-0  probe mechanism -0/-0/-0
+mixture    P3                   strategy 8,8/6,6/9,9  knowledge 0/0/0  probe mechanism 0/0/0
+relu       MoS                  strategy -0,-0/-0,-0/-0,-0  knowledge 0/0/0  probe mechanism -0/-0/-0
+tree       MoS                  strategy 0,0/0,0/0,0  knowledge 0/0/0  probe mechanism -0/0/-0
+sine       MoS                  strategy 0,0/0,0/0,0  knowledge 0/0/0  probe mechanism 0/0/0
+line       MoS                  strategy 0,0/0,0/0,0  knowledge 0/0/0  probe mechanism -0/0/-0
+plane      MoS                  strategy 0,0/0,0/0,0  knowledge 0/0/0  probe mechanism -0/0/-0
+relu-wide  MoS                  strategy -0,-0/-0,-0/-0,-0  knowledge 0/0/0  probe mechanism -0/-0/0
+tree-deep  MoS                  strategy 0,0/0,0/0,0  knowledge 0/0/0  probe mechanism 0/-0/-0
+sine-two   MoS                  strategy 0,0/0,0/0,0  knowledge 0/0/0  probe mechanism -0/-0/-0
+mixture    MoS                  strategy 0,0/0,0/0,0  knowledge 0/0/0  probe mechanism 0/0/-0
+relu       OM                   strategy 15,14/16,15/15,14  knowledge -1/-1/-2  probe mechanism -3/-4/-4
+tree       OM                   strategy 5,4/4,3/5,4  knowledge -2/-2/-2  probe mechanism -3/-3/-3
+sine       OM                   strategy 18,17/17,16/18,16  knowledge -2/-2/-2  probe mechanism -3/-3/-3
+line       OM                   strategy 73,71/67,66/73,71  knowledge -1/-1/-1  probe mechanism -4/-3/-4
+plane      OM                   strategy 47,46/38,37/46,45  knowledge -2/-1/-2  probe mechanism -6/-5/-6
+relu-wide  OM                   strategy 9,8/7,6/9,8  knowledge -1/-1/-1  probe mechanism -2/-2/-2
+tree-deep  OM                   strategy 2,1/1,0/2,1  knowledge -1/-1/-1  probe mechanism -2/-2/-2
+sine-two   OM                   strategy 9,9/7,6/10,9  knowledge -2/-2/-2  probe mechanism -3/-3/-3
+mixture    OM                   strategy 9,8/7,6/9,9  knowledge -1/-1/-1  probe mechanism -2/-3/-2
+relu       TF                   probe mechanism -0/-0/0
+tree       TF                   probe mechanism -0/0/-0
+sine       TF                   probe mechanism -0/-0/-0
+line       TF                   probe mechanism -0/-0/0
+plane      TF                   probe mechanism 0/-0/0
+relu-wide  TF                   probe mechanism -0/-0/-0
+tree-deep  TF                   probe mechanism -0/-0/-0
+sine-two   TF                   probe mechanism 0/-0/0
+mixture    TF                   probe mechanism 0/0/-0
+relu       B6 hand-coded        probe mechanism -22
+tree       B6 hand-coded        probe mechanism -18
+sine       B6 hand-coded        probe mechanism -23
+line       B6 hand-coded        probe mechanism -6
+plane      B6 hand-coded        probe mechanism -8
+relu-wide  B6 hand-coded        probe mechanism -21
+tree-deep  B6 hand-coded        probe mechanism -19
+sine-two   B6 hand-coded        probe mechanism -19
+mixture    B6 hand-coded        probe mechanism -23
+
+=== Compute and memory (training CPU hours per run; trained weights)
+P3                   CPU h [2.39, 2.36, 2.37] weights 14499 lr 0.003
+MoS                  CPU h [1.68, 1.67, 1.67] weights 28027 lr 0.003
+OM                   CPU h [4.58, 4.59, 4.58] weights 28027 lr 0.0003
+TF                   CPU h [1.54, 1.55, 1.52] weights 135233 lr 0.003

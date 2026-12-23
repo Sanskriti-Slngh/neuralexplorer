@@ -1,0 +1,7 @@
+srwm fwd 0 0 1.266
+srwm fwd 0 1000 0.6201
+srwm fwd 0 2000 0.6945
+srwm fwd 0 3000 0.5202
+srwm fwd 0 4000 0.5333
+srwm fwd 0 5000 0.489
+done srwm fwd 0 276 s 0.5306

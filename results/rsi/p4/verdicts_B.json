@@ -1,0 +1,70 @@
+{
+ "testable_dev": [
+  "relu-wide",
+  "tree-deep",
+  "sine-two",
+  "mixture"
+ ],
+ "entry": {
+  "P3": false,
+  "MoS": true,
+  "OM": true,
+  "TF": true,
+  "Bank": false,
+  "Bank M=1": false,
+  "Bank fixed features": false,
+  "B6 hand-coded": false
+ },
+ "stepB": {
+  "entry": false,
+  "no_harm": false,
+  "closes": [],
+  "above": [],
+  "one_slot": [],
+  "success": false
+ },
+ "readings": {
+  "OM": {
+   "diff": {
+    "relu": 5.782870451609294,
+    "tree": 7.519775629043579,
+    "sine": 9.477766354878744,
+    "line": 12.022864818572998,
+    "plane": 14.067830642064413,
+    "relu-wide": 3.99932861328125,
+    "tree-deep": 6.371792157491048,
+    "sine-two": 6.175164381663005,
+    "mixture": 5.956488847732544
+   },
+   "same": false
+  },
+  "Bank M=1": {
+   "diff": {
+    "relu": 14.742209513982138,
+    "tree": 8.325982093811035,
+    "sine": 21.901522080103557,
+    "line": 61.38470768928528,
+    "plane": 53.382569551467896,
+    "relu-wide": 9.714380900065104,
+    "tree-deep": 4.5661866664886475,
+    "sine-two": 12.079741557439169,
+    "mixture": 11.67561411857605
+   },
+   "same": false
+  },
+  "Bank fixed features": {
+   "diff": {
+    "relu": 0.11941194534301758,
+    "tree": -0.028719504674275715,
+    "sine": 3.319730361302694,
+    "line": -0.4181782404581706,
+    "plane": -0.3763357798258464,
+    "relu-wide": -0.3599087397257487,
+    "tree-deep": 0.3917972246805827,
+    "sine-two": 1.3532519340515137,
+    "mixture": 1.4398455619812012
+   },
+   "same": false
+  }
+ }
+}

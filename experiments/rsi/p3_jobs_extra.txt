@@ -1,0 +1,15 @@
+fresh/const_0.pt | p3_fresh.py sp-const-0 {P2}/main_const_switch_0/step_020000.pt {P2}/fresh/const_0.pt 2000
+fresh/const_1.pt | p3_fresh.py sp-const-1 {P2}/main_const_switch_1/step_020000.pt {P2}/fresh/const_1.pt 2000
+fresh/const_2.pt | p3_fresh.py sp-const-2 {P2}/main_const_switch_2/step_020000.pt {P2}/fresh/const_2.pt 2000
+fresh/rate_0.pt | p3_fresh.py sp-rate-0 {P2}/main_rate_switch_0/step_020000.pt {P2}/fresh/rate_0.pt 2000
+fresh/rate_1.pt | p3_fresh.py sp-rate-1 {P2}/main_rate_switch_1/step_020000.pt {P2}/fresh/rate_1.pt 2000
+fresh/rate_2.pt | p3_fresh.py sp-rate-2 {P2}/main_rate_switch_2/step_020000.pt {P2}/fresh/rate_2.pt 2000
+fresh/gate_0.pt | p3_fresh.py sp-gate-0 {P2}/main_gate_switch_0/step_020000.pt {P2}/fresh/gate_0.pt 2000
+fresh/gate_1.pt | p3_fresh.py sp-gate-1 {P2}/main_gate_switch_1/step_020000.pt {P2}/fresh/gate_1.pt 2000
+fresh/gate_2.pt | p3_fresh.py sp-gate-2 {P2}/main_gate_switch_2/step_020000.pt {P2}/fresh/gate_2.pt 2000
+fresh/shared_0.pt | p3_fresh.py sp-shared-0 {P2}/main_shared_switch_0/step_020000.pt {P2}/fresh/shared_0.pt 2000
+fresh/shared_1.pt | p3_fresh.py sp-shared-1 {P2}/main_shared_switch_1/step_020000.pt {P2}/fresh/shared_1.pt 2000
+fresh/shared_2.pt | p3_fresh.py sp-shared-2 {P2}/main_shared_switch_2/step_020000.pt {P2}/fresh/shared_2.pt 2000
+main_gate_switch_0/swap.pt | p3_swap.py sp-gate-0 {P2}/main_gate_switch_0/step_020000.pt {P2}/main_gate_switch_0/swap.pt 2000
+main_gate_switch_1/swap.pt | p3_swap.py sp-gate-1 {P2}/main_gate_switch_1/step_020000.pt {P2}/main_gate_switch_1/swap.pt 2000
+main_gate_switch_2/swap.pt | p3_swap.py sp-gate-2 {P2}/main_gate_switch_2/step_020000.pt {P2}/main_gate_switch_2/swap.pt 2000

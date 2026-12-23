@@ -1,0 +1,7 @@
+tf bwd 0 0 1.1089
+tf bwd 0 1000 0.3732
+tf bwd 0 2000 0.4288
+tf bwd 0 3000 0.3068
+tf bwd 0 4000 0.292
+tf bwd 0 5000 0.2754
+done tf bwd 0 144 s 0.2976

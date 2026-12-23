@@ -1,0 +1,8 @@
+srwm stay 1 2500 0.6308 val 0.6188 1614 cpu s
+srwm stay 1 5000 0.608 val 0.6031 3047 cpu s
+srwm stay 1 7500 0.6013 val 0.5955 4477 cpu s
+srwm stay 1 10000 0.593 val 0.5835 5911 cpu s
+srwm stay 1 12500 0.5846 val 0.5771 7341 cpu s
+srwm stay 1 15000 0.5759 val 0.5702 8770 cpu s
+srwm stay 1 17500 0.5708 val 0.5657 10203 cpu s
+srwm stay 1 20000 0.5695 val 0.5647 11621 cpu s

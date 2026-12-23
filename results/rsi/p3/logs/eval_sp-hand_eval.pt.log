@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/experiments/rsi/p2_eval.py", line 205, in <module>
+    main()
+  File "/Users/sanskritisingh/experiments/exp2/experiments/rsi/p2_eval.py", line 195, in main
+    res = evaluate(Net(arch, weights), short, 1000 if quick else 4000, quick)
+                   ^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/experiments/rsi/p2_eval.py", line 30, in __init__
+    self.model.load_state_dict(torch.load(weights, weights_only=True))
+  File "/Users/sanskritisingh/experiments/exp2/experiments/rsi/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 2648, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for Split:
+	Missing key(s) in state_dict: "rho". 
+done /Users/sanskritisingh/experiments/exp2/results/rsi/p3/static_sp-hand.pt 62 s

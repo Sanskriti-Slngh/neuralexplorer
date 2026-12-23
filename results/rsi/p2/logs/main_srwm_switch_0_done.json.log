@@ -1,0 +1,8 @@
+srwm switch 0 2500 0.6884 val 0.6832 1594 cpu s
+srwm switch 0 5000 0.6636 val 0.6648 3020 cpu s
+srwm switch 0 7500 0.6537 val 0.6542 4447 cpu s
+srwm switch 0 10000 0.622 val 0.6178 5879 cpu s
+srwm switch 0 12500 0.596 val 0.5903 7304 cpu s
+srwm switch 0 15000 0.5795 val 0.5838 8729 cpu s
+srwm switch 0 17500 0.5831 val 0.5765 10160 cpu s
+srwm switch 0 20000 0.5787 val 0.5744 11585 cpu s

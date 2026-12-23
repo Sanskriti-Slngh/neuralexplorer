@@ -1,0 +1,4 @@
+tf --seed 100
+loop --seed 100
+scratch --seed 100
+gru --seed 100

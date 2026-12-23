@@ -1,0 +1,26 @@
+main_srwm_switch_0/done.json | p2_train.py srwm switch 0 20000 0.003 3 {P2}/main_srwm_switch_0
+main_srwm_stay_0/done.json | p2_train.py srwm stay 0 20000 0.003 3 {P2}/main_srwm_stay_0
+main_srwm_switch_1/done.json | p2_train.py srwm switch 1 20000 0.003 3 {P2}/main_srwm_switch_1
+main_srwm_stay_1/done.json | p2_train.py srwm stay 1 20000 0.003 3 {P2}/main_srwm_stay_1
+main_srwm_switch_2/done.json | p2_train.py srwm switch 2 20000 0.003 3 {P2}/main_srwm_switch_2
+main_srwm_stay_2/done.json | p2_train.py srwm stay 2 20000 0.003 3 {P2}/main_srwm_stay_2
+main_delta_switch_0/done.json | p2_train.py delta switch 0 20000 0.001 3 {P2}/main_delta_switch_0
+main_delta_stay_0/done.json | p2_train.py delta stay 0 20000 0.001 3 {P2}/main_delta_stay_0
+main_delta_switch_1/done.json | p2_train.py delta switch 1 20000 0.001 3 {P2}/main_delta_switch_1
+main_delta_stay_1/done.json | p2_train.py delta stay 1 20000 0.001 3 {P2}/main_delta_stay_1
+main_delta_switch_2/done.json | p2_train.py delta switch 2 20000 0.001 3 {P2}/main_delta_switch_2
+main_delta_stay_2/done.json | p2_train.py delta stay 2 20000 0.001 3 {P2}/main_delta_stay_2
+main_tf_switch_0/done.json | p2_train.py tf switch 0 20000 0.003 3 {P2}/main_tf_switch_0
+main_tf_stay_0/done.json | p2_train.py tf stay 0 20000 0.003 3 {P2}/main_tf_stay_0
+main_tf_switch_1/done.json | p2_train.py tf switch 1 20000 0.003 3 {P2}/main_tf_switch_1
+main_tf_stay_1/done.json | p2_train.py tf stay 1 20000 0.003 3 {P2}/main_tf_stay_1
+main_tf_switch_2/done.json | p2_train.py tf switch 2 20000 0.003 3 {P2}/main_tf_switch_2
+main_tf_stay_2/done.json | p2_train.py tf stay 2 20000 0.003 3 {P2}/main_tf_stay_2
+ideal_within_two-lines.pt | p2_ideal.py {P2}/ideal_within_two-lines.pt 400 300 1 3 within:two-lines
+ideal_within_ellipsoid.pt | p2_ideal.py {P2}/ideal_within_ellipsoid.pt 400 300 1 3 within:ellipsoid
+ideal_within_offset-line.pt | p2_ideal.py {P2}/ideal_within_offset-line.pt 400 300 1 3 within:offset-line
+ideal_within_plane.pt | p2_ideal.py {P2}/ideal_within_plane.pt 400 300 1 3 within:plane
+ideal_linked_ellipse.pt | p2_ideal.py {P2}/ideal_linked_ellipse.pt 400 300 1 3 linked:ellipse
+ideal_linked_mix.pt | p2_ideal.py {P2}/ideal_linked_mix.pt 400 300 1 3 linked:mix
+ideal_within_line.pt | p2_ideal.py {P2}/ideal_within_line.pt 400 300 1 3 within:line
+ideal_within_mean.pt | p2_ideal.py {P2}/ideal_within_mean.pt 400 300 1 3 within:mean

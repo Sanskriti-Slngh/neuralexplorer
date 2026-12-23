@@ -1,0 +1,16 @@
+delta4 sub 1 0 1.2862
+delta4 sub 1 1000 0.5477
+delta4 sub 1 2000 0.4458
+delta4 sub 1 3000 0.4516
+delta4 sub 1 4000 0.4077
+delta4 sub 1 5000 0.2983
+delta4 sub 1 6000 0.3329
+delta4 sub 1 7000 0.3268
+delta4 sub 1 8000 0.3156
+delta4 sub 1 9000 0.3231
+delta4 sub 1 10000 0.3496
+delta4 sub 1 11000 0.2737
+delta4 sub 1 12000 0.258
+delta4 sub 1 13000 0.2437
+delta4 sub 1 14000 0.2582
+done delta4 sub 1 3626 s 0.3136

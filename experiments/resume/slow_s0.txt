@@ -1,0 +1,4 @@
+tf --seed 0 --steps 40000
+loop --seed 0 --steps 40000
+serial --seed 0 --steps 40000
+serial_cs --seed 0 --steps 40000

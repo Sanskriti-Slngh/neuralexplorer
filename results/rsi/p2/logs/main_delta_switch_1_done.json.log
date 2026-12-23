@@ -1,0 +1,8 @@
+delta switch 1 2500 0.6075 val 0.6 857 cpu s
+delta switch 1 5000 0.5545 val 0.5535 1716 cpu s
+delta switch 1 7500 0.5298 val 0.5266 2573 cpu s
+delta switch 1 10000 0.5088 val 0.5081 3427 cpu s
+delta switch 1 12500 0.4919 val 0.4965 4282 cpu s
+delta switch 1 15000 0.4877 val 0.4891 5140 cpu s
+delta switch 1 17500 0.4823 val 0.4843 6002 cpu s
+delta switch 1 20000 0.4892 val 0.4831 6858 cpu s

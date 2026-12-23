@@ -1,0 +1,9 @@
+# Phase 1b: matched 4-layer comparison, subspace streams, equal steps. tf4 seed 0 already exists and is skipped.
+icl srwm4 sub 0 15000 0.001
+icl delta4 sub 0 15000 0.001
+icl srwm4 sub 1 15000 0.001
+icl delta4 sub 1 15000 0.001
+icl tf4 sub 1 15000 0.001
+icl srwm4 sub 2 15000 0.001
+icl delta4 sub 2 15000 0.001
+icl tf4 sub 2 15000 0.001

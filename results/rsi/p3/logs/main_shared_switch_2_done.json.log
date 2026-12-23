@@ -1,0 +1,9 @@
+tuning {'0.0003': 0.4076, '0.001': 0.402, '0.003': 0.3977} -> 0.003
+sp-shared-2 switch 2 2500 0.4061 val 0.401 913 cpu s
+sp-shared-2 switch 2 5000 0.405 val 0.3975 1826 cpu s
+sp-shared-2 switch 2 7500 0.4006 val 0.3961 2743 cpu s
+sp-shared-2 switch 2 10000 0.3994 val 0.3956 3684 cpu s
+sp-shared-2 switch 2 12500 0.397 val 0.3954 4608 cpu s
+sp-shared-2 switch 2 15000 0.3978 val 0.3946 5555 cpu s
+sp-shared-2 switch 2 17500 0.4005 val 0.3947 6570 cpu s
+sp-shared-2 switch 2 20000 0.4037 val 0.3946 7565 cpu s

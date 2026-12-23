@@ -1,0 +1,17 @@
+# Controls for "experience does not improve adaptation", SRWM at a length where it is competent, seeds
+icl tf4 sub 0 15000 0.001
+icl srwm stream 0 15000 0.001
+icl tf sub 0 15000 0.001
+icl srwm bwd 0 20000 0.001
+icl srwm fwd 1 20000 0.001
+icl srwm fwd 2 20000 0.001
+icl srwm bwd 1 20000 0.001
+icl srwm bwd 2 20000 0.001
+icl delta fwd 1 6000
+icl delta fwd 2 6000
+icl delta bwd 1 6000
+icl delta bwd 2 6000
+icl tf fwd 1 6000
+icl tf fwd 2 6000
+icl tf bwd 1 6000
+icl tf bwd 2 6000

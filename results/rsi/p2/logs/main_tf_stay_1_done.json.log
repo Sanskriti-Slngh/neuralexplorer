@@ -1,0 +1,8 @@
+tf stay 1 2500 0.5338 val 0.5231 482 cpu s
+tf stay 1 5000 0.4862 val 0.4861 954 cpu s
+tf stay 1 7500 0.4657 val 0.4554 1426 cpu s
+tf stay 1 10000 0.4501 val 0.443 1899 cpu s
+tf stay 1 12500 0.4392 val 0.4334 2377 cpu s
+tf stay 1 15000 0.4263 val 0.4181 2858 cpu s
+tf stay 1 17500 0.4213 val 0.4145 3345 cpu s
+tf stay 1 20000 0.4167 val 0.4125 3956 cpu s

@@ -1,0 +1,4 @@
+serial --seed 100
+serial_cs --seed 100
+slots --seed 100
+oracle --seed 100

@@ -1,0 +1,9 @@
+relu {'told': 0.377, 'fresh_gp': 0.729, 'achievable_4': 2.522, 'achievable_12': 0.844}
+tree {'told': 0.508, 'fresh_gp': 0.874, 'achievable_4': 0.522, 'achievable_12': 0.508}
+sine {'told': 0.163, 'fresh_gp': 0.636, 'achievable_4': 0.305, 'achievable_12': 0.229}
+line {'told': 0.02, 'fresh_gp': 0.901, 'achievable_4': 0.037, 'achievable_12': 0.024}
+plane {'told': 0.192, 'fresh_gp': 0.907, 'achievable_4': 0.336, 'achievable_12': 0.245}
+relu-wide {'told': 0.46, 'fresh_gp': 0.748, 'achievable_4': 1.46, 'achievable_12': 0.874}
+tree-deep {'told': 0.633, 'fresh_gp': 0.946}
+sine-two {'told': 0.387, 'fresh_gp': 0.668, 'achievable_4': 1.107, 'achievable_12': 0.793}
+mixture {'told': 0.281, 'fresh_gp': 0.619}

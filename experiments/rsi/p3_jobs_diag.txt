@@ -1,0 +1,5 @@
+diag_init/eval.pt | p2_eval.py sp-full-0 3 {P2}/static_sp-full-0-init.pt {P2}/diag_init/eval.pt
+diag_hrate/eval.pt | p2_eval.py sp-full-0+hrate 3 {P2}/main_full_switch_0/step_020000.pt {P2}/diag_hrate/eval.pt
+diag_tau1/eval.pt | p2_eval.py sp-full-0+tau1 3 {P2}/main_full_switch_0/step_020000.pt {P2}/diag_tau1/eval.pt
+diag_noedit/eval.pt | p2_eval.py sp-full-0+noedit 3 {P2}/main_full_switch_0/step_020000.pt {P2}/diag_noedit/eval.pt
+diag_hrate_tau1_noedit/eval.pt | p2_eval.py sp-full-0+hrate+tau1+noedit 3 {P2}/main_full_switch_0/step_020000.pt {P2}/diag_hrate_tau1_noedit/eval.pt

@@ -1,0 +1,18 @@
+k=2 examples. Error after/before along the stream, then who counts as improved.
+stream/learner       err t=0   t=12 |  usual  start |   swap  probe | swap new probe new
+mean/fixed             0.759  0.759 |        no        no |        no        no |         no         no
+mean/knowledge         0.759  0.073 |  yes+0.90  yes+0.91 |        no        no |         no         no
+mean/editor            0.759  0.186 |  yes+0.76        no |  yes+0.76  yes+0.76 | worse-1.09 worse-1.09
+mean/both              0.759  0.086 |  yes+0.88  yes+0.91 | worse-0.07 worse-0.07 | worse-0.28 worse-0.28
+mean/tuner             0.854  0.760 |  yes+0.11        no |  yes+0.11  yes+0.11 |   yes+0.11   yes+0.11
+subspace/fixed         0.750  0.750 |        no        no |        no        no |         no         no
+subspace/knowledge     0.750  0.815 | worse-0.09 worse-0.09 |        no        no |         no         no
+subspace/editor        0.750  0.086 |  yes+0.89        no |  yes+0.89  yes+0.89 | worse-5.44 worse-5.44
+subspace/both          0.750  0.097 |  yes+0.87 worse-0.09 |  yes+0.96  yes+0.96 | worse-5.08 worse-5.08
+subspace/tuner         0.842  0.751 |  yes+0.11        no |  yes+0.11  yes+0.11 |   yes+0.11   yes+0.11
+none/fixed             0.755  0.755 |        no        no |        no        no |         no         no
+none/knowledge         0.755  0.816 | worse-0.08 worse-0.08 |        no        no |         no         no
+none/editor            0.755  0.915 | worse-0.22        no | worse-0.22 worse-0.22 | worse-0.21 worse-0.21
+none/both              0.755  1.013 | worse-0.34 worse-0.08 | worse-0.25 worse-0.25 | worse-0.24 worse-0.24
+none/tuner             0.847  0.755 |  yes+0.11        no |  yes+0.11  yes+0.11 |   yes+0.11   yes+0.11
+seconds 14.7

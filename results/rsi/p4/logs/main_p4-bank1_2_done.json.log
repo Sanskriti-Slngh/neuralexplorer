@@ -1,0 +1,10 @@
+tuning {'0.0003': 0.519, '0.001': 0.525, '0.003': 0.515} -> 0.003
+tuning {'0.0003': 0.519, '0.001': 0.525, '0.003': 0.515} -> 0.003
+p4-bank1-2 switch 2 2500 0.5603 val 0.5646 1119 cpu s
+p4-bank1-2 switch 2 5000 0.5611 val 0.5626 2082 cpu s
+p4-bank1-2 switch 2 7500 0.5637 val 0.5679 2922 cpu s
+p4-bank1-2 switch 2 10000 0.5537 val 0.5587 3774 cpu s
+p4-bank1-2 switch 2 12500 0.553 val 0.5589 4630 cpu s
+p4-bank1-2 switch 2 15000 0.5558 val 0.5565 5492 cpu s
+p4-bank1-2 switch 2 17500 0.5473 val 0.5557 6346 cpu s
+p4-bank1-2 switch 2 20000 0.5517 val 0.5558 7159 cpu s

@@ -1,0 +1,4 @@
+# NOT RUN TO COMPLETION in Phase 1 (stopped at about 15%). Matched 4-layer comparison: can a fixed-memory learner also learn to adapt faster?
+icl srwm4 sub 0 7500 0.001
+icl delta4 sub 0 7500 0.001
+icl tf4 sub 0 7500 0.001

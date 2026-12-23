@@ -1,0 +1,9 @@
+tune_srwm_0.0003/done.json | p2_train.py srwm switch 9 5000 0.0003 3 {P2}/tune_srwm_0.0003
+tune_srwm_0.001/done.json | p2_train.py srwm switch 9 5000 0.001 3 {P2}/tune_srwm_0.001
+tune_srwm_0.003/done.json | p2_train.py srwm switch 9 5000 0.003 3 {P2}/tune_srwm_0.003
+tune_delta_0.0003/done.json | p2_train.py delta switch 9 5000 0.0003 3 {P2}/tune_delta_0.0003
+tune_delta_0.001/done.json | p2_train.py delta switch 9 5000 0.001 3 {P2}/tune_delta_0.001
+tune_delta_0.003/done.json | p2_train.py delta switch 9 5000 0.003 3 {P2}/tune_delta_0.003
+tune_tf_0.0003/done.json | p2_train.py tf switch 9 5000 0.0003 3 {P2}/tune_tf_0.0003
+tune_tf_0.001/done.json | p2_train.py tf switch 9 5000 0.001 3 {P2}/tune_tf_0.001
+tune_tf_0.003/done.json | p2_train.py tf switch 9 5000 0.003 3 {P2}/tune_tf_0.003

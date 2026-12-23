@@ -1,0 +1,5 @@
+relu-tanh {'told': 0.303, 'fresh_gp': 0.943, 'achievable_4': 1.987, 'achievable_12': 1.187}
+tree-oblique {'told': 0.524, 'fresh_gp': 0.89}
+sine-relu {'told': 0.426, 'fresh_gp': 0.735, 'achievable_4': 1.294, 'achievable_12': 1.043}
+axis-lines {'told': 0.231, 'fresh_gp': 0.919}
+three-lines {'told': 0.202, 'fresh_gp': 0.891}

@@ -1,0 +1,88 @@
+=== Editor swap: early error on a new task of the same family (linked: a new family of the stream)
+    strategy effect = error(S fresh) - error(S experienced), same knowledge K; second-order = error(writer fresh) - error(writer experienced)
+full   within:mean          strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 47[44,50]/47[44,50]/47[44,50]  Kexp: 2[1,2]/2[1,2]/2[1,2] | knowledge effect 38% | second-order 4.6[3.9,5.3]/4.5[3.8,5.3]/4.5[3.7,5.2]
+full   within:line          strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 82[77,89]/82[77,88]/82[76,88]  Kexp: 82[76,88]/82[76,88]/81[76,87] | knowledge effect -2% | second-order 0.4[-0.9,1.6]/0.3[-1.0,1.5]/0.4[-0.9,1.7]
+full   within:plane         strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 23[20,26]/22[19,26]/22[19,26]  Kexp: 24[21,27]/24[20,27]/23[20,27] | knowledge effect -2% | second-order 9.0[7.5,10.6]/8.8[7.4,10.4]/8.6[7.2,10.3]
+full   within:ellipsoid     strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 12[9,15]/12[9,15]/12[9,15]  Kexp: 12[10,15]/12[10,15]/12[10,15] | knowledge effect -2% | second-order 4.7[3.3,6.6]/4.4[3.2,6.0]/4.3[3.1,5.8]
+full   within:offset-line   strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 39[36,42]/39[36,42]/38[35,42]  Kexp: 33[30,35]/33[30,35]/32[30,35] | knowledge effect 32% | second-order 5.2[4.1,6.6]/4.9[3.8,6.3]/5.0[3.9,6.3]
+full   within:two-lines     strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 32[28,36]/32[28,36]/32[28,36]  Kexp: 34[30,38]/34[30,38]/34[30,37] | knowledge effect -2% | second-order 4.4[2.8,6.3]/4.6[2.9,6.7]/4.3[2.7,6.2]
+full   linked:ellipse       strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 37[32,41]/37[33,41]/37[33,41]  Kexp: 37[32,41]/37[33,41]/37[33,41] | knowledge effect -0%
+full   linked:mix           strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 34[30,39]/34[30,39]/34[30,39]  Kexp: 34[30,39]/34[30,39]/34[30,39] | knowledge effect 0%
+gate   within:mean          strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 58[55,62]/58[55,61]/58[55,62]  Kexp: 19[18,20]/19[18,21]/19[18,20] | knowledge effect 19% | second-order 2.4[1.9,2.9]/2.3[1.8,2.8]/2.3[1.8,2.8]
+gate   within:line          strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 83[77,90]/83[77,90]/83[77,90]  Kexp: 84[78,90]/84[78,90]/84[78,90] | knowledge effect -0% | second-order -0.1[-1.1,0.9]/-0.3[-1.1,0.7]/-0.2[-1.1,0.8]
+gate   within:plane         strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 32[29,35]/31[28,35]/32[28,35]  Kexp: 32[29,35]/32[29,35]/32[29,35] | knowledge effect -0% | second-order 8.3[7.0,9.8]/8.4[7.0,9.9]/8.4[7.0,9.9]
+gate   within:ellipsoid     strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 16[13,18]/16[13,18]/16[13,18]  Kexp: 16[13,18]/16[13,18]/16[13,18] | knowledge effect -0% | second-order 6.9[5.7,8.1]/6.9[5.7,8.1]/7.0[5.8,8.3]
+gate   within:offset-line   strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 46[43,49]/46[43,49]/46[43,49]  Kexp: 36[34,38]/36[34,38]/36[34,39] | knowledge effect 16% | second-order 3.7[2.6,4.8]/3.6[2.6,4.7]/3.5[2.5,4.7]
+gate   within:two-lines     strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 37[33,41]/36[32,41]/37[33,41]  Kexp: 37[33,41]/37[33,41]/37[33,41] | knowledge effect -1% | second-order 5.2[3.3,7.6]/5.0[3.1,7.2]/5.0[3.2,7.3]
+gate   linked:ellipse       strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 31[28,34]/31[28,34]/31[28,34]  Kexp: 31[28,34]/31[27,34]/31[28,34] | knowledge effect -0%
+gate   linked:mix           strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 27[24,31]/27[23,30]/27[24,30]  Kexp: 27[24,31]/27[24,30]/27[24,30] | knowledge effect 0%
+rate   within:mean          strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 55[52,58]/55[52,59]/55[52,58]  Kexp: 17[15,18]/17[15,18]/17[15,18] | knowledge effect 20% | second-order 0.3[0.2,0.4]/0.3[0.2,0.3]/0.3[0.2,0.3]
+rate   within:line          strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 76[71,82]/76[71,82]/76[71,82]  Kexp: 78[73,83]/78[73,83]/78[72,83] | knowledge effect -0% | second-order 0.8[0.7,1.0]/0.8[0.6,0.9]/0.5[0.3,0.6]
+rate   within:plane         strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 36[33,39]/36[34,40]/36[33,39]  Kexp: 37[34,40]/37[34,40]/37[34,40] | knowledge effect -1% | second-order 0.2[-0.0,0.4]/0.1[-0.1,0.3]/0.1[-0.1,0.2]
+rate   within:ellipsoid     strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 19[16,22]/19[16,21]/19[16,21]  Kexp: 19[17,22]/19[17,22]/19[17,22] | knowledge effect -1% | second-order -0.6[-0.8,-0.4]/-0.6[-0.8,-0.4]/-0.5[-0.6,-0.3]
+rate   within:offset-line   strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 45[42,48]/45[42,48]/45[42,48]  Kexp: 31[29,33]/31[29,33]/31[29,33] | knowledge effect 17% | second-order 0.7[0.5,0.8]/0.7[0.6,0.8]/0.5[0.4,0.6]
+rate   within:two-lines     strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 42[39,47]/43[39,47]/43[39,47]  Kexp: 43[39,48]/44[40,48]/44[40,48] | knowledge effect -1% | second-order -0.0[-0.2,0.2]/-0.0[-0.2,0.2]/-0.2[-0.4,0.0]
+rate   linked:ellipse       strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 35[31,38]/35[32,39]/35[32,38]  Kexp: 35[32,38]/35[32,39]/35[32,39] | knowledge effect -0%
+rate   linked:mix           strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 32[28,36]/33[29,37]/32[28,36]  Kexp: 32[28,36]/33[29,37]/32[29,36] | knowledge effect -0%
+const  within:mean          strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 55[52,58]/55[52,59]/55[52,59]  Kexp: 18[16,19]/18[16,19]/17[16,19] | knowledge effect 20% | second-order -0.1[-0.1,-0.0]/-0.1[-0.2,-0.1]/-0.2[-0.2,-0.1]
+const  within:line          strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 77[71,83]/76[71,82]/76[71,82]  Kexp: 78[73,84]/77[72,83]/78[72,83] | knowledge effect -0% | second-order 0.8[0.6,0.9]/0.6[0.4,0.8]/0.4[0.3,0.6]
+const  within:plane         strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 36[34,40]/37[34,40]/36[33,39]  Kexp: 37[34,40]/37[34,40]/37[34,40] | knowledge effect -1% | second-order 0.4[0.2,0.5]/0.1[-0.0,0.3]/0.2[0.0,0.3]
+const  within:ellipsoid     strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 19[16,21]/19[16,21]/19[16,21]  Kexp: 19[17,21]/19[16,21]/19[16,21] | knowledge effect -1% | second-order -0.3[-0.4,-0.1]/-0.3[-0.5,-0.1]/-0.2[-0.4,-0.0]
+const  within:offset-line   strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 45[42,48]/45[42,48]/45[42,48]  Kexp: 31[29,34]/31[29,34]/31[29,34] | knowledge effect 16% | second-order 0.2[0.1,0.4]/0.2[0.1,0.3]/0.1[0.0,0.2]
+const  within:two-lines     strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 43[39,47]/43[39,47]/43[39,47]  Kexp: 44[40,48]/44[40,48]/44[40,48] | knowledge effect -1% | second-order 0.1[-0.1,0.3]/-0.1[-0.3,0.1]/-0.1[-0.3,0.1]
+const  linked:ellipse       strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 35[32,39]/35[32,39]/35[32,39]  Kexp: 35[32,39]/35[32,39]/35[32,39] | knowledge effect -0%
+const  linked:mix           strategy effect, % of fresh early error, seeds 0/1/2: Kfresh: 32[28,36]/32[29,36]/32[29,36]  Kexp: 32[29,36]/33[29,36]/33[29,36] | knowledge effect -0%
+
+=== Fresh families (never seen by any model or ideal): gain after 4 and 12 tasks (% of fresh early error); harm after 8 training-kind tasks (announced early %, unannounced settled)
+const          volume: fresh-settled 0.009/0.009/0.009 gain4 -1/-0/-1 gain12 3/4/4 harm 30.0/30.0/29.5% +0.004/+0.004/+0.005
+               offset-plane: fresh-settled 0.009/0.009/0.009 gain4 21/21/21 gain12 42/42/42 harm 33.7/33.2/32.9% +0.004/+0.004/+0.004
+               three-lines: fresh-settled 0.010/0.010/0.010 gain4 9/10/10 gain12 17/17/17 harm 32.7/32.5/32.3% +0.005/+0.005/+0.005
+               axis-lines: fresh-settled 0.009/0.009/0.008 gain4 -16/-15/-16 gain12 -18/-17/-19 harm 33.6/33.1/33.2% +0.004/+0.005/+0.004
+fixed          volume: fresh-settled 0.008/0.008/0.008 gain4 -1/-1/-1 gain12 -1/-1/-1 harm 3.3/3.2/3.3% +0.000/+0.000/+0.000
+               offset-plane: fresh-settled 0.008/0.008/0.008 gain4 14/14/14 gain12 31/31/31 harm 3.3/3.3/3.3% +0.000/+0.000/+0.000
+               three-lines: fresh-settled 0.009/0.009/0.009 gain4 -1/-1/-1 gain12 -2/-2/-2 harm 3.9/3.8/3.9% +0.000/+0.000/+0.000
+               axis-lines: fresh-settled 0.008/0.008/0.008 gain4 -1/-1/-1 gain12 -2/-2/-2 harm 3.7/3.6/3.7% +0.000/+0.000/+0.000
+full           volume: fresh-settled 0.008/0.008/0.008 gain4 -7/-7/-7 gain12 -6/-6/-6 harm 0.6/0.7/0.7% +0.000/+0.000/+0.000
+               offset-plane: fresh-settled 0.008/0.009/0.008 gain4 20/20/20 gain12 37/37/37 harm 0.8/0.8/0.9% +0.000/+0.000/+0.000
+               three-lines: fresh-settled 0.009/0.009/0.009 gain4 2/2/2 gain12 7/7/7 harm 0.8/0.8/0.9% -0.000/-0.000/-0.000
+               axis-lines: fresh-settled 0.008/0.008/0.008 gain4 -8/-8/-7 gain12 -11/-12/-11 harm 1.0/1.0/1.0% +0.000/-0.000/-0.000
+gate           volume: fresh-settled 0.008/0.009/0.008 gain4 -7/-7/-7 gain12 -2/-2/-2 harm 0.5/0.5/0.6% +0.001/+0.001/+0.001
+               offset-plane: fresh-settled 0.009/0.009/0.009 gain4 17/17/17 gain12 37/36/37 harm 0.7/0.7/0.7% +0.001/+0.001/+0.001
+               three-lines: fresh-settled 0.009/0.010/0.009 gain4 4/4/4 gain12 13/13/13 harm 0.8/0.7/0.7% +0.000/+0.000/+0.000
+               axis-lines: fresh-settled 0.008/0.008/0.008 gain4 -12/-12/-12 gain12 -13/-12/-13 harm 0.6/0.5/0.6% +0.000/+0.000/+0.001
+gdelta         volume: fresh-settled 0.042/0.098/0.026 gain4 -7/-7/-3 gain12 -4/-5/-2 harm 2.8/5.8/2.2% +0.016/+0.015/+0.005
+               offset-plane: fresh-settled 0.042/0.093/0.024 gain4 17/15/19 gain12 22/17/25 harm 2.4/4.9/1.6% +0.016/+0.017/+0.005
+               three-lines: fresh-settled 0.046/0.101/0.028 gain4 -1/-3/1 gain12 1/-4/0 harm 3.0/5.7/1.8% +0.016/+0.017/+0.005
+               axis-lines: fresh-settled 0.050/0.112/0.027 gain4 -8/-8/-6 gain12 -8/-8/-4 harm 3.4/6.0/2.1% +0.015/+0.016/+0.005
+hand           volume: fresh-settled 0.008 gain4 -17 gain12 -4 harm -0.0% +0.000
+               offset-plane: fresh-settled 0.008 gain4 37 gain12 54 harm -0.0% +0.000
+               three-lines: fresh-settled 0.009 gain4 -8 gain12 5 harm -0.0% +0.000
+               axis-lines: fresh-settled 0.008 gain4 -27 gain12 -28 harm 0.0% +0.000
+p2_delta_20k   volume: fresh-settled 0.101/0.087/0.094 gain4 -7/-6/-5 gain12 -5/-2/-3 harm 6.6/8.5/8.1% +0.068/+0.060/+0.059
+               offset-plane: fresh-settled 0.097/0.082/0.089 gain4 21/19/20 gain12 26/25/25 harm 7.1/8.5/8.3% +0.068/+0.059/+0.059
+               three-lines: fresh-settled 0.107/0.091/0.098 gain4 1/-0/3 gain12 5/4/9 harm 7.8/9.7/8.4% +0.067/+0.062/+0.056
+               axis-lines: fresh-settled 0.119/0.103/0.112 gain4 -10/-11/-8 gain12 -10/-10/-10 harm 7.3/9.3/8.5% +0.072/+0.065/+0.061
+p2_delta_40k   volume: fresh-settled 0.069/0.066/0.065 gain4 -5/-6/-6 gain12 -3/-3/-3 harm 4.5/5.4/5.4% +0.062/+0.063/+0.064
+               offset-plane: fresh-settled 0.067/0.063/0.060 gain4 22/20/21 gain12 27/27/27 harm 4.6/5.1/5.2% +0.064/+0.064/+0.066
+               three-lines: fresh-settled 0.070/0.068/0.067 gain4 4/5/5 gain12 10/9/12 harm 5.4/5.8/5.9% +0.060/+0.064/+0.062
+               axis-lines: fresh-settled 0.084/0.079/0.074 gain4 -10/-11/-12 gain12 -9/-10/-11 harm 5.1/5.6/5.9% +0.061/+0.061/+0.067
+p2_srwm_40k    volume: fresh-settled 0.091/0.087/0.103 gain4 -5/-6/-7 gain12 -4/-5/-6 harm 9.5/11.5/10.2% +0.047/+0.048/+0.040
+               offset-plane: fresh-settled 0.090/0.085/0.102 gain4 18/18/15 gain12 23/24/21 harm 9.8/10.7/10.2% +0.052/+0.048/+0.039
+               three-lines: fresh-settled 0.099/0.095/0.122 gain4 0/0/-1 gain12 5/5/2 harm 10.1/11.2/11.4% +0.049/+0.049/+0.043
+               axis-lines: fresh-settled 0.111/0.105/0.128 gain4 -9/-10/-7 gain12 -10/-10/-8 harm 10.1/11.7/10.3% +0.048/+0.056/+0.041
+p2_tf_20k      volume: fresh-settled 0.034/0.040/0.047 gain4 -0/-4/-3 gain12 2/-1/-1 harm 1.2/2.3/2.3% +0.002/+0.010/+0.016
+               offset-plane: fresh-settled 0.031/0.037/0.043 gain4 22/21/20 gain12 30/28/26 harm 1.3/2.6/2.2% +0.004/+0.011/+0.017
+               three-lines: fresh-settled 0.037/0.043/0.049 gain4 6/2/3 gain12 12/7/6 harm 1.6/2.5/2.6% +0.003/+0.011/+0.016
+               axis-lines: fresh-settled 0.039/0.046/0.054 gain4 -6/-6/-6 gain12 -7/-7/-6 harm 1.7/2.7/2.5% +0.003/+0.010/+0.016
+p2_tf_40k      volume: fresh-settled 0.028/0.031/0.039 gain4 -2/-4/-3 gain12 2/-0/-1 harm 0.2/0.9/0.6% +0.004/+0.008/+0.014
+               offset-plane: fresh-settled 0.025/0.028/0.035 gain4 22/21/21 gain12 31/29/27 harm 0.3/1.0/0.5% +0.005/+0.009/+0.017
+               three-lines: fresh-settled 0.031/0.033/0.040 gain4 7/2/5 gain12 15/9/9 harm 0.4/1.0/0.8% +0.004/+0.006/+0.015
+               axis-lines: fresh-settled 0.030/0.035/0.043 gain4 -7/-6/-7 gain12 -8/-6/-9 harm 0.4/1.0/0.7% +0.004/+0.007/+0.014
+rate           volume: fresh-settled 0.009/0.009/0.009 gain4 -1/-1/-1 gain12 4/4/3 harm 29.8/30.1/29.8% +0.004/+0.004/+0.004
+               offset-plane: fresh-settled 0.009/0.009/0.009 gain4 21/20/21 gain12 42/42/42 harm 33.4/33.4/33.4% +0.004/+0.004/+0.004
+               three-lines: fresh-settled 0.010/0.010/0.010 gain4 9/10/10 gain12 16/18/17 harm 32.5/33.1/33.1% +0.004/+0.004/+0.004
+               axis-lines: fresh-settled 0.009/0.009/0.009 gain4 -16/-15/-16 gain12 -18/-17/-19 harm 33.4/33.4/33.6% +0.004/+0.004/+0.004
+shared         volume: fresh-settled 0.012/0.013/0.012 gain4 -6/-6/-6 gain12 -3/-2/-2 harm 0.3/0.3/0.3% +0.000/+0.001/+0.001
+               offset-plane: fresh-settled 0.011/0.012/0.011 gain4 19/20/20 gain12 38/38/38 harm 0.5/0.5/0.5% +0.001/+0.001/+0.001
+               three-lines: fresh-settled 0.012/0.013/0.012 gain4 4/4/4 gain12 11/11/11 harm 0.7/0.7/0.6% +0.000/+0.000/+0.000
+               axis-lines: fresh-settled 0.011/0.012/0.011 gain4 -8/-8/-8 gain12 -11/-11/-11 harm 0.7/0.7/0.7% +0.001/+0.000/+0.001

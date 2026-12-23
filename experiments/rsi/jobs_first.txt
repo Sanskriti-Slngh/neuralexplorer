@@ -1,0 +1,16 @@
+# E2, the paper's 70,000 steps, then a one-seed pilot of E3(a)
+sine maltml 0 70000
+sine maml 0 70000
+sine joint 0 70000
+sine maltml 1 70000
+sine maml 1 70000
+sine joint 1 70000
+sine maltml 2 70000
+sine maml 2 70000
+sine joint 2 70000
+icl srwm bwd 0 6000
+icl delta bwd 0 6000
+icl srwm fwd 0 6000
+icl delta fwd 0 6000
+icl tf fwd 0 6000
+icl tf bwd 0 6000

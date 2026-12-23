@@ -1,0 +1,4 @@
+gru --seed 1
+slots --seed 1
+oracle --seed 1
+scratch --seed 1
