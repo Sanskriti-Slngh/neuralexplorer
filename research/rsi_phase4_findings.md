@@ -1,5 +1,28 @@
 # Latent RSI, Phase 4: findings
 
+> **Correction (2026-12-22, after review): two implementation bugs weaken the component readings below.** Measured on the trained
+> checkpoints by `experiments/rsi/diag/p4_diag_slots.py`, with no retraining:
+> 1. **The oldest slot is wiped at every task end**, in OM, the bank and both ablations (`p4_model.py`, lines 140–148). The allocation
+>    is a soft sigmoid, but the code then tests `new_slot > 0`, so the hard replacement happens whenever the allocation is above 0, and
+>    a sigmoid always is. Measured: in 100% of task ends the oldest slot's prior mean, covariance and adapter are reset to their initial
+>    values; the slot keeps about 0% of its old mean (median projection under 0.05). The median allocation itself is only 0.004 to 0.02.
+>    The same slot is reset again on the next task 83 to 100% of the time.
+>    So the multi-slot models ran with M − 1 persistent slots plus one slot erased every task. **Bank M = 1 had no persistent slot at all.**
+>    Its collapse is therefore this bug, not evidence that several slots are needed.
+> 2. **The fresh path's adapter gradient is exactly zero** (lines 163–209): its adapter starts at A = B = 0, and for ΔW = A Bᵀ both
+>    gradients vanish there. Measured: 0 in every case. A newly allocated slot therefore receives no task-specific feature gradient.
+>    Existing slots do receive gradients, but their adapters barely move: about 0.4% of their norm per task in the bank, 0.5% in OM.
+>    That is consistent with "fixed features ≈ writable features" without showing that writable features cannot help.
+> 3. **The knowledge/strategy split is not clean in Phase 4.** Only the slot means count as "knowledge". Adapters, covariances and mixing
+>    weights count as "strategy", yet they can also hold facts about a family, and they act directly on the prediction. Unlike Phase 3,
+>    the swap test does not separate the two by construction. The "knowledge effect ≈ 0" result means only that the slot means carry
+>    nothing on their own.
+>
+> Readings that stand: no model closes 50% of the told gap on any held-out or final kind; the bank does not meet its criteria; the
+> reference levels (told, GP, achievable). Readings that do **not** stand as stated: "several slots are essential", "writable features add
+> nothing", "the limit is the slot representation". All three are confounded by the bugs above. "Learned writes beat OM" still holds
+> for the two systems as built, but both share bug 1.
+
 Question: can the architecture discover transferable learning strategies for nonlinear function families (decision trees, nonlinear
 regression) without being given their statistical structure? And could the bounded bank of writable strategy modules help?
 Plan: `rsi_phase4_plan.md`. Log, with every rule fixed before training: `rsi_phase4_log.md`.
@@ -128,3 +151,29 @@ The bank's ablations repeat exactly: one slot collapses it, and fixed features c
   and `sine`.
 - The writable features were meant to let slots change their representation. They contributed nothing measurable.
 - What helped is having several slots and a learned allocation of tasks to them.
+
+## Addendum: can one slot represent a family at all? (`experiments/rsi/diag/p4_diag_capacity.py`, seed 0)
+
+The test uses the same 1,000 development streams as the evaluation. For each stream's family, one slot's adapter (rank R), prior mean and
+prior covariance are fitted by maximising the slot's own evidence. The trained bank's frozen backbone, base prediction and noise level
+are kept, so the other components are unchanged. The slot alone then learns the probe task. Raw output:
+`results/rsi/p4/diag_capacity_seed0.txt`.
+
+Share of the told gap closed (early error), fitted to 100 tasks of 10 examples from the family:
+
+| Kind | Rank 0 (fixed features) | Rank 2 (as built) | Rank 4 (any hidden-weight change) | Trained bank after 12 tasks |
+|---|---|---|---|---|
+| relu | 84% | 92% | 94% | 42% |
+| sine | 79% | 98% | 99% | 40% |
+| relu-wide | 72% | 84% | 86% | 30% |
+| sine-two | 74% | 95% | 97% | 31% |
+| mixture (one slot, two components) | 57% | 75% | 77% | 25% |
+| tree | 17% | 38% | 45% | 25% |
+| tree-deep | −14% | −4% | 3% | 24% |
+
+- **Smooth families:** one rank-2 slot is expressive enough to get close to the oracle. The trained models fall far short of it, so the
+  shortfall there lies in learning and writing, not in representation. Rank 2 adds 8 to 21 points over fixed features.
+- **Tree families:** the tanh features cannot express sign splits, even with a full-rank change of the hidden weights. Their settled
+  errors after 10 examples (0.56 to 2.7) are worse than a fresh GP's. For trees, representation is a real limit.
+- **Fitting to the stream's own 12 × 5 history:** the same fit overfits badly (early error 1.5 to 4.4 on every kind). That is not an
+  achievable level. It only shows that unregularised evidence maximisation with about 1,000 parameters on 60 points is useless.

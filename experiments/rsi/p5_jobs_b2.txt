@@ -1,0 +1,25 @@
+# Branch 2 (improves then declines): evaluation-time diagnostics on existing checkpoints
+../p5/diag/p4-bank-0.cap.pt | p5_eval.py p4-bank-0 {P2}/main_p4-bank_0/step_020000.pt {P2}/../p5/diag/p4-bank-0.cap.pt 500 300 cap
+../p5/diag/p4-bank-1.cap.pt | p5_eval.py p4-bank-1 {P2}/main_p4-bank_1/step_020000.pt {P2}/../p5/diag/p4-bank-1.cap.pt 500 300 cap
+../p5/diag/p4-bank-2.cap.pt | p5_eval.py p4-bank-2 {P2}/main_p4-bank_2/step_020000.pt {P2}/../p5/diag/p4-bank-2.cap.pt 500 300 cap
+../p5/diag/S.cap.pt | p5_eval.py p4-bankAI-0 {P2}/diag5k/main_p4-bankAI_0/step_005000.pt {P2}/../p5/diag/S.cap.pt 500 300 cap
+../p5/diag/L.cap.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/L_0/step_005000.pt {P2}/../p5/diag/L.cap.pt 500 300 cap
+../p5/diag/Lc.cap.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/Lc_0/step_005000.pt {P2}/../p5/diag/Lc.cap.pt 500 300 cap
+../p5/diag/p4-bank-0.freeze-adapter.pt | p5_eval.py p4-bank-0 {P2}/main_p4-bank_0/step_020000.pt {P2}/../p5/diag/p4-bank-0.freeze-adapter.pt 500 300 freeze:adapter
+../p5/diag/p4-bank-1.freeze-adapter.pt | p5_eval.py p4-bank-1 {P2}/main_p4-bank_1/step_020000.pt {P2}/../p5/diag/p4-bank-1.freeze-adapter.pt 500 300 freeze:adapter
+../p5/diag/p4-bank-2.freeze-adapter.pt | p5_eval.py p4-bank-2 {P2}/main_p4-bank_2/step_020000.pt {P2}/../p5/diag/p4-bank-2.freeze-adapter.pt 500 300 freeze:adapter
+../p5/diag/S.freeze-adapter.pt | p5_eval.py p4-bankAI-0 {P2}/diag5k/main_p4-bankAI_0/step_005000.pt {P2}/../p5/diag/S.freeze-adapter.pt 500 300 freeze:adapter
+../p5/diag/L.freeze-adapter.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/L_0/step_005000.pt {P2}/../p5/diag/L.freeze-adapter.pt 500 300 freeze:adapter
+../p5/diag/Lc.freeze-adapter.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/Lc_0/step_005000.pt {P2}/../p5/diag/Lc.freeze-adapter.pt 500 300 freeze:adapter
+../p5/diag/p4-bank-0.freeze-prior.pt | p5_eval.py p4-bank-0 {P2}/main_p4-bank_0/step_020000.pt {P2}/../p5/diag/p4-bank-0.freeze-prior.pt 500 300 freeze:prior
+../p5/diag/p4-bank-1.freeze-prior.pt | p5_eval.py p4-bank-1 {P2}/main_p4-bank_1/step_020000.pt {P2}/../p5/diag/p4-bank-1.freeze-prior.pt 500 300 freeze:prior
+../p5/diag/p4-bank-2.freeze-prior.pt | p5_eval.py p4-bank-2 {P2}/main_p4-bank_2/step_020000.pt {P2}/../p5/diag/p4-bank-2.freeze-prior.pt 500 300 freeze:prior
+../p5/diag/S.freeze-prior.pt | p5_eval.py p4-bankAI-0 {P2}/diag5k/main_p4-bankAI_0/step_005000.pt {P2}/../p5/diag/S.freeze-prior.pt 500 300 freeze:prior
+../p5/diag/L.freeze-prior.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/L_0/step_005000.pt {P2}/../p5/diag/L.freeze-prior.pt 500 300 freeze:prior
+../p5/diag/Lc.freeze-prior.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/Lc_0/step_005000.pt {P2}/../p5/diag/Lc.freeze-prior.pt 500 300 freeze:prior
+../p5/diag/p4-bank-0.freeze-alloc.pt | p5_eval.py p4-bank-0 {P2}/main_p4-bank_0/step_020000.pt {P2}/../p5/diag/p4-bank-0.freeze-alloc.pt 500 300 freeze:alloc
+../p5/diag/p4-bank-1.freeze-alloc.pt | p5_eval.py p4-bank-1 {P2}/main_p4-bank_1/step_020000.pt {P2}/../p5/diag/p4-bank-1.freeze-alloc.pt 500 300 freeze:alloc
+../p5/diag/p4-bank-2.freeze-alloc.pt | p5_eval.py p4-bank-2 {P2}/main_p4-bank_2/step_020000.pt {P2}/../p5/diag/p4-bank-2.freeze-alloc.pt 500 300 freeze:alloc
+../p5/diag/S.freeze-alloc.pt | p5_eval.py p4-bankAI-0 {P2}/diag5k/main_p4-bankAI_0/step_005000.pt {P2}/../p5/diag/S.freeze-alloc.pt 500 300 freeze:alloc
+../p5/diag/L.freeze-alloc.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/L_0/step_005000.pt {P2}/../p5/diag/L.freeze-alloc.pt 500 300 freeze:alloc
+../p5/diag/Lc.freeze-alloc.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/Lc_0/step_005000.pt {P2}/../p5/diag/Lc.freeze-alloc.pt 500 300 freeze:alloc

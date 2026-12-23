@@ -1,0 +1,13 @@
+# Diagnostics after Phase 4 review (2026-12-22): bug fixes A (allocation) and I (adapter init), seed 0, 5,000 steps; original bank as matched control
+diag5k/main_p4-bank_0/done.json | p4_train.py p4-bank-0 0 5000 0.003 {P2}/diag5k/main_p4-bank_0
+diag5k/main_p4-bankA_0/done.json | p4_train.py p4-bankA-0 0 5000 0.003 {P2}/diag5k/main_p4-bankA_0
+diag5k/main_p4-bankI_0/done.json | p4_train.py p4-bankI-0 0 5000 0.003 {P2}/diag5k/main_p4-bankI_0
+diag5k/main_p4-bankAI_0/done.json | p4_train.py p4-bankAI-0 0 5000 0.003 {P2}/diag5k/main_p4-bankAI_0
+diag5k/main_p4-om_0/done.json | p4_train.py p4-om-0 0 5000 0.0003 {P2}/diag5k/main_p4-om_0
+diag5k/main_p4-omAI_0/done.json | p4_train.py p4-omAI-0 0 5000 0.0003 {P2}/diag5k/main_p4-omAI_0
+diag5k/main_p4-bank_0/eval.pt | p4_eval.py p4-bank-0 {P2}/diag5k/main_p4-bank_0/step_005000.pt {P2}/diag5k/main_p4-bank_0/eval.pt dev 1000 | after=diag5k/main_p4-bank_0/done.json
+diag5k/main_p4-bankA_0/eval.pt | p4_eval.py p4-bankA-0 {P2}/diag5k/main_p4-bankA_0/step_005000.pt {P2}/diag5k/main_p4-bankA_0/eval.pt dev 1000 | after=diag5k/main_p4-bankA_0/done.json
+diag5k/main_p4-bankI_0/eval.pt | p4_eval.py p4-bankI-0 {P2}/diag5k/main_p4-bankI_0/step_005000.pt {P2}/diag5k/main_p4-bankI_0/eval.pt dev 1000 | after=diag5k/main_p4-bankI_0/done.json
+diag5k/main_p4-bankAI_0/eval.pt | p4_eval.py p4-bankAI-0 {P2}/diag5k/main_p4-bankAI_0/step_005000.pt {P2}/diag5k/main_p4-bankAI_0/eval.pt dev 1000 | after=diag5k/main_p4-bankAI_0/done.json
+diag5k/main_p4-om_0/eval.pt | p4_eval.py p4-om-0 {P2}/diag5k/main_p4-om_0/step_005000.pt {P2}/diag5k/main_p4-om_0/eval.pt dev 1000 | after=diag5k/main_p4-om_0/done.json
+diag5k/main_p4-omAI_0/eval.pt | p4_eval.py p4-omAI-0 {P2}/diag5k/main_p4-omAI_0/step_005000.pt {P2}/diag5k/main_p4-omAI_0/eval.pt dev 1000 | after=diag5k/main_p4-omAI_0/done.json

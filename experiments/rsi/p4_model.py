@@ -16,6 +16,12 @@ Modes:
             allocation threshold. At initialisation it equals om.
   bank1     bank with M = 1.          bankfix   bank whose adapters are never written (features fixed).
 Arch names: p4-MODE-SEED (seed selects the frozen backbone).
+Diagnostic fixes (after Phase 4; the plain modes above are unchanged): a suffix A and/or I on om, bank, bank1, bankfix, e.g. bankAI.
+  A  allocation: a slot is replaced only when the soft allocation exceeds 0.5 (straight-through gradient); before, the oldest slot was
+     replaced at every task end because sigmoid(.) > 0 always.
+  I  adapter initialisation: the fresh path's adapter is (A = 0, B = Bf), Bf random and meta-learned, so the backbone's output is
+     unchanged but dL/dA is not zero; slots start lifetimes at (A = 0, B0 random); a new slot starts from the fresh path's adapter,
+     the point where its gradient was taken. Before, the fresh path had A = B = 0 (both gradients zero).
 """
 import math
 import os
@@ -44,7 +50,11 @@ def load_backbone(bb, seed):
 class Multi(nn.Module):
     def __init__(self, mode, seed=None):
         super().__init__()
-        self.mode = mode
+        base = next(b for b in ("bankfix", "bank1", "bank", "om", "mos") if mode.startswith(b))
+        rest = mode[len(base):]
+        assert set(rest) <= {"A", "I"} and (not rest or base != "mos"), mode
+        self.mode, self.fix_alloc, self.fix_init = base, "A" in rest, "I" in rest
+        mode = base
         self.M = 1 if mode == "bank1" else 4
         self.bb = Backbone()
         s = load_backbone(self.bb, seed) if seed is not None else None
@@ -57,6 +67,10 @@ class Multi(nn.Module):
         # slot initial values: meta-learned (MoS keeps them; om/bank start every lifetime from them)
         self.A0 = nn.Parameter(0.01 * torch.randn(M, HID, R))
         self.B0 = nn.Parameter(0.01 * torch.randn(M, D, R))
+        if self.fix_init:  # one factor zero, the other random: output unchanged, gradient not zero
+            self.A0 = nn.Parameter(torch.zeros(M, HID, R))
+            self.B0 = nn.Parameter(0.5 * torch.randn(M, D, R))
+            self.Bf = nn.Parameter(0.5 * torch.randn(D, R))
         self.mu0 = nn.Parameter(torch.zeros(M, Fd))
         self.Lj = nn.Parameter((s["L0"].clone() if s else torch.eye(Fd) * 0.5).expand(M, Fd, Fd).clone())
         # mixing prior: stickiness and CRP concentration (om, bank) or fixed logits (mos)
@@ -138,14 +152,21 @@ class Multi(nn.Module):
         if self.mode.startswith("bank"):
             a_thr = self.alloc_net(self.ctx(st["n"].min(1).values, r[:, 0], st["N"])[:, None])[:, 0, 0]
         alloc = torch.sigmoid(12 * (r[:, 0] - 0.5) + a_thr)       # soft "new cluster"
-        new_slot = F.one_hot(st["age"].argmax(1), M).float() * alloc[:, None]
+        oldest = F.one_hot(st["age"].argmax(1), M).float()
+        if self.fix_alloc:  # replace only on a clear "new cluster"; straight-through so the threshold still learns
+            h = (alloc > 0.5).float()
+            new_slot = oldest * (h + alloc - alloc.detach())[:, None]
+            hard = oldest * h[:, None] > 0.5
+        else:
+            new_slot = oldest * alloc[:, None]
+            hard = new_slot > 0
         rs = r[:, 1:] * (1 - new_slot) + new_slot                  # weight of this task in each slot's update
         keep = 1 - new_slot                                         # a newly allocated slot forgets its old content
         n_eff = st["n"] * keep + 1e-3
-        vs = torch.where(new_slot[..., None] > 0, v[:, :1].expand(-1, M, -1), v[:, 1:])
-        Ps = torch.where(new_slot[..., None, None] > 0, Pend[:, :1].expand(-1, M, -1, -1), Pend[:, 1:])
-        mu0 = torch.where(new_slot[..., None] > 0, torch.zeros_like(st["mu"]), st["mu"])
-        Sig0 = torch.where(new_slot[..., None, None] > 0, self.P(self.L0).expand_as(st["Sig"]), st["Sig"])
+        vs = torch.where(hard[..., None], v[:, :1].expand(-1, M, -1), v[:, 1:])
+        Ps = torch.where(hard[..., None, None], Pend[:, :1].expand(-1, M, -1, -1), Pend[:, 1:])
+        mu0 = torch.where(hard[..., None], torch.zeros_like(st["mu"]), st["mu"])
+        Sig0 = torch.where(hard[..., None, None], self.P(self.L0).expand_as(st["Sig"]), st["Sig"])
         eta = rs / (n_eff + rs)                                    # 1/n rates (om)
         eta_m = eta
         d = vs - mu0
@@ -163,10 +184,11 @@ class Multi(nn.Module):
         A, B = st["A"], st["B"]
         if self.mode in ("om", "bank", "bank1"):
             gA, gB = self.adapter_grad(st)
-            gA = torch.where(new_slot[..., None, None] > 0, gA[:, :1].expand_as(gA[:, 1:]), gA[:, 1:])
-            gB = torch.where(new_slot[..., None, None] > 0, gB[:, :1].expand_as(gB[:, 1:]), gB[:, 1:])
-            A0 = torch.where(new_slot[..., None, None] > 0, self.A0.expand_as(A), A)
-            B0 = torch.where(new_slot[..., None, None] > 0, self.B0.expand_as(B), B)
+            gA = torch.where(hard[..., None, None], gA[:, :1].expand_as(gA[:, 1:]), gA[:, 1:])
+            gB = torch.where(hard[..., None, None], gB[:, :1].expand_as(gB[:, 1:]), gB[:, 1:])
+            a_new, b_new = (st["Ab"][:, :1], st["Bb"][:, :1]) if self.fix_init else (self.A0[None], self.B0[None])
+            A0 = torch.where(hard[..., None, None], a_new.expand_as(A), A)
+            B0 = torch.where(hard[..., None, None], b_new.expand_as(B), B)
             step = self.feat_lr.exp() * rs
             dA, dB = -step[..., None, None] * gA, -step[..., None, None] * gB
             if self.mode.startswith("bank"):
@@ -204,7 +226,8 @@ class Multi(nn.Module):
         """Per-task state for every path from the lifetime state."""
         Bt = len(mark)
         A = torch.cat([torch.zeros(Bt, 1, HID, R), life["A"]], 1)
-        Bm = torch.cat([torch.zeros(Bt, 1, D, R), life["B"]], 1)
+        bf = self.Bf.expand(Bt, 1, D, R) if self.fix_init else torch.zeros(Bt, 1, D, R)
+        Bm = torch.cat([bf, life["B"]], 1)
         mu = torch.cat([torch.zeros(Bt, 1, FEAT), life["mu"]], 1)
         Pj = torch.cat([self.P(self.L0).expand(Bt, 1, FEAT, FEAT), life["Sig"]], 1)
         if self.mode == "mos":  # fixed library

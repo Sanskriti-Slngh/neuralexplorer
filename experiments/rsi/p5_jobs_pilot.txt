@@ -1,0 +1,4 @@
+# Phase 5 horizon pilot (approved 2026-12-23): bankAI seed 0, 5,000 steps, lr 0.003 (as the matched short-stream run diag5k/main_p4-bankAI_0)
+# L: 480-example streams, same per-task family hazard; Lc: 480-example streams, new family forced every 60 examples (family runs matched to S)
+../p5/pilot/L_0/done.json | p5_train.py p4-bankAI-0 0 5000 0.003 480 none {P2}/../p5/pilot/L_0
+../p5/pilot/Lc_0/done.json | p5_train.py p4-bankAI-0 0 5000 0.003 480 60 {P2}/../p5/pilot/Lc_0

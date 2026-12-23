@@ -1,0 +1,45 @@
+# Phase 5 Part 1 (approved 2026-12-23): long-horizon diagnostic on existing checkpoints; no training. Outputs in results/rsi/p5
+../p5/eval/p4-bank-0.pt | p5_eval.py p4-bank-0 {P2}/main_p4-bank_0/step_020000.pt {P2}/../p5/eval/p4-bank-0.pt 500 300
+../p5/eval/p4-bankfix-0.pt | p5_eval.py p4-bankfix-0 {P2}/main_p4-bankfix_0/step_020000.pt {P2}/../p5/eval/p4-bankfix-0.pt 500 300
+../p5/eval/p4-om-0.pt | p5_eval.py p4-om-0 {P2}/main_p4-om_0/step_020000.pt {P2}/../p5/eval/p4-om-0.pt 500 300
+../p5/eval/tf-0.pt | p5_eval.py tf {P2}/main_tf_0/step_020000.pt {P2}/../p5/eval/tf-0.pt 500 300
+../p5/eval/p4-bank-1.pt | p5_eval.py p4-bank-1 {P2}/main_p4-bank_1/step_020000.pt {P2}/../p5/eval/p4-bank-1.pt 500 300
+../p5/eval/p4-bankfix-1.pt | p5_eval.py p4-bankfix-1 {P2}/main_p4-bankfix_1/step_020000.pt {P2}/../p5/eval/p4-bankfix-1.pt 500 300
+../p5/eval/p4-om-1.pt | p5_eval.py p4-om-1 {P2}/main_p4-om_1/step_020000.pt {P2}/../p5/eval/p4-om-1.pt 500 300
+../p5/eval/tf-1.pt | p5_eval.py tf {P2}/main_tf_1/step_020000.pt {P2}/../p5/eval/tf-1.pt 500 300
+../p5/eval/p4-bank-2.pt | p5_eval.py p4-bank-2 {P2}/main_p4-bank_2/step_020000.pt {P2}/../p5/eval/p4-bank-2.pt 500 300
+../p5/eval/p4-bankfix-2.pt | p5_eval.py p4-bankfix-2 {P2}/main_p4-bankfix_2/step_020000.pt {P2}/../p5/eval/p4-bankfix-2.pt 500 300
+../p5/eval/p4-om-2.pt | p5_eval.py p4-om-2 {P2}/main_p4-om_2/step_020000.pt {P2}/../p5/eval/p4-om-2.pt 500 300
+../p5/eval/tf-2.pt | p5_eval.py tf {P2}/main_tf_2/step_020000.pt {P2}/../p5/eval/tf-2.pt 500 300
+../p5/eval/p4-bankAI-0_5k.pt | p5_eval.py p4-bankAI-0 {P2}/diag5k/main_p4-bankAI_0/step_005000.pt {P2}/../p5/eval/p4-bankAI-0_5k.pt 500 300
+../p5/eval/p4-omAI-0_5k.pt | p5_eval.py p4-omAI-0 {P2}/diag5k/main_p4-omAI_0/step_005000.pt {P2}/../p5/eval/p4-omAI-0_5k.pt 500 300
+../p5/bayes/relu_0.pt | p5_bayes.py relu {P2}/../p5/bayes/relu_0.pt 100 1024 4 0
+../p5/bayes/relu_100.pt | p5_bayes.py relu {P2}/../p5/bayes/relu_100.pt 100 1024 4 100
+../p5/bayes/sine_0.pt | p5_bayes.py sine {P2}/../p5/bayes/sine_0.pt 100 1024 4 0
+../p5/bayes/sine_100.pt | p5_bayes.py sine {P2}/../p5/bayes/sine_100.pt 100 1024 4 100
+../p5/bayes/relu-wide_0.pt | p5_bayes.py relu-wide {P2}/../p5/bayes/relu-wide_0.pt 100 1024 4 0
+../p5/bayes/relu-wide_100.pt | p5_bayes.py relu-wide {P2}/../p5/bayes/relu-wide_100.pt 100 1024 4 100
+../p5/bayes/sine-two_0.pt | p5_bayes.py sine-two {P2}/../p5/bayes/sine-two_0.pt 100 1024 4 0
+../p5/bayes/sine-two_100.pt | p5_bayes.py sine-two {P2}/../p5/bayes/sine-two_100.pt 100 1024 4 100
+../p5/bayes/tree_0.pt | p5_bayes.py tree {P2}/../p5/bayes/tree_0.pt 100 1024 4 0
+../p5/bayes/tree_100.pt | p5_bayes.py tree {P2}/../p5/bayes/tree_100.pt 100 1024 4 100
+../p5/warm/relu_0.pt | p5_warm.py 0 relu {P2}/../p5/warm/relu_0.pt 200
+../p5/warm/sine_0.pt | p5_warm.py 0 sine {P2}/../p5/warm/sine_0.pt 200
+../p5/warm/relu-wide_0.pt | p5_warm.py 0 relu-wide {P2}/../p5/warm/relu-wide_0.pt 200
+../p5/warm/sine-two_0.pt | p5_warm.py 0 sine-two {P2}/../p5/warm/sine-two_0.pt 200
+../p5/warm/relu_1.pt | p5_warm.py 1 relu {P2}/../p5/warm/relu_1.pt 200
+../p5/warm/sine_1.pt | p5_warm.py 1 sine {P2}/../p5/warm/sine_1.pt 200
+../p5/warm/relu-wide_1.pt | p5_warm.py 1 relu-wide {P2}/../p5/warm/relu-wide_1.pt 200
+../p5/warm/sine-two_1.pt | p5_warm.py 1 sine-two {P2}/../p5/warm/sine-two_1.pt 200
+../p5/warm/relu_2.pt | p5_warm.py 2 relu {P2}/../p5/warm/relu_2.pt 200
+../p5/warm/sine_2.pt | p5_warm.py 2 sine {P2}/../p5/warm/sine_2.pt 200
+../p5/warm/relu-wide_2.pt | p5_warm.py 2 relu-wide {P2}/../p5/warm/relu-wide_2.pt 200
+../p5/warm/sine-two_2.pt | p5_warm.py 2 sine-two {P2}/../p5/warm/sine-two_2.pt 200
+../p5/bayes/conv_relu.pt | p5_bayes.py relu {P2}/../p5/bayes/conv_relu.pt 20 4096 8 0
+../p5/bayes/conv_sine.pt | p5_bayes.py sine {P2}/../p5/bayes/conv_sine.pt 20 4096 8 0
+../p5/bayes/conv_relu-wide.pt | p5_bayes.py relu-wide {P2}/../p5/bayes/conv_relu-wide.pt 20 4096 8 0
+../p5/bayes/conv_sine-two.pt | p5_bayes.py sine-two {P2}/../p5/bayes/conv_sine-two.pt 20 4096 8 0
+../p5/bayes/conv_tree.pt | p5_bayes.py tree {P2}/../p5/bayes/conv_tree.pt 20 4096 8 0
+# pilot evaluations (after the pilot trainings)
+../p5/eval/pilot-L-0.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/L_0/step_005000.pt {P2}/../p5/eval/pilot-L-0.pt 500 300 | after=../p5/pilot/L_0/done.json
+../p5/eval/pilot-Lc-0.pt | p5_eval.py p4-bankAI-0 {P2}/../p5/pilot/Lc_0/step_005000.pt {P2}/../p5/eval/pilot-Lc-0.pt 500 300 | after=../p5/pilot/Lc_0/done.json

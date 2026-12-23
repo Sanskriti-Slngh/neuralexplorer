@@ -1,0 +1,9 @@
+# after the diagnostic trainings: capacity / limited-experience fits (seed 0) and write measurements
+diag5k/cap_relu_5.txt | diag/p4_diag_capacity2.py 0 relu 5 {P2}/diag5k/cap_relu_5.txt
+diag5k/cap_relu_10.txt | diag/p4_diag_capacity2.py 0 relu 10 {P2}/diag5k/cap_relu_10.txt
+diag5k/cap_sine_5.txt | diag/p4_diag_capacity2.py 0 sine 5 {P2}/diag5k/cap_sine_5.txt
+diag5k/cap_sine_10.txt | diag/p4_diag_capacity2.py 0 sine 10 {P2}/diag5k/cap_sine_10.txt
+diag5k/cap_relu-wide_5.txt | diag/p4_diag_capacity2.py 0 relu-wide 5 {P2}/diag5k/cap_relu-wide_5.txt
+diag5k/cap_relu-wide_10.txt | diag/p4_diag_capacity2.py 0 relu-wide 10 {P2}/diag5k/cap_relu-wide_10.txt
+diag5k/cap_sine-two_5.txt | diag/p4_diag_capacity2.py 0 sine-two 5 {P2}/diag5k/cap_sine-two_5.txt
+diag5k/cap_sine-two_10.txt | diag/p4_diag_capacity2.py 0 sine-two 10 {P2}/diag5k/cap_sine-two_10.txt
