@@ -1,0 +1,148 @@
+# Phase 5: response to the independent review (2026-12-23)
+
+**Scope.**
+
+- No earlier experiment, result file or decision criterion has been changed. Earlier documents get dated addenda only.
+- The controls approved earlier (`research/rsi_phase5_controls_plan.md`) keep running unchanged and under their own fixed rules.
+- Nothing has been retrained.
+
+**Code and outputs.**
+
+- Code: `experiments/rsi/test_p5_review.py`, `p5_cross.py`, `p5_cross_report.py`.
+- Outputs: `results/rsi/p5/review/*.txt`, `results/rsi/p5/cross/*.pt`, `results/rsi/p5/cross_report.txt`.
+
+## 1. Family marker at task boundaries: confirmed bug, small measured impact
+
+**The bug.** In `p4_model.py`, `Multi.forward` handles each position's 2 queries:
+
+- query 0 belongs to the current (old) task;
+- at a boundary, query 1 belongs to the next task.
+
+The next task's zero-shot prediction was begun with `q[:, 0, MARK]`, the **old** task's "new family" marker, instead of query 1's own marker.
+
+**Unit test** (`test_p5_review.py marker`, on the trained S checkpoint with an announced 3-task toy stream):
+
+- under the original code, the new task's own marker has exactly zero effect, while the old task's marker moves the prediction by 5.3e-3;
+- under the fix the reverse holds;
+- no other prediction changes (difference 0.0).
+
+**Fix.** Opt-in, `Multi.fix_qmark = True`. The default is the original behaviour, so every earlier run is reproducible: the regression against the stored Phase 4 evaluations is 0.0 for the bank and the online mixture.
+
+**Which models and paths:**
+
+- Affected: `p4_model.Multi`, which covers the bank, the fixed-feature bank, the online mixture and the library model. Only in training; only the boundary-weighted next-task query; only in announced streams, where the marker can be nonzero.
+- Not affected:
+  - the Phase 3 model, which reads each query's own marker;
+  - every evaluation, whose queries all carry the probe task's own marker;
+  - the first demo of each task, which begins the task state from the demo's own, correct marker.
+
+**Share of the training loss on affected queries** (measured on fresh training batches):
+
+| Stream distribution | Boundary queries (% of loss weight) | Affected queries (% of loss weight) | Affected share of boundary queries | Wrong "new family" signal sent on |
+|---|---|---|---|---|
+| Phase 4, 60 examples (S and all Phase 4 runs) | 12.3% | 1.96% | 15.9% | 67% continuations, 33% true new families |
+| L, 480 examples | 12.1% | 1.50% | 12.4% | about half and half |
+| Lc, 480 examples | 12.3% | 2.68% | 21.7% | about half and half |
+
+**Effect on trained models.** Each checkpoint was evaluated on training-distribution streams with the original and the corrected marker; the weights are as trained, with the original code.
+
+- Banks (20k and 5k, every arm): training loss changes by at most ±0.00002, and the affected-query loss by at most 0.001.
+- Online mixture: the loss *rises* by up to 0.0006 with the correct marker (affected-query MSE 0.98 to 1.01).
+
+So the trained models essentially ignore this marker at the zero-shot query. The online mixture has partly fit to the wrong one.
+
+**Estimated impact on the reported results:**
+
+- **Evaluation metrics** (early or settled error after 1 or more probe examples, both switch conditions, lifetime): there is no direct impact, because the evaluation code path is not affected.
+- **Indirect impact through training:** the models were trained with a noisy announcement signal on about 2% of the loss weight. They might have learned a stronger zero-shot use of announcements without the bug, so announced zero-shot (n = 0) results are a lower bound on what the architecture can do.
+- **Bound:** if a corrected model removed the whole affected-query excess (about 0.96 MSE) down to the fresh zero-shot level (about 0.7), the training loss would fall by at most about 2% × 0.26 ≈ 0.005. The early-error comparisons between arms (0.03–0.06) are much larger than this. Lc carries more affected queries than L (2.7% against 1.5%), a small extra confound for L against Lc.
+- **Decision:** no retraining for now. Correcting this requires new training runs, and that is your decision.
+
+## 2. Chunked execution: validated
+
+`test_p5_review.py chunk` used the L checkpoint, 4 streams of 480 examples, and chunks of 60.
+
+- **Without detachment, against unchunked:** predictions differ by at most 0.0 and loss by 0.0. Gradients differ by at most 1.9e-9 absolute, with a worst relative difference per parameter tensor of 3.0e-7 (float summation order).
+- **With detachment (the Ltrunc objective):** predictions and loss are identical. Gradients differ, by up to 2.4× relative.
+
+So the truncated-gradient arm differs from L **only** in its gradients, which is what the control requires.
+
+## 3. L against Lc beyond run length
+
+`test_p5_review.py streams` used 4,000 streams per arm, from `batch_long`'s own layout code.
+
+| | S (60) | L (480) | Lc (480, 60-example segments) |
+|---|---|---|---|
+| Tasks per stream | 8.5 | 66.8 | 66.6 |
+| Lifetime position: P(N ≥ 12), P(N ≥ 50) | 0.009, 0 | 0.835, 0.267 | 0.835, 0.264 |
+| Short-task share (marginal) | 0.554 | 0.558 | 0.553 |
+| Families per stream | 2.2 | 12.0 | 17.8 |
+| Hazard | per stream | per stream (persistent) | redrawn every 60 examples |
+| New-family rate per 60-example window: within-stream SD; lag-1 correlation | n/a | 0.124; 0.37 | 0.145; 0.01 |
+| Short-task share per window: within-stream SD; lag-1 correlation | n/a | 0.134; 0.80 | 0.316; 0.00 |
+| Forced family start at every 60-example boundary | n/a | no | yes |
+| Training tasks at depth k in their family: P(k ≥ 4), P(k ≥ 12), P(k ≥ 25), P(k ≥ 50) | 0.39, 0.0025, 0, 0 | 0.57, 0.21, 0.065, 0.006 | 0.39, 0.0019, 0, 0 |
+| Affected marker queries (section 1) | 2.0% | 1.5% | 2.7% |
+
+**Same in L and Lc:** lifetime length, observation budget, task-length marginals, kinds, ids and announcement rate.
+
+**Different:**
+
+1. family-run length, and with it training exposure at within-family depth k ≥ 12. L trains there on 21% of tasks, Lc on 0.2%. The evaluation runs at n = 25–100.
+2. hazard persistence;
+3. persistence of the task-length mix (Lc's short share jumps between segments);
+4. forced switches every 60 examples;
+5. the marker-bug share.
+
+**Correction to the earlier wording.** The pilot write-up (`rsi_phase5_findings.md`, section 3) said the benefit comes "from uninterrupted runs of one family, not from a longer lifetime". The second half stands: Lc has L's lifetime and gains nothing. The first half is not isolated: L and Lc differ in items 1–5, not only run length. The most direct candidate is item 1, train/test matching of within-family depth, but the pilot cannot separate it from items 2–4.
+
+## 4. Paired cross-family lifetime evaluation (`p5_cross.py`, `results/rsi/p5/cross_report.txt`)
+
+**Design.** For each stream, one target family (relu, sine, relu-wide, sine-two or tree), 12 target tasks and one probe are drawn once.
+
+- The fresh learner (P = 0) and the experienced learners (P = 12, 48) read **identical** target tasks and are probed on **identical** observations.
+- The only difference is P earlier tasks from families of kinds unrelated to the target, in runs of 4 tasks per family; the target's base kind is excluded.
+- The prefix is drawn once; condition P uses its last P tasks.
+- 300 streams. Announced and unannounced.
+- The measure is the paired difference in early error, experienced minus fresh, averaged over the 5 kinds, with a bootstrap interval.
+
+The existing `life:` evaluation did not meet this standard: it reseeds by P, so its fresh and experienced learners saw different target families and data, and its prefix could include the target's kind. It is kept as it was but superseded for this question.
+
+**Results** (unannounced; announced is similar, with roughly half the zero-shot harm). Values are P48 − P0 early error, mean over 5 kinds; every interval excludes 0 unless marked.
+
+| Model | n_t = 0 (zero shot) | after 4 target tasks | after 12 target tasks |
+|---|---|---|---|
+| Phase 4 bank, 20k, seeds 0–2 | +0.13 / +0.13 / +0.13 | +0.06 / +0.05 / +0.05 | +0.04 / +0.03 / +0.04 |
+| Phase 4 fixed-feature bank, seeds 0–2 | +0.26 / +0.12 / +0.12 | +0.11 / +0.04 / +0.05 | +0.09 / +0.03 / +0.04 |
+| Phase 4 online mixture, seeds 0–2 | +0.06 / +0.10 / +0.06 | +0.04 / +0.08 / +0.04 | +0.05 / +0.08 / +0.05 |
+| S, 5k | +0.24 | +0.09 | +0.07 |
+| omS, 5k | +0.18 | +0.05 | +0.06 |
+| L, 5k | +0.30 | +0.03 | +0.014 |
+| Lc, 5k | +0.26 | +0.017 | −0.005 (interval includes 0) |
+| Llate, 5k | +0.30 | +0.012 | −0.005 (interval includes 0) |
+
+**What this establishes.**
+
+- **No model shows positive cross-family adaptation.** Unrelated prior experience never makes a learner better on a new family than a fresh learner on the same data, in any model, seed or condition.
+- **It costs every model at zero shot, by 0.06–0.30.**
+- **Short-stream models keep paying after 12 target tasks.** The cost persists at +0.03 to +0.09 for all Phase 4 models and the 5k short-stream arms.
+- **The 480-example arms recover from it.** L, Lc and Llate shrink the persistent harm to about +0.01 (L) or about 0 (Lc, Llate) after 12 target tasks. Lc does this as well as L.
+
+So long-stream training reduces **negative** transfer. It does not create positive transfer. Unlike within-family adaptation (claim A), this recovery does not need long same-family runs.
+
+**Not established.**
+
+- Whether any architecture could use unrelated experience. The training distribution may simply offer nothing shareable between these kinds; no reference learner was run for this test.
+- The zero-shot harm of the 480-example arms is as large as S's or larger (+0.30 against +0.24).
+
+## 5. Separating the claims
+
+From here on, every claim is reported under one of these headings, each with its own evidence and status. No heading may borrow evidence from another.
+
+| Claim | Contrast that tests it | Status |
+|---|---|---|
+| A. Long-run training improves **within-family** adaptation at n = 25–100 | L against S and Lc (5k, seed 0) | observed, single seed; cause not isolated (section 3) |
+| B. The **learned editor** matters (rate, direction, gradient and allocation nets against fixed 1/n rules) | L against omL, both at 480; omS against S | pending (controls) |
+| C. **Writable representations** matter (adapter writes against frozen features) | L against fixL, both at 480; drift interventions | pending (controls, drift rule 4) |
+| D. **Long-range credit assignment** matters | L against Ltrunc (identical forward pass, section 2) | pending (controls, rule 3) |
+| E. **Cross-family adaptation**: unrelated prior experience helps or hurts on a new family | paired P48 − P0, section 4 | **no positive transfer in any model**; 480-example training (L, Lc, Llate alike) reduces lasting harm; 5k arms single seed |

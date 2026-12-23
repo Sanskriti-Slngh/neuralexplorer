@@ -1,0 +1,19 @@
+# Paired cross-family lifetime evaluation (review item 4), 300 streams
+../p5/cross/p4-bank-0.pt | p5_cross.py p4-bank-0 {P2}/main_p4-bank_0/step_020000.pt {P2}/../p5/cross/p4-bank-0.pt 300
+../p5/cross/p4-bankfix-0.pt | p5_cross.py p4-bankfix-0 {P2}/main_p4-bankfix_0/step_020000.pt {P2}/../p5/cross/p4-bankfix-0.pt 300
+../p5/cross/p4-om-0.pt | p5_cross.py p4-om-0 {P2}/main_p4-om_0/step_020000.pt {P2}/../p5/cross/p4-om-0.pt 300
+../p5/cross/p4-bank-1.pt | p5_cross.py p4-bank-1 {P2}/main_p4-bank_1/step_020000.pt {P2}/../p5/cross/p4-bank-1.pt 300
+../p5/cross/p4-bankfix-1.pt | p5_cross.py p4-bankfix-1 {P2}/main_p4-bankfix_1/step_020000.pt {P2}/../p5/cross/p4-bankfix-1.pt 300
+../p5/cross/p4-om-1.pt | p5_cross.py p4-om-1 {P2}/main_p4-om_1/step_020000.pt {P2}/../p5/cross/p4-om-1.pt 300
+../p5/cross/p4-bank-2.pt | p5_cross.py p4-bank-2 {P2}/main_p4-bank_2/step_020000.pt {P2}/../p5/cross/p4-bank-2.pt 300
+../p5/cross/p4-bankfix-2.pt | p5_cross.py p4-bankfix-2 {P2}/main_p4-bankfix_2/step_020000.pt {P2}/../p5/cross/p4-bankfix-2.pt 300
+../p5/cross/p4-om-2.pt | p5_cross.py p4-om-2 {P2}/main_p4-om_2/step_020000.pt {P2}/../p5/cross/p4-om-2.pt 300
+../p5/cross/S.pt | p5_cross.py p4-bankAI-0 {P2}/diag5k/main_p4-bankAI_0/step_005000.pt {P2}/../p5/cross/S.pt 300
+../p5/cross/omS.pt | p5_cross.py p4-omAI-0 {P2}/diag5k/main_p4-omAI_0/step_005000.pt {P2}/../p5/cross/omS.pt 300
+../p5/cross/L.pt | p5_cross.py p4-bankAI-0 {P2}/../p5/pilot/L_0/step_005000.pt {P2}/../p5/cross/L.pt 300
+../p5/cross/Lc.pt | p5_cross.py p4-bankAI-0 {P2}/../p5/pilot/Lc_0/step_005000.pt {P2}/../p5/cross/Lc.pt 300
+../p5/cross/Llate.pt | p5_cross.py p4-bankAI-0 {P2}/../p5/pilot/Llate_0/step_005000.pt {P2}/../p5/cross/Llate.pt 300
+../p5/cross/Ltrunc.pt | p5_cross.py p4-bankAI-0 {P2}/../p5/pilot/Ltrunc_0/step_005000.pt {P2}/../p5/cross/Ltrunc.pt 300 | after=../p5/pilot/Ltrunc_0/done.json
+../p5/cross/omL.pt | p5_cross.py p4-omAI-0 {P2}/../p5/pilot/omL_0/step_005000.pt {P2}/../p5/cross/omL.pt 300 | after=../p5/pilot/omL_0/done.json
+../p5/cross/fixL.pt | p5_cross.py p4-bankfixAI-0 {P2}/../p5/pilot/fixL_0/step_005000.pt {P2}/../p5/cross/fixL.pt 300 | after=../p5/pilot/fixL_0/done.json
+../p5/cross/fixS.pt | p5_cross.py p4-bankfixAI-0 {P2}/../p5/pilot/fixS_0/step_005000.pt {P2}/../p5/cross/fixS.pt 300 | after=../p5/pilot/fixS_0/done.json

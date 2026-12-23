@@ -160,3 +160,10 @@ The follow-up is pre-registered in `research/rsi_phase5_controls_plan.md`:
 - a truncated-gradient arm;
 - a causal test of drift;
 - conditional replication.
+
+## Addendum 2 (2026-12-23, independent review)
+
+See `research/rsi_phase5_review.md`.
+
+- **A training-only bug was confirmed** in `p4_model.Multi`: at a task boundary, the next task's zero-shot query was begun with the old task's family marker. It affects about 2% of the training loss weight; trained models are insensitive to it (≤ 0.00002 loss for banks); evaluation is unaffected. The results above stand as measured, with that caveat.
+- **Correction to section 3, point 1:** "the benefit comes from uninterrupted runs of one family" is not isolated. L and Lc also differ in hazard persistence, task-length persistence, forced switches and within-family training depth. Only "not from a longer lifetime" is supported.

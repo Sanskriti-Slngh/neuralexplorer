@@ -48,6 +48,12 @@ def load_backbone(bb, seed):
 
 
 class Multi(nn.Module):
+    # Bug found in review (2026-12-23): at a task boundary the next task's zero-shot prediction was begun with query 0's
+    # family marker q[:, 0, MARK], which is the CURRENT (old) task's marker, not the new task's (query 1). Evaluation is not
+    # affected (its queries carry the probe task's own marker); training's boundary-weighted query is. Default False keeps
+    # every earlier run reproducible; set True (class or instance) for the corrected behaviour. See test_p5_review.py.
+    fix_qmark = False
+
     def __init__(self, mode, seed=None):
         super().__init__()
         base = next(b for b in ("bankfix", "bank1", "bank", "om", "mos") if mode.startswith(b))
@@ -256,7 +262,12 @@ class Multi(nn.Module):
             same = ((q[..., ID0:ID0 + IDS] * st["cur"][:, None]).sum(-1) > 0.5) & (st["on"][:, None] > 0)
             pc = self.predict(st, q[..., X], st["ell"])
             life = self.close(st)  # one end-of-task write per position, shared by the queries and the next example
-            mk, us = q[:, 0, MARK], q[:, 0, USE]
+            if self.fix_qmark:  # marker of the first query that belongs to a new task (see fix_qmark)
+                j = (~same).float().argmax(1)
+                ar = torch.arange(Bt)
+                mk, us = q[ar, j, MARK], q[ar, j, USE]
+            else:  # original behaviour, used by every run up to 2026-12-23: query 0's marker (the current task's)
+                mk, us = q[:, 0, MARK], q[:, 0, USE]
             nb = self.begin(dict(st, **life), mk, us)
             pn = self.predict(nb, q[..., X], nb["ell"])
             preds.append(torch.where(same, pc, pn))
