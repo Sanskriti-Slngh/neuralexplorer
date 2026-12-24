@@ -2,37 +2,75 @@ PHASE 6 PILOT (seed 0, single seed: exploratory). Rules: research/rsi_phase6_pla
 Primary cell: announced, n_t = 0, early error (n = 1-3) / D. Negative transfer differences = experience helps.
 
 == early error by condition (primary cell), 4-class mean, and per class
-   L6     missing
-   fixL6  missing
-   omL6   missing
+   L6     P0 0.762 same12 0.940 same48 0.898 diff48 0.953 | per class same48-P0: quad +0.049 bump +0.158 abs +0.351 sine-two -0.015
+   fixL6  P0 0.751 same12 0.946 same48 0.891 diff48 0.949 | per class same48-P0: quad +0.080 bump +0.129 abs +0.365 sine-two -0.015
+   omL6   P0 0.780 same12 0.896 same48 0.832 diff48 0.858 | per class same48-P0: quad +0.060 bump -0.005 abs +0.192 sine-two -0.039
    L5     P0 0.799 same12 0.943 same48 0.861 diff48 0.893 | per class same48-P0: quad +0.084 bump +0.004 abs +0.226 sine-two -0.067
    refs   fresh GP 0.739 | oracle GP 0.605 | AGOP same48 0.689 diff48 0.721 | per class quad 1.094/1.045/1.101 bump 0.565/0.358/0.481 abs 0.799/0.687/0.742 sine-two 0.498/0.330/0.434
 
 == S1 positive transfer: same48 - P0 <= -0.02 with upper < 0 on >= 3 of 4 held-out classes
-   L5     fail (1/4) | 4-class +0.062 [+0.037, +0.093] | quad +0.084 [+0.039, +0.130] | bump +0.004 [-0.033, +0.049] | abs +0.226 [+0.142, +0.339] | sine-two -0.067 [-0.087, -0.046] *
+   L6     fail (0/4) | 4-class +0.136 [+0.095, +0.181] | quad +0.049 [-0.045, +0.142] | bump +0.158 [+0.096, +0.234] | abs +0.351 [+0.230, +0.495] | sine-two -0.015 [-0.046, +0.019]
+   fixL6  fail (0/4) | 4-class +0.140 [+0.098, +0.191] | quad +0.080 [-0.020, +0.183] | bump +0.129 [+0.082, +0.186] | abs +0.365 [+0.243, +0.521] | sine-two -0.015 [-0.048, +0.016]
+   omL6   fail (1/4) | 4-class +0.052 [+0.030, +0.078] | quad +0.060 [+0.017, +0.101] | bump -0.005 [-0.025, +0.018] | abs +0.192 [+0.119, +0.285] | sine-two -0.039 [-0.061, -0.018] *
+   L5     fail (1/4) | 4-class +0.062 [+0.036, +0.093] | quad +0.084 [+0.045, +0.126] | bump +0.004 [-0.035, +0.051] | abs +0.226 [+0.140, +0.344] | sine-two -0.067 [-0.089, -0.046] *
 
 == S2 world inference (only for S1 passes): diff48 - same48 >= 0.5 (P0 - same48), lower bound of diff48 - same48 > 0
-   L5     diff48 - same48 +0.031 [-0.001, +0.060] vs 0.5 x gain -0.031 -> fail (not assessed: S1 failed; shown for information)
+   L6     diff48 - same48 +0.055 [+0.010, +0.095] vs 0.5 x gain -0.068 -> PASS (not assessed: S1 failed; shown for information)
+   fixL6  diff48 - same48 +0.058 [+0.014, +0.100] vs 0.5 x gain -0.070 -> PASS (not assessed: S1 failed; shown for information)
+   omL6   diff48 - same48 +0.026 [-0.002, +0.051] vs 0.5 x gain -0.026 -> fail (not assessed: S1 failed; shown for information)
+   L5     diff48 - same48 +0.031 [+0.002, +0.059] vs 0.5 x gain -0.031 -> PASS (not assessed: S1 failed; shown for information)
 
 == S3 writable representations: delta(L6) - delta(fixL6) <= -0.02, interval excluding 0 (4-class mean)
+   -0.004 [-0.018, +0.009] -> fail
+   (absolute, same48 L6 - fixL6: +0.007 [-0.006, +0.021])
 
 == B1 against conventional online subspace learning (AGOP): g - g_c >= 0.02, interval excluding 0; fractions of the oracle ceiling
-   conventional g_c +0.050 [+0.043, +0.056] | ceiling c +0.134 [+0.119, +0.150] | g_c / c 0.37 | per class g_c/c quad -0.12 bump 0.41 abs 0.51 sine-two 0.38
-   L5     g -0.062 | g / c -0.46 | g - g_c -0.112 [-0.143, -0.084] -> fail | absolute e(same48) - e_AGOP(same48) +0.172 [+0.137, +0.212]
+   conventional g_c +0.050 [+0.043, +0.056] | ceiling c +0.134 [+0.120, +0.149] | g_c / c 0.37 | per class g_c/c quad -0.12 bump 0.41 abs 0.51 sine-two 0.38
+   L6     g -0.136 | g / c -1.01 | g - g_c -0.185 [-0.235, -0.141] -> fail | absolute e(same48) - e_AGOP(same48) +0.208 [+0.165, +0.255]
+   fixL6  g -0.140 | g / c -1.04 | g - g_c -0.189 [-0.240, -0.146] -> fail | absolute e(same48) - e_AGOP(same48) +0.201 [+0.156, +0.249]
+   omL6   g -0.052 | g / c -0.39 | g - g_c -0.102 [-0.131, -0.077] -> fail | absolute e(same48) - e_AGOP(same48) +0.142 [+0.109, +0.182]
+   L5     g -0.062 | g / c -0.46 | g - g_c -0.112 [-0.144, -0.085] -> fail | absolute e(same48) - e_AGOP(same48) +0.172 [+0.135, +0.217]
 
 == A1 adapter subspace capture (announced): same - diff >= 0.10 and diffU2 - diff >= 0.10, intervals excluding 0; chance ~0.375
-   L5     capture same 0.363 diff 0.377 diffU2 0.372 | same-diff -0.014 [-0.019, -0.010] | own-diff -0.006 [-0.017, +0.006] | |dW| 1.587 -> fail
+   L6     capture same 0.443 diff 0.375 diffU2 0.459 | same-diff +0.068 [+0.063, +0.074] | own-diff +0.084 [+0.074, +0.094] | |dW| 2.575 -> fail
+   omL6   capture same 0.401 diff 0.377 diffU2 0.419 | same-diff +0.024 [+0.016, +0.033] | own-diff +0.043 [+0.028, +0.056] | |dW| 0.695 -> fail
+   fixL6  capture same 0.000 diff 0.000 diffU2 0.000 | same-diff +0.000 [+0.000, +0.000] | own-diff +0.000 [+0.000, +0.000] | |dW| 0.000 -> fail (adapters never written: capture undefined / not applicable)
+   L5     capture same 0.363 diff 0.377 diffU2 0.372 | same-diff -0.014 [-0.019, -0.010] | own-diff -0.006 [-0.017, +0.007] | |dW| 1.587 -> fail
    AGOP metric capture same48 quad 0.61 bump 0.58 abs 0.62 sine-two 0.57 | diff48 quad 0.37 bump 0.37 abs 0.39 sine-two 0.40
 
 == A2 component swaps after the flushed 48-task prefix (primary cell): share_X = (e(swapX) - e(fsame48)) / G6, G6 = e(fdiff48) - e(fsame48)
-   L5     G6 +0.031 [-0.001, +0.060] -> not assessed (no world effect); shares shown for information
-      swapA   e - e(fsame48) +0.002 [-0.004, +0.009] | share +0.06 [-0.40, +0.57]
+   L6     G6 +0.055 [+0.009, +0.096]
+      swapA   e - e(fsame48) -0.010 [-0.022, -0.001] | share -0.19 [-0.90, -0.03]
+      swapMu  e - e(fsame48) +0.000 [+0.000, +0.000] | share +0.00 [+0.00, +0.02]
+      swapSig e - e(fsame48) +0.040 [-0.006, +0.079] | share +0.73 [+0.10, +0.92]
+      swapN   e - e(fsame48) -0.000 [-0.005, +0.004] | share -0.01 [-0.14, +0.13]
+      resetA  e - e(fsame48) -0.010 [-0.021, -0.002] | share -0.19 [-1.00, -0.02]
+      keepA   e(fdiff48) - e(keepA) +0.012 [+0.005, +0.019] | keep share +0.21 [+0.08, +0.75]
+   fixL6  G6 +0.058 [+0.016, +0.099]
+      swapA   e - e(fsame48) +0.000 [+0.000, +0.000] | share +0.00 [+0.00, +0.00]
+      swapMu  e - e(fsame48) +0.000 [-0.000, +0.000] | share +0.00 [-0.00, +0.01]
+      swapSig e - e(fsame48) +0.052 [+0.009, +0.090] | share +0.89 [+0.62, +0.96] -> carries the world effect
+      swapN   e - e(fsame48) +0.002 [-0.002, +0.006] | share +0.03 [-0.06, +0.19]
+      resetA  e - e(fsame48) +0.000 [+0.000, +0.000] | share +0.00 [+0.00, +0.00]
+      keepA   e(fdiff48) - e(keepA) +0.000 [+0.000, +0.000] | keep share +0.00 [+0.00, +0.00]
+   omL6   G6 +0.026 [-0.001, +0.052] -> not assessed (no world effect); shares shown for information
+      swapA   e - e(fsame48) -0.006 [-0.018, +0.002] | share -0.24 [-2.64, +1.26]
+      swapMu  e - e(fsame48) +0.005 [-0.000, +0.010] | share +0.20 [-0.50, +1.12]
+      swapSig e - e(fsame48) +0.020 [-0.006, +0.046] | share +0.77 [-0.34, +1.64]
+      swapN   e - e(fsame48) -0.002 [-0.006, +0.002] | share -0.08 [-0.60, +0.13]
+      resetA  e - e(fsame48) -0.011 [-0.017, -0.006] | share -0.42 [-2.91, -0.10]
+      keepA   e(fdiff48) - e(keepA) +0.012 [+0.005, +0.020] | keep share +0.47 [-1.54, +2.32]
+   L5     G6 +0.031 [+0.004, +0.059]
+      swapA   e - e(fsame48) +0.002 [-0.004, +0.009] | share +0.06 [-0.26, +0.44]
       swapMu  e - e(fsame48) +0.000 [-0.000, +0.000] | share +0.00 [-0.01, +0.01]
-      swapSig e - e(fsame48) +0.017 [-0.013, +0.044] | share +0.55 [-1.35, +1.67]
-      swapN   e - e(fsame48) -0.000 [-0.004, +0.004] | share -0.00 [-0.34, +0.26]
-      resetA  e - e(fsame48) +0.011 [+0.003, +0.021] | share +0.35 [+0.00, +2.19]
-      keepA   e(fdiff48) - e(keepA) +0.012 [+0.008, +0.017] | keep share +0.39 [+0.15, +2.16]
+      swapSig e - e(fsame48) +0.017 [-0.012, +0.044] | share +0.55 [-1.89, +0.83]
+      swapN   e - e(fsame48) -0.000 [-0.004, +0.004] | share -0.00 [-0.24, +0.32]
+      resetA  e - e(fsame48) +0.011 [+0.003, +0.020] | share +0.35 [+0.04, +2.27]
+      keepA   e(fdiff48) - e(keepA) +0.012 [+0.008, +0.017] | keep share +0.39 [+0.09, +2.18]
 
 == secondary (no rules): same48 - P0, 4-class mean, by cell / point / r
+   L6     ann n_t=0 +0.136 | ann n_t=4 +0.075 | ann n_t=12 +0.056 | una n_t=0 +0.257 | una n_t=4 +0.075 | una n_t=12 +0.055 | n=5 -0.007 | n=10 -0.025 | r=1 +0.157 | r=2 +0.116
+   fixL6  ann n_t=0 +0.140 | ann n_t=4 +0.082 | ann n_t=12 +0.057 | una n_t=0 +0.263 | una n_t=4 +0.079 | una n_t=12 +0.055 | n=5 +0.004 | n=10 -0.011 | r=1 +0.168 | r=2 +0.114
+   omL6   ann n_t=0 +0.052 | ann n_t=4 +0.030 | ann n_t=12 +0.056 | una n_t=0 +0.166 | una n_t=4 +0.039 | una n_t=12 +0.061 | n=5 -0.016 | n=10 -0.016 | r=1 +0.051 | r=2 +0.053
    L5     ann n_t=0 +0.062 | ann n_t=4 +0.004 | ann n_t=12 -0.034 | una n_t=0 +0.218 | una n_t=4 +0.003 | una n_t=12 -0.027 | n=5 +0.053 | n=10 -0.018 | r=1 +0.066 | r=2 +0.058
    refs   by r: r=1 g_c +0.066 ceiling +0.176 r=2 g_c +0.035 ceiling +0.096
