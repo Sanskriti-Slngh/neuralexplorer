@@ -1,0 +1,9 @@
+# Phase 6 seed-0 pilot (research/rsi_phase6_plan.md, rules fixed before training). Run after the Phase 5 replication.
+../p6/refs.pt | p6_refs.py 300
+../p6/cross/L5.pt | p6_cross.py p4-bankAI-0 {P2}/../p5/pilot/L_0/step_005000.pt {P2}/../p6/cross/L5.pt 300
+../p6/pilot/L6_0/done.json | p6_train.py p4-bankAI-0 0 5000 0.003 480 {P2}/../p6/pilot/L6_0
+../p6/pilot/fixL6_0/done.json | p6_train.py p4-bankfixAI-0 0 5000 0.003 480 {P2}/../p6/pilot/fixL6_0
+../p6/pilot/omL6_0/done.json | p6_train.py p4-omAI-0 0 5000 0.0003 480 {P2}/../p6/pilot/omL6_0
+../p6/cross/L6.pt | p6_cross.py p4-bankAI-0 {P2}/../p6/pilot/L6_0/step_005000.pt {P2}/../p6/cross/L6.pt 300 | after=../p6/pilot/L6_0/done.json
+../p6/cross/fixL6.pt | p6_cross.py p4-bankfixAI-0 {P2}/../p6/pilot/fixL6_0/step_005000.pt {P2}/../p6/cross/fixL6.pt 300 | after=../p6/pilot/fixL6_0/done.json
+../p6/cross/omL6.pt | p6_cross.py p4-omAI-0 {P2}/../p6/pilot/omL6_0/step_005000.pt {P2}/../p6/cross/omL6.pt 300 | after=../p6/pilot/omL6_0/done.json

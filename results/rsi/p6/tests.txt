@@ -1,0 +1,18 @@
+PASS  1a seed ranges disjoint  training >= 501000003, evaluation [2047249, 2063719, 2070168, 2086281], validation 66000001
+PASS  1b evaluation subspaces overlap training ones only at chance  mean excess overlap per class [0.0001, 0.0001, -0.0002, 0.0001]
+PASS  1c no evaluation subspace equals a training subspace  min |P_e - P_t| 0.0263
+PASS  2a training streams use only training classes  called ['line', 'plane', 'relu', 'sine', 'tree']
+PASS  2b held-out disjoint from all trained classes  held ('quad', 'bump', 'abs', 'sine-two')
+PASS  2c held-out disjoint from the untouched final kinds  final ('relu-tanh', 'tree-oblique', 'sine-relu', 'axis-lines', 'three-lines')
+PASS  3a cross streams deterministic  
+PASS  3b the two prefixes differ only in the world (recomputed)  
+PASS  3c probe targets come from the target's world  
+PASS  3d identical probe tensors in every condition  9 probes recorded
+PASS  4 values depend on x only through U (orthogonal change / inside change)  relu 1.9e-06/0.96 tree 0.0e+00/0.67 sine 2.9e-06/0.76 line 1.9e-06/1.19 plane 2.9e-06/1.06 quad 5.7e-06/1.70 bump 1.9e-06/0.79 abs 1.9e-06/0.88 sine-two 2.1e-06/0.81
+PASS  5 E[y^2] = 4 +- 10%  relu/1 3.84 relu/2 4.07 tree/1 3.87 tree/2 4.01 sine/1 3.88 sine/2 4.01 line/1 3.95 line/2 4.19 plane/1 3.93 plane/2 4.02 quad/1 4.01 quad/2 3.97 bump/1 4.03 bump/2 3.88 abs/1 3.79 abs/2 4.01 sine-two/1 3.98 sine-two/2 3.87
+PASS  6a agop with nothing seen equals fresh  
+PASS  6b oracle beats fresh at n = 10  quad 1.022->0.635 bump 0.152->0.012 abs 0.602->0.444 sine-two 0.140->0.031
+PASS  6c capture of the oracle metric = 1  
+PASS  7 adapter capture: 1 inside U, r/D at random  inside 1.0000, random 0.377 (expected 0.382)
+PASS  8 flush leaves predictions unchanged (use=1.0)  max |diff| 0.00e+00
+PASS  8 flush leaves predictions unchanged (use=0.0)  max |diff| 0.00e+00

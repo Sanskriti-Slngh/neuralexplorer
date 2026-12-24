@@ -1,0 +1,38 @@
+PHASE 6 PILOT (seed 0, single seed: exploratory). Rules: research/rsi_phase6_plan.md, fixed before training.
+Primary cell: announced, n_t = 0, early error (n = 1-3) / D. Negative transfer differences = experience helps.
+
+== early error by condition (primary cell), 4-class mean, and per class
+   L6     missing
+   fixL6  missing
+   omL6   missing
+   L5     P0 0.799 same12 0.943 same48 0.861 diff48 0.893 | per class same48-P0: quad +0.084 bump +0.004 abs +0.226 sine-two -0.067
+   refs   fresh GP 0.739 | oracle GP 0.605 | AGOP same48 0.689 diff48 0.721 | per class quad 1.094/1.045/1.101 bump 0.565/0.358/0.481 abs 0.799/0.687/0.742 sine-two 0.498/0.330/0.434
+
+== S1 positive transfer: same48 - P0 <= -0.02 with upper < 0 on >= 3 of 4 held-out classes
+   L5     fail (1/4) | 4-class +0.062 [+0.037, +0.093] | quad +0.084 [+0.039, +0.130] | bump +0.004 [-0.033, +0.049] | abs +0.226 [+0.142, +0.339] | sine-two -0.067 [-0.087, -0.046] *
+
+== S2 world inference (only for S1 passes): diff48 - same48 >= 0.5 (P0 - same48), lower bound of diff48 - same48 > 0
+   L5     diff48 - same48 +0.031 [-0.001, +0.060] vs 0.5 x gain -0.031 -> fail (not assessed: S1 failed; shown for information)
+
+== S3 writable representations: delta(L6) - delta(fixL6) <= -0.02, interval excluding 0 (4-class mean)
+
+== B1 against conventional online subspace learning (AGOP): g - g_c >= 0.02, interval excluding 0; fractions of the oracle ceiling
+   conventional g_c +0.050 [+0.043, +0.056] | ceiling c +0.134 [+0.119, +0.150] | g_c / c 0.37 | per class g_c/c quad -0.12 bump 0.41 abs 0.51 sine-two 0.38
+   L5     g -0.062 | g / c -0.46 | g - g_c -0.112 [-0.143, -0.084] -> fail | absolute e(same48) - e_AGOP(same48) +0.172 [+0.137, +0.212]
+
+== A1 adapter subspace capture (announced): same - diff >= 0.10 and diffU2 - diff >= 0.10, intervals excluding 0; chance ~0.375
+   L5     capture same 0.363 diff 0.377 diffU2 0.372 | same-diff -0.014 [-0.019, -0.010] | own-diff -0.006 [-0.017, +0.006] | |dW| 1.587 -> fail
+   AGOP metric capture same48 quad 0.61 bump 0.58 abs 0.62 sine-two 0.57 | diff48 quad 0.37 bump 0.37 abs 0.39 sine-two 0.40
+
+== A2 component swaps after the flushed 48-task prefix (primary cell): share_X = (e(swapX) - e(fsame48)) / G6, G6 = e(fdiff48) - e(fsame48)
+   L5     G6 +0.031 [-0.001, +0.060] -> not assessed (no world effect); shares shown for information
+      swapA   e - e(fsame48) +0.002 [-0.004, +0.009] | share +0.06 [-0.40, +0.57]
+      swapMu  e - e(fsame48) +0.000 [-0.000, +0.000] | share +0.00 [-0.01, +0.01]
+      swapSig e - e(fsame48) +0.017 [-0.013, +0.044] | share +0.55 [-1.35, +1.67]
+      swapN   e - e(fsame48) -0.000 [-0.004, +0.004] | share -0.00 [-0.34, +0.26]
+      resetA  e - e(fsame48) +0.011 [+0.003, +0.021] | share +0.35 [+0.00, +2.19]
+      keepA   e(fdiff48) - e(keepA) +0.012 [+0.008, +0.017] | keep share +0.39 [+0.15, +2.16]
+
+== secondary (no rules): same48 - P0, 4-class mean, by cell / point / r
+   L5     ann n_t=0 +0.062 | ann n_t=4 +0.004 | ann n_t=12 -0.034 | una n_t=0 +0.218 | una n_t=4 +0.003 | una n_t=12 -0.027 | n=5 +0.053 | n=10 -0.018 | r=1 +0.066 | r=2 +0.058
+   refs   by r: r=1 g_c +0.066 ceiling +0.176 r=2 g_c +0.035 ceiling +0.096
