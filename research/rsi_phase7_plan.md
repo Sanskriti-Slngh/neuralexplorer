@@ -55,3 +55,9 @@ Cells, statistics and streams are those of Phase 6:
 4. **S1 fails:** not a mechanism worth building on in this form.
 
 M3 is reported at every rung: whether Q, rather than the new objective, is responsible.
+
+## Note (2026-12-24 14:35, after training started, before any trained result; no rule changed)
+
+A dry run of the evaluation on an *untrained* Q7, on 6 streams, gave Macc capture of 0.94 for the same world against 0.33 for a different world. The written input-gradient statistic recovers the subspace by construction, even before training. M1(a) therefore tests the hand-specified write, not anything learned.
+
+To keep the reading honest, one evaluation-only reference is added: **Q7init**, untrained Q7 with the same backbone and parameters at initialisation (`p7-Q7-0`, seed 0 initialisation). It gets the same `p7_cross.py` evaluation. What training contributes is read from Q7 − Q7init (secondary). The rules and the verdict ladder are unchanged.

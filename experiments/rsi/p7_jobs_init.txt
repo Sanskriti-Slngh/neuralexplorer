@@ -1,0 +1,1 @@
+../p7/cross/Q7init.pt | p7_cross.py p7-Q7-0 {P2}/../p7/init/Q7init.pt {P2}/../p7/cross/Q7init.pt 300
