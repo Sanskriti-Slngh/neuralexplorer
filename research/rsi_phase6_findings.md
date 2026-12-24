@@ -66,3 +66,36 @@ Per the plan, no claim of recursive self-improvement is made, and none would fol
 No multi-seed replication, no new arms, no architecture or objective changes, no confirmation families. Options for the next step (each needs approval):
 - **Diagnostic only, no training:** measure in-distribution world transfer (same-world experience on *training* classes) to test the hypothesis in 3.2. Its outcome would show whether the networks learned to use the world at all, or only to fit training families.
 - **Design:** a held-out-class-heavy curriculum within each world, or an objective that rewards early error on a family drawn fresh in the same world, so that subspace discovery is what pays off.
+
+## Addendum 1 (2026-12-24 01:20): diagnostic on the training classes (evaluation only, no training, no decision rules)
+
+`experiments/rsi/p6_diag_train.py` runs the unchanged cross evaluation and references with the target classes set to the five *training* classes. Target streams are new draws, and the seeds are disjoint from the training seeds. The statistics are the same as in the pilot report. Results are in `results/rsi/p6/diag_train/report.txt`. It took 8 minutes of wall-clock time. This tests the hypothesis in section 3.2.
+
+### Transfer on the training classes
+
+Primary cell (announced, n_t = 0), same48 − P0:
+
+| Learner | All 5 classes | relu | tree | sine | line | plane |
+|---|---|---|---|---|---|---|
+| L6 | **−0.165** [−0.203, −0.129] | −0.035 | +0.018 | +0.090 | **−0.366** | **−0.530** |
+| fixL6 | **−0.176** [−0.219, −0.136] | −0.042 | +0.020 | +0.089 | **−0.401** | **−0.549** |
+| omL6 | −0.099 [−0.122, −0.076] | −0.000 | −0.017 | −0.008 | −0.193 | −0.275 |
+| L5 (no world training) | −0.109 [−0.135, −0.084] | +0.003 | +0.004 | −0.004 | −0.218 | −0.327 |
+| AGOP (hand-coded) | −0.050 [−0.057, −0.043] | −0.044 | −0.037 | −0.091 | −0.025 | −0.054 |
+
+The diff48 − same48 world effect is +0.327 for L6 and fixL6 and +0.18 to +0.20 for omL6 and L5. Swapping Sig carries 86–98% of it in every arm. Swapping the adapters carries ≤ 3%. L6 adapter capture (same − diff) is +0.096.
+
+### Reading
+
+1. **The networks do use the world, strongly, but only for the linear families (line, plane).** On those, 48 tasks of same-world experience cut early error by 0.37–0.55, far more than AGOP achieves. On the nonlinear training families (relu, tree, sine), the gain is zero or negative: L6 on sine is +0.090. AGOP, by contrast, gains a small amount on every class.
+2. **The mechanism is the learned covariance prior over the bank's output weights (Sig).** That prior is defined on the features φ(x) = [x, tanh((W + A·Bᵀ)x + b)]. A subspace constraint is linear in the raw-input part x, so a covariance on those weights can express "only directions in U matter" for linear families. It cannot express this for families that act on the input through the frozen tanh features. The adapters could rotate those features into U, but they move only slightly (capture +0.07 to +0.10 above chance).
+3. **This explains the held-out failure in section 3.** All held-out classes are nonlinear in x. World training made the network commit harder to its world statistics: the world effect on training classes grew from +0.196 (L5) to +0.327 (L6). Those statistics are a linear-family prior. Applied to quad, bump and abs, it hurts.
+4. **Writable representations contribute nothing here either.** fixL6 is as good as L6 on every class.
+
+The hypothesis in section 3.2 is therefore refined, not simply confirmed. The networks learned a world-specific prior that works where the subspace is visible as a linear constraint (in distribution, linear families). They did not learn a representation of the subspace that carries over to new nonlinear families. That would be the part that counts as improving the learning mechanism for unseen problems.
+
+This diagnostic changes no rule or outcome of the pilot. The design implication, if wanted:
+- either the subspace has to be learnable in the representation (adapter writes that capture U, rewarded by nonlinear families in the same world);
+- or the prior has to act on inputs before the nonlinearity.
+
+Either option needs approval.

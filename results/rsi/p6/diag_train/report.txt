@@ -1,0 +1,53 @@
+PHASE 6 DIAGNOSTIC: same-world transfer on the TRAINING classes (evaluation only; no decision rules; seed 0, exploratory).
+Primary cell announced, n_t = 0, early error (n = 1-3) / D; negative = experience helps.
+
+== references: fresh GP 0.776 | oracle 0.617 | AGOP same48 0.726 diff48 0.771 | AGOP same48 - fresh -0.050 [-0.057, -0.043] | oracle - fresh -0.160 [-0.179, -0.141]
+   per class fresh/oracle/AGOP48: relu 0.643/0.531/0.599 tree 0.745/0.696/0.708 sine 0.588/0.362/0.497 line 0.924/0.739/0.899 plane 0.982/0.755/0.928
+
+== L6: P0 0.713 same12 0.593 same48 0.548 diff48 0.875
+   same48 - P0 (transfer)        -0.165 [-0.203, -0.129] | per class relu -0.035 [-0.094, +0.035] tree +0.018 [-0.035, +0.068] sine +0.090 [+0.028, +0.151] line -0.366 [-0.462, -0.283] plane -0.530 [-0.672, -0.409]
+   diff48 - same48 (world effect) +0.327 [+0.281, +0.375]
+   unannounced same48 - P0         -0.120 [-0.165, -0.078] | n_t=12 announced +0.006 [-0.003, +0.016]
+   G6 = fdiff48 - fsame48 +0.327 [+0.278, +0.373]; shares of G6:
+      swapA   e - e(fsame48) +0.002 [-0.001, +0.005] | share +0.006 [-0.003, +0.014]
+      resetA  e - e(fsame48) -0.003 [-0.008, +0.001] | share -0.010 [-0.023, +0.002]
+      swapMu  e - e(fsame48) -0.000 [-0.000, -0.000] | share -0.001 [-0.001, -0.000]
+      swapSig e - e(fsame48) +0.303 [+0.254, +0.344] | share +0.926 [+0.907, +0.942]
+      swapN   e - e(fsame48) +0.003 [-0.001, +0.006] | share +0.008 [-0.002, +0.019]
+   adapter capture same 0.467 diff 0.371 diffU2 0.472 | same-diff +0.096 [+0.090, +0.103]
+
+== fixL6: P0 0.720 same12 0.588 same48 0.543 diff48 0.870
+   same48 - P0 (transfer)        -0.176 [-0.219, -0.136] | per class relu -0.042 [-0.103, +0.024] tree +0.020 [-0.032, +0.074] sine +0.089 [+0.032, +0.161] line -0.401 [-0.503, -0.310] plane -0.549 [-0.702, -0.412]
+   diff48 - same48 (world effect) +0.327 [+0.282, +0.375]
+   unannounced same48 - P0         -0.128 [-0.172, -0.085] | n_t=12 announced +0.005 [-0.002, +0.012]
+   G6 = fdiff48 - fsame48 +0.327 [+0.282, +0.377]; shares of G6:
+      swapA   e - e(fsame48) +0.000 [+0.000, +0.000] | share +0.000 [+0.000, +0.000]
+      resetA  e - e(fsame48) +0.000 [+0.000, +0.000] | share +0.000 [+0.000, +0.000]
+      swapMu  e - e(fsame48) -0.000 [-0.000, -0.000] | share -0.001 [-0.001, -0.000]
+      swapSig e - e(fsame48) +0.320 [+0.272, +0.367] | share +0.980 [+0.967, +0.991]
+      swapN   e - e(fsame48) +0.006 [+0.002, +0.011] | share +0.018 [+0.007, +0.030]
+   adapter capture same 0.000 diff 0.000 diffU2 0.000 | same-diff +0.000 [+0.000, +0.000]
+
+== omL6: P0 0.677 same12 0.627 same48 0.579 diff48 0.761
+   same48 - P0 (transfer)        -0.099 [-0.122, -0.076] | per class relu -0.000 [-0.032, +0.029] tree -0.017 [-0.052, +0.017] sine -0.008 [-0.044, +0.032] line -0.193 [-0.253, -0.140] plane -0.275 [-0.360, -0.198]
+   diff48 - same48 (world effect) +0.182 [+0.152, +0.214]
+   unannounced same48 - P0         -0.066 [-0.092, -0.043] | n_t=12 announced +0.027 [+0.016, +0.039]
+   G6 = fdiff48 - fsame48 +0.182 [+0.152, +0.215]; shares of G6:
+      swapA   e - e(fsame48) +0.004 [-0.000, +0.008] | share +0.020 [-0.000, +0.041]
+      resetA  e - e(fsame48) +0.002 [-0.002, +0.006] | share +0.011 [-0.009, +0.033]
+      swapMu  e - e(fsame48) +0.003 [-0.003, +0.008] | share +0.016 [-0.011, +0.042]
+      swapSig e - e(fsame48) +0.157 [+0.132, +0.182] | share +0.860 [+0.797, +0.923]
+      swapN   e - e(fsame48) +0.004 [-0.000, +0.010] | share +0.023 [-0.001, +0.050]
+   adapter capture same 0.405 diff 0.376 diffU2 0.416 | same-diff +0.029 [+0.021, +0.038]
+
+== L5: P0 0.674 same12 0.624 same48 0.566 diff48 0.762
+   same48 - P0 (transfer)        -0.109 [-0.135, -0.084] | per class relu +0.003 [-0.036, +0.045] tree +0.004 [-0.028, +0.037] sine -0.004 [-0.042, +0.037] line -0.218 [-0.286, -0.163] plane -0.327 [-0.433, -0.241]
+   diff48 - same48 (world effect) +0.196 [+0.167, +0.226]
+   unannounced same48 - P0         -0.049 [-0.076, -0.021] | n_t=12 announced -0.051 [-0.060, -0.041]
+   G6 = fdiff48 - fsame48 +0.196 [+0.167, +0.229]; shares of G6:
+      swapA   e - e(fsame48) +0.005 [+0.002, +0.009] | share +0.027 [+0.008, +0.043]
+      resetA  e - e(fsame48) +0.009 [+0.004, +0.016] | share +0.046 [+0.020, +0.083]
+      swapMu  e - e(fsame48) -0.000 [-0.000, +0.000] | share -0.000 [-0.001, +0.000]
+      swapSig e - e(fsame48) +0.175 [+0.146, +0.203] | share +0.891 [+0.848, +0.938]
+      swapN   e - e(fsame48) +0.004 [+0.002, +0.007] | share +0.021 [+0.009, +0.035]
+   adapter capture same 0.366 diff 0.368 diffU2 0.376 | same-diff -0.002 [-0.007, +0.003]
