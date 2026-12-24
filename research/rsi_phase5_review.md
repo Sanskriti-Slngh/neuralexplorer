@@ -192,3 +192,58 @@ Compute (CPU-hours): S 1.50, L 2.47, Lc 2.46, Llate 2.02, Ltrunc 2.19, omS 1.36,
   - No model shows positive transfer.
 
 **Replication (rule 2).** As written, rule 2 is triggered because rule 1 holds for omL. It calls for seeds 1 and 2 of L, omL and S: 6 trainings, about 11.4 CPU-hours, roughly 4–5 hours of wall time at 3 jobs. It has **not** been started. The approval said to report first, and the review said to investigate before further large-scale training. fixL is not covered by rule 2, because rule 1 failed for it.
+
+## 7. Replication results (seeds 0, 1, 2; 2026-12-23 22:45)
+
+The seed 1 and seed 2 trainings ran with matched observations: 28.8 M examples and 5000 steps per arm. omS was trained only on seed 0, as planned.
+
+The primary metric is the paired absolute early error at lifetime positions n = 25, 50, 100, as a mean over relu, sine, relu-wide and sine-two. A negative value means A is better. Intervals are 95% bootstrap intervals.
+
+### 7.1 Per seed
+
+| Comparison | Status | Seed 0 | Seed 1 | Seed 2 | Rule 2 (same sign, each ≤ −0.01) |
+|---|---|---|---|---|---|
+| L − omL | pre-registered | −0.056 [−0.064, −0.048] | −0.032 [−0.041, −0.024] | −0.048 [−0.057, −0.040] | replicated |
+| L − S | pre-registered | −0.040 [−0.048, −0.032] | −0.073 [−0.084, −0.061] | −0.073 [−0.084, −0.062] | replicated |
+| L − fixL | additional | −0.015 [−0.020, −0.009] | −0.004 [−0.008, +0.001] | −0.010 [−0.016, −0.004] | not replicated |
+| fixL − omL | additional | −0.041 [−0.049, −0.034] | −0.029 [−0.037, −0.020] | −0.038 [−0.046, −0.030] | replicated |
+| fixL − fixS | additional | −0.026 [−0.033, −0.019] | −0.064 [−0.074, −0.054] | −0.057 [−0.067, −0.047] | replicated |
+| S − fixS | additional | −0.000 [−0.009, +0.008] | +0.005 [−0.006, +0.016] | +0.006 [−0.004, +0.015] | not replicated (≈ 0) |
+
+Rule 1 (meaningful bank advantage) per seed:
+- **against omL:** met on all seeds (4/4 kinds each);
+- **against fixL:** not met on any seed (2/4, 2/4 and 4/4 kinds, but the point estimate is short of −0.02 and the seed-1 upper bound is above 0).
+
+Earlier in the lifetime (n = 4–12), L − S is about 0 or slightly positive: +0.003 / +0.013 / +0.005. The long-lifetime advantage appears only after about 25 tasks.
+
+### 7.2 Paired cross-family adaptation and negative transfer
+
+The table gives the unannounced P48 − P0, averaged over the 5 target kinds. A positive value is harm from 48 tasks of unrelated prior experience.
+
+| Arm | n_t = 0 (seeds 0/1/2) | n_t = 4 | n_t = 12 |
+|---|---|---|---|
+| S | +0.238 / +0.248 / +0.248 | +0.086 / +0.101 / +0.100 | +0.072 / +0.068 / +0.074 |
+| L | +0.298 / +0.294 / +0.301 | +0.031 / +0.031 / +0.038 | +0.014 / +0.010 / +0.016 |
+| omL | +0.138 / +0.148 / +0.147 | +0.044 / +0.043 / +0.042 | +0.041 / +0.041 / +0.040 |
+| fixS | +0.248 / +0.253 / +0.240 | +0.087 / +0.121 / +0.107 | +0.070 / +0.090 / +0.085 |
+| fixL | +0.292 / +0.292 / +0.288 | +0.032 / +0.030 / +0.032 | +0.009 / +0.012 / +0.013 |
+
+- **Positive transfer:** none. Every interval on every seed is above 0.
+- **Recovery:** the long-lifetime banks recover most of the harm after 4–12 target examples. They do better than S (L − S at n_t = 12 is −0.059 / −0.057 / −0.058) and better than omL (−0.027 / −0.031 / −0.024).
+- **Before any target example** (n_t = 0), they carry more harm than omL: +0.15.
+- **L against fixL:** the harm is equal at every n_t (|diff| ≤ 0.013), so the adapters do not change cross-family behaviour.
+
+### 7.3 Where the replicated gains come from
+
+The comparisons separate three candidate sources:
+
+1. **Training distribution (lifetime length).** This is the largest and cleanest effect: L − S −0.040 to −0.073, and fixL − fixS −0.026 to −0.064, replicated with and without adapters. In short-lifetime training the adapters are worth nothing (S − fixS ≈ 0).
+2. **Learned statistical updates.** fixL has frozen features but the same learned bank updates (statistics, rates, allocation). It beats the hand-coded conventional online mixture by 0.029–0.041 on every seed. That is most of L − omL (0.032–0.056).
+3. **Writable representations (adapter writes).** L − fixL is −0.004 to −0.015, which does not meet rule 2. This is at most a small, inconsistent contribution.
+
+The claims stay separate, as section 5 requires:
+- **Supported, replicated:** the learned statistical update rule and the long-lifetime training distribution.
+- **Not established:** writable representations / learned editing, and positive cross-family adaptation.
+- **Credit assignment:** seed 0 only (L − Ltrunc). Not replicated, because it was not in the replication plan.
+
+All of this is consistent with section 6 and with the Phase 6 motivation: the Phase 5 streams contain no cross-family information to exploit. Phase 5 is closed here. The Phase 6 pilot (world streams, already approved) is next.

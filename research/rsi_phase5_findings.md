@@ -178,3 +178,25 @@ The full results are in `research/rsi_phase5_review.md`, section 6. Rules from `
 - **Rule 2:** replication is triggered for L, omL and S, and is awaiting approval.
 
 All of this is single seed.
+
+## Addendum 4 (2026-12-23 22:45, replication, seeds 1 and 2)
+
+The full results are in `research/rsi_phase5_review.md`, section 7, and the numbers in `results/rsi/p5/controls_report.txt` and `cross_report.txt`. The decision rules are unchanged. The fixed-feature comparisons were added by the approval of 2026-12-23 and do not change any original criterion.
+
+**Pre-registered**
+- **Rule 2:** L − omL replicates: −0.056 / −0.032 / −0.048 on seeds 0 / 1 / 2, with rule 1 met on every seed. L − S also replicates: −0.040 / −0.073 / −0.073.
+
+**Additional**
+- **L − fixL does not replicate:** −0.015 / −0.004 / −0.010. The seed-1 interval includes 0, and rule 1 is not met on any seed.
+- **fixL − omL replicates:** −0.041 / −0.029 / −0.038.
+- **fixL − fixS replicates:** −0.026 / −0.064 / −0.057.
+- **S − fixS is about 0 on every seed.**
+
+**Cross-family**
+- Positive transfer: none on any seed or arm.
+- L and fixL lasting harm are equal: the difference is within ±0.013 on every seed.
+
+**Attribution (my reading)**
+- Most of the gain comes from the training distribution (long lifetimes) and the learned statistical updates on fixed features.
+- The writable adapters add at most about 0.01.
+- There is no evidence of a learned change to the learning mechanism beyond that.
