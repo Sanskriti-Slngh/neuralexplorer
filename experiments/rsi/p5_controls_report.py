@@ -116,10 +116,20 @@ def main():
         out[seed] = res
     if len(seeds) > 1:
         say("\n######## replication (rule 2: seeds 1 and 2 each same sign and point estimate <= -0.01)")
-        for key in ("L-S", "L-omL", "L-fixL", "omL-omS", "fixL-fixS"):
+        say("   pre-registered (rule 1 held for omL at seed 0): L-omL; L-S is the reference gap the drift and lifetime claims rest on.")
+        say("   ADDITIONAL comparisons (fixed-feature arms added by approval 2026-12-23; they do not change any original criterion):")
+        say("   L-fixL, fixL-fixS, fixL-omL, S-fixS.  Rule 1 at seed 0 was NOT met for fixL; that outcome stands.")
+        for key, tag in (("L-omL", "pre-registered"), ("L-S", "pre-registered"), ("L-fixL", "additional"), ("fixL-fixS", "additional"),
+                         ("fixL-omL", "additional"), ("S-fixS", "additional"), ("omL-omS", "seed 0 only")):
             vals = [out[s].get(key, {}).get("late", [None])[0] for s in seeds]
-            rep = all(v is not None and v <= -0.01 for v in vals[1:])
-            say(f"   {key:10s} per seed {[None if v is None else round(v, 4) for v in vals]} -> {'replicated' if rep else 'not replicated'}")
+            if any(v is None for v in vals[1:]):
+                say(f"   {key:10s} [{tag}] per seed {[None if v is None else round(v, 4) for v in vals]} -> not run on every seed")
+                continue
+            rep = all(v <= -0.01 for v in vals[1:])
+            say(f"   {key:10s} [{tag}] per seed {[round(v, 4) for v in vals]} -> {'replicated' if rep else 'not replicated'}")
+        say("   rule 1 per seed (L vs omL / L vs fixL; fixL shown for information only):")
+        for s in seeds:
+            say(f"      seed {s}: omL {out[s].get('rule1_omL')}, fixL {out[s].get('rule1_fixL')}")
     open(f"{R5}/controls_report.txt", "w").write("\n".join(L) + "\n")
     json.dump({str(k): v for k, v in out.items()}, open(f"{R5}/controls.json", "w"), indent=1)
     print("\n".join(L))
