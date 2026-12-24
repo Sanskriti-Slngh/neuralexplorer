@@ -1,0 +1,5 @@
+# Phase 6 diagnostic, evaluation only: held-out classes with target inputs projected onto the true subspace
+../p6/diag_proj/L6.pt | p6_diag_proj.py p4-bankAI-0 {P2}/../p6/pilot/L6_0/step_005000.pt {P2}/../p6/diag_proj/L6.pt 300
+../p6/diag_proj/fixL6.pt | p6_diag_proj.py p4-bankfixAI-0 {P2}/../p6/pilot/fixL6_0/step_005000.pt {P2}/../p6/diag_proj/fixL6.pt 300
+../p6/diag_proj/omL6.pt | p6_diag_proj.py p4-omAI-0 {P2}/../p6/pilot/omL6_0/step_005000.pt {P2}/../p6/diag_proj/omL6.pt 300
+../p6/diag_proj/L5.pt | p6_diag_proj.py p4-bankAI-0 {P2}/../p5/pilot/L_0/step_005000.pt {P2}/../p6/diag_proj/L5.pt 300

@@ -99,3 +99,24 @@ This diagnostic changes no rule or outcome of the pilot. The design implication,
 - or the prior has to act on inputs before the nonlinearity.
 
 Either option needs approval.
+
+## Addendum 2 (2026-12-24 01:35): ceiling for subspace use at the input (evaluation only)
+
+`experiments/rsi/p6_diag_proj.py` gives every learner the *true* subspace for free on the held-out target tasks: the target inputs are replaced by P x, with P = U Uᵀ. Labels are unchanged, because targets depend only on P x. The results are in `results/rsi/p6/diag_proj/report.txt`. Primary cell, early error, held-out 4-class mean:
+
+| Learner | P0 | P0 with projected input | Difference [95% CI] | Projected same48 − projected P0 |
+|---|---|---|---|---|
+| L5 | 0.799 | 0.677 | **−0.122** [−0.145, −0.101] | +0.130 |
+| omL6 | 0.780 | 0.712 | −0.068 [−0.087, −0.049] | +0.106 |
+| fixL6 | 0.751 | 0.696 | −0.055 [−0.070, −0.040] | +0.193 |
+| L6 | 0.762 | 0.719 | −0.043 [−0.059, −0.026] | +0.172 |
+| GP oracle − fresh GP | | | −0.134 [−0.148, −0.120] | |
+
+Reading:
+1. **Knowing the subspace at the input is worth up to about 0.12** for the learned bank on unseen classes. For L5 that is 91% of the GP oracle gap. This sets the ceiling for a learner that writes the subspace into an input-side transform during its lifetime.
+2. **The harm from prior experience is separate from the subspace.** Even with the subspace given, 48 tasks of same-world experience still hurt held-out targets by +0.11 to +0.19. That harm is the function-class prior (Sig) learned on training families, applied to new families.
+3. A design that is meant to pass S1 therefore needs both of these:
+   - **(a)** a lifetime-written input-side subspace, which the bank does not have;
+   - **(b)** no transfer of family-specific weight priors to a new family.
+
+   Neither alone is enough: (a) alone is worth at most −0.12 against a +0.14 harm.

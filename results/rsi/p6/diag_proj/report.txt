@@ -1,0 +1,7 @@
+PHASE 6 DIAGNOSTIC: held-out classes, target inputs projected onto the target world's U (evaluation only, seed 0).
+announced, n_t = 0, early error (n = 1-3) / D; negative = projection helps
+refs: fresh GP 0.739, oracle GP (GP in U) 0.605, oracle - fresh -0.134 [-0.148, -0.120]
+L6     P0 0.762 | projected P0 0.719: diff -0.043 [-0.059, -0.026] | per class quad +0.043 bump -0.103 abs -0.013 sine-two -0.099 | projected same48 - projected P0 +0.172 [+0.130, +0.216]
+fixL6  P0 0.751 | projected P0 0.696: diff -0.055 [-0.070, -0.040] | per class quad +0.010 bump -0.099 abs -0.032 sine-two -0.097 | projected same48 - projected P0 +0.193 [+0.149, +0.240]
+omL6   P0 0.780 | projected P0 0.712: diff -0.068 [-0.087, -0.049] | per class quad +0.060 bump -0.137 abs -0.066 sine-two -0.130 | projected same48 - projected P0 +0.106 [+0.084, +0.130]
+L5     P0 0.799 | projected P0 0.677: diff -0.122 [-0.145, -0.101] | per class quad -0.018 bump -0.198 abs -0.097 sine-two -0.177 | projected same48 - projected P0 +0.130 [+0.103, +0.164]
