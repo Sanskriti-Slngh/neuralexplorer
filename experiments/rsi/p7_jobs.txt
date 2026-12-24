@@ -1,0 +1,9 @@
+# Phase 7 seed-0 pilot (research/rsi_phase7_plan.md, rules fixed before training)
+../p7/pilot/Q7_0/done.json | p7_train.py p7-Q7-0 0 5000 0.003 480 {P2}/../p7/pilot/Q7_0
+../p7/pilot/Q7r_0/done.json | p7_train.py p7-Q7r-0 0 5000 0.003 480 {P2}/../p7/pilot/Q7r_0
+../p7/pilot/N7_0/done.json | p7_train.py p7-N7-0 0 5000 0.003 480 {P2}/../p7/pilot/N7_0
+../p7/cross/Q7.pt | p7_cross.py p7-Q7-0 {P2}/../p7/pilot/Q7_0/step_005000.pt {P2}/../p7/cross/Q7.pt 300 | after=../p7/pilot/Q7_0/done.json
+../p7/cross/Q7r.pt | p7_cross.py p7-Q7r-0 {P2}/../p7/pilot/Q7r_0/step_005000.pt {P2}/../p7/cross/Q7r.pt 300 | after=../p7/pilot/Q7r_0/done.json
+../p7/cross/N7.pt | p7_cross.py p7-N7-0 {P2}/../p7/pilot/N7_0/step_005000.pt {P2}/../p7/cross/N7.pt 300 | after=../p7/pilot/N7_0/done.json
+../p7/diag_train/Q7.pt | p7_cross.py p7-Q7-0 {P2}/../p7/pilot/Q7_0/step_005000.pt {P2}/../p7/diag_train/Q7.pt 300 train | after=../p7/pilot/Q7_0/done.json
+../p7/diag_train/N7.pt | p7_cross.py p7-N7-0 {P2}/../p7/pilot/N7_0/step_005000.pt {P2}/../p7/diag_train/N7.pt 300 train | after=../p7/pilot/N7_0/done.json

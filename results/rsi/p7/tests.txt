@@ -1,0 +1,16 @@
+PASS 1a Q7 with Q = I reproduces bankAI predictions max diff 4.77e-07
+PASS 1b with eps = e^2, Q is written and changes predictions max diff 0.317
+PASS 1c Q symmetric, eigenvalues in (0, 1] eig range 0.888-1.000
+PASS 1d Q = I and Macc = 0 at every lifetime start 
+PASS 2a capture: isotropic Macc gives r / D = 0.25 (r = 1); empty Macc reported as r / D 0.250 0.250
+PASS 2b capture: Macc = U U^T gives 1 1.000
+PASS 2c secondary Q capture is above r / D for Macc in U 0.301
+PASS 3 Q7r: Macc after a write = that task's normalised G 
+PASS 4 gradient reaches log_eps and q_net log_eps grad 6.07e-03, q_net 3.30e-03
+PASS 5a final segment uses the novel kind only; earlier tasks never 
+PASS 5b final segment is about 60 examples (8 tasks) 58.8
+PASS 5c loss weight 2 exactly on final-segment queries 
+PASS 5d streams use training kinds only 
+PASS 6 forward leaves every parameter unchanged 
+PASS 7 after a 48-task prefix Q differs from I 0.089
+ALL PASS
