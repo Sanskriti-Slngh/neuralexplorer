@@ -1,0 +1,65 @@
+PHASE 7 PILOT (seed 0, single seed: exploratory). Rules: research/rsi_phase7_plan.md, fixed before training.
+Primary cell: announced, n_t = 0, early error (n = 1-3) / D, held-out classes. Delta = e(same48) - e(P0); negative = experience helps.
+
+== early error by condition, 4-class mean | Delta per class
+   Q7   P0 0.873 same12 0.909 same48 0.846 diff48 1.047 | quad -0.012 bump -0.072 abs +0.131 sine-two -0.155
+   Q7r  P0 0.777 same12 0.936 same48 0.880 diff48 0.958 | quad +0.143 bump +0.071 abs +0.252 sine-two -0.055
+   N7   P0 0.758 same12 0.945 same48 0.910 diff48 0.973 | quad +0.101 bump +0.152 abs +0.359 sine-two -0.003
+   L6   P0 0.762 same12 0.940 same48 0.898 diff48 0.953 | quad +0.049 bump +0.158 abs +0.351 sine-two -0.015
+   Q7init P0 0.830 same12 0.897 same48 0.822 diff48 0.860 | quad +0.051 bump -0.059 abs +0.065 sine-two -0.089
+
+== S1 positive transfer (Q7): Delta <= -0.02 with upper < 0 on >= 3 of 4 held-out classes   [other arms for information]
+   Q7   fail (2/4) | 4-class -0.027 [-0.062, +0.009] | quad -0.012 [-0.122, +0.075] | bump -0.072 [-0.133, -0.008] * | abs +0.131 [+0.059, +0.215] | sine-two -0.155 [-0.191, -0.119] *
+   Q7r  fail (1/4) | 4-class +0.103 [+0.070, +0.140] | quad +0.143 [+0.070, +0.216] | bump +0.071 [+0.013, +0.142] | abs +0.252 [+0.170, +0.368] | sine-two -0.055 [-0.083, -0.027] *
+   N7   fail (0/4) | 4-class +0.152 [+0.112, +0.193] | quad +0.101 [+0.010, +0.192] | bump +0.152 [+0.097, +0.216] | abs +0.359 [+0.242, +0.490] | sine-two -0.003 [-0.036, +0.035]
+   L6   fail (0/4) | 4-class +0.136 [+0.094, +0.181] | quad +0.049 [-0.045, +0.143] | bump +0.158 [+0.098, +0.229] | abs +0.351 [+0.232, +0.498] | sine-two -0.015 [-0.048, +0.020]
+   Q7init fail (2/4) | 4-class -0.008 [-0.025, +0.010] | quad +0.051 [+0.019, +0.082] | bump -0.059 [-0.094, -0.020] * | abs +0.065 [+0.029, +0.107] | sine-two -0.089 [-0.118, -0.060] *
+
+== B1 vs conventional AGOP subspace learner: g - g_c >= 0.02, interval excluding 0 (g = e(P0) - e(same48))
+   g_c +0.050 [+0.044, +0.057] | ceiling +0.134 [+0.119, +0.148]
+   Q7   g +0.027 (g / ceiling +0.20) | g - g_c -0.023 [-0.056, +0.013] -> fail | absolute e(same48) - e_AGOP(same48) +0.157 [+0.115, +0.201]
+   Q7r  g -0.103 (g / ceiling -0.77) | g - g_c -0.152 [-0.188, -0.114] -> fail | absolute e(same48) - e_AGOP(same48) +0.191 [+0.149, +0.237]
+   N7   g -0.152 (g / ceiling -1.14) | g - g_c -0.202 [-0.245, -0.164] -> fail | absolute e(same48) - e_AGOP(same48) +0.221 [+0.176, +0.271]
+   L6   g -0.136 (g / ceiling -1.01) | g - g_c -0.185 [-0.231, -0.143] -> fail | absolute e(same48) - e_AGOP(same48) +0.208 [+0.163, +0.261]
+   Q7init g +0.008 (g / ceiling +0.06) | g - g_c -0.042 [-0.058, -0.024] -> fail | absolute e(same48) - e_AGOP(same48) +0.132 [+0.103, +0.166]
+
+== M1 mechanism (Q7): (a) Macc capture same - diff >= 0.10, interval excluding 0; (b) G6 lower > 0 and swapQ share >= 0.5, interval of e(swapQ) - e(fsame48) excluding 0
+   Q7   (a) Macc capture same 0.990 diff 0.386 diffU2 0.991 (chance ~0.375) | same - diff +0.604 [+0.590, +0.619] -> pass | secondary Q capture same 0.940 diff 0.386
+        (b) G6 +0.201 [+0.132, +0.272] | swapQ e - e(fsame48) +0.154 [+0.087, +0.242] | share +0.767 [+0.525, +1.129] -> pass  => M1 PASS
+        swapA   e - e(fsame48) -0.004 [-0.010, +0.000] | share -0.021 [-0.059, +0.003]
+        resetA  e - e(fsame48) +0.003 [-0.002, +0.008] | share +0.014 [-0.012, +0.038]
+        swapMu  e - e(fsame48) +0.000 [-0.000, +0.000] | share +0.000 [-0.000, +0.001]
+        swapSig e - e(fsame48) -0.033 [-0.057, -0.011] | share -0.164 [-0.378, -0.044]
+        swapN   e - e(fsame48) -0.004 [-0.008, -0.000] | share -0.021 [-0.048, -0.004]
+   Q7r  (a) Macc capture same 0.910 diff 0.385 diffU2 0.909 (chance ~0.375) | same - diff +0.525 [+0.509, +0.543] -> pass | secondary Q capture same 0.632 diff 0.383
+        (b) G6 +0.078 [+0.034, +0.126] | swapQ e - e(fsame48) -0.026 [-0.061, +0.010] | share -0.332 [-1.889, +0.088] -> fail  => M1 fail
+        swapA   e - e(fsame48) -0.002 [-0.005, +0.002] | share -0.023 [-0.124, +0.018]
+        resetA  e - e(fsame48) -0.002 [-0.006, +0.002] | share -0.026 [-0.114, +0.047]
+        swapMu  e - e(fsame48) +0.000 [-0.000, +0.000] | share +0.001 [-0.001, +0.004]
+        swapSig e - e(fsame48) -0.060 [-0.099, -0.027] | share -0.774 [-2.720, -0.234]
+        swapN   e - e(fsame48) -0.002 [-0.007, +0.004] | share -0.022 [-0.130, +0.050]
+   Q7init (a) Macc capture same 0.930 diff 0.386 diffU2 0.931 (chance ~0.375) | same - diff +0.544 [+0.532, +0.557] -> pass | secondary Q capture same 0.408 diff 0.381
+        (b) G6 +0.038 [+0.018, +0.059] | swapQ e - e(fsame48) -0.003 [-0.005, -0.001] | share -0.079 [-0.252, -0.019] -> fail  => M1 fail
+        swapA   e - e(fsame48) -0.004 [-0.013, +0.004] | share -0.097 [-0.545, +0.106]
+        resetA  e - e(fsame48) -0.014 [-0.021, -0.007] | share -0.358 [-0.981, -0.150]
+        swapMu  e - e(fsame48) +0.011 [+0.005, +0.019] | share +0.298 [+0.109, +0.793]
+        swapSig e - e(fsame48) +0.058 [+0.015, +0.126] | share +1.508 [+0.553, +2.949]
+        swapN   e - e(fsame48) +0.003 [-0.000, +0.009] | share +0.092 [-0.005, +0.271]
+
+== M2 accumulation: Delta(Q7) - Delta(Q7r) <= -0.02, interval excluding 0;  M3 Q vs objective: Delta(Q7) - Delta(N7) <= -0.02
+   M2 Q7 - Q7r: -0.130 [-0.163, -0.099] -> PASS
+   M3 Q7 - N7: -0.179 [-0.230, -0.134] -> PASS
+
+== secondary (no rules)
+   Delta(N7) - Delta(L6) (new-family objective without Q) +0.017 [+0.005, +0.031]
+   Delta(Q7) - Delta(L6) -0.163 [-0.211, -0.118]
+   Delta(Q7) - Delta(Q7init) (what training adds to the same mechanism) -0.019 [-0.056, +0.015] | P0 Q7 - Q7init +0.043 [+0.021, +0.071]
+   Q7   Delta by cell: ann n_t=0 -0.027 | ann n_t=4 -0.142 | ann n_t=12 -0.165 | una n_t=0 +0.122 | una n_t=4 -0.143 | una n_t=12 -0.158 | P0 0.873
+   Q7r  Delta by cell: ann n_t=0 +0.103 | ann n_t=4 +0.024 | ann n_t=12 +0.017 | una n_t=0 +0.231 | una n_t=4 +0.015 | una n_t=12 +0.011 | P0 0.777
+   N7   Delta by cell: ann n_t=0 +0.152 | ann n_t=4 +0.073 | ann n_t=12 +0.058 | una n_t=0 +0.289 | una n_t=4 +0.072 | una n_t=12 +0.057 | P0 0.758
+   L6   Delta by cell: ann n_t=0 +0.136 | ann n_t=4 +0.075 | ann n_t=12 +0.056 | una n_t=0 +0.257 | una n_t=4 +0.075 | una n_t=12 +0.055 | P0 0.762
+   Q7init Delta by cell: ann n_t=0 -0.008 | ann n_t=4 +0.027 | ann n_t=12 +0.049 | una n_t=0 +0.006 | una n_t=4 +0.027 | una n_t=12 +0.046 | P0 0.830
+   training classes Q7: Delta -0.182 [-0.213, -0.151] | per class relu -0.057 tree -0.073 sine -0.160 line -0.237 plane -0.382 | world effect diff48 - same48 +0.434 [+0.372, +0.504]
+   training classes N7: Delta -0.160 [-0.198, -0.124] | per class relu -0.013 tree +0.029 sine +0.095 line -0.373 plane -0.540 | world effect diff48 - same48 +0.326 [+0.278, +0.373]
+
+== VERDICT (ladder fixed before training): rung 4: not a mechanism worth building on in this form | S1 False B1 False M1 True M2 True M3 True
