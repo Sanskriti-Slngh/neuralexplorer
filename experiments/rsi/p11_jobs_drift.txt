@@ -1,0 +1,88 @@
+# Phase 11 changing-environment evaluation (research/rsi_phase11_plan.md section 3-5); waits for the drift trainings
+../p11/drift/tw/R-mean.pt | p11_drift.py conv R-mean tw {P2}/../p11/drift/tw/R-mean.pt
+../p11/drift/tw/R-forget.pt | p11_drift.py conv R-forget tw {P2}/../p11/drift/tw/R-forget.pt
+../p11/drift/tw/R-sched.pt | p11_drift.py conv R-sched tw {P2}/../p11/drift/tw/R-sched.pt
+../p11/drift/tw/R-adapt.pt | p11_drift.py conv R-adapt tw {P2}/../p11/drift/tw/R-adapt.pt
+../p11/drift/tw/R-evid.pt | p11_drift.py conv R-evid tw {P2}/../p11/drift/tw/R-evid.pt
+../p11/drift/tw/R-track.pt | p11_drift.py conv R-track tw {P2}/../p11/drift/tw/R-track.pt
+../p11/drift/dev/Q7-drift_0.pt | p11_drift.py net Q7-drift 0 dev {P2}/../p11/drift/dev/Q7-drift_0.pt | after=../p11/train/Q7-drift_0/done.json
+../p11/drift/dev/Count-drift_0.pt | p11_drift.py net Count-drift 0 dev {P2}/../p11/drift/dev/Count-drift_0.pt | after=../p11/train/Count-drift_0/done.json
+../p11/drift/dev/Rate-drift_0.pt | p11_drift.py net Rate-drift 0 dev {P2}/../p11/drift/dev/Rate-drift_0.pt | after=../p11/train/Rate-drift_0/done.json
+../p11/drift/dev/Q7_0.pt | p11_drift.py net Q7 0 dev {P2}/../p11/drift/dev/Q7_0.pt
+../p11/drift/dev/Q7-drift_rate_0.pt | p11_drift.py net Q7-drift:rate 0 dev {P2}/../p11/drift/dev/Q7-drift_rate_0.pt | after=../p11/train/Q7-drift_0/done.json
+../p11/drift/dev/Q7-drift_eps=0.03_0.pt | p11_drift.py net Q7-drift:eps=0.03 0 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.03_0.pt | after=../p11/train/Q7-drift_0/done.json
+../p11/drift/dev/Q7-drift_eps=0.1_0.pt | p11_drift.py net Q7-drift:eps=0.1 0 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.1_0.pt | after=../p11/train/Q7-drift_0/done.json
+../p11/drift/dev/Q7-drift_eps=0.3_0.pt | p11_drift.py net Q7-drift:eps=0.3 0 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.3_0.pt | after=../p11/train/Q7-drift_0/done.json
+../p11/drift/dev/Q7-drift_eps=1_0.pt | p11_drift.py net Q7-drift:eps=1 0 dev {P2}/../p11/drift/dev/Q7-drift_eps=1_0.pt | after=../p11/train/Q7-drift_0/done.json
+../p11/drift/dev/Q7-drift_eps=3_0.pt | p11_drift.py net Q7-drift:eps=3 0 dev {P2}/../p11/drift/dev/Q7-drift_eps=3_0.pt | after=../p11/train/Q7-drift_0/done.json
+../p11/drift/dev/Q7-drift_eps=e2_0.pt | p11_drift.py net Q7-drift:eps=e2 0 dev {P2}/../p11/drift/dev/Q7-drift_eps=e2_0.pt | after=../p11/train/Q7-drift_0/done.json
+../p11/drift/dev/Q7-drift_1.pt | p11_drift.py net Q7-drift 1 dev {P2}/../p11/drift/dev/Q7-drift_1.pt | after=../p11/train/Q7-drift_1/done.json
+../p11/drift/dev/Count-drift_1.pt | p11_drift.py net Count-drift 1 dev {P2}/../p11/drift/dev/Count-drift_1.pt | after=../p11/train/Count-drift_1/done.json
+../p11/drift/dev/Rate-drift_1.pt | p11_drift.py net Rate-drift 1 dev {P2}/../p11/drift/dev/Rate-drift_1.pt | after=../p11/train/Rate-drift_1/done.json
+../p11/drift/dev/Q7_1.pt | p11_drift.py net Q7 1 dev {P2}/../p11/drift/dev/Q7_1.pt
+../p11/drift/dev/Q7-drift_rate_1.pt | p11_drift.py net Q7-drift:rate 1 dev {P2}/../p11/drift/dev/Q7-drift_rate_1.pt | after=../p11/train/Q7-drift_1/done.json
+../p11/drift/dev/Q7-drift_eps=0.03_1.pt | p11_drift.py net Q7-drift:eps=0.03 1 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.03_1.pt | after=../p11/train/Q7-drift_1/done.json
+../p11/drift/dev/Q7-drift_eps=0.1_1.pt | p11_drift.py net Q7-drift:eps=0.1 1 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.1_1.pt | after=../p11/train/Q7-drift_1/done.json
+../p11/drift/dev/Q7-drift_eps=0.3_1.pt | p11_drift.py net Q7-drift:eps=0.3 1 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.3_1.pt | after=../p11/train/Q7-drift_1/done.json
+../p11/drift/dev/Q7-drift_eps=1_1.pt | p11_drift.py net Q7-drift:eps=1 1 dev {P2}/../p11/drift/dev/Q7-drift_eps=1_1.pt | after=../p11/train/Q7-drift_1/done.json
+../p11/drift/dev/Q7-drift_eps=3_1.pt | p11_drift.py net Q7-drift:eps=3 1 dev {P2}/../p11/drift/dev/Q7-drift_eps=3_1.pt | after=../p11/train/Q7-drift_1/done.json
+../p11/drift/dev/Q7-drift_eps=e2_1.pt | p11_drift.py net Q7-drift:eps=e2 1 dev {P2}/../p11/drift/dev/Q7-drift_eps=e2_1.pt | after=../p11/train/Q7-drift_1/done.json
+../p11/drift/dev/Q7-drift_2.pt | p11_drift.py net Q7-drift 2 dev {P2}/../p11/drift/dev/Q7-drift_2.pt | after=../p11/train/Q7-drift_2/done.json
+../p11/drift/dev/Count-drift_2.pt | p11_drift.py net Count-drift 2 dev {P2}/../p11/drift/dev/Count-drift_2.pt | after=../p11/train/Count-drift_2/done.json
+../p11/drift/dev/Rate-drift_2.pt | p11_drift.py net Rate-drift 2 dev {P2}/../p11/drift/dev/Rate-drift_2.pt | after=../p11/train/Rate-drift_2/done.json
+../p11/drift/dev/Q7_2.pt | p11_drift.py net Q7 2 dev {P2}/../p11/drift/dev/Q7_2.pt
+../p11/drift/dev/Q7-drift_rate_2.pt | p11_drift.py net Q7-drift:rate 2 dev {P2}/../p11/drift/dev/Q7-drift_rate_2.pt | after=../p11/train/Q7-drift_2/done.json
+../p11/drift/dev/Q7-drift_eps=0.03_2.pt | p11_drift.py net Q7-drift:eps=0.03 2 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.03_2.pt | after=../p11/train/Q7-drift_2/done.json
+../p11/drift/dev/Q7-drift_eps=0.1_2.pt | p11_drift.py net Q7-drift:eps=0.1 2 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.1_2.pt | after=../p11/train/Q7-drift_2/done.json
+../p11/drift/dev/Q7-drift_eps=0.3_2.pt | p11_drift.py net Q7-drift:eps=0.3 2 dev {P2}/../p11/drift/dev/Q7-drift_eps=0.3_2.pt | after=../p11/train/Q7-drift_2/done.json
+../p11/drift/dev/Q7-drift_eps=1_2.pt | p11_drift.py net Q7-drift:eps=1 2 dev {P2}/../p11/drift/dev/Q7-drift_eps=1_2.pt | after=../p11/train/Q7-drift_2/done.json
+../p11/drift/dev/Q7-drift_eps=3_2.pt | p11_drift.py net Q7-drift:eps=3 2 dev {P2}/../p11/drift/dev/Q7-drift_eps=3_2.pt | after=../p11/train/Q7-drift_2/done.json
+../p11/drift/dev/Q7-drift_eps=e2_2.pt | p11_drift.py net Q7-drift:eps=e2 2 dev {P2}/../p11/drift/dev/Q7-drift_eps=e2_2.pt | after=../p11/train/Q7-drift_2/done.json
+../p11/drift_tuned_a.done | p11_dtune.py a | after=../p11/drift/tw/R-mean.pt,../p11/drift/tw/R-forget.pt,../p11/drift/tw/R-sched.pt,../p11/drift/tw/R-adapt.pt,../p11/drift/tw/R-evid.pt,../p11/drift/tw/R-track.pt,../p11/drift/dev/Q7-drift_0.pt,../p11/drift/dev/Q7-drift_rate_0.pt,../p11/drift/dev/Q7-drift_eps=0.03_0.pt,../p11/drift/dev/Q7-drift_eps=0.1_0.pt,../p11/drift/dev/Q7-drift_eps=0.3_0.pt,../p11/drift/dev/Q7-drift_eps=1_0.pt,../p11/drift/dev/Q7-drift_eps=3_0.pt,../p11/drift/dev/Q7-drift_eps=e2_0.pt,../p11/drift/dev/Q7-drift_1.pt,../p11/drift/dev/Q7-drift_rate_1.pt,../p11/drift/dev/Q7-drift_eps=0.03_1.pt,../p11/drift/dev/Q7-drift_eps=0.1_1.pt,../p11/drift/dev/Q7-drift_eps=0.3_1.pt,../p11/drift/dev/Q7-drift_eps=1_1.pt,../p11/drift/dev/Q7-drift_eps=3_1.pt,../p11/drift/dev/Q7-drift_eps=e2_1.pt,../p11/drift/dev/Q7-drift_2.pt,../p11/drift/dev/Q7-drift_rate_2.pt,../p11/drift/dev/Q7-drift_eps=0.03_2.pt,../p11/drift/dev/Q7-drift_eps=0.1_2.pt,../p11/drift/dev/Q7-drift_eps=0.3_2.pt,../p11/drift/dev/Q7-drift_eps=1_2.pt,../p11/drift/dev/Q7-drift_eps=3_2.pt,../p11/drift/dev/Q7-drift_eps=e2_2.pt
+../p11/drift/dev/R-mean.pt | p11_drift.py conv R-mean dev {P2}/../p11/drift/dev/R-mean.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/R-forget.pt | p11_drift.py conv R-forget dev {P2}/../p11/drift/dev/R-forget.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/R-sched.pt | p11_drift.py conv R-sched dev {P2}/../p11/drift/dev/R-sched.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/R-adapt.pt | p11_drift.py conv R-adapt dev {P2}/../p11/drift/dev/R-adapt.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/R-evid.pt | p11_drift.py conv R-evid dev {P2}/../p11/drift/dev/R-evid.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/R-track.pt | p11_drift.py conv R-track dev {P2}/../p11/drift/dev/R-track.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/Q7-drift_rmean_0.pt | p11_drift.py net Q7-drift:rmean 0 dev {P2}/../p11/drift/dev/Q7-drift_rmean_0.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/Q7-drift_rshuffle_0.pt | p11_drift.py net Q7-drift:rshuffle 0 dev {P2}/../p11/drift/dev/Q7-drift_rshuffle_0.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/Q7-drift_rmean_1.pt | p11_drift.py net Q7-drift:rmean 1 dev {P2}/../p11/drift/dev/Q7-drift_rmean_1.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/Q7-drift_rshuffle_1.pt | p11_drift.py net Q7-drift:rshuffle 1 dev {P2}/../p11/drift/dev/Q7-drift_rshuffle_1.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/Q7-drift_rmean_2.pt | p11_drift.py net Q7-drift:rmean 2 dev {P2}/../p11/drift/dev/Q7-drift_rmean_2.pt | after=../p11/drift_tuned_a.done
+../p11/drift/dev/Q7-drift_rshuffle_2.pt | p11_drift.py net Q7-drift:rshuffle 2 dev {P2}/../p11/drift/dev/Q7-drift_rshuffle_2.pt | after=../p11/drift_tuned_a.done
+../p11/drift_tuned_b.done | p11_dtune.py b | after=../p11/drift/dev/Q7-drift_0.pt,../p11/drift/dev/Count-drift_0.pt,../p11/drift/dev/Rate-drift_0.pt,../p11/drift/dev/Q7_0.pt,../p11/drift/dev/Q7-drift_rate_0.pt,../p11/drift/dev/Q7-drift_eps=0.03_0.pt,../p11/drift/dev/Q7-drift_eps=0.1_0.pt,../p11/drift/dev/Q7-drift_eps=0.3_0.pt,../p11/drift/dev/Q7-drift_eps=1_0.pt,../p11/drift/dev/Q7-drift_eps=3_0.pt,../p11/drift/dev/Q7-drift_eps=e2_0.pt,../p11/drift/dev/Q7-drift_1.pt,../p11/drift/dev/Count-drift_1.pt,../p11/drift/dev/Rate-drift_1.pt,../p11/drift/dev/Q7_1.pt,../p11/drift/dev/Q7-drift_rate_1.pt,../p11/drift/dev/Q7-drift_eps=0.03_1.pt,../p11/drift/dev/Q7-drift_eps=0.1_1.pt,../p11/drift/dev/Q7-drift_eps=0.3_1.pt,../p11/drift/dev/Q7-drift_eps=1_1.pt,../p11/drift/dev/Q7-drift_eps=3_1.pt,../p11/drift/dev/Q7-drift_eps=e2_1.pt,../p11/drift/dev/Q7-drift_2.pt,../p11/drift/dev/Count-drift_2.pt,../p11/drift/dev/Rate-drift_2.pt,../p11/drift/dev/Q7_2.pt,../p11/drift/dev/Q7-drift_rate_2.pt,../p11/drift/dev/Q7-drift_eps=0.03_2.pt,../p11/drift/dev/Q7-drift_eps=0.1_2.pt,../p11/drift/dev/Q7-drift_eps=0.3_2.pt,../p11/drift/dev/Q7-drift_eps=1_2.pt,../p11/drift/dev/Q7-drift_eps=3_2.pt,../p11/drift/dev/Q7-drift_eps=e2_2.pt,../p11/drift/dev/R-mean.pt,../p11/drift/dev/R-forget.pt,../p11/drift/dev/R-sched.pt,../p11/drift/dev/R-adapt.pt,../p11/drift/dev/R-evid.pt,../p11/drift/dev/R-track.pt,../p11/drift/dev/Q7-drift_rmean_0.pt,../p11/drift/dev/Q7-drift_rshuffle_0.pt,../p11/drift/dev/Q7-drift_rmean_1.pt,../p11/drift/dev/Q7-drift_rshuffle_1.pt,../p11/drift/dev/Q7-drift_rmean_2.pt,../p11/drift/dev/Q7-drift_rshuffle_2.pt
+../p11/drift/test/Q7-drift_0.pt | p11_drift.py net Q7-drift 0 test {P2}/../p11/drift/test/Q7-drift_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Count-drift_0.pt | p11_drift.py net Count-drift 0 test {P2}/../p11/drift/test/Count-drift_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Rate-drift_0.pt | p11_drift.py net Rate-drift 0 test {P2}/../p11/drift/test/Rate-drift_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7_0.pt | p11_drift.py net Q7 0 test {P2}/../p11/drift/test/Q7_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rate_0.pt | p11_drift.py net Q7-drift:rate 0 test {P2}/../p11/drift/test/Q7-drift_rate_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_eps=dev_0.pt | p11_drift.py net Q7-drift:eps=dev 0 test {P2}/../p11/drift/test/Q7-drift_eps=dev_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_eps=e2_0.pt | p11_drift.py net Q7-drift:eps=e2 0 test {P2}/../p11/drift/test/Q7-drift_eps=e2_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rmean_0.pt | p11_drift.py net Q7-drift:rmean 0 test {P2}/../p11/drift/test/Q7-drift_rmean_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rshuffle_0.pt | p11_drift.py net Q7-drift:rshuffle 0 test {P2}/../p11/drift/test/Q7-drift_rshuffle_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_1.pt | p11_drift.py net Q7-drift 1 test {P2}/../p11/drift/test/Q7-drift_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Count-drift_1.pt | p11_drift.py net Count-drift 1 test {P2}/../p11/drift/test/Count-drift_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Rate-drift_1.pt | p11_drift.py net Rate-drift 1 test {P2}/../p11/drift/test/Rate-drift_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7_1.pt | p11_drift.py net Q7 1 test {P2}/../p11/drift/test/Q7_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rate_1.pt | p11_drift.py net Q7-drift:rate 1 test {P2}/../p11/drift/test/Q7-drift_rate_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_eps=dev_1.pt | p11_drift.py net Q7-drift:eps=dev 1 test {P2}/../p11/drift/test/Q7-drift_eps=dev_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_eps=e2_1.pt | p11_drift.py net Q7-drift:eps=e2 1 test {P2}/../p11/drift/test/Q7-drift_eps=e2_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rmean_1.pt | p11_drift.py net Q7-drift:rmean 1 test {P2}/../p11/drift/test/Q7-drift_rmean_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rshuffle_1.pt | p11_drift.py net Q7-drift:rshuffle 1 test {P2}/../p11/drift/test/Q7-drift_rshuffle_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_2.pt | p11_drift.py net Q7-drift 2 test {P2}/../p11/drift/test/Q7-drift_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Count-drift_2.pt | p11_drift.py net Count-drift 2 test {P2}/../p11/drift/test/Count-drift_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Rate-drift_2.pt | p11_drift.py net Rate-drift 2 test {P2}/../p11/drift/test/Rate-drift_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7_2.pt | p11_drift.py net Q7 2 test {P2}/../p11/drift/test/Q7_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rate_2.pt | p11_drift.py net Q7-drift:rate 2 test {P2}/../p11/drift/test/Q7-drift_rate_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_eps=dev_2.pt | p11_drift.py net Q7-drift:eps=dev 2 test {P2}/../p11/drift/test/Q7-drift_eps=dev_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_eps=e2_2.pt | p11_drift.py net Q7-drift:eps=e2 2 test {P2}/../p11/drift/test/Q7-drift_eps=e2_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rmean_2.pt | p11_drift.py net Q7-drift:rmean 2 test {P2}/../p11/drift/test/Q7-drift_rmean_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/Q7-drift_rshuffle_2.pt | p11_drift.py net Q7-drift:rshuffle 2 test {P2}/../p11/drift/test/Q7-drift_rshuffle_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/R-mean.pt | p11_drift.py conv R-mean test {P2}/../p11/drift/test/R-mean.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/R-forget.pt | p11_drift.py conv R-forget test {P2}/../p11/drift/test/R-forget.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/R-sched.pt | p11_drift.py conv R-sched test {P2}/../p11/drift/test/R-sched.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/R-adapt.pt | p11_drift.py conv R-adapt test {P2}/../p11/drift/test/R-adapt.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/R-evid.pt | p11_drift.py conv R-evid test {P2}/../p11/drift/test/R-evid.pt | after=../p11/drift_tuned_b.done
+../p11/drift/test/R-track.pt | p11_drift.py conv R-track test {P2}/../p11/drift/test/R-track.pt | after=../p11/drift_tuned_b.done
+../p11/drift_errs/test.pt | p11_deval.py test | after=../p11/drift/test/Q7-drift_0.pt,../p11/drift/test/Count-drift_0.pt,../p11/drift/test/Rate-drift_0.pt,../p11/drift/test/Q7_0.pt,../p11/drift/test/Q7-drift_rate_0.pt,../p11/drift/test/Q7-drift_eps=dev_0.pt,../p11/drift/test/Q7-drift_eps=e2_0.pt,../p11/drift/test/Q7-drift_rmean_0.pt,../p11/drift/test/Q7-drift_rshuffle_0.pt,../p11/drift/test/Q7-drift_1.pt,../p11/drift/test/Count-drift_1.pt,../p11/drift/test/Rate-drift_1.pt,../p11/drift/test/Q7_1.pt,../p11/drift/test/Q7-drift_rate_1.pt,../p11/drift/test/Q7-drift_eps=dev_1.pt,../p11/drift/test/Q7-drift_eps=e2_1.pt,../p11/drift/test/Q7-drift_rmean_1.pt,../p11/drift/test/Q7-drift_rshuffle_1.pt,../p11/drift/test/Q7-drift_2.pt,../p11/drift/test/Count-drift_2.pt,../p11/drift/test/Rate-drift_2.pt,../p11/drift/test/Q7_2.pt,../p11/drift/test/Q7-drift_rate_2.pt,../p11/drift/test/Q7-drift_eps=dev_2.pt,../p11/drift/test/Q7-drift_eps=e2_2.pt,../p11/drift/test/Q7-drift_rmean_2.pt,../p11/drift/test/Q7-drift_rshuffle_2.pt,../p11/drift/test/R-mean.pt,../p11/drift/test/R-forget.pt,../p11/drift/test/R-sched.pt,../p11/drift/test/R-adapt.pt,../p11/drift/test/R-evid.pt,../p11/drift/test/R-track.pt
