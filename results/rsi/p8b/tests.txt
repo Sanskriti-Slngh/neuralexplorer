@@ -1,0 +1,13 @@
+PASS 1 the schedule harness reproduces the stored Phase 8 normal / entry / off results 76 of 76 tensors (2 announcement settings x 3 conditions x 12, plus 4 capture), max diff 0.0e+00
+PASS 2a marked = normal when unannounced (no marks are visible) max diff 0.0e+00
+PASS 2b marked = entry with no history (the only mark is the entry) max diff 0.0e+00
+PASS 2c marked differs from entry after a history (resets at the 11 earlier family starts change the state) max diff 3.178
+PASS 3a genuine schedule: the bank is at its initial values on entering the target family diff 0.0e+00
+PASS 3b genuine schedule: before the entry reset the bank carries the last family's content diff 5.801
+PASS 4 no history: genuine schedule = none at n_t = 0, 4, 12 (no genuine boundary inside a family) max diff 0.0e+00
+PASS 4b random resets inside the target family change the n_t = 4 result where they occur resets in 49..52: True, diff 0.955
+PASS 5 variable streams: marks at family starts, every family 2-6 tasks 
+PASS 6 evaluation leaves every parameter unchanged 
+PASS 7 cross-rep9 and var9 worlds are independent of every earlier set (mean overlap / independent expectation) cross-rep9 vs cross 0.57/0.57; cross-rep9 vs cross-rep7 0.55/0.56; cross-rep9 vs cross-rep7b 0.57/0.57; cross-rep9 vs cross-rep8 0.55/0.55; cross-rep9 vs var9 0.59/0.59; cross-rep9 vs var-dev 0.58/0.58; var9 vs cross 0.57/0.58; var9 vs cross-rep7 0.63/0.58; var9 vs cross-rep7b 0.62/0.59; var9 vs cross-rep8 0.56/0.56; var9 vs cross-rep9 0.59/0.59; var9 vs var-dev 0.60/0.58
+(main evaluation, one class, N = 300: 160 s)
+ALL PASS
