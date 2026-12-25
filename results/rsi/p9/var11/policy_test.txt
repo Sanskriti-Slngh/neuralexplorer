@@ -1,0 +1,44 @@
+Phase 9 exploratory test of boundary-free rules (specified in research/rsi_phase9_log.md 11:35 before running).
+Fresh worlds var11, N = 300 per held-out class, U networks, same-world 48-task history, unannounced. Mean [95% paired bootstrap].
+
+== U seed 0
+  first contact e(1-3)   auto 0.861 | oracle 0.675 | first2 0.754 | first3 0.695 | AGOP 0.641
+     first2 - auto -0.106 [-0.124, -0.089] | - oracle +0.079 [+0.057, +0.102] | - AGOP +0.114 [+0.071, +0.171]
+     first3 - auto -0.166 [-0.194, -0.139] | - oracle +0.019 [+0.003, +0.038] | - AGOP +0.054 [+0.014, +0.111]
+  first contact e(1-10)  auto 0.524 | oracle 0.457 | first2 0.492 | first3 0.474 | AGOP 0.479
+     first2 - auto -0.032 [-0.037, -0.027] | - oracle +0.034 [+0.023, +0.048] | - AGOP +0.013 [-0.021, +0.054]
+     first3 - auto -0.050 [-0.058, -0.042] | - oracle +0.016 [+0.005, +0.030] | - AGOP -0.005 [-0.038, +0.031]
+  n_t = 4 e(1-3)         auto 0.600 | oracle 0.582 | first2 0.595 | first3 0.605 | AGOP 0.642
+     first2 - auto -0.005 [-0.011, +0.000] | - oracle +0.013 [-0.000, +0.028] | - AGOP -0.047 [-0.086, +0.009]
+     first3 - auto +0.006 [-0.005, +0.015] | - oracle +0.023 [+0.009, +0.037] | - AGOP -0.037 [-0.074, +0.016]
+  n_t = 12 e(1-3)        auto 0.519 | oracle 0.504 | first2 0.531 | first3 0.558 | AGOP 0.644
+     first2 - auto +0.012 [+0.007, +0.017] | - oracle +0.027 [+0.010, +0.046] | - AGOP -0.114 [-0.155, -0.062]
+     first3 - auto +0.039 [+0.029, +0.050] | - oracle +0.054 [+0.036, +0.073] | - AGOP -0.087 [-0.123, -0.040]
+
+== U seed 1
+  first contact e(1-3)   auto 0.871 | oracle 0.676 | first2 0.765 | first3 0.697 | AGOP 0.641
+     first2 - auto -0.106 [-0.123, -0.090] | - oracle +0.090 [+0.057, +0.127] | - AGOP +0.124 [+0.068, +0.199]
+     first3 - auto -0.174 [-0.215, -0.140] | - oracle +0.021 [+0.001, +0.043] | - AGOP +0.056 [+0.010, +0.119]
+  first contact e(1-10)  auto 0.524 | oracle 0.451 | first2 0.493 | first3 0.472 | AGOP 0.479
+     first2 - auto -0.032 [-0.037, -0.026] | - oracle +0.042 [+0.027, +0.062] | - AGOP +0.014 [-0.024, +0.056]
+     first3 - auto -0.052 [-0.066, -0.042] | - oracle +0.021 [+0.009, +0.037] | - AGOP -0.007 [-0.042, +0.036]
+  n_t = 4 e(1-3)         auto 0.595 | oracle 0.576 | first2 0.591 | first3 0.602 | AGOP 0.642
+     first2 - auto -0.004 [-0.010, +0.002] | - oracle +0.015 [+0.001, +0.026] | - AGOP -0.051 [-0.088, -0.005]
+     first3 - auto +0.007 [-0.006, +0.019] | - oracle +0.026 [+0.013, +0.038] | - AGOP -0.040 [-0.076, +0.012]
+  n_t = 12 e(1-3)        auto 0.517 | oracle 0.503 | first2 0.530 | first3 0.557 | AGOP 0.644
+     first2 - auto +0.013 [+0.007, +0.018] | - oracle +0.027 [+0.012, +0.041] | - AGOP -0.115 [-0.148, -0.076]
+     first3 - auto +0.040 [+0.028, +0.052] | - oracle +0.054 [+0.037, +0.072] | - AGOP -0.087 [-0.122, -0.045]
+
+== U seed 2
+  first contact e(1-3)   auto 0.858 | oracle 0.681 | first2 0.749 | first3 0.693 | AGOP 0.641
+     first2 - auto -0.109 [-0.127, -0.090] | - oracle +0.068 [+0.046, +0.089] | - AGOP +0.109 [+0.065, +0.167]
+     first3 - auto -0.165 [-0.195, -0.136] | - oracle +0.012 [-0.002, +0.026] | - AGOP +0.052 [+0.012, +0.107]
+  first contact e(1-10)  auto 0.508 | oracle 0.453 | first2 0.476 | first3 0.459 | AGOP 0.479
+     first2 - auto -0.033 [-0.038, -0.028] | - oracle +0.023 [+0.011, +0.036] | - AGOP -0.003 [-0.035, +0.030]
+     first3 - auto -0.049 [-0.058, -0.041] | - oracle +0.006 [-0.005, +0.017] | - AGOP -0.020 [-0.050, +0.019]
+  n_t = 4 e(1-3)         auto 0.596 | oracle 0.578 | first2 0.594 | first3 0.611 | AGOP 0.642
+     first2 - auto -0.002 [-0.008, +0.005] | - oracle +0.016 [+0.004, +0.030] | - AGOP -0.048 [-0.084, +0.005]
+     first3 - auto +0.015 [+0.004, +0.027] | - oracle +0.032 [+0.020, +0.045] | - AGOP -0.031 [-0.068, +0.022]
+  n_t = 12 e(1-3)        auto 0.529 | oracle 0.516 | first2 0.544 | first3 0.572 | AGOP 0.644
+     first2 - auto +0.015 [+0.009, +0.022] | - oracle +0.027 [+0.007, +0.051] | - AGOP -0.101 [-0.141, -0.050]
+     first3 - auto +0.044 [+0.032, +0.054] | - oracle +0.056 [+0.035, +0.080] | - AGOP -0.072 [-0.109, -0.015]

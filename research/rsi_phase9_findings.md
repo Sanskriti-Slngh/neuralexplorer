@@ -104,7 +104,7 @@ CG avoids the first problem by construction, because it replaces the prior with 
 ### A8. What Branch A shows
 
 1. **No autonomous gate tested here manages the two kinds of memory.** The learned gate is inert, and the hand-designed changepoint gate is too conservative. Neither recovers any of the 0.19 first-task cost of an unannounced switch between different kinds. The oracle reset still shows that the benefit is there to be had.
-2. **The decision is the problem, not the design space or only the optimiser** (section A9). Forcing the fresh path for the first task of the new family recovers the whole reset gain, so a gate of this form *could* work. But no causal cue available within a task tells it when: not the likelihood ratio it read, not prediction error, not the bank's own surprise. At the first task of a family, its own examples are the only evidence there is, so in this stream design the gap may not be closable by any autonomous gate. Changing that would mean changing the task design, which is not done here.
+2. **The decision is the problem, not the design space or only the optimiser** (section A9). Forcing the fresh path for the first task of the new family recovers the whole reset gain, so a gate of this form *could* work. But no causal cue available within a task tells it when: not the likelihood ratio it read, not prediction error, not the bank's own surprise. Detection, however, turns out not to be necessary: a fixed boundary-free rule (fresh path for the first examples of every task) recovers about 90% of the first-contact gap (A10). The learned gate could represent that rule but did not learn it.
 3. **Within-family learning is robust.** Every arm keeps it, and gating does not damage it.
 
 ### A9. Exploratory diagnostics after the result: could any gate of this form work? (evaluation only; development worlds `var-dev`, N = 60 per class; U networks; enter no verdict)
@@ -147,6 +147,44 @@ The groups to separate are:
 - **What a working gate needs:** better evidence than the first task's few examples provide, for example many more examples per task or cues in the inputs. Evidence pooled across tasks does not exist for the first task of a family; from the second task on, the bank already works.
 - **What a gate of the tested form can do:** with the information it has, no policy in this family can do much better than a fixed trade-off between first-contact cost and within-family benefit.
 - **Status:** this is a statement about these networks and this stream design, not about all gates.
+
+### A10. A boundary-free rule recovers most of the first-contact gap (exploratory; chosen on development worlds, tested once on fresh worlds)
+
+The 11:20 conclusion that no autonomous gate could close the gap was wrong. Detection is not needed: hedging early in every task is enough for most of it.
+
+The rule: **predict with the fresh path for the first m examples of every task, then with the network's own weights.**
+- It uses no boundary information. The bank writes are unchanged, because the offset is off at task end.
+- It was found on development worlds (`p9_diag_policy.py`, `results/rsi/p9/diag_policy.txt`).
+- It was then tested once, as specified in the log at 11:35 before running, on fresh worlds `var11` (N = 300 per held-out class, U networks, same-world history, unannounced; `p9_policy_test.py`, `results/rsi/p9/var11/policy_test.txt`).
+
+| Cell (averages of seeds 0–2) | U, own weights | **first 2** | **first 3** | U, oracle reset | AGOP |
+|---|---|---|---|---|---|
+| first contact, examples 1–3 | 0.863 | 0.756 | **0.695** | 0.677 | 0.641 |
+| first contact, examples 1–10 | 0.519 | 0.487 | **0.468** | 0.454 | 0.479 |
+| within family, n_t = 4, examples 1–3 | 0.597 | 0.593 | 0.606 | 0.579 | 0.642 |
+| within family, n_t = 12, examples 1–3 | 0.522 | 0.535 | 0.562 | 0.508 | 0.644 |
+
+Per seed (95% paired intervals in the output file):
+
+| | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| first 3 − own weights, first contact e(1–3) | −0.166 | −0.174 | −0.165 |
+| share of the gap to the oracle reset removed, e(1–3) | 89% | 89% | 93% |
+| first 3 − own weights, first contact e(1–10) | −0.050 | −0.052 | −0.049 |
+| share removed, e(1–10) | 75% | 71% | 89% |
+| first 3 − AGOP, e(1–3) | +0.054 | +0.056 | +0.052 (all exclude 0) |
+| first 3 − AGOP, e(1–10) | −0.005 | −0.007 | −0.020 (all include 0) |
+| first 3 − own weights, n_t = 12 e(1–3) | +0.039 | +0.040 | +0.044 |
+| first 2 − own weights, n_t = 12 e(1–3) | +0.012 | +0.013 | +0.015 |
+
+- **The trade-off is set by m.** "First 2" removes 54–62% of the first-contact gap on examples 1–3 at a within-family cost of about 0.013. "First 3" removes about 90% at a cost of about 0.04 after 12 tasks in the family.
+- **It still does not beat AGOP on examples 1–3** (A1 would still fail). It ties AGOP over examples 1–10.
+
+**What this means for Branch A:**
+- The learned gate had the observation count among its inputs, so it could represent this rule (an offset of about +8 while the count is below m). It did not learn it, which fits A6: an additive offset starting at 0 against log-odds of about −6 receives almost no gradient.
+- The failure of Branch A is therefore at least partly one of optimisation and parametrisation, not of information.
+- This rule is hand-designed, so it is not evidence for the goal. It shows that a learnable gate with a different starting point, for example initialised open or parametrised as a posterior with a learned count-dependent prior, has a concrete target to reach.
+- Training one is a redesign and is not done here.
 
 ## X. Independent experiment: geometry × learner (evaluation only; complete)
 

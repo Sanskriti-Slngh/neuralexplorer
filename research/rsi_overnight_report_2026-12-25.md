@@ -7,7 +7,9 @@ Detailed findings: `research/rsi_phase8b_findings.md` (Phase 8b main result and 
 1. **What we learned.** The part of the lifetime mechanism that transfers is the input metric Q, which the network writes from the AGOP of its own predictions. That metric is good: nearly as good as the true subspace, and better than the metric a conventional online AGOP learner builds from the same experience. The weak parts are the network's own within-task learner and its task-specific slot bank. The learner is worse than a plain GP at every geometry. The bank helps within a family but harms the first contact with a different one, and the network cannot tell when to stop using it.
 2. **Does the autonomous mechanism work? No.** The learned gate fails all five pre-registered criteria. It learned to trust the bank always, so its decisions have no causal effect. The hand-designed changepoint gate moves in the right direction but far too little. Neither recovers any of the cost of an unannounced switch to a different kind of family.
    - The gain is reachable by a gate of this form: forcing the fresh path on the right task recovers all of it.
-   - The obstacle is detection: within the few examples of a task, none of the network's causal signals tells a harmful switch from a safe one (AUC ≤ 0.64).
+   - Detecting the switch is not necessary. A fixed rule with no boundary information, "use the fresh path for the first three examples of every task", recovers about 90% of the first-contact gap. On fresh worlds, every seed, examples 1–3: 0.695 against 0.863 with the network's own weights and 0.677 with the oracle reset. It costs about 0.04 within a family after 12 tasks.
+   - The learned gate could have represented this rule but did not learn it: it started where its gradient vanishes. So the failure is at least partly one of optimisation, not of information.
+   - The rule is hand-designed, so it is not evidence for the goal.
 3. **Strongest existing method.**
    - **On the first three examples of an unseen family:** conventional online AGOP with a GP is strongest. It beats every network variant, including those given oracle resets (about 0.65 against 0.68–0.70).
    - **Over the first ten examples, and within a family:** Q7 with a reset at known family starts is strongest (0.462 against AGOP's 0.503 over ten examples; 0.59 against 0.66 after four tasks in the family).
@@ -61,8 +63,9 @@ Detailed findings: `research/rsi_phase8b_findings.md` (Phase 8b main result and 
 - A gate that reads that evidence, learned or Bayesian, is pushed the wrong way. The changepoint gate also suffers from this. With its training hazard it is also too conservative: even a fixed 50/50 weighting beats its own decisions.
 - **Two exploratory checks after the result** (evaluation only, development worlds; Phase 9 findings A9):
   - **The gate design could work.** Forcing the fresh path for just the first task of the new family recovers the whole reset gain on examples 1–3, on all seeds.
-  - **The information to decide is missing within a task.** No causal cue separates a harmful switch from a safe task per stream better than AUC 0.64 within ten examples: not the likelihood ratio, not prediction error, not the bank's surprise. 0.5 is chance.
-  - **So the failure is in detection.** Single-observation evidence is too noisy. At the first task of a family, there is no other evidence to pool: cross-task evidence only exists from the second task on, where the bank already works.
+  - **The information to detect a switch is missing within a task.** No causal cue separates a harmful switch from a safe task per stream better than AUC 0.64 within ten examples. 0.5 is chance.
+  - **But detection is not needed.** Hedging early in every task works: the fresh path for the first two or three examples of each task, then the network's own weights. That rule, chosen on development worlds and tested once on fresh worlds, removes about 90% (m = 3) or about 58% (m = 2) of the first-contact gap. The within-family cost is about 0.04 or 0.013 respectively.
+  - The learned gate could represent this rule but did not learn it, because an offset that starts at zero against log-odds of about −6 gets almost no gradient.
 
 ## Which existing method is strongest (absolute error)
 
@@ -98,8 +101,6 @@ The worlds differ between rows, so compare within a row.
 
 ## Possible next steps (none started; each needs approval)
 
-1. **Decide what to do about first contact, which these streams may not allow a network to detect.** At the first task of a new family, the only evidence of the switch is that task's own few examples. The within-task check found it too weak (AUC ≤ 0.64 within ten examples). Evidence pooled across tasks cannot help on that task, only on later ones, where the bank already works. So in this stream design no autonomous gate can be expected to close the first-contact gap to the oracle. Two options:
-   - (a) Measure, evaluation only, the best *fixed* trade-off a gate could reach between first-contact cost and within-family benefit. This is cheap, and it says how much an autonomous gate could gain at most.
-   - (b) Change the task design so that switches are detectable, for example longer tasks or cues in the inputs. That changes the problem, so it is your decision.
+1. **Retrain the gate so that it can learn early hedging (a redesign, so it needs approval).** Keep the inputs, but start the gate open, or parametrise it as a posterior with a learned, count-dependent prior. Then test whether a *learned* policy matches or beats the hand-designed "first m examples" rule on the pre-registered criteria. This is the most direct remaining path towards the autonomous part of the goal. It costs about 5 hours of laptop training for three seeds plus matched controls.
 2. **Address the learner, which section X identifies as the bottleneck.** This is the Branch B design: a fresh-start objective and randomised history removal. It was pre-registered but not selected tonight.
 3. **Keep the claim as stated above** until a mechanism the network controls itself passes the pre-registered criteria.
