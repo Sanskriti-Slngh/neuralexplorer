@@ -88,7 +88,7 @@ The worlds differ between rows, so compare within a row.
 
 **Not supported:**
 - **That the network learns better than a conventional learner on the first examples of a new family** (A1 fails everywhere). Its own within-task learner is the limitation.
-- **That it manages its own memory autonomously.** Without being told where families start, it keeps using the bank where it hurts, and neither gate tested fixes this.
+- **That it manages its own memory autonomously.** Without being told where families start, it keeps using the bank where it hurts, and neither gate tested fixes this. A hand-designed rule (fresh path for the first examples of every task) recovers about 90% of the loss. The network did not learn it.
 - **Recursive self-improvement, or "learning to improve its own learning algorithm".** The form of the lifetime update (accumulate the AGOP of one's own predictions into a metric) was designed by us. What the network learned is the predictor that the update feeds on, and a within-task learner. The lifetime change is a change of representation inside a fixed, hand-designed algorithm. It is not a change of the algorithm itself, and the network does not decide when or how to apply it.
 
 ## Limits
