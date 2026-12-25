@@ -62,7 +62,7 @@ Detailed findings: `research/rsi_phase8b_findings.md` (Phase 8b main result and 
 - **Two exploratory checks after the result** (evaluation only, development worlds; Phase 9 findings A9):
   - **The gate design could work.** Forcing the fresh path for just the first task of the new family recovers the whole reset gain on examples 1–3, on all seeds.
   - **The information to decide is missing within a task.** No causal cue separates a harmful switch from a safe task per stream better than AUC 0.64 within ten examples: not the likelihood ratio, not prediction error, not the bank's surprise. 0.5 is chance.
-  - **So the failure is in detection.** Single-observation evidence is too noisy, and a working gate would need evidence pooled from beyond the current task.
+  - **So the failure is in detection.** Single-observation evidence is too noisy. At the first task of a family, there is no other evidence to pool: cross-task evidence only exists from the second task on, where the bank already works.
 
 ## Which existing method is strongest (absolute error)
 
@@ -98,6 +98,8 @@ The worlds differ between rows, so compare within a row.
 
 ## Possible next steps (none started; each needs approval)
 
-1. **Look for switch evidence across tasks, evaluation only, before any training.** The within-task cue check is done, and it is negative (AUC ≤ 0.64 within ten examples). The open question is whether evidence pooled across tasks separates switches better. Two possible sources: how the previous task's errors evolved, and the agreement between the bank and the fresh path across consecutive tasks. If nothing separates switches, autonomous memory management is not possible in this stream design, and the target should change. Either way it is cheap to know.
+1. **Decide what to do about first contact, which these streams may not allow a network to detect.** At the first task of a new family, the only evidence of the switch is that task's own few examples. The within-task check found it too weak (AUC ≤ 0.64 within ten examples). Evidence pooled across tasks cannot help on that task, only on later ones, where the bank already works. So in this stream design no autonomous gate can be expected to close the first-contact gap to the oracle. Two options:
+   - (a) Measure, evaluation only, the best *fixed* trade-off a gate could reach between first-contact cost and within-family benefit. This is cheap, and it says how much an autonomous gate could gain at most.
+   - (b) Change the task design so that switches are detectable, for example longer tasks or cues in the inputs. That changes the problem, so it is your decision.
 2. **Address the learner, which section X identifies as the bottleneck.** This is the Branch B design: a fresh-start objective and randomised history removal. It was pre-registered but not selected tonight.
 3. **Keep the claim as stated above** until a mechanism the network controls itself passes the pre-registered criteria.

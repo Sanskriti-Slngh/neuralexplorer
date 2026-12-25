@@ -104,7 +104,7 @@ CG avoids the first problem by construction, because it replaces the prior with 
 ### A8. What Branch A shows
 
 1. **No autonomous gate tested here manages the two kinds of memory.** The learned gate is inert, and the hand-designed changepoint gate is too conservative. Neither recovers any of the 0.19 first-task cost of an unannounced switch between different kinds. The oracle reset still shows that the benefit is there to be had.
-2. **The decision is the problem, not the design space or only the optimiser** (section A9). Forcing the fresh path for the first task of the new family recovers the whole reset gain, so a gate of this form *could* work. But no causal cue available within a task tells it when: not the likelihood ratio it read, not prediction error, not the bank's own surprise. Making a gate work would need evidence from beyond the current task. That would be a redesign and is not done here.
+2. **The decision is the problem, not the design space or only the optimiser** (section A9). Forcing the fresh path for the first task of the new family recovers the whole reset gain, so a gate of this form *could* work. But no causal cue available within a task tells it when: not the likelihood ratio it read, not prediction error, not the bank's own surprise. At the first task of a family, its own examples are the only evidence there is, so in this stream design the gap may not be closable by any autonomous gate. Changing that would mean changing the task design, which is not done here.
 3. **Within-family learning is robust.** Every arm keeps it, and gating does not damage it.
 
 ### A9. Exploratory diagnostics after the result: could any gate of this form work? (evaluation only; development worlds `var-dev`, N = 60 per class; U networks; enter no verdict)
@@ -144,7 +144,7 @@ The groups to separate are:
 - On averaged likelihood the gate was not just unlucky: the evidence leans the wrong way. On single observations it is close to a coin flip.
 
 **Consequence:**
-- **What a working gate needs:** evidence from beyond the current task's examples. Examples are evidence pooled across tasks, a query-level check, or many more examples per task.
+- **What a working gate needs:** better evidence than the first task's few examples provide, for example many more examples per task or cues in the inputs. Evidence pooled across tasks does not exist for the first task of a family; from the second task on, the bank already works.
 - **What a gate of the tested form can do:** with the information it has, no policy in this family can do much better than a fixed trade-off between first-contact cost and within-family benefit.
 - **Status:** this is a statement about these networks and this stream design, not about all gates.
 
