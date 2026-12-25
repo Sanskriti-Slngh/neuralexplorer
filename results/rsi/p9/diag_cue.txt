@@ -1,0 +1,28 @@
+Phase 9 switch-cue diagnostic (exploratory, added after the Branch A result; development worlds var-dev; N = 60 per class; network U, ungated, unannounced). Cue = mean over the first k observations of the first probe task. k = 1 2 3 5 10
+
+== U seed 0  (group sizes: H0 240, H4 240, Td 257, Tr 43)
+  means over the first 10 observations: H0: llr -0.25, dse -0.03, dlv -0.12, zb 2.26, err^2 fresh 2.568 bank 2.696 | H4: llr -0.38, dse +0.12, dlv -0.12, zb 1.66, err^2 fresh 2.551 bank 2.336 | Td: llr -0.25, dse +0.22, dlv -0.01, zb 1.70, err^2 fresh 1.492 bank 1.385 | Tr: llr -0.24, dse +0.30, dlv -0.01, zb 0.91, err^2 fresh 1.581 bank 1.332
+  AUC H0 vs H4, cue llr: k=1: 0.56 k=2: 0.61 k=3: 0.62 k=5: 0.64 k=10: 0.61
+  AUC H0 vs H4, cue dse: k=1: 0.49 k=2: 0.54 k=3: 0.54 k=5: 0.55 k=10: 0.56
+  AUC H0 vs H4, cue zb : k=1: 0.50 k=2: 0.52 k=3: 0.54 k=5: 0.56 k=10: 0.57
+  AUC Td vs Tr, cue llr: k=1: 0.53 k=2: 0.51 k=3: 0.52 k=5: 0.51 k=10: 0.47
+  AUC Td vs Tr, cue dse: k=1: 0.52 k=2: 0.48 k=3: 0.53 k=5: 0.55 k=10: 0.51
+  AUC Td vs Tr, cue zb : k=1: 0.52 k=2: 0.53 k=3: 0.57 k=5: 0.57 k=10: 0.59
+
+== U seed 1  (group sizes: H0 240, H4 240, Td 257, Tr 43)
+  means over the first 10 observations: H0: llr -0.26, dse -0.09, dlv -0.06, zb 2.33, err^2 fresh 2.530 bank 2.699 | H4: llr -0.38, dse +0.09, dlv -0.07, zb 1.69, err^2 fresh 2.516 bank 2.250 | Td: llr -0.19, dse +0.12, dlv +0.06, zb 1.66, err^2 fresh 1.459 bank 1.445 | Tr: llr -0.28, dse +0.57, dlv +0.04, zb 0.88, err^2 fresh 1.650 bank 1.357
+  AUC H0 vs H4, cue llr: k=1: 0.56 k=2: 0.60 k=3: 0.60 k=5: 0.64 k=10: 0.60
+  AUC H0 vs H4, cue dse: k=1: 0.50 k=2: 0.54 k=3: 0.53 k=5: 0.57 k=10: 0.57
+  AUC H0 vs H4, cue zb : k=1: 0.50 k=2: 0.52 k=3: 0.54 k=5: 0.56 k=10: 0.57
+  AUC Td vs Tr, cue llr: k=1: 0.53 k=2: 0.50 k=3: 0.51 k=5: 0.53 k=10: 0.50
+  AUC Td vs Tr, cue dse: k=1: 0.48 k=2: 0.52 k=3: 0.61 k=5: 0.64 k=10: 0.63
+  AUC Td vs Tr, cue zb : k=1: 0.51 k=2: 0.53 k=3: 0.57 k=5: 0.57 k=10: 0.60
+
+== U seed 2  (group sizes: H0 240, H4 240, Td 257, Tr 43)
+  means over the first 10 observations: H0: llr -0.27, dse -0.05, dlv -0.09, zb 2.25, err^2 fresh 2.641 bank 2.562 | H4: llr -0.39, dse +0.14, dlv -0.10, zb 1.97, err^2 fresh 2.628 bank 2.335 | Td: llr -0.26, dse +0.25, dlv +0.02, zb 1.65, err^2 fresh 1.503 bank 1.379 | Tr: llr -0.32, dse +0.42, dlv +0.02, zb 0.84, err^2 fresh 1.613 bank 1.352
+  AUC H0 vs H4, cue llr: k=1: 0.56 k=2: 0.59 k=3: 0.61 k=5: 0.63 k=10: 0.60
+  AUC H0 vs H4, cue dse: k=1: 0.49 k=2: 0.53 k=3: 0.55 k=5: 0.58 k=10: 0.57
+  AUC H0 vs H4, cue zb : k=1: 0.50 k=2: 0.53 k=3: 0.55 k=5: 0.57 k=10: 0.58
+  AUC Td vs Tr, cue llr: k=1: 0.50 k=2: 0.48 k=3: 0.52 k=5: 0.52 k=10: 0.47
+  AUC Td vs Tr, cue dse: k=1: 0.55 k=2: 0.46 k=3: 0.48 k=5: 0.53 k=10: 0.52
+  AUC Td vs Tr, cue zb : k=1: 0.51 k=2: 0.52 k=3: 0.57 k=5: 0.58 k=10: 0.60

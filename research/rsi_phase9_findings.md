@@ -104,8 +104,49 @@ CG avoids the first problem by construction, because it replaces the prior with 
 ### A8. What Branch A shows
 
 1. **No autonomous gate tested here manages the two kinds of memory.** The learned gate is inert, and the hand-designed changepoint gate is too conservative. Neither recovers any of the 0.19 first-task cost of an unannounced switch between different kinds. The oracle reset still shows that the benefit is there to be had.
-2. **The cue is the problem, not only the optimiser.** The network's per-path likelihoods favour the carried bank on an unseen family. A gate that reads them, learned or Bayesian, is pushed the wrong way. Detecting the switch would need a different signal, for example prediction error against Q-only predictions, or a held-out check within the task. Building one would be a redesign and is not done here.
+2. **The decision is the problem, not the design space or only the optimiser** (section A9). Forcing the fresh path for the first task of the new family recovers the whole reset gain, so a gate of this form *could* work. But no causal cue available within a task tells it when: not the likelihood ratio it read, not prediction error, not the bank's own surprise. Making a gate work would need evidence from beyond the current task. That would be a redesign and is not done here.
 3. **Within-family learning is robust.** Every arm keeps it, and gating does not damage it.
+
+### A9. Exploratory diagnostics after the result: could any gate of this form work? (evaluation only; development worlds `var-dev`, N = 60 per class; U networks; enter no verdict)
+
+**Is the oracle's benefit inside the gate's design space? Yes.** `results/rsi/p9/diag_reset_vs_fresh.txt`. First task of an unseen family after 48 same-world tasks, query error on examples 1–3 / 1–10:
+
+| U seed | auto (carried bank) | reset at the target entry | reset at every true start | **fresh path forced, target task only** | bank forced, target task only |
+|---|---|---|---|---|---|
+| 0 | 0.707 / 0.436 | 0.592 / 0.386 | 0.595 / 0.386 | **0.597** / 0.407 | 0.708 / 0.436 |
+| 1 | 0.705 / 0.447 | 0.599 / 0.452 | 0.605 / 0.429 | **0.600** / 0.415 | 0.705 / 0.447 |
+| 2 | 0.698 / 0.436 | 0.606 / 0.419 | 0.603 / 0.419 | **0.604** / 0.412 | 0.699 / 0.436 |
+
+A gate that opened the fresh path on the right task would recover the whole entry-reset gain on examples 1–3, and most of it over 1–10. The lifetime-wide clamps in A5 understate this, because they also change the history.
+
+**Is there a causal cue that tells it when? No, not within a task.** `p9_diag_cue.py`, `results/rsi/p9/diag_cue.txt`, `diag_cue_perobs.txt`. Cues are computed from the network's own state before each observation is used, and averaged over the first k = 1, 2, 3, 5, 10 observations of the task:
+- **llr**, the likelihood ratio the gate read;
+- **dse**, the log squared-error ratio, fresh against the bank's mixture prediction;
+- **zb**, the bank's calibration surprise.
+
+The groups to separate are:
+- the first task of an unseen family, where a reset helps by about 0.11–0.16, against the same probe after four tasks in the family, where the bank helps;
+- the first task after a switch to a different known kind (reset helps by about 0.19) against one after a related switch (the bank costs nothing).
+
+| | Best AUC over k = 1–10, seeds 0 / 1 / 2 | At k = 3 |
+|---|---|---|
+| unseen family vs within family, llr | 0.64 / 0.64 / 0.63 | 0.62 / 0.60 / 0.61 |
+| unseen family vs within family, dse | 0.56 / 0.57 / 0.58 | 0.54 / 0.53 / 0.55 |
+| unseen family vs within family, zb | 0.57 / 0.57 / 0.58 | 0.54 / 0.54 / 0.55 |
+| different vs related kind, llr | 0.53 / 0.53 / 0.52 | 0.52 / 0.51 / 0.52 |
+| different vs related kind, dse | 0.55 / 0.64 / 0.55 | 0.53 / 0.61 / 0.48 |
+| different vs related kind, zb | 0.59 / 0.60 / 0.60 | 0.57 / 0.57 / 0.57 |
+
+0.5 is chance.
+- On average, the fresh path does predict better on the second and third observations of a new family, by 10–15% lower squared error.
+- But per stream it beats the bank on only 45–57% of observations, because single-observation errors are very noisy.
+- Within the few examples of one task, no cue tested detects a harmful switch reliably enough to act on.
+- On averaged likelihood the gate was not just unlucky: the evidence leans the wrong way. On single observations it is close to a coin flip.
+
+**Consequence:**
+- **What a working gate needs:** evidence from beyond the current task's examples. Examples are evidence pooled across tasks, a query-level check, or many more examples per task.
+- **What a gate of the tested form can do:** with the information it has, no policy in this family can do much better than a fixed trade-off between first-contact cost and within-family benefit.
+- **Status:** this is a statement about these networks and this stream design, not about all gates.
 
 ## X. Independent experiment: geometry × learner (evaluation only; complete)
 

@@ -5,7 +5,9 @@ Detailed findings: `research/rsi_phase8b_findings.md` (Phase 8b main result and 
 ## The short answers
 
 1. **What we learned.** The part of the lifetime mechanism that transfers is the input metric Q, which the network writes from the AGOP of its own predictions. That metric is good: nearly as good as the true subspace, and better than the metric a conventional online AGOP learner builds from the same experience. The weak parts are the network's own within-task learner and its task-specific slot bank. The learner is worse than a plain GP at every geometry. The bank helps within a family but harms the first contact with a different one, and the network cannot tell when to stop using it.
-2. **Does the autonomous mechanism work? No.** The learned gate fails all five pre-registered criteria. It learned to trust the bank always, so its decisions have no causal effect. The hand-designed changepoint gate moves in the right direction but far too little. Neither recovers any of the cost of an unannounced switch to a different kind of family. An oracle reset at the true boundaries shows the gain is there.
+2. **Does the autonomous mechanism work? No.** The learned gate fails all five pre-registered criteria. It learned to trust the bank always, so its decisions have no causal effect. The hand-designed changepoint gate moves in the right direction but far too little. Neither recovers any of the cost of an unannounced switch to a different kind of family.
+   - The gain is reachable by a gate of this form: forcing the fresh path on the right task recovers all of it.
+   - The obstacle is detection: within the few examples of a task, none of the network's causal signals tells a harmful switch from a safe one (AUC ≤ 0.64).
 3. **Strongest existing method.**
    - **On the first three examples of an unseen family:** conventional online AGOP with a GP is strongest. It beats every network variant, including those given oracle resets (about 0.65 against 0.68–0.70).
    - **Over the first ten examples, and within a family:** Q7 with a reset at known family starts is strongest (0.462 against AGOP's 0.503 over ten examples; 0.59 against 0.66 after four tasks in the family).
@@ -57,6 +59,10 @@ Detailed findings: `research/rsi_phase8b_findings.md` (Phase 8b main result and 
 - A diagnostic run after the result shows why. After 48 tasks the fresh path starts at log-odds of about −6, so an additive gate initialised at zero gets almost no gradient, and it learned a small *negative* offset.
 - More fundamentally, the network's own per-path likelihoods favour the carried bank on a new family (falling to about −8 over ten examples), even though the bank is the wrong choice there.
 - A gate that reads that evidence, learned or Bayesian, is pushed the wrong way. The changepoint gate also suffers from this. With its training hazard it is also too conservative: even a fixed 50/50 weighting beats its own decisions.
+- **Two exploratory checks after the result** (evaluation only, development worlds; Phase 9 findings A9):
+  - **The gate design could work.** Forcing the fresh path for just the first task of the new family recovers the whole reset gain on examples 1–3, on all seeds.
+  - **The information to decide is missing within a task.** No causal cue separates a harmful switch from a safe task per stream better than AUC 0.64 within ten examples: not the likelihood ratio, not prediction error, not the bank's surprise. 0.5 is chance.
+  - **So the failure is in detection.** Single-observation evidence is too noisy, and a working gate would need evidence pooled from beyond the current task.
 
 ## Which existing method is strongest (absolute error)
 
@@ -92,6 +98,6 @@ The worlds differ between rows, so compare within a row.
 
 ## Possible next steps (none started; each needs approval)
 
-1. **Test a better switch cue, evaluation only, before any training.** Check on development worlds whether a signal other than the per-path likelihood separates different-kind switches from related ones. Candidates: the prediction error of the bank against a Q-only fresh learner on each new example, or a within-task held-out check. If no cue separates them, a gate cannot work, and that is worth knowing cheaply.
+1. **Look for switch evidence across tasks, evaluation only, before any training.** The within-task cue check is done, and it is negative (AUC ≤ 0.64 within ten examples). The open question is whether evidence pooled across tasks separates switches better. Two possible sources: how the previous task's errors evolved, and the agreement between the bank and the fresh path across consecutive tasks. If nothing separates switches, autonomous memory management is not possible in this stream design, and the target should change. Either way it is cheap to know.
 2. **Address the learner, which section X identifies as the bottleneck.** This is the Branch B design: a fresh-start objective and randomised history removal. It was pre-registered but not selected tonight.
 3. **Keep the claim as stated above** until a mechanism the network controls itself passes the pre-registered criteria.

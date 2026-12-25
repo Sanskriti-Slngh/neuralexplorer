@@ -1,0 +1,7 @@
+Is the oracle reset's benefit inside the gate's design space? (exploratory; development worlds var-dev; N = 60 per held-out class; unannounced)
+First task of an unseen family after 48 same-world tasks; query error examples 1-3 / 1-10 (as the Phase 9 report):
+  auto = carried bank | entry reset = bank reset to its initial state at the target entry only | genuine = reset at every true family start
+  fresh@target = carried bank but the fresh path forced (offset +8) for the target task only | bank@target = offset -8 for the target task only
+  U seed 0: auto 0.707 / 0.436 | entry reset 0.592 / 0.386 | genuine 0.595 / 0.386 | fresh@target 0.597 / 0.407 | bank@target 0.708 / 0.436
+  U seed 1: auto 0.705 / 0.447 | entry reset 0.599 / 0.452 | genuine 0.605 / 0.429 | fresh@target 0.600 / 0.415 | bank@target 0.705 / 0.447
+  U seed 2: auto 0.698 / 0.436 | entry reset 0.606 / 0.419 | genuine 0.603 / 0.419 | fresh@target 0.604 / 0.412 | bank@target 0.699 / 0.436
