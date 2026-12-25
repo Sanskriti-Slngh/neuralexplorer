@@ -1,214 +1,333 @@
-# Phase 10 plan (DRAFT for approval, 2026-12-25): does the Q7-written geometry's advantage come from learning?
+# Phase 10 pre-registration: does the Q7-written geometry's advantage come from learning? (2026-12-25)
 
-Status: **proposal only.**
-- Nothing in it has been run, and no training starts before approval.
-- The proposed gate retraining is paused at the user's request.
-- The plan will be committed and pushed as the pre-registration *before* any Phase 10 output is computed. Any edit after approval becomes a dated addendum.
+**Status: pre-registered.** This file, with its conditional decision tree, is committed and pushed before any Phase 10 output is computed, including development tuning.
+- Edits after this commit are dated addenda at the end. Implementation deviations are logged in `research/rsi_phase10_log.md` before the affected output exists.
+- The gate retraining stays paused. Earlier verdicts (Phases 7–9) stand.
+- Literature and competitor rationale: `research/rsi_phase10_literature.md`.
 
-Literature and competitor rationale: `research/rsi_phase10_literature.md`.
+**Approval (user, 2026-12-25), summarised:**
+- **Stage 1:** the complete evaluation-only study.
+- **Stage 2:** conditional core training.
+- **Stage 3:** a conditional in-context transformer benchmark.
+- **Limits:** at most 70 CPU-hours in total including evaluation; at most 3 concurrent trainings, with memory and thermal monitoring; laptop CPU only.
+- **Data and code:** confirmation families untouched; commit and push everything.
+- **Conduct:** do not pause between authorised stages to ask; stop before any further architecture redesign.
+- **Deferred:** the optional random-backbone and off-distribution retrainings. The evaluation-only random-backbone control stays.
 
-## 0. Starting point
+## 0. Background
 
-**Phase 9 section X** (`research/rsi_phase9_findings.md`; fresh worlds `cross-rep10`; one GP learner):
-- At the first task of an unseen family after 48 same-world tasks, the geometry the trained Q7 network wrote gives 0.490 on examples 1–3 and 0.310 on 1–10.
-- AGOP gives 0.531 / 0.376, identity 0.616 / 0.470 and the oracle subspace 0.483 / 0.293.
-- Q7's geometry is within 0.005–0.018 of the oracle.
+**Phase 9 section X** (fresh worlds `cross-rep10`, one GP learner). At the first task of an unseen family after 48 same-world tasks, examples 1–3 / 1–10:
 
-**What section X did not separate.** The AGOP reference differs from Q7's write in several ways that have nothing to do with learning:
+| Geometry | Error |
+|---|---|
+| trained Q7's written geometry | 0.490 / 0.310 |
+| AGOP | 0.531 / 0.376 |
+| identity | 0.616 / 0.470 |
+| oracle | 0.483 / 0.293 |
 
-| | Q7's write | AGOP reference in section X |
-|---|---|---|
-| Normalisation | each task's gradient outer product normalised to unit Frobenius norm | tasks summed unnormalised |
-| Accumulation | running mean, with a learned rate | plain sum |
-| Recursion | gradients taken *through the current Q*, as in a recursive feature machine (RFM) | each task's GP fitted on raw inputs |
-| Predictor whose gradient is taken | a mixture posterior on a frozen, pretrained backbone, with a slot bank that pools across tasks | a per-task GP with a fixed lengthscale |
+The AGOP reference differed from Q7's write in normalisation, accumulation, recursion and predictor. It is also the weakest member of the conventional family.
 
-The conventional family also contains much stronger estimators than AGOP-sum, for example Stein moments and a shared metric fitted by marginal likelihood (literature review section 6). Phase 10 asks whether the advantage survives all of this.
+**Facts checked before writing this plan** (code and parameter values, not results):
+- **Learned ε:** the trained Q7 learned ε = 0.135 / 0.137 / 0.131 (seeds 0 / 1 / 2) against e² = 7.389 at initialisation. With ε = e², Q stays close to I during the history.
+- **Untrained networks:** the untrained Q7 (`Q7init`) has the same pretrained frozen backbone and a zero-output rate network (rate exactly 1/(N+1)).
+- **Shared schedules:** in `p6_tasks.cross_streams` the sequence of 12 history family kinds is drawn once per call. So all streams of one class in one world set share one history schedule. Section X had 4 schedules per world set, and its intervals treated streams as independent. Phase 10 corrects this (section 2).
 
 ## 1. Questions
 
-**Q1, learning.** Is the trained Q7 geometry better than the geometry the same architecture writes with its meta-parameters at initialisation, using the same pretrained backbone?
+**Q1, learning.** Is the trained geometry better than the geometry the same architecture writes untrained?
 
-**Q2, implementation.** Does the trained Q7 geometry still beat the best conventional estimator once that estimator shares Q7's normalisation, accumulation, recursion and output map?
+**Q2, implementation.** Does it beat the best conventional estimator that shares Q7's normalisation, accumulation, recursion and output map?
 
-**Q3, decomposition.** How much of the advantage comes from each part:
+**Q3, decomposition.** Which part contributes:
 - (a) the pretrained backbone;
-- (b) the learned prediction mechanism (bank, head and editors);
+- (b) the learned prediction mechanism;
 - (c) the learned accumulation rate;
-- (d) the learned transformation strength ε?
+- (d) the learned history ε (transformation strength)?
 
-**Q4, generalisation.** Does the answer to Q1 and Q2 hold off the training distribution? This is split into zero-shot tests (same networks) and settings that require retraining.
+**Q4, generalisation.** Zero-shot generalisation (same networks), and retrained input dimensions.
 
-## 2. Fixed parts (identical for every arm)
+## 2. Fixed parts
 
-**Downstream learner.** The section X GP:
-- RBF kernel, signal variance 4, noise variance NOISE²;
-- an evidence-weighted mixture over the lengthscale grid {0.5, 0.8, 1.2, 2.0, 3.0};
-- input map x → Q_ε(M̂) x, where M̂ = M/‖M‖_F and Q_ε(M) = (M + εI)/(‖M‖_F + ε).
+### Downstream learner (every arm)
 
-**Matched normalisation and regularisation.**
-- Every geometry M is put through the same map.
-- ε is tuned **per arm** on development worlds only, from one wide grid: ε ∈ {1/64, 1/32, …, 8}, 10 values.
-- Scale-equivalence: Q_ε(cM) at εc equals Q_ε(M) at ε, so normalising M first loses nothing.
-- Secondary analyses: (i) each method's native convention, untuned; (ii) a hard rank-r projection onto the top eigenvectors, with r either known or chosen by the largest eigengap.
+`p6_refs.probe_err`:
+- RBF kernel, amplitude 4, noise variance σ² of the evaluation worlds;
+- evidence-weighted mixture over lengthscales {0.5, 0.8, 1.2, 2.0, 3.0};
+- metric G = Q²/λ_max(Q²), with Q = Q_ε((M̂)^s), M̂ = M/‖M‖_F, and Q_ε(X) = (X + εI)/(‖X‖_F + ε).
 
-**Matched information budget.**
-- Every geometry is built from the same 48 history tasks × 5 examples, in the same order, with the same task boundaries. Nothing has access to family identity, kind or the subspace U.
-- Online methods make a single pass.
-- Multi-pass methods (the batch shared-metric GP) are labelled as upper references "on the same data, unlimited passes".
-- The probe learner sees the same 0–10 probe examples.
+**Downstream tuning** (per arm, and per seed for network arms):
+- ε ∈ {1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 4, 8} × s ∈ {½, 1};
+- chosen on development worlds only, minimising e(1–10) averaged over held-out classes.
+- This downstream ε is **distinct from the history ε** inside Q7's recursion (section 3).
+- **Native conventions** (secondary): each method's own map, untuned. For the shared-metric GP, the fitted metric itself.
 
-**Primary cell** (unchanged from section X):
-- original fixed-length streams (`p6_tasks.cross_streams`), announced;
-- the first task (n_t = 0) of a held-out family (quad, bump, abs, sine-two) after a 48-task same-world history;
+### Bridge to section X
+
+1. On the section X test worlds (`cross-rep10`), recompute A1 and B1 with section X's own convention:
+   - geometry scaled per stream to ‖Macc‖_F;
+   - ε = the learned ε × the section X tuned factor;
+   - s = 1.
+   The stored section X tensors must be **reproduced exactly**.
+2. Compute the new convention (unit-norm geometry, one ε, s tuned) on the same worlds and report the difference.
+
+Under section X's convention, the effective ε per unit-norm geometry varies per stream: ε/‖Macc‖_F. That is the expected source of any difference.
+
+### Worlds and schedules
+
+Each evaluation set is drawn as **10 independent history schedules per class**, each its own sub-tag `<tag>/s<j>`, with N/10 streams per schedule.
+
+| Role | Streams |
+|---|---|
+| Primary | announced, original fixed-length streams (`p6_tasks.cross_streams`) |
+| Secondary | unannounced, variable-length streams (`p8b_tasks.cross_streams_var`, use = 0) |
+
+| Tag | Role | N per class |
+|---|---|---|
+| `p10-dev` | development, primary type | 150 (10 × 15) |
+| `p10-test` | primary test | 300 (10 × 30) |
+| `p10-var-test` | secondary test | 300 |
+| `p10-gen/<axis>=<level>` | zero-shot axes | 300 (10 × 30) per level |
+| `p10-trainworld` | B3m's hyperparameter fit; targets are the training kinds relu, tree, sine, line and plane | 150 per kind |
+
+- Hyperparameters are tuned once on `p10-dev` and **used unchanged** for the secondary test and every axis, for every arm alike.
+- Tests check that the schedules differ across groups, and that the new tags are independent of every earlier tag.
+
+**Uncertainty: cluster bootstrap.**
+- Within each class, resample the 10 schedule clusters with replacement; 2,000 resamples. The statistic is the mean over classes of the class means.
+- Intervals are 95% percentile intervals.
+- The naive stream-level interval is reported beside it for the primary contrasts.
+
+### Primary cell
+
+- The first task (n_t = 0) of a held-out family (quad, bump, abs, sine-two) after a 48-task same-world history.
 - **e(1–3)** and **e(1–10)**.
-- Secondary: a different-world history (does the method wrongly import geometry?) and no history.
+- Secondary cells: a different-world history, and no history.
 
-**Worlds.**
-- Development: `cross-rep8`, already seen; it is used for every tuning choice.
-- Test: fresh tags never used before: `p10-test` for the main comparison, and `p10-gen-*` for the generalisation axes.
-- N = 300 streams per class.
-- Confirmation kinds (relu-tanh, tree-oblique, sine-relu, axis-lines, three-lines) and their data stay untouched.
+### Information budget
 
-**Networks.**
-- Phase 7 Q7 seeds 0, 1, 2 and their saved initialisations (`Q7init`: the same frozen pretrained backbone, all other parameters at initialisation).
-- New trainings only where listed in section 6.
+- Every geometry uses only the 48 × 5 history examples, in stream order, and task boundaries.
+- Announcement marks exist only in the primary streams, where they are visible to the network as in section X.
+- No method sees U, kinds or family identity.
+- Each method's access is tabulated as one of:
+  - **one-pass online:** each example used once, when it arrives;
+  - **online refit:** revisits stored past data;
+  - **batch multi-pass.**
 
-**Statistics.**
-- Each seed is judged separately; a criterion holds only if it holds on all three seeds.
-- Paired across streams; 1,000 bootstrap resamples; 95% intervals.
-- "Lower" means a difference of at least 0.02 with the interval excluding 0.
+### Verdict categories
 
-## 3. Arms (all go through the same GP)
+For a contrast d = e(arm) − e(comparator), per seed, with point estimate p and interval [lo, hi]:
 
-### A. Geometries written by the network (evaluation only unless marked)
+| Category | Condition |
+|---|---|
+| **superior** | p ≤ −0.02 and hi < 0 |
+| **inferior** | p ≥ +0.02 and lo > 0 |
+| **practically equivalent** | −0.02 < lo and hi < +0.02 |
+| **inconclusive** | anything else |
 
-| Arm | What it is | Isolates |
+The categories are mutually exclusive. A claim needs the same category on **all three seeds**; otherwise the result is "mixed" and reported per seed. **A failure to show superiority is never read as equivalence or as absence of learning.**
+
+### Headroom
+
+For every arm, e(arm) − e(oracle) at the primary cell.
+- If the best conventional arm is within 0.02 of the oracle on a metric, superiority over it by 0.02 is nearly impossible. That case is flagged as **ceiling**, not read as equivalence.
+- The 0.02 threshold is kept.
+
+### Cost
+
+For every method:
+- CPU-seconds per stream for building the geometry;
+- state memory (floats kept between tasks);
+- peak RSS of its job;
+- information access, as above.
+
+## 3. Arms
+
+### A. Network-written geometries (evaluation only, except A3b and A4b)
+
+Seeds 0, 1, 2. Phase 7 checkpoints; initialisations `p7/init/Q7init.pt` and `p7/rep/init/Q7init_{1,2}.pt`.
+
+| Arm | Definition |
+|---|---|
+| A1 | trained Q7 |
+| A2 | Q7init: same pretrained backbone, all meta-parameters at initialisation |
+| A3a | trained Q7, rate network's last layer set to 0, so the rate = 1/(N+1) running mean (knock-out) |
+| A4a | trained Q7 with the **history ε** set to e² (the initialisation value) |
+| A4a\* | trained Q7 with the history ε set to ε_h\*, chosen on `p10-dev` from {0.03, 0.1, 0.3, 1, 3, e²} ∪ {learned} by e(1–10) after downstream tuning (nested) |
+| A5 | parameter transplant, 2 × 2 × 2: prediction mechanism {trained, init} × rate network {trained, init (zero output = fixed running mean)} × log ε {trained, init}. "Prediction mechanism" = every parameter except `q_net.*` and `log_eps` (the backbone is frozen and identical). Corners: (T,T,T) = A1, (I,I,I) = A2, (T,I,T) = A3a, (T,T,I) = A4a. Off-corner cells are counterfactual. |
+| A6 | A2 with a random backbone: `bb.*`, `L0` and `log_lam` replaced by those of a seedless build under `torch.manual_seed(7000 + s)` |
+| A7 | trained Q7 with the bank reset before every history task |
+| A3b | *(Stage 2)* retrained Q7-fixrate: no rate network, rate 1/(N+1); everything else as Phase 7 (recipe, budget, streams, seeds) |
+| A4b | *(Stage 2)* retrained Q7-fixeps: log ε frozen at log ε_h\* (the development-selected fixed history ε, the strongest fixed-strength control) |
+
+Because the downstream GP re-tunes its own ε, the history ε acts only through the recursive writes during the history.
+
+### B. Conventional estimators (no meta-learning; deterministic, so the same for every seed)
+
+**B1, AGOP-sum.** `p6_refs.task_agop` (per-task GP with lengthscale 1.2), summed. One-pass online.
+
+**B2, AGOP-matched.**
+- Per-task GP, posterior mean as the evidence-weighted mixture over the lengthscale grid (configuration "ev"), or lengthscale 1.2 ("fix").
+- The per-task AGOP is normalised to unit Frobenius norm and averaged with rate 1/(N+1).
+- One-pass online.
+
+**B3, recursive AGOP (online RFM).**
+- Q = I to start. At task t:
+  1. inputs z = x Q_t / λ_max(Q_t);
+  2. fit the per-task GP as in B2 "ev";
+  3. g = ∇_x of the mixture posterior mean at the task's inputs, taken through the map;
+  4. normalise the task's gradient outer product, update the running mean 1/(N+1);
+  5. Q_{t+1} = Q_{ε_h}(Macc^{s_h}).
+- Configurations: ε_h ∈ {0.03, 0.1, 0.3, 1, 3, e²} × s_h ∈ {½, 1}, chosen on `p10-dev`.
+- One-pass online, the same per-task information as Q7.
+
+**B3m.** B3 with its configuration chosen on `p10-trainworld` (training kinds as targets) instead of on development worlds: a conventional method whose few scalars are fitted on training worlds.
+
+**B4, Stein moments** (Gaussian inputs). Per task, β = mean(y x) and S = mean(y (x xᵀ − I)). Two configurations:
+- **plain:** M = A₁/‖A₁‖_F + c A₂/‖A₂‖_F, with A₁ = Σ_t β_t β_tᵀ and A₂ = Σ_t S_t²;
+- **split:** the products use two halves of each task's examples (β^a β^bᵀ, S^a S^b), symmetrised, with negative eigenvalues clamped.
+
+c ∈ {0, ¼, 1, 4, ∞}, chosen on `p10-dev`. One-pass online.
+
+**B5, shared-metric GP.** Metric L (D × D, initialised I/1.2; or rank 2), kernel 4·exp(−½‖L(x − x′)‖²) + σ²I, Adam with lr 0.05. Output M = (LᵀL)^{1/2}.
+
+| Variant | Procedure | Access |
 |---|---|---|
-| **A1** | trained Q7 (as in section X) | – |
-| **A2** | Q7init: same pretrained backbone, every meta-parameter at initialisation (rate = 1/(N+1) running mean, ε = e², prediction mechanism untrained) | all learning (A1 − A2) |
-| **A3a** | trained Q7, rate network output forced to 0, so the rate is the running mean 1/(N+1) (knock-out) | learned accumulation, given the rest trained |
-| **A3b** | **retrained** Q7-fixrate: no rate network, everything else trained, same budget (3 seeds) | learned accumulation, with co-adaptation allowed |
-| **A4a** | trained Q7 with ε reset to e² during the history (knock-out) | learned strength, given the rest trained |
-| **A4b** | **retrained** Q7-fixeps: ε fixed at e², everything else trained (3 seeds) | learned strength, with co-adaptation allowed |
-| **A5** | 2 × 2 × 2 parameter transplant, with the pretrained backbone: prediction mechanism {trained, init} × accumulation rate {trained, fixed} × strength {trained, init}. The corners include A1, A2, A3a and A4a. | main effects and interactions of (b), (c), (d) |
-| **A6** | Q7init with a **random** (not pretrained) backbone of the same architecture | (a) the pretrained backbone, without meta-learning |
-| **A7** | trained Q7 with the bank reset at every task during the history (so the predictor does not pool across tasks) | whether the bank's pooling feeds the geometry |
+| B5s | 20 steps on the current task's marginal likelihood after each task | one-pass online (gradient steps) |
+| B5o | 20 steps after each task on the summed marginal likelihood of all tasks so far | online refit, multi-pass |
+| B5b | 300 steps on all 48 tasks, 3 initial lengthscales {0.8, 1.2, 2.0}, keep the best objective | batch multi-pass reference |
 
-Note on (d): the downstream GP re-tunes ε for every arm. So a learned ε can matter only through the *recursive writes during the history*, because Q shapes the predictions whose gradients are written. A4a, A4b and A5 test exactly that.
+**Best one-pass conventional arm (B\*).** The B1–B4 or B5s configuration with the lowest development e(1–10), fixed before the test.
 
-### B. Conventional estimators (no meta-learning; same data; same output map)
-
-| Arm | Estimator | Why |
-|---|---|---|
-| **B1** | AGOP-sum: the section X / `p6_refs` reference (per-task GP, fixed lengthscale 1.2, summed outer products) | continuity |
-| **B2** | AGOP-matched: per-task GP with evidence-weighted lengthscale (the same hyperprior as the downstream GP); per-task unit-Frobenius normalisation; running mean 1/(N+1) | removes the normalisation and accumulation differences |
-| **B3** | **Recursive AGOP (online RFM)**: at task t, fit the GP in the current geometry z = Q_t x, take its posterior-mean gradient with respect to x *through Q_t*, normalise, update the running mean, Q_{t+1} = Q_ε(M). Power s ∈ {1, ½}; the recursion's ε is tuned on development worlds separately from the output ε. | **the same recursive input transformation and per-task normalisation as Q7**: removes every implementation difference except the learned predictor |
-| **B3m** | B3 with its handful of hyperparameters (recursion ε, s, rate schedule, lengthscale grid) fitted on **training-world streams** by grid search (never on development or test) | a conventional method with a few *learned* scalars |
-| **B4** | Stein moments: Σ_t (β_t β_tᵀ + c S_t S_tᵀ), with β_t = mean(y x) and S_t = mean(y (x xᵀ − I)); c tuned on development worlds; per-task normalised and raw variants | exact for Gaussian inputs; the closest statistical competitor (Gulluk et al. 2021) |
-| **B5o** | Shared-metric GP, online: a Mahalanobis metric (full D × D, and rank k = 2) maximising Σ_t log p(y_t ∣ X_t, metric), with a fixed number of warm-started Adam steps after each task | strongest practical conventional method (LIBO-style); it uses gradient steps, which is stated |
-| **B5b** | Shared-metric GP, batch: all 48 tasks, 5 restarts | multi-pass upper reference on the same data |
+**Best multi-pass reference (B\*\*).** The better of B5o and B5b on development worlds.
 
 ### C. References
 
-Identity (the fresh GP) and the oracle U Uᵀ.
+Identity (fresh GP), and the oracle U Uᵀ.
 
-### D. Optional, Tier 3 (needs training)
+### D. Stage 3: in-context transformer (if triggered)
 
-**T1**: a small transformer meta-trained on the same streams to predict in context, with its geometry read out as the AGOP of its in-context predictions over the history examples. It tests whether any meta-trained in-context learner writes as good a geometry.
+- **Architecture:** the Phases 1–2 transformer learner (`fwp.Learner("tf")`, 4 layers, width 64), taking the same tokens.
+- **Training:** the Phase 7 streams (`p7_tasks.batch_world7`), 5,000 steps, the Phase 7 budget, seeds 0–2.
+- **Geometry:** the matched readout of Q7's write. For each history task, the normalised gradient outer product of the transformer's in-context prediction for that task, at the task's inputs, after reading the task; averaged over tasks. Then into the same GP and the same tuning.
+- **Native performance:** its own probe errors at the primary cell, against Q7's own learner, A1-GP and B\*-GP.
+- Any further detail is fixed in a dated addendum before its training.
 
-## 4. Hypotheses (recorded before any result)
+## 4. Hypotheses and outcomes (each seed separately; claims need all three seeds)
 
-| | Hypothesis | Prediction recorded now |
+**H1 (learning), A1 − A2:**
+- *holds*: e(1–10) superior **and** e(1–3) hi < 0;
+- *fails conclusively*: e(1–10) equivalent or inferior;
+- *inconclusive*: otherwise.
+
+**H2 (survives conventional), A1 − B\*:**
+- *holds*: e(1–10) superior **and** e(1–3) hi < 0;
+- *conventional matches*: e(1–10) equivalent;
+- *conventional better*: e(1–10) inferior;
+- *inconclusive*: otherwise.
+
+**H2b.** A1 − B\*\* (multi-pass): category reported.
+
+**H3 (decomposition).**
+- A5 main effects, each the average of the 4 contrasts that differ only in that factor; categories on e(1–10).
+- A3a, A4a and A4a\* against A1.
+- In Stage 2, A3b and A4b against A1. Equivalent means "learning this component during training is not needed".
+
+**H4 (backbone).** A2 − A6, category.
+
+**H5 (zero-shot).** H1 and H2 categories at every axis level (section 5). "Advantage survives meaningful shift" means H2 holds at ≥ 75% of the off-training levels: 10 of the 13 marked †.
+
+**H6 (input dimension, Stage 2b).** H1 and H2 at D = 8 and at D = 16.
+
+**Reported throughout:**
+- absolute errors for every arm;
+- the ladder B1 → B2 → B3 → A2 → A1, each step as a paired contrast;
+- headroom against the oracle;
+- the secondary unannounced test: H1 and H2 categories, enters no trigger;
+- the cost table.
+
+**Predictions recorded now:**
+- H1 holds.
+- H2 uncertain. B3 or B4 may close much of the gap, and B5o or B5b may beat A1.
+- H3: (b) carries most of the effect.
+- H4: small.
+- H5: weakens with noise, r = 3 and new classes.
+
+## 5. Zero-shot axes (D = 4, the same networks, evaluation only)
+
+Every level uses the primary stream type, 10 schedules × 30 streams per class, held-out targets (unless stated) and primary-tuned hyperparameters. Levels marked † are off-training.
+
+| Axis | Levels | Implementation |
 |---|---|---|
-| **H1** learning | A1 − A2 lower on e(1–10), and e(1–3) upper bound < 0 | holds (section X and Phase 8 suggest trained Q is near-oracle; Q7init's is not) |
-| **H2** survives matched implementation | A1 − best-conventional lower on e(1–10), with e(1–3) upper bound < 0. "Best-conventional" is the single B arm (B2, B3, B3m, B4 or B5o) with the lowest e(1–10) **on development worlds**, chosen before the test. | uncertain. B3 and B4 may close most of the gap; B5o may match or beat Q7 |
-| **H2b** against the batch upper reference | A1 − B5b reported, no rule | B5b ≤ A1 |
-| **H3** decomposition | A factor (b), (c) or (d) "contributes" if its A5 main effect is lower on e(1–10). Interactions are reported. | (b), the prediction mechanism, carries most of it; (c) and (d) are small |
-| **H4** backbone | A2 − A6 lower on e(1–10) | small |
-| **H5** zero-shot generalisation | For each off-training level of each axis in section 5, H1 and H2 are re-tested. "Generalises" means they hold at ≥ 75% of off-training levels on all seeds. | weakens with noise, r = 3 and new classes |
-| **H6** new input dimensions (retrained) | H1 and H2 at D = 8 and D = 16 | uncertain |
+| subspace rank r | 1, 2, 3† | r fixed per level; r = 3 with RMAX = 3 |
+| noise σ | 0.03†, 0.3†, 0.5† (0.1 is the primary) | observation noise; every GP component uses the true σ; the network keeps its learned noise |
+| history length (tasks) | 4, 12, 24, 96†, 192† | PMAX |
+| examples per history task | 3†, 10 | the short-task length for history and target tasks; the probe is unchanged (10) |
+| target complexity (units) | 1†, 6† (3 is the primary) | for quad, bump and abs; sine-two unchanged |
+| history composition | new classes only†, mixed training + new† | the kinds drawn for history families |
+| new target classes | prod, cubic, saw, gpsample as targets† | defined below |
 
-## 5. Generalisation axes
+**New classes** (defined now; none is a confirmation kind; each has 3 features, gpsample has 8; scaled to E[y²] = 4 like every class). With P the subspace projection and u, v, w random unit directions:
+- **prod:** (u·Px)(v·Px) − u·Pv.
+- **cubic:** with z = w·Px and σ² = |Pw|², the Hermite polynomial z³ − 3σ²z.
+- **saw:** a triangle wave of period 2 of w·Px + b, with a random phase b.
+- **gpsample:** cos(ω·Px + b), with ω ~ N(0, I) and b ~ U(0, 2π): random Fourier features of an RBF GP on the subspace.
 
-### Zero-shot (same networks, D = 4; evaluation only)
+Each zero-shot level evaluates A1, A2, A3a, A4a, A4a\*, every B arm except B5b, identity and the oracle. B5b runs at the primary cell, the secondary test and the r, noise and new-class levels only.
 
-| Axis | Levels (bold = training or primary) | Notes |
+## 6. Conditional decision tree (applied mechanically to the Stage 1 primary results)
+
+```
+Stage 1 (always): all of sections 2-5 except A3b, A4b, D != 4 and the transformer.
+  ├─ STOP-TRAINING if  H1 fails conclusively
+  │                 or (H2 = "conventional matches" and A1 - A2 practically equivalent on e(1-10), all seeds)
+  │      -> no Stage 2 or 3 training; report which mathematical mechanism explains the gain, as far as established
+  ├─ Stage 2a if H1 holds: train A3b and A4b x 3 seeds (at most 3 concurrent); evaluate at the primary cell,
+  │      the secondary test and the r, noise and new-class levels
+  ├─ Stage 2b if H1 holds and H2 holds: make D configurable (engineering checks, section 8);
+  │      pretrain backbones and train Q7 at D = 8 and D = 16 x 3 seeds; evaluate A1, A2 and every B arm at those D
+  │      (r in {1, 2} mixed as primary; plus r = 3 at D = 8 and r = 3, 4 at D = 16 as extra levels)
+  ├─ if H1 or H2 is inconclusive: complete Stage 1, report the uncertainty, no Stage 2b (Stage 2a only if H1 holds)
+  └─ Stage 3 if H1 holds, H2 holds and H5 "advantage survives meaningful shift": the transformer (section 3D), 3 seeds
+```
+
+Each stage runs as soon as its condition is met, without asking.
+
+## 7. Compute budget (cap 70 CPU-hours for everything)
+
+| Stage | Planned CPU-h | Profiled before launch |
 |---|---|---|
-| hidden-subspace rank r | 1, **2**, 3 | r = 3 never seen in training; r is also reported per level |
-| observation noise σ | 0.03, **0.1**, 0.3, 0.5 | |
-| history length (tasks) | 4, 12, 24, **48**, 96, 192 | 96 and 192 are longer than any training lifetime |
-| examples per history task | 3, **5**, 10 | matched-budget curves: error against total history examples |
-| task complexity | units per family 1, **3**, 6 (relu, abs, quad); frequency × 1, 2 (sine) | |
-| history composition | training kinds (**primary**) / new classes only / mixed | the history itself off-distribution |
-| genuinely new function classes | defined now, never used: `prod` (u₁ᵀx)(u₂ᵀx); `cubic` He₃(wᵀx); `saw` (triangle wave of wᵀx); `gpsample` (random Fourier features of an RBF GP on the subspace) | none of the confirmation kinds; each class gets a dated definition and a test that its values do not appear in any earlier phase |
+| Stage 1 | ≤ 15 | timing of one class per arm group |
+| Stage 2a | ≤ 16 (6 trainings, about 2.5 each, plus evaluation) | 20-step timing |
+| Stage 2b | ≤ 24 | 20-step timing at D = 8 and 16 |
+| Stage 3 | ≤ 15 | 20-step timing |
 
-### Requiring retraining
+If a profile projects past the remaining cap, the stage runs in this priority order and the cut is reported:
+- Stage 2a: A4b, then A3b.
+- Stage 2b: D = 8, then D = 16.
+- Stage 3: seeds 0, 1, 2 in order.
 
-- **Input dimension D ∈ {8, 16}**, with r ∈ {1, 2, 3} (and 4 at D = 16).
-  - A new backbone per seed is pretrained by the existing recipe (about 250 CPU-s each).
-  - Q7 is meta-trained at that D with the Phase 7 recipe and budget, 3 seeds; Q7init is saved.
-  - All conventional arms are recomputed at that D.
-  - Zero-shot transfer across D is impossible for this architecture (the input layer size is fixed) and is not attempted.
-- **Optional, Tier 2:** retrain Q7 at one off-distribution level (noise 0.3, or r = 3 mixed into training), to compare zero-shot against retrained on the same axis.
+CPU time is logged per job; the running total is kept in the log.
 
-## 6. Training needed (only after approval)
+## 8. Engineering checks
 
-| Training | Count | CPU-h each | CPU-h total |
-|---|---|---|---|
-| Q7-fixrate (A3b) | 3 seeds | about 2.5 | 7.5 |
-| Q7-fixeps (A4b) | 3 | about 2.5 | 7.5 |
-| Q7 at D = 8 (plus backbones) | 3 | about 3 | 9 |
-| Q7 at D = 16 (plus backbones) | 3 | about 4 | 12 |
-| **Core total** | **12** | | **about 36** |
-| Optional: Q7 on a random backbone | 3 | 2.5 | 7.5 |
-| Optional: Q7 retrained off-distribution (one axis) | 3 | 2.5 | 7.5 |
-| Optional Tier 3: in-context transformer (T1) | 3 | about 4–6 | 12–18 |
+1. **Tests before any test-world output (`test_p10.py`):**
+   - the knock-outs with their edit undone reproduce A1;
+   - A2 reproduces Q7init;
+   - B3 with Q frozen at I equals B2 "ev";
+   - B1 equals `p6_refs`;
+   - the schedules differ across groups, and the tags are independent of earlier ones;
+   - the new classes are finite and scaled, and no confirmation kind is used;
+   - the section X bridge reproduces exactly.
+2. **D configurable (Stage 2b only).**
+   - D read from the environment variable `RSI_D` (default 4); every module constant that depends on D (for example the feature width) derived from it.
+   - The stored Phase 7–9 tests (`test_p7`, `test_p8b`, `test_p9`) must pass unchanged at D = 4 before any other D is run.
+   - If this cannot be done cleanly in about 2 hours, Stage 2b is reported as not done.
+3. **Machine guards.** At most 3 concurrent trainings. The runner's thermal, battery and memory guard stays on. Memory pressure is checked before each launch.
 
-**Assumptions:**
-- About 2.5 CPU-h is the Phase 7 measurement (8,900 CPU-s for 5,000 steps) when the machine is not memory-bound.
-- Tonight showed that 6 concurrent trainings thrash memory when other applications are open. **At most 3 concurrent trainings** are planned.
-- So the core is about 12–14 h wall, best split over two nights. The D = 8 and D = 16 costs are estimates and will be re-timed on 20 steps before launch.
+## 9. Final report answers
 
-## 7. Evaluation compute (no training)
-
-- **Network geometries:** about 80 CPU-s per variant × seed × world set (from the Phase 8b timing). Arms A1–A7, about 14 variant cells × 3 seeds on the test worlds, plus development tuning: about **2 CPU-h**.
-- **Conventional geometries:**
-  - B1, B2 and B4 take seconds;
-  - B3 takes about 1–2 CPU-min per seed;
-  - B5o takes about 10 CPU-min per seed and B5b about 15 CPU-min per seed;
-  - with development tuning: about **2 CPU-h**.
-- **Zero-shot axes:** about 25 levels. Each needs A1, A2, A3a, A4a and the best conventional arm (about 6 geometries) × 3 seeds. The longest histories cost up to 4×. About **5–7 CPU-h**.
-- **D = 8 and 16 evaluation:** about **2 CPU-h**.
-- **Total evaluation:** about **11–13 CPU-h**, or about 4–5 h wall at 3 concurrent.
-
-**Grand total (core):** about 47–49 CPU-h, about 17–19 h wall, over two or three sessions.
-
-## 8. Engineering and risk
-
-1. **Making D configurable.** D = 4 is a module constant imported by 25 files. Plan: read it from an environment variable in `p2_tasks`. Test: every stored Phase 7–9 result must reproduce exactly at D = 4 before anything at another D is run. This is the largest risk; if it cannot be done cleanly in about 2 hours, the D axis is reported as not done.
-2. **Parameter transplant (A5).** It mixes parameters that were trained together, so cells away from the corners are counterfactual. They are reported as such. A3b and A4b (retrained) are the clean answers for (c) and (d).
-3. **New function classes** are defined in a new file with a dated definition before any evaluation, plus a test that confirmation kinds are not touched.
-4. **Tests before any test-world evaluation:**
-   - B3 with s = 1 and ε matched reproduces B2 when Q_t is frozen at I;
-   - the knock-outs reproduce A1 when switched off;
-   - A2 reproduces the stored Q7init results;
-   - the world independence of every new tag.
-
-## 9. Decision rules (applied mechanically after the run)
-
-| Outcome | Verdict |
-|---|---|
-| H1 and H2 hold at the primary cell (all seeds) | **The advantage comes from learning and survives matched implementation.** Then H3 says which learned part carries it, and H5/H6 how far it generalises. |
-| H1 holds, H2 fails, and the best conventional arm is within ±0.02 of A1 | **Learning helps the network, but a conventional estimator with the same implementation does as well.** The section X advantage was implementation. |
-| H1 holds, H2 fails, and the best conventional arm is better than A1 | **Conventional methods are stronger.** The network's geometry is not competitive. |
-| H1 fails | **The trained geometry is not better than the untrained architecture's.** The advantage in section X came from the architecture, recursion and normalisation, not from learning. |
-
-Every outcome is reported with absolute errors for every arm, the B1 → B2 → B3 → A2 → A1 ladder (each step a paired contrast), and per-seed values.
-
-## 10. What would need the user's decision
-
-1. Approve the evaluation-only part (sections 3A except A3b and A4b, 3B, 3C, 5 zero-shot): about 11–13 CPU-h, no training.
-2. Approve the core trainings (A3b, A4b, D = 8, D = 16): about 36 CPU-h.
-3. Whether to include the optional trainings (random backbone, off-distribution retrain, Tier 3 transformer).
-4. Whether to keep the primary cell identical to section X (announced, fixed-length streams), as proposed, or move to the unannounced variable-length streams of Phase 9.
+1. Whether learning contributes (H1).
+2. Which component contributes (H3, H4).
+3. Whether strong conventional methods reproduce the advantage (H2, H2b, the ladder).
+4. Whether the approach generalises (H5, H6, the secondary test).
+5. Precisely what claim is defensible.
