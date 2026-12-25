@@ -226,6 +226,6 @@ Claim 1 as originally registered (examples 1–3) fails again on these worlds: 2
 
 ## C5. The one identified obstacle (not acted on)
 
-Every failed rule in Phase 7 traces to the same place: Q7's error on the first one to three examples of a task. That deficit exists with no history at all (Q7 fresh is 0.11–0.13 worse than N7 fresh on example 1), so it is a property of the trained network's starting learner, not of what experience writes. Experience then helps from the first example onward relative to that start (T1 on examples 1–2 is at or slightly below zero), but cannot repay it within three examples.
+Every failed rule in Phase 7 traces to the same place: Q7's error on the first one to three examples of a task. That deficit exists with no history at all (Q7 fresh is 0.12–0.14 worse than N7 fresh on example 1), so it is a property of the trained network's starting learner, not of what experience writes. Experience then helps from the first example onward relative to that start (T1 on examples 1–2 is at or slightly below zero), but cannot repay it within three examples.
 
 A design that removed this starting cost without losing the late gain would, on these numbers, pass Claim 1 and Claim 3. That is a redesign. It has not been started and needs approval.
