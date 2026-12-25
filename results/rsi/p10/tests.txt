@@ -1,0 +1,10 @@
+PASS  1 patched generators reproduce the original fixed and variable streams exactly  
+PASS  3a transplant corners: (T,T,T) = trained, (I,I,I) = init; knock-outs edit only their own parameters  
+PASS  3b the frozen backbone is identical in trained and initial weights  
+PASS  4 every intervention changes the written geometry (scratch data)  {'A3a': '0.202', 'A4a': '0.264', 'A7': '0.076', 'A2': '0.159', 'A6': '0.202'}
+PASS  5 B3 with Q frozen at I (eps_h -> inf) equals B2 'ev'  max |diff| 8.94e-08
+PASS  6a0 Phase 10 seeds lie in [3e9, 4e9), disjoint from seed6 and training seeds  
+PASS  6a no generator-seed collision between any Phase 10 schedule and any other Phase 10 or earlier stream set  0 collisions: []
+PASS  6b the 10 schedules of each test class differ (>= 8 distinct kind sequences of 10)  
+PASS  7 new classes finite and scaled (E[y^2] ~ 4); every axis level generates valid streams; settings restored; confirmation kinds refused  prod E[y^2]=3.43; cubic E[y^2]=4.77; saw E[y^2]=3.94; gpsample E[y^2]=4.00
+PASS  2 bridge: section X GP x {Q7, AGOP, oracle} reproduced on cross-rep10 (all seeds, classes)  max |diff| 0.00e+00

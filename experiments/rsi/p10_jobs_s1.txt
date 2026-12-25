@@ -1,0 +1,112 @@
+# Phase 10 Stage 1 (research/rsi_phase10_plan.md): development geometries -> tuning -> every evaluation set -> downstream errors. Evaluation only.
+../p10/geom/dev/net_0.pt | p10_geom.py net 0 dev {P2}/../p10/geom/dev/net_0.pt
+../p10/geom/dev/net_1.pt | p10_geom.py net 1 dev {P2}/../p10/geom/dev/net_1.pt
+../p10/geom/dev/net_2.pt | p10_geom.py net 2 dev {P2}/../p10/geom/dev/net_2.pt
+../p10/geom/dev/conv.pt | p10_geom.py conv dev {P2}/../p10/geom/dev/conv.pt
+../p10/geom/trainworld/conv.pt | p10_geom.py conv trainworld {P2}/../p10/geom/trainworld/conv.pt
+../p10/tuned.json | p10_down.py tune | after=../p10/geom/dev/net_0.pt,../p10/geom/dev/net_1.pt,../p10/geom/dev/net_2.pt,../p10/geom/dev/conv.pt,../p10/geom/trainworld/conv.pt
+../p10/geom/test/net_0.pt | p10_geom.py net 0 test {P2}/../p10/geom/test/net_0.pt | after=../p10/tuned.json
+../p10/geom/test/net_1.pt | p10_geom.py net 1 test {P2}/../p10/geom/test/net_1.pt | after=../p10/tuned.json
+../p10/geom/test/net_2.pt | p10_geom.py net 2 test {P2}/../p10/geom/test/net_2.pt | after=../p10/tuned.json
+../p10/geom/test/conv.pt | p10_geom.py conv test {P2}/../p10/geom/test/conv.pt | after=../p10/tuned.json
+../p10/errs/test.pt | p10_down.py eval test | after=../p10/geom/test/net_0.pt,../p10/geom/test/net_1.pt,../p10/geom/test/net_2.pt,../p10/geom/test/conv.pt
+../p10/geom/var/net_0.pt | p10_geom.py net 0 var {P2}/../p10/geom/var/net_0.pt | after=../p10/tuned.json
+../p10/geom/var/net_1.pt | p10_geom.py net 1 var {P2}/../p10/geom/var/net_1.pt | after=../p10/tuned.json
+../p10/geom/var/net_2.pt | p10_geom.py net 2 var {P2}/../p10/geom/var/net_2.pt | after=../p10/tuned.json
+../p10/geom/var/conv.pt | p10_geom.py conv var {P2}/../p10/geom/var/conv.pt | after=../p10/tuned.json
+../p10/errs/var.pt | p10_down.py eval var | after=../p10/geom/var/net_0.pt,../p10/geom/var/net_1.pt,../p10/geom/var/net_2.pt,../p10/geom/var/conv.pt
+../p10/geom/bridge/net_0.pt | p10_geom.py net 0 bridge {P2}/../p10/geom/bridge/net_0.pt | after=../p10/tuned.json
+../p10/geom/bridge/net_1.pt | p10_geom.py net 1 bridge {P2}/../p10/geom/bridge/net_1.pt | after=../p10/tuned.json
+../p10/geom/bridge/net_2.pt | p10_geom.py net 2 bridge {P2}/../p10/geom/bridge/net_2.pt | after=../p10/tuned.json
+../p10/geom/bridge/conv.pt | p10_geom.py conv bridge {P2}/../p10/geom/bridge/conv.pt | after=../p10/tuned.json
+../p10/errs/bridge.pt | p10_down.py eval bridge | after=../p10/geom/bridge/net_0.pt,../p10/geom/bridge/net_1.pt,../p10/geom/bridge/net_2.pt,../p10/geom/bridge/conv.pt
+../p10/geom/gen_r=1/net_0.pt | p10_geom.py net 0 gen:r=1 {P2}/../p10/geom/gen_r=1/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_r=1/net_1.pt | p10_geom.py net 1 gen:r=1 {P2}/../p10/geom/gen_r=1/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_r=1/net_2.pt | p10_geom.py net 2 gen:r=1 {P2}/../p10/geom/gen_r=1/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_r=1/conv.pt | p10_geom.py conv gen:r=1 {P2}/../p10/geom/gen_r=1/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_r=1.pt | p10_down.py eval gen:r=1 | after=../p10/geom/gen_r=1/net_0.pt,../p10/geom/gen_r=1/net_1.pt,../p10/geom/gen_r=1/net_2.pt,../p10/geom/gen_r=1/conv.pt
+../p10/geom/gen_r=2/net_0.pt | p10_geom.py net 0 gen:r=2 {P2}/../p10/geom/gen_r=2/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_r=2/net_1.pt | p10_geom.py net 1 gen:r=2 {P2}/../p10/geom/gen_r=2/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_r=2/net_2.pt | p10_geom.py net 2 gen:r=2 {P2}/../p10/geom/gen_r=2/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_r=2/conv.pt | p10_geom.py conv gen:r=2 {P2}/../p10/geom/gen_r=2/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_r=2.pt | p10_down.py eval gen:r=2 | after=../p10/geom/gen_r=2/net_0.pt,../p10/geom/gen_r=2/net_1.pt,../p10/geom/gen_r=2/net_2.pt,../p10/geom/gen_r=2/conv.pt
+../p10/geom/gen_r=3/net_0.pt | p10_geom.py net 0 gen:r=3 {P2}/../p10/geom/gen_r=3/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_r=3/net_1.pt | p10_geom.py net 1 gen:r=3 {P2}/../p10/geom/gen_r=3/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_r=3/net_2.pt | p10_geom.py net 2 gen:r=3 {P2}/../p10/geom/gen_r=3/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_r=3/conv.pt | p10_geom.py conv gen:r=3 {P2}/../p10/geom/gen_r=3/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_r=3.pt | p10_down.py eval gen:r=3 | after=../p10/geom/gen_r=3/net_0.pt,../p10/geom/gen_r=3/net_1.pt,../p10/geom/gen_r=3/net_2.pt,../p10/geom/gen_r=3/conv.pt
+../p10/geom/gen_noise=0.03/net_0.pt | p10_geom.py net 0 gen:noise=0.03 {P2}/../p10/geom/gen_noise=0.03/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.03/net_1.pt | p10_geom.py net 1 gen:noise=0.03 {P2}/../p10/geom/gen_noise=0.03/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.03/net_2.pt | p10_geom.py net 2 gen:noise=0.03 {P2}/../p10/geom/gen_noise=0.03/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.03/conv.pt | p10_geom.py conv gen:noise=0.03 {P2}/../p10/geom/gen_noise=0.03/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_noise=0.03.pt | p10_down.py eval gen:noise=0.03 | after=../p10/geom/gen_noise=0.03/net_0.pt,../p10/geom/gen_noise=0.03/net_1.pt,../p10/geom/gen_noise=0.03/net_2.pt,../p10/geom/gen_noise=0.03/conv.pt
+../p10/geom/gen_noise=0.3/net_0.pt | p10_geom.py net 0 gen:noise=0.3 {P2}/../p10/geom/gen_noise=0.3/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.3/net_1.pt | p10_geom.py net 1 gen:noise=0.3 {P2}/../p10/geom/gen_noise=0.3/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.3/net_2.pt | p10_geom.py net 2 gen:noise=0.3 {P2}/../p10/geom/gen_noise=0.3/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.3/conv.pt | p10_geom.py conv gen:noise=0.3 {P2}/../p10/geom/gen_noise=0.3/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_noise=0.3.pt | p10_down.py eval gen:noise=0.3 | after=../p10/geom/gen_noise=0.3/net_0.pt,../p10/geom/gen_noise=0.3/net_1.pt,../p10/geom/gen_noise=0.3/net_2.pt,../p10/geom/gen_noise=0.3/conv.pt
+../p10/geom/gen_noise=0.5/net_0.pt | p10_geom.py net 0 gen:noise=0.5 {P2}/../p10/geom/gen_noise=0.5/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.5/net_1.pt | p10_geom.py net 1 gen:noise=0.5 {P2}/../p10/geom/gen_noise=0.5/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.5/net_2.pt | p10_geom.py net 2 gen:noise=0.5 {P2}/../p10/geom/gen_noise=0.5/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_noise=0.5/conv.pt | p10_geom.py conv gen:noise=0.5 {P2}/../p10/geom/gen_noise=0.5/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_noise=0.5.pt | p10_down.py eval gen:noise=0.5 | after=../p10/geom/gen_noise=0.5/net_0.pt,../p10/geom/gen_noise=0.5/net_1.pt,../p10/geom/gen_noise=0.5/net_2.pt,../p10/geom/gen_noise=0.5/conv.pt
+../p10/geom/gen_P=4/net_0.pt | p10_geom.py net 0 gen:P=4 {P2}/../p10/geom/gen_P=4/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_P=4/net_1.pt | p10_geom.py net 1 gen:P=4 {P2}/../p10/geom/gen_P=4/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_P=4/net_2.pt | p10_geom.py net 2 gen:P=4 {P2}/../p10/geom/gen_P=4/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_P=4/conv.pt | p10_geom.py conv gen:P=4 {P2}/../p10/geom/gen_P=4/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_P=4.pt | p10_down.py eval gen:P=4 | after=../p10/geom/gen_P=4/net_0.pt,../p10/geom/gen_P=4/net_1.pt,../p10/geom/gen_P=4/net_2.pt,../p10/geom/gen_P=4/conv.pt
+../p10/geom/gen_P=12/net_0.pt | p10_geom.py net 0 gen:P=12 {P2}/../p10/geom/gen_P=12/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_P=12/net_1.pt | p10_geom.py net 1 gen:P=12 {P2}/../p10/geom/gen_P=12/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_P=12/net_2.pt | p10_geom.py net 2 gen:P=12 {P2}/../p10/geom/gen_P=12/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_P=12/conv.pt | p10_geom.py conv gen:P=12 {P2}/../p10/geom/gen_P=12/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_P=12.pt | p10_down.py eval gen:P=12 | after=../p10/geom/gen_P=12/net_0.pt,../p10/geom/gen_P=12/net_1.pt,../p10/geom/gen_P=12/net_2.pt,../p10/geom/gen_P=12/conv.pt
+../p10/geom/gen_P=24/net_0.pt | p10_geom.py net 0 gen:P=24 {P2}/../p10/geom/gen_P=24/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_P=24/net_1.pt | p10_geom.py net 1 gen:P=24 {P2}/../p10/geom/gen_P=24/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_P=24/net_2.pt | p10_geom.py net 2 gen:P=24 {P2}/../p10/geom/gen_P=24/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_P=24/conv.pt | p10_geom.py conv gen:P=24 {P2}/../p10/geom/gen_P=24/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_P=24.pt | p10_down.py eval gen:P=24 | after=../p10/geom/gen_P=24/net_0.pt,../p10/geom/gen_P=24/net_1.pt,../p10/geom/gen_P=24/net_2.pt,../p10/geom/gen_P=24/conv.pt
+../p10/geom/gen_P=96/net_0.pt | p10_geom.py net 0 gen:P=96 {P2}/../p10/geom/gen_P=96/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_P=96/net_1.pt | p10_geom.py net 1 gen:P=96 {P2}/../p10/geom/gen_P=96/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_P=96/net_2.pt | p10_geom.py net 2 gen:P=96 {P2}/../p10/geom/gen_P=96/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_P=96/conv.pt | p10_geom.py conv gen:P=96 {P2}/../p10/geom/gen_P=96/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_P=96.pt | p10_down.py eval gen:P=96 | after=../p10/geom/gen_P=96/net_0.pt,../p10/geom/gen_P=96/net_1.pt,../p10/geom/gen_P=96/net_2.pt,../p10/geom/gen_P=96/conv.pt
+../p10/geom/gen_P=192/net_0.pt | p10_geom.py net 0 gen:P=192 {P2}/../p10/geom/gen_P=192/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_P=192/net_1.pt | p10_geom.py net 1 gen:P=192 {P2}/../p10/geom/gen_P=192/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_P=192/net_2.pt | p10_geom.py net 2 gen:P=192 {P2}/../p10/geom/gen_P=192/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_P=192/conv.pt | p10_geom.py conv gen:P=192 {P2}/../p10/geom/gen_P=192/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_P=192.pt | p10_down.py eval gen:P=192 | after=../p10/geom/gen_P=192/net_0.pt,../p10/geom/gen_P=192/net_1.pt,../p10/geom/gen_P=192/net_2.pt,../p10/geom/gen_P=192/conv.pt
+../p10/geom/gen_ex=3/net_0.pt | p10_geom.py net 0 gen:ex=3 {P2}/../p10/geom/gen_ex=3/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_ex=3/net_1.pt | p10_geom.py net 1 gen:ex=3 {P2}/../p10/geom/gen_ex=3/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_ex=3/net_2.pt | p10_geom.py net 2 gen:ex=3 {P2}/../p10/geom/gen_ex=3/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_ex=3/conv.pt | p10_geom.py conv gen:ex=3 {P2}/../p10/geom/gen_ex=3/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_ex=3.pt | p10_down.py eval gen:ex=3 | after=../p10/geom/gen_ex=3/net_0.pt,../p10/geom/gen_ex=3/net_1.pt,../p10/geom/gen_ex=3/net_2.pt,../p10/geom/gen_ex=3/conv.pt
+../p10/geom/gen_ex=10/net_0.pt | p10_geom.py net 0 gen:ex=10 {P2}/../p10/geom/gen_ex=10/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_ex=10/net_1.pt | p10_geom.py net 1 gen:ex=10 {P2}/../p10/geom/gen_ex=10/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_ex=10/net_2.pt | p10_geom.py net 2 gen:ex=10 {P2}/../p10/geom/gen_ex=10/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_ex=10/conv.pt | p10_geom.py conv gen:ex=10 {P2}/../p10/geom/gen_ex=10/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_ex=10.pt | p10_down.py eval gen:ex=10 | after=../p10/geom/gen_ex=10/net_0.pt,../p10/geom/gen_ex=10/net_1.pt,../p10/geom/gen_ex=10/net_2.pt,../p10/geom/gen_ex=10/conv.pt
+../p10/geom/gen_units=1/net_0.pt | p10_geom.py net 0 gen:units=1 {P2}/../p10/geom/gen_units=1/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_units=1/net_1.pt | p10_geom.py net 1 gen:units=1 {P2}/../p10/geom/gen_units=1/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_units=1/net_2.pt | p10_geom.py net 2 gen:units=1 {P2}/../p10/geom/gen_units=1/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_units=1/conv.pt | p10_geom.py conv gen:units=1 {P2}/../p10/geom/gen_units=1/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_units=1.pt | p10_down.py eval gen:units=1 | after=../p10/geom/gen_units=1/net_0.pt,../p10/geom/gen_units=1/net_1.pt,../p10/geom/gen_units=1/net_2.pt,../p10/geom/gen_units=1/conv.pt
+../p10/geom/gen_units=6/net_0.pt | p10_geom.py net 0 gen:units=6 {P2}/../p10/geom/gen_units=6/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_units=6/net_1.pt | p10_geom.py net 1 gen:units=6 {P2}/../p10/geom/gen_units=6/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_units=6/net_2.pt | p10_geom.py net 2 gen:units=6 {P2}/../p10/geom/gen_units=6/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_units=6/conv.pt | p10_geom.py conv gen:units=6 {P2}/../p10/geom/gen_units=6/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_units=6.pt | p10_down.py eval gen:units=6 | after=../p10/geom/gen_units=6/net_0.pt,../p10/geom/gen_units=6/net_1.pt,../p10/geom/gen_units=6/net_2.pt,../p10/geom/gen_units=6/conv.pt
+../p10/geom/gen_hist=new/net_0.pt | p10_geom.py net 0 gen:hist=new {P2}/../p10/geom/gen_hist=new/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_hist=new/net_1.pt | p10_geom.py net 1 gen:hist=new {P2}/../p10/geom/gen_hist=new/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_hist=new/net_2.pt | p10_geom.py net 2 gen:hist=new {P2}/../p10/geom/gen_hist=new/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_hist=new/conv.pt | p10_geom.py conv gen:hist=new {P2}/../p10/geom/gen_hist=new/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_hist=new.pt | p10_down.py eval gen:hist=new | after=../p10/geom/gen_hist=new/net_0.pt,../p10/geom/gen_hist=new/net_1.pt,../p10/geom/gen_hist=new/net_2.pt,../p10/geom/gen_hist=new/conv.pt
+../p10/geom/gen_hist=mixed/net_0.pt | p10_geom.py net 0 gen:hist=mixed {P2}/../p10/geom/gen_hist=mixed/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_hist=mixed/net_1.pt | p10_geom.py net 1 gen:hist=mixed {P2}/../p10/geom/gen_hist=mixed/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_hist=mixed/net_2.pt | p10_geom.py net 2 gen:hist=mixed {P2}/../p10/geom/gen_hist=mixed/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_hist=mixed/conv.pt | p10_geom.py conv gen:hist=mixed {P2}/../p10/geom/gen_hist=mixed/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_hist=mixed.pt | p10_down.py eval gen:hist=mixed | after=../p10/geom/gen_hist=mixed/net_0.pt,../p10/geom/gen_hist=mixed/net_1.pt,../p10/geom/gen_hist=mixed/net_2.pt,../p10/geom/gen_hist=mixed/conv.pt
+../p10/geom/gen_targets=new/net_0.pt | p10_geom.py net 0 gen:targets=new {P2}/../p10/geom/gen_targets=new/net_0.pt | after=../p10/tuned.json
+../p10/geom/gen_targets=new/net_1.pt | p10_geom.py net 1 gen:targets=new {P2}/../p10/geom/gen_targets=new/net_1.pt | after=../p10/tuned.json
+../p10/geom/gen_targets=new/net_2.pt | p10_geom.py net 2 gen:targets=new {P2}/../p10/geom/gen_targets=new/net_2.pt | after=../p10/tuned.json
+../p10/geom/gen_targets=new/conv.pt | p10_geom.py conv gen:targets=new {P2}/../p10/geom/gen_targets=new/conv.pt | after=../p10/tuned.json
+../p10/errs/gen_targets=new.pt | p10_down.py eval gen:targets=new | after=../p10/geom/gen_targets=new/net_0.pt,../p10/geom/gen_targets=new/net_1.pt,../p10/geom/gen_targets=new/net_2.pt,../p10/geom/gen_targets=new/conv.pt
