@@ -1,0 +1,63 @@
+PHASE 7 REPLICATION (seeds 1 and 2; rules: research/rsi_phase7_plan.md addendum 2026-12-24 sections D-E, fixed before training).
+Independent evaluation worlds (cross-rep7), N = 300 streams per class, paired across arms. Announced; early error (probe examples 1-3) / D.
+n_t = target-family TASKS before the probe, 5 examples each. Delta = e(same48) - e(P0); negative = the 48-task same-world prefix helps.
+
+################ SEED 1
+== Claim 1, n_t = 0 (unseen family). S1: Delta <= -0.02, upper < 0, on >= 3 of 4 classes; B1: g - g_c >= 0.02, interval excluding 0
+   S1 fail (2/4) | 4-class Delta -0.038 [-0.068, -0.007] | quad -0.025 [-0.107, +0.043] | bump -0.129 [-0.176, -0.082] * | abs +0.113 [+0.035, +0.202] | sine-two -0.113 [-0.165, -0.065] *
+   B1 fail | g +0.038 vs g_c +0.058 | g - g_c -0.020 [-0.047, +0.009]
+   R7 mechanism PASS | G6 +0.170 [+0.102, +0.263] | swapQ e - e(fsame48) +0.107 [+0.069, +0.147] | share +0.627 [+0.422, +0.917] | swapSig share -0.212 [-0.420, -0.119]
+== Claim 2, n_t = 4 and 12 (20 / 60 examples of the family already seen): R1-R6 at both cells
+   n_t =  4: R1 PASS (4/4) 4-class -0.151 [-0.193, -0.112] | quad -0.345 [-0.504, -0.207] * | bump -0.087 [-0.117, -0.058] * | abs -0.133 [-0.212, -0.064] * | sine-two -0.039 [-0.064, -0.015] *
+            R2 PASS g - g_c +0.143 [+0.100, +0.188] (g +0.151, g_c +0.008) | R3 PASS e(same48) - e_AGOP -0.072 [-0.110, -0.035]
+            R4 PASS Q7 - Q7init -0.182 [-0.228, -0.140] | R5 PASS Q7 - Q7r -0.174 [-0.219, -0.136] | R6 PASS Q7 - N7 -0.191 [-0.246, -0.145]  => cell PASS
+   n_t = 12: R1 PASS (4/4) 4-class -0.176 [-0.213, -0.140] | quad -0.419 [-0.549, -0.299] * | bump -0.082 [-0.106, -0.057] * | abs -0.166 [-0.226, -0.109] * | sine-two -0.036 [-0.056, -0.017] *
+            R2 PASS g - g_c +0.167 [+0.133, +0.204] (g +0.176, g_c +0.008) | R3 PASS e(same48) - e_AGOP -0.190 [-0.233, -0.152]
+            R4 PASS Q7 - Q7init -0.305 [-0.494, -0.193] | R5 PASS Q7 - Q7r -0.180 [-0.220, -0.143] | R6 PASS Q7 - N7 -0.195 [-0.233, -0.161]  => cell PASS
+   absolute early error (P0 / same48 / diff48), all arms, with references:
+     n_t =  0 | AGOP P0 0.708 same48 0.650 | Q7 0.816 / 0.778 / 0.948 | Q7r 0.726 / 0.806 / 0.873 | N7 0.705 / 0.819 / 0.885 | Q7init 0.832 / 0.799 / 0.840
+     n_t =  4 | AGOP P0 0.659 same48 0.651 | Q7 0.730 / 0.579 / 0.774 | Q7r 0.634 / 0.656 / 0.705 | N7 0.649 / 0.689 / 0.719 | Q7init 0.748 / 0.779 / 0.817
+     n_t = 12 | AGOP P0 0.661 same48 0.653 | Q7 0.638 / 0.462 / 0.704 | Q7r 0.572 / 0.577 / 0.579 | N7 0.595 / 0.614 / 0.627 | Q7init 0.683 / 0.813 / 0.774
+   Delta at n_t = 0, other arms: Q7r +0.080 [+0.050, +0.120] | N7 +0.115 [+0.067, +0.167] | Q7init -0.033 [-0.051, -0.015]
+   unannounced Delta(Q7): n_t=0 +0.022 [-0.014, +0.059] | n_t=4 -0.149 [-0.203, -0.102] | n_t=12 -0.169 [-0.205, -0.136]
+
+################ SEED 2
+== Claim 1, n_t = 0 (unseen family). S1: Delta <= -0.02, upper < 0, on >= 3 of 4 classes; B1: g - g_c >= 0.02, interval excluding 0
+   S1 fail (2/4) | 4-class Delta -0.046 [-0.072, -0.020] | quad -0.002 [-0.066, +0.056] | bump -0.145 [-0.192, -0.102] * | abs +0.093 [+0.013, +0.193] | sine-two -0.131 [-0.175, -0.089] *
+   B1 fail | g +0.046 vs g_c +0.058 | g - g_c -0.012 [-0.039, +0.013]
+   R7 mechanism PASS | G6 +0.146 [+0.103, +0.193] | swapQ e - e(fsame48) +0.108 [+0.076, +0.150] | share +0.739 [+0.579, +0.936] | swapSig share -0.145 [-0.267, -0.055]
+== Claim 2, n_t = 4 and 12 (20 / 60 examples of the family already seen): R1-R6 at both cells
+   n_t =  4: R1 PASS (4/4) 4-class -0.165 [-0.259, -0.099] | quad -0.412 [-0.841, -0.164] * | bump -0.096 [-0.131, -0.065] * | abs -0.110 [-0.171, -0.056] * | sine-two -0.042 [-0.067, -0.018] *
+            R2 PASS g - g_c +0.156 [+0.089, +0.257] (g +0.165, g_c +0.008) | R3 PASS e(same48) - e_AGOP -0.057 [-0.090, -0.022]
+            R4 PASS Q7 - Q7init -0.189 [-0.285, -0.125] | R5 PASS Q7 - Q7r -0.186 [-0.291, -0.114] | R6 PASS Q7 - N7 -0.206 [-0.333, -0.123]  => cell PASS
+   n_t = 12: R1 PASS (4/4) 4-class -0.190 [-0.274, -0.125] | quad -0.488 [-0.807, -0.249] * | bump -0.076 [-0.097, -0.056] * | abs -0.161 [-0.232, -0.098] * | sine-two -0.032 [-0.049, -0.016] *
+            R2 PASS g - g_c +0.181 [+0.122, +0.271] (g +0.190, g_c +0.008) | R3 PASS e(same48) - e_AGOP -0.162 [-0.199, -0.129]
+            R4 PASS Q7 - Q7init -0.247 [-0.322, -0.184] | R5 PASS Q7 - Q7r -0.197 [-0.276, -0.137] | R6 PASS Q7 - N7 -0.219 [-0.298, -0.159]  => cell PASS
+   absolute early error (P0 / same48 / diff48), all arms, with references:
+     n_t =  0 | AGOP P0 0.708 same48 0.650 | Q7 0.825 / 0.779 / 0.925 | Q7r 0.726 / 0.809 / 0.875 | N7 0.699 / 0.817 / 0.879 | Q7init 0.825 / 0.797 / 0.831
+     n_t =  4 | AGOP P0 0.659 same48 0.651 | Q7 0.759 / 0.594 / 0.769 | Q7r 0.633 / 0.655 / 0.694 | N7 0.653 / 0.694 / 0.719 | Q7init 0.762 / 0.787 / 0.833
+     n_t = 12 | AGOP P0 0.661 same48 0.653 | Q7 0.680 / 0.491 / 0.729 | Q7r 0.556 / 0.564 / 0.598 | N7 0.586 / 0.616 / 0.635 | Q7init 0.698 / 0.756 / 0.781
+   Delta at n_t = 0, other arms: Q7r +0.082 [+0.050, +0.123] | N7 +0.118 [+0.085, +0.159] | Q7init -0.028 [-0.046, -0.009]
+   unannounced Delta(Q7): n_t=0 +0.012 [-0.021, +0.044] | n_t=4 -0.155 [-0.247, -0.094] | n_t=12 -0.164 [-0.238, -0.113]
+
+################ SEED 0 (pilot weights on the new worlds: exploratory, not part of any verdict)
+== Claim 1, n_t = 0 (unseen family). S1: Delta <= -0.02, upper < 0, on >= 3 of 4 classes; B1: g - g_c >= 0.02, interval excluding 0
+   S1 fail (2/4) | 4-class Delta -0.054 [-0.082, -0.026] | quad -0.018 [-0.098, +0.050] | bump -0.158 [-0.207, -0.114] * | abs +0.100 [+0.025, +0.187] | sine-two -0.141 [-0.185, -0.099] *
+   B1 fail | g +0.054 vs g_c +0.058 | g - g_c -0.004 [-0.033, +0.027]
+   R7 mechanism PASS | G6 +0.149 [+0.104, +0.199] | swapQ e - e(fsame48) +0.126 [+0.081, +0.170] | share +0.842 [+0.692, +1.006] | swapSig share -0.181 [-0.322, -0.087]
+== Claim 2, n_t = 4 and 12 (20 / 60 examples of the family already seen): R1-R6 at both cells
+   n_t =  4: R1 PASS (4/4) 4-class -0.165 [-0.203, -0.130] | quad -0.363 [-0.514, -0.242] * | bump -0.102 [-0.132, -0.076] * | abs -0.146 [-0.228, -0.081] * | sine-two -0.048 [-0.071, -0.023] *
+            R2 PASS g - g_c +0.156 [+0.120, +0.198] (g +0.165, g_c +0.008) | R3 PASS e(same48) - e_AGOP -0.068 [-0.100, -0.038]
+            R4 PASS Q7 - Q7init -0.194 [-0.241, -0.152] | R5 PASS Q7 - Q7r -0.157 [-0.203, -0.113] | R6 PASS Q7 - N7 -0.219 [-0.266, -0.173]  => cell PASS
+   n_t = 12: R1 PASS (4/4) 4-class -0.167 [-0.213, -0.131] | quad -0.394 [-0.549, -0.256] * | bump -0.070 [-0.101, -0.027] * | abs -0.161 [-0.222, -0.109] * | sine-two -0.042 [-0.063, -0.022] *
+            R2 PASS g - g_c +0.158 [+0.123, +0.202] (g +0.167, g_c +0.008) | R3 PASS e(same48) - e_AGOP -0.167 [-0.210, -0.127]
+            R4 PASS Q7 - Q7init -0.190 [-0.238, -0.132] | R5 PASS Q7 - Q7r -0.169 [-0.201, -0.138] | R6 PASS Q7 - N7 -0.204 [-0.254, -0.161]  => cell PASS
+   absolute early error (P0 / same48 / diff48), all arms, with references:
+     n_t =  0 | AGOP P0 0.708 same48 0.650 | Q7 0.829 / 0.775 / 0.924 | Q7r 0.737 / 0.807 / 0.875 | N7 0.714 / 0.829 / 0.891 | Q7init 0.811 / 0.795 / 0.843
+     n_t =  4 | AGOP P0 0.659 same48 0.651 | Q7 0.748 / 0.583 / 0.786 | Q7r 0.654 / 0.647 / 0.711 | N7 0.645 / 0.699 / 0.719 | Q7init 0.741 / 0.770 / 0.826
+     n_t = 12 | AGOP P0 0.661 same48 0.653 | Q7 0.652 / 0.485 / 0.706 | Q7r 0.586 / 0.589 / 0.610 | N7 0.593 / 0.630 / 0.651 | Q7init 0.713 / 0.736 / 0.786
+   Delta at n_t = 0, other arms: Q7r +0.070 [+0.039, +0.105] | N7 +0.115 [+0.073, +0.161] | Q7init -0.016 [-0.036, +0.005]
+   unannounced Delta(Q7): n_t=0 +0.012 [-0.021, +0.047] | n_t=4 -0.172 [-0.223, -0.128] | n_t=12 -0.165 [-0.203, -0.127]
+
+== VERDICT (ladder fixed before training, seeds 1-2 only): rung 2: Claim 1 fails; Claim 2 replicated in full on both seeds (improvement after family experience; does NOT meet the goal statement)
+   seed 1: Claim 1 False (S1 False, B1 False), R7 True, Claim 2 True (n4 True, n12 True) | seed 2: Claim 1 False (S1 False, B1 False), R7 True, Claim 2 True (n4 True, n12 True)

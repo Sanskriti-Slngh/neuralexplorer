@@ -1,0 +1,47 @@
+PHASE 7 BY-CELL TABLE (secondary, no pre-registered rule applies here; single seed unless stated).
+Streams: evaluation worlds 'cross-rep7'. Refs: ../../results/rsi/p7/rep. Announced; 4 held-out classes; early error = probe examples 1-3, / D.
+n_t = TARGET-FAMILY TASKS before the probe, 5 examples each -> n_t=0 is 0 examples, n_t=4 is 20 examples, n_t=12 is 60 examples.
+n_t = 0: transfer to an unseen family. n_t = 4, 12: a new task inside a family the lifetime has already experienced.
+
+-- n_t = 0 (0 target-family examples seen): TRANSFER to an unseen family
+   refs: fresh GP 0.708 | oracle 0.563 | AGOP P0 0.708 same48 0.650 diff48 0.680 | g_c +0.058
+   arm         P0  same48  diff48 |  gain g | g - g_c            | same48 - AGOP same48
+   Q7       0.816   0.778   0.948 |  +0.038 | -0.020 [-0.046, +0.010] | +0.127 [+0.086, +0.174]
+   Q7r      0.726   0.806   0.873 |  -0.080 | -0.138 [-0.180, -0.106] | +0.156 [+0.116, +0.199]
+   N7       0.705   0.819   0.885 |  -0.115 | -0.173 [-0.226, -0.123] | +0.169 [+0.127, +0.220]
+   Q7init   0.832   0.799   0.840 |  +0.033 | -0.025 [-0.043, -0.007] | +0.148 [+0.110, +0.192]
+   same-world vs different-world prefix (world effect, e(diff48) - e(same48)):
+   Q7      +0.170 [+0.106, +0.270]
+   Q7r     +0.067 [+0.032, +0.106]
+   N7      +0.066 [+0.028, +0.110]
+   Q7init  +0.041 [+0.019, +0.064]
+   training effect on the same mechanism, Delta(Q7) - Delta(Q7init): -0.005 [-0.030, +0.019]
+
+-- n_t = 4 (20 target-family examples seen): a new task after 20 examples of the family
+   refs: fresh GP 0.708 | oracle 0.563 | AGOP P0 0.659 same48 0.651 diff48 0.679 | g_c +0.008
+   arm         P0  same48  diff48 |  gain g | g - g_c            | same48 - AGOP same48
+   Q7       0.730   0.579   0.774 |  +0.151 | +0.143 [+0.103, +0.186] | -0.072 [-0.105, -0.037]
+   Q7r      0.634   0.656   0.705 |  -0.023 | -0.031 [-0.052, -0.010] | +0.005 [-0.025, +0.038]
+   N7       0.649   0.689   0.719 |  -0.040 | -0.049 [-0.069, -0.030] | +0.038 [+0.003, +0.078]
+   Q7init   0.748   0.779   0.817 |  -0.031 | -0.039 [-0.062, -0.020] | +0.128 [+0.092, +0.172]
+   same-world vs different-world prefix (world effect, e(diff48) - e(same48)):
+   Q7      +0.195 [+0.153, +0.242]
+   Q7r     +0.049 [+0.016, +0.090]
+   N7      +0.029 [-0.005, +0.070]
+   Q7init  +0.038 [+0.022, +0.057]
+   training effect on the same mechanism, Delta(Q7) - Delta(Q7init): -0.182 [-0.229, -0.141]
+
+-- n_t = 12 (60 target-family examples seen): a new task after 60 examples of the family
+   refs: fresh GP 0.708 | oracle 0.563 | AGOP P0 0.661 same48 0.653 diff48 0.677 | g_c +0.008
+   arm         P0  same48  diff48 |  gain g | g - g_c            | same48 - AGOP same48
+   Q7       0.638   0.462   0.704 |  +0.176 | +0.167 [+0.137, +0.204] | -0.190 [-0.235, -0.154]
+   Q7r      0.572   0.577   0.579 |  -0.005 | -0.013 [-0.041, +0.020] | -0.076 [-0.111, -0.037]
+   N7       0.595   0.614   0.627 |  -0.019 | -0.027 [-0.048, -0.002] | -0.039 [-0.073, -0.003]
+   Q7init   0.683   0.813   0.774 |  -0.130 | -0.138 [-0.298, -0.051] | +0.160 [+0.056, +0.362]
+   same-world vs different-world prefix (world effect, e(diff48) - e(same48)):
+   Q7      +0.241 [+0.198, +0.293]
+   Q7r     +0.003 [-0.038, +0.040]
+   N7      +0.013 [-0.024, +0.060]
+   Q7init  -0.039 [-0.184, +0.043]
+   training effect on the same mechanism, Delta(Q7) - Delta(Q7init): -0.305 [-0.486, -0.196]
+

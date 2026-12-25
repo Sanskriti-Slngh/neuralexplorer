@@ -125,3 +125,8 @@ def test_8_replication_worlds_are_independent_and_paired():
     finally:
         os.environ.pop("RSI_CROSS_TAG", None) if tag is None else os.environ.__setitem__("RSI_CROSS_TAG", tag)
         importlib.reload(__import__("p6_tasks"))
+
+
+test_8_replication_worlds_are_independent_and_paired()
+print("PASS 8 replication evaluation worlds (cross-rep7) are independent of the pilot's and paired across arms")
+print("ALL PASS (including 8)")

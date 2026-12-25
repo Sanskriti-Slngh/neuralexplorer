@@ -1,0 +1,9 @@
+Secondary (no rule). Absolute early error, replication worlds. Negative = Q7 with a 48-task same-world history is better.
+seed 1 n_t= 0 | Q7 same48 0.778 | vs N7 fresh +0.073 [+0.024, +0.128] | vs Q7r fresh +0.051 [+0.017, +0.090] | vs N7 same48 -0.042 [-0.058, -0.026] | vs AGOP same48 +0.127 [+0.086, +0.174]
+seed 1 n_t= 4 | Q7 same48 0.579 | vs N7 fresh -0.069 [-0.100, -0.039] | vs Q7r fresh -0.054 [-0.086, -0.022] | vs N7 same48 -0.110 [-0.147, -0.077] | vs AGOP same48 -0.072 [-0.106, -0.036]
+seed 1 n_t=12 | Q7 same48 0.462 | vs N7 fresh -0.133 [-0.172, -0.098] | vs Q7r fresh -0.110 [-0.162, -0.072] | vs N7 same48 -0.152 [-0.184, -0.123] | vs AGOP same48 -0.190 [-0.233, -0.152]
+seed 1 cost to a fresh learner (no experience at all), Q7 P0 - N7 P0 at n_t=0: +0.111 [+0.075, +0.148]
+seed 2 n_t= 0 | Q7 same48 0.779 | vs N7 fresh +0.080 [+0.038, +0.125] | vs Q7r fresh +0.053 [+0.021, +0.093] | vs N7 same48 -0.038 [-0.057, -0.019] | vs AGOP same48 +0.129 [+0.083, +0.176]
+seed 2 n_t= 4 | Q7 same48 0.594 | vs N7 fresh -0.058 [-0.092, -0.030] | vs Q7r fresh -0.039 [-0.059, -0.019] | vs N7 same48 -0.099 [-0.138, -0.068] | vs AGOP same48 -0.057 [-0.087, -0.025]
+seed 2 n_t=12 | Q7 same48 0.491 | vs N7 fresh -0.096 [-0.145, -0.056] | vs Q7r fresh -0.065 [-0.088, -0.043] | vs N7 same48 -0.125 [-0.162, -0.094] | vs AGOP same48 -0.162 [-0.197, -0.130]
+seed 2 cost to a fresh learner (no experience at all), Q7 P0 - N7 P0 at n_t=0: +0.126 [+0.095, +0.158]

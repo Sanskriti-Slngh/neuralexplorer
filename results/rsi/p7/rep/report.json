@@ -1,0 +1,87 @@
+{
+ "seed1": {
+  "S1": false,
+  "S1_n": 2,
+  "B1": false,
+  "R7": true,
+  "claim1": false,
+  "n4": {
+   "R1": true,
+   "R1_n": 4,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "R6": true,
+   "all": true
+  },
+  "n12": {
+   "R1": true,
+   "R1_n": 4,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "R6": true,
+   "all": true
+  },
+  "claim2": true
+ },
+ "seed2": {
+  "S1": false,
+  "S1_n": 2,
+  "B1": false,
+  "R7": true,
+  "claim1": false,
+  "n4": {
+   "R1": true,
+   "R1_n": 4,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "R6": true,
+   "all": true
+  },
+  "n12": {
+   "R1": true,
+   "R1_n": 4,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "R6": true,
+   "all": true
+  },
+  "claim2": true
+ },
+ "verdict": "rung 2: Claim 1 fails; Claim 2 replicated in full on both seeds (improvement after family experience; does NOT meet the goal statement)",
+ "seed0": {
+  "S1": false,
+  "S1_n": 2,
+  "B1": false,
+  "R7": true,
+  "claim1": false,
+  "n4": {
+   "R1": true,
+   "R1_n": 4,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "R6": true,
+   "all": true
+  },
+  "n12": {
+   "R1": true,
+   "R1_n": 4,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "R6": true,
+   "all": true
+  },
+  "claim2": true
+ }
+}

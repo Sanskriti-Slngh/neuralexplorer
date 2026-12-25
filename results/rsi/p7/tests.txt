@@ -14,3 +14,6 @@ PASS 5d streams use training kinds only
 PASS 6 forward leaves every parameter unchanged 
 PASS 7 after a 48-task prefix Q differs from I 0.089
 ALL PASS
+   pilot vs replication worlds: mean subspace overlap 0.859 (independent draws expect 0.719, coincidence would be 1.500); paired across calls
+PASS 8 replication evaluation worlds (cross-rep7) are independent of the pilot's and paired across arms
+ALL PASS (including 8)

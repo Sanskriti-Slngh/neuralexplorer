@@ -80,3 +80,89 @@ Beyond the rules, Phase 7 is the first phase in which a mechanism the network wr
 - (c) after a few target examples, beats the conventional online learner by a wide margin. This is secondary and single-seed.
 
 Whether (c) is real is the question a replication should answer. That would mean seeds 1–2, with the n_t = 4 and n_t = 12 cells pre-registered in a dated addendum before the runs. **Approved 2026-12-24**; the addendum is section "Addendum (2026-12-24 ...)" of `research/rsi_phase7_plan.md`, and it keeps n_t = 0 as a separate pre-registered claim because only that cell speaks to the goal.
+
+---
+
+# Replication: seeds 1 and 2 on independent evaluation worlds (2026-12-24, late)
+
+Rules: the 2026-12-24 addendum of `research/rsi_phase7_plan.md`, sections D and E, committed before training (`fcc4655`) and applied unchanged by `experiments/rsi/p7_rep_report.py`.
+Raw output: `results/rsi/p7/rep/report.txt` and `report.json` (the rules), `cells_seed{1,2}.txt` (absolute errors and controls), `absolute_check.txt` (secondary).
+Checkpoints: `results/rsi/p7/rep/{Q7,Q7r,N7}_{1,2}/`. Evaluations: `results/rsi/p7/rep/cross/`. References on the new worlds: `results/rsi/p7/rep/refs.pt`.
+
+**Reminder on n_t:** it counts target-family *tasks* of 5 examples each. n_t = 0 / 4 / 12 means 0 / 20 / 60 examples of the held-out family read before the probe. Only n_t = 0 is first contact with an unseen family.
+
+## R1. What ran
+
+Six trainings (Q7, Q7r, N7 at seeds 1 and 2; 5,000 steps, lr 0.003, same code and streams as the pilot), two untrained Q7 references, and 12 evaluations at N = 300 on evaluation worlds the pilot never used (`cross-rep7`), with the fresh/oracle/AGOP references rebuilt on those worlds. 21 jobs, 0 failed. All tests pass, including test 8 (the new worlds are independent of the pilot's and paired across arms).
+
+| Arm | Seed 1 val loss | Seed 2 val loss | CPU-h (s1 / s2) | Learned ε (s0 / s1 / s2; initialised 7.39) |
+|---|---|---|---|---|
+| Q7 | 0.3407 | 0.3338 | 2.51 / 2.46 | 0.135 / 0.137 / 0.131 |
+| Q7r | 0.3506 | 0.3595 | 2.41 / 2.34 | 0.864 / 0.890 / 0.931 |
+| N7 | 0.3589 | 0.3616 | 2.13 / 2.04 | – |
+
+## R2. Verdict under the pre-registered ladder
+
+**Rung 2: Claim 1 fails on both seeds; Claim 2 is replicated in full on both seeds.** In the ladder's own words: a replicated lifetime mechanism that improves learning of new functions once the family has been experienced, but not on first contact. Worth building on. **It does not meet the project's goal statement.**
+
+### Claim 1 — immediate cross-family transfer (n_t = 0): fails, the same way, on every seed
+
+| | Seed 1 | Seed 2 | Seed 0 on the new worlds (exploratory) |
+|---|---|---|---|
+| S1: classes passing (need ≥ 3 of 4) | 2 (bump, sine-two) | 2 (bump, sine-two) | 2 (bump, sine-two) |
+| 4-class Δ | −0.038 [−0.068, −0.007] | −0.046 [−0.072, −0.020] | −0.054 [−0.082, −0.026] |
+| abs (gets worse) | +0.113 [+0.035, +0.202] | +0.093 [+0.013, +0.193] | +0.100 [+0.025, +0.187] |
+| quad (no effect) | −0.025 [−0.107, +0.043] | −0.002 [−0.066, +0.056] | −0.018 [−0.098, +0.050] |
+| B1: g − g_c (need ≥ +0.02) | −0.020 [−0.047, +0.009] | −0.012 [−0.039, +0.013] | −0.004 [−0.033, +0.027] |
+
+On first contact with an unseen family, experience helps Q7 a little on average (the 4-class interval now excludes zero on all three seeds), but not on enough classes, and by less than the conventional AGOP learner. In absolute terms it is clearly worse: Q7 after 48 same-world tasks scores 0.78, against 0.65 for AGOP and 0.70 for a plain bank with no experience at all (N7 fresh).
+
+### Claim 2 — improvement after accumulated target-family experience (n_t = 4 and 12): every rule passes, on every seed
+
+| Rule | Seed 1, n_t = 4 | Seed 1, n_t = 12 | Seed 2, n_t = 4 | Seed 2, n_t = 12 |
+|---|---|---|---|---|
+| R1 classes passing (need ≥ 3) | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
+| R1 4-class Δ | −0.151 [−0.193, −0.112] | −0.176 [−0.213, −0.140] | −0.165 [−0.259, −0.099] | −0.190 [−0.274, −0.125] |
+| R2 g − g_c (AGOP, same cell) | +0.143 [+0.100, +0.188] | +0.167 [+0.133, +0.204] | +0.156 [+0.089, +0.257] | +0.181 [+0.122, +0.271] |
+| R3 e(same48) − e_AGOP | −0.072 [−0.110, −0.035] | −0.190 [−0.233, −0.152] | −0.057 [−0.090, −0.022] | −0.162 [−0.199, −0.129] |
+| R4 Q7 − untrained Q7 | −0.182 [−0.228, −0.140] | −0.305 [−0.494, −0.193] | −0.189 [−0.285, −0.125] | −0.247 [−0.322, −0.184] |
+| R5 Q7 − Q7r (accumulation) | −0.174 [−0.219, −0.136] | −0.180 [−0.220, −0.143] | −0.186 [−0.291, −0.114] | −0.197 [−0.276, −0.137] |
+| R6 Q7 − N7 (Q, not objective) | −0.191 [−0.246, −0.145] | −0.195 [−0.233, −0.161] | −0.206 [−0.333, −0.123] | −0.219 [−0.298, −0.159] |
+
+R7 (mechanism, at n_t = 0): passes on both seeds. Swapping in another world's Q removes 63% (seed 1) and 74% (seed 2) of the world effect; the weight covariance Sig carries none of it (share −0.21 and −0.15).
+
+The seed-0 pilot weights, re-evaluated on the new worlds, pass the same rules with the same sizes. So the pilot's secondary effect was not an artefact of the worlds it was first seen on, nor of the seed.
+
+## R3. Absolute error, controls, and the cost (no rules; averages of seeds 1 and 2)
+
+| Before the probe the lifetime has read… | AGOP, same-world history | N7 fresh / with history | Q7 fresh / same-world history / different-world history |
+|---|---|---|---|
+| nothing from the family (n_t = 0) | 0.650 | 0.702 / 0.818 | 0.821 / 0.779 / 0.937 |
+| 20 examples of the family (n_t = 4) | 0.651 | 0.651 / 0.692 | 0.745 / 0.587 / 0.772 |
+| 60 examples of the family (n_t = 12) | 0.653 | 0.591 / 0.615 | 0.659 / 0.477 / 0.717 |
+
+- **The gain is real in absolute terms, not only against Q7's own weak baseline.** At n_t = 12, Q7 with a same-world history (0.46–0.49) beats the best alternative in any condition (Q7r fresh, 0.56–0.57) by −0.110 [−0.162, −0.072] and −0.065 [−0.088, −0.043], and beats AGOP by −0.19 and −0.16 (`absolute_check.txt`).
+- **The gain is specific to the world.** A 48-task history from a *different* world makes Q7 worse than no history at every cell. So this is not "more experience helps"; it is reuse of the right world's structure.
+- **The cost is a worse fresh learner.** With no experience at all, Q7 is +0.111 [+0.075, +0.148] and +0.126 [+0.095, +0.158] worse than N7. Training moved knowledge the bank used to hold in its fixed weights into state that must be written during the lifetime.
+- **Unannounced tasks** show the same pattern: Δ ≈ +0.01 to +0.02 at n_t = 0 (no gain), −0.15 to −0.17 at n_t = 4 and 12.
+- **Training is highly reproducible:** validation loss, the ordering Q7 < Q7r < N7, and the learned ε (0.131–0.137) agree across three seeds.
+
+## R4. What this does and does not show
+
+**Shows (3 seeds, independent worlds for seeds 1–2, pre-registered):**
+- A network that writes part of its own learning rule's state (the input metric Q) during its lifetime, with no gradient steps and no parameter change, learns new functions from a meta-training-unseen family substantially better once it has both (a) a history in the same world and (b) some examples of that family.
+- The effect is caused by the written state (swapQ), requires accumulation across tasks (Q7r), is not due to the training objective (N7), is learned rather than built in (Q7init), and beats a hand-coded conventional learner given the same history (AGOP), in both gain and absolute error.
+
+**Does not show:**
+- **The goal.** On first contact with an unseen family the mechanism does not pass: 2 of 4 classes, behind AGOP, and one class (abs) reliably harmed. Claim 2 is a weaker claim than "better at learning previously unseen problems".
+- **Recursive self-improvement.** The form of the update is hand-designed (an input-gradient outer product). The network learns when to write and how strongly Q acts; it does not improve the rule that improves it. There is one level, and no evidence of compounding.
+- **A purely metric advantage over AGOP at n_t > 0.** The network also carries target tasks in mu, Sig and A, while AGOP carries them only in its metric.
+- **Generality.** Held-out families share the world structure (a linear subspace, D = 4) with training. Three seeds, one architecture size, one stream design.
+
+## R5. Open question the data raise (not investigated; needs approval)
+
+Why does Q help only after some family experience? Two readings fit the numbers and predict different things:
+1. **The metric needs data to act on.** A better input metric changes how the learner generalises from examples, so it cannot show before any exist. Then n_t = 0 fails for a structural reason and the mechanism is working as designed.
+2. **The first-contact prior is wrong.** Q7's fresh error is 0.11–0.13 worse than N7's, and abs is harmed at n_t = 0. Then the failure is a fixable cost of how the fresh path uses Q, and Claim 1 might be reachable.
+
+Telling these apart is an evaluation-only question on the existing checkpoints (for example, the probe's error by number of probe examples, 0 through 10, at n_t = 0). No such analysis has been run. No redesign has been started.
