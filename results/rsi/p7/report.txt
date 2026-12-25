@@ -1,5 +1,8 @@
 PHASE 7 PILOT (seed 0, single seed: exploratory). Rules: research/rsi_phase7_plan.md, fixed before training.
 Primary cell: announced, n_t = 0, early error (n = 1-3) / D, held-out classes. Delta = e(same48) - e(P0); negative = experience helps.
+n_t counts TARGET-FAMILY TASKS read before the probe, each of 5 examples: n_t = 0 / 4 / 12 means 0 / 20 / 60 examples of the
+held-out family already seen. Only n_t = 0 is transfer to an unseen family; n_t > 0 is a new task within a now-experienced family.
+n = 1-3 counts examples of the probe task itself.
 
 == early error by condition, 4-class mean | Delta per class
    Q7   P0 0.873 same12 0.909 same48 0.846 diff48 1.047 | quad -0.012 bump -0.072 abs +0.131 sine-two -0.155
