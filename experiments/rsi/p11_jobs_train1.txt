@@ -1,0 +1,10 @@
+# Phase 11 priority 1-2 trainings (research/rsi_phase11_plan.md section 2): drift streams; at most 3 concurrent
+../p11/train/Q7-drift_0/done.json | p11_train.py p11-full-0 0 5000 0.003 480 drift {P2}/../p11/train/Q7-drift_0
+../p11/train/Q7-drift_1/done.json | p11_train.py p11-full-1 1 5000 0.003 480 drift {P2}/../p11/train/Q7-drift_1
+../p11/train/Q7-drift_2/done.json | p11_train.py p11-full-2 2 5000 0.003 480 drift {P2}/../p11/train/Q7-drift_2
+../p11/train/Count-drift_0/done.json | p11_train.py p11-count-0 0 5000 0.003 480 drift {P2}/../p11/train/Count-drift_0
+../p11/train/Count-drift_1/done.json | p11_train.py p11-count-1 1 5000 0.003 480 drift {P2}/../p11/train/Count-drift_1
+../p11/train/Count-drift_2/done.json | p11_train.py p11-count-2 2 5000 0.003 480 drift {P2}/../p11/train/Count-drift_2
+../p11/train/Rate-drift_0/done.json | p11_train.py p11-rate-0 0 5000 0.003 480 drift {P2}/../p11/train/Rate-drift_0
+../p11/train/Rate-drift_1/done.json | p11_train.py p11-rate-1 1 5000 0.003 480 drift {P2}/../p11/train/Rate-drift_1
+../p11/train/Rate-drift_2/done.json | p11_train.py p11-rate-2 2 5000 0.003 480 drift {P2}/../p11/train/Rate-drift_2
