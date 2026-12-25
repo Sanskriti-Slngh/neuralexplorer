@@ -138,7 +138,7 @@ The groups to separate are:
 | different vs related kind, zb | 0.59 / 0.60 / 0.60 | 0.57 / 0.57 / 0.57 |
 
 0.5 is chance.
-- On average, the fresh path does predict better on the second and third observations of a new family, by 10–15% lower squared error.
+- On average (seed 0, `diag_cue_perobs.txt`), the fresh path does predict better on the second and third observations of a new family, by 10–15% lower squared error.
 - But per stream it beats the bank on only 45–57% of observations, because single-observation errors are very noisy.
 - Within the few examples of one task, no cue tested detects a harmful switch reliably enough to act on.
 - On averaged likelihood the gate was not just unlucky: the evidence leans the wrong way. On single observations it is close to a coin flip.
