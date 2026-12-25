@@ -133,3 +133,14 @@ The three strongest conventional competitors are expected to be:
 3. **Type-II ML shared-metric GP,** online and batch.
 
 The literature suggests that (2) and (3) may *beat* AGOP-sum by a wide margin in this setting. The section X comparison was against the weakest member of the conventional family.
+
+## 7. Additions for Phase 11 (2026-12-25): adaptive recursion strength and drift
+
+- **IRLS with a decreasing ε.** Daubechies, DeVore, Fornasier & Güntürk, *Iteratively reweighted least squares minimization for sparse recovery*, Comm. Pure Appl. Math. 63 (2010). The smoothing parameter ε decreases with the iterate's spectrum. Linear RFM generalises IRLS (Radhakrishnan, Belkin & Drusvyatskiy 2024), so this is the canonical conventional schedule for the recursion strength (Phase 11 R-anneal).
+- **Online step-size adaptation:**
+  - Baydin, Cornish, Martínez Rubio, Schmidt & Wood, *Online learning rate adaptation with hypergradient descent*, ICLR 2018;
+  - Schraudolph, stochastic meta-descent (ICANN 1999);
+  - Li et al., Meta-SGD (2017).
+  These are the conventional and meta-learned analogues of a learned update strength. Phase 11 includes the simplest conventional member, online validation (R-online-cv).
+- **Empirical Bayes metric regularisation** (MacKay 1992; Tipping, *Sparse Bayesian learning and the relevance vector machine*, JMLR 2001): choosing regularisation by marginal likelihood (Phase 11 R-evidence).
+- **Subspace tracking under drift:** PAST (Yang, IEEE TSP 1995); GROUSE (Balzano, Nowak & Recht 2010), with forgetting; Bayesian online changepoint detection (Adams & MacKay 2007). These are the conventional baselines for changing subspaces (Phase 11 R-forget).

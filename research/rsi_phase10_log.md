@@ -9,3 +9,5 @@
 - 13:36 `p10_report.py` (mechanical): H1 fails conclusively (A1 − A2 practically equivalent on all seeds, e(1–10) −0.006); H2 conventional matches (A1 − B3 recursive AGOP −0.006, equivalent); H2b equivalent (B5b); H5 4 of 12. Decision tree: STOP-TRAINING; Stages 2a, 2b and 3 not run.
 - 13:38 ADDED DESCRIPTIVE ANALYSIS after the report (no rule): `results/rsi/p10/geometry_similarity.txt`, subspace capture and pairwise cosines of the test-set geometries; development-world recursion-strength table for B3.
 - 13:50 Findings `research/rsi_phase10_findings.md` written. Dated notes added to the Phase 9 findings (section X) and to the overnight report; their numbers are unchanged.
+
+- 14:23 PHASE 11 PREPARATION (user request): audit findings reproduced, evaluation only (`p11_audit.py` -> `results/rsi/p11/audit.txt`, about 2 CPU-min). All five reproduce, including the corrected random-backbone control (Lj also random), which does not change H4. Phase 10's registered verdict is unchanged. Draft Phase 11 plan `research/rsi_phase11_plan.md` written; no training.

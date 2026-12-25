@@ -1,0 +1,21 @@
+PHASE 11 PREPARATION: reproduction of the audit findings (exploratory; Phase 10's registered verdict unchanged). e(1-10) on p10-test.
+
+A. Same downstream GP, different readouts of the SAME written geometries (seed 0 / 1 / 2):
+   A1 native                             0.337 / 0.337 / 0.337
+   A1 shared sqrt (s=1/2, eps=1/64)      0.331 / 0.331 / 0.331
+   A1 shared linear (s=1, eps=1/64)      0.335 / 0.334 / 0.335
+   A1 Phase 10 dev-tuned (registered)    0.331 / 0.331 / 0.331
+   A2 native                             0.474 / 0.474 / 0.474
+   A2 shared sqrt (s=1/2, eps=1/64)      0.373 / 0.373 / 0.373
+   A2 shared linear (s=1, eps=1/64)      0.337 / 0.337 / 0.337
+   A2 Phase 10 dev-tuned (registered)    0.337 / 0.337 / 0.337
+
+B. A1 - A5:IIT (Phase 10 errors, dev-tuned readouts; cluster bootstrap over schedules):
+   seed 0: improvement 0.0223  (A1 - A5:IIT = -0.022 [-0.028, -0.017])
+   seed 1: improvement 0.0252  (A1 - A5:IIT = -0.025 [-0.031, -0.020])
+   seed 2: improvement 0.0236  (A1 - A5:IIT = -0.024 [-0.029, -0.018])
+
+C. Random-backbone control corrected (bb.*, L0, log_lam AND Lj random). Phase 10 A6 kept the pretrained Lj.
+   seed 0: Phase 10 A6 kept pretrained Lj: True. A6full dev-tuned (eps 0.015625, s 1) test e(1-10) 0.336 (Phase 10 A6 0.338, A2 0.337); native 0.474; A2 - A6full +0.000 [-0.003, +0.003] -> equivalent
+   seed 1: Phase 10 A6 kept pretrained Lj: True. A6full dev-tuned (eps 0.015625, s 1) test e(1-10) 0.337 (Phase 10 A6 0.339, A2 0.337); native 0.474; A2 - A6full +0.000 [-0.001, +0.002] -> equivalent
+   seed 2: Phase 10 A6 kept pretrained Lj: True. A6full dev-tuned (eps 0.015625, s 1) test e(1-10) 0.340 (Phase 10 A6 0.341, A2 0.337); native 0.475; A2 - A6full -0.003 [-0.005, -0.001] -> equivalent
