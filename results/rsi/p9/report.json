@@ -1,0 +1,34 @@
+{
+ "seed0": {
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "G4": false,
+  "G5": false,
+  "works": false
+ },
+ "seed1": {
+  "G1": false,
+  "G2": false,
+  "G3": true,
+  "G4": false,
+  "G5": false,
+  "works": false
+ },
+ "seed2": {
+  "G1": false,
+  "G2": false,
+  "G3": true,
+  "G4": false,
+  "G5": false,
+  "works": false
+ },
+ "verdict": "DOES NOT WORK as pre-registered: G1, G2, G3, G4, G5 fail.",
+ "criteria": {
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "G4": false,
+  "G5": false
+ }
+}

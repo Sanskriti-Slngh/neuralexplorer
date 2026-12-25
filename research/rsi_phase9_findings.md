@@ -2,6 +2,111 @@
 
 Plan: `research/rsi_phase9_plan.md` (pre-registered `69671f7`, before the branch-deciding result and before any training). Branch A selected mechanically at 02:31 (`0ba2f14`). Log of every change, failure and deviation: `research/rsi_phase9_log.md`.
 
+## A. Branch A: the learned autonomous gate (trained and evaluated; complete)
+
+Rules: `research/rsi_phase9_plan.md` A4, applied unchanged by `experiments/rsi/p9_report.py`. Raw output: `results/rsi/p9/report.txt`, `report.json`. Interim LG-versus-U report before CG finished: `report_interim_LG_U.txt`.
+- Worlds: `var10` (fresh), variable family lengths 2–6, **unannounced throughout**. N = 300 streams per held-out class, plus 150 per training class for the known-family switches.
+- Nine trainings (LG, U, CG × seeds 0–2), 0 failed; 21 evaluation jobs, 0 failed.
+
+### A1. Verdict: **does not work** (all five criteria fail on the three-seed rule)
+
+| | Seed 0 | Seed 1 | Seed 2 | Holds? |
+|---|---|---|---|---|
+| G1 LG − U, first contact: e(1–10) ≤ −0.02 and e(1–3) upper < 0 | −0.005 / −0.026 | −0.005 / −0.004 | −0.013 / +0.008 | **fail** on every seed |
+| G2 LG − CG, same thresholds | +0.010 / +0.000 | +0.023 / +0.009 | +0.015 / +0.016 | **fail** (the learned gate is, if anything, *worse* than the hand-designed one over examples 1–10) |
+| G3 within-family learning (n_t = 4 and 12): LG − U upper < +0.02 and LG − U(off) ≤ −0.05 | fail (n_t = 12 upper +0.032) | pass | pass | **fail** (2 of 3) |
+| G4 removes ≥ half of the interference U − U(oracle) | interference +0.079, removed 7% | +0.065, 8% | +0.052, 25% | **fail** |
+| G5 clamping the gate to 0 hurts: ≥ +0.02 | −0.002 | −0.000 | −0.001 | **fail**: the gate has no causal effect |
+
+Values are e(1–10) / e(1–3) for G1 and G2.
+
+There was cross-family interference to remove (G4's precondition holds on every seed: U − oracle reset is +0.05 to +0.08 on examples 1–10). The learned gate did not remove it.
+
+### A2. Absolute errors at first contact with an unseen family (averages of seeds 0–2; examples 1–3 / 1–10)
+
+| | No history | 48 same-world tasks | 48 different-world tasks |
+|---|---|---|---|
+| **LG** (learned gate) | 0.837 / 0.693 | 0.851 / 0.529 | 1.003 / 0.745 |
+| **CG** (changepoint gate) | 0.838 / 0.694 | 0.843 / 0.513 | 0.976 / 0.730 |
+| **U** (ungated), auto | 0.826 / 0.682 | 0.859 / 0.537 | 1.012 / 0.744 |
+| U, oracle boundary reset | 0.826 / 0.682 | **0.696 / 0.472** | 0.865 / 0.702 |
+| U, no bank | 0.826 / 0.682 | 0.696 / 0.480 | 0.862 / 0.703 |
+| P7 (Phase 7 Q7, trained with announcements) | 0.838 / 0.688 | 0.858 / 0.522 | 1.006 / 0.744 |
+| AGOP (conventional, same history) | – | **0.656 / 0.500** | 0.690 / 0.558 |
+| Fresh GP | 0.710 / 0.562 | – | – |
+| Oracle-subspace GP | 0.572 / 0.377 | – | – |
+
+- **Without boundary information, every network arm is worse than AGOP:** by +0.18 to +0.22 on examples 1–3, all seeds, and by 0.00 to +0.04 on examples 1–10.
+- With the oracle reset, U beats AGOP over examples 1–10 (0.472 against 0.500), but not on examples 1–3.
+- The same-world history *does not help* any autonomous arm on examples 1–3. Δ = e(same48) − e(none) is −0.006 to +0.046, with every interval including 0. With the oracle reset it would be about −0.13.
+
+### A3. Within the family (examples 1–3, same-world history)
+
+| | n_t = 4 | n_t = 12 |
+|---|---|---|
+| LG | 0.608 | 0.505 |
+| CG | 0.620 | 0.512 |
+| U | 0.613 | 0.519 |
+| U, oracle reset | 0.582 | 0.486 |
+| U, no bank | 0.694 | 0.694 |
+| AGOP | 0.657 | 0.658 |
+
+Every arm keeps accumulating within the family, well below AGOP and the no-bank model. The gate causes no material unnecessary forgetting. LG − U at n_t = 12 is +0.010 / −0.001 / −0.049; only seed 0's interval reaches past +0.02, to +0.032, which is what fails G3 there. The bank's within-family value survives in all arms.
+
+### A4. Switches between known families (training kinds as targets; examples 1–3, averages)
+
+| | First task, related (same kind as last family) | First task, different kind | n_t = 4 | n_t = 12 |
+|---|---|---|---|---|
+| LG | 0.547 | 0.687 | 0.386 | 0.328 |
+| CG | 0.569 | 0.689 | 0.393 | 0.333 |
+| U, auto | 0.552 | 0.693 | 0.387 | 0.330 |
+| U, oracle reset | 0.556 | **0.496** | 0.365 | 0.323 |
+| U, no bank | 0.564 | 0.502 | 0.497 | 0.470 |
+
+- **Recovery after an unannounced switch to a *different* kind costs about 0.19 on the first task for every autonomous arm**, against the oracle reset. Neither gate recovers any of it.
+- After a *related* switch, the carried bank costs nothing (0.547–0.569 against 0.556).
+- So the interference is specific to switches between different kinds, and no gate tells them apart.
+
+### A5. Interventions and gate trajectories (first contact, same-world history; examples 1–3 / 1–10)
+
+| | auto | clamp 0 | clamp +8 (always fresh) | clamp −8 (always bank) |
+|---|---|---|---|---|
+| LG | 0.851 / 0.529 | 0.850 / 0.528 | 0.745 / 0.592 | 0.853 / 0.530 |
+| CG | 0.843 / 0.513 | 0.770 / 0.495 | 0.724 / 0.491 | 0.902 / 0.552 |
+
+- **LG's own decisions equal "always bank".** Its fresh-path weight is 0.00 at every k = 0…10 after a same-world history. With no history it is 0.05–0.13.
+- **CG moves in the right direction but too little.** Its fresh weight starts at the hazard prior 0.17 and rises to 0.24–0.31 over ten examples.
+- Both CG's even-odds clamp (0.770) and its always-fresh clamp (0.724) beat its own decisions on examples 1–3. A changepoint posterior with the training hazard is too conservative here.
+- No arm or clamp reaches the oracle reset on examples 1–3 (0.696). A clamp fixes the weighting for the whole lifetime, including the history. So it is not the same as a reset at the right moment.
+
+### A6. Why the learned gate does nothing (explanatory diagnostic, added after the result; development worlds; `results/rsi/p9/diag_gate.txt`)
+
+- **At entry to an unseen family after 48 tasks:** the fresh path's log-odds against the bank are about −6 before the gate, on all seeds. So its weight is about 0.0025.
+- **Over the first ten examples:** the log-odds fall further, to about −8. The network's own likelihood evidence favours the bank on a new family, even though a bank reset lowers error by about 0.16 on examples 1–3.
+- **What the gate learned:** a small negative offset, −0.5 to −2.
+- **No training signal:** the derivative of the mixture weight with respect to the offset is w(1 − w) ≈ 0. An additive log-odds gate initialised at zero starts where its gradient vanishes, so training gave it no signal to open.
+- **The cue points the wrong way:** the evidence it reads (the per-path likelihood ratio) points the wrong way for the decision it needs to make.
+
+CG avoids the first problem by construction, because it replaces the prior with the hazard 1/6. It still inherits the second, the weak and misleading likelihood evidence.
+
+### A7. Compute and memory
+
+| Arm | CPU-hours per training (seeds 0 / 1 / 2) | Parameters | Peak RSS | Final validation loss |
+|---|---|---|---|---|
+| U | 4.76 / 4.79 / 4.77 | 28,165 | 1.23 GB | 0.301 / 0.298 / 0.292 |
+| LG | 5.02 / 4.98 / 5.02 | 28,358 | 1.31 GB | 0.295 / 0.295 / 0.297 |
+| CG | 2.63 / 2.65 / 2.63 | 28,165 | 1.33 GB | 0.302 / 0.303 / 0.299 |
+
+- **Total:** 37.3 CPU-hours of training. Evaluation: about 2 CPU-hours.
+- **Speed:** LG and U ran about 2× slower per step than benchmarked, because the six concurrent runs (with the other applications) pushed the machine into memory compression; logged at 05:05. CG ran alone afterwards at the benchmarked speed.
+- **Effect on results:** results do not depend on concurrency (single-threaded, seeded).
+
+### A8. What Branch A shows
+
+1. **No autonomous gate tested here manages the two kinds of memory.** The learned gate is inert, and the hand-designed changepoint gate is too conservative. Neither recovers any of the 0.19 first-task cost of an unannounced switch between different kinds. The oracle reset still shows that the benefit is there to be had.
+2. **The cue is the problem, not only the optimiser.** The network's per-path likelihoods favour the carried bank on an unseen family. A gate that reads them, learned or Bayesian, is pushed the wrong way. Detecting the switch would need a different signal, for example prediction error against Q-only predictions, or a held-out check within the task. Building one would be a redesign and is not done here.
+3. **Within-family learning is robust.** Every arm keeps it, and gating does not damage it.
+
 ## X. Independent experiment: geometry × learner (evaluation only; complete)
 
 Script `experiments/rsi/p9x_cross.py`; report `experiments/rsi/p9x_report.py`.
