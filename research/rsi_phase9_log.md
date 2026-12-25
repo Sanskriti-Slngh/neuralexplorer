@@ -9,3 +9,4 @@
 - 02:21 Memory check: swap 5.3 of 6.1 GB used by other applications; trainings capped at 6 concurrent (about 1.25 GB each); evaluations (0.2 GB each) in a separate queue of 3.
 - 02:21 Convention fix in p9x_cross before any test run: geometries are scaled to the Frobenius norm of the network's own Macc (otherwise the Q7 geometry at the learned eps would not equal the network's own Q).
 - 02:22 p9x_cross takes its world tag as an argument and refuses to tune on anything but the development tag.
+- 02:09 DEVIATION (section X): on development worlds several tuned eps values sat at the lower edge of the pre-registered grid (x 1/4), notably for the AGOP geometry with both learners, so AGOP could be under-tuned. Decided before reading any test output: the pre-registered grid stays the primary analysis; a sensitivity run with the grid extended to x 1/16 and x 1/8 (`tune-wide`, `test_wide_*`) is added and reported beside it.

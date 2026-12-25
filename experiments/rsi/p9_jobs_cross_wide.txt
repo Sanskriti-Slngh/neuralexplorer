@@ -1,0 +1,7 @@
+# Phase 9 section X sensitivity (logged deviation 02:09): eps grid extended to 1/16, 1/8 because dev optima sat at the preregistered grid edge.
+../p9/cross/tune_wide_0.json | p9x_cross.py {P2}/../p7/pilot/Q7_0/step_005000.pt p7-Q7-0 {P2}/../p9/cross/tune_wide_0.json 150 tune-wide cross-rep8
+../p9/cross/tune_wide_1.json | p9x_cross.py {P2}/../p7/rep/Q7_1/step_005000.pt p7-Q7-1 {P2}/../p9/cross/tune_wide_1.json 150 tune-wide cross-rep8
+../p9/cross/tune_wide_2.json | p9x_cross.py {P2}/../p7/rep/Q7_2/step_005000.pt p7-Q7-2 {P2}/../p9/cross/tune_wide_2.json 150 tune-wide cross-rep8
+../p9/cross/test_wide_0.pt | p9x_cross.py {P2}/../p7/pilot/Q7_0/step_005000.pt p7-Q7-0 {P2}/../p9/cross/test_wide_0.pt 300 {P2}/../p9/cross/tune_wide_0.json cross-rep10 | after=../p9/cross/tune_wide_0.json
+../p9/cross/test_wide_1.pt | p9x_cross.py {P2}/../p7/rep/Q7_1/step_005000.pt p7-Q7-1 {P2}/../p9/cross/test_wide_1.pt 300 {P2}/../p9/cross/tune_wide_1.json cross-rep10 | after=../p9/cross/tune_wide_1.json
+../p9/cross/test_wide_2.pt | p9x_cross.py {P2}/../p7/rep/Q7_2/step_005000.pt p7-Q7-2 {P2}/../p9/cross/test_wide_2.pt 300 {P2}/../p9/cross/tune_wide_2.json cross-rep10 | after=../p9/cross/tune_wide_2.json

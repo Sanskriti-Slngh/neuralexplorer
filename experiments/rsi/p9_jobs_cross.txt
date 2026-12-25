@@ -1,0 +1,7 @@
+# Phase 9 section X (branch-independent): geometry x learner, tuning on development worlds then test on fresh worlds.
+../p9/cross/tune_0.json | p9x_cross.py {P2}/../p7/pilot/Q7_0/step_005000.pt p7-Q7-0 {P2}/../p9/cross/tune_0.json 150 tune cross-rep8
+../p9/cross/tune_1.json | p9x_cross.py {P2}/../p7/rep/Q7_1/step_005000.pt p7-Q7-1 {P2}/../p9/cross/tune_1.json 150 tune cross-rep8
+../p9/cross/tune_2.json | p9x_cross.py {P2}/../p7/rep/Q7_2/step_005000.pt p7-Q7-2 {P2}/../p9/cross/tune_2.json 150 tune cross-rep8
+../p9/cross/test_0.pt | p9x_cross.py {P2}/../p7/pilot/Q7_0/step_005000.pt p7-Q7-0 {P2}/../p9/cross/test_0.pt 300 {P2}/../p9/cross/tune_0.json cross-rep10 | after=../p9/cross/tune_0.json
+../p9/cross/test_1.pt | p9x_cross.py {P2}/../p7/rep/Q7_1/step_005000.pt p7-Q7-1 {P2}/../p9/cross/test_1.pt 300 {P2}/../p9/cross/tune_1.json cross-rep10 | after=../p9/cross/tune_1.json
+../p9/cross/test_2.pt | p9x_cross.py {P2}/../p7/rep/Q7_2/step_005000.pt p7-Q7-2 {P2}/../p9/cross/test_2.pt 300 {P2}/../p9/cross/tune_2.json cross-rep10 | after=../p9/cross/tune_2.json

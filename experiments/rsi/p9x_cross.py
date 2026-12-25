@@ -29,7 +29,8 @@ import p7_model as Q7
 import p8b_eval as E
 from p4_eval import learn
 
-EPS_GRID = (0.25, 0.5, 1.0, 2.0, 4.0)        # multiples of the network's learned eps
+EPS_GRID = (0.25, 0.5, 1.0, 2.0, 4.0)        # multiples of the network's learned eps (pre-registered)
+EPS_WIDE = (0.0625, 0.125) + EPS_GRID         # logged deviation (2026-12-25 02:09): sensitivity grid, decided before any test result was read
 GEOS, LEARNERS = ("identity", "Q7", "AGOP", "oracle"), ("Q7", "GP")
 
 
@@ -76,10 +77,10 @@ def run(m, N, eps_of, classes=None):
     return res
 
 
-def tune(m, N):
+def tune(m, N, grid=EPS_GRID):
     """Choose eps per (learner, geometry) minimising examples 1-10 error on development worlds (all held-out classes pooled)."""
     best, table = {}, {}
-    for f in EPS_GRID:
+    for f in grid:
         r = run(m, N, {f"{lr}/{g}": f for lr in LEARNERS for g in GEOS})
         for lr in LEARNERS:
             for geo in GEOS[1:]:
@@ -96,12 +97,12 @@ if __name__ == "__main__":
     weights, arch, out, N = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
     mode = sys.argv[5] if len(sys.argv) > 5 else "tune"
     W.CROSS_TAG = sys.argv[6]                      # cross_streams reads this module global at call time
-    assert (mode == "tune") == (W.CROSS_TAG == "cross-rep8"), "tune on development worlds (cross-rep8), test elsewhere"
+    assert mode.startswith("tune") == (W.CROSS_TAG == "cross-rep8"), "tune on development worlds (cross-rep8), test elsewhere"
     m = Q7.build(arch).eval()
     m.load_state_dict(torch.load(weights, weights_only=True))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    if mode == "tune":
-        best, table = tune(m, N)
+    if mode in ("tune", "tune-wide"):
+        best, table = tune(m, N, EPS_GRID if mode == "tune" else EPS_WIDE)
         json.dump(dict(best=best, table=table, tag=W.CROSS_TAG, N=N, learned_eps=m.log_eps.exp().item()), open(out, "w"), indent=1)
         print(json.dumps(best))
     else:
