@@ -93,3 +93,35 @@ check("7 after a 48-task prefix Q differs from I", (fs["Q"] - torch.eye(4)).abs(
 os.makedirs(OUT, exist_ok=True)
 open(f"{OUT}/tests.txt", "w").write("\n".join(L) + f"\nALL {'PASS' if ok_all else 'FAIL'}\n")
 print("ALL", "PASS" if ok_all else "FAIL")
+
+
+# ---------------------------------------------------------------- replication (2026-12-24 addendum) evaluation worlds
+def test_8_replication_worlds_are_independent_and_paired():
+    """Addendum check 4: RSI_CROSS_TAG draws evaluation worlds independent of the pilot's, identical across arms."""
+    import importlib
+    import os
+    tag = os.environ.get("RSI_CROSS_TAG")
+    try:
+        os.environ["RSI_CROSS_TAG"] = "cross"
+        W0 = importlib.reload(__import__("p6_tasks"))
+        assert W0.CROSS_TAG == "cross"
+        a = W0.cross_streams("quad", 8)
+        os.environ["RSI_CROSS_TAG"] = "cross-rep7"
+        W1 = importlib.reload(__import__("p6_tasks"))
+        b, b2 = W1.cross_streams("quad", 8), W1.cross_streams("quad", 8)
+        assert W1.CROSS_TAG == "cross-rep7"   # reload returns the same module object, so check the live value
+        assert not torch.allclose(a["U"], b["U"]), "replication worlds equal the pilot's"
+        assert torch.allclose(b["U"], b2["U"]), "replication streams are not reproducible/paired across arms"
+        # no replication world coincides with the pilot world of the same stream (overlap would equal min(r_a, r_b)),
+        # and the average overlap matches independent draws (r_a * r_b / D)
+        ov = (a["U"].mT @ b["U"]).square().sum((1, 2))
+        rmin = torch.minimum(a["r"], b["r"]).float()
+        assert (ov < rmin - 0.05).all(), f"a replication world coincides with a pilot world: {(ov / rmin).max():.3f}"
+        exp = (a["r"].float() * b["r"].float() / W1.D).mean()
+        assert abs(ov.mean() - exp) < 0.6, f"mean overlap {ov.mean():.3f} vs independent expectation {exp:.3f}"
+        for k in ("xt", "yt", "xn", "yn", "xq", "yq", "xp"):
+            assert not torch.allclose(a[k], b[k]), f"{k} reused from the pilot"
+        print(f"   pilot vs replication worlds: mean subspace overlap {ov.mean():.3f} (independent draws expect {exp:.3f}, coincidence would be {rmin.mean():.3f}); paired across calls")
+    finally:
+        os.environ.pop("RSI_CROSS_TAG", None) if tag is None else os.environ.__setitem__("RSI_CROSS_TAG", tag)
+        importlib.reload(__import__("p6_tasks"))

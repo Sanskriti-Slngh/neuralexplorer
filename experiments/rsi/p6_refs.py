@@ -114,7 +114,8 @@ def run(N=300):
 if __name__ == "__main__":
     torch.set_num_threads(1)
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 300
+    out = sys.argv[2] if len(sys.argv) > 2 else OUT   # refs must be built with the same RSI_CROSS_TAG as the networks
     res, lines = run(N)
-    os.makedirs(OUT, exist_ok=True)
-    torch.save(res, f"{OUT}/refs.pt")
-    open(f"{OUT}/refs.txt", "w").write("\n".join(lines) + "\n")
+    os.makedirs(out, exist_ok=True)
+    torch.save(res, f"{out}/refs.pt")
+    open(f"{out}/refs.txt", "w").write("\n".join(lines) + "\n")

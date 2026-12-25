@@ -32,7 +32,11 @@ def main():
     ref = P6.load(f"{P6.R6}/refs.pt")
     out = {}
     say("PHASE 7 PILOT (seed 0, single seed: exploratory). Rules: research/rsi_phase7_plan.md, fixed before training.")
-    say("Primary cell: announced, n_t = 0, early error (n = 1-3) / D, held-out classes. Delta = e(same48) - e(P0); negative = experience helps.\n")
+    say("Primary cell: announced, n_t = 0, early error (n = 1-3) / D, held-out classes. Delta = e(same48) - e(P0); negative = experience helps.")
+    import p4_tasks as _T
+    say(f"n_t counts TARGET-FAMILY TASKS read before the probe, each of {_T.SHORT} examples: n_t = 0 / 4 / 12 means 0 / {4 * _T.SHORT} / {12 * _T.SHORT} examples of the")
+    say("held-out family already seen. Only n_t = 0 is transfer to an unseen family; n_t > 0 is a new task within a now-experienced family.")
+    say("n = 1-3 counts examples of the probe task itself.\n")
     say("== early error by condition, 4-class mean | Delta per class")
     for a, r in R.items():
         if r is None:

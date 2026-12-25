@@ -61,3 +61,69 @@ M3 is reported at every rung: whether Q, rather than the new objective, is respo
 A dry run of the evaluation on an *untrained* Q7, on 6 streams, gave Macc capture of 0.94 for the same world against 0.33 for a different world. The written input-gradient statistic recovers the subspace by construction, even before training. M1(a) therefore tests the hand-specified write, not anything learned.
 
 To keep the reading honest, one evaluation-only reference is added: **Q7init**, untrained Q7 with the same backbone and parameters at initialisation (`p7-Q7-0`, seed 0 initialisation). It gets the same `p7_cross.py` evaluation. What training contributes is read from Q7 − Q7init (secondary). The rules and the verdict ladder are unchanged.
+
+---
+
+# Addendum (2026-12-24, after the seed-0 pilot, before any replication training): corrected n_t reading and the seeds 1–2 criteria
+
+The seed-0 pilot and its verdict above stand unchanged: **rung 4**, S1 and B1 failed at n_t = 0. Nothing in this addendum revises a seed-0 rule, number or conclusion. It fixes a reporting error and fixes the criteria for the replication before it runs.
+
+## A. Correction: n_t counts tasks, not examples
+
+`p6_cross.targets` reads `t["xt"][:, n_t]`, one **target-family task** per step, each of `p4_tasks.SHORT = 5` examples (verified: `xt` is [N, 12, 5, 4]).
+
+| n_t | target-family tasks read | examples of the held-out family seen before the probe |
+|---|---|---|
+| 0 | 0 | 0 |
+| 4 | 4 | 20 |
+| 12 | 12 | 60 |
+
+`research/rsi_phase7_findings.md` as first written described these as "4" and "12" *examples*. That was wrong and is corrected there and in `p7_report.py`, `p7_cells.py` and the replication proposal. The underlying numbers are unaffected: no measurement changes, only its name.
+
+**Consequence for interpretation (check 6).** Only **n_t = 0** is transfer to a family the lifetime has never seen. At n_t = 4 and 12 the probe is a new *function* from a family the lifetime has by then experienced, through 20 or 60 examples. The held-out families are still absent from meta-training in both cases. These are therefore two different claims and are reported separately and named separately from here on:
+
+- **immediate cross-family transfer** (n_t = 0);
+- **improvement after accumulated target-family experience** (n_t = 4, 12).
+
+The project's goal statement ("better at learning previously unseen problems") is addressed by the first. The second is a weaker claim, and passing it does not establish the goal.
+
+## B. Reference matching (check 2), verified, no change needed
+
+AGOP at each cell is built as `Ap[:, PMAX-P:].sum(1) + At[:, :n_t].sum(1)` on the *same* streams the networks get (`p6_tasks.cross_streams`), so at every cell it has the same 48-task prefix and the same n_t target tasks. g = e(P0) − e(same48) and g_c are therefore formed at matched n_t, and both isolate the effect of the 48-task same-world prefix with target-family history held fixed.
+
+Two limits of the AGOP and oracle references at n_t > 0, recorded now so they are not read as upper bounds later:
+- AGOP uses the target tasks **only through its metric**, while the networks also carry them in mu, Sig and A. At n_t > 0 the network therefore has a strictly richer channel, so "beats AGOP" at those cells is not purely a statement about the metric.
+- The oracle GP gets the true subspace but **no** target-family history, so it is not a ceiling at n_t > 0. In the pilot Q7 already beats it at n_t = 12 (0.537 against 0.605). The oracle ceiling of 0.134 used by B1 is an n_t = 0 construct and stays that way.
+
+## C. Fresh evaluation worlds (check 4)
+
+The pilot's n_t = 4 and 12 cells were secondary and were chosen *after* seeing them on the pilot's evaluation worlds. The replication therefore uses independent evaluation worlds: `p6_tasks.CROSS_TAG`, set by `RSI_CROSS_TAG`, namespaces the stream seeds. The replication uses **`cross-rep7`**; every arm and seed in the replication shares that one tag, so streams stay paired for the paired bootstrap, and the AGOP/fresh/oracle references are rebuilt on those same streams (`p6_refs.py N OUT_DIR` with the tag set). `test_p7.py::test_8` checks that the replication worlds are not the pilot's, that no stream's world coincides with its pilot world, that mean subspace overlap matches independent draws, and that the streams are reproducible across arms.
+
+## D. Pre-registered criteria for seeds 1 and 2 (fixed now, before training)
+
+Arms: Q7, Q7r, N7 at seeds 1 and 2 (six trainings), plus untrained Q7init at each seed (evaluation only). Same code, streams, 5,000 steps, lr 0.003, N = 300. Statistics as before: paired per stream, 1,000 bootstrap resamples, announced, 4 held-out classes, early error (probe examples 1–3) / D.
+
+**Claim 1 — immediate cross-family transfer (n_t = 0).** Rules S1 and B1 exactly as above, now required **on each of seeds 1 and 2 separately**. The pilot failed both; they are rerun unchanged so the replication can confirm or overturn that failure.
+
+**Claim 2 — improvement after accumulated target-family experience (n_t = 4 and 12).** Required at **both** cells, on **each** seed separately:
+
+| Rule | Criterion |
+|---|---|
+| **R1 transfer** | Δ(Q7) ≤ −0.02 with upper bound < 0 on ≥ 3 of 4 held-out classes |
+| **R2 vs AGOP, gain** | g(Q7) − g_c ≥ 0.02 at the same cell, interval excluding 0 |
+| **R3 vs AGOP, absolute** | e(same48, Q7) < e_AGOP(same48) at the same cell, interval excluding 0 |
+| **R4 training adds** | Δ(Q7) − Δ(Q7init) ≤ −0.02, interval excluding 0 |
+| **R5 accumulation** | Δ(Q7) − Δ(Q7r) ≤ −0.02, interval excluding 0 |
+| **R6 Q not objective** | Δ(Q7) − Δ(N7) ≤ −0.02, interval excluding 0 |
+| **R7 mechanism** | at n_t = 0: G6 lower bound > 0 and swapQ share ≥ 0.5, interval of e(swapQ) − e(fsame48) excluding 0 |
+
+**Reported with every cell, no rule attached (check 5):** absolute e(P0), e(same48), e(diff48) for every arm including Q7init and L6; the different-world control e(diff48) − e(same48); fresh-GP, oracle and AGOP references; and the unannounced cells.
+
+## E. Verdict ladder for the replication (fixed now)
+
+1. **Claim 1 passes on both seeds** (with R7): replicated immediate cross-family transfer from a lifetime-written mechanism, beating the conventional learner. This is the result the project's goal asks for, at 3 seeds, still with a hand-designed update form.
+2. **Claim 1 fails, Claim 2 passes in full on both seeds:** a replicated lifetime mechanism that improves learning of new functions once the family has been experienced, but not on first contact. Worth building on; **does not** meet the goal statement.
+3. **Claim 2 passes at n_t = 12 only, or on one seed only:** suggestive, not replicated.
+4. **Otherwise:** the pilot's secondary effect does not survive independent worlds and fresh seeds.
+
+Seed 0 remains exploratory throughout and is never pooled with seeds 1–2.

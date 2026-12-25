@@ -2,7 +2,7 @@
 
 Date: 2026-12-24. Status: single seed, exploratory. No claim of recursive self-improvement.
 Rules: `research/rsi_phase7_plan.md`, committed before training (`dc72ab8`) and applied unchanged.
-Raw output: `results/rsi/p7/report.txt` and `report.json` (the rules); `results/rsi/p7/secondary_cells.txt` (secondary, no rules).
+Raw output: `results/rsi/p7/report.txt` and `report.json` (the rules); `results/rsi/p7/cells.txt` (by-cell table, no rules).
 Checkpoints: `results/rsi/p7/pilot/{Q7,Q7r,N7}_0/` (step_002500, step_005000, last, done.json). Evaluations: `results/rsi/p7/cross/*.pt` and `results/rsi/p7/diag_train/*.pt`.
 
 ## 1. What ran
@@ -41,6 +41,8 @@ Training moved log ε from +2.0 to −2.0 (ε from 7.4 to 0.135). In other words
 
 ## 4. Limitations (read before the secondary results)
 
+- **Correction, 2026-12-24:** this document first described n_t = 4 and 12 as "4" and "12" *examples*. n_t counts target-family **tasks**, of 5 examples each, so those cells are 20 and 60 examples. Numbers are unchanged; the labels were wrong. Addendum section A.
+
 - **Single seed.** Every number here is exploratory.
 - **M1(a) is satisfied by construction.** Untrained Q7 already writes a Macc aligned with the hidden subspace (same 0.930 against diff 0.386), because it is the AGOP of the network's own predictions. M1(a) passing therefore says nothing about learning. M1(b), M2, M3 and Q7 − Q7init are the informative comparisons.
 - **The mechanism is hand-designed.** What the network learns is when to write (q_net) and how strongly Q acts (ε). It does not invent the form of the update, which is an AGOP outer product. This is "the network learns to use and tune a built-in learning rule over its lifetime." It is not "the network discovers a learning algorithm."
@@ -51,20 +53,22 @@ Training moved log ε from +2.0 to −2.0 (ε from 7.4 to 0.135). In other words
 
 ## 5. Secondary result: not pre-registered, no rule applies, must be replicated before it counts
 
-Once the learner has seen a few target examples (n_t = 4 or 12), trained Q7 helps strongly, and it does so where the conventional learner barely helps:
+Once the lifetime has read several tasks of the held-out family (n_t = 4 or 12 tasks, that is 20 or 60 examples), trained Q7 helps strongly, where the conventional learner barely helps. **These cells are not transfer to an unseen family:** the probe is a new function from a family the lifetime has by then experienced. See the 2026-12-24 addendum, section A.
 
-| Announced, early error after n_t target examples | AGOP gain g_c | Q7 gain | Q7 − AGOP, absolute same48 | Q7init gain | N7 gain | Q7r gain |
+| Announced, early error; n_t = target-family TASKS seen (5 examples each) | AGOP gain g_c | Q7 gain | Q7 − AGOP, absolute same48 | Q7init gain | N7 gain | Q7r gain |
 |---|---|---|---|---|---|---|
-| n_t = 0 (primary) | +0.050 | +0.027 | +0.157 (worse) | +0.008 | −0.152 | −0.103 |
-| n_t = 4 | +0.013 | **+0.142** | **−0.051 [−0.079, −0.024]** | −0.027 | −0.073 | −0.024 |
-| n_t = 12 | +0.011 | **+0.165** | **−0.154 [−0.187, −0.122]** | −0.049 | −0.058 | −0.017 |
+| n_t = 0 — 0 examples; unseen family (primary) | +0.050 | +0.027 | +0.157 (worse) | +0.008 | −0.152 | −0.103 |
+| n_t = 4 — 20 examples of the family | +0.013 | **+0.142** | **−0.051 [−0.079, −0.024]** | −0.027 | −0.073 | −0.024 |
+| n_t = 12 — 60 examples of the family | +0.011 | **+0.165** | **−0.154 [−0.187, −0.122]** | −0.049 | −0.058 | −0.017 |
 
 - The same pattern appears for unannounced tasks: Q7 Δ is −0.143 at n_t = 4 and −0.158 at n_t = 12.
+- Q7's world effect (different-world minus same-world prefix) grows with n_t: +0.201, +0.255, +0.281, against +0.06 or less for N7 and L6.
+- At n_t = 12 Q7 (0.537) is below the oracle GP (0.605), but the oracle gets no target-family history, so it is not a ceiling at n_t > 0.
 - In these cells training clearly adds to the mechanism: Δ(Q7) − Δ(Q7init) is −0.169 [−0.221, −0.126] at n_t = 4 and −0.214 [−0.271, −0.169] at n_t = 12.
-- At n_t = 12, Q7's absolute error after a same-world history is the lowest of any learner measured, including the AGOP reference (0.537 against 0.691).
+- At n_t = 12, Q7's absolute error after a same-world history is the lowest of any learner measured, including the AGOP reference (0.537 against 0.691). At n_t > 0, though, the networks carry the target tasks in mu, Sig and A as well as in Q, while AGOP carries them only in its metric, so this is not purely a statement about the metric.
 - On training classes the gain extends to the nonlinear families that Phase 6 could not help: relu −0.057, tree −0.073, sine −0.160. N7 gets −0.013, +0.029 and +0.095 on the same classes.
 
-**Interpretation, offered as a hypothesis only:** a metric changes how the learner generalises from examples, not what it predicts before it has seen any. So the pre-registered n_t = 0 cell (examples 1–3 with no target data) may be the weakest place to see it, while n_t ≥ 4 shows it directly. I chose the primary cell before training, and it stays the primary cell for this pilot. The verdict above is not changed by this section.
+**Interpretation, offered as a hypothesis only:** a metric changes how the learner generalises from examples, not what it predicts before it has seen any. So the pre-registered n_t = 0 cell (no target-family data at all) may be the weakest place to see it, while n_t ≥ 4 shows it directly. The cost is that n_t ≥ 4 answers a weaker question than the project’s goal. I chose the primary cell before training, and it stays the primary cell for this pilot. The verdict above is not changed by this section.
 
 ## 6. Answer to "have we found a mechanism worth building on?"
 
@@ -75,4 +79,4 @@ Beyond the rules, Phase 7 is the first phase in which a mechanism the network wr
 - (b) turns experience from harmful to helpful on held-out families;
 - (c) after a few target examples, beats the conventional online learner by a wide margin. This is secondary and single-seed.
 
-Whether (c) is real is the question a replication should answer. That would mean seeds 1–2, with the n_t = 4 and n_t = 12 cells pre-registered as primary in a dated addendum before the runs. That needs approval and has not been started.
+Whether (c) is real is the question a replication should answer. That would mean seeds 1–2, with the n_t = 4 and n_t = 12 cells pre-registered in a dated addendum before the runs. **Approved 2026-12-24**; the addendum is section "Addendum (2026-12-24 ...)" of `research/rsi_phase7_plan.md`, and it keeps n_t = 0 as a separate pre-registered claim because only that cell speaks to the goal.

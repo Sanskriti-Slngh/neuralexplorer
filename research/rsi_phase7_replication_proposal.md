@@ -1,26 +1,16 @@
-# Phase 7 replication proposal (DRAFT, awaiting approval; nothing has run)
+# Phase 7 replication (approved 2026-12-24)
 
-Date: 2026-12-24. On approval this text becomes a dated addendum to `research/rsi_phase7_plan.md`, committed before any seed 1–2 run starts. Until then the seed-0 rules and verdict (rung 4) stand unchanged.
+**Superseded as a proposal.** The binding, pre-registered text is the addendum "Addendum (2026-12-24, after the seed-0 pilot, before any replication training)" in `research/rsi_phase7_plan.md`, committed before any replication training started. This file is kept only as a pointer.
 
-## Why
-In the seed-0 pilot, trained Q7 showed large gains once 4 or 12 target examples had been seen, and beat AGOP in absolute terms. Those were secondary cells and only one seed, so they establish nothing yet (`research/rsi_phase7_findings.md`, section 5).
+Approved: the full replication of Q7, Q7r and N7 on seeds 1 and 2 (six trainings), after six pre-training checks. Their outcomes:
 
-## Runs
-- Q7, Q7r and N7 at seeds 1 and 2, using the same code, streams, 5,000 steps and lr 0.003.
-- Evaluations as at seed 0 (N = 300), with Q7init references at seeds 1 and 2.
-- Cost: about 7 CPU-h per seed for all three arms, laptop CPU only. Option: Q7 and N7 only, about 5 CPU-h per seed.
-
-## Primary cells (new; fixed before the runs)
-Announced, held-out classes, early error after n_t = 4 and after n_t = 12 target examples. Both cells must pass, on each of seeds 1 and 2 separately; seed 0 counts as exploratory only.
-
-| Rule | Criterion, per seed and cell |
+| Check | Outcome |
 |---|---|
-| R-S1 | Δ(Q7) ≤ −0.02 with upper bound < 0 on ≥ 3 of 4 held-out classes |
-| R-B1 | g(Q7) − g_c(AGOP, same cell) ≥ 0.02, interval excluding 0, **and** absolute e(same48, Q7) < e_AGOP(same48), interval excluding 0 |
-| R-T | Δ(Q7) − Δ(Q7init) ≤ −0.02, interval excluding 0 (training adds to the built-in mechanism) |
-| R-M | swapQ share ≥ 0.5 with the interval of e(swapQ) − e(fsame48) excluding 0; Δ(Q7) − Δ(Q7r) ≤ −0.02; Δ(Q7) − Δ(N7) ≤ −0.02 |
+| 1. Correct the n_t interpretation | **Was wrong, now fixed.** n_t counts target-family *tasks* of 5 examples each, so n_t = 4 and 12 are 20 and 60 examples. Corrected in the plan addendum (A), `rsi_phase7_findings.md`, `p7_report.py` and `p7_cells.py`. No measurement changed. |
+| 2. AGOP gets equivalent histories; gains use matched references | **Verified, no change needed.** AGOP is built on the same streams with the same 48-task prefix and the same n_t target tasks, so g and g_c are matched per cell. Two reference limits at n_t > 0 recorded in the addendum (B): AGOP uses target tasks only through its metric, and the oracle GP has no target history, so it is not a ceiling there. |
+| 3. Preserve the pilot verdict; preregister corrected criteria | **Done.** The seed-0 verdict stays rung 4; the addendum revises no seed-0 rule or number. Replication criteria R1–R7 and a new verdict ladder are fixed in addendum D and E. |
+| 4. Fresh evaluation worlds, paired across models | **Implemented.** `p6_tasks.CROSS_TAG` (`RSI_CROSS_TAG`) namespaces the evaluation-world seeds; the replication uses `cross-rep7` for every arm and seed, with references rebuilt on those streams. `test_p7.py::test_8` checks independence from the pilot worlds and pairing across arms. |
+| 5. Absolute error alongside gains, with untrained and different-world controls | **Implemented** in `p7_cells.py`: absolute e(P0), e(same48), e(diff48) per arm, Q7init and L6, the different-world control, and the fresh/oracle/AGOP references at every cell. |
+| 6. Distinguish immediate transfer from post-experience improvement | **Done.** They are now two separately pre-registered claims: Claim 1 at n_t = 0 (immediate cross-family transfer, the one the project goal asks for) and Claim 2 at n_t = 4 and 12 (improvement after 20 or 60 examples of the family). Addendum A, D, E. |
 
-## Verdict
-- **All rules pass on both seeds:** a replicated lifetime mechanism that beats the conventional learner once a few examples have been seen. This is worth building on, though still not an RSI claim. The update's form is hand-designed, and the held-out classes share the world structure.
-- **Anything less:** the seed-0 secondary effect is not confirmed.
-- n_t = 0 is reported as before, and its failure is stated alongside the verdict.
+Cost: about 14 CPU-h of training in total, laptop CPU only, three jobs at a time.

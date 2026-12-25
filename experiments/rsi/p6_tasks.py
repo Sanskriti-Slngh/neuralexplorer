@@ -18,6 +18,7 @@ Independence: training streams draw U from the training generator (p2_train seed
 from generators seeded by name (seed6, 2,000,000-2,090,000), so no evaluation world is a training world (tested in test_p6.py).
 """
 import math
+import os
 
 import torch
 
@@ -27,6 +28,9 @@ from p2_tasks import D, IDS, NOISE, tokens
 TRAIN = T.TRAIN
 HELD_FAR, HELD_NEAR = ("quad", "bump"), ("abs", "sine-two")
 HELD = HELD_FAR + HELD_NEAR
+# Evaluation-world namespace. "cross" = the Phase 5-7 pilot worlds. Set RSI_CROSS_TAG to draw independent
+# evaluation worlds (Phase 7 replication uses "cross-rep7"); every arm in a run must share one tag so streams stay paired.
+CROSS_TAG = os.environ.get("RSI_CROSS_TAG", "cross")
 OWN = ("quad", "bump", "abs")          # held-out classes defined here
 RMAX = 2
 CALLS = {}                             # kind -> number of value computations (instrumentation for the unseen-class test)
@@ -237,7 +241,7 @@ def cross_streams(kind, N, r=None):
       target: NMAX tasks + probe (LONG examples, 16 query points) of the held-out class, in world U only.
     So fresh, same-world and different-world conditions see identical target tasks and observations, and the two experienced
     conditions see identical prefix inputs, family structures and weights; only the world that generated the prefix y differs."""
-    g = torch.Generator().manual_seed(seed6("cross", kind, str(r)))
+    g = torch.Generator().manual_seed(seed6(CROSS_TAG, kind, str(r)))
     U, rr = draw_world(N, g, r)
     U2, _ = draw_world(N, g, rr)
     xs, ys, yd, marks, kinds = [], [], [], [], []
