@@ -1,0 +1,184 @@
+# Phase 11 stationary block (secondary)
+../p11/stat/dev/epsgrid_T_0.03_0.pt | p11_stat.py geom epsgrid:T:0.03 0 dev {P2}/../p11/stat/dev/epsgrid_T_0.03_0.pt
+../p11/stat/dev/epsgrid_T_0.03_1.pt | p11_stat.py geom epsgrid:T:0.03 1 dev {P2}/../p11/stat/dev/epsgrid_T_0.03_1.pt
+../p11/stat/dev/epsgrid_T_0.03_2.pt | p11_stat.py geom epsgrid:T:0.03 2 dev {P2}/../p11/stat/dev/epsgrid_T_0.03_2.pt
+../p11/stat/dev/epsgrid_T_0.1_0.pt | p11_stat.py geom epsgrid:T:0.1 0 dev {P2}/../p11/stat/dev/epsgrid_T_0.1_0.pt
+../p11/stat/dev/epsgrid_T_0.1_1.pt | p11_stat.py geom epsgrid:T:0.1 1 dev {P2}/../p11/stat/dev/epsgrid_T_0.1_1.pt
+../p11/stat/dev/epsgrid_T_0.1_2.pt | p11_stat.py geom epsgrid:T:0.1 2 dev {P2}/../p11/stat/dev/epsgrid_T_0.1_2.pt
+../p11/stat/dev/epsgrid_T_0.3_0.pt | p11_stat.py geom epsgrid:T:0.3 0 dev {P2}/../p11/stat/dev/epsgrid_T_0.3_0.pt
+../p11/stat/dev/epsgrid_T_0.3_1.pt | p11_stat.py geom epsgrid:T:0.3 1 dev {P2}/../p11/stat/dev/epsgrid_T_0.3_1.pt
+../p11/stat/dev/epsgrid_T_0.3_2.pt | p11_stat.py geom epsgrid:T:0.3 2 dev {P2}/../p11/stat/dev/epsgrid_T_0.3_2.pt
+../p11/stat/dev/epsgrid_T_1_0.pt | p11_stat.py geom epsgrid:T:1 0 dev {P2}/../p11/stat/dev/epsgrid_T_1_0.pt
+../p11/stat/dev/epsgrid_T_1_1.pt | p11_stat.py geom epsgrid:T:1 1 dev {P2}/../p11/stat/dev/epsgrid_T_1_1.pt
+../p11/stat/dev/epsgrid_T_1_2.pt | p11_stat.py geom epsgrid:T:1 2 dev {P2}/../p11/stat/dev/epsgrid_T_1_2.pt
+../p11/stat/dev/epsgrid_T_3_0.pt | p11_stat.py geom epsgrid:T:3 0 dev {P2}/../p11/stat/dev/epsgrid_T_3_0.pt
+../p11/stat/dev/epsgrid_T_3_1.pt | p11_stat.py geom epsgrid:T:3 1 dev {P2}/../p11/stat/dev/epsgrid_T_3_1.pt
+../p11/stat/dev/epsgrid_T_3_2.pt | p11_stat.py geom epsgrid:T:3 2 dev {P2}/../p11/stat/dev/epsgrid_T_3_2.pt
+../p11/stat/dev/epsgrid_T_e2_0.pt | p11_stat.py geom epsgrid:T:e2 0 dev {P2}/../p11/stat/dev/epsgrid_T_e2_0.pt
+../p11/stat/dev/epsgrid_T_e2_1.pt | p11_stat.py geom epsgrid:T:e2 1 dev {P2}/../p11/stat/dev/epsgrid_T_e2_1.pt
+../p11/stat/dev/epsgrid_T_e2_2.pt | p11_stat.py geom epsgrid:T:e2 2 dev {P2}/../p11/stat/dev/epsgrid_T_e2_2.pt
+../p11/stat/dev/epsgrid_I_0.03_0.pt | p11_stat.py geom epsgrid:I:0.03 0 dev {P2}/../p11/stat/dev/epsgrid_I_0.03_0.pt
+../p11/stat/dev/epsgrid_I_0.03_1.pt | p11_stat.py geom epsgrid:I:0.03 1 dev {P2}/../p11/stat/dev/epsgrid_I_0.03_1.pt
+../p11/stat/dev/epsgrid_I_0.03_2.pt | p11_stat.py geom epsgrid:I:0.03 2 dev {P2}/../p11/stat/dev/epsgrid_I_0.03_2.pt
+../p11/stat/dev/epsgrid_I_0.1_0.pt | p11_stat.py geom epsgrid:I:0.1 0 dev {P2}/../p11/stat/dev/epsgrid_I_0.1_0.pt
+../p11/stat/dev/epsgrid_I_0.1_1.pt | p11_stat.py geom epsgrid:I:0.1 1 dev {P2}/../p11/stat/dev/epsgrid_I_0.1_1.pt
+../p11/stat/dev/epsgrid_I_0.1_2.pt | p11_stat.py geom epsgrid:I:0.1 2 dev {P2}/../p11/stat/dev/epsgrid_I_0.1_2.pt
+../p11/stat/dev/epsgrid_I_0.3_0.pt | p11_stat.py geom epsgrid:I:0.3 0 dev {P2}/../p11/stat/dev/epsgrid_I_0.3_0.pt
+../p11/stat/dev/epsgrid_I_0.3_1.pt | p11_stat.py geom epsgrid:I:0.3 1 dev {P2}/../p11/stat/dev/epsgrid_I_0.3_1.pt
+../p11/stat/dev/epsgrid_I_0.3_2.pt | p11_stat.py geom epsgrid:I:0.3 2 dev {P2}/../p11/stat/dev/epsgrid_I_0.3_2.pt
+../p11/stat/dev/epsgrid_I_1_0.pt | p11_stat.py geom epsgrid:I:1 0 dev {P2}/../p11/stat/dev/epsgrid_I_1_0.pt
+../p11/stat/dev/epsgrid_I_1_1.pt | p11_stat.py geom epsgrid:I:1 1 dev {P2}/../p11/stat/dev/epsgrid_I_1_1.pt
+../p11/stat/dev/epsgrid_I_1_2.pt | p11_stat.py geom epsgrid:I:1 2 dev {P2}/../p11/stat/dev/epsgrid_I_1_2.pt
+../p11/stat/dev/epsgrid_I_3_0.pt | p11_stat.py geom epsgrid:I:3 0 dev {P2}/../p11/stat/dev/epsgrid_I_3_0.pt
+../p11/stat/dev/epsgrid_I_3_1.pt | p11_stat.py geom epsgrid:I:3 1 dev {P2}/../p11/stat/dev/epsgrid_I_3_1.pt
+../p11/stat/dev/epsgrid_I_3_2.pt | p11_stat.py geom epsgrid:I:3 2 dev {P2}/../p11/stat/dev/epsgrid_I_3_2.pt
+../p11/stat/dev/epsgrid_I_e2_0.pt | p11_stat.py geom epsgrid:I:e2 0 dev {P2}/../p11/stat/dev/epsgrid_I_e2_0.pt
+../p11/stat/dev/epsgrid_I_e2_1.pt | p11_stat.py geom epsgrid:I:e2 1 dev {P2}/../p11/stat/dev/epsgrid_I_e2_1.pt
+../p11/stat/dev/epsgrid_I_e2_2.pt | p11_stat.py geom epsgrid:I:e2 2 dev {P2}/../p11/stat/dev/epsgrid_I_e2_2.pt
+../p11/stat_tuned_a.done | p11_stat.py tune | after=../p11/stat/dev/epsgrid_T_0.03_0.pt,../p11/stat/dev/epsgrid_T_0.03_1.pt,../p11/stat/dev/epsgrid_T_0.03_2.pt,../p11/stat/dev/epsgrid_T_0.1_0.pt,../p11/stat/dev/epsgrid_T_0.1_1.pt,../p11/stat/dev/epsgrid_T_0.1_2.pt,../p11/stat/dev/epsgrid_T_0.3_0.pt,../p11/stat/dev/epsgrid_T_0.3_1.pt,../p11/stat/dev/epsgrid_T_0.3_2.pt,../p11/stat/dev/epsgrid_T_1_0.pt,../p11/stat/dev/epsgrid_T_1_1.pt,../p11/stat/dev/epsgrid_T_1_2.pt,../p11/stat/dev/epsgrid_T_3_0.pt,../p11/stat/dev/epsgrid_T_3_1.pt,../p11/stat/dev/epsgrid_T_3_2.pt,../p11/stat/dev/epsgrid_T_e2_0.pt,../p11/stat/dev/epsgrid_T_e2_1.pt,../p11/stat/dev/epsgrid_T_e2_2.pt,../p11/stat/dev/epsgrid_I_0.03_0.pt,../p11/stat/dev/epsgrid_I_0.03_1.pt,../p11/stat/dev/epsgrid_I_0.03_2.pt,../p11/stat/dev/epsgrid_I_0.1_0.pt,../p11/stat/dev/epsgrid_I_0.1_1.pt,../p11/stat/dev/epsgrid_I_0.1_2.pt,../p11/stat/dev/epsgrid_I_0.3_0.pt,../p11/stat/dev/epsgrid_I_0.3_1.pt,../p11/stat/dev/epsgrid_I_0.3_2.pt,../p11/stat/dev/epsgrid_I_1_0.pt,../p11/stat/dev/epsgrid_I_1_1.pt,../p11/stat/dev/epsgrid_I_1_2.pt,../p11/stat/dev/epsgrid_I_3_0.pt,../p11/stat/dev/epsgrid_I_3_1.pt,../p11/stat/dev/epsgrid_I_3_2.pt,../p11/stat/dev/epsgrid_I_e2_0.pt,../p11/stat/dev/epsgrid_I_e2_1.pt,../p11/stat/dev/epsgrid_I_e2_2.pt
+../p11/stat/dev/cell_TLe2_0.pt | p11_stat.py geom cell:TLe2 0 dev {P2}/../p11/stat/dev/cell_TLe2_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLe2_0.pt | p11_stat.py geom cell:TLe2 0 test {P2}/../p11/stat/test/cell_TLe2_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLe2_1.pt | p11_stat.py geom cell:TLe2 1 dev {P2}/../p11/stat/dev/cell_TLe2_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLe2_1.pt | p11_stat.py geom cell:TLe2 1 test {P2}/../p11/stat/test/cell_TLe2_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLe2_2.pt | p11_stat.py geom cell:TLe2 2 dev {P2}/../p11/stat/dev/cell_TLe2_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLe2_2.pt | p11_stat.py geom cell:TLe2 2 test {P2}/../p11/stat/test/cell_TLe2_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLs_0.pt | p11_stat.py geom cell:TLs 0 dev {P2}/../p11/stat/dev/cell_TLs_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLs_0.pt | p11_stat.py geom cell:TLs 0 test {P2}/../p11/stat/test/cell_TLs_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLs_1.pt | p11_stat.py geom cell:TLs 1 dev {P2}/../p11/stat/dev/cell_TLs_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLs_1.pt | p11_stat.py geom cell:TLs 1 test {P2}/../p11/stat/test/cell_TLs_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLs_2.pt | p11_stat.py geom cell:TLs 2 dev {P2}/../p11/stat/dev/cell_TLs_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLs_2.pt | p11_stat.py geom cell:TLs 2 test {P2}/../p11/stat/test/cell_TLs_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLd_0.pt | p11_stat.py geom cell:TLd 0 dev {P2}/../p11/stat/dev/cell_TLd_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLd_0.pt | p11_stat.py geom cell:TLd 0 test {P2}/../p11/stat/test/cell_TLd_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLd_1.pt | p11_stat.py geom cell:TLd 1 dev {P2}/../p11/stat/dev/cell_TLd_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLd_1.pt | p11_stat.py geom cell:TLd 1 test {P2}/../p11/stat/test/cell_TLd_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLd_2.pt | p11_stat.py geom cell:TLd 2 dev {P2}/../p11/stat/dev/cell_TLd_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLd_2.pt | p11_stat.py geom cell:TLd 2 test {P2}/../p11/stat/test/cell_TLd_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLl_0.pt | p11_stat.py geom cell:TLl 0 dev {P2}/../p11/stat/dev/cell_TLl_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLl_0.pt | p11_stat.py geom cell:TLl 0 test {P2}/../p11/stat/test/cell_TLl_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLl_1.pt | p11_stat.py geom cell:TLl 1 dev {P2}/../p11/stat/dev/cell_TLl_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLl_1.pt | p11_stat.py geom cell:TLl 1 test {P2}/../p11/stat/test/cell_TLl_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TLl_2.pt | p11_stat.py geom cell:TLl 2 dev {P2}/../p11/stat/dev/cell_TLl_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TLl_2.pt | p11_stat.py geom cell:TLl 2 test {P2}/../p11/stat/test/cell_TLl_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFe2_0.pt | p11_stat.py geom cell:TFe2 0 dev {P2}/../p11/stat/dev/cell_TFe2_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFe2_0.pt | p11_stat.py geom cell:TFe2 0 test {P2}/../p11/stat/test/cell_TFe2_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFe2_1.pt | p11_stat.py geom cell:TFe2 1 dev {P2}/../p11/stat/dev/cell_TFe2_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFe2_1.pt | p11_stat.py geom cell:TFe2 1 test {P2}/../p11/stat/test/cell_TFe2_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFe2_2.pt | p11_stat.py geom cell:TFe2 2 dev {P2}/../p11/stat/dev/cell_TFe2_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFe2_2.pt | p11_stat.py geom cell:TFe2 2 test {P2}/../p11/stat/test/cell_TFe2_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFs_0.pt | p11_stat.py geom cell:TFs 0 dev {P2}/../p11/stat/dev/cell_TFs_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFs_0.pt | p11_stat.py geom cell:TFs 0 test {P2}/../p11/stat/test/cell_TFs_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFs_1.pt | p11_stat.py geom cell:TFs 1 dev {P2}/../p11/stat/dev/cell_TFs_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFs_1.pt | p11_stat.py geom cell:TFs 1 test {P2}/../p11/stat/test/cell_TFs_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFs_2.pt | p11_stat.py geom cell:TFs 2 dev {P2}/../p11/stat/dev/cell_TFs_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFs_2.pt | p11_stat.py geom cell:TFs 2 test {P2}/../p11/stat/test/cell_TFs_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFd_0.pt | p11_stat.py geom cell:TFd 0 dev {P2}/../p11/stat/dev/cell_TFd_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFd_0.pt | p11_stat.py geom cell:TFd 0 test {P2}/../p11/stat/test/cell_TFd_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFd_1.pt | p11_stat.py geom cell:TFd 1 dev {P2}/../p11/stat/dev/cell_TFd_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFd_1.pt | p11_stat.py geom cell:TFd 1 test {P2}/../p11/stat/test/cell_TFd_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFd_2.pt | p11_stat.py geom cell:TFd 2 dev {P2}/../p11/stat/dev/cell_TFd_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFd_2.pt | p11_stat.py geom cell:TFd 2 test {P2}/../p11/stat/test/cell_TFd_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFl_0.pt | p11_stat.py geom cell:TFl 0 dev {P2}/../p11/stat/dev/cell_TFl_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFl_0.pt | p11_stat.py geom cell:TFl 0 test {P2}/../p11/stat/test/cell_TFl_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFl_1.pt | p11_stat.py geom cell:TFl 1 dev {P2}/../p11/stat/dev/cell_TFl_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFl_1.pt | p11_stat.py geom cell:TFl 1 test {P2}/../p11/stat/test/cell_TFl_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_TFl_2.pt | p11_stat.py geom cell:TFl 2 dev {P2}/../p11/stat/dev/cell_TFl_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_TFl_2.pt | p11_stat.py geom cell:TFl 2 test {P2}/../p11/stat/test/cell_TFl_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILe2_0.pt | p11_stat.py geom cell:ILe2 0 dev {P2}/../p11/stat/dev/cell_ILe2_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILe2_0.pt | p11_stat.py geom cell:ILe2 0 test {P2}/../p11/stat/test/cell_ILe2_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILe2_1.pt | p11_stat.py geom cell:ILe2 1 dev {P2}/../p11/stat/dev/cell_ILe2_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILe2_1.pt | p11_stat.py geom cell:ILe2 1 test {P2}/../p11/stat/test/cell_ILe2_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILe2_2.pt | p11_stat.py geom cell:ILe2 2 dev {P2}/../p11/stat/dev/cell_ILe2_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILe2_2.pt | p11_stat.py geom cell:ILe2 2 test {P2}/../p11/stat/test/cell_ILe2_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILs_0.pt | p11_stat.py geom cell:ILs 0 dev {P2}/../p11/stat/dev/cell_ILs_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILs_0.pt | p11_stat.py geom cell:ILs 0 test {P2}/../p11/stat/test/cell_ILs_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILs_1.pt | p11_stat.py geom cell:ILs 1 dev {P2}/../p11/stat/dev/cell_ILs_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILs_1.pt | p11_stat.py geom cell:ILs 1 test {P2}/../p11/stat/test/cell_ILs_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILs_2.pt | p11_stat.py geom cell:ILs 2 dev {P2}/../p11/stat/dev/cell_ILs_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILs_2.pt | p11_stat.py geom cell:ILs 2 test {P2}/../p11/stat/test/cell_ILs_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILd_0.pt | p11_stat.py geom cell:ILd 0 dev {P2}/../p11/stat/dev/cell_ILd_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILd_0.pt | p11_stat.py geom cell:ILd 0 test {P2}/../p11/stat/test/cell_ILd_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILd_1.pt | p11_stat.py geom cell:ILd 1 dev {P2}/../p11/stat/dev/cell_ILd_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILd_1.pt | p11_stat.py geom cell:ILd 1 test {P2}/../p11/stat/test/cell_ILd_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILd_2.pt | p11_stat.py geom cell:ILd 2 dev {P2}/../p11/stat/dev/cell_ILd_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILd_2.pt | p11_stat.py geom cell:ILd 2 test {P2}/../p11/stat/test/cell_ILd_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILl_0.pt | p11_stat.py geom cell:ILl 0 dev {P2}/../p11/stat/dev/cell_ILl_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILl_0.pt | p11_stat.py geom cell:ILl 0 test {P2}/../p11/stat/test/cell_ILl_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILl_1.pt | p11_stat.py geom cell:ILl 1 dev {P2}/../p11/stat/dev/cell_ILl_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILl_1.pt | p11_stat.py geom cell:ILl 1 test {P2}/../p11/stat/test/cell_ILl_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_ILl_2.pt | p11_stat.py geom cell:ILl 2 dev {P2}/../p11/stat/dev/cell_ILl_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_ILl_2.pt | p11_stat.py geom cell:ILl 2 test {P2}/../p11/stat/test/cell_ILl_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFe2_0.pt | p11_stat.py geom cell:IFe2 0 dev {P2}/../p11/stat/dev/cell_IFe2_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFe2_0.pt | p11_stat.py geom cell:IFe2 0 test {P2}/../p11/stat/test/cell_IFe2_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFe2_1.pt | p11_stat.py geom cell:IFe2 1 dev {P2}/../p11/stat/dev/cell_IFe2_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFe2_1.pt | p11_stat.py geom cell:IFe2 1 test {P2}/../p11/stat/test/cell_IFe2_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFe2_2.pt | p11_stat.py geom cell:IFe2 2 dev {P2}/../p11/stat/dev/cell_IFe2_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFe2_2.pt | p11_stat.py geom cell:IFe2 2 test {P2}/../p11/stat/test/cell_IFe2_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFs_0.pt | p11_stat.py geom cell:IFs 0 dev {P2}/../p11/stat/dev/cell_IFs_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFs_0.pt | p11_stat.py geom cell:IFs 0 test {P2}/../p11/stat/test/cell_IFs_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFs_1.pt | p11_stat.py geom cell:IFs 1 dev {P2}/../p11/stat/dev/cell_IFs_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFs_1.pt | p11_stat.py geom cell:IFs 1 test {P2}/../p11/stat/test/cell_IFs_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFs_2.pt | p11_stat.py geom cell:IFs 2 dev {P2}/../p11/stat/dev/cell_IFs_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFs_2.pt | p11_stat.py geom cell:IFs 2 test {P2}/../p11/stat/test/cell_IFs_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFd_0.pt | p11_stat.py geom cell:IFd 0 dev {P2}/../p11/stat/dev/cell_IFd_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFd_0.pt | p11_stat.py geom cell:IFd 0 test {P2}/../p11/stat/test/cell_IFd_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFd_1.pt | p11_stat.py geom cell:IFd 1 dev {P2}/../p11/stat/dev/cell_IFd_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFd_1.pt | p11_stat.py geom cell:IFd 1 test {P2}/../p11/stat/test/cell_IFd_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFd_2.pt | p11_stat.py geom cell:IFd 2 dev {P2}/../p11/stat/dev/cell_IFd_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFd_2.pt | p11_stat.py geom cell:IFd 2 test {P2}/../p11/stat/test/cell_IFd_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFl_0.pt | p11_stat.py geom cell:IFl 0 dev {P2}/../p11/stat/dev/cell_IFl_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFl_0.pt | p11_stat.py geom cell:IFl 0 test {P2}/../p11/stat/test/cell_IFl_0.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFl_1.pt | p11_stat.py geom cell:IFl 1 dev {P2}/../p11/stat/dev/cell_IFl_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFl_1.pt | p11_stat.py geom cell:IFl 1 test {P2}/../p11/stat/test/cell_IFl_1.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/cell_IFl_2.pt | p11_stat.py geom cell:IFl 2 dev {P2}/../p11/stat/dev/cell_IFl_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/test/cell_IFl_2.pt | p11_stat.py geom cell:IFl 2 test {P2}/../p11/stat/test/cell_IFl_2.pt | after=../p11/stat_tuned_a.done
+../p11/stat/dev/Q7_0.pt | p11_stat.py geom Q7 0 dev {P2}/../p11/stat/dev/Q7_0.pt
+../p11/stat/test/Q7_0.pt | p11_stat.py geom Q7 0 test {P2}/../p11/stat/test/Q7_0.pt
+../p11/stat/dev/Q7_1.pt | p11_stat.py geom Q7 1 dev {P2}/../p11/stat/dev/Q7_1.pt
+../p11/stat/test/Q7_1.pt | p11_stat.py geom Q7 1 test {P2}/../p11/stat/test/Q7_1.pt
+../p11/stat/dev/Q7_2.pt | p11_stat.py geom Q7 2 dev {P2}/../p11/stat/dev/Q7_2.pt
+../p11/stat/test/Q7_2.pt | p11_stat.py geom Q7 2 test {P2}/../p11/stat/test/Q7_2.pt
+../p11/stat/dev/Q7init_0.pt | p11_stat.py geom Q7init 0 dev {P2}/../p11/stat/dev/Q7init_0.pt
+../p11/stat/test/Q7init_0.pt | p11_stat.py geom Q7init 0 test {P2}/../p11/stat/test/Q7init_0.pt
+../p11/stat/dev/Q7init_1.pt | p11_stat.py geom Q7init 1 dev {P2}/../p11/stat/dev/Q7init_1.pt
+../p11/stat/test/Q7init_1.pt | p11_stat.py geom Q7init 1 test {P2}/../p11/stat/test/Q7init_1.pt
+../p11/stat/dev/Q7init_2.pt | p11_stat.py geom Q7init 2 dev {P2}/../p11/stat/dev/Q7init_2.pt
+../p11/stat/test/Q7init_2.pt | p11_stat.py geom Q7init 2 test {P2}/../p11/stat/test/Q7init_2.pt
+../p11/stat/dev/T-eps-dev_0.pt | p11_stat.py geom T-eps-dev 0 dev {P2}/../p11/stat/dev/T-eps-dev_0.pt | after=../p11/train/T-eps-dev_0/done.json
+../p11/stat/test/T-eps-dev_0.pt | p11_stat.py geom T-eps-dev 0 test {P2}/../p11/stat/test/T-eps-dev_0.pt | after=../p11/train/T-eps-dev_0/done.json
+../p11/stat/dev/T-eps-dev_1.pt | p11_stat.py geom T-eps-dev 1 dev {P2}/../p11/stat/dev/T-eps-dev_1.pt | after=../p11/train/T-eps-dev_1/done.json
+../p11/stat/test/T-eps-dev_1.pt | p11_stat.py geom T-eps-dev 1 test {P2}/../p11/stat/test/T-eps-dev_1.pt | after=../p11/train/T-eps-dev_1/done.json
+../p11/stat/dev/T-eps-dev_2.pt | p11_stat.py geom T-eps-dev 2 dev {P2}/../p11/stat/dev/T-eps-dev_2.pt | after=../p11/train/T-eps-dev_2/done.json
+../p11/stat/test/T-eps-dev_2.pt | p11_stat.py geom T-eps-dev 2 test {P2}/../p11/stat/test/T-eps-dev_2.pt | after=../p11/train/T-eps-dev_2/done.json
+../p11/stat/dev/T-frozen-pred_0.pt | p11_stat.py geom T-frozen-pred 0 dev {P2}/../p11/stat/dev/T-frozen-pred_0.pt | after=../p11/train/T-frozen-pred_0/done.json
+../p11/stat/test/T-frozen-pred_0.pt | p11_stat.py geom T-frozen-pred 0 test {P2}/../p11/stat/test/T-frozen-pred_0.pt | after=../p11/train/T-frozen-pred_0/done.json
+../p11/stat/dev/T-frozen-pred_1.pt | p11_stat.py geom T-frozen-pred 1 dev {P2}/../p11/stat/dev/T-frozen-pred_1.pt | after=../p11/train/T-frozen-pred_1/done.json
+../p11/stat/test/T-frozen-pred_1.pt | p11_stat.py geom T-frozen-pred 1 test {P2}/../p11/stat/test/T-frozen-pred_1.pt | after=../p11/train/T-frozen-pred_1/done.json
+../p11/stat/dev/T-frozen-pred_2.pt | p11_stat.py geom T-frozen-pred 2 dev {P2}/../p11/stat/dev/T-frozen-pred_2.pt | after=../p11/train/T-frozen-pred_2/done.json
+../p11/stat/test/T-frozen-pred_2.pt | p11_stat.py geom T-frozen-pred 2 test {P2}/../p11/stat/test/T-frozen-pred_2.pt | after=../p11/train/T-frozen-pred_2/done.json
+../p11/stat/dev/T-rate_0.pt | p11_stat.py geom T-rate 0 dev {P2}/../p11/stat/dev/T-rate_0.pt | after=../p11/train/T-rate_0/done.json
+../p11/stat/test/T-rate_0.pt | p11_stat.py geom T-rate 0 test {P2}/../p11/stat/test/T-rate_0.pt | after=../p11/train/T-rate_0/done.json
+../p11/stat/dev/T-rate_1.pt | p11_stat.py geom T-rate 1 dev {P2}/../p11/stat/dev/T-rate_1.pt | after=../p11/train/T-rate_1/done.json
+../p11/stat/test/T-rate_1.pt | p11_stat.py geom T-rate 1 test {P2}/../p11/stat/test/T-rate_1.pt | after=../p11/train/T-rate_1/done.json
+../p11/stat/dev/T-rate_2.pt | p11_stat.py geom T-rate 2 dev {P2}/../p11/stat/dev/T-rate_2.pt | after=../p11/train/T-rate_2/done.json
+../p11/stat/test/T-rate_2.pt | p11_stat.py geom T-rate 2 test {P2}/../p11/stat/test/T-rate_2.pt | after=../p11/train/T-rate_2/done.json
+../p11/stat/dev/Count-stat_0.pt | p11_stat.py geom Count-stat 0 dev {P2}/../p11/stat/dev/Count-stat_0.pt | after=../p11/train/Count-stat_0/done.json
+../p11/stat/test/Count-stat_0.pt | p11_stat.py geom Count-stat 0 test {P2}/../p11/stat/test/Count-stat_0.pt | after=../p11/train/Count-stat_0/done.json
+../p11/stat/dev/Count-stat_1.pt | p11_stat.py geom Count-stat 1 dev {P2}/../p11/stat/dev/Count-stat_1.pt | after=../p11/train/Count-stat_1/done.json
+../p11/stat/test/Count-stat_1.pt | p11_stat.py geom Count-stat 1 test {P2}/../p11/stat/test/Count-stat_1.pt | after=../p11/train/Count-stat_1/done.json
+../p11/stat/dev/Count-stat_2.pt | p11_stat.py geom Count-stat 2 dev {P2}/../p11/stat/dev/Count-stat_2.pt | after=../p11/train/Count-stat_2/done.json
+../p11/stat/test/Count-stat_2.pt | p11_stat.py geom Count-stat 2 test {P2}/../p11/stat/test/Count-stat_2.pt | after=../p11/train/Count-stat_2/done.json
+../p11/stat/dev/T-eps-weak_0.pt | p11_stat.py geom T-eps-weak 0 dev {P2}/../p11/stat/dev/T-eps-weak_0.pt | after=../p11/train/T-eps-weak_0/done.json
+../p11/stat/test/T-eps-weak_0.pt | p11_stat.py geom T-eps-weak 0 test {P2}/../p11/stat/test/T-eps-weak_0.pt | after=../p11/train/T-eps-weak_0/done.json
+../p11/stat/dev/T-eps-weak_1.pt | p11_stat.py geom T-eps-weak 1 dev {P2}/../p11/stat/dev/T-eps-weak_1.pt | after=../p11/train/T-eps-weak_1/done.json
+../p11/stat/test/T-eps-weak_1.pt | p11_stat.py geom T-eps-weak 1 test {P2}/../p11/stat/test/T-eps-weak_1.pt | after=../p11/train/T-eps-weak_1/done.json
+../p11/stat/dev/T-eps-weak_2.pt | p11_stat.py geom T-eps-weak 2 dev {P2}/../p11/stat/dev/T-eps-weak_2.pt | after=../p11/train/T-eps-weak_2/done.json
+../p11/stat/test/T-eps-weak_2.pt | p11_stat.py geom T-eps-weak 2 test {P2}/../p11/stat/test/T-eps-weak_2.pt | after=../p11/train/T-eps-weak_2/done.json
+../p11/stat/dev/T-eps-strong_0.pt | p11_stat.py geom T-eps-strong 0 dev {P2}/../p11/stat/dev/T-eps-strong_0.pt | after=../p11/train/T-eps-strong_0/done.json
+../p11/stat/test/T-eps-strong_0.pt | p11_stat.py geom T-eps-strong 0 test {P2}/../p11/stat/test/T-eps-strong_0.pt | after=../p11/train/T-eps-strong_0/done.json
+../p11/stat/dev/T-eps-strong_1.pt | p11_stat.py geom T-eps-strong 1 dev {P2}/../p11/stat/dev/T-eps-strong_1.pt | after=../p11/train/T-eps-strong_1/done.json
+../p11/stat/test/T-eps-strong_1.pt | p11_stat.py geom T-eps-strong 1 test {P2}/../p11/stat/test/T-eps-strong_1.pt | after=../p11/train/T-eps-strong_1/done.json
+../p11/stat/dev/T-eps-strong_2.pt | p11_stat.py geom T-eps-strong 2 dev {P2}/../p11/stat/dev/T-eps-strong_2.pt | after=../p11/train/T-eps-strong_2/done.json
+../p11/stat/test/T-eps-strong_2.pt | p11_stat.py geom T-eps-strong 2 test {P2}/../p11/stat/test/T-eps-strong_2.pt | after=../p11/train/T-eps-strong_2/done.json
+../p11/stat_tuned_b.done | p11_stat.py tune | after=../p11/stat/dev/cell_TLe2_0.pt,../p11/stat/dev/cell_TLe2_1.pt,../p11/stat/dev/cell_TLe2_2.pt,../p11/stat/dev/cell_TLs_0.pt,../p11/stat/dev/cell_TLs_1.pt,../p11/stat/dev/cell_TLs_2.pt,../p11/stat/dev/cell_TLd_0.pt,../p11/stat/dev/cell_TLd_1.pt,../p11/stat/dev/cell_TLd_2.pt,../p11/stat/dev/cell_TLl_0.pt,../p11/stat/dev/cell_TLl_1.pt,../p11/stat/dev/cell_TLl_2.pt,../p11/stat/dev/cell_TFe2_0.pt,../p11/stat/dev/cell_TFe2_1.pt,../p11/stat/dev/cell_TFe2_2.pt,../p11/stat/dev/cell_TFs_0.pt,../p11/stat/dev/cell_TFs_1.pt,../p11/stat/dev/cell_TFs_2.pt,../p11/stat/dev/cell_TFd_0.pt,../p11/stat/dev/cell_TFd_1.pt,../p11/stat/dev/cell_TFd_2.pt,../p11/stat/dev/cell_TFl_0.pt,../p11/stat/dev/cell_TFl_1.pt,../p11/stat/dev/cell_TFl_2.pt,../p11/stat/dev/cell_ILe2_0.pt,../p11/stat/dev/cell_ILe2_1.pt,../p11/stat/dev/cell_ILe2_2.pt,../p11/stat/dev/cell_ILs_0.pt,../p11/stat/dev/cell_ILs_1.pt,../p11/stat/dev/cell_ILs_2.pt,../p11/stat/dev/cell_ILd_0.pt,../p11/stat/dev/cell_ILd_1.pt,../p11/stat/dev/cell_ILd_2.pt,../p11/stat/dev/cell_ILl_0.pt,../p11/stat/dev/cell_ILl_1.pt,../p11/stat/dev/cell_ILl_2.pt,../p11/stat/dev/cell_IFe2_0.pt,../p11/stat/dev/cell_IFe2_1.pt,../p11/stat/dev/cell_IFe2_2.pt,../p11/stat/dev/cell_IFs_0.pt,../p11/stat/dev/cell_IFs_1.pt,../p11/stat/dev/cell_IFs_2.pt,../p11/stat/dev/cell_IFd_0.pt,../p11/stat/dev/cell_IFd_1.pt,../p11/stat/dev/cell_IFd_2.pt,../p11/stat/dev/cell_IFl_0.pt,../p11/stat/dev/cell_IFl_1.pt,../p11/stat/dev/cell_IFl_2.pt,../p11/stat/dev/Q7_0.pt,../p11/stat/dev/Q7_1.pt,../p11/stat/dev/Q7_2.pt,../p11/stat/dev/Q7init_0.pt,../p11/stat/dev/Q7init_1.pt,../p11/stat/dev/Q7init_2.pt,../p11/stat/dev/T-eps-dev_0.pt,../p11/stat/dev/T-eps-dev_1.pt,../p11/stat/dev/T-eps-dev_2.pt,../p11/stat/dev/T-frozen-pred_0.pt,../p11/stat/dev/T-frozen-pred_1.pt,../p11/stat/dev/T-frozen-pred_2.pt,../p11/stat/dev/T-rate_0.pt,../p11/stat/dev/T-rate_1.pt,../p11/stat/dev/T-rate_2.pt,../p11/stat/dev/Count-stat_0.pt,../p11/stat/dev/Count-stat_1.pt,../p11/stat/dev/Count-stat_2.pt,../p11/stat/dev/T-eps-weak_0.pt,../p11/stat/dev/T-eps-weak_1.pt,../p11/stat/dev/T-eps-weak_2.pt,../p11/stat/dev/T-eps-strong_0.pt,../p11/stat/dev/T-eps-strong_1.pt,../p11/stat/dev/T-eps-strong_2.pt
+../p11/stat_errs/test.pt | p11_stat.py eval test | after=../p11/stat/test/cell_TLe2_0.pt,../p11/stat/test/cell_TLe2_1.pt,../p11/stat/test/cell_TLe2_2.pt,../p11/stat/test/cell_TLs_0.pt,../p11/stat/test/cell_TLs_1.pt,../p11/stat/test/cell_TLs_2.pt,../p11/stat/test/cell_TLd_0.pt,../p11/stat/test/cell_TLd_1.pt,../p11/stat/test/cell_TLd_2.pt,../p11/stat/test/cell_TLl_0.pt,../p11/stat/test/cell_TLl_1.pt,../p11/stat/test/cell_TLl_2.pt,../p11/stat/test/cell_TFe2_0.pt,../p11/stat/test/cell_TFe2_1.pt,../p11/stat/test/cell_TFe2_2.pt,../p11/stat/test/cell_TFs_0.pt,../p11/stat/test/cell_TFs_1.pt,../p11/stat/test/cell_TFs_2.pt,../p11/stat/test/cell_TFd_0.pt,../p11/stat/test/cell_TFd_1.pt,../p11/stat/test/cell_TFd_2.pt,../p11/stat/test/cell_TFl_0.pt,../p11/stat/test/cell_TFl_1.pt,../p11/stat/test/cell_TFl_2.pt,../p11/stat/test/cell_ILe2_0.pt,../p11/stat/test/cell_ILe2_1.pt,../p11/stat/test/cell_ILe2_2.pt,../p11/stat/test/cell_ILs_0.pt,../p11/stat/test/cell_ILs_1.pt,../p11/stat/test/cell_ILs_2.pt,../p11/stat/test/cell_ILd_0.pt,../p11/stat/test/cell_ILd_1.pt,../p11/stat/test/cell_ILd_2.pt,../p11/stat/test/cell_ILl_0.pt,../p11/stat/test/cell_ILl_1.pt,../p11/stat/test/cell_ILl_2.pt,../p11/stat/test/cell_IFe2_0.pt,../p11/stat/test/cell_IFe2_1.pt,../p11/stat/test/cell_IFe2_2.pt,../p11/stat/test/cell_IFs_0.pt,../p11/stat/test/cell_IFs_1.pt,../p11/stat/test/cell_IFs_2.pt,../p11/stat/test/cell_IFd_0.pt,../p11/stat/test/cell_IFd_1.pt,../p11/stat/test/cell_IFd_2.pt,../p11/stat/test/cell_IFl_0.pt,../p11/stat/test/cell_IFl_1.pt,../p11/stat/test/cell_IFl_2.pt,../p11/stat/test/Q7_0.pt,../p11/stat/test/Q7_1.pt,../p11/stat/test/Q7_2.pt,../p11/stat/test/Q7init_0.pt,../p11/stat/test/Q7init_1.pt,../p11/stat/test/Q7init_2.pt,../p11/stat/test/T-eps-dev_0.pt,../p11/stat/test/T-eps-dev_1.pt,../p11/stat/test/T-eps-dev_2.pt,../p11/stat/test/T-frozen-pred_0.pt,../p11/stat/test/T-frozen-pred_1.pt,../p11/stat/test/T-frozen-pred_2.pt,../p11/stat/test/T-rate_0.pt,../p11/stat/test/T-rate_1.pt,../p11/stat/test/T-rate_2.pt,../p11/stat/test/Count-stat_0.pt,../p11/stat/test/Count-stat_1.pt,../p11/stat/test/Count-stat_2.pt,../p11/stat/test/T-eps-weak_0.pt,../p11/stat/test/T-eps-weak_1.pt,../p11/stat/test/T-eps-weak_2.pt,../p11/stat/test/T-eps-strong_0.pt,../p11/stat/test/T-eps-strong_1.pt,../p11/stat/test/T-eps-strong_2.pt,../p11/stat_tuned_b.done
