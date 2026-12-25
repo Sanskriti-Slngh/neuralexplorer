@@ -331,3 +331,9 @@ CPU time is logged per job; the running total is kept in the log.
 3. Whether strong conventional methods reproduce the advantage (H2, H2b, the ladder).
 4. Whether the approach generalises (H5, H6, the secondary test).
 5. Precisely what claim is defensible.
+
+---
+
+## Addendum 1 (2026-12-25 13:10, before any Phase 10 output): off-training level count
+
+Section 4 (H5) said "10 of the 13 marked †". The section 5 table marks **12** levels: r = 3; noise 0.03, 0.3 and 0.5; P = 96 and 192; 3 examples per task; units 1 and 6; history of new classes only; mixed history; new target classes, counted as one level. "13" was a counting error. The rule is unchanged, ≥ 75% of the off-training levels, so it means **≥ 9 of 12**.
