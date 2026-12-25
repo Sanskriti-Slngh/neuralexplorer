@@ -13,9 +13,9 @@ import p6_report as P6
 import p6_tasks as W
 import p7_report as R7
 
-R8 = os.path.normpath(os.path.join(P6.R6, "../p8"))
+R8 = os.environ.get("P8_DIR") or os.path.normpath(os.path.join(P6.R6, "../p8"))
 CLS = W.HELD
-CONDS = ("normal", "entry", "off")
+CONDS = tuple(os.environ.get("P8_CONDS", "normal,entry,off").split(","))
 L = []
 say = lambda *a: L.append(" ".join(str(x) for x in a))
 f3, boot, ratio = P6.f3, P6.boot, P6.boot_ratio
@@ -112,7 +112,8 @@ def assess(seed, ref, out):
     say(f"\n==== seed {seed}, THE BANK'S CONTRIBUTION (trained Q7, announced, n_t = 0; primary = examples 1-10)")
     H = {}
     for name, a, b, what in (("H-carry", "normal", "entry", "carrying the bank into the unseen family"),
-                             ("H-build", "off", "entry", "building Q without the bank")):
+                             ("H-build", "off", "entry", "building Q without the bank"),
+                             ("H-mark", "marked", "entry", "per-family-start resets during the history"))[:3 if "marked" in CONDS else 2]:
         tc = boot(X(q, a, "same48", 0, curve) - X(q, b, "same48", 0, curve), g)
         te = boot(X(q, a, "same48") - X(q, b, "same48"), g)
         H[name] = tc
@@ -154,7 +155,7 @@ def assess(seed, ref, out):
     say(f"     oracle                        {fm(rfull('oracle'))}")
 
     # ---------------- cost on families the lifetime already knows (no rule)
-    tr = P6.load(f"{R8}/train_classes/Q7_{seed}.pt")
+    tr = P6.load(f"{R8}/train_classes/Q7_{seed}.pt") if os.path.exists(f"{R8}/train_classes/Q7_{seed}.pt") else None
     if tr is not None:
         TC = W.TRAIN
         say(f"\n==== seed {seed}, COST ON KNOWN FAMILIES (no rule): training classes as targets, trained Q7, examples 1-3")
@@ -173,7 +174,7 @@ def assess(seed, ref, out):
 def main():
     ref = P6.load(f"{R8}/refs.pt")
     out = {}
-    say("PHASE 8 OPTION A (evaluation only; rules: research/rsi_phase8_plan.md, committed before any evaluation).")
+    say(os.environ.get("P8_TITLE", "PHASE 8 OPTION A (evaluation only; rules: research/rsi_phase8_plan.md, committed before any evaluation)."))
     say("Existing Phase 7 checkpoints, seeds 0-2. Fourth independent world set (cross-rep8), N = 300 streams per class, paired. Announced unless stated.")
     say("Conditions: normal = bank active throughout | entry = bank reset once on entering the held-out family | off = bank reset at every task of the lifetime.")
     say("n_t = target-family TASKS before the probe (5 examples each). Delta = e(same48) - e(P0) within a condition; negative = the same-world history helps.")
@@ -191,9 +192,10 @@ def main():
         say(f"         per seed 0/1/2: S1 {'/'.join(str(S[s][c]['S1_n']) for s in S)} of 4 | B1 {'/'.join(P(S[s][c]['B1']) for s in S)} | A1 {'/'.join(P(S[s][c]['A1']) for s in S)}"
             f" | Claim 2 {'/'.join(P(S[s][c]['claim2']) for s in S)} | Claim 3 {'/'.join(P(S[s][c]['claim3']) for s in S)}"
             f" (failed T rules: {'/'.join(','.join(k for k in ('T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8') if not S[s][c][k]) or '-' for s in S)})")
-    for name, a, b in (("H-carry", "carrying the bank into an unseen family HARMS", "HELPS"), ("H-build", "the bank HELPS build Q", "the bank DEGRADES Q")):
+    for name, a, b in (("H-carry", "carrying the bank into an unseen family HARMS", "HELPS"), ("H-build", "the bank HELPS build Q", "the bank DEGRADES Q"),
+                       ("H-mark", "per-family-start resets DEGRADE Q", "per-family-start resets IMPROVE Q"))[:3 if "marked" in CONDS else 2]:
         ts = [S[s]["H"][name] for s in S]
-        v = a if all(pos(t) for t in ts) else b if all(neg(t) for t in ts) else "no material effect" if name == "H-carry" else "no material contribution"
+        v = a if all(pos(t) for t in ts) else b if all(neg(t) for t in ts) else "no material contribution" if name == "H-build" else "no material effect"
         V[name] = v
         say(f"  {name}: {v} | per seed " + " ; ".join(f3(t) for t in ts))
     out["verdicts"] = V

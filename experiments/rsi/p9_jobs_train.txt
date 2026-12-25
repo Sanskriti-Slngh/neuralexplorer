@@ -1,0 +1,10 @@
+# Phase 9 Branch A trainings (research/rsi_phase9_plan.md A2). At most 6 at once. LG and U first, then CG.
+../p9/train/LG_0/done.json | p9_train.py p9-LG-0 0 5000 0.003 480 {P2}/../p9/train/LG_0
+../p9/train/LG_1/done.json | p9_train.py p9-LG-1 1 5000 0.003 480 {P2}/../p9/train/LG_1
+../p9/train/LG_2/done.json | p9_train.py p9-LG-2 2 5000 0.003 480 {P2}/../p9/train/LG_2
+../p9/train/U_0/done.json | p9_train.py p9-U-0 0 5000 0.003 480 {P2}/../p9/train/U_0
+../p9/train/U_1/done.json | p9_train.py p9-U-1 1 5000 0.003 480 {P2}/../p9/train/U_1
+../p9/train/U_2/done.json | p9_train.py p9-U-2 2 5000 0.003 480 {P2}/../p9/train/U_2
+../p9/train/CG_0/done.json | p9_train.py p9-CG-0 0 5000 0.003 480 {P2}/../p9/train/CG_0
+../p9/train/CG_1/done.json | p9_train.py p9-CG-1 1 5000 0.003 480 {P2}/../p9/train/CG_1
+../p9/train/CG_2/done.json | p9_train.py p9-CG-2 2 5000 0.003 480 {P2}/../p9/train/CG_2

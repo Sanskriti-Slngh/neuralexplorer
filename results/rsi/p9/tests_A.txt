@@ -1,0 +1,12 @@
+PASS 1 ungated (none) reproduces p7 MultiQ predictions with the same weights max diff 0.0e+00
+PASS 2 learned gate with its zero-initialised output layer = ungated max diff 0.0e+00
+PASS 3 conventional gate changes predictions; fresh weight at a task start = H = 1/6 diff 1.457, fresh weight 0.1667
+PASS 4 causal: future labels do not change earlier predictions; they do change later ones earlier 0.0e+00, later 6.349
+PASS 5 gate features read no mark, announcement, task-count or id input (source check) and are a function of the evidence state 
+PASS 6 forward leaves every parameter unchanged 
+PASS 7 clamping the learned gate to 0 reproduces the ungated network max diff 0.0e+00
+PASS 8 gradient reaches the gate network 1.20e-02
+   p9-U-0: 2.73 CPU-s per step, 28165 parameters
+   p9-LG-0: 2.56 CPU-s per step, 28358 parameters
+   p9-CG-0: 2.13 CPU-s per step, 28165 parameters
+ALL PASS

@@ -1,0 +1,29 @@
+# Phase 9 evaluations (A3) and the independent geometry x learner experiment (X). At most 3 at once, alongside the trainings.
+../p9/refs.pt | p8b_refs.py 300 {P2}/../p9 var10
+../p9/cross/tune_0.json | p9x_cross.py {P2}/../p7/pilot/Q7_0/step_005000.pt p7-Q7-0 {P2}/../p9/cross/tune_0.json 150 tune cross-rep8
+../p9/cross/tune_1.json | p9x_cross.py {P2}/../p7/rep/Q7_1/step_005000.pt p7-Q7-1 {P2}/../p9/cross/tune_1.json 150 tune cross-rep8
+../p9/cross/tune_2.json | p9x_cross.py {P2}/../p7/rep/Q7_2/step_005000.pt p7-Q7-2 {P2}/../p9/cross/tune_2.json 150 tune cross-rep8
+../p9/cross/test_0.pt | p9x_cross.py {P2}/../p7/pilot/Q7_0/step_005000.pt p7-Q7-0 {P2}/../p9/cross/test_0.pt 300 {P2}/../p9/cross/tune_0.json cross-rep10 | after=../p9/cross/tune_0.json
+../p9/cross/test_1.pt | p9x_cross.py {P2}/../p7/rep/Q7_1/step_005000.pt p7-Q7-1 {P2}/../p9/cross/test_1.pt 300 {P2}/../p9/cross/tune_1.json cross-rep10 | after=../p9/cross/tune_1.json
+../p9/cross/test_2.pt | p9x_cross.py {P2}/../p7/rep/Q7_2/step_005000.pt p7-Q7-2 {P2}/../p9/cross/test_2.pt 300 {P2}/../p9/cross/tune_2.json cross-rep10 | after=../p9/cross/tune_2.json
+../p9/eval/P7_0.pt | p9_eval.py p7-Q7-0 {P2}/../p7/pilot/Q7_0/step_005000.pt {P2}/../p9/eval/P7_0.pt 300 - var10 0
+../p9/eval/P7_1.pt | p9_eval.py p7-Q7-1 {P2}/../p7/rep/Q7_1/step_005000.pt {P2}/../p9/eval/P7_1.pt 300 - var10 0
+../p9/eval/P7_2.pt | p9_eval.py p7-Q7-2 {P2}/../p7/rep/Q7_2/step_005000.pt {P2}/../p9/eval/P7_2.pt 300 - var10 0
+../p9/eval/LG_0.pt | p9_eval.py p9-LG-0 {P2}/../p9/train/LG_0/step_005000.pt {P2}/../p9/eval/LG_0.pt 300 - var10 1 | after=../p9/train/LG_0/done.json
+../p9/train_classes/LG_0.pt | p9_eval.py p9-LG-0 {P2}/../p9/train/LG_0/step_005000.pt {P2}/../p9/train_classes/LG_0.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/LG_0/done.json
+../p9/eval/LG_1.pt | p9_eval.py p9-LG-1 {P2}/../p9/train/LG_1/step_005000.pt {P2}/../p9/eval/LG_1.pt 300 - var10 1 | after=../p9/train/LG_1/done.json
+../p9/train_classes/LG_1.pt | p9_eval.py p9-LG-1 {P2}/../p9/train/LG_1/step_005000.pt {P2}/../p9/train_classes/LG_1.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/LG_1/done.json
+../p9/eval/LG_2.pt | p9_eval.py p9-LG-2 {P2}/../p9/train/LG_2/step_005000.pt {P2}/../p9/eval/LG_2.pt 300 - var10 1 | after=../p9/train/LG_2/done.json
+../p9/train_classes/LG_2.pt | p9_eval.py p9-LG-2 {P2}/../p9/train/LG_2/step_005000.pt {P2}/../p9/train_classes/LG_2.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/LG_2/done.json
+../p9/eval/U_0.pt | p9_eval.py p9-U-0 {P2}/../p9/train/U_0/step_005000.pt {P2}/../p9/eval/U_0.pt 300 - var10 1 | after=../p9/train/U_0/done.json
+../p9/train_classes/U_0.pt | p9_eval.py p9-U-0 {P2}/../p9/train/U_0/step_005000.pt {P2}/../p9/train_classes/U_0.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/U_0/done.json
+../p9/eval/U_1.pt | p9_eval.py p9-U-1 {P2}/../p9/train/U_1/step_005000.pt {P2}/../p9/eval/U_1.pt 300 - var10 1 | after=../p9/train/U_1/done.json
+../p9/train_classes/U_1.pt | p9_eval.py p9-U-1 {P2}/../p9/train/U_1/step_005000.pt {P2}/../p9/train_classes/U_1.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/U_1/done.json
+../p9/eval/U_2.pt | p9_eval.py p9-U-2 {P2}/../p9/train/U_2/step_005000.pt {P2}/../p9/eval/U_2.pt 300 - var10 1 | after=../p9/train/U_2/done.json
+../p9/train_classes/U_2.pt | p9_eval.py p9-U-2 {P2}/../p9/train/U_2/step_005000.pt {P2}/../p9/train_classes/U_2.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/U_2/done.json
+../p9/eval/CG_0.pt | p9_eval.py p9-CG-0 {P2}/../p9/train/CG_0/step_005000.pt {P2}/../p9/eval/CG_0.pt 300 - var10 1 | after=../p9/train/CG_0/done.json
+../p9/train_classes/CG_0.pt | p9_eval.py p9-CG-0 {P2}/../p9/train/CG_0/step_005000.pt {P2}/../p9/train_classes/CG_0.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/CG_0/done.json
+../p9/eval/CG_1.pt | p9_eval.py p9-CG-1 {P2}/../p9/train/CG_1/step_005000.pt {P2}/../p9/eval/CG_1.pt 300 - var10 1 | after=../p9/train/CG_1/done.json
+../p9/train_classes/CG_1.pt | p9_eval.py p9-CG-1 {P2}/../p9/train/CG_1/step_005000.pt {P2}/../p9/train_classes/CG_1.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/CG_1/done.json
+../p9/eval/CG_2.pt | p9_eval.py p9-CG-2 {P2}/../p9/train/CG_2/step_005000.pt {P2}/../p9/eval/CG_2.pt 300 - var10 1 | after=../p9/train/CG_2/done.json
+../p9/train_classes/CG_2.pt | p9_eval.py p9-CG-2 {P2}/../p9/train/CG_2/step_005000.pt {P2}/../p9/train_classes/CG_2.pt 150 relu,tree,sine,line,plane var10 0 | after=../p9/train/CG_2/done.json
