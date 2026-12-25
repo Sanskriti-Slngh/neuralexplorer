@@ -1,156 +1,272 @@
-# Phase 11 plan (DRAFT for approval, 2026-12-25): meta-learning, recursive feedback strength and downstream calibration
+# Phase 11 pre-registration: experience-dependent regulation of recursive representation updates (2026-12-25)
 
-**Status.** Proposal.
-- No new training has started.
-- On approval, this file is committed as the pre-registration before any Phase 11 output, with no edits except dated addenda.
-- The only Phase 11 computations so far are the user-authorised evaluation-only reproduction of the audit (`experiments/rsi/p11_audit.py` → `results/rsi/p11/audit.txt`).
-- **Phase 10's registered verdict stands unchanged:** H1 failed conclusively and conventional methods matched, under the pre-registered independently tuned readout. Every contrast below is an exploratory hypothesis, to be confirmed on fresh worlds.
+**Status.** PRE-REGISTERED. Committed and pushed before any Phase 11 experimental result is computed.
+- Only two things were computed before this commit: the evaluation-only audit reproduction requested by the user (section 0) and scratch-data code tests.
+- Edits after this commit are dated addenda. Implementation deviations go to `research/rsi_phase11_log.md` before the affected output exists.
+- **Phase 10's registered verdict stands unchanged.** Nothing here re-adjudicates it. Every Phase 10-derived contrast is a hypothesis tested on fresh worlds.
 
-## 0. Audit reproduction (existing checkpoints, Phase 10 test worlds, evaluation only)
+**Approval (user, 2026-12-25), summarised:**
+- **Approved now:** every evaluation-only experiment; the 15 core D = 4 trainings; changing-subspace training with matched controls; the native readout as the primary level for learned-versus-fixed comparisons, with every other readout retained.
+- **Required additions:**
+  1. a count-only learned control;
+  2. natural update behaviour;
+  3. causal interventions on the experience signal;
+  4. stationary, gradual, abrupt and recurring environments, unannounced;
+  5. fair conventional competitors;
+  6. ε and η separated;
+  7. recovery curves and the cost of unnecessary updating.
+- **One pre-registered primary changing-environment comparison.** Simultaneous inference or independent confirmation for secondary findings.
+- **Conditional:** D = 8 replication if the primary succeeds; D = 16 deferred.
+- **Limits:** at most 100 CPU-hours in total; at most 3 concurrent trainings; laptop only; no redesign beyond the approved controls; no pausing between authorised stages.
 
-e(1–10) at Phase 10's primary cell; values are identical across seeds 0 / 1 / 2 unless shown.
+## 0. Audit reproduction (done before this plan; evaluation only; `results/rsi/p11/audit.txt`)
 
-| Readout of the same written geometry, same downstream GP | Trained Q7 (A1) | Untrained Q7 (A2) |
+| Readout, same GP, e(1–10), Phase 10 test worlds | Trained Q7 | Untrained Q7 |
 |---|---|---|
-| native: each model's own Q = Q_ε(Macc) at its own history ε (0.13 trained, e² untrained) | 0.337 | **0.474** |
+| native | 0.337 | 0.474 |
 | shared square-root (s = ½, ε = 1/64) | 0.331 | 0.373 |
-| shared linear (s = 1, ε = 1/64) | 0.334–0.335 | 0.337 |
-| independently development-tuned (Phase 10, registered) | 0.331 | 0.337 |
+| shared linear (s = 1, ε = 1/64) | 0.335 | 0.337 |
+| Phase 10 tuned (registered) | 0.331 | 0.337 |
 
-**A1 − A5:IIT** (the trained strong ε placed in an otherwise untrained network): improvement **0.0223 / 0.0252 / 0.0236**, all intervals excluding 0.
+- A1 − A5:IIT improvements: 0.0223 / 0.0252 / 0.0236.
+- Phase 10's random-backbone control kept the pretrained `Lj`. Fully randomised, it is equivalent to A2.
 
-**Random-backbone control.** Phase 10's A6 kept the slot prior factors `Lj`, which the pretrained file initialises. The fully randomised control (A6full: `bb.*`, `L0`, `log_lam` and `Lj` random) gives 0.336 / 0.337 / 0.340, against 0.337 for A2. A2 − A6full is practically equivalent on every seed, so Phase 10's H4 conclusion is unchanged.
+**Checkpoint fact, from the user's independent inspection; to be re-measured in section 5.3.** The learned rate η = sigmoid(logit(1/(N+1)) + q_net(ctx)) increases with the fresh-path responsibility r. At task 48, moving r from 0 to 1 changes η by:
+- seed 0: 0.068 → 0.194;
+- seed 1: 0.063 → 0.094;
+- seed 2: 0.059 → 0.076.
 
-**Interpretation, recorded as a hypothesis.**
-- Phase 10's equivalence holds at the level of *representation information under an externally optimised readout*.
-- Under the models' *own* readouts the learned recursion strength makes a large difference: 0.137.
-- Phase 10 already showed that a development-chosen *fixed* history ε (0.1) recovers the trained network's result (A4a\* = A1). So the native-readout gap may reflect only "the initial ε is bad", not "meta-learning regulates recursion better than a tuned constant".
-- Phase 11 is designed to separate these.
+The rate network's context is [nfeat(N + 1), r, nfeat(N), 1], where nfeat(n) = (1/(n + 1), log1p(n)/3) and N is the task count.
 
-## 1. Principal question and levels of evidence
+## 1. Primary question and primary comparison
 
-**Question.** Does meta-learning let the network regulate its recursive representation updates in circumstances where fixed procedures or externally tuned constants cannot achieve equivalent performance?
+**Question.** Does conditioning representation updates on actual lifetime experience outperform both a learned count-only schedule and strong conventional adaptive estimators?
 
-Every result is reported at three levels, and every claim names its level.
+**Primary environment.** The changing-environment evaluation of section 3: gradual, abrupt and recurring subspace changes, pooled with equal weight, unannounced, with stable periods of varying length.
 
-| Level | Measured by | Meaning |
+**Primary metric.** e(1–10) of the downstream GP with each model's **native** readout, averaged over:
+- the 18 probe positions;
+- the 4 held-out probe classes;
+- the 3 changing environments.
+
+**Primary contrasts** (each seed separately):
+
+| | Contrast |
+|---|---|
+| **P1** | Q7-drift (experience-dependent η) − Count-drift (learned count-only η) |
+| **P2** | Q7-drift − C\*, the best conventional competitor (section 4) under its native readout, **chosen on development worlds before the test** |
+
+**Success** requires P1 superior **and** P2 superior on all three seeds. "Superior" means a point estimate ≤ −0.02 with the 95% cluster-bootstrap interval below 0.
+- This is an intersection–union test, so no multiplicity correction is needed for the primary.
+- Categories as in Phase 10: superior, inferior, practically equivalent (interval inside ±0.02), inconclusive.
+
+**Everything else is secondary** (section 7). No success is declared from a secondary setting.
+
+## 2. Models and trainings
+
+### Training recipe and variants
+
+**Recipe:** the Phase 7 recipe (`p7_train.py`): 5,000 steps, lr 0.003, 12 streams × 480 examples per step, seeds 0–2, the same backbone.
+
+| Variant | Definition |
+|---|---|
+| **full** | Phase 7 Q7: learned rate network with context incl. r; learned ε |
+| **count** | identical architecture and parameters, but the rate network's r input is replaced by 0 (it still receives nfeat(N + 1), nfeat(N) and the constant); learned ε |
+| **rate** | η = 1/(N + 1) exactly (no rate network); learned ε |
+| **eps=v** | log ε frozen at log v; learned rate network |
+| **frozenpred** | every parameter except the rate network and log ε frozen at Phase 7's initialisation; only those two trained |
+
+**Training streams:**
+- **stationary:** `p7_tasks.batch_world7`, as Phase 7.
+- **drift:** `p11_tasks.batch_drift`, which is `batch_world7` with a per-stream world schedule. The type is drawn uniformly from {stationary, gradual, abrupt, recurring}:
+  - **gradual:** U_t = exp(t θ A) U₀, with A a random skew-symmetric generator (unit Frobenius norm / √2) and θ ~ U(1°, 4°) per task;
+  - **abrupt:** at each task after the 4th, with hazard h ∈ {1/30, 1/15, 1/8} per stream, a fresh U of the same rank;
+  - **recurring:** the same change process, alternating between two worlds.
+
+  World changes are never marked. Everything else (families, kinds, tail, marks, weights) is unchanged.
+
+### Trainings, in priority order
+
+The budget rule is in section 9.
+
+| Priority | Trainings | Count |
 |---|---|---|
-| **I. Representation information** | the downstream GP with an independently development-tuned readout per arm (the Phase 10 protocol) | how much usable geometry the write contains, if an outsider calibrates it |
-| **II. Autonomous utilisation** | (a) the downstream GP with the model's **native** readout; (b) the network's **own learner** in the Phase 8 entry state, using its own Q | what the system achieves with its own settings, without external calibration |
-| **III. Fixed external calibration** | two shared readouts fixed now: square-root (s = ½, ε = 1/64) and linear (s = 1, ε = 1/64) | sensitivity to one externally chosen convention, the same for every arm |
+| 1 | Q7-drift (full on drift), Count-drift (count on drift) × 3 | 6 |
+| 2 | Rate-drift (rate on drift) × 3 | 3 |
+| 3 | *(conditional, section 8)* D = 8: Q7-drift-D8, Count-drift-D8 × 3 | 6 |
+| 4 | core stationary: T-ε-dev (eps = 0.1), T-frozen-pred, T-rate × 3 | 9 |
+| 5 | Count-stat (count on stationary) × 3 | 3 |
+| 6 | core stationary: T-ε-weak (eps = e²), T-ε-strong (eps = 0.03) × 3 | 6 |
 
-The readout for each level is fixed by this plan before any Phase 11 result. No readout is chosen after seeing Phase 11 test results. All four readouts (native, square-root, linear, tuned) are reported for every arm.
+Existing checkpoints are also used: Phase 7 Q7 (full on stationary) and its initialisations.
 
-## 2. Arms
+## 3. Changing-environment evaluation (`p11_tasks.drift_streams`)
 
-### 2a. Parameter transplants (evaluation only, existing checkpoints)
+**History.** 72 tasks of 5 examples. Families of 4 tasks of training kinds, with kind sequences drawn per schedule. No marks (use = 0).
 
-A crossed design at D = 4:
-- **prediction mechanism** {trained, untrained};
-- **accumulation rate** {learned, fixed running mean};
-- **history ε** {weak = e² (almost no recursion), strong = 0.03, development-optimised fixed, learned (about 0.13)}.
+**Environments:**
 
-That is 16 cells per seed × 4 readouts. The development-optimised value is chosen on fresh development worlds (`p11-dev`) by e(1–10) at level II(a) (native), separately for each prediction-mechanism setting. The level-I and III results are reported for that same value.
+| Environment | World schedule |
+|---|---|
+| stationary | one world |
+| gradual | rotation 3° per task in a random plane per stream |
+| abrupt | stable periods drawn uniformly from 6–24 tasks; a fresh world at each change |
+| recurring | the same change process; alternating between two worlds A and B |
 
-### 2b. Independently trained controls (training; co-adaptation allowed)
+Change positions are unpredictable: random per stream, independent of family boundaries.
 
-Each uses the Phase 7 recipe, budget, streams and seeds 0–2, with only the named change. The existing Phase 7 Q7 is the "everything learned" arm.
+**Probes.** At positions p = 4, 8, …, 72, a probe task of a held-out class (quad, bump, abs, sine-two) in the world in force at position p:
+- 10 examples and 16 queries;
+- the probe never enters the history;
+- the geometry used is the state after task p − 1.
 
-| Control | Change | Tests |
+**Worlds and sizes:**
+- Each class × environment has N = 300 streams (10 schedules × 30), seeded by `p10_worlds.seed10`.
+
+| Tag | Role | N |
 |---|---|---|
-| **T-rate** | rate fixed at the running mean, ε learned | is the learned rate needed once everything co-adapts |
-| **T-ε-weak** | ε frozen at e² | training without recursion |
-| **T-ε-strong** | ε frozen at 0.03 | training with excessive recursion |
-| **T-ε-dev** | ε frozen at 0.1 (Phase 10's development choice, fixed now) | **the strongest fixed-constant control**: an externally tuned recursion strength that the network adapts to |
-| **T-frozen-pred** | prediction mechanism frozen at initialisation; only the rate network and ε trained | does learned regulation of recursion work without a learned predictor (the A1 − A5:IIT interaction, after co-adaptation) |
+| `p11-drift-dev` | development | 150 |
+| `p11-drift-test` | test | 300 |
+| `p11-drift-tw` | conventional configurations; training-kind probes | 150 |
+| `p11-drift-conf` | confirmation of secondary findings | 300 |
 
-### 2c. Conventional recursive AGOP with an equivalent tuning budget
+**Downstream.** The Phase 10 GP (`p6_refs.probe_err`, noise 0.1).
 
-All variants use the Phase 10 B3 (online RFM).
+**Readouts:**
 
-| Variant | Recursion strength | Tuning |
+| Level | Readout |
+|---|---|
+| II(a), primary | native: each model's own Q at its own ε |
+| III | shared square-root and shared linear, ε = 1/64 |
+| I | tuned per arm on `p11-drift-dev`: the Phase 10 grid of 10 ε × 2 s |
+
+**Network's own learner (level II(b)).** At probe positions 24, 48 and 72 only.
+
+## 4. Conventional competitors (no meta-learning)
+
+All are online and one-pass on the same history. The per-task operator is the Phase 10 B3: the GP posterior-mean input-gradient outer product taken through the current map, normalised per task.
+
+| Competitor | Accumulation rate η_t | Parameters |
 |---|---|---|
-| **R-const** | constant ε_h | 30 configurations on training-world streams, the same streams the network is meta-trained on; then the same readouts |
-| **R-anneal** | ε_t = ε₀ / (1 + t/τ), the IRLS-style decreasing smoothing schedule | (ε₀, τ) over the same 30-configuration budget |
-| **R-evidence** | at each task, ε_h chosen from the grid by the task's GP marginal likelihood (empirical Bayes) | none (adaptive) |
-| **R-online-cv** | for task t + 1, the ε_h with the lowest one-step-ahead prediction error on task t's examples (online validation) | none (adaptive) |
+| **R-mean** | 1/(t + 1) (Phase 10 B3) | ε_h, s_h |
+| **R-forget** | constant η (exponential forgetting) | η, ε_h, s_h |
+| **R-sched** | max(1/(t + 1), η_min): an optimised deterministic schedule | η_min, ε_h, s_h |
+| **R-adapt** | η_min + (η_max − η_min)·(1 − cos(G_t, Macc_{t−1})): a conventional experience-dependent rule driven by disagreement with the current geometry | η_min, η_max, ε_h |
+| **R-evid** | η_min + (η_max − η_min)·sigmoid(κ(ℓ_I − ℓ_Q)): ℓ_I and ℓ_Q are the task's GP log evidence under the identity and the current metric, so the rule updates faster when the current geometry fits worse | η_min, η_max, κ, ε_h |
+| **R-track** | R-forget followed by a rank-r̂ projection (top eigenvectors, r̂ by largest eigengap): an adaptive subspace tracker of PAST / GROUSE type with forgetting | η, ε_h |
 
-Each also gets its native readout (its own Q at its own ε_h).
+**Equal tuning budget.** Each competitor's parameters are chosen from **30 configurations** (a fixed random draw from its grid, logged) on `p11-drift-tw`, by the native-readout primary metric. The network arms' training uses the drift training streams.
 
-## 3. Settings with more available improvement
+**C\*.** The competitor with the lowest native-readout primary metric on `p11-drift-dev`.
 
-Every setting is drawn on fresh worlds with 10 schedules × 30 streams per class.
+## 5. Measures
 
-| Setting | Levels | Needs retraining? |
+### 5.1 Primary and per environment
+
+Section 1, and the same metric per environment, including stationary.
+
+### 5.2 Recovery and the cost of updating
+
+**Bins.** For abrupt and recurring environments, probes are binned by k, the tasks since the last change:
+- "before": the next change is 1–4 tasks ahead;
+- k = 0–3 ("immediately after");
+- k = 4–7;
+- k = 8–15;
+- k ≥ 16.
+
+**Cost of unnecessary updating.** The error in the stationary environment and in bin k ≥ 16, for Q7-drift against Count-drift and Rate-drift.
+
+### 5.3 Natural update behaviour
+
+η and r are recorded at every task close for:
+- Q7-drift on every test environment;
+- Phase 7 Q7 on stationary and drift environments.
+
+Reported:
+- the distribution of r and η per task count (5th, 50th and 95th percentiles);
+- the realised η range at task 48;
+- event-locked mean η and r in the 4 tasks after a change against the 4 before.
+
+**Rule for "sensitivity exercised in practice":** the 5–95% range of η at task count 48 is at least half the checkpoint range measured from r = 0 to 1.
+
+### 5.4 Causal interventions on Q7-drift (evaluation)
+
+| Intervention | Definition |
+|---|---|
+| **intact** | no change |
+| **r-mean** | r replaced by its development-estimated mean conditional on task count: E[r ∣ N] on `p11-drift-dev`, intact network, all environments pooled |
+| **r-shuffle** | at each task close, r permuted among the streams of the batch (all at the same task count) |
+
+### 5.5 ε and η separately
+
+| Contribution | Contrast |
+|---|---|
+| experience dependence of η | intact − r-mean |
+| the learned η schedule as a whole | intact − rate-transplant (Q7-drift with η = 1/(N + 1), other parameters kept) |
+| the learned ε | intact − ε-transplant to (i) the development-optimal fixed value (from {0.03, 0.1, 0.3, 1, 3, e²}, on `p11-drift-dev`, native) and (ii) e² |
+
+## 6. Stationary block (secondary)
+
+Phase 10 primary cell, fresh worlds `p11-dev`, `p11-test` and `p11-conf`, all 4 readouts.
+
+**Transplant cross** (existing checkpoints): prediction mechanism {T, I} × rate {learned, fixed} × history ε {e², 0.03, development-optimal per prediction setting (native), learned}.
+
+**Trained controls:** T-ε-dev, T-frozen-pred, T-rate, Count-stat, T-ε-weak, T-ε-strong, against Phase 7 Q7.
+
+| | Contrast | Level |
 |---|---|---|
-| primary (Phase 10 cell), for replication | as Phase 10 | no |
-| limited task histories | P = 4, 8, 12 | no |
-| noise | σ = 0.3, 0.5 | no |
-| unfamiliar function classes | Phase 10's prod, cubic, saw, gpsample, plus two fresh classes defined in the pre-registration: `rational` z/(1 + z²) of a projection, and `expquad` exp(−(u·Px)²)(v·Px) | no |
-| **changing subspaces** | U rotates by a fixed angle (15° or 45°) at each unannounced family boundary, or U switches once mid-lifetime | zero-shot with existing networks; optional retraining (Tier 2) |
-| **higher input dimension** | D = 8 and 16, with r ∈ {1, 2, 3} | yes: Q7, T-ε-dev and Q7init at each D (D made configurable, with the Phase 10 engineering checks) |
+| **K1** | Q7 − T-ε-dev | II(a) |
+| **K3** | Q7 − T-frozen-pred | I and II |
+| **K4** | Q7 − Q7init | I |
+| **K5** | native − tuned per arm | – |
+| **K6** | Q7 − T-ε-dev and Q7 − Q7init | own learner |
+| **K7** (new) | Q7 − Count-stat | II(a) |
 
-**Headroom rule (registered).**
-- Each setting is analysed only if, on development worlds, the best development-tuned arm is ≥ 0.04 above the oracle on e(1–10). Otherwise it is reported as "ceiling".
-- From Phase 10, the candidates with headroom are:
-  - P = 4 (A1 − oracle 0.13);
-  - 3 examples per task (0.065);
-  - new target classes (0.047);
-  - σ = 0.5 (0.034, marginal).
+## 7. Inference for secondary results
 
-## 4. Hypotheses and quantitative predictions
+- **Secondary contrasts** are every contrast other than P1 and P2: per environment, recovery bins, interventions, the ε/η separation, K1–K7, the readout levels.
+- They are reported with 95% cluster-bootstrap intervals **and** Bonferroni-adjusted intervals, at level 0.05/m with m the number of secondary contrasts in that table.
+- **Confirmation.** A secondary contrast that is superior or inferior at the adjusted level on all three seeds is re-tested once on the confirmation worlds (`p11-drift-conf` or `p11-conf`, evaluation only). It is called **confirmed** only if it is in the same category there on all three seeds. Otherwise it is "exploratory, not confirmed".
 
-Categories, thresholds and cluster bootstrap are as in Phase 10: superior, inferior, practically equivalent or inconclusive, at ±0.02, all three seeds, 2,000 resamples over schedules.
+## 8. Conditional stage: D = 8 replication
 
-| | Contrast (level) | Prediction recorded now |
-|---|---|---|
-| **K1** learned vs tuned constant | Q7 (learned ε and rate) − T-ε-dev, at level II(a) native, primary cell | **equivalent** (\|Δ\| < 0.01). Phase 10's A4a\* suggests a tuned constant suffices at D = 4 |
-| **K1′** the same in harder settings | changing subspaces, P = 4, D = 8 and 16, level II | superior in changing subspaces (Δ about −0.02 to −0.04) only if the learned rate network adapts; otherwise equivalent. Probability of superiority on all seeds in at least one harder setting: about 0.35 |
-| **K2** learned vs adaptive conventional | Q7 − best of R-anneal, R-evidence, R-online-cv, at level II(a) | equivalent at the primary cell; inconclusive to equivalent elsewhere |
-| **K3** interaction after co-adaptation | Q7 − T-frozen-pred, level I and II | superior by 0.02–0.03 at level II, smaller at level I; the A1 − A5:IIT effect persists in reduced form |
-| **K4** representation information | Q7 − Q7init (level I), primary and harder settings | equivalent at the primary cell (Phase 10 replication); at D = 8 and 16, superior by 0.02–0.05 with probability about 0.4 |
-| **K5** autonomous vs calibrated gap | (native − tuned) for each arm | large for untrained or weak-ε arms (about 0.1), about 0 for learned or tuned-ε arms. This quantifies how much external calibration hides |
-| **K6** network's own learner (level II b) | Q7 − T-ε-dev and Q7 − Q7init with the network's own learner | Q7 ≈ T-ε-dev; Q7 superior to Q7init by more than 0.1 |
+**Trigger.** The primary succeeds.
 
-**Decision language for the final report.**
-- **"Meta-learning regulates recursion where fixed procedures cannot"** needs K1′ or K2 superior on all seeds in at least one pre-registered setting with headroom, at level II, and not contradicted at level I.
-- **"Meta-learning only finds a constant"** applies if K1 and K1′ are equivalent everywhere.
-- Otherwise the result is reported as inconclusive, by setting.
+**Engineering.** D is made configurable (environment variable `RSI_D`; dependent constants such as the feature width derived from it). `test_p7`, `test_p8b`, `test_p9` and `test_p10` must pass unchanged at D = 4 before anything at D = 8 runs; if that cannot be done in about 2 hours, D = 8 is reported as not done.
 
-## 5. Compute estimate
+**Runs.**
+- Backbones are pretrained with the existing recipe.
+- Q7-drift-D8 and Count-drift-D8 are trained × 3 seeds.
+- The conventional competitors are recomputed.
+- The primary comparison is repeated at D = 8 with r ∈ {1, 2, 3}.
 
-Training costs use Phase 7's measurement: about 2.5 CPU-hours per 5,000-step training at D = 4 with at most 3 concurrent.
+D = 16 is deferred.
 
-| Block | Trainings | CPU-h |
-|---|---|---|
-| Transplants, conventional variants, all evaluation (D = 4) | 0 | about 6 |
-| **Core trainings, D = 4:** T-rate, T-ε-weak, T-ε-strong, T-ε-dev, T-frozen-pred × 3 seeds | 15 | about 38 |
-| Evaluation of the trained controls on every D = 4 setting | 0 | about 3 |
-| **Tier 2:** D = 8 (Q7, T-ε-dev × 3; backbones) | 6 | about 21 |
-| **Tier 2:** D = 16 (Q7, T-ε-dev × 3; backbones) | 6 | about 30 |
-| **Tier 2:** changing-subspace training streams (Q7, T-ε-dev × 3) | 6 | about 15 |
-| D = 8 / 16 and drift evaluation | 0 | about 4 |
+## 9. Budget (100 CPU-hours in total)
 
-**Totals:**
-- **Core:** about 47 CPU-hours, about 15 h wall.
-- **Full:** about 117 CPU-hours, about 40 h wall over several sessions.
+**Profiling.** 20 training steps are timed before the first training launch, and each evaluation block is timed on one class first.
 
-Every stage is profiled before launch, as in Phase 10.
+**Planned costs** (about 2.5–3 CPU-h per training at D = 4, about 3.5 at D = 8):
 
-## 6. Literature added for Phase 11 (see `research/rsi_phase10_literature.md`, section 7)
+| Block | CPU-h |
+|---|---|
+| priority 1–2 trainings | 23–27 |
+| evaluations | about 10 |
+| D = 8 (conditional) | about 23 |
+| priority 4–6 trainings | 45–54 |
 
-- **IRLS with a decreasing smoothing parameter.** Daubechies, DeVore, Fornasier & Güntürk, *Iteratively reweighted least squares minimization for sparse recovery*, CPAM 2010. The classic adaptive ε schedule, and linear RFM generalises IRLS (Radhakrishnan et al. 2024). This motivates R-anneal.
-- **Hypergradient and online step-size adaptation:**
-  - Baydin et al., *Online learning rate adaptation with hypergradient descent*, ICLR 2018;
-  - Schraudolph, stochastic meta-descent (1999);
-  - Meta-SGD (Li et al. 2017).
-  These are conventional and meta-learned ways to adapt an update strength online; R-online-cv is the simplest conventional member.
-- **Empirical Bayes / automatic relevance determination for metric regularisation:** MacKay (1992); Tipping (2001). This motivates R-evidence.
-- **Subspace tracking under drift:** PAST (Yang 1995); GROUSE (Balzano et al. 2010), with forgetting factors; Bayesian online changepoint detection (Adams & MacKay 2007). These are conventional baselines for the changing-subspace setting, added there as R-forget: recursive AGOP with an exponential forgetting rate tuned on the same budget.
+**If the projection exceeds the cap,** the lowest priorities are cut in reverse order (6, then 5, then 4) and the cut is reported. Matched changing-subspace comparisons and three-seed replication come first.
 
-## 7. Decisions needed
+## 10. Predictions recorded now
 
-1. Approve the evaluation-only part (transplants, conventional variants, every D = 4 setting, changing-subspace zero-shot): about 9 CPU-h.
-2. Approve the 15 core D = 4 trainings: about 38 CPU-h.
-3. Approve any of the Tier 2 blocks: D = 8, D = 16, changing-subspace training.
-4. Confirm that level II(a), the native readout, is the primary level for K1 and K2, as proposed. The other levels are reported with equal prominence.
+| Prediction | Value |
+|---|---|
+| P1 superior on all seeds | probability about 0.2; most likely equivalent (\|Δ\| < 0.01) |
+| P2 superior on all seeds | about 0.25 |
+| Primary success (P1 and P2) | about 0.1 |
+| Q7-drift − Rate-drift on abrupt and recurring | superior (the learned rate forgets; Rate-drift cannot) |
+| Q7-drift − Rate-drift on stationary | equivalent |
+| Interventions | intact − r-mean equivalent; r-shuffle equivalent or slightly worse |
+| Natural behaviour | the r-sensitivity is exercised only weakly: realised η range at N = 48 under half the checkpoint range for seeds 1–2 |
+| Conventional | R-forget or R-adapt is C\*. R-mean (no forgetting) is clearly worst in abrupt and recurring environments |
+| Stationary block | K1 equivalent; K4 equivalent at level I and superior at level II(a), as in the audit; K7 equivalent |
