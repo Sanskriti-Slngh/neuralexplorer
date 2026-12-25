@@ -1,0 +1,314 @@
+PHASE 8b MAIN (evaluation only; rules: research/rsi_phase8_plan.md unchanged, applied to four conditions per research/rsi_phase8b_plan.md, committed before any evaluation). Worlds cross-rep9.
+Existing Phase 7 checkpoints, seeds 0-2. Fourth independent world set (cross-rep8), N = 300 streams per class, paired. Announced unless stated.
+Conditions: normal = bank active throughout | entry = bank reset once on entering the held-out family | off = bank reset at every task of the lifetime.
+n_t = target-family TASKS before the probe (5 examples each). Delta = e(same48) - e(P0) within a condition; negative = the same-world history helps.
+
+################################ SEED 0
+
+==== seed 0, condition NORMAL
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.104 [-0.143, -0.069] | quad -0.049 [-0.194, +0.049] | bump -0.084 [-0.129, -0.038] * | abs -0.103 [-0.172, -0.047] * | sine-two -0.182 [-0.233, -0.133] *
+     B1 PASS g - g_c +0.050 [+0.018, +0.090] (g +0.104, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.095 [+0.060, +0.142]
+     R7 PASS G6 +0.226 [+0.131, +0.353] | swapQ - fsame48 +0.167 [+0.097, +0.264] | share +0.737 [+0.674, +0.827]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.133 [-0.208, -0.077] | R2 PASS +0.122 [+0.068, +0.196] | R3 PASS -0.056 [-0.109, -0.000] | R4 PASS -0.123 [-0.224, -0.055] | R5 PASS -0.158 [-0.265, -0.096] | R6 PASS -0.188 [-0.295, -0.117]  => PASS
+  Claim 2, n_t = 12: R1 PASS (3/4) -0.154 [-0.227, -0.106] | R2 PASS +0.145 [+0.095, +0.214] | R3 PASS -0.158 [-0.228, -0.092] | R4 PASS -0.181 [-0.271, -0.111] | R5 PASS -0.169 [-0.264, -0.107] | R6 PASS -0.187 [-0.302, -0.116]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.225 [-0.307, -0.157] | quad -0.509 [-0.842, -0.261] * | bump -0.116 [-0.145, -0.088] * | abs -0.155 [-0.207, -0.108] * | sine-two -0.120 [-0.146, -0.097] *
+     T2 PASS g - g_c +0.166 [+0.107, +0.241] | T3 fail e(same48) - e_AGOP -0.017 [-0.072, +0.028] | T4 PASS e(same48) - e(N7 no history) -0.122 [-0.182, -0.078]
+     T5 PASS Q7 - Q7init -0.185 [-0.272, -0.115] | T6 PASS Q7 - Q7r -0.160 [-0.211, -0.117] | T7 PASS Q7 - N7 -0.278 [-0.399, -0.193] | T8 PASS diff48 - same48 +0.324 [+0.205, +0.497], share +0.976 [+0.938, +1.032]  => Claim 3 fail
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.026 [-0.069, +0.015] | examples 1-10 -0.198 [-0.281, -0.130] | n_t=4 -0.128 [-0.203, -0.073] | n_t=12 -0.168 [-0.279, -0.100]
+
+==== seed 0, condition ENTRY
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.157 [-0.201, -0.118] | quad -0.083 [-0.232, +0.021] | bump -0.203 [-0.255, -0.159] * | abs -0.111 [-0.171, -0.059] * | sine-two -0.230 [-0.288, -0.175] *
+     B1 PASS g - g_c +0.102 [+0.069, +0.143] (g +0.157, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.043 [+0.012, +0.080]
+     R7 PASS G6 +0.211 [+0.116, +0.357] | swapQ - fsame48 +0.211 [+0.115, +0.357] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.141 [-0.222, -0.092] | R2 PASS +0.130 [+0.081, +0.202] | R3 PASS -0.064 [-0.113, -0.022] | R4 PASS -0.138 [-0.216, -0.089] | R5 PASS -0.133 [-0.216, -0.081] | R6 PASS -0.139 [-0.217, -0.090]  => PASS
+  Claim 2, n_t = 12: R1 PASS (4/4) -0.136 [-0.190, -0.093] | R2 PASS +0.127 [+0.085, +0.178] | R3 PASS -0.140 [-0.198, -0.083] | R4 PASS -0.133 [-0.185, -0.093] | R5 PASS -0.136 [-0.192, -0.092] | R6 PASS -0.123 [-0.170, -0.087]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.244 [-0.341, -0.176] | quad -0.530 [-0.879, -0.254] * | bump -0.155 [-0.189, -0.123] * | abs -0.158 [-0.208, -0.111] * | sine-two -0.132 [-0.157, -0.109] *
+     T2 PASS g - g_c +0.185 [+0.119, +0.271] | T3 fail e(same48) - e_AGOP -0.035 [-0.095, +0.013] | T4 PASS e(same48) - e(N7 no history) -0.140 [-0.211, -0.092]
+     T5 PASS Q7 - Q7init -0.226 [-0.312, -0.160] | T6 PASS Q7 - Q7r -0.142 [-0.194, -0.102] | T7 PASS Q7 - N7 -0.244 [-0.330, -0.174] | T8 PASS diff48 - same48 +0.340 [+0.209, +0.558], share +1.000 [+1.000, +1.000]  => Claim 3 fail
+  [no rule] Delta(Q7, entry) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.192 [-0.240, -0.151] / -0.179 [-0.238, -0.130] | N7 -0.279 [-0.353, -0.213] / -0.296 [-0.425, -0.203]
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.159 [-0.202, -0.121] | examples 1-10 -0.243 [-0.341, -0.172] | n_t=4 -0.142 [-0.220, -0.091] | n_t=12 -0.136 [-0.189, -0.096]
+
+==== seed 0, condition OFF
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.148 [-0.190, -0.111] | quad -0.054 [-0.186, +0.043] | bump -0.199 [-0.249, -0.153] * | abs -0.110 [-0.176, -0.060] * | sine-two -0.228 [-0.285, -0.177] *
+     B1 PASS g - g_c +0.094 [+0.059, +0.135] (g +0.148, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.052 [+0.017, +0.098]
+     R7 PASS G6 +0.200 [+0.111, +0.334] | swapQ - fsame48 +0.200 [+0.108, +0.330] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.069 [-0.105, -0.040] | R2 PASS +0.059 [+0.033, +0.092] | R3 fail +0.048 [+0.014, +0.089] | R4 PASS -0.070 [-0.102, -0.039] | R5 PASS -0.064 [-0.101, -0.034] | R6 PASS -0.069 [-0.104, -0.038]  => fail
+  Claim 2, n_t = 12: R1 PASS (3/4) -0.049 [-0.074, -0.028] | R2 PASS +0.040 [+0.019, +0.064] | R3 fail +0.036 [+0.003, +0.083] | R4 PASS -0.049 [-0.073, -0.026] | R5 PASS -0.049 [-0.073, -0.029] | R6 PASS -0.049 [-0.072, -0.028]  => fail
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.236 [-0.331, -0.167] | quad -0.510 [-0.877, -0.227] * | bump -0.152 [-0.185, -0.123] * | abs -0.152 [-0.203, -0.106] * | sine-two -0.130 [-0.155, -0.107] *
+     T2 PASS g - g_c +0.177 [+0.112, +0.262] | T3 fail e(same48) - e_AGOP -0.028 [-0.087, +0.021] | T4 PASS e(same48) - e(N7 no history) -0.133 [-0.205, -0.085]
+     T5 PASS Q7 - Q7init -0.221 [-0.314, -0.153] | T6 PASS Q7 - Q7r -0.146 [-0.191, -0.105] | T7 PASS Q7 - N7 -0.237 [-0.321, -0.169] | T8 PASS diff48 - same48 +0.322 [+0.200, +0.492], share +1.000 [+1.000, +1.000]  => Claim 3 fail
+  [no rule] Delta(Q7, off) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.183 [-0.231, -0.142] / -0.171 [-0.237, -0.124] | N7 -0.270 [-0.352, -0.211] / -0.289 [-0.408, -0.194]
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.148 [-0.190, -0.110] | examples 1-10 -0.236 [-0.329, -0.165] | n_t=4 -0.069 [-0.103, -0.040] | n_t=12 -0.049 [-0.073, -0.028]
+
+==== seed 0, condition MARKED
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.151 [-0.195, -0.114] | quad -0.061 [-0.203, +0.032] | bump -0.202 [-0.253, -0.157] * | abs -0.110 [-0.166, -0.056] * | sine-two -0.230 [-0.286, -0.180] *
+     B1 PASS g - g_c +0.097 [+0.063, +0.137] (g +0.151, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.049 [+0.014, +0.090]
+     R7 PASS G6 +0.205 [+0.111, +0.350] | swapQ - fsame48 +0.205 [+0.115, +0.342] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.139 [-0.214, -0.088] | R2 PASS +0.128 [+0.082, +0.207] | R3 PASS -0.062 [-0.112, -0.013] | R4 PASS -0.137 [-0.212, -0.088] | R5 PASS -0.130 [-0.217, -0.076] | R6 PASS -0.137 [-0.218, -0.087]  => PASS
+  Claim 2, n_t = 12: R1 PASS (4/4) -0.137 [-0.196, -0.096] | R2 PASS +0.128 [+0.087, +0.188] | R3 PASS -0.142 [-0.196, -0.086] | R4 PASS -0.135 [-0.192, -0.095] | R5 PASS -0.147 [-0.209, -0.099] | R6 PASS -0.125 [-0.174, -0.087]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.240 [-0.338, -0.173] | quad -0.521 [-0.873, -0.244] * | bump -0.154 [-0.189, -0.124] * | abs -0.153 [-0.207, -0.109] * | sine-two -0.131 [-0.157, -0.107] *
+     T2 PASS g - g_c +0.181 [+0.116, +0.266] | T3 fail e(same48) - e_AGOP -0.031 [-0.088, +0.014] | T4 PASS e(same48) - e(N7 no history) -0.136 [-0.208, -0.090]
+     T5 PASS Q7 - Q7init -0.224 [-0.318, -0.154] | T6 PASS Q7 - Q7r -0.144 [-0.189, -0.104] | T7 PASS Q7 - N7 -0.241 [-0.333, -0.169] | T8 PASS diff48 - same48 +0.336 [+0.208, +0.525], share +1.000 [+1.000, +1.000]  => Claim 3 fail
+  [no rule] Delta(Q7, marked) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.186 [-0.237, -0.146] / -0.175 [-0.237, -0.128] | N7 -0.273 [-0.350, -0.210] / -0.293 [-0.434, -0.194]
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.026 [-0.069, +0.012] | examples 1-10 -0.198 [-0.287, -0.132] | n_t=4 -0.128 [-0.207, -0.079] | n_t=12 -0.168 [-0.271, -0.101]
+
+==== seed 0, THE BANK'S CONTRIBUTION (trained Q7, announced, n_t = 0; primary = examples 1-10)
+  H-carry: e(same48, normal) - e(same48, entry) = +0.019 [+0.010, +0.032] on examples 1-10 | +0.052 [+0.034, +0.076] on examples 1-3   (positive = carrying the bank into the unseen family costs)
+  H-build: e(same48, off) - e(same48, entry) = +0.008 [+0.004, +0.013] on examples 1-10 | +0.009 [+0.001, +0.020] on examples 1-3   (positive = building Q without the bank costs)
+  H-mark: e(same48, marked) - e(same48, entry) = +0.004 [+0.001, +0.006] on examples 1-10 | +0.006 [-0.000, +0.015] on examples 1-3   (positive = per-family-start resets during the history costs)
+  within the new family (no rule), e(same48, off) - e(same48, entry), examples 1-3: n_t=0 +0.009 [+0.001, +0.020] | n_t=4 +0.113 [+0.083, +0.155] | n_t=12 +0.177 [+0.137, +0.226]
+  Macc subspace capture after the history: bank active same 0.992 diff 0.363 | bank off same 0.987 diff 0.363 | off - active (same) -0.005 [-0.006, -0.004]
+
+==== seed 0, ABSOLUTE ERRORS (no rule). history: none / same-world 48 / different-world 48
+  n_t = 0, examples 1-3 | fresh GP 0.710 | oracle 0.572 | AGOP none 0.710 same 0.656 diff 0.686
+     Q7     normal: 0.856 / 0.751 / 0.977 | entry: 0.856 / 0.699 / 0.910 | off: 0.856 / 0.708 / 0.908 | marked: 0.856 / 0.705 / 0.910
+     Q7r    normal: 0.756 / 0.791 / 0.900 | entry: 0.756 / 0.673 / 0.738 | off: 0.756 / 0.678 / 0.732 | marked: 0.756 / 0.679 / 0.736
+     N7     normal: 0.701 / 0.823 / 0.874 | entry: 0.701 / 0.702 / 0.702 | off: 0.701 / 0.702 / 0.702 | marked: 0.701 / 0.702 / 0.702
+     Q7init normal: 0.812 / 0.772 / 0.812 | entry: 0.812 / 0.795 / 0.800 | off: 0.812 / 0.797 / 0.801 | marked: 0.812 / 0.797 / 0.801
+  n_t = 0, examples 1-10 | fresh GP 0.561 | oracle 0.387 | AGOP none 0.561 same 0.503 diff 0.559
+     Q7     normal: 0.711 / 0.486 / 0.810 | entry: 0.711 / 0.468 / 0.807 | off: 0.711 / 0.475 / 0.797 | marked: 0.711 / 0.471 / 0.807
+     Q7r    normal: 0.631 / 0.567 / 0.700 | entry: 0.631 / 0.529 / 0.646 | off: 0.631 / 0.542 / 0.641 | marked: 0.631 / 0.535 / 0.641
+     N7     normal: 0.608 / 0.661 / 0.686 | entry: 0.608 / 0.608 / 0.608 | off: 0.608 / 0.608 / 0.608 | marked: 0.608 / 0.608 / 0.608
+     Q7init normal: 0.676 / 0.636 / 0.662 | entry: 0.676 / 0.659 / 0.669 | off: 0.676 / 0.661 / 0.669 | marked: 0.676 / 0.661 / 0.669
+  n_t = 4, examples 1-3 | AGOP none 0.667 same 0.657 diff 0.684
+     Q7     normal: 0.733 / 0.600 / 0.835 | entry: 0.733 / 0.592 / 0.828 | off: 0.774 / 0.705 / 0.882 | marked: 0.733 / 0.594 / 0.834
+     Q7r    normal: 0.664 / 0.689 / 0.696 | entry: 0.664 / 0.657 / 0.663 | off: 0.703 / 0.698 / 0.701 | marked: 0.664 / 0.656 / 0.662
+     N7     normal: 0.665 / 0.721 / 0.733 | entry: 0.665 / 0.664 / 0.664 | off: 0.705 / 0.705 / 0.705 | marked: 0.665 / 0.664 / 0.664
+     Q7init normal: 0.764 / 0.754 / 0.814 | entry: 0.764 / 0.760 / 0.766 | off: 0.797 / 0.798 / 0.801 | marked: 0.764 / 0.761 / 0.767
+  n_t = 12, examples 1-3 | AGOP none 0.667 same 0.658 diff 0.682
+     Q7     normal: 0.653 / 0.499 / 0.761 | entry: 0.653 / 0.518 / 0.772 | off: 0.743 / 0.694 / 0.851 | marked: 0.653 / 0.516 / 0.784
+     Q7r    normal: 0.616 / 0.631 / 0.617 | entry: 0.616 / 0.616 / 0.625 | off: 0.704 / 0.704 / 0.704 | marked: 0.616 / 0.626 / 0.622
+     N7     normal: 0.613 / 0.646 / 0.643 | entry: 0.613 / 0.600 / 0.600 | off: 0.705 / 0.705 / 0.705 | marked: 0.613 / 0.600 / 0.600
+     Q7init normal: 0.691 / 0.719 / 0.781 | entry: 0.691 / 0.688 / 0.696 | off: 0.799 / 0.798 / 0.802 | marked: 0.691 / 0.689 / 0.696
+
+==== seed 0, LEARNING CURVES at first contact (n_t = 0), error after probe example k = 1..10
+     Q7 no history                 0.900 0.821 0.846 0.811 0.799 0.719 0.639 0.548 0.522 0.505
+     Q7 normal same-world 48      0.901 0.747 0.606 0.548 0.476 0.400 0.360 0.299 0.270 0.256
+     Q7 entry  same-world 48      0.798 0.695 0.604 0.528 0.466 0.395 0.358 0.301 0.273 0.257
+     Q7 off    same-world 48      0.801 0.699 0.623 0.531 0.470 0.409 0.365 0.309 0.279 0.265
+     Q7 marked same-world 48      0.797 0.698 0.619 0.527 0.469 0.400 0.361 0.304 0.276 0.261
+     Q7 normal different-world 48 1.010 0.908 1.014 0.977 0.917 0.736 0.668 0.624 0.627 0.624
+     Q7 entry  different-world 48 0.890 0.842 0.999 1.025 0.961 0.792 0.680 0.634 0.632 0.622
+     Q7 off    different-world 48 0.890 0.846 0.986 1.009 0.945 0.737 0.675 0.635 0.630 0.621
+     Q7 marked different-world 48 0.890 0.841 0.998 1.026 0.960 0.785 0.681 0.639 0.630 0.622
+     untrained Q7 normal same 48  0.851 0.747 0.718 0.689 0.672 0.626 0.573 0.518 0.492 0.475
+     untrained Q7 entry  same 48  0.869 0.771 0.746 0.717 0.692 0.651 0.597 0.541 0.510 0.492
+     untrained Q7 off    same 48  0.871 0.773 0.749 0.719 0.694 0.653 0.600 0.544 0.513 0.495
+     untrained Q7 marked same 48  0.870 0.773 0.748 0.718 0.694 0.653 0.599 0.543 0.513 0.494
+     N7 no history                 0.743 0.679 0.681 0.680 0.652 0.635 0.565 0.508 0.477 0.457
+     N7 normal same-world 48       0.918 0.809 0.743 0.712 0.694 0.643 0.568 0.516 0.506 0.497
+     fresh GP                      0.820 0.694 0.616 0.570 0.538 0.523 0.493 0.473 0.452 0.436
+     AGOP same-world 48            0.757 0.643 0.567 0.519 0.487 0.466 0.435 0.408 0.382 0.364
+     AGOP different-world 48       0.772 0.673 0.612 0.572 0.545 0.527 0.499 0.478 0.462 0.447
+     oracle                        0.693 0.569 0.454 0.398 0.357 0.329 0.299 0.275 0.254 0.241
+
+################################ SEED 1
+
+==== seed 1, condition NORMAL
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.074 [-0.123, -0.027] | quad +0.011 [-0.154, +0.200] | bump -0.056 [-0.103, -0.009] * | abs -0.090 [-0.157, -0.032] * | sine-two -0.163 [-0.213, -0.120] *
+     B1 fail g - g_c +0.020 [-0.030, +0.069] (g +0.074, g_c +0.054)  => Claim 1 fail | A1 fail e(same48) - e_AGOP(same48) +0.102 [+0.055, +0.158]
+     R7 PASS G6 +0.211 [+0.124, +0.342] | swapQ - fsame48 +0.141 [+0.090, +0.211] | share +0.666 [+0.575, +0.780]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.142 [-0.220, -0.090] | R2 PASS +0.131 [+0.082, +0.202] | R3 PASS -0.080 [-0.129, -0.030] | R4 PASS -0.134 [-0.224, -0.073] | R5 PASS -0.193 [-0.321, -0.098] | R6 PASS -0.183 [-0.302, -0.115]  => PASS
+  Claim 2, n_t = 12: R1 PASS (4/4) -0.166 [-0.234, -0.120] | R2 PASS +0.157 [+0.109, +0.227] | R3 PASS -0.181 [-0.271, -0.109] | R4 PASS -0.193 [-0.275, -0.134] | R5 PASS -0.185 [-0.289, -0.122] | R6 PASS -0.200 [-0.310, -0.128]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.195 [-0.254, -0.145] | quad -0.410 [-0.616, -0.230] * | bump -0.106 [-0.134, -0.081] * | abs -0.148 [-0.198, -0.105] * | sine-two -0.113 [-0.136, -0.092] *
+     T2 PASS g - g_c +0.136 [+0.093, +0.192] | T3 fail e(same48) - e_AGOP -0.021 [-0.061, +0.015] | T4 PASS e(same48) - e(N7 no history) -0.100 [-0.134, -0.068]
+     T5 PASS Q7 - Q7init -0.150 [-0.212, -0.100] | T6 PASS Q7 - Q7r -0.157 [-0.207, -0.120] | T7 PASS Q7 - N7 -0.242 [-0.335, -0.175] | T8 PASS diff48 - same48 +0.318 [+0.219, +0.442], share +0.942 [+0.899, +0.994]  => Claim 3 fail
+  [no rule] unannounced Delta(Q7): examples 1-3 +0.002 [-0.043, +0.051] | examples 1-10 -0.162 [-0.220, -0.116] | n_t=4 -0.116 [-0.160, -0.081] | n_t=12 -0.122 [-0.151, -0.092]
+
+==== seed 1, condition ENTRY
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.140 [-0.181, -0.109] | quad -0.044 [-0.175, +0.040] | bump -0.193 [-0.239, -0.150] * | abs -0.103 [-0.173, -0.052] * | sine-two -0.219 [-0.271, -0.173] *
+     B1 PASS g - g_c +0.086 [+0.057, +0.120] (g +0.140, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.037 [+0.003, +0.077]
+     R7 PASS G6 +0.205 [+0.114, +0.333] | swapQ - fsame48 +0.205 [+0.119, +0.336] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.153 [-0.257, -0.090] | R2 PASS +0.142 [+0.081, +0.240] | R3 PASS -0.091 [-0.173, -0.031] | R4 PASS -0.149 [-0.252, -0.088] | R5 PASS -0.140 [-0.242, -0.077] | R6 PASS -0.153 [-0.258, -0.089]  => PASS
+  Claim 2, n_t = 12: R1 PASS (4/4) -0.151 [-0.217, -0.111] | R2 PASS +0.142 [+0.100, +0.209] | R3 PASS -0.166 [-0.244, -0.103] | R4 PASS -0.148 [-0.213, -0.106] | R5 PASS -0.123 [-0.179, -0.079] | R6 PASS -0.148 [-0.216, -0.106]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.232 [-0.320, -0.169] | quad -0.492 [-0.867, -0.266] * | bump -0.156 [-0.188, -0.126] * | abs -0.151 [-0.200, -0.111] * | sine-two -0.131 [-0.155, -0.108] *
+     T2 PASS g - g_c +0.174 [+0.111, +0.263] | T3 PASS e(same48) - e_AGOP -0.059 [-0.137, -0.005] | T4 PASS e(same48) - e(N7 no history) -0.137 [-0.212, -0.090]
+     T5 PASS Q7 - Q7init -0.215 [-0.311, -0.155] | T6 PASS Q7 - Q7r -0.152 [-0.215, -0.109] | T7 PASS Q7 - N7 -0.232 [-0.327, -0.167] | T8 PASS diff48 - same48 +0.355 [+0.223, +0.569], share +1.000 [+1.000, +1.000]  => Claim 3 PASS
+  [no rule] Delta(Q7, entry) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.186 [-0.228, -0.149] / -0.195 [-0.275, -0.141] | N7 -0.251 [-0.319, -0.199] / -0.279 [-0.413, -0.197]
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.143 [-0.183, -0.113] | examples 1-10 -0.232 [-0.325, -0.169] | n_t=4 -0.153 [-0.282, -0.093] | n_t=12 -0.158 [-0.239, -0.108]
+
+==== seed 1, condition OFF
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.131 [-0.170, -0.101] | quad -0.024 [-0.141, +0.064] | bump -0.181 [-0.230, -0.136] * | abs -0.104 [-0.169, -0.048] * | sine-two -0.216 [-0.270, -0.171] *
+     B1 PASS g - g_c +0.077 [+0.050, +0.112] (g +0.131, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.045 [+0.009, +0.087]
+     R7 PASS G6 +0.219 [+0.112, +0.390] | swapQ - fsame48 +0.219 [+0.111, +0.381] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (3/4) -0.057 [-0.089, -0.030] | R2 PASS +0.047 [+0.021, +0.078] | R3 fail +0.043 [+0.003, +0.081] | R4 PASS -0.058 [-0.090, -0.033] | R5 PASS -0.057 [-0.091, -0.029] | R6 PASS -0.057 [-0.089, -0.031]  => fail
+  Claim 2, n_t = 12: R1 fail (2/4) -0.034 [-0.050, -0.020] | R2 PASS +0.025 [+0.011, +0.040] | R3 fail +0.032 [-0.005, +0.078] | R4 PASS -0.033 [-0.048, -0.019] | R5 PASS -0.034 [-0.051, -0.019] | R6 PASS -0.034 [-0.051, -0.020]  => fail
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.224 [-0.320, -0.159] | quad -0.473 [-0.839, -0.241] * | bump -0.148 [-0.182, -0.118] * | abs -0.145 [-0.189, -0.106] * | sine-two -0.128 [-0.152, -0.106] *
+     T2 PASS g - g_c +0.165 [+0.105, +0.254] | T3 fail e(same48) - e_AGOP -0.050 [-0.135, +0.005] | T4 PASS e(same48) - e(N7 no history) -0.129 [-0.205, -0.085]
+     T5 PASS Q7 - Q7init -0.209 [-0.298, -0.149] | T6 PASS Q7 - Q7r -0.154 [-0.222, -0.109] | T7 PASS Q7 - N7 -0.224 [-0.316, -0.161] | T8 PASS diff48 - same48 +0.362 [+0.209, +0.600], share +1.000 [+1.000, +1.000]  => Claim 3 fail
+  [no rule] Delta(Q7, off) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.177 [-0.218, -0.142] / -0.186 [-0.264, -0.134] | N7 -0.243 [-0.307, -0.191] / -0.271 [-0.399, -0.187]
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.132 [-0.168, -0.101] | examples 1-10 -0.224 [-0.321, -0.158] | n_t=4 -0.057 [-0.089, -0.031] | n_t=12 -0.034 [-0.049, -0.019]
+
+==== seed 1, condition MARKED
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.136 [-0.174, -0.104] | quad -0.034 [-0.164, +0.049] | bump -0.188 [-0.236, -0.148] * | abs -0.104 [-0.163, -0.055] * | sine-two -0.219 [-0.273, -0.174] *
+     B1 PASS g - g_c +0.082 [+0.051, +0.118] (g +0.136, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.040 [+0.007, +0.080]
+     R7 PASS G6 +0.205 [+0.116, +0.350] | swapQ - fsame48 +0.205 [+0.111, +0.353] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.150 [-0.251, -0.091] | R2 PASS +0.139 [+0.079, +0.234] | R3 PASS -0.088 [-0.164, -0.028] | R4 PASS -0.147 [-0.252, -0.087] | R5 PASS -0.138 [-0.233, -0.075] | R6 PASS -0.150 [-0.257, -0.086]  => PASS
+  Claim 2, n_t = 12: R1 PASS (4/4) -0.159 [-0.249, -0.108] | R2 PASS +0.150 [+0.097, +0.233] | R3 PASS -0.174 [-0.281, -0.103] | R4 PASS -0.157 [-0.241, -0.105] | R5 PASS -0.133 [-0.210, -0.081] | R6 PASS -0.156 [-0.245, -0.103]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.227 [-0.317, -0.166] | quad -0.480 [-0.846, -0.236] * | bump -0.153 [-0.184, -0.123] * | abs -0.146 [-0.190, -0.104] * | sine-two -0.130 [-0.156, -0.107] *
+     T2 PASS g - g_c +0.169 [+0.108, +0.249] | T3 PASS e(same48) - e_AGOP -0.054 [-0.132, -0.002] | T4 PASS e(same48) - e(N7 no history) -0.133 [-0.202, -0.085]
+     T5 PASS Q7 - Q7init -0.212 [-0.298, -0.151] | T6 PASS Q7 - Q7r -0.149 [-0.218, -0.105] | T7 PASS Q7 - N7 -0.227 [-0.318, -0.164] | T8 PASS diff48 - same48 +0.350 [+0.209, +0.553], share +1.000 [+1.000, +1.000]  => Claim 3 PASS
+  [no rule] Delta(Q7, marked) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.182 [-0.228, -0.148] / -0.190 [-0.268, -0.134] | N7 -0.248 [-0.311, -0.195] / -0.275 [-0.400, -0.189]
+  [no rule] unannounced Delta(Q7): examples 1-3 +0.002 [-0.042, +0.049] | examples 1-10 -0.162 [-0.219, -0.116] | n_t=4 -0.116 [-0.162, -0.079] | n_t=12 -0.122 [-0.152, -0.095]
+
+==== seed 1, THE BANK'S CONTRIBUTION (trained Q7, announced, n_t = 0; primary = examples 1-10)
+  H-carry: e(same48, normal) - e(same48, entry) = +0.038 [+0.014, +0.080] on examples 1-10 | +0.065 [+0.038, +0.105] on examples 1-3   (positive = carrying the bank into the unseen family costs)
+  H-build: e(same48, off) - e(same48, entry) = +0.009 [+0.004, +0.016] on examples 1-10 | +0.009 [+0.003, +0.015] on examples 1-3   (positive = building Q without the bank costs)
+  H-mark: e(same48, marked) - e(same48, entry) = +0.005 [+0.001, +0.011] on examples 1-10 | +0.003 [-0.000, +0.009] on examples 1-3   (positive = per-family-start resets during the history costs)
+  within the new family (no rule), e(same48, off) - e(same48, entry), examples 1-3: n_t=0 +0.009 [+0.003, +0.016] | n_t=4 +0.133 [+0.086, +0.213] | n_t=12 +0.198 [+0.145, +0.284]
+  Macc subspace capture after the history: bank active same 0.992 diff 0.363 | bank off same 0.986 diff 0.362 | off - active (same) -0.006 [-0.006, -0.005]
+
+==== seed 1, ABSOLUTE ERRORS (no rule). history: none / same-world 48 / different-world 48
+  n_t = 0, examples 1-3 | fresh GP 0.710 | oracle 0.572 | AGOP none 0.710 same 0.656 diff 0.686
+     Q7     normal: 0.833 / 0.758 / 0.969 | entry: 0.833 / 0.693 / 0.898 | off: 0.833 / 0.701 / 0.921 | marked: 0.833 / 0.696 / 0.901
+     Q7r    normal: 0.739 / 0.784 / 0.900 | entry: 0.739 / 0.670 / 0.738 | off: 0.739 / 0.671 / 0.733 | marked: 0.739 / 0.669 / 0.736
+     N7     normal: 0.687 / 0.798 / 0.869 | entry: 0.687 / 0.687 / 0.687 | off: 0.687 / 0.687 / 0.687 | marked: 0.687 / 0.687 / 0.687
+     Q7init normal: 0.827 / 0.773 / 0.802 | entry: 0.827 / 0.809 / 0.814 | off: 0.827 / 0.812 / 0.816 | marked: 0.827 / 0.811 / 0.815
+  n_t = 0, examples 1-10 | fresh GP 0.561 | oracle 0.387 | AGOP none 0.561 same 0.503 diff 0.559
+     Q7     normal: 0.676 / 0.481 / 0.799 | entry: 0.676 / 0.444 / 0.799 | off: 0.676 / 0.452 / 0.815 | marked: 0.676 / 0.449 / 0.798
+     Q7r    normal: 0.595 / 0.558 / 0.686 | entry: 0.595 / 0.515 / 0.632 | off: 0.595 / 0.525 / 0.629 | marked: 0.595 / 0.517 / 0.629
+     N7     normal: 0.581 / 0.628 / 0.652 | entry: 0.581 / 0.581 / 0.581 | off: 0.581 / 0.581 / 0.581 | marked: 0.581 / 0.581 / 0.581
+     Q7init normal: 0.675 / 0.631 / 0.653 | entry: 0.675 / 0.658 / 0.668 | off: 0.675 / 0.660 / 0.669 | marked: 0.675 / 0.660 / 0.669
+  n_t = 4, examples 1-3 | AGOP none 0.667 same 0.657 diff 0.684
+     Q7     normal: 0.718 / 0.577 / 0.809 | entry: 0.718 / 0.566 / 0.835 | off: 0.756 / 0.699 / 0.905 | marked: 0.718 / 0.569 / 0.835
+     Q7r    normal: 0.664 / 0.715 / 0.698 | entry: 0.664 / 0.651 / 0.657 | off: 0.688 / 0.688 / 0.686 | marked: 0.664 / 0.651 / 0.657
+     N7     normal: 0.658 / 0.700 / 0.699 | entry: 0.658 / 0.658 / 0.658 | off: 0.686 / 0.686 / 0.686 | marked: 0.658 / 0.658 / 0.658
+     Q7init normal: 0.767 / 0.758 / 0.814 | entry: 0.767 / 0.763 / 0.769 | off: 0.811 / 0.812 / 0.816 | marked: 0.767 / 0.764 / 0.770
+  n_t = 12, examples 1-3 | AGOP none 0.667 same 0.658 diff 0.682
+     Q7     normal: 0.643 / 0.477 / 0.735 | entry: 0.643 / 0.492 / 0.768 | off: 0.723 / 0.690 / 0.880 | marked: 0.643 / 0.484 / 0.777
+     Q7r    normal: 0.583 / 0.602 / 0.606 | entry: 0.583 / 0.556 / 0.567 | off: 0.689 / 0.689 / 0.689 | marked: 0.583 / 0.558 / 0.569
+     N7     normal: 0.591 / 0.625 / 0.619 | entry: 0.591 / 0.588 / 0.588 | off: 0.686 / 0.686 / 0.686 | marked: 0.591 / 0.588 / 0.588
+     Q7init normal: 0.685 / 0.712 / 0.760 | entry: 0.685 / 0.683 / 0.691 | off: 0.813 / 0.812 / 0.816 | marked: 0.685 / 0.684 / 0.691
+
+==== seed 1, LEARNING CURVES at first contact (n_t = 0), error after probe example k = 1..10
+     Q7 no history                 0.886 0.800 0.812 0.771 0.733 0.648 0.580 0.537 0.503 0.489
+     Q7 normal same-world 48      0.906 0.774 0.594 0.536 0.467 0.397 0.350 0.292 0.260 0.238
+     Q7 entry  same-world 48      0.789 0.685 0.604 0.537 0.457 0.361 0.311 0.253 0.228 0.212
+     Q7 off    same-world 48      0.791 0.699 0.614 0.543 0.460 0.368 0.314 0.264 0.242 0.228
+     Q7 marked same-world 48      0.789 0.690 0.610 0.538 0.459 0.366 0.313 0.261 0.238 0.223
+     Q7 normal different-world 48 1.005 0.904 1.000 0.845 0.876 0.791 0.679 0.643 0.636 0.616
+     Q7 entry  different-world 48 0.872 0.833 0.990 0.998 0.932 0.802 0.667 0.636 0.642 0.620
+     Q7 off    different-world 48 0.869 0.836 1.057 1.070 1.004 0.815 0.653 0.616 0.620 0.607
+     Q7 marked different-world 48 0.871 0.833 0.999 1.014 0.946 0.804 0.660 0.627 0.625 0.606
+     untrained Q7 normal same 48  0.852 0.755 0.713 0.676 0.661 0.615 0.564 0.511 0.488 0.471
+     untrained Q7 entry  same 48  0.886 0.791 0.752 0.712 0.684 0.642 0.590 0.532 0.504 0.486
+     untrained Q7 off    same 48  0.888 0.793 0.754 0.715 0.686 0.645 0.593 0.535 0.507 0.489
+     untrained Q7 marked same 48  0.887 0.793 0.754 0.714 0.685 0.644 0.592 0.534 0.506 0.488
+     N7 no history                 0.726 0.668 0.666 0.644 0.619 0.586 0.536 0.481 0.452 0.433
+     N7 normal same-world 48       0.896 0.780 0.718 0.685 0.638 0.585 0.542 0.492 0.481 0.466
+     fresh GP                      0.820 0.694 0.616 0.570 0.538 0.523 0.493 0.473 0.452 0.436
+     AGOP same-world 48            0.757 0.643 0.567 0.519 0.487 0.466 0.435 0.408 0.382 0.364
+     AGOP different-world 48       0.772 0.673 0.612 0.572 0.545 0.527 0.499 0.478 0.462 0.447
+     oracle                        0.693 0.569 0.454 0.398 0.357 0.329 0.299 0.275 0.254 0.241
+
+################################ SEED 2
+
+==== seed 2, condition NORMAL
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.091 [-0.125, -0.061] | quad -0.037 [-0.123, +0.038] | bump -0.064 [-0.110, -0.016] * | abs -0.090 [-0.146, -0.040] * | sine-two -0.173 [-0.220, -0.128] *
+     B1 PASS g - g_c +0.037 [+0.010, +0.065] (g +0.091, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.095 [+0.062, +0.138]
+     R7 PASS G6 +0.219 [+0.139, +0.325] | swapQ - fsame48 +0.155 [+0.099, +0.223] | share +0.708 [+0.614, +0.842]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.106 [-0.148, -0.076] | R2 PASS +0.096 [+0.067, +0.130] | R3 fail -0.041 [-0.077, +0.007] | R4 PASS -0.088 [-0.136, -0.047] | R5 PASS -0.125 [-0.179, -0.089] | R6 PASS -0.153 [-0.216, -0.111]  => fail
+  Claim 2, n_t = 12: R1 PASS (4/4) -0.131 [-0.179, -0.098] | R2 PASS +0.122 [+0.089, +0.168] | R3 PASS -0.152 [-0.212, -0.097] | R4 PASS -0.155 [-0.212, -0.105] | R5 PASS -0.156 [-0.232, -0.107] | R6 PASS -0.165 [-0.225, -0.121]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.199 [-0.256, -0.149] | quad -0.423 [-0.643, -0.235] * | bump -0.108 [-0.135, -0.084] * | abs -0.152 [-0.201, -0.110] * | sine-two -0.113 [-0.136, -0.092] *
+     T2 PASS g - g_c +0.140 [+0.096, +0.192] | T3 fail e(same48) - e_AGOP -0.016 [-0.067, +0.031] | T4 PASS e(same48) - e(N7 no history) -0.108 [-0.154, -0.071]
+     T5 PASS Q7 - Q7init -0.154 [-0.217, -0.101] | T6 PASS Q7 - Q7r -0.147 [-0.194, -0.106] | T7 PASS Q7 - N7 -0.228 [-0.305, -0.167] | T8 PASS diff48 - same48 +0.314 [+0.216, +0.452], share +0.971 [+0.930, +1.027]  => Claim 3 fail
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.014 [-0.051, +0.022] | examples 1-10 -0.170 [-0.231, -0.123] | n_t=4 -0.107 [-0.166, -0.067] | n_t=12 -0.120 [-0.170, -0.084]
+
+==== seed 2, condition ENTRY
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.138 [-0.168, -0.108] | quad -0.031 [-0.112, +0.034] | bump -0.199 [-0.247, -0.154] * | abs -0.094 [-0.145, -0.050] * | sine-two -0.230 [-0.284, -0.179] *
+     B1 PASS g - g_c +0.084 [+0.057, +0.115] (g +0.138, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.048 [+0.014, +0.093]
+     R7 PASS G6 +0.201 [+0.119, +0.301] | swapQ - fsame48 +0.201 [+0.120, +0.309] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.114 [-0.166, -0.078] | R2 PASS +0.104 [+0.068, +0.156] | R3 PASS -0.049 [-0.089, -0.004] | R4 PASS -0.111 [-0.166, -0.074] | R5 PASS -0.112 [-0.172, -0.074] | R6 PASS -0.110 [-0.168, -0.072]  => PASS
+  Claim 2, n_t = 12: R1 PASS (4/4) -0.127 [-0.191, -0.083] | R2 PASS +0.118 [+0.075, +0.184] | R3 PASS -0.148 [-0.233, -0.084] | R4 PASS -0.124 [-0.188, -0.081] | R5 PASS -0.109 [-0.164, -0.070] | R6 PASS -0.124 [-0.190, -0.083]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.212 [-0.274, -0.164] | quad -0.414 [-0.651, -0.240] * | bump -0.154 [-0.184, -0.125] * | abs -0.150 [-0.203, -0.112] * | sine-two -0.132 [-0.156, -0.110] *
+     T2 PASS g - g_c +0.154 [+0.111, +0.209] | T3 fail e(same48) - e_AGOP -0.029 [-0.089, +0.022] | T4 PASS e(same48) - e(N7 no history) -0.121 [-0.170, -0.085]
+     T5 PASS Q7 - Q7init -0.196 [-0.257, -0.150] | T6 PASS Q7 - Q7r -0.124 [-0.163, -0.094] | T7 PASS Q7 - N7 -0.213 [-0.272, -0.165] | T8 PASS diff48 - same48 +0.338 [+0.220, +0.508], share +1.000 [+1.000, +1.000]  => Claim 3 fail
+  [no rule] Delta(Q7, entry) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.190 [-0.250, -0.147] / -0.161 [-0.207, -0.124] | N7 -0.244 [-0.309, -0.197] / -0.241 [-0.323, -0.182]
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.139 [-0.171, -0.110] | examples 1-10 -0.211 [-0.272, -0.163] | n_t=4 -0.114 [-0.171, -0.076] | n_t=12 -0.128 [-0.196, -0.085]
+
+==== seed 2, condition OFF
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.135 [-0.166, -0.106] | quad -0.020 [-0.104, +0.045] | bump -0.192 [-0.241, -0.145] * | abs -0.095 [-0.149, -0.052] * | sine-two -0.231 [-0.281, -0.180] *
+     B1 PASS g - g_c +0.080 [+0.056, +0.109] (g +0.135, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.052 [+0.014, +0.096]
+     R7 PASS G6 +0.212 [+0.112, +0.362] | swapQ - fsame48 +0.212 [+0.111, +0.375] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (3/4) -0.059 [-0.096, -0.028] | R2 PASS +0.049 [+0.019, +0.083] | R3 fail +0.048 [+0.011, +0.091] | R4 PASS -0.060 [-0.097, -0.032] | R5 PASS -0.056 [-0.089, -0.025] | R6 PASS -0.059 [-0.100, -0.028]  => fail
+  Claim 2, n_t = 12: R1 fail (2/4) -0.030 [-0.057, -0.010] | R2 PASS +0.021 [+0.002, +0.047] | R3 fail +0.040 [+0.004, +0.087] | R4 PASS -0.029 [-0.055, -0.010] | R5 PASS -0.030 [-0.056, -0.009] | R6 PASS -0.030 [-0.060, -0.011]  => fail
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.207 [-0.273, -0.161] | quad -0.404 [-0.628, -0.231] * | bump -0.149 [-0.178, -0.120] * | abs -0.147 [-0.193, -0.106] * | sine-two -0.129 [-0.154, -0.108] *
+     T2 PASS g - g_c +0.149 [+0.105, +0.202] | T3 fail e(same48) - e_AGOP -0.024 [-0.083, +0.027] | T4 PASS e(same48) - e(N7 no history) -0.116 [-0.166, -0.081]
+     T5 PASS Q7 - Q7init -0.193 [-0.249, -0.148] | T6 PASS Q7 - Q7r -0.131 [-0.166, -0.099] | T7 PASS Q7 - N7 -0.208 [-0.271, -0.161] | T8 PASS diff48 - same48 +0.353 [+0.209, +0.562], share +1.000 [+1.000, +1.000]  => Claim 3 fail
+  [no rule] Delta(Q7, off) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.186 [-0.243, -0.143] / -0.156 [-0.202, -0.118] | N7 -0.240 [-0.306, -0.196] / -0.236 [-0.317, -0.179]
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.135 [-0.165, -0.104] | examples 1-10 -0.207 [-0.269, -0.163] | n_t=4 -0.059 [-0.099, -0.030] | n_t=12 -0.030 [-0.054, -0.008]
+
+==== seed 2, condition MARKED
+  Claim 1 (n_t = 0, examples 1-3): S1 PASS (3/4) 4-class Delta -0.138 [-0.171, -0.110] | quad -0.027 [-0.109, +0.041] | bump -0.195 [-0.242, -0.149] * | abs -0.096 [-0.142, -0.050] * | sine-two -0.232 [-0.287, -0.184] *
+     B1 PASS g - g_c +0.084 [+0.058, +0.114] (g +0.138, g_c +0.054)  => Claim 1 PASS | A1 fail e(same48) - e_AGOP(same48) +0.049 [+0.013, +0.093]
+     R7 PASS G6 +0.203 [+0.114, +0.338] | swapQ - fsame48 +0.203 [+0.114, +0.337] | share +1.000 [+1.000, +1.000]   [share = 1 by construction in this condition]
+  Claim 2, n_t =  4: R1 PASS (4/4) -0.111 [-0.163, -0.075] | R2 PASS +0.101 [+0.065, +0.153] | R3 PASS -0.046 [-0.088, -0.000] | R4 PASS -0.109 [-0.160, -0.072] | R5 PASS -0.109 [-0.165, -0.073] | R6 PASS -0.107 [-0.160, -0.068]  => PASS
+  Claim 2, n_t = 12: R1 PASS (4/4) -0.123 [-0.191, -0.081] | R2 PASS +0.114 [+0.073, +0.183] | R3 PASS -0.144 [-0.220, -0.080] | R4 PASS -0.120 [-0.185, -0.079] | R5 PASS -0.107 [-0.157, -0.069] | R6 PASS -0.119 [-0.182, -0.078]  => PASS
+  Claim 3 (n_t = 0, examples 1-10): T1 PASS (4/4) -0.211 [-0.267, -0.162] | quad -0.415 [-0.646, -0.245] * | bump -0.151 [-0.181, -0.124] * | abs -0.148 [-0.193, -0.109] * | sine-two -0.132 [-0.157, -0.108] *
+     T2 PASS g - g_c +0.153 [+0.110, +0.208] | T3 fail e(same48) - e_AGOP -0.028 [-0.085, +0.022] | T4 PASS e(same48) - e(N7 no history) -0.120 [-0.171, -0.084]
+     T5 PASS Q7 - Q7init -0.197 [-0.265, -0.153] | T6 PASS Q7 - Q7r -0.127 [-0.166, -0.095] | T7 PASS Q7 - N7 -0.212 [-0.273, -0.165] | T8 PASS diff48 - same48 +0.346 [+0.215, +0.539], share +1.000 [+1.000, +1.000]  => Claim 3 fail
+  [no rule] Delta(Q7, marked) - Delta(arm run normally), examples 1-3 / 1-10: Q7r -0.190 [-0.249, -0.147] / -0.160 [-0.209, -0.121] | N7 -0.243 [-0.300, -0.193] / -0.240 [-0.333, -0.183]
+  [no rule] unannounced Delta(Q7): examples 1-3 -0.014 [-0.050, +0.026] | examples 1-10 -0.170 [-0.229, -0.124] | n_t=4 -0.107 [-0.162, -0.067] | n_t=12 -0.120 [-0.169, -0.085]
+
+==== seed 2, THE BANK'S CONTRIBUTION (trained Q7, announced, n_t = 0; primary = examples 1-10)
+  H-carry: e(same48, normal) - e(same48, entry) = +0.013 [+0.000, +0.025] on examples 1-10 | +0.047 [+0.029, +0.065] on examples 1-3   (positive = carrying the bank into the unseen family costs)
+  H-build: e(same48, off) - e(same48, entry) = +0.005 [+0.002, +0.008] on examples 1-10 | +0.004 [-0.001, +0.009] on examples 1-3   (positive = building Q without the bank costs)
+  H-mark: e(same48, marked) - e(same48, entry) = +0.001 [-0.002, +0.003] on examples 1-10 | +0.000 [-0.002, +0.003] on examples 1-3   (positive = per-family-start resets during the history costs)
+  within the new family (no rule), e(same48, off) - e(same48, entry), examples 1-3: n_t=0 +0.004 [-0.000, +0.008] | n_t=4 +0.097 [+0.075, +0.125] | n_t=12 +0.188 [+0.142, +0.258]
+  Macc subspace capture after the history: bank active same 0.992 diff 0.363 | bank off same 0.986 diff 0.362 | off - active (same) -0.006 [-0.006, -0.005]
+
+==== seed 2, ABSOLUTE ERRORS (no rule). history: none / same-world 48 / different-world 48
+  n_t = 0, examples 1-3 | fresh GP 0.710 | oracle 0.572 | AGOP none 0.710 same 0.656 diff 0.686
+     Q7     normal: 0.842 / 0.751 / 0.970 | entry: 0.842 / 0.704 / 0.905 | off: 0.842 / 0.708 / 0.919 | marked: 0.842 / 0.705 / 0.908
+     Q7r    normal: 0.739 / 0.791 / 0.895 | entry: 0.739 / 0.681 / 0.731 | off: 0.739 / 0.678 / 0.727 | marked: 0.739 / 0.677 / 0.730
+     N7     normal: 0.696 / 0.801 / 0.869 | entry: 0.696 / 0.696 / 0.696 | off: 0.696 / 0.696 / 0.696 | marked: 0.696 / 0.696 / 0.696
+     Q7init normal: 0.827 / 0.773 / 0.809 | entry: 0.827 / 0.810 / 0.814 | off: 0.827 / 0.812 / 0.816 | marked: 0.827 / 0.812 / 0.816
+  n_t = 0, examples 1-10 | fresh GP 0.561 | oracle 0.387 | AGOP none 0.561 same 0.503 diff 0.559
+     Q7     normal: 0.686 / 0.487 / 0.801 | entry: 0.686 / 0.473 / 0.811 | off: 0.686 / 0.479 / 0.832 | marked: 0.686 / 0.474 / 0.820
+     Q7r    normal: 0.622 / 0.570 / 0.697 | entry: 0.622 / 0.533 / 0.642 | off: 0.622 / 0.545 / 0.638 | marked: 0.622 / 0.537 / 0.639
+     N7     normal: 0.595 / 0.623 / 0.669 | entry: 0.595 / 0.595 / 0.595 | off: 0.595 / 0.595 / 0.595 | marked: 0.595 / 0.595 / 0.595
+     Q7init normal: 0.679 / 0.634 / 0.661 | entry: 0.679 / 0.663 / 0.673 | off: 0.679 / 0.665 / 0.673 | marked: 0.679 / 0.664 / 0.673
+  n_t = 4, examples 1-3 | AGOP none 0.667 same 0.657 diff 0.684
+     Q7     normal: 0.722 / 0.616 / 0.837 | entry: 0.722 / 0.608 / 0.833 | off: 0.764 / 0.705 / 0.914 | marked: 0.722 / 0.611 / 0.841
+     Q7r    normal: 0.663 / 0.682 / 0.701 | entry: 0.663 / 0.661 / 0.666 | off: 0.699 / 0.695 / 0.697 | marked: 0.663 / 0.661 / 0.666
+     N7     normal: 0.653 / 0.699 / 0.730 | entry: 0.653 / 0.649 / 0.649 | off: 0.697 / 0.697 / 0.697 | marked: 0.653 / 0.649 / 0.649
+     Q7init normal: 0.771 / 0.753 / 0.814 | entry: 0.771 / 0.768 / 0.774 | off: 0.812 / 0.812 / 0.816 | marked: 0.771 / 0.769 / 0.774
+  n_t = 12, examples 1-3 | AGOP none 0.667 same 0.658 diff 0.682
+     Q7     normal: 0.637 / 0.506 / 0.734 | entry: 0.637 / 0.510 / 0.753 | off: 0.728 / 0.698 / 0.888 | marked: 0.637 / 0.514 / 0.760
+     Q7r    normal: 0.592 / 0.618 / 0.628 | entry: 0.592 / 0.574 / 0.580 | off: 0.698 / 0.698 / 0.698 | marked: 0.592 / 0.577 / 0.579
+     N7     normal: 0.595 / 0.629 / 0.648 | entry: 0.595 / 0.592 / 0.592 | off: 0.697 / 0.697 / 0.697 | marked: 0.595 / 0.592 / 0.592
+     Q7init normal: 0.696 / 0.720 / 0.776 | entry: 0.696 / 0.693 / 0.702 | off: 0.813 / 0.813 / 0.816 | marked: 0.696 / 0.694 / 0.702
+
+==== seed 2, LEARNING CURVES at first contact (n_t = 0), error after probe example k = 1..10
+     Q7 no history                 0.898 0.808 0.820 0.791 0.743 0.678 0.582 0.534 0.512 0.492
+     Q7 normal same-world 48      0.901 0.747 0.606 0.547 0.467 0.397 0.356 0.304 0.282 0.263
+     Q7 entry  same-world 48      0.792 0.693 0.627 0.556 0.480 0.402 0.353 0.298 0.275 0.259
+     Q7 off    same-world 48      0.792 0.694 0.637 0.565 0.481 0.407 0.357 0.303 0.284 0.266
+     Q7 marked same-world 48      0.790 0.692 0.632 0.558 0.476 0.402 0.353 0.298 0.281 0.263
+     Q7 normal different-world 48 1.001 0.903 1.008 0.948 0.883 0.699 0.671 0.636 0.633 0.626
+     Q7 entry  different-world 48 0.877 0.846 0.991 0.988 0.901 0.782 0.697 0.673 0.693 0.665
+     Q7 off    different-world 48 0.880 0.847 1.031 1.063 0.998 0.810 0.690 0.668 0.680 0.653
+     Q7 marked different-world 48 0.877 0.847 1.000 1.034 0.937 0.790 0.697 0.674 0.689 0.656
+     untrained Q7 normal same 48  0.850 0.749 0.720 0.691 0.669 0.620 0.571 0.518 0.488 0.470
+     untrained Q7 entry  same 48  0.883 0.788 0.759 0.723 0.695 0.649 0.598 0.538 0.506 0.486
+     untrained Q7 off    same 48  0.885 0.790 0.761 0.725 0.697 0.651 0.600 0.541 0.509 0.489
+     untrained Q7 marked same 48  0.884 0.790 0.761 0.725 0.696 0.651 0.600 0.540 0.508 0.488
+     N7 no history                 0.734 0.674 0.678 0.663 0.630 0.589 0.553 0.499 0.472 0.454
+     N7 normal same-world 48       0.903 0.791 0.710 0.663 0.636 0.584 0.535 0.487 0.470 0.454
+     fresh GP                      0.820 0.694 0.616 0.570 0.538 0.523 0.493 0.473 0.452 0.436
+     AGOP same-world 48            0.757 0.643 0.567 0.519 0.487 0.466 0.435 0.408 0.382 0.364
+     AGOP different-world 48       0.772 0.673 0.612 0.572 0.545 0.527 0.499 0.478 0.462 0.447
+     oracle                        0.693 0.569 0.454 0.398 0.357 0.329 0.299 0.275 0.254 0.241
+
+################################ VERDICTS (fixed before the run; a claim holds in a condition only if it holds on all three seeds)
+  NORMAL rung 4: not met in this condition
+         per seed 0/1/2: S1 3/3/3 of 4 | B1 PASS/fail/PASS | A1 fail/fail/fail | Claim 2 PASS/PASS/fail | Claim 3 fail/fail/fail (failed T rules: T3/T3/T3)
+  ENTRY  rung 2: Claim 1 without A1 (larger gain than the conventional learner, not lower error on first contact)
+         per seed 0/1/2: S1 3/3/3 of 4 | B1 PASS/PASS/PASS | A1 fail/fail/fail | Claim 2 PASS/PASS/PASS | Claim 3 fail/PASS/fail (failed T rules: T3/-/T3)
+  OFF    rung 2: Claim 1 without A1 (larger gain than the conventional learner, not lower error on first contact)
+         per seed 0/1/2: S1 3/3/3 of 4 | B1 PASS/PASS/PASS | A1 fail/fail/fail | Claim 2 fail/fail/fail | Claim 3 fail/fail/fail (failed T rules: T3/T3/T3)
+  MARKED rung 2: Claim 1 without A1 (larger gain than the conventional learner, not lower error on first contact)
+         per seed 0/1/2: S1 3/3/3 of 4 | B1 PASS/PASS/PASS | A1 fail/fail/fail | Claim 2 PASS/PASS/PASS | Claim 3 fail/PASS/fail (failed T rules: T3/-/T3)
+  H-carry: no material effect | per seed +0.019 [+0.010, +0.032] ; +0.038 [+0.014, +0.080] ; +0.013 [+0.000, +0.025]
+  H-build: no material contribution | per seed +0.008 [+0.004, +0.013] ; +0.009 [+0.004, +0.016] ; +0.005 [+0.002, +0.008]
+  H-mark: no material effect | per seed +0.004 [+0.001, +0.006] ; +0.005 [+0.001, +0.011] ; +0.001 [-0.002, +0.003]

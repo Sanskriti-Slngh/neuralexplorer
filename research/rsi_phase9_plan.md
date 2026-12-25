@@ -122,3 +122,7 @@ Each on all three seeds.
 ## Logging
 
 Every implementation change, failure and deviation goes into `research/rsi_phase9_log.md` with a time stamp. Code, plans and finished findings are committed and pushed as usual.
+
+---
+
+**Branch selection (2026-12-25 02:31, mechanical, per `rsi_phase8b_plan.md` section 2):** in the Phase 8b main evaluation (`results/rsi/p8b/report.txt`, worlds `cross-rep9`), condition *marked*, announced: Claim 1 passes on seeds 0, 1, 2 (S1: 3 of 4 classes on each; B1 passes on each), and Claim 2 passes on seeds 0, 1, 2. **Branch A is selected.** Nothing above was edited.

@@ -1,0 +1,332 @@
+{
+ "seed0": {
+  "normal": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "entry": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "off": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": false,
+   "n12": false,
+   "claim2": false,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "marked": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "H": {
+   "H-carry": [
+    0.0186614990234375,
+    0.009648543782532215,
+    0.031589966267347336
+   ],
+   "H-build": [
+    0.007630842737853527,
+    0.0035249688662588596,
+    0.012590525671839714
+   ],
+   "H-mark": [
+    0.0037188048008829355,
+    0.0014866178389638662,
+    0.006315386854112148
+   ]
+  }
+ },
+ "seed1": {
+  "normal": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": false,
+   "A1": false,
+   "R7": true,
+   "claim1": false,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "entry": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": true
+  },
+  "off": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": false,
+   "n12": false,
+   "claim2": false,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "marked": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": true
+  },
+  "H": {
+   "H-carry": [
+    0.03774063661694527,
+    0.014229963533580303,
+    0.08030296117067337
+   ],
+   "H-build": [
+    0.008587312884628773,
+    0.003553736489266157,
+    0.016191232949495316
+   ],
+   "H-mark": [
+    0.0048622991889715195,
+    0.0007051193388178945,
+    0.010584864765405655
+   ]
+  }
+ },
+ "seed2": {
+  "normal": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": false,
+   "n12": true,
+   "claim2": false,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "entry": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "off": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": false,
+   "n12": false,
+   "claim2": false,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "marked": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "H": {
+   "H-carry": [
+    0.01348953414708376,
+    0.00016983972454909235,
+    0.025479253381490707
+   ],
+   "H-build": [
+    0.005105736665427685,
+    0.002065325155854225,
+    0.008248631842434406
+   ],
+   "H-mark": [
+    0.0010045067174360156,
+    -0.001631497754715383,
+    0.003198410617187619
+   ]
+  }
+ },
+ "verdicts": {
+  "normal": {
+   "rung": "rung 4: not met in this condition",
+   "claim1": false,
+   "A1": false,
+   "claim2": false,
+   "claim3": false
+  },
+  "entry": {
+   "rung": "rung 2: Claim 1 without A1 (larger gain than the conventional learner, not lower error on first contact)",
+   "claim1": true,
+   "A1": false,
+   "claim2": true,
+   "claim3": false
+  },
+  "off": {
+   "rung": "rung 2: Claim 1 without A1 (larger gain than the conventional learner, not lower error on first contact)",
+   "claim1": true,
+   "A1": false,
+   "claim2": false,
+   "claim3": false
+  },
+  "marked": {
+   "rung": "rung 2: Claim 1 without A1 (larger gain than the conventional learner, not lower error on first contact)",
+   "claim1": true,
+   "A1": false,
+   "claim2": true,
+   "claim3": false
+  },
+  "H-carry": "no material effect",
+  "H-build": "no material contribution",
+  "H-mark": "no material effect"
+ }
+}
