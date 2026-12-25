@@ -1,0 +1,9 @@
+Phase 9 gate diagnostic (added after the result; development worlds var-dev; N = 60 per held-out class)
+First target task after a 48-task same-world history, auto schedule, unannounced. Means over streams and classes.
+k = examples read: 0 1 2 3 5 10
+U_0: pre-gate fresh log-odds -6.09 -6.05 -6.34 -6.51 -6.84 -8.04 | gate b +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | fresh weight +0.00 +0.00 +0.00 +0.00 +0.01 +0.01 | w(1-w) +0.00 +0.00 +0.00 +0.00 +0.01 +0.01 | median pre-gate at k=0 -6.1, 10th pct -6.1
+LG_0: pre-gate fresh log-odds -6.09 -6.06 -6.36 -6.75 -7.24 -8.56 | gate b -1.56 -1.37 -1.53 -1.62 -1.69 -1.77 | fresh weight +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | w(1-w) +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | median pre-gate at k=0 -6.1, 10th pct -6.1
+U_1: pre-gate fresh log-odds -6.05 -6.02 -6.18 -6.57 -6.68 -7.95 | gate b +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | fresh weight +0.00 +0.00 +0.00 +0.01 +0.00 +0.01 | w(1-w) +0.00 +0.00 +0.00 +0.01 +0.00 +0.00 | median pre-gate at k=0 -6.1, 10th pct -6.1
+LG_1: pre-gate fresh log-odds -6.05 -6.03 -6.38 -6.67 -6.89 -8.45 | gate b -1.31 -1.12 -1.60 -1.75 -1.90 -2.08 | fresh weight +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | w(1-w) +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | median pre-gate at k=0 -6.1, 10th pct -6.1
+U_2: pre-gate fresh log-odds -6.17 -6.17 -6.58 -6.66 -7.18 -8.62 | gate b +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | fresh weight +0.00 +0.00 +0.00 +0.00 +0.01 +0.01 | w(1-w) +0.00 +0.00 +0.00 +0.00 +0.01 +0.01 | median pre-gate at k=0 -6.2, 10th pct -6.2
+LG_2: pre-gate fresh log-odds -5.98 -6.01 -6.29 -6.42 -6.71 -8.57 | gate b -0.49 -0.48 -1.18 -1.45 -1.69 -1.89 | fresh weight +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | w(1-w) +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | median pre-gate at k=0 -6.0, 10th pct -6.0
