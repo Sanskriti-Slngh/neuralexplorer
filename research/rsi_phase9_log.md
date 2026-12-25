@@ -16,3 +16,5 @@
 - 02:30 Phase 8b main evaluation complete (15 jobs, 0 failed). Branch rule applied: marked condition passes Claim 1 and Claim 2 on all three seeds -> Branch A selected (recorded in the plan). Phase 8b diagnostic still running.
 - 02:32 Branch A trainings launched (RSI_SHARED=1, at most 6 at once: LG and U seeds 0-2 first, then CG seeds 0-2); evaluation queue launched separately (at most 4, RSI_SHARED=1).
 - 02:42 Evaluation queue exited "blocked" after the three P7 reference evaluations finished (0 real failures): the runner stops when every remaining job waits for a training that has not finished and nothing else is live, and counts those 18 waiting jobs as failed. Relaunched under a loop that restarts the queue every 2 minutes until all its outputs exist (finished jobs are skipped).
+
+- 04:26 Phase 8b diagnostic finished (9 jobs + refs, 0 failed). `p8b_diag_report.py` run; section 7 added to `research/rsi_phase8b_findings.md`. It enters no verdict and no branch decision (Branch A was already selected at 02:31 by the main evaluation).

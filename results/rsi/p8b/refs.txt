@@ -1,0 +1,4 @@
+quad      early (n=1-3): fresh 1.207 oracle 1.167 | agop same P0/P12/P48 (n_t=0) 1.207 1.223 1.217 | agop diff P48 1.248 | capture same P48 0.60 diff P48 0.37 (chance ~0.375)
+bump      early (n=1-3): fresh 0.506 oracle 0.301 | agop same P0/P12/P48 (n_t=0) 0.506 0.421 0.422 | agop diff P48 0.465 | capture same P48 0.59 diff P48 0.38 (chance ~0.375)
+abs       early (n=1-3): fresh 0.635 oracle 0.532 | agop same P0/P12/P48 (n_t=0) 0.635 0.582 0.588 | agop diff P48 0.595 | capture same P48 0.57 diff P48 0.36 (chance ~0.375)
+sine-two  early (n=1-3): fresh 0.491 oracle 0.288 | agop same P0/P12/P48 (n_t=0) 0.491 0.378 0.396 | agop diff P48 0.434 | capture same P48 0.58 diff P48 0.38 (chance ~0.375)

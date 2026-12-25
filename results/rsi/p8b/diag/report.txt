@@ -1,0 +1,79 @@
+PHASE 8b DIAGNOSTIC (separate; enters no verdict and no branch decision). Variable family lengths 2-6 (worlds var9), N = 300 per class.
+Bank reset schedules: none | genuine (every true family start, incl. the target entry) | periodic (every 4 positions, random phase) | random (matched count).
+   genuine  resets per stream 12.42 | at a genuine boundary 1.000 | at the target entry 1.000 | inside the target family (49-60) 0.00
+   periodic resets per stream 15.00 | at a genuine boundary 0.207 | at the target entry 0.258 | inside the target family (49-60) 3.00
+   random   resets per stream 12.42 | at a genuine boundary 0.211 | at the target entry 0.202 | inside the target family (49-60) 2.48
+
+######## ANNOUNCED  (pre-registered comparisons)
+  D1: e(genuine) - e(none), trained Q7, same-world history
+     n_t = 0, examples 1-3  -0.098 [-0.123, -0.076] ; -0.111 [-0.136, -0.089] ; -0.099 [-0.124, -0.078]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 0, examples 1-10 -0.032 [-0.047, -0.020] ; -0.043 [-0.054, -0.032] ; -0.037 [-0.047, -0.028]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 4, examples 1-3  -0.015 [-0.033, -0.001] ; -0.013 [-0.025, +0.001] ; -0.015 [-0.028, -0.003]   -> neither
+     n_t = 12, examples 1-3 -0.008 [-0.021, +0.006] ; +0.009 [-0.006, +0.027] ; -0.001 [-0.013, +0.011]   -> neither
+  D2: e(genuine) - e(periodic), trained Q7, same-world history
+     n_t = 0, examples 1-3  -0.019 [-0.027, -0.011] ; -0.022 [-0.029, -0.015] ; -0.022 [-0.030, -0.016]   -> neither
+     n_t = 0, examples 1-10 -0.004 [-0.008, -0.001] ; -0.008 [-0.011, -0.004] ; -0.007 [-0.011, -0.004]   -> neither
+     n_t = 4, examples 1-3  -0.056 [-0.069, -0.042] ; -0.053 [-0.068, -0.042] ; -0.052 [-0.065, -0.039]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 12, examples 1-3 -0.139 [-0.168, -0.113] ; -0.150 [-0.182, -0.120] ; -0.144 [-0.173, -0.118]   -> LOWER error by >= 0.02 on all three seeds
+  D3: e(genuine) - e(random), trained Q7, same-world history
+     n_t = 0, examples 1-3  -0.032 [-0.045, -0.021] ; -0.034 [-0.044, -0.024] ; -0.034 [-0.047, -0.024]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 0, examples 1-10 -0.011 [-0.015, -0.006] ; -0.015 [-0.019, -0.010] ; -0.012 [-0.017, -0.008]   -> neither
+     n_t = 4, examples 1-3  -0.035 [-0.047, -0.024] ; -0.038 [-0.054, -0.024] ; -0.035 [-0.049, -0.023]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 12, examples 1-3 -0.111 [-0.137, -0.087] ; -0.117 [-0.143, -0.091] ; -0.113 [-0.137, -0.089]   -> LOWER error by >= 0.02 on all three seeds
+  D4: e(periodic) - e(random), trained Q7, same-world history
+     n_t = 0, examples 1-3  -0.013 [-0.023, -0.005] ; -0.012 [-0.019, -0.004] ; -0.012 [-0.022, -0.004]   -> neither
+     n_t = 0, examples 1-10 -0.006 [-0.010, -0.003] ; -0.007 [-0.011, -0.003] ; -0.005 [-0.009, -0.000]   -> neither
+     n_t = 4, examples 1-3  +0.020 [+0.006, +0.034] ; +0.015 [+0.004, +0.028] ; +0.016 [+0.005, +0.027]   -> neither
+     n_t = 12, examples 1-3 +0.028 [+0.011, +0.045] ; +0.034 [+0.017, +0.052] ; +0.031 [+0.016, +0.047]   -> HIGHER error by >= 0.02 on all three seeds
+  absolute early error (examples 1-3), averages of seeds 0-2, history none / same-world / different-world:
+   n_t =  0 | AGOP none 0.707 same 0.650 diff 0.677 | fresh GP 0.707 | oracle 0.568
+     Q7     none: 0.806 / 0.787 / 0.895 | genuine: 0.806 / 0.684 / 0.801 | periodic: 0.806 / 0.705 / 0.818 | random: 0.806 / 0.718 / 0.836
+     N7     none: 0.687 / 0.844 / 0.875 | genuine: 0.687 / 0.687 / 0.687 | periodic: 0.687 / 0.701 / 0.708 | random: 0.687 / 0.719 / 0.731
+     Q7init none: 0.799 / 0.824 / 0.848 | genuine: 0.799 / 0.784 / 0.786 | periodic: 0.799 / 0.805 / 0.807 | random: 0.799 / 0.805 / 0.812
+   n_t =  4 | AGOP none 0.668 same 0.650 diff 0.676
+     Q7     none: 0.712 / 0.590 / 0.754 | genuine: 0.712 / 0.576 / 0.736 | periodic: 0.736 / 0.629 / 0.762 | random: 0.727 / 0.612 / 0.754
+     N7     none: 0.639 / 0.702 / 0.698 | genuine: 0.639 / 0.636 / 0.636 | periodic: 0.664 / 0.662 / 0.662 | random: 0.657 / 0.658 / 0.658
+     Q7init none: 0.735 / 0.794 / 0.820 | genuine: 0.735 / 0.733 / 0.738 | periodic: 0.765 / 0.765 / 0.768 | random: 0.752 / 0.764 / 0.767
+   n_t = 12 | AGOP none 0.667 same 0.652 diff 0.675
+     Q7     none: 0.635 / 0.478 / 0.682 | genuine: 0.635 / 0.478 / 0.674 | periodic: 0.685 / 0.623 / 0.737 | random: 0.666 / 0.592 / 0.717
+     N7     none: 0.566 / 0.620 / 0.614 | genuine: 0.566 / 0.561 / 0.561 | periodic: 0.662 / 0.660 / 0.660 | random: 0.647 / 0.643 / 0.643
+     Q7init none: 0.666 / 0.759 / 0.775 | genuine: 0.666 / 0.664 / 0.670 | periodic: 0.766 / 0.765 / 0.768 | random: 0.740 / 0.739 / 0.742
+  examples 1-10 at n_t = 0, same-world history: Q7 none 0.499 genuine 0.461 periodic 0.468 random 0.474 | N7 none 0.634 genuine 0.576 periodic 0.577 random 0.583
+  Delta = e(same48) - e(no history), trained Q7, examples 1-3, per seed: none: -0.024/-0.011/-0.023 | genuine: -0.121/-0.121/-0.122 | periodic: -0.102/-0.099/-0.099 | random: -0.089/-0.087/-0.088
+
+######## UNANNOUNCED  (reported)
+  D1: e(genuine) - e(none), trained Q7, same-world history
+     n_t = 0, examples 1-3  -0.184 [-0.220, -0.151] ; -0.198 [-0.233, -0.167] ; -0.185 [-0.221, -0.156]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 0, examples 1-10 -0.062 [-0.079, -0.047] ; -0.081 [-0.099, -0.064] ; -0.069 [-0.083, -0.056]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 4, examples 1-3  -0.021 [-0.040, -0.005] ; -0.025 [-0.041, -0.011] ; -0.018 [-0.031, -0.006]   -> neither
+     n_t = 12, examples 1-3 -0.013 [-0.028, +0.001] ; +0.008 [-0.006, +0.027] ; -0.002 [-0.014, +0.010]   -> neither
+  D2: e(genuine) - e(periodic), trained Q7, same-world history
+     n_t = 0, examples 1-3  -0.073 [-0.094, -0.055] ; -0.079 [-0.096, -0.061] ; -0.079 [-0.097, -0.062]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 0, examples 1-10 -0.022 [-0.029, -0.014] ; -0.029 [-0.035, -0.022] ; -0.028 [-0.034, -0.021]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 4, examples 1-3  -0.052 [-0.065, -0.040] ; -0.055 [-0.070, -0.042] ; -0.052 [-0.066, -0.039]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 12, examples 1-3 -0.139 [-0.168, -0.114] ; -0.150 [-0.181, -0.119] ; -0.144 [-0.174, -0.116]   -> LOWER error by >= 0.02 on all three seeds
+  D3: e(genuine) - e(random), trained Q7, same-world history
+     n_t = 0, examples 1-3  -0.100 [-0.128, -0.075] ; -0.111 [-0.136, -0.086] ; -0.105 [-0.130, -0.083]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 0, examples 1-10 -0.033 [-0.043, -0.024] ; -0.046 [-0.056, -0.036] ; -0.040 [-0.048, -0.031]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 4, examples 1-3  -0.036 [-0.048, -0.024] ; -0.040 [-0.055, -0.026] ; -0.037 [-0.051, -0.024]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 12, examples 1-3 -0.110 [-0.137, -0.086] ; -0.117 [-0.144, -0.090] ; -0.113 [-0.137, -0.090]   -> LOWER error by >= 0.02 on all three seeds
+  D4: e(periodic) - e(random), trained Q7, same-world history
+     n_t = 0, examples 1-3  -0.027 [-0.047, -0.009] ; -0.032 [-0.053, -0.014] ; -0.026 [-0.044, -0.009]   -> LOWER error by >= 0.02 on all three seeds
+     n_t = 0, examples 1-10 -0.011 [-0.019, -0.005] ; -0.017 [-0.025, -0.010] ; -0.012 [-0.019, -0.005]   -> neither
+     n_t = 4, examples 1-3  +0.017 [+0.004, +0.030] ; +0.015 [+0.003, +0.028] ; +0.015 [+0.003, +0.026]   -> neither
+     n_t = 12, examples 1-3 +0.029 [+0.011, +0.046] ; +0.033 [+0.015, +0.051] ; +0.031 [+0.015, +0.047]   -> HIGHER error by >= 0.02 on all three seeds
+  absolute early error (examples 1-3), averages of seeds 0-2, history none / same-world / different-world:
+   n_t =  0 | AGOP none 0.707 same 0.650 diff 0.677 | fresh GP 0.707 | oracle 0.568
+     Q7     none: 0.806 / 0.873 / 0.983 | genuine: 0.806 / 0.684 / 0.800 | periodic: 0.806 / 0.761 / 0.873 | random: 0.806 / 0.789 / 0.903
+     N7     none: 0.687 / 0.943 / 0.980 | genuine: 0.687 / 0.688 / 0.688 | periodic: 0.687 / 0.737 / 0.756 | random: 0.687 / 0.771 / 0.791
+     Q7init none: 0.799 / 0.834 / 0.854 | genuine: 0.799 / 0.784 / 0.786 | periodic: 0.799 / 0.809 / 0.812 | random: 0.799 / 0.810 / 0.817
+   n_t =  4 | AGOP none 0.668 same 0.650 diff 0.676
+     Q7     none: 0.712 / 0.597 / 0.761 | genuine: 0.712 / 0.576 / 0.736 | periodic: 0.736 / 0.629 / 0.761 | random: 0.727 / 0.613 / 0.755
+     N7     none: 0.639 / 0.709 / 0.702 | genuine: 0.639 / 0.636 / 0.636 | periodic: 0.664 / 0.662 / 0.662 | random: 0.657 / 0.659 / 0.660
+     Q7init none: 0.735 / 0.798 / 0.821 | genuine: 0.735 / 0.733 / 0.738 | periodic: 0.765 / 0.765 / 0.768 | random: 0.752 / 0.764 / 0.767
+   n_t = 12 | AGOP none 0.667 same 0.652 diff 0.675
+     Q7     none: 0.635 / 0.481 / 0.684 | genuine: 0.635 / 0.479 / 0.674 | periodic: 0.685 / 0.623 / 0.735 | random: 0.666 / 0.592 / 0.715
+     N7     none: 0.566 / 0.622 / 0.613 | genuine: 0.566 / 0.561 / 0.561 | periodic: 0.662 / 0.660 / 0.660 | random: 0.647 / 0.643 / 0.643
+     Q7init none: 0.666 / 0.759 / 0.778 | genuine: 0.666 / 0.664 / 0.670 | periodic: 0.766 / 0.765 / 0.768 | random: 0.740 / 0.739 / 0.742
+  examples 1-10 at n_t = 0, same-world history: Q7 none 0.532 genuine 0.461 periodic 0.487 random 0.501 | N7 none 0.668 genuine 0.577 periodic 0.589 random 0.601
+  Delta = e(same48) - e(no history), trained Q7, examples 1-3, per seed: none: +0.062/+0.077/+0.063 | genuine: -0.121/-0.122/-0.122 | periodic: -0.048/-0.043/-0.043 | random: -0.021/-0.011/-0.018
