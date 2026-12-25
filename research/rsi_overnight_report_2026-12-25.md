@@ -4,6 +4,9 @@ Detailed findings: `research/rsi_phase8b_findings.md` (Phase 8b main result and 
 
 ## The short answers
 
+> **Update 2026-12-25 afternoon (Phase 10, `research/rsi_phase10_findings.md`).** Point 1 below needs qualifying. The Q7-written geometry is near-oracle and beats AGOP-sum, but that comes from the *form* of the write (per-task normalisation plus recursion, an online recursive feature machine), not from learning. The untrained network and a conventional one-pass recursive AGOP are practically equivalent to the trained network (within 0.006 on every seed).
+
+
 1. **What we learned.** The part of the lifetime mechanism that transfers is the input metric Q, which the network writes from the AGOP of its own predictions. That metric is good: nearly as good as the true subspace, and better than the metric a conventional online AGOP learner builds from the same experience. The weak parts are the network's own within-task learner and its task-specific slot bank. The learner is worse than a plain GP at every geometry. The bank helps within a family but harms the first contact with a different one, and the network cannot tell when to stop using it.
 2. **Does the autonomous mechanism work? No.** The learned gate fails all five pre-registered criteria. It learned to trust the bank always, so its decisions have no causal effect. The hand-designed changepoint gate moves in the right direction but far too little. Neither recovers any of the cost of an unannounced switch to a different kind of family.
    - The gain is reachable by a gate of this form: forcing the fresh path on the right task recovers all of it.

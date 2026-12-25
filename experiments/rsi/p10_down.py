@@ -153,7 +153,7 @@ def evaluate(set_name):
             res[f"identity/-/{cls}"] = err(torch.zeros(len(t["xn"]), W.D, W.D), t, 1.0, 1.0)
             res[f"oracle/-/{cls}"] = err(t["U"] @ t["U"].mT, t, *tj["down"]["oracle"])
             for seed in (0, 1, 2):
-                g = torch.load(f"{R10}/geom/{set_name}/net_{seed}.pt", weights_only=False)
+                g = torch.load(f"{R10}/geom/{set_name.replace(':', '_')}/net_{seed}.pt", weights_only=False)
                 for k in g:
                     if k.startswith(("time", "meta")) or not k.endswith(f"/{cls}"):
                         continue
@@ -163,7 +163,7 @@ def evaluate(set_name):
                     res[f"{nm}/{seed}/{cls}"] = err(g[k], t, e, s)
                     if nm == "A1" and set_name == "test":
                         res[f"A1native/{seed}/{cls}"] = err(g[k], t, tj["learned_eps"][str(seed)], 1.0, native="Q7")
-            gc = torch.load(f"{R10}/geom/{set_name}/conv.pt", weights_only=False)
+            gc = torch.load(f"{R10}/geom/{set_name.replace(':', '_')}/conv.pt", weights_only=False)
             for f, cfg in tj["config"].items():
                 for suf in ("", "@diff"):
                     k = f"{cfg}{suf}/{cls}"

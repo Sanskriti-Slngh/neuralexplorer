@@ -1,0 +1,9 @@
+Phase 10 descriptive geometry comparison (test set p10-test; computed after the Stage 1 report; no rule).
+capture = trace(P_U M^) / trace(M^) with M^ = M/|M|_F (fraction of the geometry's energy inside the true subspace; isotropic = r/D);
+cos(X, Y) = <X^, Y^>_F (Frobenius cosine of the unit-norm geometries); averages over streams and classes.
+seed 0: capture A1 0.953 A2 0.758 A4a 0.721 B1 0.581 B2 0.609 B3 0.811 B5b 0.908 | cos A1~A2 0.954 A1~B3 0.955 A2~B3 0.976 A1~B1 0.833 A1~B5b 0.954 B3~B5b 0.945 A1~A4a 0.946
+seed 1: capture A1 0.952 A2 0.758 A4a 0.721 B1 0.581 B2 0.609 B3 0.811 B5b 0.908 | cos A1~A2 0.955 A1~B3 0.958 A2~B3 0.975 A1~B1 0.834 A1~B5b 0.956 B3~B5b 0.945 A1~A4a 0.946
+seed 2: capture A1 0.951 A2 0.757 A4a 0.728 B1 0.581 B2 0.609 B3 0.811 B5b 0.908 | cos A1~A2 0.957 A1~B3 0.959 A2~B3 0.975 A1~B1 0.835 A1~B5b 0.957 B3~B5b 0.945 A1~A4a 0.949
+B3 recursion strength on development worlds (dev e(1-10) after downstream tuning; eps_h -> large means no recursion):
+  B3:0.03,0.5 0.4313 | B3:0.1,0.5 0.3822 | B3:0.3,0.5 0.3638 | B3:1,0.5 0.3673 | B3:3,0.5 0.3795 | B3:7.38906,0.5 0.3861 | B3:0.03,1 0.4607 | B3:0.1,1 0.4146 | B3:0.3,1 0.3725 | B3:1,1 0.3650 | B3:3,1 0.3771 | B3:7.38906,1 0.3851
+  B2:ev (per-task normalised AGOP, no recursion) 0.3919 | B1 (AGOP-sum) 0.4199 | A1 seeds [0.3536, 0.3535, 0.3534] | A2 seeds [0.3655, 0.3645, 0.3651]

@@ -221,6 +221,13 @@ Not a rule:
 - **Wider ε grid** (logged deviation 02:09, decided before any test output was read, because development optima sat at the grid edge): AGOP gains 0.002 at most. Every conclusion is unchanged except one: the representation contrast for the Q7 learner on examples 1–3 becomes "neither", because one seed's interval reaches +0.002.
 - **AGOP's native convention** (G = M/λmax + 0.05 I, untuned, as in every earlier AGOP reference; added after the results and reported as such): AGOP's geometry does *worse* in its own convention (0.559 on examples 1–3). Q7's geometry still beats it by −0.057 [−0.068, −0.049] on every seed. The shared convention of the pre-registered analysis was, if anything, favourable to AGOP.
 
+
+> **Note added 2026-12-25 (Phase 10; numbers above unchanged).** Phase 10 (`research/rsi_phase10_findings.md`) re-examined this result under a pre-registered design. The advantage of Q7's geometry over AGOP here (−0.066 on examples 1–10) is explained by two conventional operations, not by learning:
+> - per-task normalisation of the gradient outer products, with an evidence-weighted predictor: −0.030;
+> - recursion, i.e. online recursive-feature-machine updates: −0.027.
+>
+> Meta-learning adds −0.006, practically equivalent. The untrained network, a conventional one-pass recursive AGOP, and a batch shared-metric GP all write practically equivalent geometries. The interpretation in X3, "the contribution of the lifetime mechanism is a better representation", stands only in the sense that the *form* of the write gives a better representation than AGOP-sum. Training does not.
+
 ### X3. What this answers
 
 The contribution of the lifetime mechanism is a **better representation**, not a better way of using one.
