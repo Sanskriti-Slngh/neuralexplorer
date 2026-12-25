@@ -1,0 +1,64 @@
+PHASE 7 STARTING-COST DIAGNOSTIC (evaluation only, EXPLORATORY: no rule, worlds cross-rep7 already seen; hypothesis-generating).
+First contact with an unseen family (announced, n_t = 0). State interventions on the flushed 48-task same-world state.
+Qonly = written Q kept, bank reset | noQ = bank kept, Q = I | Qoracle = everything reset, perfect Q | scale c = everything reset, Q = c I
+
+######## SEED 0   (check: allreset = P0, max diff 0.0e+00)
+  examples 1-3: AGOP same48 0.650 | N7 no history 0.714 | P0 0.829 | fsame48 0.775 | Qonly 0.696 | noQ 0.923 | Qoracle 0.686 | scale0.25 0.748 | scale0.5 0.749 | scale0.75 0.794
+     fsame48  Delta vs P0 -0.054 [-0.084, -0.026] classes 2/4 | gain - g_c -0.004 [-0.031, +0.025] | minus AGOP same48 +0.124 [+0.084, +0.175] | minus N7 no history +0.061 [+0.012, +0.116]
+     Qonly    Delta vs P0 -0.133 [-0.161, -0.106] classes 3/4 | gain - g_c +0.075 [+0.052, +0.099] | minus AGOP same48 +0.046 [+0.015, +0.080] | minus N7 no history -0.018 [-0.066, +0.017]
+     per class Delta vs P0: quad: all -0.018 Qonly +0.005 noQ -0.006 | bump: all -0.158 Qonly -0.221 noQ +0.078 | abs: all +0.100 Qonly -0.097 noQ +0.226 | sine-two: all -0.141 Qonly -0.217 noQ +0.079
+  examples 1-10: AGOP same48 0.486 | N7 no history 0.580 | P0 0.661 | fsame48 0.477 | Qonly 0.449 | noQ 0.708 | Qoracle 0.426 | scale0.25 0.687 | scale0.5 0.655 | scale0.75 0.644
+     fsame48  Delta vs P0 -0.184 [-0.241, -0.142] classes 4/4 | gain - g_c +0.112 [+0.074, +0.166] | minus AGOP same48 -0.009 [-0.033, +0.016] | minus N7 no history -0.103 [-0.148, -0.069]
+     Qonly    Delta vs P0 -0.212 [-0.272, -0.169] classes 4/4 | gain - g_c +0.140 [+0.103, +0.190] | minus AGOP same48 -0.037 [-0.062, -0.015] | minus N7 no history -0.132 [-0.171, -0.099]
+     per class Delta vs P0: quad: all -0.428 Qonly -0.415 noQ -0.018 | bump: all -0.138 Qonly -0.155 noQ +0.050 | abs: all -0.068 Qonly -0.150 noQ +0.106 | sine-two: all -0.100 Qonly -0.127 noQ +0.053
+  error by probe example k = 1..10:
+     P0        0.888 0.826 0.772 0.749 0.664 0.612 0.575 0.540 0.509 0.470
+     fsame48   0.910 0.773 0.640 0.534 0.447 0.361 0.338 0.287 0.249 0.229
+     Qonly     0.796 0.699 0.595 0.511 0.440 0.368 0.334 0.279 0.241 0.223
+     noQ       0.967 0.933 0.869 0.805 0.719 0.638 0.596 0.554 0.520 0.483
+     Qoracle   0.791 0.686 0.582 0.501 0.422 0.348 0.296 0.244 0.203 0.184
+     scale0.25 0.831 0.737 0.678 0.693 0.721 0.690 0.674 0.653 0.611 0.588
+     AGOP s48  0.752 0.639 0.560 0.521 0.476 0.439 0.408 0.380 0.353 0.331
+     N7 fresh  0.743 0.739 0.660 0.645 0.604 0.561 0.528 0.473 0.442 0.408
+     oracle    0.690 0.557 0.442 0.371 0.315 0.275 0.247 0.225 0.197 0.184
+
+######## SEED 1   (check: allreset = P0, max diff 0.0e+00)
+  examples 1-3: AGOP same48 0.650 | N7 no history 0.705 | P0 0.816 | fsame48 0.778 | Qonly 0.680 | noQ 0.911 | Qoracle 0.674 | scale0.25 0.729 | scale0.5 0.742 | scale0.75 0.782
+     fsame48  Delta vs P0 -0.038 [-0.067, -0.010] classes 2/4 | gain - g_c -0.020 [-0.049, +0.007] | minus AGOP same48 +0.127 [+0.088, +0.180] | minus N7 no history +0.073 [+0.026, +0.125]
+     Qonly    Delta vs P0 -0.135 [-0.165, -0.110] classes 3/4 | gain - g_c +0.078 [+0.055, +0.102] | minus AGOP same48 +0.030 [-0.001, +0.064] | minus N7 no history -0.024 [-0.064, +0.008]
+     per class Delta vs P0: quad: all -0.025 Qonly -0.037 noQ -0.002 | bump: all -0.129 Qonly -0.211 noQ +0.091 | abs: all +0.113 Qonly -0.082 noQ +0.202 | sine-two: all -0.113 Qonly -0.212 noQ +0.090
+  examples 1-10: AGOP same48 0.486 | N7 no history 0.570 | P0 0.634 | fsame48 0.476 | Qonly 0.429 | noQ 0.698 | Qoracle 0.403 | scale0.25 0.683 | scale0.5 0.625 | scale0.75 0.615
+     fsame48  Delta vs P0 -0.158 [-0.195, -0.126] classes 4/4 | gain - g_c +0.086 [+0.057, +0.120] | minus AGOP same48 -0.010 [-0.037, +0.017] | minus N7 no history -0.094 [-0.137, -0.059]
+     Qonly    Delta vs P0 -0.205 [-0.248, -0.173] classes 4/4 | gain - g_c +0.133 [+0.104, +0.167] | minus AGOP same48 -0.057 [-0.083, -0.032] | minus N7 no history -0.142 [-0.182, -0.107]
+     per class Delta vs P0: quad: all -0.367 Qonly -0.408 noQ +0.043 | bump: all -0.127 Qonly -0.156 noQ +0.055 | abs: all -0.052 Qonly -0.134 noQ +0.096 | sine-two: all -0.086 Qonly -0.124 noQ +0.059
+  error by probe example k = 1..10:
+     P0        0.871 0.817 0.761 0.707 0.627 0.568 0.545 0.516 0.482 0.450
+     fsame48   0.911 0.782 0.641 0.536 0.438 0.357 0.326 0.288 0.255 0.230
+     Qonly     0.782 0.686 0.573 0.489 0.406 0.339 0.303 0.264 0.232 0.213
+     noQ       0.957 0.923 0.854 0.778 0.699 0.622 0.584 0.553 0.520 0.486
+     Qoracle   0.781 0.681 0.560 0.478 0.384 0.302 0.262 0.223 0.191 0.170
+     scale0.25 0.772 0.737 0.677 0.692 0.706 0.712 0.678 0.655 0.608 0.591
+     AGOP s48  0.752 0.639 0.560 0.521 0.476 0.439 0.408 0.380 0.353 0.331
+     N7 fresh  0.759 0.702 0.653 0.620 0.575 0.536 0.515 0.484 0.449 0.412
+     oracle    0.690 0.557 0.442 0.371 0.315 0.275 0.247 0.225 0.197 0.184
+
+######## SEED 2   (check: allreset = P0, max diff 0.0e+00)
+  examples 1-3: AGOP same48 0.650 | N7 no history 0.699 | P0 0.825 | fsame48 0.779 | Qonly 0.690 | noQ 0.919 | Qoracle 0.685 | scale0.25 0.723 | scale0.5 0.744 | scale0.75 0.787
+     fsame48  Delta vs P0 -0.046 [-0.076, -0.019] classes 2/4 | gain - g_c -0.012 [-0.038, +0.014] | minus AGOP same48 +0.129 [+0.088, +0.177] | minus N7 no history +0.080 [+0.039, +0.126]
+     Qonly    Delta vs P0 -0.136 [-0.162, -0.112] classes 3/4 | gain - g_c +0.078 [+0.057, +0.100] | minus AGOP same48 +0.039 [+0.007, +0.075] | minus N7 no history -0.010 [-0.035, +0.014]
+     per class Delta vs P0: quad: all -0.002 Qonly +0.004 noQ +0.028 | bump: all -0.145 Qonly -0.223 noQ +0.082 | abs: all +0.093 Qonly -0.094 noQ +0.181 | sine-two: all -0.131 Qonly -0.229 noQ +0.085
+  examples 1-10: AGOP same48 0.486 | N7 no history 0.563 | P0 0.644 | fsame48 0.485 | Qonly 0.447 | noQ 0.698 | Qoracle 0.425 | scale0.25 0.689 | scale0.5 0.643 | scale0.75 0.631
+     fsame48  Delta vs P0 -0.159 [-0.193, -0.127] classes 4/4 | gain - g_c +0.087 [+0.058, +0.120] | minus AGOP same48 -0.001 [-0.028, +0.025] | minus N7 no history -0.078 [-0.109, -0.049]
+     Qonly    Delta vs P0 -0.196 [-0.235, -0.166] classes 4/4 | gain - g_c +0.124 [+0.098, +0.156] | minus AGOP same48 -0.038 [-0.064, -0.018] | minus N7 no history -0.115 [-0.144, -0.092]
+     per class Delta vs P0: quad: all -0.354 Qonly -0.366 noQ +0.013 | bump: all -0.131 Qonly -0.155 noQ +0.056 | abs: all -0.057 Qonly -0.133 noQ +0.091 | sine-two: all -0.096 Qonly -0.132 noQ +0.056
+  error by probe example k = 1..10:
+     P0        0.883 0.827 0.766 0.751 0.647 0.586 0.552 0.504 0.470 0.453
+     fsame48   0.903 0.782 0.652 0.538 0.456 0.375 0.344 0.300 0.259 0.237
+     Qonly     0.786 0.697 0.585 0.507 0.434 0.366 0.333 0.287 0.251 0.228
+     noQ       0.958 0.927 0.872 0.797 0.704 0.631 0.589 0.536 0.496 0.468
+     Qoracle   0.783 0.692 0.580 0.492 0.418 0.336 0.297 0.252 0.214 0.191
+     scale0.25 0.746 0.742 0.679 0.703 0.721 0.726 0.691 0.669 0.624 0.590
+     AGOP s48  0.752 0.639 0.560 0.521 0.476 0.439 0.408 0.380 0.353 0.331
+     N7 fresh  0.741 0.708 0.649 0.621 0.575 0.539 0.505 0.463 0.433 0.394
+     oracle    0.690 0.557 0.442 0.371 0.315 0.275 0.247 0.225 0.197 0.184
+

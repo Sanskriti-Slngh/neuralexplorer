@@ -229,3 +229,28 @@ Claim 1 as originally registered (examples 1–3) fails again on these worlds: 2
 Every failed rule in Phase 7 traces to the same place: Q7's error on the first one to three examples of a task. That deficit exists with no history at all (Q7 fresh is 0.12–0.14 worse than N7 fresh on example 1), so it is a property of the trained network's starting learner, not of what experience writes. Experience then helps from the first example onward relative to that start (T1 on examples 1–2 is at or slightly below zero), but cannot repay it within three examples.
 
 A design that removed this starting cost without losing the late gain would, on these numbers, pass Claim 1 and Claim 3. That is a redesign. It has not been started and needs approval.
+
+## C6. Starting-cost diagnostic (2026-12-25; evaluation only, EXPLORATORY, no rule; corrects C5)
+
+Script `experiments/rsi/p7_diag_start.py`; output `results/rsi/p7/diag_start/report.txt`. Existing Q7 checkpoints, seeds 0–2, N = 300, on the **already-seen** `cross-rep7` worlds, so this generates hypotheses and tests none. State interventions at first contact with an unseen family (announced, n_t = 0), applied to the state after 48 same-world tasks. Check of the method: resetting every lifetime entry reproduces the no-history result exactly (max difference 0.0 on all seeds).
+
+| What is carried into the unseen family's first task | Examples 1–3 (s0 / s1 / s2) | Examples 1–10 (s0 / s1 / s2) |
+|---|---|---|
+| nothing (no history) | 0.829 / 0.816 / 0.825 | 0.661 / 0.634 / 0.644 |
+| everything (as evaluated so far) | 0.775 / 0.778 / 0.779 | 0.477 / 0.476 / 0.485 |
+| **the written Q only** (bank reset) | **0.696 / 0.680 / 0.690** | **0.449 / 0.429 / 0.447** |
+| the bank only (Q reset to identity) | 0.923 / 0.911 / 0.919 | 0.708 / 0.698 / 0.698 |
+| a perfect oracle Q, nothing else | 0.686 / 0.674 / 0.685 | 0.426 / 0.403 / 0.425 |
+| *reference:* AGOP, same history | 0.650 | 0.486 |
+| *reference:* N7 (no Q), no history | 0.714 / 0.705 / 0.699 | 0.580 / 0.570 / 0.563 |
+
+**Readings (all three seeds agree):**
+1. **Q carries all of the benefit and the carried bank carries only harm.** The bank alone is worse than no history at every example (+0.09 on examples 1–3). Q alone is better than carrying everything at every example, and the difference is largest on the first example (0.78–0.80 against 0.90–0.91).
+2. **The network's written Q is close to the best possible Q.** Q alone is within 0.01 of the oracle Q on examples 1–3 and within 0.02–0.03 over ten.
+3. **The class that was harmed is harmed by the bank, not by Q.** abs on examples 1–3: everything carried +0.09 to +0.11, bank only +0.18 to +0.23, Q only −0.08 to −0.10.
+4. **With Q alone, the failed rules would have read differently on these worlds** (exploratory, not a test): on examples 1–3, experience helps on 3 of 4 classes on every seed (Δ −0.133 to −0.136) and the gain exceeds AGOP's by +0.075 to +0.078; over examples 1–10 it beats AGOP outright by −0.037 to −0.057. In absolute terms on examples 1–3 it is still 0.03–0.05 behind AGOP and level with N7 fresh.
+5. **Input scale is a minor part.** Shrinking a fresh Q7's inputs (Q = 0.25 I) helps examples 1–3 (0.83 → 0.73–0.75) and hurts later ones. The remaining first-example gap to AGOP (about 0.03–0.04 with a perfect Q) is the trained learner's first step, not the metric.
+
+**Correction to C5.** C5 said the early deficit was "a property of the trained network's starting learner, not of what experience writes". That is half right. On the first example, carrying the bank costs about +0.12 relative to carrying Q alone, and the worse starting learner accounts for the rest. The obstacle is therefore two things: (i) the bank's carried family priors, which interfere on an unseen family, as Phase 6 found, and (ii) a smaller cost in the trained starting learner.
+
+**What this does not license.** "Keep Q, reset the bank" is an intervention I imposed at evaluation; the network did not learn it, and it would throw away the bank's benefit on families the lifetime has already seen. Turning it into a mechanism (for example, letting the network decide how much carried bank state to use on an unfamiliar family) is a design change. It has not been made or tested.
