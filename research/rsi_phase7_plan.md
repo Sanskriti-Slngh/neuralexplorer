@@ -127,3 +127,53 @@ Arms: Q7, Q7r, N7 at seeds 1 and 2 (six trainings), plus untrained Q7init at eac
 4. **Otherwise:** the pilot's secondary effect does not survive independent worlds and fresh seeds.
 
 Seed 0 remains exploratory throughout and is never pooled with seeds 1–2.
+
+---
+
+# Addendum 2 (2026-12-25, after the seeds 1–2 replication; evaluation only, written before the confirmatory evaluation runs)
+
+Nothing above is revised. The pilot verdict (rung 4) and the replication verdict (rung 2: Claim 1 fails, Claim 2 replicated) stand. This addendum adds one evaluation-only test on the existing nine trained networks. No training, no architecture change.
+
+## A. The post hoc observation that prompts it
+
+Claim 1 uses the window fixed since Phase 6: error on probe examples 1–3. Reading the full saved probe curves (0–10 examples) of the replication evaluation at n_t = 0, averaged over seeds 1 and 2, shows:
+
+| probe examples k | 1 | 2 | 3 | 4 | 6 | 8 | 10 |
+|---|---|---|---|---|---|---|---|
+| Q7, no history | 0.877 | 0.822 | 0.763 | 0.729 | 0.577 | 0.510 | 0.451 |
+| Q7, 48 same-world tasks | 0.907 | 0.782 | 0.646 | 0.537 | 0.366 | 0.294 | 0.234 |
+| AGOP, 48 same-world tasks | 0.752 | 0.639 | 0.560 | 0.521 | 0.439 | 0.380 | 0.331 |
+| N7, no history | 0.750 | 0.705 | 0.651 | 0.620 | 0.538 | 0.474 | 0.403 |
+
+With experience Q7 is worse on the first one or two examples of an unseen-family task and better from about the fourth, ending below every other learner measured. **This was seen after the fact, on the `cross-rep7` worlds, and the choice to look beyond example 3 was made after seeing it.** It therefore counts for nothing until tested on worlds that were not looked at, with the measure and rules fixed first.
+
+## B. Claim 3 (new, separate from Claims 1 and 2): faster learning of the first task of an unseen family
+
+- **Cell:** announced, n_t = 0 (no example of the held-out family before the probe), 4 held-out classes.
+- **Measure, fixed now:** the *whole* probe learning curve, the mean error / D over probe examples k = 1, …, 10 ("curve error"). No window is selected; the examples where experience hurts are included.
+- **Worlds:** a third independent set, `RSI_CROSS_TAG=cross-rep7b`, with references rebuilt on it. Never generated or inspected before this addendum is committed.
+- **Networks:** the existing checkpoints, Q7, Q7r, N7 and untrained Q7init at seeds 0, 1, 2. Each seed judged separately; all three must pass.
+- Statistics as before: paired per stream, N = 300 per class, 1,000 bootstrap resamples. Δ = e(same48) − e(P0) on the curve error.
+
+| Rule | Criterion (per seed) |
+|---|---|
+| **T1 transfer** | Δ(Q7) ≤ −0.02 with upper bound < 0 on ≥ 3 of 4 held-out classes |
+| **T2 vs AGOP, gain** | g(Q7) − g_c ≥ 0.02, interval excluding 0 (g_c = AGOP fresh − AGOP same48, same measure) |
+| **T3 vs AGOP, absolute** | e(same48, Q7) < e_AGOP(same48), interval excluding 0 |
+| **T4 vs the best inexperienced learner** | e(same48, Q7) < e(P0, N7), interval excluding 0 (experience must more than repay Q7's worse fresh start) |
+| **T5 training adds** | Δ(Q7) − Δ(Q7init) ≤ −0.02, interval excluding 0 |
+| **T6 accumulation** | Δ(Q7) − Δ(Q7r) ≤ −0.02, interval excluding 0 |
+| **T7 Q not objective** | Δ(Q7) − Δ(N7) ≤ −0.02, interval excluding 0 |
+| **T8 world-specific, carried by Q** | e(diff48) − e(same48) > 0 with interval excluding 0, and swapQ share of e(fdiff48) − e(fsame48) ≥ 0.5 with the interval of e(swapQ) − e(fsame48) excluding 0 |
+
+**Reported with it, no rule:** the original S1 and B1 on examples 1–3 on these worlds (expected to fail again; a pass would be reported as such); the per-example curve for every arm; the error on examples 1–2 alone (the early cost); the late window k = 6–10; the unannounced cell; absolute errors with different-world and untrained controls.
+
+## C. Verdict for Claim 3 (fixed now)
+
+- **T1–T8 pass on all three seeds:** confirmed, on independent worlds, for the three existing trained networks: experience written into Q during the lifetime, with no gradient step, makes the network learn the first task of a family it has never seen faster than without that experience, faster than the conventional learner given the same history, and faster than the best learner with none. Claim 1 as originally registered (examples 1–3) still fails, and that is stated next to any Claim 3 result.
+- **Otherwise:** not confirmed; the observation in A was noise or world-specific.
+
+## D. Limits of this test, recorded in advance
+
+- The hypothesis came from these same three training seeds (two of them directly). New worlds guard against world selection, not against these three networks being unusual. A new-seed training replication is the full test and needs approval.
+- The update's form remains hand-designed, there is one level of self-modification, and the held-out families share the world structure. Passing Claim 3 would not be a demonstration of recursive self-improvement.
