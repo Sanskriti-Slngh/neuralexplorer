@@ -35,9 +35,12 @@ def allowed(most, mine):
     if "Battery Power" in batt and p:
         return (0, "battery low") if int(p[1]) < 20 else (min(most, 2), "on battery")
     others, python = 0.0, []
-    for line in sh("ps", "-Ao", "pid=,ppid=,pcpu=,rss=,comm=").splitlines():
+    shared = os.environ.get("RSI_SHARED") == "1"   # opt-in: this project's own other queues are not "another experiment"
+    for line in sh("ps", "-Ao", "pid=,ppid=,pcpu=,rss=,args=").splitlines():
         pid, ppid, cpu, rss, comm = line.split(None, 4)
         if int(pid) in mine or int(ppid) in mine or int(pid) == os.getpid():
+            continue
+        if shared and (HERE in comm or re.search(r"(^|\s|/)(p\d+\w*|test_p\d+\w*)\.py(\s|$)", comm)):
             continue
         others += float(cpu)
         if "python" in comm.lower() and (float(cpu) > 30 or int(rss) > 1_500_000):

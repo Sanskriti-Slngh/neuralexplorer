@@ -10,6 +10,7 @@ import p6_report as P6
 import p6_tasks as W
 
 D = os.path.normpath(os.path.join(P6.R6, "../p9/cross"))
+SFX = os.environ.get("P9X_SUFFIX", "")          # "_wide": the logged sensitivity run (eps grid extended downward)
 CLS = W.HELD
 GEOS, LEARNERS = ("identity", "Q7", "AGOP", "oracle"), ("Q7", "GP")
 L = []
@@ -31,9 +32,9 @@ def verdict(ts):
 
 
 def main():
-    R = {s: P6.load(f"{D}/test_{s}.pt") for s in (0, 1, 2)}
-    T = {s: json.load(open(f"{D}/tune_{s}.json")) for s in (0, 1, 2)}
-    say("PHASE 9 SECTION X: geometry x learner (evaluation only). First task of an unseen family after a 48-task same-world history, announced.")
+    R = {s: P6.load(f"{D}/test{SFX}_{s}.pt") for s in (0, 1, 2)}
+    T = {s: json.load(open(f"{D}/tune{SFX}_{s}.json")) for s in (0, 1, 2)}
+    say(("SENSITIVITY RUN (logged deviation 02:09: eps grid extended to x1/16, x1/8). " if SFX else "") + "PHASE 9 SECTION X: geometry x learner (evaluation only). First task of an unseen family after a 48-task same-world history, announced.")
     say("Test worlds cross-rep10 (fresh), N = 300 per class; eps tuned per (learner, geometry) on development worlds cross-rep8 (examples 1-10).")
     say("Tuned eps multiples of the learned eps (seed 0 / 1 / 2): " + " | ".join(
         f"{k} " + "/".join(str(T[s]["best"][k]) for s in (0, 1, 2)) for k in sorted(T[0]["best"]) if not k.endswith("identity")))
@@ -58,7 +59,7 @@ def main():
         for name, fn in contrasts:
             ts = [boot(fn(R[s]), torch.Generator().manual_seed(4200 + s)) for s in R]
             say(f"   {name:78s} " + " ; ".join(f3(t) for t in ts) + ("" if name.startswith("[") else f"   -> {verdict(ts)}"))
-    open(f"{D}/report.txt", "w").write("\n".join(L) + "\n")
+    open(f"{D}/report{SFX}.txt", "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 
 

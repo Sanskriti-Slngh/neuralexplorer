@@ -1,0 +1,7 @@
+Phase 9 X robustness: GP learner, NATIVE AGOP convention G = M / lambda_max + EPS I (EPS = 0.05, untuned), worlds cross-rep10, N = 300.
+  seed 0 examples 1-3: GP + Q7 geometry 0.502 | GP + AGOP geometry 0.559 | GP + oracle 0.482 | Q7 - AGOP -0.057 [-0.068, -0.049] | Q7 - oracle +0.020 [+0.016, +0.025]
+  seed 0 examples 1-10: GP + Q7 geometry 0.326 | GP + AGOP geometry 0.408 | GP + oracle 0.292 | Q7 - AGOP -0.082 [-0.095, -0.072] | Q7 - oracle +0.033 [+0.029, +0.038]
+  seed 1 examples 1-3: GP + Q7 geometry 0.502 | GP + AGOP geometry 0.559 | GP + oracle 0.482 | Q7 - AGOP -0.057 [-0.068, -0.049] | Q7 - oracle +0.020 [+0.017, +0.024]
+  seed 1 examples 1-10: GP + Q7 geometry 0.325 | GP + AGOP geometry 0.408 | GP + oracle 0.292 | Q7 - AGOP -0.082 [-0.095, -0.072] | Q7 - oracle +0.033 [+0.029, +0.038]
+  seed 2 examples 1-3: GP + Q7 geometry 0.502 | GP + AGOP geometry 0.559 | GP + oracle 0.482 | Q7 - AGOP -0.057 [-0.067, -0.049] | Q7 - oracle +0.020 [+0.016, +0.024]
+  seed 2 examples 1-10: GP + Q7 geometry 0.325 | GP + AGOP geometry 0.408 | GP + oracle 0.292 | Q7 - AGOP -0.082 [-0.097, -0.072] | Q7 - oracle +0.033 [+0.029, +0.038]
