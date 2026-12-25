@@ -1,0 +1,249 @@
+{
+ "seed0": {
+  "normal": {
+   "S1": false,
+   "S1_n": 2,
+   "B1": false,
+   "A1": false,
+   "R7": true,
+   "claim1": false,
+   "n4": false,
+   "n12": true,
+   "claim2": false,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "entry": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "off": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": false,
+   "n12": false,
+   "claim2": false,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "H": {
+   "H-carry": [
+    0.02055124193429947,
+    0.0104350745677948,
+    0.03426238149404526
+   ],
+   "H-build": [
+    0.008244717493653297,
+    0.004629646893590689,
+    0.011928633786737919
+   ]
+  }
+ },
+ "seed1": {
+  "normal": {
+   "S1": false,
+   "S1_n": 2,
+   "B1": false,
+   "A1": false,
+   "R7": true,
+   "claim1": false,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "entry": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": true
+  },
+  "off": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": false,
+   "n12": false,
+   "claim2": false,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": true
+  },
+  "H": {
+   "H-carry": [
+    0.028494831174612045,
+    0.020639080554246902,
+    0.03746963292360306
+   ],
+   "H-build": [
+    0.007667644880712032,
+    0.003063962562009692,
+    0.01232854276895523
+   ]
+  }
+ },
+ "seed2": {
+  "normal": {
+   "S1": false,
+   "S1_n": 2,
+   "B1": false,
+   "A1": false,
+   "R7": true,
+   "claim1": false,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "entry": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": true,
+   "n12": true,
+   "claim2": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": true
+  },
+  "off": {
+   "S1": true,
+   "S1_n": 3,
+   "B1": true,
+   "A1": false,
+   "R7": true,
+   "claim1": true,
+   "n4": false,
+   "n12": false,
+   "claim2": false,
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true,
+   "claim3": false
+  },
+  "H": {
+   "H-carry": [
+    0.02601674385368824,
+    0.016045426949858665,
+    0.036839235574007034
+   ],
+   "H-build": [
+    0.0063708932138979435,
+    0.001207116642035544,
+    0.011382026597857475
+   ]
+  }
+ },
+ "verdicts": {
+  "normal": {
+   "rung": "rung 4: not met in this condition",
+   "claim1": false,
+   "A1": false,
+   "claim2": false,
+   "claim3": false
+  },
+  "entry": {
+   "rung": "rung 2: Claim 1 without A1 (larger gain than the conventional learner, not lower error on first contact)",
+   "claim1": true,
+   "A1": false,
+   "claim2": true,
+   "claim3": false
+  },
+  "off": {
+   "rung": "rung 2: Claim 1 without A1 (larger gain than the conventional learner, not lower error on first contact)",
+   "claim1": true,
+   "A1": false,
+   "claim2": false,
+   "claim3": false
+  },
+  "H-carry": "carrying the bank into an unseen family HARMS",
+  "H-build": "no material contribution"
+ }
+}
