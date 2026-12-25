@@ -166,3 +166,66 @@ Why does Q help only after some family experience? Two readings fit the numbers 
 2. **The first-contact prior is wrong.** Q7's fresh error is 0.11–0.13 worse than N7's, and abs is harmed at n_t = 0. Then the failure is a fixable cost of how the fresh path uses Q, and Claim 1 might be reachable.
 
 Telling these apart is an evaluation-only question on the existing checkpoints (for example, the probe's error by number of probe examples, 0 through 10, at n_t = 0). No such analysis has been run. No redesign has been started.
+
+---
+
+# Claim 3: learning speed at first contact (2026-12-25, evaluation only)
+
+Rules: addendum 2 of `research/rsi_phase7_plan.md`, committed before the evaluation ran (`d314208`), applied unchanged by `experiments/rsi/p7_conf_report.py`.
+Raw output: `results/rsi/p7/conf/claim3_report.txt` and `.json`; evaluations `results/rsi/p7/conf/cross/`; references `results/rsi/p7/conf/refs.pt`. Exploratory dry run on the already-seen worlds: `results/rsi/p7/rep/claim3_report.txt`.
+No training was done. The nine existing trained networks and three untrained references were evaluated on a third independent world set (`cross-rep7b`, checked to differ from both earlier sets). 13 jobs, 0 failed.
+
+## C1. Why this test exists
+
+Claim 1 judges the first three examples of a task from an unseen family. The saved learning curves showed, after the fact, that Q7 with a same-world history is behind on the first examples and ahead from about the fourth. Claim 3 asks the unselected version of that question: over the **whole** 10-example learning curve of the first task of a never-seen family, does lifetime experience help?
+
+## C2. Verdict under the pre-registered rules
+
+**Claim 3 is NOT confirmed.** Seven of eight rules pass on all three seeds. One, T3, fails on all three.
+
+| Rule (curve error, first task of an unseen family) | Seed 0 | Seed 1 | Seed 2 | |
+|---|---|---|---|---|
+| T1 experience helps, classes (need ≥ 3 of 4) | 4 of 4 | 4 of 4 | 4 of 4 | pass |
+| T1 4-class Δ | −0.133 [−0.158, −0.110] | −0.141 [−0.167, −0.118] | −0.139 [−0.164, −0.118] | |
+| T2 gain minus AGOP's gain | +0.074 [+0.051, +0.096] | +0.082 [+0.059, +0.107] | +0.081 [+0.060, +0.102] | pass |
+| **T3 absolute error minus AGOP's, same history** | −0.013 [−0.039, +0.010] | −0.021 [−0.048, +0.005] | −0.010 [−0.040, +0.018] | **fail** |
+| T4 absolute error minus the plain bank with no history | −0.070 [−0.090, −0.051] | −0.073 [−0.093, −0.056] | −0.069 [−0.088, −0.051] | pass |
+| T5 trained minus untrained Q7 | −0.104 [−0.130, −0.081] | −0.107 [−0.137, −0.082] | −0.102 [−0.123, −0.081] | pass |
+| T6 Q7 minus Q7r (accumulation) | −0.100 [−0.119, −0.082] | −0.116 [−0.138, −0.093] | −0.111 [−0.129, −0.094] | pass |
+| T7 Q7 minus N7 (Q, not the objective) | −0.176 [−0.209, −0.148] | −0.164 [−0.197, −0.139] | −0.161 [−0.191, −0.134] | pass |
+| T8 world effect; share carried by Q | +0.224; 0.93 | +0.217; 0.93 | +0.217; 0.95 | pass |
+
+Claim 1 as originally registered (examples 1–3) fails again on these worlds: 2 of 4 classes on every seed, and g − g_c ≈ 0.
+
+## C3. What the curve looks like (seed 1; seeds 0 and 2 agree to within 0.02)
+
+| Probe examples seen | 1 | 2 | 3 | 4 | 6 | 8 | 10 | Mean 1–10 |
+|---|---|---|---|---|---|---|---|---|
+| Q7, no history | 0.858 | 0.770 | 0.716 | 0.682 | 0.579 | 0.518 | 0.459 | 0.626 |
+| **Q7, 48 same-world tasks** | 0.860 | 0.718 | 0.609 | 0.532 | 0.407 | 0.339 | 0.257 | **0.485** |
+| Q7, 48 different-world tasks | 0.931 | 0.841 | 0.780 | 0.717 | 0.654 | 0.616 | 0.570 | 0.701 |
+| N7 (no Q), no history | 0.733 | 0.656 | 0.636 | 0.612 | 0.530 | 0.480 | 0.399 | 0.558 |
+| N7 (no Q), 48 same-world tasks | 0.881 | 0.745 | 0.670 | 0.628 | 0.523 | 0.476 | 0.392 | 0.581 |
+| AGOP, 48 same-world tasks | 0.749 | 0.641 | 0.584 | 0.534 | 0.459 | 0.414 | 0.356 | 0.506 |
+| Oracle (true subspace given) | 0.688 | 0.575 | 0.488 | 0.419 | 0.331 | 0.280 | 0.222 | 0.394 |
+
+- Q7 with experience crosses below AGOP at the fourth example and ends at 0.26 against AGOP's 0.36: 72% of AGOP's error, and within 0.035 of the oracle that is given the true subspace.
+- It starts 0.11 behind AGOP on the first example. Over the ten examples the early deficit and the late advantage cancel, which is why T3 is a tie.
+- The deficit on the first example is not caused by experience: Q7 with no history is just as far behind (0.858). It is the cost, already noted, of a worse starting learner.
+
+## C4. What is now established, and what is not
+
+**Established on three seeds and two independent world sets, under rules fixed in advance:**
+- Lifetime experience, written into Q with no gradient step and no parameter change, makes the network learn the first task of a family it has never seen substantially faster than the same network without that experience (T1, all four classes, −0.13 to −0.14 on the curve).
+- That speed-up is learned (T5), requires accumulation (T6), is due to Q and not the objective (T7), is specific to the right world and carried by Q (T8), is larger than the conventional learner's speed-up from the same history (T2), and is enough to beat the best learner that has no history (T4).
+
+**Not established:**
+- **That the result is better than a conventional learner.** Given the same history, hand-coded AGOP is as good over the first ten examples (T3 fails) and better over the first three (Claim 1 fails). Q7 is only ahead late in the curve.
+- **The project goal, on the standards registered for it.** Claim 1 fails and Claim 3 fails. The statement that survives is narrower: the network's lifetime-written state improves *its own* learning of unseen-family problems. It does not make it a better learner of them than the conventional alternative.
+- **Recursive self-improvement.** Unchanged from R4: a hand-designed update form, one level, no compounding.
+
+## C5. The one identified obstacle (not acted on)
+
+Every failed rule in Phase 7 traces to the same place: Q7's error on the first one to three examples of a task. That deficit exists with no history at all (Q7 fresh is 0.11–0.13 worse than N7 fresh on example 1), so it is a property of the trained network's starting learner, not of what experience writes. Experience then helps from the first example onward relative to that start (T1 on examples 1–2 is at or slightly below zero), but cannot repay it within three examples.
+
+A design that removed this starting cost without losing the late gain would, on these numbers, pass Claim 1 and Claim 3. That is a redesign. It has not been started and needs approval.

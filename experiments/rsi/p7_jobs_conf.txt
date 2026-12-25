@@ -1,0 +1,14 @@
+# Phase 7 addendum 2: confirmatory evaluation (evaluation only) on a third independent world set. Run with RSI_CROSS_TAG=cross-rep7b.
+../p7/conf/refs.pt | p6_refs.py 300 {P2}/../p7/conf
+../p7/conf/cross/Q7_0.pt | p7_cross.py p7-Q7-0 {P2}/../p7/pilot/Q7_0/step_005000.pt {P2}/../p7/conf/cross/Q7_0.pt 300
+../p7/conf/cross/Q7r_0.pt | p7_cross.py p7-Q7r-0 {P2}/../p7/pilot/Q7r_0/step_005000.pt {P2}/../p7/conf/cross/Q7r_0.pt 300
+../p7/conf/cross/N7_0.pt | p7_cross.py p7-N7-0 {P2}/../p7/pilot/N7_0/step_005000.pt {P2}/../p7/conf/cross/N7_0.pt 300
+../p7/conf/cross/Q7init_0.pt | p7_cross.py p7-Q7-0 {P2}/../p7/init/Q7init.pt {P2}/../p7/conf/cross/Q7init_0.pt 300
+../p7/conf/cross/Q7_1.pt | p7_cross.py p7-Q7-1 {P2}/../p7/rep/Q7_1/step_005000.pt {P2}/../p7/conf/cross/Q7_1.pt 300
+../p7/conf/cross/Q7r_1.pt | p7_cross.py p7-Q7r-1 {P2}/../p7/rep/Q7r_1/step_005000.pt {P2}/../p7/conf/cross/Q7r_1.pt 300
+../p7/conf/cross/N7_1.pt | p7_cross.py p7-N7-1 {P2}/../p7/rep/N7_1/step_005000.pt {P2}/../p7/conf/cross/N7_1.pt 300
+../p7/conf/cross/Q7init_1.pt | p7_cross.py p7-Q7-1 {P2}/../p7/rep/init/Q7init_1.pt {P2}/../p7/conf/cross/Q7init_1.pt 300
+../p7/conf/cross/Q7_2.pt | p7_cross.py p7-Q7-2 {P2}/../p7/rep/Q7_2/step_005000.pt {P2}/../p7/conf/cross/Q7_2.pt 300
+../p7/conf/cross/Q7r_2.pt | p7_cross.py p7-Q7r-2 {P2}/../p7/rep/Q7r_2/step_005000.pt {P2}/../p7/conf/cross/Q7r_2.pt 300
+../p7/conf/cross/N7_2.pt | p7_cross.py p7-N7-2 {P2}/../p7/rep/N7_2/step_005000.pt {P2}/../p7/conf/cross/N7_2.pt 300
+../p7/conf/cross/Q7init_2.pt | p7_cross.py p7-Q7-2 {P2}/../p7/rep/init/Q7init_2.pt {P2}/../p7/conf/cross/Q7init_2.pt 300
