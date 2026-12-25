@@ -1,0 +1,13 @@
+quad announced {'normal/P0': 1.376, 'normal/same48': 1.351, 'normal/diff48': 1.588, 'entry/P0': 1.376, 'entry/same48': 1.339, 'entry/diff48': 1.492, 'off/P0': 1.376, 'off/same48': 1.337, 'off/diff48': 1.477}
+quad unannounced {'normal/P0': 1.376, 'normal/same48': 1.324, 'normal/diff48': 1.578, 'entry/P0': 1.376, 'entry/same48': 1.341, 'entry/diff48': 1.491, 'off/P0': 1.376, 'off/same48': 1.337, 'off/diff48': 1.477}
+PASS 1 normal condition reproduces the stored Phase 7 evaluation (30 result tensors) max diff 0.0e+00
+PASS 2 entry condition at n_t = 0 reproduces the stored Q-only diagnostic max diff 0.0e+00
+PASS 3 with no history the three conditions agree at n_t = 0 max diff 0.0e+00
+PASS 3b entry = normal with no history at n_t = 4, 12 (the bank is active after entry) max diff 0.0e+00
+PASS 4 flush-per-task harness with the reset switched off = standard pipeline max diff 0.0e+00
+PASS 5 off: bank entries equal their initial values at task start; Q written without the bank bank diff 0.0e+00, |Q - I| 0.856, Macc capture 0.988, N 48
+PASS 5b after a normal history the bank differs from its initial values max diff 26.565
+PASS 6 evaluation leaves every parameter unchanged 
+PASS 7 cross-rep8 worlds are reproducible and independent of the three earlier sets cross: mean overlap 0.537 (independent draws 0.538, same worlds 1.213), max 0.9975; cross-rep7: mean overlap 0.541 (independent draws 0.540, same worlds 1.207), max 0.9998; cross-rep7b: mean overlap 0.529 (independent draws 0.546, same worlds 1.237), max 0.9964
+(one class, N = 300, both announcement settings: 88 s)
+ALL PASS

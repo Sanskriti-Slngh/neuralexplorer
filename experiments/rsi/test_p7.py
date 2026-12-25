@@ -116,7 +116,8 @@ def test_8_replication_worlds_are_independent_and_paired():
         # and the average overlap matches independent draws (r_a * r_b / D)
         ov = (a["U"].mT @ b["U"]).square().sum((1, 2))
         rmin = torch.minimum(a["r"], b["r"]).float()
-        assert (ov < rmin - 0.05).all(), f"a replication world coincides with a pilot world: {(ov / rmin).max():.3f}"
+        # exact coincidence only: independent one-dimensional worlds exceed 0.95 overlap about 1% of the time by chance (see test_p8 test 7)
+        assert (ov < rmin - 1e-4).all(), f"a replication world coincides with a pilot world: {(ov / rmin).max():.3f}"
         exp = (a["r"].float() * b["r"].float() / W1.D).mean()
         assert abs(ov.mean() - exp) < 0.6, f"mean overlap {ov.mean():.3f} vs independent expectation {exp:.3f}"
         for k in ("xt", "yt", "xn", "yn", "xq", "yq", "xp"):
