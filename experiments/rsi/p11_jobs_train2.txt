@@ -11,9 +11,9 @@
 ../p11/train/Count-stat_0/done.json | p11_train.py p11-count-0 0 5000 0.003 480 stat {P2}/../p11/train/Count-stat_0
 ../p11/train/Count-stat_1/done.json | p11_train.py p11-count-1 1 5000 0.003 480 stat {P2}/../p11/train/Count-stat_1
 ../p11/train/Count-stat_2/done.json | p11_train.py p11-count-2 2 5000 0.003 480 stat {P2}/../p11/train/Count-stat_2
-../p11/train/T-eps-weak_0/done.json | p11_train.py p11-eps=7.38905609893065-0 0 5000 0.003 480 stat {P2}/../p11/train/T-eps-weak_0
-../p11/train/T-eps-weak_1/done.json | p11_train.py p11-eps=7.38905609893065-1 1 5000 0.003 480 stat {P2}/../p11/train/T-eps-weak_1
-../p11/train/T-eps-weak_2/done.json | p11_train.py p11-eps=7.38905609893065-2 2 5000 0.003 480 stat {P2}/../p11/train/T-eps-weak_2
-../p11/train/T-eps-strong_0/done.json | p11_train.py p11-eps=0.03-0 0 5000 0.003 480 stat {P2}/../p11/train/T-eps-strong_0
-../p11/train/T-eps-strong_1/done.json | p11_train.py p11-eps=0.03-1 1 5000 0.003 480 stat {P2}/../p11/train/T-eps-strong_1
-../p11/train/T-eps-strong_2/done.json | p11_train.py p11-eps=0.03-2 2 5000 0.003 480 stat {P2}/../p11/train/T-eps-strong_2
+# CUT 2026-12-26 (pre-registered budget rule, section 9: priority 6 cut first; projection ~106 > 100 CPU-h): ../p11/train/T-eps-weak_0/done.json | p11_train.py p11-eps=7.38905609893065-0 0 5000 0.003 480 stat {P2}/../p11/train/T-eps-weak_0
+# CUT 2026-12-26 (pre-registered budget rule, section 9: priority 6 cut first; projection ~106 > 100 CPU-h): ../p11/train/T-eps-weak_1/done.json | p11_train.py p11-eps=7.38905609893065-1 1 5000 0.003 480 stat {P2}/../p11/train/T-eps-weak_1
+# CUT 2026-12-26 (pre-registered budget rule, section 9: priority 6 cut first; projection ~106 > 100 CPU-h): ../p11/train/T-eps-weak_2/done.json | p11_train.py p11-eps=7.38905609893065-2 2 5000 0.003 480 stat {P2}/../p11/train/T-eps-weak_2
+# CUT 2026-12-26 (pre-registered budget rule, section 9: priority 6 cut first; projection ~106 > 100 CPU-h): ../p11/train/T-eps-strong_0/done.json | p11_train.py p11-eps=0.03-0 0 5000 0.003 480 stat {P2}/../p11/train/T-eps-strong_0
+# CUT 2026-12-26 (pre-registered budget rule, section 9: priority 6 cut first; projection ~106 > 100 CPU-h): ../p11/train/T-eps-strong_1/done.json | p11_train.py p11-eps=0.03-1 1 5000 0.003 480 stat {P2}/../p11/train/T-eps-strong_1
+# CUT 2026-12-26 (pre-registered budget rule, section 9: priority 6 cut first; projection ~106 > 100 CPU-h): ../p11/train/T-eps-strong_2/done.json | p11_train.py p11-eps=0.03-2 2 5000 0.003 480 stat {P2}/../p11/train/T-eps-strong_2

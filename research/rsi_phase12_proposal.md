@@ -211,15 +211,14 @@ recurrence model, and transfers to unseen recurrence structures.
 
 - **Used:**
   - headroom study: about 9.3 CPU-h (cap 10);
-  - Phase 11: about 38 CPU-h, projected about 83 when the authorised stationary trainings finish.
-  - Combined projection: about 92 of the authorised 100.
-- **Stage 0:** about 5 CPU-h (0-A 1.5, 0-B 1, 0-C 1.5, 0-D 1.2). It would exceed the 100 CPU-h cap by about 2 unless Phase 11's
-  priority-6 trainings are cut, or you extend the budget.
+  - Phase 11: the stationary trainings measured 3.5 CPU-h each, so the pre-registered budget rule was applied at 04:00 and the six
+    priority-6 trainings were cut (research/rsi_phase11_log.md). Phase 11 is now projected at about 74-77 CPU-h.
+  - Combined projection: about 84-87 of the authorised 100.
+- **Stage 0:** about 5 CPU-h (0-A 1.5, 0-B 1, 0-C 1.5, 0-D 1.2). It fits within the 100 CPU-h total.
 - **Stage 1:** about 22 CPU-h, needing a new budget.
 - All on the laptop CPU, at most 3 concurrent trainings.
 
 ## 8. Decisions needed from you
 1. Approve Stage 0, items A-D. Say whether 0-A's evaluation-only geometry memory counts as an architectural change.
-2. Budget: approve about 5 CPU-h for Stage 0 beyond the current projection, or cut Phase 11's priority-6 trainings to stay within 100.
-3. Stage 1 (learned retrieval) is conditional on Stage 0-A recovering ≥ 0.01 on the returning environments, and needs separate
-   approval.
+2. Stage 1 (learned retrieval) is conditional on Stage 0-A recovering ≥ 0.01 on the returning environments, and needs separate
+   approval and budget.
