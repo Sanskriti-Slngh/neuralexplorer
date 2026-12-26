@@ -479,11 +479,12 @@ def expected():
         for line in open(fb):
             for job in line.strip().strip("()&").split(";"):
                 w = job.split()
-                if len(w) < 6 or w[1] != "run":
+                if "run" not in w:
                     continue
-                sd, envs, ctls = int(w[2]), w[4], w[5].split(",")
+                i = w.index("run")                       # ... <script> run SEED SPLIT ENVS|x CTL,CTL
+                script, sd, envs, ctls = w[i - 1], int(w[i + 1]), w[i + 3], w[i + 4].split(",")
                 for c in ctls:
-                    if w[0].endswith("p12_head.py"):
+                    if script.endswith("p12_head.py"):
                         add("b: original plan", sd, c, H.fname("b", sd, c))
                     else:
                         add("b: addendum 2", sd, f"{c} [{envs}]", H2.fname("b", sd, c, H2.env_list(envs)))
