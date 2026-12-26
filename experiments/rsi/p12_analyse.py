@@ -235,6 +235,8 @@ def estimate():
     say("PHASE 12 HEADROOM STUDY: split b (estimation; exploratory). Metric: native e(1-10); differences vs the network's own"
         " (learned count-based) eta; 95% cluster-bootstrap intervals over schedules within (environment, class).")
     say("Scale: |d| >= 0.02 meaningful, 0.01-0.02 marginal, < 0.01 negligible (Phase 11's practical margin).")
+    say("Output coverage (every expected configuration and seed):")
+    verify()
     sel = json.load(open(f"{HD}/selected.json"))
     info = torch.load(f"{HD}/b/info.pt", weights_only=False)
     sched = {(e, c): info[f"sched/{e}/{c}"] for e in H.ENVS12 for c in CLS}
@@ -299,8 +301,8 @@ def estimate():
 import p12_head2 as H2
 
 
-def load2(split, seed, ctl):
-    f = H2.fname(split, seed, ctl)
+def load2(split, seed, ctl, envs):
+    f = H2.fname(split, seed, ctl, envs)
     return torch.load(f, weights_only=False) if os.path.exists(f) else None
 
 
@@ -320,9 +322,10 @@ def select2():
         best = {}
         for mode in ("a", "i"):
             sc = []
-            for f in glob.glob(f"{H2.R2}/a/s{seed}/precall_*_{mode}.pt"):
+            for f in glob.glob(f"{H2.R2}/a/s{seed}/precall_*@returning.pt"):
                 r = torch.load(f, weights_only=False)
-                sc.append((pooled(r, H2.RETURNING), r["meta"]["ctl"]))
+                if r["meta"]["ctl"].endswith(":" + mode):
+                    sc.append((pooled(r, H2.RETURNING), r["meta"]["ctl"]))
             if sc:
                 best[mode] = min(sc)[1]
         out["recall"][str(seed)] = best
@@ -355,8 +358,10 @@ def plan_b():
         ctl = list(dict.fromkeys(ctl))
         jobs.append(f"$PY p12_head.py run {seed} b x {','.join(ctl)}")
         rc = s2["recall"][str(seed)]
-        F = rc["a"].split(":")[1] if "a" in rc else "0.2"
-        rec = [f"precall:{F}:0.6:{cr}:{m}" for cr in (0, 0.05, 0.1, 0.2, 0.3, 1) for m in ("a", "i")]
+        # review: each retrieval mode's own selected configuration, plus matched comparisons (both modes at every selected F, full CR curve)
+        Fs = sorted({rc[m].split(":")[1] for m in ("a", "i") if m in rc}) or ["0.2"]
+        rec = [f"precall:{F}:0.6:{cr:g}:{m}" for F in Fs for cr in (0, 0.05, 0.1, 0.2, 0.3, 1) for m in ("a", "i")]
+        rec += [rc[m] for m in ("a", "i") if m in rc and rc[m] not in rec]
         rec += [f"lrecall2:{m}:{cr}" for m in ("i", "a") for cr in ("0", "0.1", "net")]
         jobs.append(f"$PY p12_head2.py run {seed} b returning {','.join(rec)}")
         for env, o in s2["opiece"].items():
@@ -376,6 +381,8 @@ def estimate2():
     lines = []
     say("PHASE 12 HEADROOM STUDY, ADDENDUM 2 (code review; exploratory): split b. Differences vs the network's own eta; 95% cluster"
         " bootstrap over schedules. Original results: head_report_b.txt (unchanged).")
+    say("Output coverage (every expected configuration and seed):")
+    verify()
     s2 = json.load(open(f"{HD}/selected2.json"))
     sel = json.load(open(f"{HD}/selected.json"))
     info = torch.load(f"{HD}/b/info.pt", weights_only=False)
@@ -392,7 +399,7 @@ def estimate2():
         say(f"  {env:10s} {o['ctl']:40s} split-a score by sweep {tr} ({o['n_eval']} points evaluated)")
     for seed in (0, 1, 2):
         L = load("b", seed, "learned")
-        parts = {e: load2("b", seed, s2["opiece"][e]["ctl"]) for e in s2["opiece"]}
+        parts = {e: load2("b", seed, s2["opiece"][e]["ctl"], (e,)) for e in s2["opiece"]}
         if L is None or any(v is None for v in parts.values()):
             continue
         comb = {k: parts[k.split("/")[1]][k] for e in parts for k in parts[e] if k.startswith("e/")}
@@ -418,7 +425,7 @@ def estimate2():
         ref = [("oreset (no memory)", load("b", seed, sel[str(seed)]["best"]["oreset"])),
                ("orecall original (C=" + sel[str(seed)]["best"]["orecall"].split(":")[2] + ")", load("b", seed, sel[str(seed)]["best"]["orecall"])),
                ("lrecall original", load("b", seed, "lrecall"))]
-        for f in sorted(glob.glob(f"{H2.R2}/b/s{seed}/*.pt")):
+        for f in sorted(glob.glob(f"{H2.R2}/b/s{seed}/*@returning.pt")):
             r = torch.load(f, weights_only=False)
             c = r["meta"]["ctl"]
             if c.startswith(("precall", "lrecall2")):
@@ -438,5 +445,71 @@ def estimate2():
     open(f"{H.R12}/head_report_b2.txt", "w").write("\n".join(lines) + "\n")
 
 
+
+RC_A = [f"precall:{F}:0.6:{CR}:{M}" for F in (0.2, 0.3) for CR in (0, 0.05, 0.1, 0.2, 0.3, 1) for M in ("a", "i")] + \
+       [f"lrecall2:{M}:{CR}" for M in ("i", "a") for CR in ("0", "0.1", "net")]
+
+
+def expected():
+    """Every output the study should produce: stage -> seed -> list of (label, path)."""
+    E = {}
+    add = lambda st, sd, lab, path: E.setdefault(st, {}).setdefault(str(sd), []).append((lab, path))
+    for split in ("a", "b"):
+        add("info+conv", "-", f"info {split}", f"{HD}/{split}/info.pt")
+        for r in ("R-evid", "R-forget", "R-sched", "R-adapt"):
+            add("info+conv", "-", f"{r} {split}", H.fname(split, "-", r))
+    for sd in (0, 1, 2):
+        for g in ("learned", "base", "oracle"):
+            for c in H.GROUPS[g]:
+                add("a: learned/base/oracle", sd, c, H.fname("a", sd, c))
+    for c in H.GROUPS["causal"]:
+        add("a: causal (seed 0, full grid)", 0, c, H.fname("a", 0, c))
+    if os.path.exists(f"{HD}/causal_candidates.json"):
+        for sd in (1, 2):
+            for cs in json.load(open(f"{HD}/causal_candidates.json")).values():
+                for c in cs:
+                    add("a: causal candidates (seeds 1-2)", sd, c, H.fname("a", sd, c))
+    for sd in (0, 1, 2):
+        for c in RC_A:
+            add("a: recall grid (addendum 2)", sd, c, H2.fname("a", sd, c, H2.RETURNING))
+    for e in CHG:
+        add("a: piecewise-oracle descent (seed 0)", 0, e, f"{H2.R2}/cd/s0_{e}.json")
+    fb = os.path.join(os.path.dirname(os.path.abspath(__file__)), "p12_head_b.sh")
+    if os.path.exists(fb):
+        for line in open(fb):
+            for job in line.strip().strip("()&").split(";"):
+                w = job.split()
+                if len(w) < 6 or w[1] != "run":
+                    continue
+                sd, envs, ctls = int(w[2]), w[4], w[5].split(",")
+                for c in ctls:
+                    if w[0].endswith("p12_head.py"):
+                        add("b: original plan", sd, c, H.fname("b", sd, c))
+                    else:
+                        add("b: addendum 2", sd, f"{c} [{envs}]", H2.fname("b", sd, c, H2.env_list(envs)))
+    return E
+
+
+def verify(stages=None, show=True):
+    """Report expected vs present outputs per stage and seed, naming every missing configuration. Returns the number missing."""
+    E = expected()
+    miss_total = 0
+    for st, by in E.items():
+        if stages and not any(st.startswith(x) for x in stages):
+            continue
+        cnt = []
+        for sd, items in sorted(by.items()):
+            miss = [lab for lab, pth in items if not os.path.exists(pth)]
+            miss_total += len(miss)
+            cnt.append(f"seed {sd}: {len(items) - len(miss)}/{len(items)}")
+            if miss and show:
+                say(f"    MISSING [{st}] seed {sd}: " + ", ".join(miss[:40]) + (f" ... (+{len(miss) - 40})" if len(miss) > 40 else ""))
+        if show:
+            say(f"  coverage [{st}] " + "; ".join(cnt))
+    if show:
+        say(f"  => {'ALL EXPECTED OUTPUTS PRESENT' if miss_total == 0 else f'{miss_total} EXPECTED OUTPUTS MISSING'}")
+    return miss_total
+
 if __name__ == "__main__":
-    {"select": select, "estimate": estimate, "select2": select2, "plan_b": plan_b, "estimate2": estimate2}[sys.argv[1]]()
+    {"select": select, "estimate": estimate, "select2": select2, "plan_b": plan_b, "estimate2": estimate2,
+     "verify": lambda: verify()}[sys.argv[1]]()

@@ -38,4 +38,7 @@ check("some probes fall at a return instant", bool(retp.any()), f"{int(retp.sum(
 Mn, _ = H.traj(m2, t, "precall:0.2:1:0:a")
 check("after-first-task retrieval leaves the return-instant probe geometry unretrieved (differs from immediate there)",
       not torch.equal(Mn[retp], Mi[retp]))
+c = "opiece:1:0.6:0.35:0.2:0.2:0.2"
+check("file names distinguish environments for an identical schedule (review)",
+      H2.fname("b", 0, c, ("abrupt",)) != H2.fname("b", 0, c, ("svs",)) and H2.fname("a", 0, "lrecall2:i:0", H2.RETURNING).endswith("@returning.pt"))
 print("ALL PASS" if ok else "SOME FAILED")

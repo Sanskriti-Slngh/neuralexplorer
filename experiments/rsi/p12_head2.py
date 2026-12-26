@@ -92,8 +92,14 @@ def load_net(seed):
     return m
 
 
-def fname(split, seed, ctl):
-    return f"{R2}/{split}/s{seed}/{ctl.replace(':', '_')}.pt"
+def envtag(envs):
+    envs = tuple(envs)
+    return {RETURNING: "returning", CHG: "changing", tuple(H.ENVS12): "all"}.get(envs, "+".join(envs))
+
+
+def fname(split, seed, ctl, envs):
+    """The environment set is part of the name (review): two environments whose selected schedules coincide get separate files."""
+    return f"{R2}/{split}/s{seed}/{ctl.replace(':', '_')}@{envtag(envs)}.pt"
 
 
 def evaluate(m, ctl, split, envs):
@@ -119,7 +125,7 @@ def env_list(x):
 def run(seed, split, envs, ctls):
     m = load_net(seed)
     for ctl in ctls:
-        out = fname(split, seed, ctl)
+        out = fname(split, seed, ctl, envs)
         if os.path.exists(out):
             continue
         t0 = time.process_time()
