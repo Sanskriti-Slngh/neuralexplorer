@@ -1,0 +1,56 @@
+{
+ "P1": [
+  "equivalent",
+  "equivalent",
+  "equivalent"
+ ],
+ "P2": [
+  "equivalent",
+  "equivalent",
+  "equivalent"
+ ],
+ "primary_success": false,
+ "exercised": {
+  "Q7-drift/0": {
+   "realised": 0.00836491584777832,
+   "checkpoint": 0.43578729033470154,
+   "exercised": false
+  },
+  "Q7-drift/1": {
+   "realised": 0.0001741945743560791,
+   "checkpoint": -0.012589514255523682,
+   "exercised": false
+  },
+  "Q7-drift/2": {
+   "realised": 0.001697629690170288,
+   "checkpoint": 0.10015261173248291,
+   "exercised": false
+  },
+  "Q7/0": {
+   "realised": 0.001210331916809082,
+   "checkpoint": 0.12461628019809723,
+   "exercised": false
+  },
+  "Q7/1": {
+   "realised": 0.00042332708835601807,
+   "checkpoint": 0.03089025616645813,
+   "exercised": false
+  },
+  "Q7/2": {
+   "realised": 0.00020185858011245728,
+   "checkpoint": 0.01678350195288658,
+   "exercised": false
+  }
+ },
+ "flags_drift": [
+  "[stationary] Q7-drift - Q7 (stationary-trained)",
+  "[gradual] Q7-drift - Rate-drift",
+  "[gradual] Q7-drift - Q7 (stationary-trained)",
+  "[abrupt] Q7-drift - Rate-drift",
+  "[abrupt] Q7-drift - Q7 (stationary-trained)",
+  "intact - rate transplant (learned eta schedule)",
+  "intact - eps = e^2",
+  "[k >= 16] Q7-drift - Rate-drift"
+ ],
+ "D8": false
+}
