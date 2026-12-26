@@ -97,3 +97,10 @@ test_p12.py and test_p12b.py (all pass).
    first returning task).
 Compute: the 8 CPU-h cap is raised to 10 CPU-h for the headroom study, inside the 100 CPU-h total authorised for Phase 11 work.
 Phase 11 is projected at about 83 CPU-h (used so far: about 38), the headroom study at about 9.6.
+
+## Addendum 3 (2026-12-26 01:55): second code review, before any addendum-2 output or split-b run
+(1) Addendum-2 output names now include the environment set (`<controller>@<envs>.pt`), so two environments whose tuned piecewise
+schedules coincide get separate files. No file had been written under the old names. (2) Split b evaluates the configuration selected
+on split a for EACH retrieval mode with its own F, plus matched comparisons: both modes at every selected F across the full CR curve.
+(3) `p12_analyse.py verify` lists every expected output per stage and seed, and names each missing configuration. Its coverage table
+heads every report. No result is reported as complete unless coverage is full; any gap is stated explicitly.
