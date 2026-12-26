@@ -63,3 +63,37 @@ under the identity minus under the current geometry (R-evid's statistic); it joi
 change-probability controller `nassar:H:KAP:F` (Nassar et al. 2010; BOCPD-style expected run length), 12 random configurations from
 H in {1/30, 1/15, 1/8, 1/4}, KAP in {0.3, 1, 3}, F in {0.05, 0.1, 0.2, 0.3}. The 'learned' runs of split a were regenerated to
 record `evid` (identical otherwise). Causal configurations: 167. Estimated added cost about 0.6 CPU-h; the 8 CPU-h cap stands.
+
+## Addendum 2 (2026-12-26 01:50): code-review changes, written before any split-a selection, any split-b run, or any result of the analyses below
+All original controllers, code (p12_head.py) and results (results/rsi/p12/head/) are kept unchanged. The analyses below are additional
+and exploratory. Their code is in p12_head2.py and p12_analyse.py, their outputs in results/rsi/p12/head2/, and their checks in
+test_p12.py and test_p12b.py (all pass).
+1. **The dynamic oracle is not an upper bound.** oreset / orecall are a restricted privileged family; failure of that family does not
+   bound achievable regulation. Richer family: opiece, a piecewise oracle schedule over k (bins 0, 1, 2-3, 4-7, 8-15, >= 16), tuned
+   per environment by coordinate descent on split a (seed 0; values {0, .05, .1, .2, .35, .6, 1}; up to 2 sweeps, every evaluated
+   point kept). The tuned schedules are then evaluated on split b for all seeds. Remaining uncertainty will be reported: the search
+   is local, k-only and environment-specific; a fully dynamic oracle (per-task, per-stream) could do better.
+2. **Recall that preserves retrieved memory.** In orecall with C = 1, the retrieved geometry is fully overwritten. New: precall:F:CN:CR:MODE.
+   - CR in {0, .05, .1, .2, .3, 1}.
+   - The schedule continues from the total time ever spent in the world.
+   - MODE i retrieves immediately, at the instant of return. MODE a retrieves after observing the first returning task.
+   - lrecall2 applies the same retrieval on top of the network's own eta.
+   - These are run on the three environments with returns (recurring, svs-rec, rec3); without returns they equal oreset / learned
+     (checked).
+3. **Deviation from the plan, documented.** The plan says per-seed selection. The first analysis script selected causal controllers
+   on seed 0 only (to save compute) and applied them to all seeds. Both numbers will be reported, labelled:
+   - *cross-seed transfer*: seed-0 selection applied to seeds 1-2;
+   - *independently tuned*: per-seed selection on split a among a reduced candidate set. The candidate set is the top 3
+     configurations of each of the 5 best causal families on seed 0, re-run on seeds 1-2. Its limit (candidates come from seed 0)
+     will be stated.
+4. **AUC ties.** AUC now uses average ranks (Mann-Whitney). A unit test checks that identical positive and negative scores give
+   exactly 0.5. Where the first version (ordinal ranks) differs by > 0.005, both are shown. Continuous signals have no ties; the
+   integer task count has many.
+5. **Detection latency.** A detection is credited to a change only before the next change starts (unit-tested), so in rapidly
+   switching environments a detection of a later change is never credited to an earlier one. The lag-1 AUC now uses only changes
+   not followed by another change at the next task.
+6. **Separate reporting** of (a) change detection (AUC, latency), (b) recovery speed after a change to a NEW world (error by k, new
+   worlds only), and (c) retrieval of previously encountered worlds (returning probes; recall vs no recall, immediate vs after the
+   first returning task).
+Compute: the 8 CPU-h cap is raised to 10 CPU-h for the headroom study, inside the 100 CPU-h total authorised for Phase 11 work.
+Phase 11 is projected at about 83 CPU-h (used so far: about 38), the headroom study at about 9.6.

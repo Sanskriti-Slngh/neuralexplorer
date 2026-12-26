@@ -117,7 +117,18 @@ def select():
 
 
 def auc(pos, neg):
-    """P(pos > neg) + 0.5 P(tie), by ranks."""
+    """P(pos > neg) + 0.5 P(pos = neg) (Mann-Whitney), with AVERAGE ranks for ties (review point 4)."""
+    if len(pos) == 0 or len(neg) == 0:
+        return float("nan")
+    x = torch.cat([pos, neg]).double()
+    _, inv, counts = torch.unique(x, return_inverse=True, return_counts=True)
+    cum = counts.cumsum(0).double()
+    rk = (cum - (counts.double() - 1) / 2)[inv]                  # average rank of each tie group (1-based)
+    return ((rk[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))).item()
+
+
+def auc_ordinal(pos, neg):
+    """The first version (ordinal ranks: ties broken by sort order); kept only to show which numbers the correction changes."""
     if len(pos) == 0 or len(neg) == 0:
         return float("nan")
     x = torch.cat([pos, neg])
@@ -125,6 +136,32 @@ def auc(pos, neg):
     order = x.argsort()
     rk[order] = torch.arange(1, len(x) + 1, dtype=torch.float)
     return ((rk[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))).item()
+
+
+def next_change(ch):
+    """[n, T] bool -> index of the next change strictly after t (T if none)."""
+    n, T = ch.shape
+    out = torch.full((n, T), T, dtype=torch.long)
+    nxt = torch.full((n,), T, dtype=torch.long)
+    for t in range(T - 1, -1, -1):
+        out[:, t] = nxt
+        nxt = torch.where(ch[:, t], torch.full_like(nxt, t), nxt)
+    return out
+
+
+def detected(det, ch, w):
+    """Share of changes (ch [n, T]) with a detection (det [n, T]) at t = j .. j + w, counting only detections BEFORE the next change,
+    so a detection of a later change is never credited to an earlier one (review point 5). Changes at t = 0 are ignored."""
+    n, T = ch.shape
+    nx = next_change(ch)
+    hit = torch.zeros(n, T, dtype=torch.bool)
+    for d in range(w + 1):
+        ok = torch.zeros(n, T, dtype=torch.bool)
+        ok[:, :T - d] = det[:, d:] & (torch.arange(T - d)[None] + d < nx[:, :T - d])
+        hit |= ok
+    m = ch.clone()
+    m[:, 0] = False
+    return hit[m].float().mean().item()
 
 
 def signals():
@@ -153,21 +190,19 @@ def signals():
                 m = torch.ones_like(ch)
                 m[:, 0] = False
                 a_all = auc(v[ch & m], v[~ch & m])
+                a_ord = auc_ordinal(v[ch & m], v[~ch & m])
+                tie = f" (first-version ordinal-rank AUC {a_ord:.2f})" if abs(a_ord - a_all) > 0.005 else ""
                 strata = [(1, 9), (9, 25), (25, 49), (49, 72)]
                 a_st = [auc(v[:, a:b][ch[:, a:b]], v[:, a:b][~ch[:, a:b]]) for a, b in strata]
                 a_st = torch.tensor([x for x in a_st if x == x]).mean().item()
-                lag = auc(v[:, 1:][ch[:, :-1] & m[:, :-1]], v[:, 1:][~ch[:, :-1] & ~ch[:, 1:] & m[:, :-1]])
+                lagpos = ch[:, :-1] & ~ch[:, 1:] & m[:, :-1]           # change at j and none at j + 1 (review point 5)
+                lag = auc(v[:, 1:][lagpos], v[:, 1:][~ch[:, :-1] & ~ch[:, 1:] & m[:, :-1]])
                 if s == "count":
-                    row.append(f"{s} {a_all:.2f}/{a_st:.2f}")
+                    row.append(f"{s} {a_all:.2f}/{a_st:.2f}{tie}")
                     continue
-                det = v > thr[None, :, i]
-                lat = []
-                for w in (0, 1, 3):
-                    hit = torch.zeros_like(ch)
-                    for d in range(w + 1):
-                        hit[:, :H.P11 - d] |= det[:, d:]
-                    lat.append(hit[ch & m].float().mean().item())
-                row.append(f"{s} {a_all:.2f}/{a_st:.2f} lag {lag:.2f} det {lat[0]:.2f}/{lat[1]:.2f}/{lat[2]:.2f}")
+                det = v > thr[None, :, cols.index(H.SIGCOL[s])]
+                lat = [detected(det, ch, w) for w in (0, 1, 3)]
+                row.append(f"{s} {a_all:.2f}/{a_st:.2f}{tie} lag {lag:.2f} det {lat[0]:.2f}/{lat[1]:.2f}/{lat[2]:.2f}")
             say(f"    {env:10s} " + " | ".join(row))
 
 

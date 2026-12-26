@@ -65,4 +65,20 @@ zs = {sg: (torch.zeros(80), torch.ones(80)) for sg in H.ALLSIGS}
 _, r3 = H.traj(m, t, "nassar:0.125:1.0:0.1", zs)
 _, r4 = H.traj(m, t2, "nassar:0.125:1.0:0.1", zs)
 check("nassar runs, eta in (0, 1], causal", bool(((r3[..., 0] > 0) & (r3[..., 0] <= 1)).all()) and torch.equal(r3[:, :40], r4[:, :40]))
+# 6: analysis helpers (review points 4-5)
+import p12_analyse as A
+same = torch.full((7,), 0.3)
+check("AUC = 0.5 exactly when positive and negative scores are identical", A.auc(same[:3], same) == 0.5, f"{A.auc(same[:3], same)}")
+check("AUC = 1 for perfect separation, 0 for reversed", A.auc(torch.tensor([2., 3.]), torch.tensor([0., 1.])) == 1.0
+      and A.auc(torch.tensor([0., 1.]), torch.tensor([2., 3.])) == 0.0)
+check("AUC with partial ties = 0.875", abs(A.auc(torch.tensor([1., 2.]), torch.tensor([1., 0.])) - 0.875) < 1e-12)
+ch = torch.zeros(1, 20, dtype=torch.bool); ch[0, 10] = ch[0, 11] = True
+det = torch.zeros(1, 20, dtype=torch.bool); det[0, 11] = True
+check("latency: a detection at 11 is not credited to the change at 10 when another change starts at 11",
+      A.detected(det, ch, 3) == 0.5 and A.detected(det, ch, 0) == 0.5)
+det2 = torch.zeros(1, 20, dtype=torch.bool); det2[0, 10] = True
+check("latency: a detection at 10 credits only the change at 10", A.detected(det2, ch, 3) == 0.5)
+ch3 = torch.zeros(1, 20, dtype=torch.bool); ch3[0, 5] = True
+det3 = torch.zeros(1, 20, dtype=torch.bool); det3[0, 7] = True
+check("latency: windows 0/1/3 for a detection 2 tasks after an isolated change", [A.detected(det3, ch3, w) for w in (0, 1, 3)] == [0.0, 0.0, 1.0])
 print("ALL PASS" if ok else "SOME FAILED")
