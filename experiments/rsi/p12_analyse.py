@@ -110,6 +110,11 @@ def select():
             envbest[e] = min(cands)[1]
         say("  environment-level oracle (best constant/floor per environment): " + ", ".join(f"{e} {envbest[e]}" for e in H.ENVS12))
         sel[str(seed)] = dict(best=best, envbest=envbest)
+        if seed == 0:                                    # addendum 2 point 3: candidates for independent per-seed tuning
+            cf = sorted([f for f in fams if f.split(":")[0] in ("soft", "boost", "reset", "nassar")], key=lambda f: min(fams[f])[0])[:5]
+            cands = {f: [c for _, c in sorted(fams[f])[:3]] for f in cf}
+            json.dump(cands, open(f"{HD}/causal_candidates.json", "w"), indent=1)
+            say("  causal candidate set for per-seed tuning (top 3 of the 5 best families on seed 0): " + json.dumps(cands))
     os.makedirs(HD, exist_ok=True)
     json.dump(sel, open(f"{HD}/selected.json", "w"), indent=1)
     signals()
@@ -243,9 +248,14 @@ def estimate():
         say(f"\n== seed {seed}")
         rows = [("const (best on a)", sel[s]["best"].get("const")), ("floor (best on a)", sel[s]["best"].get("floor"))]
         rows += [(f"oracle {f}", sel[s]["best"].get(f)) for f in ("oreset", "orecall", "lrecall")]
-        sel0 = sel["0"]["best"]                                          # causal families were tuned on seed 0
-        rows += [(f"causal {f}", sel0.get(f)) for f in sorted(sel0) if f.split(":")[0] in ("soft", "boost", "reset", "nassar")]
+        sel0 = sel["0"]["best"]                                          # causal families were tuned on seed 0 (documented deviation)
+        lab = "tuned on this seed" if seed == 0 else "cross-seed transfer from seed 0"
+        rows += [(f"causal {f} [{lab}]", sel0.get(f)) for f in sorted(sel0) if f.split(":")[0] in ("soft", "boost", "reset", "nassar")]
+        if seed != 0 and os.path.exists(f"{HD}/selected2.json"):
+            own = json.load(open(f"{HD}/selected2.json"))["causal"].get(s, {})
+            rows += [(f"causal {f} [independently tuned]", c) for f, c in sorted(own.items())]
         entries = [(n, c, load("b", seed, c) if c else None) for n, c in rows]
+        entries = [e for e in entries if e[2] is not None or "causal" not in e[0]]    # causal families not run on b for this seed are omitted
         eb = sel[s]["envbest"]
         envres = {e: load("b", seed, eb[e]) for e in H.ENVS12}
         if all(v is not None for v in envres.values()):
@@ -270,7 +280,8 @@ def estimate():
                 continue
             say(f"    {name:28s} " + " ".join(f"{e} {pooled(r, (e,)) - pooled(L, (e,)):+.3f}" for e in H.ENVS12))
         say("    learned (absolute)           " + " ".join(f"{e} {pooled(L, (e,)):.3f}" for e in H.ENVS12))
-        say("  recovery (item 6; mean e(1-10) by k = tasks of the current world already written; change-point environments):")
+        say("  recovery speed after a change to a NEW world, and error on RETURN to a world seen before (item 6; mean e(1-10) by"
+            " k = tasks of the current world already written in this visit; change-point environments). Detection is reported on split a.")
         for name, c, r in [("learned", "", L)] + entries:
             if r is None:
                 continue
@@ -284,5 +295,148 @@ def estimate():
     open(f"{H.R12}/head_report_b.txt", "w").write("\n".join(lines) + "\n")
 
 
+# ------------------------------------------------------------------------------------------------ addendum 2 (code review)
+import p12_head2 as H2
+
+
+def load2(split, seed, ctl):
+    f = H2.fname(split, seed, ctl)
+    return torch.load(f, weights_only=False) if os.path.exists(f) else None
+
+
+def select2():
+    """Per-seed causal selection among the candidates (seeds 1-2), recall selection per seed and mode, piecewise-oracle schedules."""
+    cands = json.load(open(f"{HD}/causal_candidates.json"))
+    out = {"causal": {}, "recall": {}, "opiece": {}}
+    for seed in (1, 2):
+        L = load("a", seed, "learned")
+        own = {}
+        for f, cs in cands.items():
+            sc = [(pooled(load("a", seed, c), CHG), c) for c in cs if load("a", seed, c) is not None]
+            if sc:
+                own[f] = min(sc)[1]
+        out["causal"][str(seed)] = own
+    for seed in (0, 1, 2):
+        best = {}
+        for mode in ("a", "i"):
+            sc = []
+            for f in glob.glob(f"{H2.R2}/a/s{seed}/precall_*_{mode}.pt"):
+                r = torch.load(f, weights_only=False)
+                sc.append((pooled(r, H2.RETURNING), r["meta"]["ctl"]))
+            if sc:
+                best[mode] = min(sc)[1]
+        out["recall"][str(seed)] = best
+    for f in glob.glob(f"{H2.R2}/cd/s0_*.json"):
+        j = json.load(open(f))
+        out["opiece"][j["env"]] = dict(ctl="opiece:" + ":".join(f"{x:g}" for x in j["c"]), best_a=j["best"], trace=j["trace"],
+                                       n_eval=len(j["evaluated"]))
+    json.dump(out, open(f"{HD}/selected2.json", "w"), indent=1)
+    print(json.dumps(out, indent=1)[:3000])
+
+
+def plan_b():
+    """Write p12_head_b.sh: every split-b run (original plan + addendum 2), sized to the compute cap."""
+    sel = json.load(open(f"{HD}/selected.json"))
+    s2 = json.load(open(f"{HD}/selected2.json"))
+    cands = json.load(open(f"{HD}/causal_candidates.json"))
+    lines_ = ["#!/bin/sh", "# Phase 12 headroom study, split b (estimation). Generated by p12_analyse.py plan_b.", 'cd "$(dirname "$0")"',
+              'PY="nice -n 10 caffeinate -dims .venv/bin/python"']
+    jobs = []
+    for seed in (0, 1, 2):
+        b = sel[str(seed)]["best"]
+        ctl = ["learned"] + [b[f] for f in ("const", "floor", "oreset", "orecall", "lrecall") if f in b]
+        ctl += sorted(set(sel[str(seed)]["envbest"].values()))
+        causal = [f for f in sel["0"]["best"] if f.split(":")[0] in ("soft", "boost", "reset", "nassar")]
+        if seed == 0:
+            ctl += [sel["0"]["best"][f] for f in causal]
+        else:
+            ctl += [sel["0"]["best"][f] for f in cands]                          # cross-seed transfer, top-5 families
+            ctl += list(s2["causal"][str(seed)].values())                         # independently tuned
+        ctl = list(dict.fromkeys(ctl))
+        jobs.append(f"$PY p12_head.py run {seed} b x {','.join(ctl)}")
+        rc = s2["recall"][str(seed)]
+        F = rc["a"].split(":")[1] if "a" in rc else "0.2"
+        rec = [f"precall:{F}:0.6:{cr}:{m}" for cr in (0, 0.05, 0.1, 0.2, 0.3, 1) for m in ("a", "i")]
+        rec += [f"lrecall2:{m}:{cr}" for m in ("i", "a") for cr in ("0", "0.1", "net")]
+        jobs.append(f"$PY p12_head2.py run {seed} b returning {','.join(rec)}")
+        for env, o in s2["opiece"].items():
+            jobs.append(f"$PY p12_head2.py run {seed} b {env} {o['ctl']}")
+    # three parallel streams, round-robin
+    for i in range(3):
+        lines_.append("( " + "; ".join(jobs[i::3]) + " ) &")
+    lines_ += ["wait", 'echo "split b finished $(date +%H:%M)"']
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "p12_head_b.sh"), "w").write("\n".join(lines_) + "\n")
+    print("\n".join(lines_)[:4000])
+
+
+def estimate2():
+    """Addendum-2 analyses on split b: piecewise oracle, memory-preserving recall (immediate vs after the first returning task),
+    with change detection (split a, see head_report_a.txt), new-world recovery and retrieval reported separately."""
+    global lines
+    lines = []
+    say("PHASE 12 HEADROOM STUDY, ADDENDUM 2 (code review; exploratory): split b. Differences vs the network's own eta; 95% cluster"
+        " bootstrap over schedules. Original results: head_report_b.txt (unchanged).")
+    s2 = json.load(open(f"{HD}/selected2.json"))
+    sel = json.load(open(f"{HD}/selected.json"))
+    info = torch.load(f"{HD}/b/info.pt", weights_only=False)
+    sched = {(e, c): info[f"sched/{e}/{c}"] for e in H.ENVS12 for c in CLS}
+
+    def diff(r, L, envs):
+        sl, sr = stream_scores(L, envs), stream_scores(r, envs)
+        d = {k: sr[k] - sl[k] for k in sl}
+        return cboot(d, {k: sched[k] for k in d})
+
+    say("\n== 1. richer privileged schedules: piecewise oracle over k, tuned per environment on split a (seed 0, coordinate descent)")
+    for env, o in sorted(s2["opiece"].items()):
+        tr = " -> ".join(f"{t['best']:.4f}" for t in o["trace"])
+        say(f"  {env:10s} {o['ctl']:40s} split-a score by sweep {tr} ({o['n_eval']} points evaluated)")
+    for seed in (0, 1, 2):
+        L = load("b", seed, "learned")
+        parts = {e: load2("b", seed, s2["opiece"][e]["ctl"]) for e in s2["opiece"]}
+        if L is None or any(v is None for v in parts.values()):
+            continue
+        comb = {k: parts[k.split("/")[1]][k] for e in parts for k in parts[e] if k.startswith("e/")}
+        lab = "tuned on this seed" if seed == 0 else "cross-seed transfer"
+        row = []
+        for p, envs in (("all-changing", CHG), ("P11-envs", H.P11ENVS), ("volatility-envs", H.NEWENVS)):
+            est, lo, hi = diff(comb, L, envs)
+            row.append(f"{p} {est:+.4f} [{lo:+.4f}, {hi:+.4f}]")
+        ores = load("b", seed, sel[str(seed)]["best"]["oreset"])
+        say(f"  seed {seed} piecewise oracle vs learned [{lab}]: " + " | ".join(row)
+            + (f"   (oreset on the same pool: {diff(ores, L, CHG)[0]:+.4f})" if ores is not None else ""))
+        say("     per environment: " + " ".join(f"{e} {pooled(comb, (e,)) - pooled(L, (e,)):+.3f}" for e in CHG if (e, 'quad') in
+                                                    {(k.split('/')[1], k.split('/')[2]) for k in comb}))
+
+    say("\n== 2-3. retrieval of previously encountered worlds (environments with returns: recurring, svs-rec, rec3)")
+    say("   precall:F:CN:CR:MODE keeps retrieved memory (CR = eta at the returning task; MODE i = immediate oracle retrieval,"
+        " a = after observing the first returning task); lrecall2 = retrieval on top of the network's own eta.")
+    for seed in (0, 1, 2):
+        L = load("b", seed, "learned")
+        if L is None:
+            continue
+        say(f"  seed {seed}")
+        ref = [("oreset (no memory)", load("b", seed, sel[str(seed)]["best"]["oreset"])),
+               ("orecall original (C=" + sel[str(seed)]["best"]["orecall"].split(":")[2] + ")", load("b", seed, sel[str(seed)]["best"]["orecall"])),
+               ("lrecall original", load("b", seed, "lrecall"))]
+        for f in sorted(glob.glob(f"{H2.R2}/b/s{seed}/*.pt")):
+            r = torch.load(f, weights_only=False)
+            c = r["meta"]["ctl"]
+            if c.startswith(("precall", "lrecall2")):
+                ref.append((c, r))
+        for name, r in ref:
+            if r is None:
+                continue
+            est, lo, hi = diff(r, L, H2.RETURNING)
+            rc = recovery(r, info, H2.RETURNING)
+            say(f"    {name:30s} returning-env pool {est:+.4f} [{lo:+.4f}, {hi:+.4f}] | new world k0/k1/k2-3/k4+: "
+                + "/".join(f"{rc[(False, lo_)][0]:.3f}" for lo_ in (0, 1, 2, 4)) + " | RETURN k0/k1/k2-3/k4+: "
+                + "/".join(f"{rc[(True, lo_)][0]:.3f}" for lo_ in (0, 1, 2, 4)))
+        rc = recovery(L, info, H2.RETURNING)
+        say(f"    {'learned (absolute)':30s} new world " + "/".join(f"{rc[(False, lo_)][0]:.3f}" for lo_ in (0, 1, 2, 4))
+            + " | RETURN " + "/".join(f"{rc[(True, lo_)][0]:.3f}" for lo_ in (0, 1, 2, 4))
+            + f"  (probes: new k0 {rc[(False, 0)][1]}, return k0 {rc[(True, 0)][1]})")
+    open(f"{H.R12}/head_report_b2.txt", "w").write("\n".join(lines) + "\n")
+
+
 if __name__ == "__main__":
-    {"select": select, "estimate": estimate}[sys.argv[1]]()
+    {"select": select, "estimate": estimate, "select2": select2, "plan_b": plan_b, "estimate2": estimate2}[sys.argv[1]]()
