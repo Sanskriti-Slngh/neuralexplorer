@@ -115,4 +115,41 @@ PHASE 11 REPORT (rules: research/rsi_phase11_plan.md, pre-registered). Set: conf
 
   secondary contrasts superior/inferior at the Bonferroni-adjusted level on all seeds (need confirmation on p11-drift-conf): ['[stationary] Q7-drift - Q7 (stationary-trained)', '[gradual] Q7-drift - Rate-drift', '[gradual] Q7-drift - Q7 (stationary-trained)', '[abrupt] Q7-drift - Rate-drift', '[abrupt] Q7-drift - Q7 (stationary-trained)', 'intact - rate transplant (learned eta schedule)', 'intact - eps = e^2', '[k >= 16] Q7-drift - Rate-drift']
 
+######## STATIONARY BLOCK (secondary; p11-conf; Phase 10 primary cell)
+  absolute e(1-10) (seeds averaged): native / sqrt / lin / tuned / own learner
+    Q7               0.385 / 0.381 / 0.384 / 0.381 / 0.499
+    Q7init           0.547 / 0.435 / 0.394 / 0.394 / 0.651
+    cell:TLe2        0.548 / 0.445 / 0.403 / 0.403 / 0.668
+    cell:TLs         0.556 / 0.504 / 0.602 / 0.455 / 0.600
+    cell:TLd         0.385 / 0.381 / 0.390 / 0.381 / 0.499
+    cell:TLl         0.385 / 0.381 / 0.384 / 0.381 / 0.499
+    cell:TFe2        0.549 / 0.450 / 0.402 / 0.402 / 0.668
+    cell:TFs         0.592 / 0.520 / 0.643 / 0.473 / 0.624
+    cell:TFd         0.406 / 0.402 / 0.419 / 0.402 / 0.517
+    cell:TFl         0.401 / 0.397 / 0.405 / 0.398 / 0.508
+    cell:ILe2        0.547 / 0.430 / 0.394 / 0.394 / 0.650
+    cell:ILs         0.716 / 0.649 / 0.824 / 0.491 / 0.716
+    cell:ILd         0.409 / 0.405 / 0.438 / 0.404 / 0.577
+    cell:ILl         0.398 / 0.393 / 0.411 / 0.393 / 0.567
+    cell:IFe2        0.547 / 0.435 / 0.394 / 0.394 / 0.651
+    cell:IFs         0.727 / 0.644 / 0.832 / 0.496 / 0.716
+    cell:IFd         0.440 / 0.431 / 0.479 / 0.429 / 0.598
+    cell:IFl         0.419 / 0.415 / 0.444 / 0.415 / 0.586
+    T-eps-dev        0.384 / 0.380 / 0.390 / 0.380 / 0.501
+    T-frozen-pred    0.531 / 0.494 / 0.600 / 0.471 / 0.638
+    T-rate           0.396 / 0.393 / 0.396 / 0.391 / 0.515
+    Count-stat       0.386 / 0.380 / 0.385 / 0.380 / 0.499
+    K1 Q7 - T-eps-dev (native)                               +0.001 [-0.002, +0.004] equivalent ; +0.001 [-0.001, +0.003] equivalent ; +0.001 [-0.002, +0.003] equivalent  [adj: equivalent/equivalent/equivalent]
+    K3 Q7 - T-frozen-pred (native)                           -0.140 [-0.164, -0.118] superior ; -0.145 [-0.171, -0.123] superior ; -0.153 [-0.181, -0.129] superior  [adj: superior/superior/superior]
+    K3 Q7 - T-frozen-pred (tuned)                            -0.088 [-0.101, -0.075] superior ; -0.077 [-0.092, -0.063] superior ; -0.105 [-0.134, -0.084] superior  [adj: superior/superior/superior]
+    K4 Q7 - Q7init (tuned, level I)                          -0.013 [-0.017, -0.008] equivalent ; -0.014 [-0.018, -0.009] equivalent ; -0.013 [-0.018, -0.009] equivalent  [adj: equivalent/inconclusive/equivalent]
+    K4 Q7 - Q7init (native)                                  -0.162 [-0.191, -0.137] superior ; -0.162 [-0.190, -0.137] superior ; -0.163 [-0.191, -0.139] superior  [adj: superior/superior/superior]
+    K6 Q7 - T-eps-dev (own learner)                          +0.008 [-0.006, +0.022] inconclusive ; -0.004 [-0.024, +0.021] inconclusive ; -0.009 [-0.025, +0.006] inconclusive  [adj: inconclusive/inconclusive/inconclusive]
+    K6 Q7 - Q7init (own learner)                             -0.140 [-0.173, -0.107] superior ; -0.157 [-0.190, -0.122] superior ; -0.159 [-0.193, -0.127] superior  [adj: superior/superior/superior]
+    K7 Q7 - Count-stat (native)                              -0.001 [-0.002, +0.001] equivalent ; -0.000 [-0.002, +0.001] equivalent ; -0.000 [-0.002, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    Q7 - T-rate (native)                                     -0.010 [-0.014, -0.005] equivalent ; -0.010 [-0.014, -0.006] equivalent ; -0.012 [-0.016, -0.007] equivalent  [adj: equivalent/equivalent/equivalent]
+    Q7 - cell:TLd (native; transplant, dev eps)              +0.001 [-0.002, +0.003] equivalent ; +0.000 [-0.002, +0.002] equivalent ; +0.001 [-0.002, +0.003] equivalent  [adj: equivalent/equivalent/equivalent]
+    Q7 - cell:IFl (native; trained eps into untrained, = A5:IIT) -0.033 [-0.040, -0.024] superior ; -0.035 [-0.042, -0.026] superior ; -0.035 [-0.042, -0.027] superior  [adj: superior/superior/superior]
+  K5 native - tuned per arm: Q7 +0.005 | Q7init +0.154 | cell:TLe2 +0.145 | cell:TLs +0.101 | cell:TLd +0.004 | cell:TLl +0.005 | cell:TFe2 +0.147 | cell:TFs +0.119 | cell:TFd +0.005 | cell:TFl +0.003 | cell:ILe2 +0.153 | cell:ILs +0.224 | cell:ILd +0.005 | cell:ILl +0.005 | cell:IFe2 +0.154 | cell:IFs +0.231 | cell:IFd +0.012 | cell:IFl +0.005 | T-eps-dev +0.004 | T-frozen-pred +0.061 | T-rate +0.005 | Count-stat +0.005
+
 == DECISION: primary NOT MET -> no D = 8 replication

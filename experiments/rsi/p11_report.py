@@ -222,8 +222,8 @@ def drift_report(set_name, dec):
     say(f"\n  secondary contrasts superior/inferior at the Bonferroni-adjusted level on all seeds (need confirmation on p11-drift-conf): {flags}")
 
 
-def stat_report(dec):
-    p = f"{R11}/stat_errs/test.pt"
+def stat_report(dec, set_name="test"):
+    p = f"{R11}/stat_errs/{set_name}.pt"
     if not os.path.exists(p):
         say("\n######## STATIONARY BLOCK: not yet available")
         return
@@ -240,7 +240,7 @@ def stat_report(dec):
     def con(a, b, s, ro, rob=None, alpha=0.05):
         return cboot([E[f"{a}|{ro}/{s}/{c}"] - E[f"{b}|{rob or ro}/{s}/{c}"] for c in ST.W.HELD], sched, g, alpha)
 
-    say("\n######## STATIONARY BLOCK (secondary; p11-test; Phase 10 primary cell)")
+    say(f"\n######## STATIONARY BLOCK (secondary; p11-{set_name}; Phase 10 primary cell)")
     arms = ["Q7", "Q7init"] + ST.CELLS + list(ST.TRAINED)
     say("  absolute e(1-10) (seeds averaged): native / sqrt / lin / tuned / own learner")
     for a in arms:
@@ -276,8 +276,8 @@ def main():
     say(f"PHASE 11 REPORT (rules: research/rsi_phase11_plan.md, pre-registered). Set: {set_name}. Phase 10's registered verdict is unchanged.")
     if os.path.exists(f"{R11}/drift_errs/{set_name}.pt"):
         drift_report(set_name, dec)
-    if set_name == "test":
-        stat_report(dec)
+    if set_name in ("test", "conf"):
+        stat_report(dec, set_name)
     if "primary_success" in dec:
         dec["D8"] = dec["primary_success"]
         say(f"\n== DECISION: primary {'SUCCESS -> D = 8 replication (section 8)' if dec['primary_success'] else 'NOT MET -> no D = 8 replication'}")

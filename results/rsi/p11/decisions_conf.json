@@ -52,5 +52,12 @@
   "intact - eps = e^2",
   "[k >= 16] Q7-drift - Rate-drift"
  ],
+ "flags_stat": [
+  "K3 Q7 - T-frozen-pred (native)",
+  "K3 Q7 - T-frozen-pred (tuned)",
+  "K4 Q7 - Q7init (native)",
+  "K6 Q7 - Q7init (own learner)",
+  "Q7 - cell:IFl (native; trained eps into untrained, = A5:IIT)"
+ ],
  "D8": false
 }
