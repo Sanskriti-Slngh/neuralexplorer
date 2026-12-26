@@ -7,6 +7,19 @@ planned), head_report_b2.txt (code-review analyses). Coverage: every expected co
 top of each report). Literature: research/rsi_phase12_literature.md. Phase 11 verdicts are unchanged; the p12-conf worlds have not
 been generated.
 
+## Addendum 2026-12-26 (user review): terminology for the privileged rate results
+
+The privileged rate controllers are **restricted oracle families**:
+- the oracle reset at true change points;
+- the environment-level choice of constant or floor;
+- the piecewise schedule over k, tuned per environment by local coordinate descent.
+
+Their gains (-0.002, -0.0016 and -0.004) are **restricted-oracle results**. They are lower bounds on what a privileged rate
+controller could gain, **not a mathematical ceiling**. The families depend only on k and the environment, the search is local, and
+no oracle is tuned per stream. Wherever this proposal says "ceiling" or "privileged ceiling" for rate regulation (sections 1, 4, 5
+and 6), read "restricted-oracle result". H12.1 is renamed "restricted-oracle rate result". The original text is kept unchanged
+below. Stage 0 was approved on 2026-12-26; its pre-registration is research/rsi_phase12_stage0_plan.md.
+
 ## 1. Bottom line
 
 **Rate regulation has no meaningful achievable headroom** in our setting, even for privileged oracles. Inside the identical frozen
