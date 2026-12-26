@@ -44,6 +44,8 @@ class Drift:
 
     def key(self, arm, ro, seed, env, c):
         k = f"{arm}|{ro}/{seed}/{env}/{c}"
+        if arm in ("identity", "oracle"):                            # reference rows carry no readout or seed
+            return f"{arm}/-/{env}/{c}"
         return k if k in self.E else f"{arm}|{ro}/-/{env}/{c}"
 
     def per_stream(self, arm, ro, seed, env, c, sel=None):

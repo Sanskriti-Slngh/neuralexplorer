@@ -1,0 +1,120 @@
+PHASE 11 REPORT (rules: research/rsi_phase11_plan.md, pre-registered). Set: test. Phase 10's registered verdict is unchanged.
+######## CHANGING ENVIRONMENTS (test); C* = R-evid {'eta_min': 0.03, 'eta_max': 0.6, 'kappa': 0.1, 'eps': 0.3, 's': 1.0} (dev native 0.4385); conventional dev scores R-mean 0.4744, R-forget 0.4445, R-sched 0.4407, R-adapt 0.4484, R-evid 0.4385, R-track 0.4597; eps_dev {'0': 0.3, '1': 0.3, '2': 0.3}
+  absolute primary metric (native readout, mean e(1-10) over probes, classes, changing environments) per seed:
+    Q7-drift             0.431 / 0.430 / 0.431 | stationary 0.404 / 0.407 / 0.404
+    Count-drift          0.431 / 0.430 / 0.430 | stationary 0.404 / 0.405 / 0.404
+    Rate-drift           0.464 / 0.464 / 0.464 | stationary 0.395 / 0.397 / 0.396
+    Q7                   0.461 / 0.462 / 0.464 | stationary 0.378 / 0.378 / 0.377
+    Q7-drift:rmean       0.431 / 0.430 / 0.431 | stationary 0.404 / 0.407 / 0.404
+    Q7-drift:rshuffle    0.431 / 0.430 / 0.431 | stationary 0.404 / 0.407 / 0.404
+    Q7-drift:rate        0.465 / 0.465 / 0.465 | stationary 0.394 / 0.395 / 0.393
+    Q7-drift:eps=dev     0.430 / 0.430 / 0.430 | stationary 0.406 / 0.407 / 0.405
+    Q7-drift:eps=e2      0.500 / 0.500 / 0.500 | stationary 0.505 / 0.505 / 0.504
+    R-mean               0.472 | stationary 0.426
+    R-forget             0.442 | stationary 0.419
+    R-sched              0.440 | stationary 0.400
+    R-adapt              0.447 | stationary 0.413
+    R-evid               0.437 | stationary 0.406
+    R-track              0.457 | stationary 0.451
+    identity 0.509 | oracle 0.327 (changing)
+
+  PRIMARY (pre-registered; native readout; changing environments pooled):
+    P1 Q7-drift - Count-drift          -0.000 [-0.001, +0.000] equivalent ; +0.000 [-0.000, +0.000] equivalent ; +0.000 [-0.000, +0.001] equivalent
+    P2 Q7-drift - C* (R-evid)          -0.007 [-0.007, -0.006] equivalent ; -0.007 [-0.008, -0.006] equivalent ; -0.007 [-0.008, -0.006] equivalent
+    -> PRIMARY NOT MET (P1 not superior on all seeds; P2 not superior on all seeds)
+
+  per environment: stationary  (95% intervals; [adj] = Bonferroni-adjusted for m = 4)
+    [stationary] Q7-drift - Count-drift                  -0.000 [-0.000, +0.000] equivalent ; +0.001 [+0.001, +0.002] equivalent ; -0.000 [-0.001, +0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+    [stationary] Q7-drift - C*                           -0.002 [-0.003, +0.000] equivalent ; +0.001 [-0.001, +0.003] equivalent ; -0.002 [-0.004, -0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+    [stationary] Q7-drift - Rate-drift                   +0.009 [+0.007, +0.011] equivalent ; +0.010 [+0.008, +0.012] equivalent ; +0.008 [+0.006, +0.010] equivalent  [adj: equivalent/equivalent/equivalent]
+    [stationary] Q7-drift - Q7 (stationary-trained)      +0.026 [+0.024, +0.028] inferior ; +0.028 [+0.026, +0.031] inferior ; +0.027 [+0.025, +0.029] inferior  [adj: inferior/inferior/inferior]
+
+  per environment: gradual  (95% intervals; [adj] = Bonferroni-adjusted for m = 4)
+    [gradual] Q7-drift - Count-drift                     -0.000 [-0.001, +0.001] equivalent ; +0.000 [-0.000, +0.001] equivalent ; +0.000 [-0.000, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    [gradual] Q7-drift - C*                              -0.004 [-0.005, -0.003] equivalent ; -0.004 [-0.006, -0.003] equivalent ; -0.004 [-0.005, -0.003] equivalent  [adj: equivalent/equivalent/equivalent]
+    [gradual] Q7-drift - Rate-drift                      -0.046 [-0.049, -0.043] superior ; -0.046 [-0.049, -0.043] superior ; -0.046 [-0.049, -0.043] superior  [adj: superior/superior/superior]
+    [gradual] Q7-drift - Q7 (stationary-trained)         -0.037 [-0.040, -0.035] superior ; -0.040 [-0.043, -0.038] superior ; -0.041 [-0.044, -0.039] superior  [adj: superior/superior/superior]
+
+  per environment: abrupt  (95% intervals; [adj] = Bonferroni-adjusted for m = 4)
+    [abrupt] Q7-drift - Count-drift                      +0.000 [-0.001, +0.001] equivalent ; -0.000 [-0.000, +0.000] equivalent ; +0.000 [-0.000, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    [abrupt] Q7-drift - C*                               -0.009 [-0.010, -0.007] equivalent ; -0.010 [-0.012, -0.009] equivalent ; -0.009 [-0.011, -0.008] equivalent  [adj: equivalent/equivalent/equivalent]
+    [abrupt] Q7-drift - Rate-drift                       -0.043 [-0.046, -0.040] superior ; -0.044 [-0.047, -0.041] superior ; -0.043 [-0.046, -0.040] superior  [adj: superior/superior/superior]
+    [abrupt] Q7-drift - Q7 (stationary-trained)          -0.044 [-0.046, -0.041] superior ; -0.047 [-0.050, -0.044] superior ; -0.047 [-0.050, -0.044] superior  [adj: superior/superior/superior]
+
+  per environment: recurring  (95% intervals; [adj] = Bonferroni-adjusted for m = 4)
+    [recurring] Q7-drift - Count-drift                   -0.000 [-0.001, +0.001] equivalent ; +0.000 [-0.000, +0.001] equivalent ; +0.000 [-0.000, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    [recurring] Q7-drift - C*                            -0.007 [-0.009, -0.005] equivalent ; -0.007 [-0.009, -0.005] equivalent ; -0.007 [-0.008, -0.005] equivalent  [adj: equivalent/equivalent/equivalent]
+    [recurring] Q7-drift - Rate-drift                    -0.010 [-0.013, -0.007] equivalent ; -0.011 [-0.013, -0.008] equivalent ; -0.010 [-0.013, -0.007] equivalent  [adj: equivalent/equivalent/equivalent]
+    [recurring] Q7-drift - Q7 (stationary-trained)       -0.010 [-0.013, -0.007] equivalent ; -0.010 [-0.013, -0.006] equivalent ; -0.011 [-0.014, -0.007] equivalent  [adj: equivalent/equivalent/equivalent]
+
+  interventions and eps / eta separation (changing environments pooled)  (95% intervals; [adj] = Bonferroni-adjusted for m = 5)
+    intact - r-mean (experience dependence of eta)       -0.000 [-0.000, -0.000] equivalent ; -0.000 [-0.000, -0.000] equivalent ; +0.000 [-0.000, +0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+    intact - r-shuffle                                   -0.000 [-0.000, +0.000] equivalent ; -0.000 [-0.000, -0.000] equivalent ; -0.000 [-0.000, +0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+    intact - rate transplant (learned eta schedule)      -0.034 [-0.036, -0.033] superior ; -0.034 [-0.036, -0.033] superior ; -0.034 [-0.036, -0.033] superior  [adj: superior/superior/superior]
+    intact - eps at dev-optimal fixed                    +0.000 [+0.000, +0.000] equivalent ; +0.000 [+0.000, +0.000] equivalent ; +0.000 [+0.000, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    intact - eps = e^2                                   -0.069 [-0.072, -0.067] superior ; -0.070 [-0.072, -0.067] superior ; -0.069 [-0.072, -0.067] superior  [adj: superior/superior/superior]
+
+  other levels of evidence (I tuned, III sqrt / lin, II(b) own learner)  (95% intervals; [adj] = Bonferroni-adjusted for m = 7)
+    P1 at readout sqrt                                   -0.000 [-0.001, +0.000] equivalent ; -0.000 [-0.001, +0.000] equivalent ; -0.001 [-0.001, -0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+    P2 at readout sqrt                                   -0.004 [-0.006, -0.003] equivalent ; -0.005 [-0.006, -0.003] equivalent ; -0.005 [-0.006, -0.004] equivalent  [adj: equivalent/equivalent/equivalent]
+    P1 at readout lin                                    -0.001 [-0.003, +0.001] equivalent ; -0.001 [-0.003, +0.000] equivalent ; -0.002 [-0.004, -0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+    P2 at readout lin                                    +0.008 [+0.006, +0.011] equivalent ; +0.009 [+0.006, +0.011] equivalent ; +0.007 [+0.005, +0.010] equivalent  [adj: equivalent/equivalent/equivalent]
+    P1 at readout tuned                                  +0.000 [-0.000, +0.001] equivalent ; +0.000 [-0.000, +0.000] equivalent ; +0.000 [-0.000, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    P2 at readout tuned                                  -0.009 [-0.010, -0.008] equivalent ; -0.009 [-0.010, -0.008] equivalent ; -0.009 [-0.010, -0.008] equivalent  [adj: equivalent/equivalent/equivalent]
+    P1 own learner (positions 24, 48, 72)                +0.004 [-0.000, +0.009] equivalent ; -0.002 [-0.007, +0.002] equivalent ; -0.005 [-0.010, +0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+  native - tuned per arm (changing pooled; how much external calibration changes each arm): Q7-drift +0.003 | Count-drift +0.003 | Rate-drift +0.002 | Q7 +0.011 | R-evid +0.001
+
+  recovery curves (abrupt + recurring; native; mean e(1-10) per bin, seeds averaged):
+    before (change in 1-4)   Q7-drift 0.405 | Count-drift 0.405 | Rate-drift 0.444 | R-evid 0.411 | oracle 0.322
+    k 0-3                    Q7-drift 0.512 | Count-drift 0.512 | Rate-drift 0.501 | R-evid 0.515 | oracle 0.339
+    k 4-7                    Q7-drift 0.440 | Count-drift 0.440 | Rate-drift 0.483 | R-evid 0.455 | oracle 0.328
+    k 8-15                   Q7-drift 0.408 | Count-drift 0.408 | Rate-drift 0.465 | R-evid 0.417 | oracle 0.326
+    k >= 16                  Q7-drift 0.416 | Count-drift 0.415 | Rate-drift 0.470 | R-evid 0.418 | oracle 0.343
+
+  recovery bin before (change in 1-4)  (95% intervals; [adj] = Bonferroni-adjusted for m = 2)
+    [before (change in 1-4)] Q7-drift - Count-drift      +0.001 [-0.000, +0.001] equivalent ; +0.001 [+0.000, +0.002] equivalent ; -0.000 [-0.001, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    [before (change in 1-4)] Q7-drift - C*               -0.005 [-0.007, -0.003] equivalent ; -0.005 [-0.007, -0.003] equivalent ; -0.006 [-0.007, -0.004] equivalent  [adj: equivalent/equivalent/equivalent]
+
+  recovery bin k 0-3  (95% intervals; [adj] = Bonferroni-adjusted for m = 2)
+    [k 0-3] Q7-drift - Count-drift                       -0.001 [-0.002, +0.000] equivalent ; -0.000 [-0.001, +0.000] equivalent ; -0.000 [-0.001, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    [k 0-3] Q7-drift - C*                                -0.004 [-0.006, -0.001] equivalent ; -0.004 [-0.006, -0.003] equivalent ; -0.002 [-0.005, -0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+
+  recovery bin k 4-7  (95% intervals; [adj] = Bonferroni-adjusted for m = 2)
+    [k 4-7] Q7-drift - Count-drift                       -0.001 [-0.002, +0.001] equivalent ; -0.000 [-0.002, +0.001] equivalent ; +0.001 [-0.000, +0.002] equivalent  [adj: equivalent/equivalent/equivalent]
+    [k 4-7] Q7-drift - C*                                -0.014 [-0.017, -0.011] equivalent ; -0.017 [-0.019, -0.014] equivalent ; -0.015 [-0.017, -0.012] equivalent  [adj: equivalent/equivalent/equivalent]
+
+  recovery bin k 8-15  (95% intervals; [adj] = Bonferroni-adjusted for m = 2)
+    [k 8-15] Q7-drift - Count-drift                      +0.001 [-0.000, +0.002] equivalent ; +0.000 [-0.001, +0.001] equivalent ; +0.000 [-0.001, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    [k 8-15] Q7-drift - C*                               -0.008 [-0.010, -0.006] equivalent ; -0.009 [-0.011, -0.007] equivalent ; -0.009 [-0.011, -0.007] equivalent  [adj: equivalent/equivalent/equivalent]
+
+  recovery bin k >= 16  (95% intervals; [adj] = Bonferroni-adjusted for m = 2)
+    [k >= 16] Q7-drift - Count-drift                     +0.001 [-0.000, +0.002] equivalent ; +0.001 [+0.000, +0.003] equivalent ; -0.001 [-0.002, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    [k >= 16] Q7-drift - C*                              -0.002 [-0.005, +0.001] equivalent ; -0.001 [-0.003, +0.002] equivalent ; -0.003 [-0.005, -0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+
+  cost of unnecessary updating (stationary)  (95% intervals; [adj] = Bonferroni-adjusted for m = 2)
+    [stationary] Q7-drift - Count-drift (cost of updating) -0.000 [-0.000, +0.000] equivalent ; +0.001 [+0.001, +0.002] equivalent ; -0.000 [-0.001, +0.000] equivalent  [adj: equivalent/equivalent/equivalent]
+    [stationary] Q7-drift - Rate-drift                   +0.009 [+0.007, +0.011] equivalent ; +0.010 [+0.008, +0.012] equivalent ; +0.008 [+0.006, +0.010] equivalent  [adj: equivalent/equivalent/equivalent]
+
+  cost of updating in long stable periods  (95% intervals; [adj] = Bonferroni-adjusted for m = 2)
+    [k >= 16] Q7-drift - Count-drift                     +0.001 [-0.000, +0.002] equivalent ; +0.001 [+0.000, +0.003] equivalent ; -0.001 [-0.002, +0.001] equivalent  [adj: equivalent/equivalent/equivalent]
+    [k >= 16] Q7-drift - Rate-drift                      -0.054 [-0.060, -0.048] superior ; -0.054 [-0.060, -0.048] superior ; -0.055 [-0.061, -0.049] superior  [adj: superior/superior/superior]
+
+  natural update behaviour (eta and r at every write; test streams):
+    Q7-drift seed 0: checkpoint eta@48 r=0 -> 1: 0.340 -> 0.776 (range 0.436); stationary: eta@48 5/50/95% 0.340/0.340/0.345, r@48 0.000/0.001/0.010, realised range 0.005; changing: eta@48 5/50/95% 0.340/0.340/0.349, r@48 0.000/0.001/0.018, realised range 0.009; event-locked eta before/after a change 0.364/0.361, r 0.006/0.013
+      -> realised 5-95% eta range at N = 48 (all environments) 0.008 vs checkpoint range 0.436: sensitivity not exercised (rule: >= half)
+    Q7-drift seed 1: checkpoint eta@48 r=0 -> 1: 0.368 -> 0.356 (range -0.013); stationary: eta@48 5/50/95% 0.368/0.368/0.368, r@48 0.000/0.002/0.010, realised range 0.000; changing: eta@48 5/50/95% 0.368/0.368/0.368, r@48 0.000/0.002/0.015, realised range 0.000; event-locked eta before/after a change 0.388/0.381, r 0.005/0.004
+      -> realised 5-95% eta range at N = 48 (all environments) 0.000 vs checkpoint range -0.013: sensitivity not exercised (rule: >= half)
+    Q7-drift seed 2: checkpoint eta@48 r=0 -> 1: 0.346 -> 0.446 (range 0.100); stationary: eta@48 5/50/95% 0.346/0.346/0.348, r@48 0.000/0.001/0.015, realised range 0.001; changing: eta@48 5/50/95% 0.346/0.346/0.348, r@48 0.000/0.001/0.014, realised range 0.001; event-locked eta before/after a change 0.370/0.362, r 0.004/0.005
+      -> realised 5-95% eta range at N = 48 (all environments) 0.001 vs checkpoint range 0.100: sensitivity not exercised (rule: >= half)
+    Q7 seed 0: checkpoint eta@48 r=0 -> 1: 0.067 -> 0.191 (range 0.125); stationary: eta@48 5/50/95% 0.067/0.067/0.067, r@48 0.000/0.001/0.014, realised range 0.001; changing: eta@48 5/50/95% 0.067/0.067/0.068, r@48 0.000/0.001/0.014, realised range 0.001; event-locked eta before/after a change 0.117/0.098, r 0.005/0.005
+      -> realised 5-95% eta range at N = 48 (all environments) 0.001 vs checkpoint range 0.125: sensitivity not exercised (rule: >= half)
+    Q7 seed 1: checkpoint eta@48 r=0 -> 1: 0.062 -> 0.093 (range 0.031); stationary: eta@48 5/50/95% 0.062/0.062/0.062, r@48 0.000/0.002/0.014, realised range 0.000; changing: eta@48 5/50/95% 0.062/0.062/0.063, r@48 0.000/0.002/0.016, realised range 0.000; event-locked eta before/after a change 0.106/0.089, r 0.005/0.005
+      -> realised 5-95% eta range at N = 48 (all environments) 0.000 vs checkpoint range 0.031: sensitivity not exercised (rule: >= half)
+    Q7 seed 2: checkpoint eta@48 r=0 -> 1: 0.058 -> 0.075 (range 0.017); stationary: eta@48 5/50/95% 0.058/0.058/0.058, r@48 0.000/0.002/0.012, realised range 0.000; changing: eta@48 5/50/95% 0.058/0.058/0.058, r@48 0.000/0.002/0.014, realised range 0.000; event-locked eta before/after a change 0.103/0.085, r 0.005/0.005
+      -> realised 5-95% eta range at N = 48 (all environments) 0.000 vs checkpoint range 0.017: sensitivity not exercised (rule: >= half)
+
+  secondary contrasts superior/inferior at the Bonferroni-adjusted level on all seeds (need confirmation on p11-drift-conf): ['[stationary] Q7-drift - Q7 (stationary-trained)', '[gradual] Q7-drift - Rate-drift', '[gradual] Q7-drift - Q7 (stationary-trained)', '[abrupt] Q7-drift - Rate-drift', '[abrupt] Q7-drift - Q7 (stationary-trained)', 'intact - rate transplant (learned eta schedule)', 'intact - eps = e^2', '[k >= 16] Q7-drift - Rate-drift']
+
+######## STATIONARY BLOCK: not yet available
+
+== DECISION: primary NOT MET -> no D = 8 replication
