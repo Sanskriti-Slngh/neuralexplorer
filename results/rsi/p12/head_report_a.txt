@@ -1,0 +1,75 @@
+PHASE 12 HEADROOM STUDY: split a (selection; exploratory). Metric: native e(1-10); lower is better.
+
+== seed 0: learned all-changing 0.4542 | P11-envs 0.4415 | volatility 0.4669 | stationary 0.3743   (207 controllers)
+  orecall        best orecall:0.2:0.3                    all-chg -0.0082  P11 -0.0082  vol -0.0083  stat -0.0089
+  lrecall        best lrecall                            all-chg -0.0067  P11 -0.0074  vol -0.0060  stat +0.0000
+  oreset         best oreset:0.2:0.6                     all-chg -0.0027  P11 -0.0021  vol -0.0034  stat -0.0089
+  nassar         best nassar:0.125:0.3:0.2               all-chg -0.0006  P11 +0.0002  vol -0.0014  stat -0.0052
+  soft:evid      best soft:evid:0.1:0.7:1.0:1.0          all-chg -0.0005  P11 -0.0002  vol -0.0009  stat -0.0029
+  boost:evid     best boost:evid:0.5:3.0:1.0             all-chg -0.0001  P11 -0.0002  vol -0.0001  stat +0.0007
+  soft:net       best soft:net:0.3:0.5:1.5:1.0           all-chg -0.0001  P11 +0.0000  vol -0.0003  stat -0.0009
+  boost:net      best boost:net:0.5:1.0:3.0              all-chg -0.0001  P11 -0.0001  vol -0.0000  stat +0.0014
+  boost:r        best boost:r:0.5:3.0:1.0                all-chg -0.0001  P11 -0.0001  vol -0.0000  stat +0.0005
+  boost:err      best boost:err:0.5:2.0:3.0              all-chg -0.0000  P11 -0.0001  vol +0.0000  stat +0.0002
+  reset:err      best reset:err:0.3:0.5:3.0              all-chg -0.0000  P11 +0.0004  vol -0.0004  stat -0.0028
+  learned        best learned                            all-chg +0.0000  P11 +0.0000  vol +0.0000  stat +0.0000
+  floor          best floor:0.3                          all-chg +0.0000  P11 +0.0005  vol -0.0004  stat -0.0033
+  reset:net      best reset:net:0.3:0.5:2.0              all-chg +0.0000  P11 +0.0006  vol -0.0005  stat -0.0017
+  soft:err       best soft:err:0.3:0.7:1.5:1.0           all-chg +0.0001  P11 -0.0001  vol +0.0003  stat +0.0007
+  reset:evid     best reset:evid:0.3:0.5:3.0             all-chg +0.0001  P11 +0.0007  vol -0.0004  stat -0.0029
+  boost:geo      best boost:geo:0.5:3.0:1.0              all-chg +0.0002  P11 -0.0001  vol +0.0005  stat +0.0016
+  boost:rel      best boost:rel:0.7:3.0:1.0              all-chg +0.0003  P11 +0.0002  vol +0.0004  stat +0.0020
+  const          best const:0.3                          all-chg +0.0003  P11 +0.0007  vol -0.0001  stat -0.0031
+  boost:fs       best boost:fs:0.5:3.0:3.0               all-chg +0.0004  P11 +0.0004  vol +0.0004  stat +0.0005
+  soft:geo       best soft:geo:0.3:0.5:2.0:1.0           all-chg +0.0004  P11 +0.0002  vol +0.0006  stat +0.0008
+  reset:r        best reset:r:0.4:0.5:1.0                all-chg +0.0005  P11 +0.0003  vol +0.0007  stat +0.0024
+  reset:rel      best reset:rel:0.4:0.7:3.0              all-chg +0.0006  P11 +0.0004  vol +0.0007  stat +0.0026
+  reset:fs       best reset:fs:0.3:0.7:3.0               all-chg +0.0010  P11 +0.0015  vol +0.0004  stat -0.0029
+  soft:fs        best soft:fs:0.3:0.5:1.5:1.0            all-chg +0.0010  P11 +0.0011  vol +0.0010  stat +0.0016
+  soft:rel       best soft:rel:0.2:1.0:3.0:1.0           all-chg +0.0012  P11 +0.0022  vol +0.0002  stat -0.0038
+  reset:geo      best reset:geo:0.3:0.5:1.5              all-chg +0.0014  P11 +0.0011  vol +0.0017  stat +0.0025
+  soft:r         best soft:r:0.2:0.7:1.0:3.0             all-chg +0.0029  P11 +0.0041  vol +0.0018  stat -0.0056
+  environment-level oracle (best constant/floor per environment): stationary floor:0.1, gradual floor:0.3, abrupt floor:0.4, recurring floor:0.3, svs floor:0.3, svs-rec floor:0.1, rec3 floor:0.4
+  causal candidate set for per-seed tuning (top 3 of the 5 best families on seed 0): {"nassar": ["nassar:0.125:0.3:0.2", "nassar:0.067:0.3:0.3", "nassar:0.067:1.0:0.3"], "soft:evid": ["soft:evid:0.1:0.7:1.0:1.0", "soft:evid:0.3:0.5:2.0:1.0", "soft:evid:0.05:0.5:0.5:1.0"], "boost:evid": ["boost:evid:0.5:3.0:1.0", "boost:evid:0.5:1.5:1.0", "boost:evid:0.5:0.5:3.0"], "soft:net": ["soft:net:0.3:0.5:1.5:1.0", "soft:net:0.2:0.5:1.0:1.0", "soft:net:0.2:0.7:2.0:1.0"], "boost:net": ["boost:net:0.5:1.0:3.0", "boost:net:0.5:2.0:1.0", "boost:net:0.5:1.0:1.0"]}
+
+== seed 1: learned all-changing 0.4542 | P11-envs 0.4410 | volatility 0.4673 | stationary 0.3769   (40 controllers)
+  orecall        best orecall:0.2:0.3                    all-chg -0.0083  P11 -0.0076  vol -0.0091  stat -0.0104
+  lrecall        best lrecall                            all-chg -0.0063  P11 -0.0066  vol -0.0060  stat +0.0000
+  oreset         best oreset:0.2:0.6                     all-chg -0.0030  P11 -0.0023  vol -0.0037  stat -0.0104
+  floor          best floor:0.3                          all-chg -0.0003  P11 +0.0003  vol -0.0009  stat -0.0046
+  learned        best learned                            all-chg +0.0000  P11 +0.0000  vol +0.0000  stat +0.0000
+  const          best const:0.3                          all-chg +0.0000  P11 +0.0006  vol -0.0006  stat -0.0045
+  environment-level oracle (best constant/floor per environment): stationary floor:0.1, gradual floor:0.4, abrupt floor:0.4, recurring floor:0.3, svs floor:0.3, svs-rec floor:0.2, rec3 const:0.5
+
+== seed 2: learned all-changing 0.4536 | P11-envs 0.4408 | volatility 0.4663 | stationary 0.3731   (40 controllers)
+  orecall        best orecall:0.2:0.3                    all-chg -0.0083  P11 -0.0082  vol -0.0083  stat -0.0085
+  lrecall        best lrecall                            all-chg -0.0067  P11 -0.0076  vol -0.0058  stat +0.0000
+  oreset         best oreset:0.2:0.6                     all-chg -0.0029  P11 -0.0026  vol -0.0032  stat -0.0085
+  floor          best floor:0.3                          all-chg -0.0001  P11 +0.0003  vol -0.0005  stat -0.0031
+  learned        best learned                            all-chg +0.0000  P11 +0.0000  vol +0.0000  stat +0.0000
+  const          best const:0.3                          all-chg +0.0002  P11 +0.0005  vol -0.0002  stat -0.0028
+  environment-level oracle (best constant/floor per environment): stationary floor:0.1, gradual floor:0.4, abrupt floor:0.4, recurring floor:0.3, svs floor:0.3, svs-rec floor:0.2, rec3 floor:0.4
+
+== evidence of change (item 3): AUC for 'task j starts a new world' (signal at the close of task j), split a, own eta
+   strata: task index j in [1,8], [9,24], [25,48], [49,71]; 'strat' = mean AUC within strata (removes what the count explains); 'lag1' = signal at task j+1 for a change at j; latency: share of changes detected within 0 / 1 / 3 tasks at a 5% per-task false-alarm rate calibrated per task index on stationary streams
+  seed 0
+    abrupt     geo 0.68/0.69 lag 0.68 det 0.22/0.35/0.48 | net 0.59/0.60 lag 0.56 det 0.17/0.25/0.38 | err 0.55/0.56 lag 0.53 det 0.08/0.14/0.25 | rel 0.63/0.65 lag 0.60 det 0.14/0.23/0.34 | fs 0.46/0.48 lag 0.51 det 0.18/0.32/0.51 | r 0.53/0.53 lag 0.51 det 0.14/0.23/0.34 | evid 0.65/0.67 lag 0.64 det 0.23/0.34/0.50 | count 0.55/0.60
+    recurring  geo 0.69/0.69 lag 0.67 det 0.24/0.33/0.44 | net 0.59/0.58 lag 0.56 det 0.13/0.21/0.33 | err 0.54/0.54 lag 0.53 det 0.07/0.14/0.23 | rel 0.63/0.63 lag 0.58 det 0.16/0.23/0.35 | fs 0.44/0.47 lag 0.47 det 0.10/0.18/0.31 | r 0.54/0.54 lag 0.52 det 0.12/0.21/0.31 | evid 0.65/0.64 lag 0.61 det 0.21/0.32/0.45 | count 0.54/0.61
+    svs        geo 0.73/0.72 lag 0.73 det 0.24/0.36/0.43 | net 0.59/0.57 lag 0.60 det 0.14/0.23/0.30 | err 0.53/0.52 lag 0.54 det 0.07/0.13/0.20 | rel 0.65/0.66 lag 0.62 det 0.14/0.22/0.30 | fs 0.63/0.59 lag 0.66 det 0.38/0.49/0.61 | r 0.54/0.55 lag 0.53 det 0.11/0.20/0.27 | evid 0.66/0.65 lag 0.65 det 0.22/0.33/0.39 | count 0.47/0.45
+    svs-rec    geo 0.69/0.68 lag 0.66 det 0.18/0.25/0.32 | net 0.58/0.57 lag 0.56 det 0.13/0.19/0.26 | err 0.54/0.53 lag 0.51 det 0.09/0.14/0.21 | rel 0.62/0.61 lag 0.58 det 0.10/0.16/0.22 | fs 0.52/0.50 lag 0.54 det 0.12/0.21/0.30 | r 0.54/0.56 lag 0.51 det 0.10/0.16/0.22 | evid 0.63/0.63 lag 0.60 det 0.17/0.26/0.34 | count 0.46/0.45
+    rec3       geo 0.67/0.69 lag 0.68 det 0.24/0.36/0.48 | net 0.59/0.58 lag 0.57 det 0.17/0.26/0.37 | err 0.55/0.55 lag 0.52 det 0.08/0.17/0.27 | rel 0.66/0.66 lag 0.61 det 0.17/0.25/0.34 | fs 0.44/0.48 lag 0.48 det 0.13/0.25/0.42 | r 0.53/0.52 lag 0.54 det 0.13/0.23/0.32 | evid 0.66/0.66 lag 0.62 det 0.26/0.39/0.50 | count 0.54/0.59
+    all        geo 0.69/0.70 lag 0.68 det 0.22/0.32/0.42 | net 0.58/0.58 lag 0.57 det 0.14/0.23/0.32 | err 0.54/0.54 lag 0.52 det 0.08/0.14/0.22 | rel 0.63/0.64 lag 0.60 det 0.14/0.21/0.30 | fs 0.51/0.52 lag 0.54 det 0.20/0.30/0.44 | r 0.54/0.53 lag 0.52 det 0.12/0.20/0.28 | evid 0.65/0.65 lag 0.62 det 0.21/0.32/0.42 | count 0.50/0.60
+  seed 1
+    abrupt     geo 0.70/0.72 lag 0.69 det 0.25/0.37/0.49 | net 0.59/0.60 lag 0.56 det 0.18/0.25/0.37 | err 0.55/0.56 lag 0.53 det 0.08/0.13/0.24 | rel 0.63/0.65 lag 0.60 det 0.14/0.22/0.33 | fs 0.46/0.49 lag 0.51 det 0.19/0.33/0.53 | r 0.45/0.44 lag 0.47 det 0.08/0.15/0.28 | evid 0.65/0.67 lag 0.64 det 0.24/0.35/0.49 | count 0.55/0.60
+    recurring  geo 0.69/0.70 lag 0.68 det 0.25/0.35/0.44 | net 0.59/0.59 lag 0.56 det 0.13/0.21/0.32 | err 0.55/0.54 lag 0.53 det 0.07/0.14/0.23 | rel 0.63/0.64 lag 0.58 det 0.16/0.24/0.37 | fs 0.45/0.48 lag 0.47 det 0.10/0.20/0.31 | r 0.46/0.47 lag 0.48 det 0.06/0.13/0.24 | evid 0.65/0.65 lag 0.62 det 0.21/0.32/0.44 | count 0.54/0.61
+    svs        geo 0.73/0.72 lag 0.73 det 0.23/0.35/0.41 | net 0.59/0.57 lag 0.60 det 0.14/0.23/0.30 | err 0.53/0.52 lag 0.54 det 0.06/0.13/0.19 | rel 0.64/0.65 lag 0.62 det 0.14/0.22/0.29 | fs 0.63/0.58 lag 0.67 det 0.38/0.51/0.62 | r 0.47/0.49 lag 0.49 det 0.06/0.13/0.21 | evid 0.66/0.65 lag 0.66 det 0.22/0.32/0.39 | count 0.47/0.45
+    svs-rec    geo 0.69/0.69 lag 0.66 det 0.18/0.25/0.32 | net 0.58/0.57 lag 0.56 det 0.12/0.19/0.25 | err 0.54/0.54 lag 0.51 det 0.09/0.14/0.20 | rel 0.62/0.62 lag 0.57 det 0.10/0.16/0.22 | fs 0.52/0.49 lag 0.54 det 0.12/0.21/0.30 | r 0.47/0.48 lag 0.50 det 0.07/0.15/0.21 | evid 0.64/0.64 lag 0.60 det 0.18/0.27/0.33 | count 0.46/0.45
+    rec3       geo 0.68/0.69 lag 0.69 det 0.25/0.36/0.48 | net 0.58/0.58 lag 0.57 det 0.17/0.25/0.36 | err 0.55/0.55 lag 0.52 det 0.08/0.17/0.26 | rel 0.66/0.66 lag 0.61 det 0.17/0.25/0.34 | fs 0.44/0.48 lag 0.49 det 0.13/0.23/0.41 | r 0.44/0.43 lag 0.48 det 0.05/0.10/0.22 | evid 0.66/0.66 lag 0.62 det 0.24/0.37/0.49 | count 0.54/0.59
+    all        geo 0.70/0.71 lag 0.69 det 0.23/0.33/0.41 | net 0.58/0.58 lag 0.57 det 0.15/0.22/0.31 | err 0.54/0.54 lag 0.52 det 0.08/0.14/0.22 | rel 0.63/0.65 lag 0.60 det 0.14/0.21/0.30 | fs 0.51/0.52 lag 0.54 det 0.20/0.31/0.44 | r 0.46/0.45 lag 0.49 det 0.07/0.13/0.23 | evid 0.65/0.65 lag 0.62 det 0.21/0.32/0.41 | count 0.50/0.60
+  seed 2
+    abrupt     geo 0.68/0.70 lag 0.68 det 0.24/0.36/0.50 | net 0.59/0.60 lag 0.56 det 0.18/0.26/0.39 | err 0.55/0.56 lag 0.53 det 0.08/0.14/0.25 | rel 0.63/0.65 lag 0.60 det 0.15/0.24/0.36 | fs 0.46/0.49 lag 0.51 det 0.18/0.31/0.53 | r 0.47/0.45 lag 0.47 det 0.08/0.14/0.26 | evid 0.65/0.67 lag 0.64 det 0.25/0.36/0.51 | count 0.55/0.60
+    recurring  geo 0.69/0.70 lag 0.67 det 0.26/0.36/0.46 | net 0.59/0.59 lag 0.56 det 0.13/0.21/0.32 | err 0.55/0.54 lag 0.53 det 0.07/0.14/0.23 | rel 0.63/0.64 lag 0.59 det 0.17/0.24/0.37 | fs 0.45/0.48 lag 0.47 det 0.08/0.18/0.30 | r 0.48/0.48 lag 0.49 det 0.08/0.15/0.25 | evid 0.65/0.65 lag 0.62 det 0.21/0.32/0.43 | count 0.54/0.61
+    svs        geo 0.73/0.72 lag 0.73 det 0.26/0.38/0.45 | net 0.59/0.57 lag 0.60 det 0.14/0.24/0.30 | err 0.53/0.52 lag 0.54 det 0.06/0.13/0.20 | rel 0.65/0.66 lag 0.62 det 0.14/0.22/0.30 | fs 0.63/0.58 lag 0.67 det 0.38/0.51/0.62 | r 0.48/0.48 lag 0.50 det 0.06/0.14/0.20 | evid 0.66/0.66 lag 0.66 det 0.22/0.32/0.39 | count 0.47/0.45
+    svs-rec    geo 0.69/0.68 lag 0.66 det 0.20/0.27/0.34 | net 0.58/0.57 lag 0.56 det 0.12/0.19/0.26 | err 0.54/0.54 lag 0.51 det 0.09/0.14/0.21 | rel 0.62/0.61 lag 0.58 det 0.10/0.16/0.23 | fs 0.53/0.50 lag 0.55 det 0.13/0.22/0.31 | r 0.49/0.50 lag 0.50 det 0.07/0.14/0.21 | evid 0.64/0.63 lag 0.60 det 0.16/0.25/0.32 | count 0.46/0.45
+    rec3       geo 0.68/0.70 lag 0.69 det 0.26/0.36/0.49 | net 0.59/0.59 lag 0.58 det 0.17/0.26/0.37 | err 0.55/0.55 lag 0.52 det 0.08/0.17/0.27 | rel 0.66/0.66 lag 0.61 det 0.17/0.27/0.35 | fs 0.44/0.48 lag 0.48 det 0.12/0.23/0.39 | r 0.47/0.45 lag 0.47 det 0.06/0.13/0.24 | evid 0.66/0.66 lag 0.62 det 0.25/0.37/0.50 | count 0.54/0.59
+    all        geo 0.70/0.70 lag 0.68 det 0.24/0.34/0.44 | net 0.58/0.58 lag 0.57 det 0.15/0.23/0.32 | err 0.54/0.54 lag 0.52 det 0.08/0.14/0.23 | rel 0.63/0.65 lag 0.60 det 0.14/0.22/0.31 | fs 0.51/0.52 lag 0.54 det 0.20/0.31/0.44 | r 0.48/0.46 lag 0.49 det 0.07/0.14/0.23 | evid 0.65/0.66 lag 0.62 det 0.21/0.32/0.41 | count 0.50/0.60

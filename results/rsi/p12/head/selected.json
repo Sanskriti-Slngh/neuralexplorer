@@ -1,0 +1,81 @@
+{
+ "0": {
+  "best": {
+   "boost:err": "boost:err:0.5:2.0:3.0",
+   "boost:evid": "boost:evid:0.5:3.0:1.0",
+   "boost:fs": "boost:fs:0.5:3.0:3.0",
+   "boost:geo": "boost:geo:0.5:3.0:1.0",
+   "boost:net": "boost:net:0.5:1.0:3.0",
+   "boost:r": "boost:r:0.5:3.0:1.0",
+   "boost:rel": "boost:rel:0.7:3.0:1.0",
+   "const": "const:0.3",
+   "floor": "floor:0.3",
+   "learned": "learned",
+   "lrecall": "lrecall",
+   "nassar": "nassar:0.125:0.3:0.2",
+   "orecall": "orecall:0.2:0.3",
+   "oreset": "oreset:0.2:0.6",
+   "reset:err": "reset:err:0.3:0.5:3.0",
+   "reset:evid": "reset:evid:0.3:0.5:3.0",
+   "reset:fs": "reset:fs:0.3:0.7:3.0",
+   "reset:geo": "reset:geo:0.3:0.5:1.5",
+   "reset:net": "reset:net:0.3:0.5:2.0",
+   "reset:r": "reset:r:0.4:0.5:1.0",
+   "reset:rel": "reset:rel:0.4:0.7:3.0",
+   "soft:err": "soft:err:0.3:0.7:1.5:1.0",
+   "soft:evid": "soft:evid:0.1:0.7:1.0:1.0",
+   "soft:fs": "soft:fs:0.3:0.5:1.5:1.0",
+   "soft:geo": "soft:geo:0.3:0.5:2.0:1.0",
+   "soft:net": "soft:net:0.3:0.5:1.5:1.0",
+   "soft:r": "soft:r:0.2:0.7:1.0:3.0",
+   "soft:rel": "soft:rel:0.2:1.0:3.0:1.0"
+  },
+  "envbest": {
+   "stationary": "floor:0.1",
+   "gradual": "floor:0.3",
+   "abrupt": "floor:0.4",
+   "recurring": "floor:0.3",
+   "svs": "floor:0.3",
+   "svs-rec": "floor:0.1",
+   "rec3": "floor:0.4"
+  }
+ },
+ "1": {
+  "best": {
+   "const": "const:0.3",
+   "floor": "floor:0.3",
+   "learned": "learned",
+   "lrecall": "lrecall",
+   "orecall": "orecall:0.2:0.3",
+   "oreset": "oreset:0.2:0.6"
+  },
+  "envbest": {
+   "stationary": "floor:0.1",
+   "gradual": "floor:0.4",
+   "abrupt": "floor:0.4",
+   "recurring": "floor:0.3",
+   "svs": "floor:0.3",
+   "svs-rec": "floor:0.2",
+   "rec3": "const:0.5"
+  }
+ },
+ "2": {
+  "best": {
+   "const": "const:0.3",
+   "floor": "floor:0.3",
+   "learned": "learned",
+   "lrecall": "lrecall",
+   "orecall": "orecall:0.2:0.3",
+   "oreset": "oreset:0.2:0.6"
+  },
+  "envbest": {
+   "stationary": "floor:0.1",
+   "gradual": "floor:0.4",
+   "abrupt": "floor:0.4",
+   "recurring": "floor:0.3",
+   "svs": "floor:0.3",
+   "svs-rec": "floor:0.2",
+   "rec3": "floor:0.4"
+  }
+ }
+}

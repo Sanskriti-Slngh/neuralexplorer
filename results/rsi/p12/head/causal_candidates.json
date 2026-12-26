@@ -1,0 +1,27 @@
+{
+ "nassar": [
+  "nassar:0.125:0.3:0.2",
+  "nassar:0.067:0.3:0.3",
+  "nassar:0.067:1.0:0.3"
+ ],
+ "soft:evid": [
+  "soft:evid:0.1:0.7:1.0:1.0",
+  "soft:evid:0.3:0.5:2.0:1.0",
+  "soft:evid:0.05:0.5:0.5:1.0"
+ ],
+ "boost:evid": [
+  "boost:evid:0.5:3.0:1.0",
+  "boost:evid:0.5:1.5:1.0",
+  "boost:evid:0.5:0.5:3.0"
+ ],
+ "soft:net": [
+  "soft:net:0.3:0.5:1.5:1.0",
+  "soft:net:0.2:0.5:1.0:1.0",
+  "soft:net:0.2:0.7:2.0:1.0"
+ ],
+ "boost:net": [
+  "boost:net:0.5:1.0:3.0",
+  "boost:net:0.5:2.0:1.0",
+  "boost:net:0.5:1.0:1.0"
+ ]
+}
