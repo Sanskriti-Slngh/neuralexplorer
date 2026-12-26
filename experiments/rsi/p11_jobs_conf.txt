@@ -1,0 +1,35 @@
+# Phase 11 confirmation set (research/rsi_phase11_plan.md): flagged secondary contrasts from the test report are re-tested on p11-drift-conf; same arms as test
+../p11/drift/conf/Q7-drift_0.pt | p11_drift.py net Q7-drift 0 conf {P2}/../p11/drift/conf/Q7-drift_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Count-drift_0.pt | p11_drift.py net Count-drift 0 conf {P2}/../p11/drift/conf/Count-drift_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Rate-drift_0.pt | p11_drift.py net Rate-drift 0 conf {P2}/../p11/drift/conf/Rate-drift_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7_0.pt | p11_drift.py net Q7 0 conf {P2}/../p11/drift/conf/Q7_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rate_0.pt | p11_drift.py net Q7-drift:rate 0 conf {P2}/../p11/drift/conf/Q7-drift_rate_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_eps=dev_0.pt | p11_drift.py net Q7-drift:eps=dev 0 conf {P2}/../p11/drift/conf/Q7-drift_eps=dev_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_eps=e2_0.pt | p11_drift.py net Q7-drift:eps=e2 0 conf {P2}/../p11/drift/conf/Q7-drift_eps=e2_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rmean_0.pt | p11_drift.py net Q7-drift:rmean 0 conf {P2}/../p11/drift/conf/Q7-drift_rmean_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rshuffle_0.pt | p11_drift.py net Q7-drift:rshuffle 0 conf {P2}/../p11/drift/conf/Q7-drift_rshuffle_0.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_1.pt | p11_drift.py net Q7-drift 1 conf {P2}/../p11/drift/conf/Q7-drift_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Count-drift_1.pt | p11_drift.py net Count-drift 1 conf {P2}/../p11/drift/conf/Count-drift_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Rate-drift_1.pt | p11_drift.py net Rate-drift 1 conf {P2}/../p11/drift/conf/Rate-drift_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7_1.pt | p11_drift.py net Q7 1 conf {P2}/../p11/drift/conf/Q7_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rate_1.pt | p11_drift.py net Q7-drift:rate 1 conf {P2}/../p11/drift/conf/Q7-drift_rate_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_eps=dev_1.pt | p11_drift.py net Q7-drift:eps=dev 1 conf {P2}/../p11/drift/conf/Q7-drift_eps=dev_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_eps=e2_1.pt | p11_drift.py net Q7-drift:eps=e2 1 conf {P2}/../p11/drift/conf/Q7-drift_eps=e2_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rmean_1.pt | p11_drift.py net Q7-drift:rmean 1 conf {P2}/../p11/drift/conf/Q7-drift_rmean_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rshuffle_1.pt | p11_drift.py net Q7-drift:rshuffle 1 conf {P2}/../p11/drift/conf/Q7-drift_rshuffle_1.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_2.pt | p11_drift.py net Q7-drift 2 conf {P2}/../p11/drift/conf/Q7-drift_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Count-drift_2.pt | p11_drift.py net Count-drift 2 conf {P2}/../p11/drift/conf/Count-drift_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Rate-drift_2.pt | p11_drift.py net Rate-drift 2 conf {P2}/../p11/drift/conf/Rate-drift_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7_2.pt | p11_drift.py net Q7 2 conf {P2}/../p11/drift/conf/Q7_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rate_2.pt | p11_drift.py net Q7-drift:rate 2 conf {P2}/../p11/drift/conf/Q7-drift_rate_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_eps=dev_2.pt | p11_drift.py net Q7-drift:eps=dev 2 conf {P2}/../p11/drift/conf/Q7-drift_eps=dev_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_eps=e2_2.pt | p11_drift.py net Q7-drift:eps=e2 2 conf {P2}/../p11/drift/conf/Q7-drift_eps=e2_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rmean_2.pt | p11_drift.py net Q7-drift:rmean 2 conf {P2}/../p11/drift/conf/Q7-drift_rmean_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/Q7-drift_rshuffle_2.pt | p11_drift.py net Q7-drift:rshuffle 2 conf {P2}/../p11/drift/conf/Q7-drift_rshuffle_2.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/R-mean.pt | p11_drift.py conv R-mean conf {P2}/../p11/drift/conf/R-mean.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/R-forget.pt | p11_drift.py conv R-forget conf {P2}/../p11/drift/conf/R-forget.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/R-sched.pt | p11_drift.py conv R-sched conf {P2}/../p11/drift/conf/R-sched.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/R-adapt.pt | p11_drift.py conv R-adapt conf {P2}/../p11/drift/conf/R-adapt.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/R-evid.pt | p11_drift.py conv R-evid conf {P2}/../p11/drift/conf/R-evid.pt | after=../p11/drift_tuned_b.done
+../p11/drift/conf/R-track.pt | p11_drift.py conv R-track conf {P2}/../p11/drift/conf/R-track.pt | after=../p11/drift_tuned_b.done
+../p11/drift_errs/conf.pt | p11_deval.py conf | after=../p11/drift/conf/Q7-drift_0.pt,../p11/drift/conf/Count-drift_0.pt,../p11/drift/conf/Rate-drift_0.pt,../p11/drift/conf/Q7_0.pt,../p11/drift/conf/Q7-drift_rate_0.pt,../p11/drift/conf/Q7-drift_eps=dev_0.pt,../p11/drift/conf/Q7-drift_eps=e2_0.pt,../p11/drift/conf/Q7-drift_rmean_0.pt,../p11/drift/conf/Q7-drift_rshuffle_0.pt,../p11/drift/conf/Q7-drift_1.pt,../p11/drift/conf/Count-drift_1.pt,../p11/drift/conf/Rate-drift_1.pt,../p11/drift/conf/Q7_1.pt,../p11/drift/conf/Q7-drift_rate_1.pt,../p11/drift/conf/Q7-drift_eps=dev_1.pt,../p11/drift/conf/Q7-drift_eps=e2_1.pt,../p11/drift/conf/Q7-drift_rmean_1.pt,../p11/drift/conf/Q7-drift_rshuffle_1.pt,../p11/drift/conf/Q7-drift_2.pt,../p11/drift/conf/Count-drift_2.pt,../p11/drift/conf/Rate-drift_2.pt,../p11/drift/conf/Q7_2.pt,../p11/drift/conf/Q7-drift_rate_2.pt,../p11/drift/conf/Q7-drift_eps=dev_2.pt,../p11/drift/conf/Q7-drift_eps=e2_2.pt,../p11/drift/conf/Q7-drift_rmean_2.pt,../p11/drift/conf/Q7-drift_rshuffle_2.pt,../p11/drift/conf/R-mean.pt,../p11/drift/conf/R-forget.pt,../p11/drift/conf/R-sched.pt,../p11/drift/conf/R-adapt.pt,../p11/drift/conf/R-evid.pt,../p11/drift/conf/R-track.pt
