@@ -214,6 +214,7 @@ recurrence model, and transfers to unseen recurrence structures.
   - Phase 11: the stationary trainings measured 3.5 CPU-h each, so the pre-registered budget rule was applied at 04:00 and the six
     priority-6 trainings were cut (research/rsi_phase11_log.md). Phase 11 is now projected at about 74-77 CPU-h.
   - Combined projection: about 84-87 of the authorised 100.
+  - *Addendum 2026-12-26 10:30 (actuals):* Phase 11 finished at about 63.3 CPU-h (55.6 training + 7.7 evaluation; the last trainings took about 2.4 h, not 3.5). Combined use is about 72.6 of 100, leaving about 27 CPU-h. The priority-6 cut stands as applied.
 - **Stage 0:** about 5 CPU-h (0-A 1.5, 0-B 1, 0-C 1.5, 0-D 1.2). It fits within the 100 CPU-h total.
 - **Stage 1:** about 22 CPU-h, needing a new budget.
 - All on the laptop CPU, at most 3 concurrent trainings.
