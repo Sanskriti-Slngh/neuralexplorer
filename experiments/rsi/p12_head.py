@@ -347,6 +347,10 @@ def zstats_for(seed):
 def run(seed, split, group, ctls=None):
     m = load_net(seed)
     eps = m.log_eps.exp().item()
+    if ctls is None and "@" in group:                  # chunk i of n of a group: GROUP@i/n
+        g, ij = group.split("@")
+        i, n = map(int, ij.split("/"))
+        ctls = GROUPS[g][i::n]
     for ctl in ctls or GROUPS[group]:
         out = fname(split, seed, ctl)
         if os.path.exists(out):
