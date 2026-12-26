@@ -134,13 +134,14 @@ def signals():
     say("   strata: task index j in [1,8], [9,24], [25,48], [49,71]; 'strat' = mean AUC within strata (removes what the count explains);"
         " 'lag1' = signal at task j+1 for a change at j; latency: share of changes detected within 0 / 1 / 3 tasks at a 5% per-task"
         " false-alarm rate calibrated per task index on stationary streams")
-    names = H.SIGS + ("count",)
+    names = H.ALLSIGS + ("count",)
+    cols = [H.SIGCOL[s] for s in H.ALLSIGS]
     for seed in (0, 1, 2):
         r = load("a", seed, "learned")
         if r is None:
             continue
         stat = torch.cat([r[f"rec/stationary/{c}"] for c in CLS])               # [n, 72, 8]
-        thr = torch.quantile(stat[..., :6], 0.95, dim=0)                         # [72, 6] per task index
+        thr = torch.quantile(stat[..., cols], 0.95, dim=0)                       # [72, 7] per task index
         say(f"  seed {seed}")
         for env in CHANGEPOINT_ENVS + ("all",):
             envs = CHANGEPOINT_ENVS if env == "all" else (env,)
@@ -148,7 +149,7 @@ def signals():
             ch = torch.cat([info[f"change/{e}/{c}"] for e in envs for c in CLS])[:, :H.P11]   # [n, 72]
             row = []
             for i, s in enumerate(names):
-                v = torch.arange(H.P11, dtype=torch.float).expand_as(ch) if s == "count" else rec[..., i]
+                v = torch.arange(H.P11, dtype=torch.float).expand_as(ch) if s == "count" else rec[..., H.SIGCOL[s]]
                 m = torch.ones_like(ch)
                 m[:, 0] = False
                 a_all = auc(v[ch & m], v[~ch & m])
@@ -208,7 +209,7 @@ def estimate():
         rows = [("const (best on a)", sel[s]["best"].get("const")), ("floor (best on a)", sel[s]["best"].get("floor"))]
         rows += [(f"oracle {f}", sel[s]["best"].get(f)) for f in ("oreset", "orecall", "lrecall")]
         sel0 = sel["0"]["best"]                                          # causal families were tuned on seed 0
-        rows += [(f"causal {f}", sel0.get(f)) for f in sorted(sel0) if f.split(":")[0] in ("soft", "boost", "reset")]
+        rows += [(f"causal {f}", sel0.get(f)) for f in sorted(sel0) if f.split(":")[0] in ("soft", "boost", "reset", "nassar")]
         entries = [(n, c, load("b", seed, c) if c else None) for n, c in rows]
         eb = sel[s]["envbest"]
         envres = {e: load("b", seed, eb[e]) for e in H.ENVS12}

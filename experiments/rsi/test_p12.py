@@ -61,4 +61,8 @@ t2["xp"], t2["yp"] = t["xp"].clone(), t["yp"].clone()
 t2["xp"][:, 40:], t2["yp"][:, 40:] = torch.randn_like(t["xp"][:, 40:]), torch.randn_like(t["yp"][:, 40:])
 _, r2 = H.traj(m, t2, "reset:geo:0.2:1.0:0.5", zs)
 check("causal: eta before task 40 unaffected by later tasks", torch.equal(r1[:, :40], r2[:, :40]) and not torch.equal(r1[:, 40:], r2[:, 40:]))
+zs = {sg: (torch.zeros(80), torch.ones(80)) for sg in H.ALLSIGS}
+_, r3 = H.traj(m, t, "nassar:0.125:1.0:0.1", zs)
+_, r4 = H.traj(m, t2, "nassar:0.125:1.0:0.1", zs)
+check("nassar runs, eta in (0, 1], causal", bool(((r3[..., 0] > 0) & (r3[..., 0] <= 1)).all()) and torch.equal(r3[:, :40], r4[:, :40]))
 print("ALL PASS" if ok else "SOME FAILED")

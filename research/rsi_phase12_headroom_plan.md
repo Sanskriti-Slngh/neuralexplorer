@@ -55,3 +55,11 @@ rec3), stationary, and all six changing environments pooled.
 
 ## Compute
 Profiled before the run; cap for the whole headroom study 8 CPU-h (laptop CPU, at most 3 processes, alongside Phase 11's queues).
+
+## Addendum 1 (2026-12-26 01:12, before any causal-controller or evidence-signal result)
+Following the literature review (research/rsi_phase12_literature.md, sections 1 and 5), two additions, so that the strongest
+conventional approach is also tested inside the identical network writer: (a) signal `evid` = GP log-evidence of the completed task
+under the identity minus under the current geometry (R-evid's statistic); it joins the soft / boost / reset families; (b) a
+change-probability controller `nassar:H:KAP:F` (Nassar et al. 2010; BOCPD-style expected run length), 12 random configurations from
+H in {1/30, 1/15, 1/8, 1/4}, KAP in {0.3, 1, 3}, F in {0.05, 0.1, 0.2, 0.3}. The 'learned' runs of split a were regenerated to
+record `evid` (identical otherwise). Causal configurations: 167. Estimated added cost about 0.6 CPU-h; the 8 CPU-h cap stands.

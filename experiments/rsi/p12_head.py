@@ -24,6 +24,10 @@ Signals (computed at the close of the completed task only, from that task's 5 ex
   rel   log(err under the current geometry / err under the identity)
   fs    1 - cos(M_fast, M_slow), shadow accumulators of G_task with eta 0.5 and 0.05 (fast vs slow learner disagreement)
   r     fresh-path responsibility (Phase 11's experience signal)
+  evid  GP log-evidence of the task under the identity minus under the current geometry (R-evid's statistic; addendum 1)
+  nassar:H:KAP:F               causal change-probability controller (Nassar et al. 2010 / BOCPD-style, addendum 1):
+                               cp = H e^(KAP evid) / (H e^(KAP evid) + 1 - H); eta = cp + (1 - cp) max(F, 1 / (rl + 1));
+                               expected run length rl <- (1 - cp)(rl + 1)
 z_SIG = (SIG - mu_N) / sd_N with mu_N, sd_N from the 'learned' run on STATIONARY streams of split a (null calibration).
 
 Environments (72 history tasks, probes every 4 tasks, as Phase 11): stationary, gradual, abrupt, recurring (Phase 11 processes, new
@@ -61,6 +65,8 @@ SPLITS = {"a": "p12-dev-a", "b": "p12-dev-b"}        # p12-conf is reserved: nev
 N_PER = 40                                          # streams per (environment, class): 10 schedules x 4
 P11, PROBES, D, RUN = DR.P11, DR.PROBES, DR.D, DR.RUN
 SIGS = ("geo", "net", "err", "rel", "fs", "r")
+ALLSIGS = SIGS + ("evid",)                          # 'evid' (addendum 1) is stored after eta and eta_net: record columns 0-5, 6 eta, 7 eta_net, 8 evid
+SIGCOL = {s: i for i, s in enumerate(SIGS)} | {"evid": 8}
 KW = 25                                             # worlds drawn per stream
 
 
@@ -194,6 +200,7 @@ class CtlQ(M11.MultiQ11):
         self.bank = torch.zeros(Bt, 3 * KW, D, D)
         self.kdet = torch.zeros(Bt)
         self.last_det = torch.full((Bt,), -10.0)
+        self.rl = torch.zeros(Bt)
         self.rec = []
 
     def close(self, st):
@@ -217,7 +224,10 @@ class CtlQ(M11.MultiQ11):
         eI = preq_err(x, y, torch.eye(D).expand(Bt, D, D))
         self.Mf = torch.where(first[:, None, None], Gt, 0.5 * self.Mf + 0.5 * Gt)
         self.Ms = torch.where(first[:, None, None], Gt, 0.95 * self.Ms + 0.05 * Gt)
-        sig = dict(geo=geo, net=net, err=eA, rel=torch.log(eA.clamp(min=1e-6) / eI.clamp(min=1e-6)), fs=1 - cosF(self.Mf, self.Ms), r=r0)
+        A = st["Q"] / torch.linalg.eigvalsh(st["Q"])[:, -1].clamp(min=1e-12)[:, None, None]
+        evid = DR.evidence(x, y, torch.eye(D).expand(Bt, D, D)) - DR.evidence(x, y, A)
+        sig = dict(geo=geo, net=net, err=eA, rel=torch.log(eA.clamp(min=1e-6) / eI.clamp(min=1e-6)), fs=1 - cosF(self.Mf, self.Ms), r=r0,
+                   evid=evid)
         eta, Mold = self.control(st, sig, eta_net, Mold, j, info, first)
         eta = torch.where(first, eta_net, eta).clamp(0, 1)       # the first write is the network's own (about 1) for every controller
         Macc = (1 - eta)[:, None, None] * Mold + eta[:, None, None] * Gt
@@ -226,7 +236,7 @@ class CtlQ(M11.MultiQ11):
         if "wid" in info:
             ar = torch.arange(Bt)
             self.bank[ar, info["wid"][:, j]] = Macc
-        self.rec.append(torch.stack([sig[s] for s in SIGS] + [eta, eta_net], 1))
+        self.rec.append(torch.stack([sig[s] for s in SIGS] + [eta, eta_net, evid], 1))
         out.update(Macc=Macc, Q=torch.where(on[:, None, None], self.Qof(Macc), st["Q"]))
         return out
 
@@ -266,6 +276,13 @@ class CtlQ(M11.MultiQ11):
             self.last_det = torch.where(fire, torch.full_like(self.last_det, j), self.last_det)
             self.kdet = torch.where(fire, torch.zeros(Bt), torch.where(first, torch.zeros(Bt), self.kdet + 1))
             return torch.where(fire, torch.full((Bt,), Cc), torch.maximum(torch.full((Bt,), F), 1 / (self.kdet + 1))), Mold
+        if kind == "nassar":
+            h, kap, F = map(float, a)
+            lr = torch.log(torch.tensor(h)) + kap * sig["evid"]
+            cp = torch.sigmoid(lr - torch.log(torch.tensor(1 - h)))
+            eta = cp + (1 - cp) * torch.maximum(torch.full((Bt,), F), 1 / (self.rl + 1))
+            self.rl = torch.where(first, torch.ones(Bt), (1 - cp) * (self.rl + 1))
+            return eta, Mold
         raise ValueError(self.ctl)
 
 
@@ -312,13 +329,15 @@ OF = (0.02, 0.05, 0.1, 0.2, 0.3, 0.4)
 
 def causal_grid(n=8):
     out = []
-    for s in SIGS:
+    for s in ALLSIGS:
         rng = random.Random(f"p12/causal/{s}")
         for _ in range(n):
             out.append(f"soft:{s}:{rng.choice((0.05, 0.1, 0.2, 0.3))}:{rng.choice((0.5, 0.7, 1.0))}:{rng.choice((0.5, 1.0, 1.5, 2.0, 3.0))}:{rng.choice((1.0, 3.0))}")
             out.append(f"boost:{s}:{rng.choice((0.5, 0.7, 1.0))}:{rng.choice((0.5, 1.0, 1.5, 2.0, 3.0))}:{rng.choice((1.0, 3.0))}")
             out.append(f"reset:{s}:{rng.choice((0.1, 0.2, 0.3, 0.4))}:{rng.choice((0.5, 0.7, 1.0))}:{rng.choice((1.0, 1.5, 2.0, 3.0))}")
-    return sorted(set(out))
+    rng = random.Random("p12/causal/nassar")
+    nas = [f"nassar:{h}:{k}:{f}" for h in (0.033, 0.067, 0.125, 0.25) for k in (0.3, 1.0, 3.0) for f in (0.05, 0.1, 0.2, 0.3)]
+    return sorted(set(out)) + sorted(rng.sample(nas, 12))
 
 
 GROUPS = {
@@ -338,8 +357,8 @@ def zstats_for(seed):
     f = f"{R12}/head/a/s{seed}/learned.pt"
     rec = torch.cat([torch.load(f, weights_only=False)[f"rec/stationary/{c}"] for c in W.HELD])   # [n, 72, 8]
     out = {}
-    for i, s in enumerate(SIGS):
-        v = rec[..., i]
+    for s in ALLSIGS:
+        v = rec[..., SIGCOL[s]]
         out[s] = (v.mean(0), v.std(0).clamp(min=1e-4))
     return out
 
