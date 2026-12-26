@@ -1,0 +1,290 @@
+PHASE 12 HEADROOM STUDY: split b (estimation; exploratory). Metric: native e(1-10); differences vs the network's own (learned count-based) eta; 95% cluster-bootstrap intervals over schedules within (environment, class).
+Scale: |d| >= 0.02 meaningful, 0.01-0.02 marginal, < 0.01 negligible (Phase 11's practical margin).
+Output coverage (every expected configuration and seed):
+  coverage [info+conv] seed -: 10/10
+  coverage [a: learned/base/oracle] seed 0: 40/40; seed 1: 40/40; seed 2: 40/40
+  coverage [a: causal (seed 0, full grid)] seed 0: 167/167
+  coverage [a: causal candidates (seeds 1-2)] seed 1: 15/15; seed 2: 15/15
+  coverage [a: recall grid (addendum 2)] seed 0: 30/30; seed 1: 30/30; seed 2: 30/30
+  coverage [a: piecewise-oracle descent (seed 0)] seed 0: 6/6
+  coverage [b: original plan] seed 0: 30/30; seed 1: 15/15; seed 2: 15/15
+  coverage [b: addendum 2] seed 0: 24/24; seed 1: 24/24; seed 2: 24/24
+  => ALL EXPECTED OUTPUTS PRESENT
+
+== seed 0
+  const (best on a)            const:0.3                          all-changing -0.0002 [-0.0008, +0.0004] | P11-envs +0.0006 [-0.0003, +0.0015] | volatility-envs -0.0011 [-0.0019, -0.0001] | stationary -0.0027 [-0.0037, -0.0016]
+  floor (best on a)            floor:0.3                          all-changing -0.0005 [-0.0011, +0.0001] | P11-envs +0.0003 [-0.0005, +0.0012] | volatility-envs -0.0014 [-0.0023, -0.0006] | stationary -0.0029 [-0.0040, -0.0018]
+  oracle oreset                oreset:0.2:0.6                     all-changing -0.0017 [-0.0029, -0.0007] | P11-envs -0.0017 [-0.0032, -0.0001] | volatility-envs -0.0018 [-0.0033, -0.0002] | stationary -0.0083 [-0.0106, -0.0058]
+  oracle orecall               orecall:0.2:0.3                    all-changing -0.0072 [-0.0087, -0.0059] | P11-envs -0.0062 [-0.0083, -0.0042] | volatility-envs -0.0082 [-0.0101, -0.0064] | stationary -0.0083 [-0.0106, -0.0058]
+  oracle lrecall               lrecall                            all-changing -0.0059 [-0.0069, -0.0051] | P11-envs -0.0055 [-0.0071, -0.0042] | volatility-envs -0.0063 [-0.0074, -0.0053] | stationary +0.0000 [+0.0000, +0.0000]
+  causal boost:err [tuned on this seed] boost:err:0.5:2.0:3.0              all-changing -0.0000 [-0.0003, +0.0002] | P11-envs -0.0000 [-0.0002, +0.0002] | volatility-envs -0.0001 [-0.0005, +0.0003] | stationary +0.0004 [+0.0002, +0.0007]
+  causal boost:evid [tuned on this seed] boost:evid:0.5:3.0:1.0             all-changing +0.0002 [+0.0000, +0.0004] | P11-envs -0.0000 [-0.0002, +0.0002] | volatility-envs +0.0004 [+0.0001, +0.0007] | stationary +0.0009 [+0.0006, +0.0011]
+  causal boost:fs [tuned on this seed] boost:fs:0.5:3.0:3.0               all-changing +0.0005 [+0.0003, +0.0008] | P11-envs +0.0003 [+0.0001, +0.0005] | volatility-envs +0.0007 [+0.0003, +0.0012] | stationary +0.0005 [+0.0003, +0.0007]
+  causal boost:geo [tuned on this seed] boost:geo:0.5:3.0:1.0              all-changing +0.0005 [+0.0003, +0.0008] | P11-envs +0.0001 [-0.0002, +0.0004] | volatility-envs +0.0010 [+0.0006, +0.0014] | stationary +0.0022 [+0.0016, +0.0027]
+  causal boost:net [tuned on this seed] boost:net:0.5:1.0:3.0              all-changing +0.0005 [+0.0001, +0.0008] | P11-envs +0.0002 [-0.0002, +0.0006] | volatility-envs +0.0007 [+0.0002, +0.0013] | stationary +0.0014 [+0.0009, +0.0018]
+  causal boost:r [tuned on this seed] boost:r:0.5:3.0:1.0                all-changing +0.0002 [+0.0001, +0.0004] | P11-envs +0.0001 [-0.0002, +0.0003] | volatility-envs +0.0004 [+0.0002, +0.0007] | stationary +0.0005 [+0.0003, +0.0006]
+  causal boost:rel [tuned on this seed] boost:rel:0.7:3.0:1.0              all-changing +0.0008 [+0.0005, +0.0011] | P11-envs +0.0004 [-0.0000, +0.0007] | volatility-envs +0.0012 [+0.0008, +0.0017] | stationary +0.0023 [+0.0019, +0.0028]
+  causal nassar [tuned on this seed] nassar:0.125:0.3:0.2               all-changing -0.0016 [-0.0023, -0.0009] | P11-envs +0.0000 [-0.0008, +0.0009] | volatility-envs -0.0032 [-0.0044, -0.0022] | stationary -0.0047 [-0.0060, -0.0033]
+  causal reset:err [tuned on this seed] reset:err:0.3:0.5:3.0              all-changing -0.0005 [-0.0011, +0.0002] | P11-envs +0.0002 [-0.0006, +0.0011] | volatility-envs -0.0012 [-0.0022, -0.0003] | stationary -0.0023 [-0.0034, -0.0011]
+  causal reset:evid [tuned on this seed] reset:evid:0.3:0.5:3.0             all-changing -0.0005 [-0.0010, +0.0001] | P11-envs +0.0006 [-0.0002, +0.0013] | volatility-envs -0.0015 [-0.0024, -0.0007] | stationary -0.0027 [-0.0038, -0.0016]
+  causal reset:fs [tuned on this seed] reset:fs:0.3:0.7:3.0               all-changing +0.0008 [+0.0001, +0.0015] | P11-envs +0.0019 [+0.0010, +0.0027] | volatility-envs -0.0002 [-0.0014, +0.0009] | stationary -0.0021 [-0.0031, -0.0010]
+  causal reset:geo [tuned on this seed] reset:geo:0.3:0.5:1.5              all-changing +0.0020 [+0.0013, +0.0027] | P11-envs +0.0023 [+0.0015, +0.0030] | volatility-envs +0.0017 [+0.0007, +0.0029] | stationary +0.0043 [+0.0030, +0.0056]
+  causal reset:net [tuned on this seed] reset:net:0.3:0.5:2.0              all-changing +0.0002 [-0.0004, +0.0007] | P11-envs +0.0008 [+0.0001, +0.0016] | volatility-envs -0.0005 [-0.0015, +0.0003] | stationary -0.0014 [-0.0025, -0.0004]
+  causal reset:r [tuned on this seed] reset:r:0.4:0.5:1.0                all-changing +0.0013 [+0.0009, +0.0018] | P11-envs +0.0006 [+0.0001, +0.0011] | volatility-envs +0.0021 [+0.0015, +0.0028] | stationary +0.0035 [+0.0026, +0.0044]
+  causal reset:rel [tuned on this seed] reset:rel:0.4:0.7:3.0              all-changing +0.0013 [+0.0009, +0.0017] | P11-envs +0.0006 [+0.0001, +0.0012] | volatility-envs +0.0019 [+0.0013, +0.0025] | stationary +0.0033 [+0.0024, +0.0043]
+  causal soft:err [tuned on this seed] soft:err:0.3:0.7:1.5:1.0           all-changing +0.0006 [+0.0001, +0.0012] | P11-envs +0.0005 [-0.0002, +0.0012] | volatility-envs +0.0008 [-0.0002, +0.0017] | stationary +0.0022 [+0.0014, +0.0030]
+  causal soft:evid [tuned on this seed] soft:evid:0.1:0.7:1.0:1.0          all-changing -0.0008 [-0.0016, -0.0000] | P11-envs +0.0004 [-0.0008, +0.0015] | volatility-envs -0.0019 [-0.0032, -0.0007] | stationary -0.0019 [-0.0041, +0.0002]
+  causal soft:fs [tuned on this seed] soft:fs:0.3:0.5:1.5:1.0            all-changing +0.0016 [+0.0011, +0.0021] | P11-envs +0.0011 [+0.0004, +0.0018] | volatility-envs +0.0021 [+0.0014, +0.0030] | stationary +0.0021 [+0.0012, +0.0029]
+  causal soft:geo [tuned on this seed] soft:geo:0.3:0.5:2.0:1.0           all-changing +0.0006 [+0.0002, +0.0011] | P11-envs +0.0006 [-0.0001, +0.0012] | volatility-envs +0.0007 [+0.0001, +0.0014] | stationary +0.0017 [+0.0007, +0.0027]
+  causal soft:net [tuned on this seed] soft:net:0.3:0.5:1.5:1.0           all-changing +0.0001 [-0.0004, +0.0006] | P11-envs +0.0005 [-0.0001, +0.0010] | volatility-envs -0.0002 [-0.0012, +0.0007] | stationary -0.0001 [-0.0009, +0.0007]
+  causal soft:r [tuned on this seed] soft:r:0.2:0.7:1.0:3.0             all-changing +0.0018 [+0.0007, +0.0028] | P11-envs +0.0032 [+0.0018, +0.0047] | volatility-envs +0.0004 [-0.0011, +0.0018] | stationary -0.0040 [-0.0061, -0.0018]
+  causal soft:rel [tuned on this seed] soft:rel:0.2:1.0:3.0:1.0           all-changing +0.0002 [-0.0008, +0.0011] | P11-envs +0.0019 [+0.0005, +0.0032] | volatility-envs -0.0015 [-0.0029, -0.0001] | stationary -0.0035 [-0.0051, -0.0020]
+  oracle environment-level     per-env const/floor                all-changing -0.0015 [-0.0023, -0.0007] | P11-envs -0.0002 [-0.0009, +0.0005] | volatility-envs -0.0027 [-0.0043, -0.0012] | stationary -0.0107 [-0.0149, -0.0065]
+  conventional R-evid          dev-tuned (Phase 11)               all-changing +0.0049 [+0.0032, +0.0066] | P11-envs +0.0060 [+0.0037, +0.0085] | volatility-envs +0.0039 [+0.0013, +0.0064] | stationary +0.0030 [+0.0005, +0.0053]
+  conventional R-forget        dev-tuned (Phase 11)               all-changing +0.0095 [+0.0076, +0.0114] | P11-envs +0.0094 [+0.0068, +0.0121] | volatility-envs +0.0096 [+0.0067, +0.0124] | stationary +0.0159 [+0.0118, +0.0199]
+  conventional R-sched         dev-tuned (Phase 11)               all-changing +0.0050 [+0.0033, +0.0067] | P11-envs +0.0073 [+0.0050, +0.0097] | volatility-envs +0.0028 [+0.0004, +0.0053] | stationary -0.0029 [-0.0058, -0.0003]
+  conventional R-adapt         dev-tuned (Phase 11)               all-changing +0.0127 [+0.0107, +0.0148] | P11-envs +0.0140 [+0.0112, +0.0170] | volatility-envs +0.0115 [+0.0086, +0.0145] | stationary +0.0105 [+0.0070, +0.0140]
+  per environment (difference vs learned; learned's absolute value in brackets):
+    const (best on a)            stationary -0.003 gradual -0.001 abrupt +0.002 recurring +0.000 svs -0.001 svs-rec -0.003 rec3 +0.001
+    floor (best on a)            stationary -0.003 gradual -0.001 abrupt +0.002 recurring +0.000 svs -0.001 svs-rec -0.004 rec3 +0.000
+    oracle oreset                stationary -0.008 gradual +0.001 abrupt -0.002 recurring -0.004 svs -0.002 svs-rec -0.000 rec3 -0.003
+    oracle orecall               stationary -0.008 gradual +0.001 abrupt +0.001 recurring -0.020 svs -0.002 svs-rec -0.009 rec3 -0.014
+    oracle lrecall               stationary +0.000 gradual +0.000 abrupt +0.000 recurring -0.017 svs +0.000 svs-rec -0.006 rec3 -0.013
+    causal boost:err [tuned on this seed] stationary +0.000 gradual +0.000 abrupt +0.000 recurring -0.000 svs +0.000 svs-rec -0.000 rec3 -0.000
+    causal boost:evid [tuned on this seed] stationary +0.001 gradual +0.000 abrupt -0.000 recurring -0.000 svs +0.000 svs-rec +0.001 rec3 -0.000
+    causal boost:fs [tuned on this seed] stationary +0.001 gradual +0.001 abrupt -0.000 recurring +0.001 svs +0.001 svs-rec +0.001 rec3 +0.000
+    causal boost:geo [tuned on this seed] stationary +0.002 gradual +0.000 abrupt -0.000 recurring +0.000 svs +0.001 svs-rec +0.002 rec3 -0.000
+    causal boost:net [tuned on this seed] stationary +0.001 gradual +0.000 abrupt +0.001 recurring -0.000 svs +0.001 svs-rec +0.001 rec3 -0.000
+    causal boost:r [tuned on this seed] stationary +0.000 gradual +0.000 abrupt +0.000 recurring -0.000 svs +0.001 svs-rec +0.001 rec3 -0.000
+    causal boost:rel [tuned on this seed] stationary +0.002 gradual +0.001 abrupt -0.000 recurring +0.000 svs +0.001 svs-rec +0.002 rec3 +0.000
+    causal nassar [tuned on this seed] stationary -0.005 gradual -0.001 abrupt +0.002 recurring -0.001 svs -0.003 svs-rec -0.006 rec3 -0.001
+    causal reset:err [tuned on this seed] stationary -0.002 gradual -0.001 abrupt +0.002 recurring -0.000 svs -0.001 svs-rec -0.003 rec3 +0.000
+    causal reset:evid [tuned on this seed] stationary -0.003 gradual -0.001 abrupt +0.002 recurring +0.000 svs -0.001 svs-rec -0.003 rec3 +0.000
+    causal reset:fs [tuned on this seed] stationary -0.002 gradual +0.002 abrupt +0.002 recurring +0.002 svs +0.001 svs-rec -0.002 rec3 +0.000
+    causal reset:geo [tuned on this seed] stationary +0.004 gradual +0.003 abrupt +0.002 recurring +0.001 svs +0.003 svs-rec +0.003 rec3 -0.000
+    causal reset:net [tuned on this seed] stationary -0.001 gradual -0.000 abrupt +0.002 recurring +0.000 svs +0.000 svs-rec -0.002 rec3 -0.000
+    causal reset:r [tuned on this seed] stationary +0.003 gradual +0.001 abrupt +0.000 recurring +0.001 svs +0.002 svs-rec +0.003 rec3 +0.001
+    causal reset:rel [tuned on this seed] stationary +0.003 gradual +0.001 abrupt +0.000 recurring +0.001 svs +0.002 svs-rec +0.002 rec3 +0.001
+    causal soft:err [tuned on this seed] stationary +0.002 gradual +0.001 abrupt +0.001 recurring -0.000 svs +0.002 svs-rec -0.000 rec3 +0.000
+    causal soft:evid [tuned on this seed] stationary -0.002 gradual +0.001 abrupt +0.001 recurring -0.001 svs -0.000 svs-rec -0.002 rec3 -0.003
+    causal soft:fs [tuned on this seed] stationary +0.002 gradual +0.002 abrupt +0.000 recurring +0.001 svs +0.003 svs-rec +0.002 rec3 +0.001
+    causal soft:geo [tuned on this seed] stationary +0.002 gradual +0.001 abrupt +0.001 recurring +0.000 svs +0.001 svs-rec +0.002 rec3 -0.000
+    causal soft:net [tuned on this seed] stationary -0.000 gradual +0.000 abrupt +0.001 recurring -0.000 svs +0.001 svs-rec -0.001 rec3 -0.000
+    causal soft:r [tuned on this seed] stationary -0.004 gradual +0.003 abrupt +0.006 recurring +0.001 svs +0.000 svs-rec -0.003 rec3 +0.003
+    causal soft:rel [tuned on this seed] stationary -0.004 gradual +0.001 abrupt +0.004 recurring +0.000 svs -0.001 svs-rec -0.004 rec3 +0.001
+    oracle environment-level     stationary -0.011 gradual -0.001 abrupt +0.000 recurring +0.000 svs -0.001 svs-rec -0.008 rec3 +0.001
+    conventional R-evid          stationary +0.003 gradual +0.004 abrupt +0.010 recurring +0.004 svs +0.006 svs-rec -0.002 rec3 +0.008
+    conventional R-forget        stationary +0.016 gradual +0.007 abrupt +0.011 recurring +0.010 svs +0.008 svs-rec +0.011 rec3 +0.010
+    conventional R-sched         stationary -0.003 gradual +0.005 abrupt +0.014 recurring +0.003 svs +0.005 svs-rec -0.006 rec3 +0.009
+    conventional R-adapt         stationary +0.010 gradual +0.015 abrupt +0.016 recurring +0.010 svs +0.011 svs-rec +0.009 rec3 +0.014
+    learned (absolute)           stationary 0.374 gradual 0.450 abrupt 0.411 recurring 0.407 svs 0.482 svs-rec 0.431 rec3 0.447
+  recovery speed after a change to a NEW world, and error on RETURN to a world seen before (item 6; mean e(1-10) by k = tasks of the current world already written in this visit; change-point environments). Detection is reported on split a.
+    learned                      new: k0+ 0.614 k1+ 0.444 k2+ 0.479 k4+ 0.405 k8+ 0.418  | return: k0+ 0.511 k1+ 0.537 k2+ 0.511 k4+ 0.421 k8+ 0.363
+    const (best on a)            new: k0+ 0.609 k1+ 0.444 k2+ 0.483 k4+ 0.411 k8+ 0.417  | return: k0+ 0.503 k1+ 0.535 k2+ 0.509 k4+ 0.421 k8+ 0.361
+    floor (best on a)            new: k0+ 0.609 k1+ 0.444 k2+ 0.483 k4+ 0.410 k8+ 0.416  | return: k0+ 0.503 k1+ 0.535 k2+ 0.509 k4+ 0.421 k8+ 0.361
+    oracle oreset                new: k0+ 0.608 k1+ 0.438 k2+ 0.477 k4+ 0.408 k8+ 0.415  | return: k0+ 0.515 k1+ 0.528 k2+ 0.504 k4+ 0.420 k8+ 0.360
+    oracle orecall               new: k0+ 0.606 k1+ 0.444 k2+ 0.480 k4+ 0.410 k8+ 0.415  | return: k0+ 0.530 k1+ 0.464 k2+ 0.460 k4+ 0.394 k8+ 0.352
+    oracle lrecall               new: k0+ 0.614 k1+ 0.444 k2+ 0.479 k4+ 0.405 k8+ 0.418  | return: k0+ 0.529 k1+ 0.470 k2+ 0.463 k4+ 0.394 k8+ 0.358
+    causal boost:err [tuned on this seed] new: k0+ 0.613 k1+ 0.444 k2+ 0.478 k4+ 0.405 k8+ 0.418  | return: k0+ 0.512 k1+ 0.536 k2+ 0.509 k4+ 0.421 k8+ 0.363
+    causal boost:evid [tuned on this seed] new: k0+ 0.615 k1+ 0.444 k2+ 0.478 k4+ 0.405 k8+ 0.418  | return: k0+ 0.512 k1+ 0.536 k2+ 0.510 k4+ 0.420 k8+ 0.363
+    causal boost:fs [tuned on this seed] new: k0+ 0.616 k1+ 0.443 k2+ 0.479 k4+ 0.404 k8+ 0.418  | return: k0+ 0.511 k1+ 0.538 k2+ 0.511 k4+ 0.421 k8+ 0.364
+    causal boost:geo [tuned on this seed] new: k0+ 0.615 k1+ 0.442 k2+ 0.477 k4+ 0.405 k8+ 0.419  | return: k0+ 0.513 k1+ 0.536 k2+ 0.510 k4+ 0.421 k8+ 0.364
+    causal boost:net [tuned on this seed] new: k0+ 0.613 k1+ 0.445 k2+ 0.478 k4+ 0.405 k8+ 0.419  | return: k0+ 0.514 k1+ 0.537 k2+ 0.510 k4+ 0.421 k8+ 0.364
+    causal boost:r [tuned on this seed] new: k0+ 0.615 k1+ 0.444 k2+ 0.479 k4+ 0.405 k8+ 0.418  | return: k0+ 0.511 k1+ 0.537 k2+ 0.511 k4+ 0.421 k8+ 0.363
+    causal boost:rel [tuned on this seed] new: k0+ 0.616 k1+ 0.443 k2+ 0.478 k4+ 0.405 k8+ 0.419  | return: k0+ 0.514 k1+ 0.536 k2+ 0.510 k4+ 0.421 k8+ 0.365
+    causal nassar [tuned on this seed] new: k0+ 0.607 k1+ 0.445 k2+ 0.482 k4+ 0.409 k8+ 0.415  | return: k0+ 0.501 k1+ 0.532 k2+ 0.508 k4+ 0.421 k8+ 0.360
+    causal reset:err [tuned on this seed] new: k0+ 0.609 k1+ 0.444 k2+ 0.482 k4+ 0.409 k8+ 0.417  | return: k0+ 0.505 k1+ 0.534 k2+ 0.507 k4+ 0.421 k8+ 0.362
+    causal reset:evid [tuned on this seed] new: k0+ 0.608 k1+ 0.444 k2+ 0.482 k4+ 0.410 k8+ 0.416  | return: k0+ 0.504 k1+ 0.534 k2+ 0.509 k4+ 0.422 k8+ 0.361
+    causal reset:fs [tuned on this seed] new: k0+ 0.613 k1+ 0.443 k2+ 0.483 k4+ 0.409 k8+ 0.417  | return: k0+ 0.506 k1+ 0.538 k2+ 0.510 k4+ 0.421 k8+ 0.365
+    causal reset:geo [tuned on this seed] new: k0+ 0.614 k1+ 0.443 k2+ 0.479 k4+ 0.408 k8+ 0.421  | return: k0+ 0.510 k1+ 0.534 k2+ 0.509 k4+ 0.421 k8+ 0.366
+    causal reset:net [tuned on this seed] new: k0+ 0.608 k1+ 0.446 k2+ 0.483 k4+ 0.409 k8+ 0.417  | return: k0+ 0.507 k1+ 0.535 k2+ 0.509 k4+ 0.423 k8+ 0.363
+    causal reset:r [tuned on this seed] new: k0+ 0.617 k1+ 0.443 k2+ 0.478 k4+ 0.406 k8+ 0.420  | return: k0+ 0.514 k1+ 0.540 k2+ 0.510 k4+ 0.421 k8+ 0.366
+    causal reset:rel [tuned on this seed] new: k0+ 0.616 k1+ 0.443 k2+ 0.478 k4+ 0.406 k8+ 0.420  | return: k0+ 0.513 k1+ 0.537 k2+ 0.510 k4+ 0.421 k8+ 0.366
+    causal soft:err [tuned on this seed] new: k0+ 0.610 k1+ 0.446 k2+ 0.479 k4+ 0.407 k8+ 0.419  | return: k0+ 0.515 k1+ 0.536 k2+ 0.506 k4+ 0.421 k8+ 0.365
+    causal soft:evid [tuned on this seed] new: k0+ 0.608 k1+ 0.446 k2+ 0.478 k4+ 0.408 k8+ 0.416  | return: k0+ 0.509 k1+ 0.532 k2+ 0.506 k4+ 0.419 k8+ 0.361
+    causal soft:fs [tuned on this seed] new: k0+ 0.614 k1+ 0.444 k2+ 0.479 k4+ 0.407 k8+ 0.419  | return: k0+ 0.513 k1+ 0.541 k2+ 0.510 k4+ 0.421 k8+ 0.366
+    causal soft:geo [tuned on this seed] new: k0+ 0.613 k1+ 0.441 k2+ 0.477 k4+ 0.409 k8+ 0.419  | return: k0+ 0.510 k1+ 0.534 k2+ 0.510 k4+ 0.421 k8+ 0.364
+    causal soft:net [tuned on this seed] new: k0+ 0.610 k1+ 0.445 k2+ 0.480 k4+ 0.409 k8+ 0.418  | return: k0+ 0.510 k1+ 0.536 k2+ 0.508 k4+ 0.420 k8+ 0.363
+    causal soft:r [tuned on this seed] new: k0+ 0.604 k1+ 0.447 k2+ 0.488 k4+ 0.416 k8+ 0.418  | return: k0+ 0.498 k1+ 0.533 k2+ 0.510 k4+ 0.423 k8+ 0.362
+    causal soft:rel [tuned on this seed] new: k0+ 0.606 k1+ 0.444 k2+ 0.484 k4+ 0.413 k8+ 0.417  | return: k0+ 0.498 k1+ 0.531 k2+ 0.508 k4+ 0.422 k8+ 0.361
+    oracle environment-level     new: k0+ 0.610 k1+ 0.443 k2+ 0.479 k4+ 0.408 k8+ 0.417  | return: k0+ 0.491 k1+ 0.531 k2+ 0.505 k4+ 0.421 k8+ 0.361
+    conventional R-evid          new: k0+ 0.593 k1+ 0.449 k2+ 0.499 k4+ 0.420 k8+ 0.423  | return: k0+ 0.493 k1+ 0.532 k2+ 0.509 k4+ 0.430 k8+ 0.368
+    conventional R-forget        new: k0+ 0.581 k1+ 0.437 k2+ 0.489 k4+ 0.419 k8+ 0.434  | return: k0+ 0.498 k1+ 0.532 k2+ 0.513 k4+ 0.433 k8+ 0.382
+    conventional R-sched         new: k0+ 0.590 k1+ 0.448 k2+ 0.501 k4+ 0.423 k8+ 0.424  | return: k0+ 0.478 k1+ 0.525 k2+ 0.509 k4+ 0.429 k8+ 0.368
+    conventional R-adapt         new: k0+ 0.588 k1+ 0.443 k2+ 0.493 k4+ 0.429 k8+ 0.438  | return: k0+ 0.491 k1+ 0.527 k2+ 0.511 k4+ 0.431 k8+ 0.378
+
+== seed 1
+  const (best on a)            const:0.3                          all-changing -0.0004 [-0.0013, +0.0004] | P11-envs +0.0005 [-0.0005, +0.0016] | volatility-envs -0.0014 [-0.0027, -0.0002] | stationary -0.0043 [-0.0054, -0.0031]
+  floor (best on a)            floor:0.3                          all-changing -0.0008 [-0.0015, -0.0000] | P11-envs +0.0002 [-0.0007, +0.0012] | volatility-envs -0.0017 [-0.0029, -0.0006] | stationary -0.0046 [-0.0056, -0.0035]
+  oracle oreset                oreset:0.2:0.6                     all-changing -0.0022 [-0.0034, -0.0011] | P11-envs -0.0017 [-0.0033, -0.0000] | volatility-envs -0.0028 [-0.0043, -0.0013] | stationary -0.0101 [-0.0123, -0.0077]
+  oracle orecall               orecall:0.2:0.3                    all-changing -0.0078 [-0.0093, -0.0063] | P11-envs -0.0065 [-0.0089, -0.0042] | volatility-envs -0.0090 [-0.0108, -0.0073] | stationary -0.0101 [-0.0123, -0.0077]
+  oracle lrecall               lrecall                            all-changing -0.0055 [-0.0065, -0.0046] | P11-envs -0.0055 [-0.0072, -0.0039] | volatility-envs -0.0056 [-0.0066, -0.0047] | stationary +0.0000 [+0.0000, +0.0000]
+  causal boost:evid [cross-seed transfer from seed 0] boost:evid:0.5:3.0:1.0             all-changing +0.0000 [-0.0001, +0.0002] | P11-envs -0.0001 [-0.0003, +0.0001] | volatility-envs +0.0001 [-0.0000, +0.0003] | stationary +0.0006 [+0.0004, +0.0008]
+  causal boost:net [cross-seed transfer from seed 0] boost:net:0.5:1.0:3.0              all-changing +0.0002 [-0.0001, +0.0005] | P11-envs -0.0001 [-0.0005, +0.0003] | volatility-envs +0.0005 [+0.0001, +0.0008] | stationary +0.0010 [+0.0006, +0.0013]
+  causal nassar [cross-seed transfer from seed 0] nassar:0.125:0.3:0.2               all-changing -0.0021 [-0.0029, -0.0013] | P11-envs -0.0005 [-0.0015, +0.0005] | volatility-envs -0.0036 [-0.0049, -0.0025] | stationary -0.0065 [-0.0079, -0.0050]
+  causal soft:evid [cross-seed transfer from seed 0] soft:evid:0.1:0.7:1.0:1.0          all-changing -0.0015 [-0.0023, -0.0007] | P11-envs -0.0003 [-0.0015, +0.0008] | volatility-envs -0.0026 [-0.0038, -0.0015] | stationary -0.0041 [-0.0066, -0.0019]
+  causal soft:net [cross-seed transfer from seed 0] soft:net:0.3:0.5:1.5:1.0           all-changing -0.0005 [-0.0011, +0.0000] | P11-envs -0.0000 [-0.0007, +0.0006] | volatility-envs -0.0010 [-0.0020, -0.0002] | stationary -0.0019 [-0.0028, -0.0010]
+  causal boost:evid [independently tuned] boost:evid:0.5:3.0:1.0             all-changing +0.0000 [-0.0001, +0.0002] | P11-envs -0.0001 [-0.0003, +0.0001] | volatility-envs +0.0001 [-0.0000, +0.0003] | stationary +0.0006 [+0.0004, +0.0008]
+  causal boost:net [independently tuned] boost:net:0.5:1.0:3.0              all-changing +0.0002 [-0.0001, +0.0005] | P11-envs -0.0001 [-0.0005, +0.0003] | volatility-envs +0.0005 [+0.0001, +0.0008] | stationary +0.0010 [+0.0006, +0.0013]
+  causal nassar [independently tuned] nassar:0.125:0.3:0.2               all-changing -0.0021 [-0.0029, -0.0013] | P11-envs -0.0005 [-0.0015, +0.0005] | volatility-envs -0.0036 [-0.0049, -0.0025] | stationary -0.0065 [-0.0079, -0.0050]
+  causal soft:evid [independently tuned] soft:evid:0.1:0.7:1.0:1.0          all-changing -0.0015 [-0.0023, -0.0007] | P11-envs -0.0003 [-0.0015, +0.0008] | volatility-envs -0.0026 [-0.0038, -0.0015] | stationary -0.0041 [-0.0066, -0.0019]
+  causal soft:net [independently tuned] soft:net:0.3:0.5:1.5:1.0           all-changing -0.0005 [-0.0011, +0.0000] | P11-envs -0.0000 [-0.0007, +0.0006] | volatility-envs -0.0010 [-0.0020, -0.0002] | stationary -0.0019 [-0.0028, -0.0010]
+  oracle environment-level     per-env const/floor                all-changing -0.0018 [-0.0025, -0.0010] | P11-envs -0.0002 [-0.0007, +0.0003] | volatility-envs -0.0033 [-0.0048, -0.0019] | stationary -0.0131 [-0.0173, -0.0091]
+  conventional R-evid          dev-tuned (Phase 11)               all-changing +0.0044 [+0.0026, +0.0062] | P11-envs +0.0062 [+0.0039, +0.0086] | volatility-envs +0.0026 [-0.0003, +0.0053] | stationary -0.0007 [-0.0034, +0.0019]
+  conventional R-forget        dev-tuned (Phase 11)               all-changing +0.0089 [+0.0069, +0.0110] | P11-envs +0.0096 [+0.0068, +0.0123] | volatility-envs +0.0083 [+0.0051, +0.0113] | stationary +0.0123 [+0.0085, +0.0161]
+  conventional R-sched         dev-tuned (Phase 11)               all-changing +0.0045 [+0.0027, +0.0063] | P11-envs +0.0075 [+0.0053, +0.0098] | volatility-envs +0.0015 [-0.0014, +0.0042] | stationary -0.0065 [-0.0095, -0.0037]
+  conventional R-adapt         dev-tuned (Phase 11)               all-changing +0.0122 [+0.0100, +0.0144] | P11-envs +0.0142 [+0.0113, +0.0171] | volatility-envs +0.0102 [+0.0070, +0.0134] | stationary +0.0068 [+0.0034, +0.0103]
+  per environment (difference vs learned; learned's absolute value in brackets):
+    const (best on a)            stationary -0.004 gradual -0.001 abrupt +0.003 recurring -0.001 svs -0.001 svs-rec -0.004 rec3 +0.001
+    floor (best on a)            stationary -0.005 gradual -0.001 abrupt +0.003 recurring -0.001 svs -0.001 svs-rec -0.005 rec3 +0.001
+    oracle oreset                stationary -0.010 gradual +0.001 abrupt -0.001 recurring -0.004 svs -0.003 svs-rec -0.001 rec3 -0.005
+    oracle orecall               stationary -0.010 gradual +0.001 abrupt +0.001 recurring -0.021 svs -0.003 svs-rec -0.010 rec3 -0.015
+    oracle lrecall               stationary +0.000 gradual +0.000 abrupt +0.000 recurring -0.016 svs +0.000 svs-rec -0.006 rec3 -0.011
+    causal boost:evid [cross-seed transfer from seed 0] stationary +0.001 gradual +0.000 abrupt -0.000 recurring -0.000 svs +0.000 svs-rec +0.001 rec3 -0.000
+    causal boost:net [cross-seed transfer from seed 0] stationary +0.001 gradual +0.000 abrupt -0.001 recurring -0.000 svs +0.001 svs-rec +0.001 rec3 -0.001
+    causal nassar [cross-seed transfer from seed 0] stationary -0.006 gradual -0.002 abrupt +0.002 recurring -0.002 svs -0.003 svs-rec -0.007 rec3 -0.001
+    causal soft:evid [cross-seed transfer from seed 0] stationary -0.004 gradual +0.000 abrupt +0.001 recurring -0.002 svs -0.002 svs-rec -0.003 rec3 -0.003
+    causal soft:net [cross-seed transfer from seed 0] stationary -0.002 gradual -0.000 abrupt +0.001 recurring -0.001 svs -0.000 svs-rec -0.002 rec3 -0.001
+    causal boost:evid [independently tuned] stationary +0.001 gradual +0.000 abrupt -0.000 recurring -0.000 svs +0.000 svs-rec +0.001 rec3 -0.000
+    causal boost:net [independently tuned] stationary +0.001 gradual +0.000 abrupt -0.001 recurring -0.000 svs +0.001 svs-rec +0.001 rec3 -0.001
+    causal nassar [independently tuned] stationary -0.006 gradual -0.002 abrupt +0.002 recurring -0.002 svs -0.003 svs-rec -0.007 rec3 -0.001
+    causal soft:evid [independently tuned] stationary -0.004 gradual +0.000 abrupt +0.001 recurring -0.002 svs -0.002 svs-rec -0.003 rec3 -0.003
+    causal soft:net [independently tuned] stationary -0.002 gradual -0.000 abrupt +0.001 recurring -0.001 svs -0.000 svs-rec -0.002 rec3 -0.001
+    oracle environment-level     stationary -0.013 gradual +0.001 abrupt -0.000 recurring -0.001 svs -0.001 svs-rec -0.010 rec3 +0.001
+    conventional R-evid          stationary -0.001 gradual +0.004 abrupt +0.011 recurring +0.004 svs +0.005 svs-rec -0.005 rec3 +0.008
+    conventional R-forget        stationary +0.012 gradual +0.007 abrupt +0.012 recurring +0.009 svs +0.008 svs-rec +0.007 rec3 +0.010
+    conventional R-sched         stationary -0.007 gradual +0.005 abrupt +0.015 recurring +0.003 svs +0.004 svs-rec -0.010 rec3 +0.010
+    conventional R-adapt         stationary +0.007 gradual +0.015 abrupt +0.018 recurring +0.010 svs +0.011 svs-rec +0.005 rec3 +0.014
+    learned (absolute)           stationary 0.377 gradual 0.450 abrupt 0.410 recurring 0.408 svs 0.483 svs-rec 0.435 rec3 0.447
+  recovery speed after a change to a NEW world, and error on RETURN to a world seen before (item 6; mean e(1-10) by k = tasks of the current world already written in this visit; change-point environments). Detection is reported on split a.
+    learned                      new: k0+ 0.615 k1+ 0.442 k2+ 0.478 k4+ 0.403 k8+ 0.419  | return: k0+ 0.517 k1+ 0.535 k2+ 0.512 k4+ 0.418 k8+ 0.366
+    const (best on a)            new: k0+ 0.611 k1+ 0.443 k2+ 0.482 k4+ 0.410 k8+ 0.418  | return: k0+ 0.505 k1+ 0.533 k2+ 0.510 k4+ 0.419 k8+ 0.363
+    floor (best on a)            new: k0+ 0.611 k1+ 0.443 k2+ 0.482 k4+ 0.408 k8+ 0.417  | return: k0+ 0.505 k1+ 0.533 k2+ 0.511 k4+ 0.419 k8+ 0.363
+    oracle oreset                new: k0+ 0.610 k1+ 0.435 k2+ 0.475 k4+ 0.406 k8+ 0.415  | return: k0+ 0.517 k1+ 0.526 k2+ 0.509 k4+ 0.418 k8+ 0.361
+    oracle orecall               new: k0+ 0.608 k1+ 0.442 k2+ 0.477 k4+ 0.408 k8+ 0.416  | return: k0+ 0.531 k1+ 0.465 k2+ 0.462 k4+ 0.392 k8+ 0.354
+    oracle lrecall               new: k0+ 0.614 k1+ 0.442 k2+ 0.478 k4+ 0.403 k8+ 0.419  | return: k0+ 0.533 k1+ 0.473 k2+ 0.463 k4+ 0.395 k8+ 0.363
+    causal boost:evid [cross-seed transfer from seed 0] new: k0+ 0.614 k1+ 0.442 k2+ 0.477 k4+ 0.403 k8+ 0.420  | return: k0+ 0.518 k1+ 0.534 k2+ 0.512 k4+ 0.417 k8+ 0.367
+    causal boost:net [cross-seed transfer from seed 0] new: k0+ 0.612 k1+ 0.443 k2+ 0.478 k4+ 0.403 k8+ 0.420  | return: k0+ 0.518 k1+ 0.533 k2+ 0.512 k4+ 0.417 k8+ 0.367
+    causal nassar [cross-seed transfer from seed 0] new: k0+ 0.608 k1+ 0.444 k2+ 0.482 k4+ 0.407 k8+ 0.415  | return: k0+ 0.502 k1+ 0.528 k2+ 0.509 k4+ 0.419 k8+ 0.362
+    causal soft:evid [cross-seed transfer from seed 0] new: k0+ 0.606 k1+ 0.444 k2+ 0.480 k4+ 0.406 k8+ 0.417  | return: k0+ 0.511 k1+ 0.528 k2+ 0.509 k4+ 0.416 k8+ 0.363
+    causal soft:net [cross-seed transfer from seed 0] new: k0+ 0.609 k1+ 0.443 k2+ 0.479 k4+ 0.407 k8+ 0.418  | return: k0+ 0.512 k1+ 0.531 k2+ 0.512 k4+ 0.417 k8+ 0.365
+    causal boost:evid [independently tuned] new: k0+ 0.614 k1+ 0.442 k2+ 0.477 k4+ 0.403 k8+ 0.420  | return: k0+ 0.518 k1+ 0.534 k2+ 0.512 k4+ 0.417 k8+ 0.367
+    causal boost:net [independently tuned] new: k0+ 0.612 k1+ 0.443 k2+ 0.478 k4+ 0.403 k8+ 0.420  | return: k0+ 0.518 k1+ 0.533 k2+ 0.512 k4+ 0.417 k8+ 0.367
+    causal nassar [independently tuned] new: k0+ 0.608 k1+ 0.444 k2+ 0.482 k4+ 0.407 k8+ 0.415  | return: k0+ 0.502 k1+ 0.528 k2+ 0.509 k4+ 0.419 k8+ 0.362
+    causal soft:evid [independently tuned] new: k0+ 0.606 k1+ 0.444 k2+ 0.480 k4+ 0.406 k8+ 0.417  | return: k0+ 0.511 k1+ 0.528 k2+ 0.509 k4+ 0.416 k8+ 0.363
+    causal soft:net [independently tuned] new: k0+ 0.609 k1+ 0.443 k2+ 0.479 k4+ 0.407 k8+ 0.418  | return: k0+ 0.512 k1+ 0.531 k2+ 0.512 k4+ 0.417 k8+ 0.365
+    oracle environment-level     new: k0+ 0.609 k1+ 0.442 k2+ 0.478 k4+ 0.405 k8+ 0.418  | return: k0+ 0.496 k1+ 0.528 k2+ 0.506 k4+ 0.416 k8+ 0.363
+    conventional R-evid          new: k0+ 0.593 k1+ 0.449 k2+ 0.499 k4+ 0.420 k8+ 0.423  | return: k0+ 0.493 k1+ 0.532 k2+ 0.509 k4+ 0.430 k8+ 0.368
+    conventional R-forget        new: k0+ 0.581 k1+ 0.437 k2+ 0.489 k4+ 0.419 k8+ 0.434  | return: k0+ 0.498 k1+ 0.532 k2+ 0.513 k4+ 0.433 k8+ 0.382
+    conventional R-sched         new: k0+ 0.590 k1+ 0.448 k2+ 0.501 k4+ 0.423 k8+ 0.424  | return: k0+ 0.478 k1+ 0.525 k2+ 0.509 k4+ 0.429 k8+ 0.368
+    conventional R-adapt         new: k0+ 0.588 k1+ 0.443 k2+ 0.493 k4+ 0.429 k8+ 0.438  | return: k0+ 0.491 k1+ 0.527 k2+ 0.511 k4+ 0.431 k8+ 0.378
+
+== seed 2
+  const (best on a)            const:0.3                          all-changing -0.0002 [-0.0008, +0.0004] | P11-envs +0.0007 [-0.0001, +0.0015] | volatility-envs -0.0012 [-0.0021, -0.0003] | stationary -0.0038 [-0.0050, -0.0027]
+  floor (best on a)            floor:0.3                          all-changing -0.0006 [-0.0012, -0.0001] | P11-envs +0.0003 [-0.0004, +0.0010] | volatility-envs -0.0016 [-0.0025, -0.0008] | stationary -0.0040 [-0.0052, -0.0029]
+  oracle oreset                oreset:0.2:0.6                     all-changing -0.0023 [-0.0034, -0.0013] | P11-envs -0.0018 [-0.0033, -0.0003] | volatility-envs -0.0028 [-0.0043, -0.0013] | stationary -0.0097 [-0.0119, -0.0076]
+  oracle orecall               orecall:0.2:0.3                    all-changing -0.0078 [-0.0092, -0.0065] | P11-envs -0.0065 [-0.0085, -0.0046] | volatility-envs -0.0091 [-0.0108, -0.0072] | stationary -0.0097 [-0.0119, -0.0076]
+  oracle lrecall               lrecall                            all-changing -0.0061 [-0.0069, -0.0052] | P11-envs -0.0059 [-0.0073, -0.0046] | volatility-envs -0.0063 [-0.0074, -0.0052] | stationary +0.0000 [+0.0000, +0.0000]
+  causal boost:evid [cross-seed transfer from seed 0] boost:evid:0.5:3.0:1.0             all-changing +0.0000 [-0.0001, +0.0002] | P11-envs -0.0002 [-0.0004, +0.0000] | volatility-envs +0.0002 [+0.0000, +0.0004] | stationary +0.0008 [+0.0006, +0.0011]
+  causal boost:net [cross-seed transfer from seed 0] boost:net:0.5:1.0:3.0              all-changing +0.0002 [-0.0001, +0.0005] | P11-envs -0.0001 [-0.0005, +0.0002] | volatility-envs +0.0005 [+0.0002, +0.0009] | stationary +0.0014 [+0.0008, +0.0021]
+  causal nassar [cross-seed transfer from seed 0] nassar:0.125:0.3:0.2               all-changing -0.0018 [-0.0025, -0.0012] | P11-envs -0.0004 [-0.0012, +0.0004] | volatility-envs -0.0033 [-0.0043, -0.0023] | stationary -0.0058 [-0.0071, -0.0044]
+  causal soft:evid [cross-seed transfer from seed 0] soft:evid:0.1:0.7:1.0:1.0          all-changing -0.0010 [-0.0018, -0.0003] | P11-envs +0.0001 [-0.0010, +0.0012] | volatility-envs -0.0021 [-0.0032, -0.0011] | stationary -0.0029 [-0.0051, -0.0008]
+  causal soft:net [cross-seed transfer from seed 0] soft:net:0.3:0.5:1.5:1.0           all-changing -0.0002 [-0.0007, +0.0003] | P11-envs +0.0000 [-0.0005, +0.0006] | volatility-envs -0.0005 [-0.0013, +0.0003] | stationary -0.0010 [-0.0019, -0.0000]
+  causal boost:evid [independently tuned] boost:evid:0.5:3.0:1.0             all-changing +0.0000 [-0.0001, +0.0002] | P11-envs -0.0002 [-0.0004, +0.0000] | volatility-envs +0.0002 [+0.0000, +0.0004] | stationary +0.0008 [+0.0006, +0.0011]
+  causal boost:net [independently tuned] boost:net:0.5:2.0:1.0              all-changing +0.0003 [+0.0000, +0.0005] | P11-envs -0.0001 [-0.0004, +0.0002] | volatility-envs +0.0006 [+0.0003, +0.0009] | stationary +0.0015 [+0.0011, +0.0019]
+  causal nassar [independently tuned] nassar:0.125:0.3:0.2               all-changing -0.0018 [-0.0025, -0.0012] | P11-envs -0.0004 [-0.0012, +0.0004] | volatility-envs -0.0033 [-0.0043, -0.0023] | stationary -0.0058 [-0.0071, -0.0044]
+  causal soft:evid [independently tuned] soft:evid:0.1:0.7:1.0:1.0          all-changing -0.0010 [-0.0018, -0.0003] | P11-envs +0.0001 [-0.0010, +0.0012] | volatility-envs -0.0021 [-0.0032, -0.0011] | stationary -0.0029 [-0.0051, -0.0008]
+  causal soft:net [independently tuned] soft:net:0.3:0.5:1.5:1.0           all-changing -0.0002 [-0.0007, +0.0003] | P11-envs +0.0000 [-0.0005, +0.0006] | volatility-envs -0.0005 [-0.0013, +0.0003] | stationary -0.0010 [-0.0019, -0.0000]
+  oracle environment-level     per-env const/floor                all-changing -0.0015 [-0.0022, -0.0009] | P11-envs +0.0002 [-0.0004, +0.0007] | volatility-envs -0.0032 [-0.0046, -0.0020] | stationary -0.0127 [-0.0166, -0.0090]
+  conventional R-evid          dev-tuned (Phase 11)               all-changing +0.0045 [+0.0027, +0.0064] | P11-envs +0.0059 [+0.0036, +0.0083] | volatility-envs +0.0032 [+0.0002, +0.0060] | stationary +0.0010 [-0.0014, +0.0033]
+  conventional R-forget        dev-tuned (Phase 11)               all-changing +0.0091 [+0.0070, +0.0112] | P11-envs +0.0093 [+0.0065, +0.0121] | volatility-envs +0.0089 [+0.0057, +0.0119] | stationary +0.0139 [+0.0096, +0.0180]
+  conventional R-sched         dev-tuned (Phase 11)               all-changing +0.0046 [+0.0028, +0.0065] | P11-envs +0.0072 [+0.0050, +0.0095] | volatility-envs +0.0021 [-0.0009, +0.0050] | stationary -0.0049 [-0.0077, -0.0022]
+  conventional R-adapt         dev-tuned (Phase 11)               all-changing +0.0123 [+0.0102, +0.0145] | P11-envs +0.0139 [+0.0110, +0.0168] | volatility-envs +0.0108 [+0.0076, +0.0139] | stationary +0.0085 [+0.0050, +0.0118]
+  per environment (difference vs learned; learned's absolute value in brackets):
+    const (best on a)            stationary -0.004 gradual -0.000 abrupt +0.002 recurring +0.000 svs -0.001 svs-rec -0.003 rec3 +0.000
+    floor (best on a)            stationary -0.004 gradual -0.001 abrupt +0.002 recurring -0.000 svs -0.001 svs-rec -0.004 rec3 +0.000
+    oracle oreset                stationary -0.010 gradual +0.001 abrupt -0.002 recurring -0.005 svs -0.003 svs-rec -0.000 rec3 -0.005
+    oracle orecall               stationary -0.010 gradual +0.001 abrupt +0.001 recurring -0.021 svs -0.003 svs-rec -0.009 rec3 -0.015
+    oracle lrecall               stationary +0.000 gradual +0.000 abrupt +0.000 recurring -0.018 svs +0.000 svs-rec -0.006 rec3 -0.013
+    causal boost:evid [cross-seed transfer from seed 0] stationary +0.001 gradual +0.000 abrupt -0.001 recurring -0.000 svs +0.000 svs-rec +0.001 rec3 -0.000
+    causal boost:net [cross-seed transfer from seed 0] stationary +0.001 gradual +0.000 abrupt -0.001 recurring -0.000 svs +0.001 svs-rec +0.001 rec3 -0.000
+    causal nassar [cross-seed transfer from seed 0] stationary -0.006 gradual -0.001 abrupt +0.001 recurring -0.001 svs -0.003 svs-rec -0.006 rec3 -0.001
+    causal soft:evid [cross-seed transfer from seed 0] stationary -0.003 gradual +0.001 abrupt +0.000 recurring -0.001 svs -0.001 svs-rec -0.001 rec3 -0.004
+    causal soft:net [cross-seed transfer from seed 0] stationary -0.001 gradual -0.000 abrupt +0.001 recurring -0.000 svs +0.000 svs-rec -0.001 rec3 -0.001
+    causal boost:evid [independently tuned] stationary +0.001 gradual +0.000 abrupt -0.001 recurring -0.000 svs +0.000 svs-rec +0.001 rec3 -0.000
+    causal boost:net [independently tuned] stationary +0.001 gradual +0.000 abrupt -0.000 recurring -0.000 svs +0.001 svs-rec +0.001 rec3 -0.000
+    causal nassar [independently tuned] stationary -0.006 gradual -0.001 abrupt +0.001 recurring -0.001 svs -0.003 svs-rec -0.006 rec3 -0.001
+    causal soft:evid [independently tuned] stationary -0.003 gradual +0.001 abrupt +0.000 recurring -0.001 svs -0.001 svs-rec -0.001 rec3 -0.004
+    causal soft:net [independently tuned] stationary -0.001 gradual -0.000 abrupt +0.001 recurring -0.000 svs +0.000 svs-rec -0.001 rec3 -0.001
+    oracle environment-level     stationary -0.013 gradual +0.001 abrupt -0.000 recurring -0.000 svs -0.001 svs-rec -0.008 rec3 -0.000
+    conventional R-evid          stationary +0.001 gradual +0.005 abrupt +0.009 recurring +0.004 svs +0.006 svs-rec -0.003 rec3 +0.007
+    conventional R-forget        stationary +0.014 gradual +0.008 abrupt +0.010 recurring +0.009 svs +0.008 svs-rec +0.009 rec3 +0.009
+    conventional R-sched         stationary -0.005 gradual +0.006 abrupt +0.013 recurring +0.003 svs +0.005 svs-rec -0.007 rec3 +0.009
+    conventional R-adapt         stationary +0.008 gradual +0.016 abrupt +0.016 recurring +0.010 svs +0.012 svs-rec +0.008 rec3 +0.013
+    learned (absolute)           stationary 0.376 gradual 0.449 abrupt 0.412 recurring 0.408 svs 0.482 svs-rec 0.433 rec3 0.448
+  recovery speed after a change to a NEW world, and error on RETURN to a world seen before (item 6; mean e(1-10) by k = tasks of the current world already written in this visit; change-point environments). Detection is reported on split a.
+    learned                      new: k0+ 0.615 k1+ 0.445 k2+ 0.480 k4+ 0.406 k8+ 0.418  | return: k0+ 0.515 k1+ 0.528 k2+ 0.515 k4+ 0.421 k8+ 0.364
+    const (best on a)            new: k0+ 0.610 k1+ 0.446 k2+ 0.484 k4+ 0.412 k8+ 0.417  | return: k0+ 0.504 k1+ 0.528 k2+ 0.514 k4+ 0.422 k8+ 0.362
+    floor (best on a)            new: k0+ 0.609 k1+ 0.446 k2+ 0.484 k4+ 0.410 k8+ 0.416  | return: k0+ 0.504 k1+ 0.527 k2+ 0.514 k4+ 0.422 k8+ 0.362
+    oracle oreset                new: k0+ 0.609 k1+ 0.437 k2+ 0.477 k4+ 0.408 k8+ 0.415  | return: k0+ 0.515 k1+ 0.520 k2+ 0.510 k4+ 0.420 k8+ 0.360
+    oracle orecall               new: k0+ 0.607 k1+ 0.445 k2+ 0.480 k4+ 0.410 k8+ 0.415  | return: k0+ 0.531 k1+ 0.464 k2+ 0.459 k4+ 0.393 k8+ 0.353
+    oracle lrecall               new: k0+ 0.614 k1+ 0.444 k2+ 0.481 k4+ 0.406 k8+ 0.418  | return: k0+ 0.535 k1+ 0.468 k2+ 0.460 k4+ 0.394 k8+ 0.360
+    causal boost:evid [cross-seed transfer from seed 0] new: k0+ 0.615 k1+ 0.444 k2+ 0.480 k4+ 0.405 k8+ 0.418  | return: k0+ 0.517 k1+ 0.528 k2+ 0.514 k4+ 0.420 k8+ 0.364
+    causal boost:net [cross-seed transfer from seed 0] new: k0+ 0.614 k1+ 0.444 k2+ 0.481 k4+ 0.406 k8+ 0.419  | return: k0+ 0.518 k1+ 0.527 k2+ 0.514 k4+ 0.420 k8+ 0.365
+    causal nassar [cross-seed transfer from seed 0] new: k0+ 0.606 k1+ 0.445 k2+ 0.484 k4+ 0.409 k8+ 0.415  | return: k0+ 0.502 k1+ 0.526 k2+ 0.513 k4+ 0.422 k8+ 0.361
+    causal soft:evid [cross-seed transfer from seed 0] new: k0+ 0.608 k1+ 0.445 k2+ 0.482 k4+ 0.408 k8+ 0.416  | return: k0+ 0.513 k1+ 0.529 k2+ 0.512 k4+ 0.419 k8+ 0.361
+    causal soft:net [cross-seed transfer from seed 0] new: k0+ 0.610 k1+ 0.445 k2+ 0.482 k4+ 0.409 k8+ 0.417  | return: k0+ 0.513 k1+ 0.528 k2+ 0.514 k4+ 0.420 k8+ 0.364
+    causal boost:evid [independently tuned] new: k0+ 0.615 k1+ 0.444 k2+ 0.480 k4+ 0.405 k8+ 0.418  | return: k0+ 0.517 k1+ 0.528 k2+ 0.514 k4+ 0.420 k8+ 0.364
+    causal boost:net [independently tuned] new: k0+ 0.614 k1+ 0.444 k2+ 0.480 k4+ 0.405 k8+ 0.419  | return: k0+ 0.518 k1+ 0.528 k2+ 0.514 k4+ 0.420 k8+ 0.365
+    causal nassar [independently tuned] new: k0+ 0.606 k1+ 0.445 k2+ 0.484 k4+ 0.409 k8+ 0.415  | return: k0+ 0.502 k1+ 0.526 k2+ 0.513 k4+ 0.422 k8+ 0.361
+    causal soft:evid [independently tuned] new: k0+ 0.608 k1+ 0.445 k2+ 0.482 k4+ 0.408 k8+ 0.416  | return: k0+ 0.513 k1+ 0.529 k2+ 0.512 k4+ 0.419 k8+ 0.361
+    causal soft:net [independently tuned] new: k0+ 0.610 k1+ 0.445 k2+ 0.482 k4+ 0.409 k8+ 0.417  | return: k0+ 0.513 k1+ 0.528 k2+ 0.514 k4+ 0.420 k8+ 0.364
+    oracle environment-level     new: k0+ 0.609 k1+ 0.445 k2+ 0.480 k4+ 0.408 k8+ 0.416  | return: k0+ 0.497 k1+ 0.525 k2+ 0.509 k4+ 0.421 k8+ 0.361
+    conventional R-evid          new: k0+ 0.593 k1+ 0.449 k2+ 0.499 k4+ 0.420 k8+ 0.423  | return: k0+ 0.493 k1+ 0.532 k2+ 0.509 k4+ 0.430 k8+ 0.368
+    conventional R-forget        new: k0+ 0.581 k1+ 0.437 k2+ 0.489 k4+ 0.419 k8+ 0.434  | return: k0+ 0.498 k1+ 0.532 k2+ 0.513 k4+ 0.433 k8+ 0.382
+    conventional R-sched         new: k0+ 0.590 k1+ 0.448 k2+ 0.501 k4+ 0.423 k8+ 0.424  | return: k0+ 0.478 k1+ 0.525 k2+ 0.509 k4+ 0.429 k8+ 0.368
+    conventional R-adapt         new: k0+ 0.588 k1+ 0.443 k2+ 0.493 k4+ 0.429 k8+ 0.438  | return: k0+ 0.491 k1+ 0.527 k2+ 0.511 k4+ 0.431 k8+ 0.378
+
+== summary over seeds (mean difference vs learned; scale on the all-changing pool)
+  const (best on a)            [n = 3 seed(s)] all-changing -0.0003 | P11-envs +0.0006 | volatility-envs -0.0012 | stationary -0.0036   -> negligible
+  floor (best on a)            [n = 3 seed(s)] all-changing -0.0006 | P11-envs +0.0003 | volatility-envs -0.0016 | stationary -0.0038   -> negligible
+  oracle oreset                [n = 3 seed(s)] all-changing -0.0021 | P11-envs -0.0017 | volatility-envs -0.0024 | stationary -0.0093   -> negligible
+  oracle orecall               [n = 3 seed(s)] all-changing -0.0076 | P11-envs -0.0064 | volatility-envs -0.0088 | stationary -0.0093   -> negligible
+  oracle lrecall               [n = 3 seed(s)] all-changing -0.0058 | P11-envs -0.0056 | volatility-envs -0.0061 | stationary +0.0000   -> negligible
+  causal boost:err [tuned on this seed] [n = 1 seed(s)] all-changing -0.0000 | P11-envs -0.0000 | volatility-envs -0.0001 | stationary +0.0004   -> negligible
+  causal boost:evid [tuned on this seed] [n = 1 seed(s)] all-changing +0.0002 | P11-envs -0.0000 | volatility-envs +0.0004 | stationary +0.0009   -> negligible
+  causal boost:fs [tuned on this seed] [n = 1 seed(s)] all-changing +0.0005 | P11-envs +0.0003 | volatility-envs +0.0007 | stationary +0.0005   -> negligible
+  causal boost:geo [tuned on this seed] [n = 1 seed(s)] all-changing +0.0005 | P11-envs +0.0001 | volatility-envs +0.0010 | stationary +0.0022   -> negligible
+  causal boost:net [tuned on this seed] [n = 1 seed(s)] all-changing +0.0005 | P11-envs +0.0002 | volatility-envs +0.0007 | stationary +0.0014   -> negligible
+  causal boost:r [tuned on this seed] [n = 1 seed(s)] all-changing +0.0002 | P11-envs +0.0001 | volatility-envs +0.0004 | stationary +0.0005   -> negligible
+  causal boost:rel [tuned on this seed] [n = 1 seed(s)] all-changing +0.0008 | P11-envs +0.0004 | volatility-envs +0.0012 | stationary +0.0023   -> negligible
+  causal nassar [tuned on this seed] [n = 1 seed(s)] all-changing -0.0016 | P11-envs +0.0000 | volatility-envs -0.0032 | stationary -0.0047   -> negligible
+  causal reset:err [tuned on this seed] [n = 1 seed(s)] all-changing -0.0005 | P11-envs +0.0002 | volatility-envs -0.0012 | stationary -0.0023   -> negligible
+  causal reset:evid [tuned on this seed] [n = 1 seed(s)] all-changing -0.0005 | P11-envs +0.0006 | volatility-envs -0.0015 | stationary -0.0027   -> negligible
+  causal reset:fs [tuned on this seed] [n = 1 seed(s)] all-changing +0.0008 | P11-envs +0.0019 | volatility-envs -0.0002 | stationary -0.0021   -> negligible
+  causal reset:geo [tuned on this seed] [n = 1 seed(s)] all-changing +0.0020 | P11-envs +0.0023 | volatility-envs +0.0017 | stationary +0.0043   -> negligible
+  causal reset:net [tuned on this seed] [n = 1 seed(s)] all-changing +0.0002 | P11-envs +0.0008 | volatility-envs -0.0005 | stationary -0.0014   -> negligible
+  causal reset:r [tuned on this seed] [n = 1 seed(s)] all-changing +0.0013 | P11-envs +0.0006 | volatility-envs +0.0021 | stationary +0.0035   -> negligible
+  causal reset:rel [tuned on this seed] [n = 1 seed(s)] all-changing +0.0013 | P11-envs +0.0006 | volatility-envs +0.0019 | stationary +0.0033   -> negligible
+  causal soft:err [tuned on this seed] [n = 1 seed(s)] all-changing +0.0006 | P11-envs +0.0005 | volatility-envs +0.0008 | stationary +0.0022   -> negligible
+  causal soft:evid [tuned on this seed] [n = 1 seed(s)] all-changing -0.0008 | P11-envs +0.0004 | volatility-envs -0.0019 | stationary -0.0019   -> negligible
+  causal soft:fs [tuned on this seed] [n = 1 seed(s)] all-changing +0.0016 | P11-envs +0.0011 | volatility-envs +0.0021 | stationary +0.0021   -> negligible
+  causal soft:geo [tuned on this seed] [n = 1 seed(s)] all-changing +0.0006 | P11-envs +0.0006 | volatility-envs +0.0007 | stationary +0.0017   -> negligible
+  causal soft:net [tuned on this seed] [n = 1 seed(s)] all-changing +0.0001 | P11-envs +0.0005 | volatility-envs -0.0002 | stationary -0.0001   -> negligible
+  causal soft:r [tuned on this seed] [n = 1 seed(s)] all-changing +0.0018 | P11-envs +0.0032 | volatility-envs +0.0004 | stationary -0.0040   -> negligible
+  causal soft:rel [tuned on this seed] [n = 1 seed(s)] all-changing +0.0002 | P11-envs +0.0019 | volatility-envs -0.0015 | stationary -0.0035   -> negligible
+  oracle environment-level     [n = 3 seed(s)] all-changing -0.0016 | P11-envs -0.0001 | volatility-envs -0.0031 | stationary -0.0121   -> negligible
+  conventional R-evid          [n = 3 seed(s)] all-changing +0.0046 | P11-envs +0.0060 | volatility-envs +0.0032 | stationary +0.0011   -> negligible
+  conventional R-forget        [n = 3 seed(s)] all-changing +0.0092 | P11-envs +0.0094 | volatility-envs +0.0089 | stationary +0.0140   -> negligible
+  conventional R-sched         [n = 3 seed(s)] all-changing +0.0047 | P11-envs +0.0073 | volatility-envs +0.0021 | stationary -0.0048   -> negligible
+  conventional R-adapt         [n = 3 seed(s)] all-changing +0.0124 | P11-envs +0.0141 | volatility-envs +0.0108 | stationary +0.0086   -> marginal
+  causal boost:evid [cross-seed transfer from seed 0] [n = 2 seed(s)] all-changing +0.0000 | P11-envs -0.0001 | volatility-envs +0.0002 | stationary +0.0007   -> negligible
+  causal boost:net [cross-seed transfer from seed 0] [n = 2 seed(s)] all-changing +0.0002 | P11-envs -0.0001 | volatility-envs +0.0005 | stationary +0.0012   -> negligible
+  causal nassar [cross-seed transfer from seed 0] [n = 2 seed(s)] all-changing -0.0019 | P11-envs -0.0004 | volatility-envs -0.0035 | stationary -0.0061   -> negligible
+  causal soft:evid [cross-seed transfer from seed 0] [n = 2 seed(s)] all-changing -0.0012 | P11-envs -0.0001 | volatility-envs -0.0024 | stationary -0.0035   -> negligible
+  causal soft:net [cross-seed transfer from seed 0] [n = 2 seed(s)] all-changing -0.0004 | P11-envs +0.0000 | volatility-envs -0.0007 | stationary -0.0014   -> negligible
+  causal boost:evid [independently tuned] [n = 2 seed(s)] all-changing +0.0000 | P11-envs -0.0001 | volatility-envs +0.0002 | stationary +0.0007   -> negligible
+  causal boost:net [independently tuned] [n = 2 seed(s)] all-changing +0.0002 | P11-envs -0.0001 | volatility-envs +0.0005 | stationary +0.0012   -> negligible
+  causal nassar [independently tuned] [n = 2 seed(s)] all-changing -0.0019 | P11-envs -0.0004 | volatility-envs -0.0035 | stationary -0.0061   -> negligible
+  causal soft:evid [independently tuned] [n = 2 seed(s)] all-changing -0.0012 | P11-envs -0.0001 | volatility-envs -0.0024 | stationary -0.0035   -> negligible
+  causal soft:net [independently tuned] [n = 2 seed(s)] all-changing -0.0004 | P11-envs +0.0000 | volatility-envs -0.0007 | stationary -0.0014   -> negligible

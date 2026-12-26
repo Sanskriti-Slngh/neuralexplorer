@@ -1,0 +1,111 @@
+PHASE 12 HEADROOM STUDY, ADDENDUM 2 (code review; exploratory): split b. Differences vs the network's own eta; 95% cluster bootstrap over schedules. Original results: head_report_b.txt (unchanged).
+Output coverage (every expected configuration and seed):
+  coverage [info+conv] seed -: 10/10
+  coverage [a: learned/base/oracle] seed 0: 40/40; seed 1: 40/40; seed 2: 40/40
+  coverage [a: causal (seed 0, full grid)] seed 0: 167/167
+  coverage [a: causal candidates (seeds 1-2)] seed 1: 15/15; seed 2: 15/15
+  coverage [a: recall grid (addendum 2)] seed 0: 30/30; seed 1: 30/30; seed 2: 30/30
+  coverage [a: piecewise-oracle descent (seed 0)] seed 0: 6/6
+  coverage [b: original plan] seed 0: 30/30; seed 1: 15/15; seed 2: 15/15
+  coverage [b: addendum 2] seed 0: 24/24; seed 1: 24/24; seed 2: 24/24
+  => ALL EXPECTED OUTPUTS PRESENT
+
+== 1. richer privileged schedules: piecewise oracle over k, tuned per environment on split a (seed 0, coordinate descent)
+  abrupt     opiece:0.6:0.6:0.35:0.35:0.2:0.1         split-a score by sweep 0.4818 -> 0.4810 (73 points evaluated)
+  gradual    opiece:1:0.35:0.6:0.35:0.2:0.35          split-a score by sweep 0.3959 -> 0.3959 (73 points evaluated)
+  rec3       opiece:1:0.6:0.6:0.35:0.2:0.05           split-a score by sweep 0.4553 -> 0.4553 (67 points evaluated)
+  recurring  opiece:0.6:0.6:0.35:0.2:0.1:0.05         split-a score by sweep 0.4320 -> 0.4320 (67 points evaluated)
+  svs        opiece:1:0.6:0.35:0.35:0.2:0.1           split-a score by sweep 0.4119 -> 0.4116 (73 points evaluated)
+  svs-rec    opiece:0.1:0.35:0.2:0.35:0.1:0.1         split-a score by sweep 0.5160 -> 0.5142 (73 points evaluated)
+  seed 0 piecewise oracle vs learned [tuned on this seed]: all-changing -0.0039 [-0.0050, -0.0027] | P11-envs -0.0032 [-0.0044, -0.0020] | volatility-envs -0.0045 [-0.0065, -0.0025]   (oreset on the same pool: -0.0017)
+     per environment: gradual -0.000 abrupt -0.005 recurring -0.004 svs -0.000 svs-rec -0.005 rec3 -0.009
+  seed 1 piecewise oracle vs learned [cross-seed transfer]: all-changing -0.0042 [-0.0055, -0.0029] | P11-envs -0.0030 [-0.0044, -0.0016] | volatility-envs -0.0054 [-0.0075, -0.0031]   (oreset on the same pool: -0.0022)
+     per environment: gradual -0.001 abrupt -0.004 recurring -0.004 svs -0.001 svs-rec -0.007 rec3 -0.008
+  seed 2 piecewise oracle vs learned [cross-seed transfer]: all-changing -0.0042 [-0.0053, -0.0030] | P11-envs -0.0030 [-0.0042, -0.0019] | volatility-envs -0.0053 [-0.0072, -0.0032]   (oreset on the same pool: -0.0023)
+     per environment: gradual -0.000 abrupt -0.004 recurring -0.005 svs -0.002 svs-rec -0.005 rec3 -0.009
+
+== 2-3. retrieval of previously encountered worlds (environments with returns: recurring, svs-rec, rec3)
+   precall:F:CN:CR:MODE keeps retrieved memory (CR = eta at the returning task; MODE i = immediate oracle retrieval, a = after observing the first returning task); lrecall2 = retrieval on top of the network's own eta.
+  seed 0
+    oreset (no memory)             returning-env pool -0.0024 [-0.0039, -0.0010] | new world k0/k1/k2-3/k4+: 0.665/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.515/0.528/0.504/0.420
+    orecall original (C=0.3)       returning-env pool -0.0144 [-0.0168, -0.0123] | new world k0/k1/k2-3/k4+: 0.666/0.416/0.354/0.378 | RETURN k0/k1/k2-3/k4+: 0.530/0.464/0.460/0.394
+    lrecall original               returning-env pool -0.0118 [-0.0137, -0.0101] | new world k0/k1/k2-3/k4+: 0.688/0.418/0.351/0.373 | RETURN k0/k1/k2-3/k4+: 0.529/0.470/0.463/0.394
+    lrecall2:a:0.1                 returning-env pool -0.0145 [-0.0168, -0.0122] | new world k0/k1/k2-3/k4+: 0.688/0.418/0.351/0.373 | RETURN k0/k1/k2-3/k4+: 0.533/0.457/0.449/0.389
+    lrecall2:a:0                   returning-env pool -0.0145 [-0.0171, -0.0120] | new world k0/k1/k2-3/k4+: 0.688/0.418/0.351/0.373 | RETURN k0/k1/k2-3/k4+: 0.538/0.458/0.447/0.388
+    lrecall2:a:net                 returning-env pool -0.0118 [-0.0137, -0.0101] | new world k0/k1/k2-3/k4+: 0.688/0.418/0.351/0.373 | RETURN k0/k1/k2-3/k4+: 0.529/0.470/0.463/0.394
+    lrecall2:i:0.1                 returning-env pool -0.0226 [-0.0254, -0.0199] | new world k0/k1/k2-3/k4+: 0.688/0.418/0.351/0.373 | RETURN k0/k1/k2-3/k4+: 0.405/0.454/0.445/0.388
+    lrecall2:i:0                   returning-env pool -0.0223 [-0.0252, -0.0196] | new world k0/k1/k2-3/k4+: 0.688/0.418/0.351/0.373 | RETURN k0/k1/k2-3/k4+: 0.405/0.457/0.446/0.388
+    lrecall2:i:net                 returning-env pool -0.0219 [-0.0246, -0.0192] | new world k0/k1/k2-3/k4+: 0.688/0.419/0.351/0.373 | RETURN k0/k1/k2-3/k4+: 0.405/0.454/0.450/0.389
+    precall:0.2:0.6:0.05:a         returning-env pool -0.0194 [-0.0221, -0.0168] | new world k0/k1/k2-3/k4+: 0.666/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.531/0.455/0.443/0.380
+    precall:0.2:0.6:0.05:i         returning-env pool -0.0279 [-0.0308, -0.0250] | new world k0/k1/k2-3/k4+: 0.666/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.392/0.454/0.442/0.378
+    precall:0.2:0.6:0.1:a          returning-env pool -0.0192 [-0.0218, -0.0166] | new world k0/k1/k2-3/k4+: 0.666/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.528/0.457/0.444/0.381
+    precall:0.2:0.6:0.1:i          returning-env pool -0.0280 [-0.0309, -0.0251] | new world k0/k1/k2-3/k4+: 0.666/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.392/0.453/0.441/0.378
+    precall:0.2:0.6:0.2:a          returning-env pool -0.0183 [-0.0208, -0.0158] | new world k0/k1/k2-3/k4+: 0.666/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.525/0.461/0.448/0.383
+    precall:0.2:0.6:0.2:i          returning-env pool -0.0280 [-0.0309, -0.0252] | new world k0/k1/k2-3/k4+: 0.665/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.392/0.452/0.441/0.379
+    precall:0.2:0.6:0.3:a          returning-env pool -0.0169 [-0.0194, -0.0145] | new world k0/k1/k2-3/k4+: 0.666/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.522/0.467/0.455/0.387
+    precall:0.2:0.6:0.3:i          returning-env pool -0.0278 [-0.0306, -0.0249] | new world k0/k1/k2-3/k4+: 0.665/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.392/0.452/0.442/0.380
+    precall:0.2:0.6:0:a            returning-env pool -0.0194 [-0.0222, -0.0166] | new world k0/k1/k2-3/k4+: 0.666/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.535/0.455/0.442/0.379
+    precall:0.2:0.6:0:i            returning-env pool -0.0277 [-0.0306, -0.0247] | new world k0/k1/k2-3/k4+: 0.666/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.393/0.455/0.443/0.378
+    precall:0.2:0.6:1:a            returning-env pool +0.0007 [-0.0013, +0.0028] | new world k0/k1/k2-3/k4+: 0.664/0.422/0.345/0.376 | RETURN k0/k1/k2-3/k4+: 0.521/0.535/0.519/0.424
+    precall:0.2:0.6:1:i            returning-env pool -0.0201 [-0.0232, -0.0170] | new world k0/k1/k2-3/k4+: 0.664/0.422/0.347/0.376 | RETURN k0/k1/k2-3/k4+: 0.399/0.468/0.475/0.397
+    learned (absolute)             new world 0.688/0.418/0.351/0.373 | RETURN 0.511/0.537/0.511/0.421  (probes: new k0 178, return k0 502)
+  seed 1
+    oreset (no memory)             returning-env pool -0.0033 [-0.0049, -0.0018] | new world k0/k1/k2-3/k4+: 0.674/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.517/0.526/0.509/0.418
+    orecall original (C=0.3)       returning-env pool -0.0153 [-0.0179, -0.0130] | new world k0/k1/k2-3/k4+: 0.674/0.412/0.349/0.376 | RETURN k0/k1/k2-3/k4+: 0.531/0.465/0.462/0.392
+    lrecall original               returning-env pool -0.0111 [-0.0131, -0.0092] | new world k0/k1/k2-3/k4+: 0.696/0.416/0.346/0.371 | RETURN k0/k1/k2-3/k4+: 0.533/0.473/0.463/0.395
+    lrecall2:a:0.1                 returning-env pool -0.0136 [-0.0161, -0.0112] | new world k0/k1/k2-3/k4+: 0.696/0.416/0.346/0.371 | RETURN k0/k1/k2-3/k4+: 0.537/0.459/0.449/0.391
+    lrecall2:a:0                   returning-env pool -0.0137 [-0.0165, -0.0110] | new world k0/k1/k2-3/k4+: 0.696/0.416/0.346/0.371 | RETURN k0/k1/k2-3/k4+: 0.541/0.460/0.447/0.390
+    lrecall2:a:net                 returning-env pool -0.0111 [-0.0131, -0.0092] | new world k0/k1/k2-3/k4+: 0.696/0.416/0.346/0.371 | RETURN k0/k1/k2-3/k4+: 0.533/0.473/0.463/0.395
+    lrecall2:i:0.1                 returning-env pool -0.0216 [-0.0245, -0.0189] | new world k0/k1/k2-3/k4+: 0.696/0.416/0.347/0.371 | RETURN k0/k1/k2-3/k4+: 0.405/0.456/0.448/0.390
+    lrecall2:i:0                   returning-env pool -0.0215 [-0.0244, -0.0188] | new world k0/k1/k2-3/k4+: 0.696/0.416/0.347/0.371 | RETURN k0/k1/k2-3/k4+: 0.406/0.459/0.448/0.390
+    lrecall2:i:net                 returning-env pool -0.0210 [-0.0237, -0.0184] | new world k0/k1/k2-3/k4+: 0.696/0.416/0.347/0.371 | RETURN k0/k1/k2-3/k4+: 0.407/0.454/0.453/0.392
+    precall:0.2:0.6:0.05:a         returning-env pool -0.0201 [-0.0228, -0.0173] | new world k0/k1/k2-3/k4+: 0.673/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.531/0.456/0.444/0.381
+    precall:0.2:0.6:0.05:i         returning-env pool -0.0286 [-0.0316, -0.0255] | new world k0/k1/k2-3/k4+: 0.673/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.393/0.454/0.443/0.380
+    precall:0.2:0.6:0.1:a          returning-env pool -0.0198 [-0.0225, -0.0171] | new world k0/k1/k2-3/k4+: 0.674/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.527/0.458/0.446/0.382
+    precall:0.2:0.6:0.1:i          returning-env pool -0.0287 [-0.0317, -0.0256] | new world k0/k1/k2-3/k4+: 0.673/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.393/0.453/0.443/0.380
+    precall:0.2:0.6:0.2:a          returning-env pool -0.0188 [-0.0215, -0.0163] | new world k0/k1/k2-3/k4+: 0.674/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.524/0.461/0.451/0.384
+    precall:0.2:0.6:0.2:i          returning-env pool -0.0287 [-0.0318, -0.0256] | new world k0/k1/k2-3/k4+: 0.673/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.393/0.451/0.443/0.380
+    precall:0.2:0.6:0.3:a          returning-env pool -0.0175 [-0.0200, -0.0150] | new world k0/k1/k2-3/k4+: 0.674/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.523/0.466/0.457/0.387
+    precall:0.2:0.6:0.3:i          returning-env pool -0.0285 [-0.0315, -0.0255] | new world k0/k1/k2-3/k4+: 0.673/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.394/0.450/0.444/0.381
+    precall:0.2:0.6:0:a            returning-env pool -0.0201 [-0.0230, -0.0172] | new world k0/k1/k2-3/k4+: 0.673/0.415/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.535/0.456/0.443/0.380
+    precall:0.2:0.6:0:i            returning-env pool -0.0283 [-0.0313, -0.0252] | new world k0/k1/k2-3/k4+: 0.673/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.393/0.456/0.444/0.380
+    precall:0.2:0.6:1:a            returning-env pool -0.0003 [-0.0024, +0.0018] | new world k0/k1/k2-3/k4+: 0.673/0.416/0.342/0.374 | RETURN k0/k1/k2-3/k4+: 0.524/0.531/0.521/0.424
+    precall:0.2:0.6:1:i            returning-env pool -0.0203 [-0.0236, -0.0170] | new world k0/k1/k2-3/k4+: 0.673/0.416/0.343/0.374 | RETURN k0/k1/k2-3/k4+: 0.399/0.467/0.480/0.398
+    learned (absolute)             new world 0.697/0.416/0.346/0.371 | RETURN 0.517/0.535/0.512/0.418  (probes: new k0 178, return k0 502)
+  seed 2
+    oreset (no memory)             returning-env pool -0.0033 [-0.0049, -0.0018] | new world k0/k1/k2-3/k4+: 0.670/0.420/0.342/0.376 | RETURN k0/k1/k2-3/k4+: 0.515/0.520/0.510/0.420
+    orecall original (C=0.3)       returning-env pool -0.0154 [-0.0176, -0.0133] | new world k0/k1/k2-3/k4+: 0.670/0.416/0.349/0.378 | RETURN k0/k1/k2-3/k4+: 0.531/0.464/0.459/0.393
+    lrecall original               returning-env pool -0.0121 [-0.0139, -0.0105] | new world k0/k1/k2-3/k4+: 0.690/0.420/0.350/0.375 | RETURN k0/k1/k2-3/k4+: 0.535/0.468/0.460/0.394
+    lrecall2:a:0.1                 returning-env pool -0.0146 [-0.0172, -0.0122] | new world k0/k1/k2-3/k4+: 0.689/0.420/0.350/0.375 | RETURN k0/k1/k2-3/k4+: 0.542/0.456/0.447/0.388
+    lrecall2:a:0                   returning-env pool -0.0148 [-0.0176, -0.0120] | new world k0/k1/k2-3/k4+: 0.689/0.420/0.350/0.375 | RETURN k0/k1/k2-3/k4+: 0.546/0.457/0.445/0.387
+    lrecall2:a:net                 returning-env pool -0.0121 [-0.0139, -0.0105] | new world k0/k1/k2-3/k4+: 0.690/0.420/0.350/0.375 | RETURN k0/k1/k2-3/k4+: 0.535/0.468/0.460/0.394
+    lrecall2:i:0.1                 returning-env pool -0.0231 [-0.0259, -0.0204] | new world k0/k1/k2-3/k4+: 0.689/0.420/0.350/0.375 | RETURN k0/k1/k2-3/k4+: 0.404/0.454/0.445/0.387
+    lrecall2:i:0                   returning-env pool -0.0229 [-0.0256, -0.0202] | new world k0/k1/k2-3/k4+: 0.689/0.420/0.350/0.375 | RETURN k0/k1/k2-3/k4+: 0.405/0.457/0.445/0.387
+    lrecall2:i:net                 returning-env pool -0.0223 [-0.0250, -0.0197] | new world k0/k1/k2-3/k4+: 0.689/0.420/0.350/0.375 | RETURN k0/k1/k2-3/k4+: 0.406/0.453/0.450/0.388
+    precall:0.2:0.6:0.05:a         returning-env pool -0.0206 [-0.0234, -0.0179] | new world k0/k1/k2-3/k4+: 0.669/0.420/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.534/0.455/0.441/0.379
+    precall:0.2:0.6:0.05:i         returning-env pool -0.0293 [-0.0322, -0.0264] | new world k0/k1/k2-3/k4+: 0.669/0.419/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.392/0.453/0.439/0.378
+    precall:0.2:0.6:0.1:a          returning-env pool -0.0204 [-0.0230, -0.0177] | new world k0/k1/k2-3/k4+: 0.669/0.420/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.531/0.456/0.443/0.380
+    precall:0.2:0.6:0.1:i          returning-env pool -0.0294 [-0.0323, -0.0265] | new world k0/k1/k2-3/k4+: 0.669/0.419/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.392/0.452/0.439/0.378
+    precall:0.2:0.6:0.2:a          returning-env pool -0.0192 [-0.0217, -0.0168] | new world k0/k1/k2-3/k4+: 0.670/0.420/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.527/0.460/0.448/0.383
+    precall:0.2:0.6:0.2:i          returning-env pool -0.0293 [-0.0322, -0.0264] | new world k0/k1/k2-3/k4+: 0.669/0.419/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.392/0.451/0.439/0.378
+    precall:0.2:0.6:0.3:a          returning-env pool -0.0176 [-0.0199, -0.0154] | new world k0/k1/k2-3/k4+: 0.670/0.420/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.525/0.466/0.454/0.387
+    precall:0.2:0.6:0.3:i          returning-env pool -0.0289 [-0.0317, -0.0260] | new world k0/k1/k2-3/k4+: 0.669/0.419/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.393/0.450/0.441/0.379
+    precall:0.2:0.6:0:a            returning-env pool -0.0207 [-0.0236, -0.0178] | new world k0/k1/k2-3/k4+: 0.669/0.420/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.537/0.455/0.440/0.378
+    precall:0.2:0.6:0:i            returning-env pool -0.0291 [-0.0320, -0.0261] | new world k0/k1/k2-3/k4+: 0.669/0.419/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.392/0.454/0.440/0.378
+    precall:0.2:0.6:1:a            returning-env pool -0.0004 [-0.0024, +0.0016] | new world k0/k1/k2-3/k4+: 0.669/0.421/0.342/0.376 | RETURN k0/k1/k2-3/k4+: 0.520/0.528/0.522/0.423
+    precall:0.2:0.6:1:i            returning-env pool -0.0202 [-0.0232, -0.0174] | new world k0/k1/k2-3/k4+: 0.669/0.419/0.343/0.376 | RETURN k0/k1/k2-3/k4+: 0.400/0.467/0.477/0.397
+    learned (absolute)             new world 0.690/0.420/0.349/0.375 | RETURN 0.515/0.528/0.515/0.421  (probes: new k0 178, return k0 502)
+
+== 4. where the headroom is: absolute pooled error (native e(1-10)), split b, per seed
+  seed 0 all-changing identity metric (nothing written) 0.512 | learned count schedule 0.438 | best causal (nassar, seed-0 tuned) 0.437 | oracle reset (change points) 0.436 | oracle piecewise schedule 0.434 | oracle geometry (true subspace) 0.331
+  seed 0 returning    identity metric (nothing written) 0.503 | learned count schedule 0.429 | best causal (nassar, seed-0 tuned) 0.426 | oracle reset (change points) 0.426 | oracle piecewise schedule 0.423 | oracle geometry (true subspace) 0.321
+  seed 0 returning    oracle recall precall:0.2:0.6:0.2:i 0.401
+  seed 0 returning    oracle recall precall:0.2:0.6:0:a 0.409
+  seed 1 all-changing identity metric (nothing written) 0.512 | learned count schedule 0.439 | best causal (nassar, seed-0 tuned) 0.437 | oracle reset (change points) 0.436 | oracle piecewise schedule 0.435 | oracle geometry (true subspace) 0.331
+  seed 1 returning    identity metric (nothing written) 0.503 | learned count schedule 0.430 | best causal (nassar, seed-0 tuned) 0.427 | oracle reset (change points) 0.427 | oracle piecewise schedule 0.424 | oracle geometry (true subspace) 0.321
+  seed 1 returning    oracle recall precall:0.2:0.6:0.2:i 0.401
+  seed 1 returning    oracle recall precall:0.2:0.6:0:a 0.410
+  seed 2 all-changing identity metric (nothing written) 0.512 | learned count schedule 0.439 | best causal (nassar, seed-0 tuned) 0.437 | oracle reset (change points) 0.436 | oracle piecewise schedule 0.434 | oracle geometry (true subspace) 0.331
+  seed 2 returning    identity metric (nothing written) 0.503 | learned count schedule 0.430 | best causal (nassar, seed-0 tuned) 0.427 | oracle reset (change points) 0.426 | oracle piecewise schedule 0.423 | oracle geometry (true subspace) 0.321
+  seed 2 returning    oracle recall precall:0.2:0.6:0.3:i 0.401
+  seed 2 returning    oracle recall precall:0.2:0.6:0:a 0.409

@@ -146,7 +146,7 @@ def streams1(kind, N, tag, env, j):
         xn.append(x1[:, 0]), yn.append(y1[:, 0]), xq.append(q[:, 0]), yq.append(W.values(kind, S, a1, w1, q, Ut[:, p], r)[:, 0])
     return dict(xp=torch.cat(xs, 1), yp=torch.cat(ys, 1), xn=torch.stack(xn, 1), yn=torch.stack(yn, 1), xq=torch.stack(xq, 1),
                 yq=torch.stack(yq, 1), ids=W.cyc_ids(N, g, P11 + 1), change=change, wid=wid, seen=seen, k=k, r=r,
-                sched=torch.full((N,), j))
+                sched=torch.full((N,), j), Up=Ut[:, PROBES])                      # Up: true subspace at the probes (references only)
 
 
 _CACHE = {}
@@ -408,6 +408,19 @@ def run_conv(split):
         print(time.strftime("%H:%M"), split, rule, flush=True)
 
 
+def run_refs(split):
+    """Reference rows (no controller): identity metric and the true subspace (oracle geometry), as Phase 11's p11_deval."""
+    out = f"{R12}/head/{split}/refs.pt"
+    res = {}
+    for env in ENVS12:
+        for cls in W.HELD:
+            s = streams(cls, split, env)
+            N = len(s["xp"])
+            res[f"identity/{env}/{cls}"] = probe_summary(s, torch.zeros(N, len(PROBES), D, D), lambda M: DR.G_down(M, 1.0, 1.0))
+            res[f"oracle/{env}/{cls}"] = probe_summary(s, s["Up"] @ s["Up"].mT, lambda M: DR.G_down(M, 1 / 32, 1.0))
+    torch.save(res, out)
+
+
 def run_info(split):
     out = f"{R12}/head/{split}/info.pt"
     res = {}
@@ -432,4 +445,6 @@ if __name__ == "__main__":
         run_conv(a[2])
     elif a[1] == "info":
         run_info(a[2])
+    elif a[1] == "refs":
+        run_refs(a[2])
     print("done", a[1:])

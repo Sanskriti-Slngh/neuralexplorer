@@ -293,7 +293,7 @@ def estimate():
     say("\n== summary over seeds (mean difference vs learned; scale on the all-changing pool)")
     for name, v in summary.items():
         ac = sum(v["all-changing"]) / len(v["all-changing"])
-        say(f"  {name:28s} " + " | ".join(f"{p} {sum(x) / len(x):+.4f}" for p, x in v.items()) + f"   -> {scale(ac)}")
+        say(f"  {name:28s} [n = {len(v['all-changing'])} seed(s)] " + " | ".join(f"{p} {sum(x) / len(x):+.4f}" for p, x in v.items()) + f"   -> {scale(ac)}")
     open(f"{H.R12}/head_report_b.txt", "w").write("\n".join(lines) + "\n")
 
 
@@ -442,6 +442,27 @@ def estimate2():
         say(f"    {'learned (absolute)':30s} new world " + "/".join(f"{rc[(False, lo_)][0]:.3f}" for lo_ in (0, 1, 2, 4))
             + " | RETURN " + "/".join(f"{rc[(True, lo_)][0]:.3f}" for lo_ in (0, 1, 2, 4))
             + f"  (probes: new k0 {rc[(False, 0)][1]}, return k0 {rc[(True, 0)][1]})")
+    say("\n== 4. where the headroom is: absolute pooled error (native e(1-10)), split b, per seed")
+    refs = torch.load(f"{HD}/b/refs.pt", weights_only=False) if os.path.exists(f"{HD}/b/refs.pt") else None
+    for seed in (0, 1, 2):
+        L = load("b", seed, "learned")
+        if L is None or refs is None:
+            continue
+        rows = [("identity metric (nothing written)", {k.replace("identity", "e", 1): v for k, v in refs.items() if k.startswith("identity/")}),
+                ("learned count schedule", L),
+                ("best causal (nassar, seed-0 tuned)", load("b", seed, sel["0"]["best"].get("nassar", ""))),
+                ("oracle reset (change points)", load("b", seed, sel[str(seed)]["best"]["oreset"]))]
+        parts = {e: load2("b", seed, s2["opiece"][e]["ctl"], (e,)) for e in s2["opiece"]}
+        if all(v is not None for v in parts.values()):
+            rows.append(("oracle piecewise schedule", {k: parts[k.split("/")[1]][k] for e in parts for k in parts[e] if k.startswith("e/")}))
+        rows.append(("oracle geometry (true subspace)", {k.replace("oracle", "e", 1): v for k, v in refs.items() if k.startswith("oracle/")}))
+        for pool, envs in (("all-changing", CHG), ("returning", H2.RETURNING)):
+            say(f"  seed {seed} {pool:12s} " + " | ".join(f"{n} {pooled(r, envs):.3f}" for n, r in rows if r is not None))
+        rc = s2["recall"][str(seed)]
+        for m in ("i", "a"):
+            r = load2("b", seed, rc[m], H2.RETURNING) if m in rc else None
+            if r is not None:
+                say(f"  seed {seed} returning    oracle recall {rc[m]} {pooled(r, H2.RETURNING):.3f}")
     open(f"{H.R12}/head_report_b2.txt", "w").write("\n".join(lines) + "\n")
 
 
