@@ -1,0 +1,787 @@
+PHASE 12 STAGE 0 REPORT (pre-registration research/rsi_phase12_stage0_plan.md). Evaluation only; Phase 11 and headroom verdicts unchanged.
+COVERAGE: 544 of 544 expected outputs present (ALL EXPECTED OUTPUTS PRESENT)
+  a 0-B                    1/1
+  a 0-C                    1/1
+  a info                   1/1
+  a refs                   1/1
+  a s0 0-A                 84/84
+  a s0 0-B                 7/7
+  a s0 0-C                 12/12
+  a s1 0-A                 84/84
+  a s1 0-B                 7/7
+  a s1 0-C                 12/12
+  a s2 0-A                 84/84
+  a s2 0-B                 7/7
+  a s2 0-C                 12/12
+  b 0-B                    1/1
+  b 0-C                    1/1
+  b info                   1/1
+  b refs                   1/1
+  b s0 0-A                 16/16
+  b s0 0-B                 7/7
+  b s0 0-C                 5/5
+  b s1 0-A                 16/16
+  b s1 0-B                 7/7
+  b s1 0-C                 4/4
+  b s2 0-A                 16/16
+  b s2 0-B                 7/7
+  b s2 0-C                 5/5
+  c0 0-B                   1/1
+  c0 0-C                   1/1
+  c0 info                  1/1
+  c0 refs                  1/1
+  c0 s0 0-A                16/16
+  c0 s0 0-B                7/7
+  c0 s0 0-C                5/5
+  c0 s0 0-D                19/19
+  c0 s1 0-A                16/16
+  c0 s1 0-B                7/7
+  c0 s1 0-C                4/4
+  c0 s1 0-D                19/19
+  c0 s2 0-A                16/16
+  c0 s2 0-B                7/7
+  c0 s2 0-C                5/5
+  c0 s2 0-D                19/19
+  recorded CPU of present outputs: 7.57 h
+
+######## 0-B WRITE QUALITY (b); probes with at least one write in the current world (k_eff >= 1); readouts tuned on split a
+
+  [six changing]
+  seed 0 | seed 1 | seed 2
+    L0   learned network (native readout)                                       0.4306 / 0.4312 / 0.4311
+    L1   oracle accumulation of the network's writes (removes weighting / timin 0.4256 / 0.4246 / 0.4248   error removed by the step +0.0051 [+0.0027, +0.0076] ; +0.0066 [+0.0041, +0.0094] ; +0.0063 [+0.0038, +0.0089]
+    L2   + tuned downstream readout                                             0.4237 / 0.4223 / 0.4229   error removed by the step +0.0019 [+0.0014, +0.0024] ; +0.0022 [+0.0018, +0.0027] ; +0.0019 [+0.0015, +0.0023]
+    L3   + 10 examples per task (observations)                                  0.3941 / 0.3937 / 0.3936   error removed by the step +0.0295 [+0.0271, +0.0321] ; +0.0286 [+0.0263, +0.0312] ; +0.0293 [+0.0270, +0.0320]
+    L4   + writes without recursive feedback of the metric                      0.3959 / 0.3966 / 0.3948   error removed by the step -0.0017 [-0.0031, -0.0004] ; -0.0029 [-0.0043, -0.0015] ; -0.0012 [-0.0025, +0.0001]
+    L5   true-function gradients at the same 10 inputs (estimation error of the 0.3607 / 0.3607 / 0.3607   error removed by the step +0.0351 [+0.0332, +0.0372] ; +0.0359 [+0.0338, +0.0381] ; +0.0340 [+0.0319, +0.0363]
+    L6   true gradients at 64 fresh inputs (finite evaluation points)           0.3607 / 0.3607 / 0.3607   error removed by the step +0.0000 [-0.0002, +0.0003] ; +0.0000 [-0.0002, +0.0003] ; +0.0000 [-0.0002, +0.0003]
+    L7   true subspace (AGOP bias)                                              0.3288 / 0.3288 / 0.3288   error removed by the step +0.0320 [+0.0297, +0.0343] ; +0.0320 [+0.0297, +0.0343] ; +0.0320 [+0.0297, +0.0343]
+    ref  true subspace, headroom-study reference readout                        0.3288 / 0.3288 / 0.3288   error removed by the step +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000]
+    gap L0 - ref: 0.1019 / 0.1025 / 0.1023
+    share of the gap closed by L0->L1: +5% / +6% / +6%
+    share of the gap closed by L1->L2: +2% / +2% / +2%
+    share of the gap closed by L2->L3: +29% / +28% / +29%
+    share of the gap closed by L3->L4: -2% / -3% / -1%
+    share of the gap closed by L4->L5: +34% / +35% / +33%
+    share of the gap closed by L5->L6: +0% / +0% / +0%
+    share of the gap closed by L6->L7: +31% / +31% / +31%
+    share of the gap closed by L7->ref: +0% / +0% / +0%
+  the user's four sources (share of the gap, seeds 0 / 1 / 2):
+    insufficient observations          +29% / +28% / +29%   (L2->L3 + L5->L6)
+    biased geometry estimation         +66% / +66% / +64%   (L4->L5 + L6->L7)
+    recursive accumulation             +3% / +4% / +5%   (L0->L1 + L3->L4)
+    downstream prediction (readout)    +2% / +2% / +2%   (L1->L2)
+    downstream floor: the GP's own error with the true subspace (ref) 0.3288; identity metric 0.5085
+  single substitutions from L2 (tuned readouts; change against L2):
+    omean:rec:x10      0.3941 (-0.0295, +29% of gap) / 0.3937 (-0.0286, +28% of gap) / 0.3936 (-0.0293, +29% of gap)
+    omean:nonrec:x5    0.4212 (-0.0024, +2% of gap) / 0.4224 (+0.0001, -0% of gap) / 0.4208 (-0.0020, +2% of gap)
+    learned:x10        0.4033 (-0.0203, +20% of gap) / 0.4038 (-0.0186, +18% of gap) / 0.4029 (-0.0200, +20% of gap)
+    T5                 0.3610 (-0.0626, +61% of gap) / 0.3610 (-0.0613, +60% of gap) / 0.3610 (-0.0619, +60% of gap)
+    T10                0.3607 (-0.0629, +62% of gap) / 0.3607 (-0.0616, +60% of gap) / 0.3607 (-0.0621, +61% of gap)
+    GP5:nr             0.4329 (+0.0093, -9% of gap) / 0.4329 (+0.0106, -10% of gap) / 0.4329 (+0.0101, -10% of gap)
+    GP10:nr            0.3989 (-0.0248, +24% of gap) / 0.3989 (-0.0234, +23% of gap) / 0.3989 (-0.0240, +23% of gap)
+    GP40:nr            0.3849 (-0.0387, +38% of gap) / 0.3849 (-0.0374, +37% of gap) / 0.3849 (-0.0380, +37% of gap)
+    GP5:rc             0.4375 (+0.0138, -14% of gap) / 0.4375 (+0.0152, -15% of gap) / 0.4375 (+0.0146, -14% of gap)
+    GP10:rc            0.3975 (-0.0261, +26% of gap) / 0.3975 (-0.0248, +24% of gap) / 0.3975 (-0.0254, +25% of gap)
+    GP40:rc            0.3804 (-0.0433, +42% of gap) / 0.3804 (-0.0419, +41% of gap) / 0.3804 (-0.0425, +42% of gap)
+  change-instant probes (k_eff = 0; no write of the current world yet): learned / oracle accumulation (tuned) / true subspace: nan / nan / nan ; nan / nan / nan ; nan / nan / nan
+
+  [stationary]
+  seed 0 | seed 1 | seed 2
+    L0   learned network (native readout)                                       0.3736 / 0.3773 / 0.3757
+    L1   oracle accumulation of the network's writes (removes weighting / timin 0.3666 / 0.3677 / 0.3658   error removed by the step +0.0071 [+0.0012, +0.0136] ; +0.0095 [+0.0039, +0.0160] ; +0.0099 [+0.0043, +0.0161]
+    L2   + tuned downstream readout                                             0.3599 / 0.3604 / 0.3596   error removed by the step +0.0066 [+0.0058, +0.0075] ; +0.0073 [+0.0065, +0.0082] ; +0.0062 [+0.0055, +0.0070]
+    L3   + 10 examples per task (observations)                                  0.3415 / 0.3416 / 0.3412   error removed by the step +0.0184 [+0.0152, +0.0222] ; +0.0188 [+0.0158, +0.0220] ; +0.0183 [+0.0150, +0.0218]
+    L4   + writes without recursive feedback of the metric                      0.3461 / 0.3473 / 0.3445   error removed by the step -0.0046 [-0.0068, -0.0026] ; -0.0057 [-0.0078, -0.0038] ; -0.0033 [-0.0053, -0.0015]
+    L5   true-function gradients at the same 10 inputs (estimation error of the 0.3177 / 0.3177 / 0.3177   error removed by the step +0.0284 [+0.0255, +0.0313] ; +0.0295 [+0.0262, +0.0331] ; +0.0268 [+0.0238, +0.0298]
+    L6   true gradients at 64 fresh inputs (finite evaluation points)           0.3174 / 0.3174 / 0.3174   error removed by the step +0.0003 [+0.0001, +0.0005] ; +0.0003 [+0.0001, +0.0005] ; +0.0003 [+0.0001, +0.0005]
+    L7   true subspace (AGOP bias)                                              0.3079 / 0.3079 / 0.3079   error removed by the step +0.0095 [+0.0079, +0.0113] ; +0.0095 [+0.0079, +0.0113] ; +0.0095 [+0.0079, +0.0113]
+    ref  true subspace, headroom-study reference readout                        0.3079 / 0.3079 / 0.3079   error removed by the step +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000]
+    gap L0 - ref: 0.0657 / 0.0694 / 0.0678
+    share of the gap closed by L0->L1: +11% / +14% / +15%
+    share of the gap closed by L1->L2: +10% / +11% / +9%
+    share of the gap closed by L2->L3: +28% / +27% / +27%
+    share of the gap closed by L3->L4: -7% / -8% / -5%
+    share of the gap closed by L4->L5: +43% / +43% / +40%
+    share of the gap closed by L5->L6: +0% / +0% / +0%
+    share of the gap closed by L6->L7: +14% / +14% / +14%
+    share of the gap closed by L7->ref: +0% / +0% / +0%
+  the user's four sources (share of the gap, seeds 0 / 1 / 2):
+    insufficient observations          +28% / +28% / +27%   (L2->L3 + L5->L6)
+    biased geometry estimation         +58% / +56% / +54%   (L4->L5 + L6->L7)
+    recursive accumulation             +4% / +6% / +10%   (L0->L1 + L3->L4)
+    downstream prediction (readout)    +10% / +11% / +9%   (L1->L2)
+    downstream floor: the GP's own error with the true subspace (ref) 0.3079; identity metric 0.4826
+  single substitutions from L2 (tuned readouts; change against L2):
+    omean:rec:x10      0.3415 (-0.0184, +28% of gap) / 0.3416 (-0.0188, +27% of gap) / 0.3412 (-0.0183, +27% of gap)
+    omean:nonrec:x5    0.3647 (+0.0048, -7% of gap) / 0.3670 (+0.0066, -10% of gap) / 0.3638 (+0.0043, -6% of gap)
+    learned:x10        0.3503 (-0.0096, +15% of gap) / 0.3524 (-0.0080, +12% of gap) / 0.3508 (-0.0088, +13% of gap)
+    T5                 0.3177 (-0.0422, +64% of gap) / 0.3177 (-0.0427, +61% of gap) / 0.3177 (-0.0418, +62% of gap)
+    T10                0.3177 (-0.0422, +64% of gap) / 0.3177 (-0.0427, +62% of gap) / 0.3177 (-0.0418, +62% of gap)
+    GP5:nr             0.3768 (+0.0169, -26% of gap) / 0.3768 (+0.0164, -24% of gap) / 0.3768 (+0.0172, -25% of gap)
+    GP10:nr            0.3444 (-0.0155, +24% of gap) / 0.3444 (-0.0160, +23% of gap) / 0.3444 (-0.0151, +22% of gap)
+    GP40:nr            0.3336 (-0.0263, +40% of gap) / 0.3336 (-0.0268, +39% of gap) / 0.3336 (-0.0259, +38% of gap)
+    GP5:rc             0.3693 (+0.0093, -14% of gap) / 0.3693 (+0.0089, -13% of gap) / 0.3693 (+0.0097, -14% of gap)
+    GP10:rc            0.3397 (-0.0203, +31% of gap) / 0.3397 (-0.0207, +30% of gap) / 0.3397 (-0.0199, +29% of gap)
+    GP40:rc            0.3296 (-0.0304, +46% of gap) / 0.3296 (-0.0308, +44% of gap) / 0.3296 (-0.0300, +44% of gap)
+
+  capture tr(P G) / tr(G) (1 = entirely inside the true subspace), six changing environments: single writes | world-mean geometry at probes
+    T5                           0.998 | 0.953
+    T10                          1.000 | 0.954
+    T64                          1.000 | 0.953
+    GP5:nr                       0.622 | 0.596
+    GP10:nr                      0.758 | 0.715
+    GP40:nr                      0.831 | 0.776
+    GP5:rc                       0.786 | 0.713
+    GP40:rc                      0.938 | 0.876
+    net omean:rec x5 s0          0.839 | 0.766
+    net omean:nonrec x5 s0       0.692 | 0.651
+    net omean:rec x10 s0         0.915 | 0.851
+    net omean:nonrec x10 s0      0.797 | 0.748
+    net omean:rec x5 s1          0.838 | 0.767
+    net omean:nonrec x5 s1       0.683 | 0.645
+    net omean:rec x10 s1         0.914 | 0.852
+    net omean:nonrec x10 s1      0.793 | 0.745
+    net omean:rec x5 s2          0.842 | 0.769
+    net omean:nonrec x5 s2       0.698 | 0.659
+    net omean:rec x10 s2         0.917 | 0.854
+    net omean:nonrec x10 s2      0.805 | 0.756
+
+######## 0-B WRITE QUALITY (c0); probes with at least one write in the current world (k_eff >= 1); readouts tuned on split a
+
+  [six changing]
+  seed 0 | seed 1 | seed 2
+    L0   learned network (native readout)                                       0.4325 / 0.4324 / 0.4321
+    L1   oracle accumulation of the network's writes (removes weighting / timin 0.4300 / 0.4302 / 0.4296   error removed by the step +0.0026 [+0.0003, +0.0049] ; +0.0023 [+0.0001, +0.0045] ; +0.0024 [+0.0002, +0.0047]
+    L2   + tuned downstream readout                                             0.4284 / 0.4284 / 0.4283   error removed by the step +0.0016 [+0.0012, +0.0020] ; +0.0017 [+0.0013, +0.0022] ; +0.0014 [+0.0010, +0.0018]
+    L3   + 10 examples per task (observations)                                  0.4006 / 0.4003 / 0.3997   error removed by the step +0.0278 [+0.0256, +0.0302] ; +0.0282 [+0.0257, +0.0306] ; +0.0286 [+0.0263, +0.0309]
+    L4   + writes without recursive feedback of the metric                      0.4022 / 0.4024 / 0.4010   error removed by the step -0.0017 [-0.0029, -0.0004] ; -0.0022 [-0.0035, -0.0008] ; -0.0013 [-0.0026, +0.0000]
+    L5   true-function gradients at the same 10 inputs (estimation error of the 0.3654 / 0.3654 / 0.3654   error removed by the step +0.0368 [+0.0346, +0.0390] ; +0.0370 [+0.0350, +0.0390] ; +0.0356 [+0.0335, +0.0378]
+    L6   true gradients at 64 fresh inputs (finite evaluation points)           0.3652 / 0.3652 / 0.3652   error removed by the step +0.0003 [+0.0000, +0.0005] ; +0.0003 [+0.0000, +0.0005] ; +0.0003 [+0.0000, +0.0005]
+    L7   true subspace (AGOP bias)                                              0.3307 / 0.3307 / 0.3307   error removed by the step +0.0345 [+0.0323, +0.0365] ; +0.0345 [+0.0323, +0.0365] ; +0.0345 [+0.0323, +0.0365]
+    ref  true subspace, headroom-study reference readout                        0.3307 / 0.3307 / 0.3307   error removed by the step +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000]
+    gap L0 - ref: 0.1018 / 0.1017 / 0.1014
+    share of the gap closed by L0->L1: +3% / +2% / +2%
+    share of the gap closed by L1->L2: +2% / +2% / +1%
+    share of the gap closed by L2->L3: +27% / +28% / +28%
+    share of the gap closed by L3->L4: -2% / -2% / -1%
+    share of the gap closed by L4->L5: +36% / +36% / +35%
+    share of the gap closed by L5->L6: +0% / +0% / +0%
+    share of the gap closed by L6->L7: +34% / +34% / +34%
+    share of the gap closed by L7->ref: +0% / +0% / +0%
+  the user's four sources (share of the gap, seeds 0 / 1 / 2):
+    insufficient observations          +28% / +28% / +28%   (L2->L3 + L5->L6)
+    biased geometry estimation         +70% / +70% / +69%   (L4->L5 + L6->L7)
+    recursive accumulation             +1% / +0% / +1%   (L0->L1 + L3->L4)
+    downstream prediction (readout)    +2% / +2% / +1%   (L1->L2)
+    downstream floor: the GP's own error with the true subspace (ref) 0.3307; identity metric 0.5128
+  single substitutions from L2 (tuned readouts; change against L2):
+    omean:rec:x10      0.4006 (-0.0278, +27% of gap) / 0.4003 (-0.0282, +28% of gap) / 0.3997 (-0.0286, +28% of gap)
+    omean:nonrec:x5    0.4270 (-0.0014, +1% of gap) / 0.4289 (+0.0005, -0% of gap) / 0.4260 (-0.0023, +2% of gap)
+    learned:x10        0.4055 (-0.0229, +22% of gap) / 0.4057 (-0.0228, +22% of gap) / 0.4050 (-0.0233, +23% of gap)
+    T5                 0.3659 (-0.0625, +61% of gap) / 0.3659 (-0.0625, +61% of gap) / 0.3659 (-0.0624, +62% of gap)
+    T10                0.3654 (-0.0630, +62% of gap) / 0.3654 (-0.0630, +62% of gap) / 0.3654 (-0.0628, +62% of gap)
+    GP5:nr             0.4370 (+0.0086, -8% of gap) / 0.4370 (+0.0086, -8% of gap) / 0.4370 (+0.0088, -9% of gap)
+    GP10:nr            0.4050 (-0.0234, +23% of gap) / 0.4050 (-0.0235, +23% of gap) / 0.4050 (-0.0233, +23% of gap)
+    GP40:nr            0.3907 (-0.0376, +37% of gap) / 0.3907 (-0.0377, +37% of gap) / 0.3907 (-0.0375, +37% of gap)
+    GP5:rc             0.4400 (+0.0116, -11% of gap) / 0.4400 (+0.0115, -11% of gap) / 0.4400 (+0.0117, -12% of gap)
+    GP10:rc            0.4036 (-0.0248, +24% of gap) / 0.4036 (-0.0248, +24% of gap) / 0.4036 (-0.0247, +24% of gap)
+    GP40:rc            0.3863 (-0.0421, +41% of gap) / 0.3863 (-0.0421, +41% of gap) / 0.3863 (-0.0420, +41% of gap)
+  change-instant probes (k_eff = 0; no write of the current world yet): learned / oracle accumulation (tuned) / true subspace: nan / nan / nan ; nan / nan / nan ; nan / nan / nan
+
+  [stationary]
+  seed 0 | seed 1 | seed 2
+    L0   learned network (native readout)                                       0.4061 / 0.4090 / 0.4059
+    L1   oracle accumulation of the network's writes (removes weighting / timin 0.3968 / 0.3971 / 0.3951   error removed by the step +0.0093 [+0.0038, +0.0154] ; +0.0119 [+0.0066, +0.0177] ; +0.0108 [+0.0053, +0.0165]
+    L2   + tuned downstream readout                                             0.3893 / 0.3887 / 0.3881   error removed by the step +0.0075 [+0.0064, +0.0087] ; +0.0084 [+0.0071, +0.0096] ; +0.0070 [+0.0060, +0.0082]
+    L3   + 10 examples per task (observations)                                  0.3689 / 0.3692 / 0.3690   error removed by the step +0.0204 [+0.0165, +0.0247] ; +0.0195 [+0.0157, +0.0235] ; +0.0191 [+0.0156, +0.0230]
+    L4   + writes without recursive feedback of the metric                      0.3720 / 0.3727 / 0.3711   error removed by the step -0.0032 [-0.0054, -0.0015] ; -0.0035 [-0.0054, -0.0018] ; -0.0021 [-0.0041, -0.0005]
+    L5   true-function gradients at the same 10 inputs (estimation error of the 0.3424 / 0.3424 / 0.3424   error removed by the step +0.0296 [+0.0256, +0.0337] ; +0.0303 [+0.0261, +0.0345] ; +0.0287 [+0.0248, +0.0325]
+    L6   true gradients at 64 fresh inputs (finite evaluation points)           0.3424 / 0.3424 / 0.3424   error removed by the step +0.0001 [-0.0001, +0.0002] ; +0.0001 [-0.0001, +0.0002] ; +0.0001 [-0.0001, +0.0002]
+    L7   true subspace (AGOP bias)                                              0.3321 / 0.3321 / 0.3321   error removed by the step +0.0103 [+0.0083, +0.0126] ; +0.0103 [+0.0083, +0.0126] ; +0.0103 [+0.0083, +0.0126]
+    ref  true subspace, headroom-study reference readout                        0.3321 / 0.3321 / 0.3321   error removed by the step +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000]
+    gap L0 - ref: 0.0740 / 0.0769 / 0.0738
+    share of the gap closed by L0->L1: +13% / +16% / +15%
+    share of the gap closed by L1->L2: +10% / +11% / +10%
+    share of the gap closed by L2->L3: +28% / +25% / +26%
+    share of the gap closed by L3->L4: -4% / -5% / -3%
+    share of the gap closed by L4->L5: +40% / +39% / +39%
+    share of the gap closed by L5->L6: +0% / +0% / +0%
+    share of the gap closed by L6->L7: +14% / +13% / +14%
+    share of the gap closed by L7->ref: +0% / +0% / +0%
+  the user's four sources (share of the gap, seeds 0 / 1 / 2):
+    insufficient observations          +28% / +25% / +26%   (L2->L3 + L5->L6)
+    biased geometry estimation         +54% / +53% / +53%   (L4->L5 + L6->L7)
+    recursive accumulation             +8% / +11% / +12%   (L0->L1 + L3->L4)
+    downstream prediction (readout)    +10% / +11% / +10%   (L1->L2)
+    downstream floor: the GP's own error with the true subspace (ref) 0.3321; identity metric 0.5233
+  single substitutions from L2 (tuned readouts; change against L2):
+    omean:rec:x10      0.3689 (-0.0204, +28% of gap) / 0.3692 (-0.0195, +25% of gap) / 0.3690 (-0.0191, +26% of gap)
+    omean:nonrec:x5    0.3947 (+0.0054, -7% of gap) / 0.3965 (+0.0078, -10% of gap) / 0.3923 (+0.0042, -6% of gap)
+    learned:x10        0.3775 (-0.0118, +16% of gap) / 0.3799 (-0.0089, +12% of gap) / 0.3787 (-0.0094, +13% of gap)
+    T5                 0.3426 (-0.0466, +63% of gap) / 0.3426 (-0.0461, +60% of gap) / 0.3426 (-0.0455, +62% of gap)
+    T10                0.3424 (-0.0468, +63% of gap) / 0.3424 (-0.0463, +60% of gap) / 0.3424 (-0.0457, +62% of gap)
+    GP5:nr             0.4062 (+0.0169, -23% of gap) / 0.4062 (+0.0174, -23% of gap) / 0.4062 (+0.0181, -24% of gap)
+    GP10:nr            0.3716 (-0.0176, +24% of gap) / 0.3716 (-0.0171, +22% of gap) / 0.3716 (-0.0164, +22% of gap)
+    GP40:nr            0.3579 (-0.0313, +42% of gap) / 0.3579 (-0.0308, +40% of gap) / 0.3579 (-0.0302, +41% of gap)
+    GP5:rc             0.3973 (+0.0081, -11% of gap) / 0.3973 (+0.0086, -11% of gap) / 0.3973 (+0.0093, -13% of gap)
+    GP10:rc            0.3675 (-0.0218, +29% of gap) / 0.3675 (-0.0212, +28% of gap) / 0.3675 (-0.0206, +28% of gap)
+    GP40:rc            0.3541 (-0.0352, +47% of gap) / 0.3541 (-0.0346, +45% of gap) / 0.3541 (-0.0340, +46% of gap)
+
+  capture tr(P G) / tr(G) (1 = entirely inside the true subspace), six changing environments: single writes | world-mean geometry at probes
+    T5                           0.998 | 0.953
+    T10                          1.000 | 0.953
+    T64                          1.000 | 0.953
+    GP5:nr                       0.617 | 0.591
+    GP10:nr                      0.752 | 0.709
+    GP40:nr                      0.828 | 0.771
+    GP5:rc                       0.780 | 0.705
+    GP40:rc                      0.936 | 0.873
+    net omean:rec x5 s0          0.834 | 0.759
+    net omean:nonrec x5 s0       0.689 | 0.644
+    net omean:rec x10 s0         0.912 | 0.847
+    net omean:nonrec x10 s0      0.795 | 0.743
+    net omean:rec x5 s1          0.832 | 0.759
+    net omean:nonrec x5 s1       0.679 | 0.638
+    net omean:rec x10 s1         0.911 | 0.847
+    net omean:nonrec x10 s1      0.790 | 0.739
+    net omean:rec x5 s2          0.836 | 0.762
+    net omean:nonrec x5 s2       0.694 | 0.651
+    net omean:rec x10 s2         0.914 | 0.849
+    net omean:nonrec x10 s2      0.802 | 0.750
+
+######## 0-A CAUSAL RETRIEVAL (b); controllers selected per seed on split a; native e(1-10); contrasts vs 'learned'
+
+  seed 0: selected causal retrieval mem:c:c:e:0.1:geo:1.0:2.0; tuned simple controls det-n mem:c:d:n:0.1:evid:3.0:-, det-r mem:c:d:r:0.1:evid:3.0:-, det-m mem:c:d:m:0.1:evid:3.0:- (best simple on split a: det-m)
+   [returning] learned 0.4287
+     mem:o:o:o:0.1:-:-:-                -0.0145 [-0.0168, -0.0122] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0137 [-0.0160, -0.0115]
+     mem:o:c:o:0.1:geo:-:2.0            -0.0020 [-0.0027, -0.0014]
+     mem:o:c:e:0.1:geo:-:2.0            -0.0005 [-0.0016, +0.0008]
+     mem:c:o:o:0.1:geo:1.0:-            -0.0093 [-0.0114, -0.0073]
+     mem:c:o:e:0.1:geo:1.0:-            -0.0086 [-0.0105, -0.0066]
+     mem:c:c:o:0.1:geo:1.0:2.0          -0.0018 [-0.0031, -0.0005]
+     mem:c:c:e:0.1:geo:1.0:2.0          -0.0016 [-0.0034, +0.0006] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0009 [-0.0003, +0.0021]
+     mem:c:c:r:0.1:geo:1.0:2.0          -0.0000 [-0.0014, +0.0015]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0008 [-0.0017, +0.0001]
+     mem:c:d:n:0.1:evid:3.0:-           -0.0004 [-0.0007, +0.0000]
+     mem:c:d:r:0.1:evid:3.0:-           -0.0004 [-0.0007, +0.0000]
+     mem:c:d:m:0.1:evid:3.0:-           -0.0003 [-0.0005, +0.0000]
+     lrecall2:i:0.1                     -0.0226 [-0.0254, -0.0199] <- immediate oracle
+   [non-returning] learned 0.4291
+     mem:o:o:o:0.1:-:-:-                +0.0000 [+0.0000, +0.0000] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                +0.0000 [+0.0000, +0.0000]
+     mem:o:c:o:0.1:geo:-:2.0            +0.0000 [+0.0000, +0.0000]
+     mem:o:c:e:0.1:geo:-:2.0            +0.0005 [-0.0002, +0.0012]
+     mem:c:o:o:0.1:geo:1.0:-            +0.0000 [+0.0000, +0.0000]
+     mem:c:o:e:0.1:geo:1.0:-            +0.0000 [+0.0000, +0.0000]
+     mem:c:c:o:0.1:geo:1.0:2.0          +0.0007 [-0.0000, +0.0013]
+     mem:c:c:e:0.1:geo:1.0:2.0          +0.0011 [+0.0002, +0.0018] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0007 [-0.0002, +0.0014]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0011 [+0.0004, +0.0020]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0000 [-0.0007, +0.0006]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0003 [+0.0001, +0.0006]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0003 [+0.0001, +0.0006]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0002 [+0.0001, +0.0003]
+     lrecall2:i:0.1                     +0.0000 [+0.0000, +0.0000] <- immediate oracle
+   [all seven] learned 0.4289
+     mem:o:o:o:0.1:-:-:-                -0.0062 [-0.0072, -0.0052] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0059 [-0.0069, -0.0050]
+     mem:o:c:o:0.1:geo:-:2.0            -0.0009 [-0.0012, -0.0006]
+     mem:o:c:e:0.1:geo:-:2.0            +0.0001 [-0.0006, +0.0008]
+     mem:c:o:o:0.1:geo:1.0:-            -0.0040 [-0.0049, -0.0031]
+     mem:c:o:e:0.1:geo:1.0:-            -0.0037 [-0.0046, -0.0029]
+     mem:c:c:o:0.1:geo:1.0:2.0          -0.0004 [-0.0011, +0.0003]
+     mem:c:c:e:0.1:geo:1.0:2.0          -0.0001 [-0.0010, +0.0010] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0007 [+0.0001, +0.0014]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0006 [-0.0001, +0.0014]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0004 [-0.0009, +0.0002]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0000 [-0.0002, +0.0003]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0000 [-0.0002, +0.0003]
+     mem:c:d:m:0.1:evid:3.0:-           -0.0000 [-0.0002, +0.0001]
+     lrecall2:i:0.1                     -0.0097 [-0.0109, -0.0085] <- immediate oracle
+   fraction of the matched oracle gain recovered (returning): 0.11 [-0.04, 0.23]; of the immediate oracle's: 0.07
+   causal retrieval - best simple control (mem:c:d:m:0.1:evid:3.0:-): all seven -0.0001 [adj -0.0013, +0.0013] -> equivalent (margin 0.005); returning -0.0013 [-0.0031, +0.0009]
+     [recurring] causal - simple -0.0040 [-0.0070, -0.0011]
+     [svs-rec] causal - simple -0.0007 [-0.0030, +0.0016]
+     [rec3] causal - simple +0.0007 [-0.0030, +0.0060]
+   Stage 1 gate: returning -0.0016 [adj -0.0039, +0.0016], non-returning cost +0.0011 -> not passed
+   factorial on the returning pool (gain vs learned): ooo -0.0145; ooe -0.0137; oco -0.0020; oce -0.0005; coo -0.0093; coe -0.0086; cco -0.0018; cce -0.0016
+   main effect of making each part ORACLE (averaged over the other two): allocation (memory slots) -0.0024; trigger (when to retrieve) -0.0100; identification (which memory) -0.0008
+   detection (allocation detector, all seven): changes detected within 0/1/3 tasks 0.37/0.56/0.70; false-alarm rate per unchanged task 0.136
+   trigger (returning): returns followed by a CORRECT retrieval within 0/1/3 tasks 0.11/0.15/0.19; retrieval rate outside the first 4 tasks of returns 0.021 (all seven)
+   identification: retrievals in the first 4 tasks of a return that retrieve the true world's memory 0.77 (n = 488)
+   timing (first correct retrieval after a return): 0 0.11, 1 0.05, 2-3 0.03, >=4 0.05, never 0.76, n = 2002
+   recognition AUC (oracle memory; first returning task vs unchanged task): 0.778 (n pos 2002); change-detection AUC of geo on the same streams: 0.688
+   recognition AUC (causal memory; first returning task vs unchanged task): 0.706 (n pos 1989); change-detection AUC of geo on the same streams: 0.692
+   downstream by tasks since the change (returning environments; return segments / new or same world): e(1-10)
+     return    k 0-0   learned 0.511 | causal 0.512 | matched oracle 0.533 | immediate oracle 0.405  (n 502)
+     return    k 1-1   learned 0.537 | causal 0.529 | matched oracle 0.457 | immediate oracle 0.454  (n 488)
+     return    k 2-3   learned 0.511 | causal 0.496 | matched oracle 0.449 | immediate oracle 0.445  (n 863)
+     return    k >=4   learned 0.382 | causal 0.380 | matched oracle 0.368 | immediate oracle 0.368  (n 3139)
+     new/same  k 0-0   learned 0.688 | causal 0.689 | matched oracle 0.688 | immediate oracle 0.688  (n 178)
+     new/same  k 1-1   learned 0.418 | causal 0.416 | matched oracle 0.418 | immediate oracle 0.418  (n 162)
+     new/same  k 2-3   learned 0.351 | causal 0.352 | matched oracle 0.351 | immediate oracle 0.351  (n 249)
+     new/same  k >=4   learned 0.414 | causal 0.418 | matched oracle 0.414 | immediate oracle 0.414  (n 3059)
+
+  seed 1: selected causal retrieval mem:c:c:e:0.1:geo:1.0:2.0; tuned simple controls det-n mem:c:d:n:0.1:evid:3.0:-, det-r mem:c:d:r:0.1:evid:3.0:-, det-m mem:c:d:m:0.1:evid:3.0:- (best simple on split a: det-m)
+   [returning] learned 0.4300
+     mem:o:o:o:0.1:-:-:-                -0.0136 [-0.0161, -0.0112] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0130 [-0.0154, -0.0107]
+     mem:o:c:o:0.1:geo:-:2.0            -0.0017 [-0.0025, -0.0011]
+     mem:o:c:e:0.1:geo:-:2.0            -0.0008 [-0.0020, +0.0004]
+     mem:c:o:o:0.1:geo:1.0:-            -0.0087 [-0.0107, -0.0068]
+     mem:c:o:e:0.1:geo:1.0:-            -0.0077 [-0.0096, -0.0058]
+     mem:c:c:o:0.1:geo:1.0:2.0          -0.0019 [-0.0033, -0.0005]
+     mem:c:c:e:0.1:geo:1.0:2.0          -0.0004 [-0.0023, +0.0015] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0008 [-0.0005, +0.0021]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0002 [-0.0014, +0.0019]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0007 [-0.0015, +0.0002]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0003 [-0.0001, +0.0007]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0003 [-0.0001, +0.0007]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0000 [-0.0002, +0.0002]
+     lrecall2:i:0.1                     -0.0216 [-0.0245, -0.0189] <- immediate oracle
+   [non-returning] learned 0.4299
+     mem:o:o:o:0.1:-:-:-                +0.0000 [+0.0000, +0.0000] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                +0.0000 [+0.0000, +0.0000]
+     mem:o:c:o:0.1:geo:-:2.0            +0.0000 [+0.0000, +0.0000]
+     mem:o:c:e:0.1:geo:-:2.0            +0.0007 [+0.0000, +0.0014]
+     mem:c:o:o:0.1:geo:1.0:-            +0.0000 [+0.0000, +0.0000]
+     mem:c:o:e:0.1:geo:1.0:-            +0.0000 [+0.0000, +0.0000]
+     mem:c:c:o:0.1:geo:1.0:2.0          +0.0010 [+0.0003, +0.0017]
+     mem:c:c:e:0.1:geo:1.0:2.0          +0.0012 [+0.0004, +0.0019] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0007 [-0.0001, +0.0015]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0011 [+0.0004, +0.0017]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0003 [-0.0009, +0.0003]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0003]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0003]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0000 [-0.0001, +0.0002]
+     lrecall2:i:0.1                     +0.0000 [+0.0000, +0.0000] <- immediate oracle
+   [all seven] learned 0.4299
+     mem:o:o:o:0.1:-:-:-                -0.0058 [-0.0069, -0.0048] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0056 [-0.0067, -0.0046]
+     mem:o:c:o:0.1:geo:-:2.0            -0.0007 [-0.0010, -0.0005]
+     mem:o:c:e:0.1:geo:-:2.0            +0.0001 [-0.0005, +0.0007]
+     mem:c:o:o:0.1:geo:1.0:-            -0.0037 [-0.0046, -0.0029]
+     mem:c:o:e:0.1:geo:1.0:-            -0.0033 [-0.0042, -0.0024]
+     mem:c:c:o:0.1:geo:1.0:2.0          -0.0002 [-0.0010, +0.0005]
+     mem:c:c:e:0.1:geo:1.0:2.0          +0.0005 [-0.0004, +0.0014] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0008 [+0.0000, +0.0015]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0007 [-0.0001, +0.0015]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0004 [-0.0009, +0.0001]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0002 [-0.0000, +0.0004]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0002 [-0.0000, +0.0004]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0000 [-0.0001, +0.0001]
+     lrecall2:i:0.1                     -0.0093 [-0.0105, -0.0081] <- immediate oracle
+   fraction of the matched oracle gain recovered (returning): 0.03 [-0.12, 0.17]; of the immediate oracle's: 0.02
+   causal retrieval - best simple control (mem:c:d:m:0.1:evid:3.0:-): all seven +0.0005 [adj -0.0007, +0.0018] -> equivalent (margin 0.005); returning -0.0005 [-0.0023, +0.0015]
+     [recurring] causal - simple -0.0019 [-0.0055, +0.0018]
+     [svs-rec] causal - simple +0.0000 [-0.0017, +0.0021]
+     [rec3] causal - simple +0.0006 [-0.0029, +0.0051]
+   Stage 1 gate: returning -0.0004 [adj -0.0029, +0.0025], non-returning cost +0.0012 -> not passed
+   factorial on the returning pool (gain vs learned): ooo -0.0136; ooe -0.0130; oco -0.0017; oce -0.0008; coo -0.0087; coe -0.0077; cco -0.0019; cce -0.0004
+   main effect of making each part ORACLE (averaged over the other two): allocation (memory slots) -0.0026; trigger (when to retrieve) -0.0095; identification (which memory) -0.0010
+   detection (allocation detector, all seven): changes detected within 0/1/3 tasks 0.37/0.57/0.71; false-alarm rate per unchanged task 0.136
+   trigger (returning): returns followed by a CORRECT retrieval within 0/1/3 tasks 0.11/0.15/0.19; retrieval rate outside the first 4 tasks of returns 0.023 (all seven)
+   identification: retrievals in the first 4 tasks of a return that retrieve the true world's memory 0.75 (n = 505)
+   timing (first correct retrieval after a return): 0 0.11, 1 0.05, 2-3 0.03, >=4 0.06, never 0.76, n = 2002
+   recognition AUC (oracle memory; first returning task vs unchanged task): 0.776 (n pos 2002); change-detection AUC of geo on the same streams: 0.692
+   recognition AUC (causal memory; first returning task vs unchanged task): 0.709 (n pos 1986); change-detection AUC of geo on the same streams: 0.697
+   downstream by tasks since the change (returning environments; return segments / new or same world): e(1-10)
+     return    k 0-0   learned 0.517 | causal 0.521 | matched oracle 0.537 | immediate oracle 0.405  (n 502)
+     return    k 1-1   learned 0.535 | causal 0.532 | matched oracle 0.459 | immediate oracle 0.456  (n 488)
+     return    k 2-3   learned 0.512 | causal 0.501 | matched oracle 0.449 | immediate oracle 0.448  (n 863)
+     return    k >=4   learned 0.384 | causal 0.382 | matched oracle 0.372 | immediate oracle 0.372  (n 3139)
+     new/same  k 0-0   learned 0.697 | causal 0.696 | matched oracle 0.696 | immediate oracle 0.696  (n 178)
+     new/same  k 1-1   learned 0.416 | causal 0.412 | matched oracle 0.416 | immediate oracle 0.416  (n 162)
+     new/same  k 2-3   learned 0.346 | causal 0.348 | matched oracle 0.346 | immediate oracle 0.347  (n 249)
+     new/same  k >=4   learned 0.416 | causal 0.419 | matched oracle 0.416 | immediate oracle 0.416  (n 3059)
+
+  seed 2: selected causal retrieval mem:c:c:e:0.1:evid:3.0:2.0; tuned simple controls det-n mem:c:d:n:0.1:evid:3.0:-, det-r mem:c:d:r:0.1:evid:3.0:-, det-m mem:c:d:m:0.1:evid:3.0:- (best simple on split a: det-m)
+   [returning] learned 0.4296
+     mem:o:o:o:0.1:-:-:-                -0.0146 [-0.0172, -0.0122] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0138 [-0.0163, -0.0115]
+     mem:o:c:o:0.1:evid:-:2.0           -0.0023 [-0.0031, -0.0015]
+     mem:o:c:e:0.1:evid:-:2.0           -0.0014 [-0.0025, -0.0002]
+     mem:c:o:o:0.1:evid:3.0:-           -0.0034 [-0.0046, -0.0023]
+     mem:c:o:e:0.1:evid:3.0:-           -0.0033 [-0.0045, -0.0022]
+     mem:c:c:o:0.1:evid:3.0:2.0         -0.0005 [-0.0011, +0.0000]
+     mem:c:c:e:0.1:evid:3.0:2.0         -0.0006 [-0.0012, -0.0001] <- causal retrieval
+     mem:c:c:n:0.1:evid:3.0:2.0         -0.0006 [-0.0012, -0.0001]
+     mem:c:c:r:0.1:evid:3.0:2.0         -0.0006 [-0.0012, -0.0001]
+     mem:c:c:m:0.1:evid:3.0:2.0         -0.0003 [-0.0006, -0.0001]
+     mem:c:d:n:0.1:evid:3.0:-           -0.0000 [-0.0003, +0.0003]
+     mem:c:d:r:0.1:evid:3.0:-           -0.0000 [-0.0003, +0.0003]
+     mem:c:d:m:0.1:evid:3.0:-           -0.0001 [-0.0002, +0.0001]
+     lrecall2:i:0.1                     -0.0231 [-0.0259, -0.0204] <- immediate oracle
+   [non-returning] learned 0.4296
+     mem:o:o:o:0.1:-:-:-                +0.0000 [+0.0000, +0.0000] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                +0.0000 [+0.0000, +0.0000]
+     mem:o:c:o:0.1:evid:-:2.0           +0.0000 [+0.0000, +0.0000]
+     mem:o:c:e:0.1:evid:-:2.0           +0.0010 [+0.0002, +0.0018]
+     mem:c:o:o:0.1:evid:3.0:-           +0.0000 [+0.0000, +0.0000]
+     mem:c:o:e:0.1:evid:3.0:-           +0.0000 [+0.0000, +0.0000]
+     mem:c:c:o:0.1:evid:3.0:2.0         +0.0002 [-0.0001, +0.0004]
+     mem:c:c:e:0.1:evid:3.0:2.0         +0.0004 [-0.0000, +0.0008] <- causal retrieval
+     mem:c:c:n:0.1:evid:3.0:2.0         +0.0003 [-0.0001, +0.0007]
+     mem:c:c:r:0.1:evid:3.0:2.0         +0.0003 [-0.0001, +0.0007]
+     mem:c:c:m:0.1:evid:3.0:2.0         -0.0001 [-0.0004, +0.0002]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0003 [+0.0001, +0.0006]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0003 [+0.0001, +0.0006]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0002 [-0.0001, +0.0004]
+     lrecall2:i:0.1                     +0.0000 [+0.0000, +0.0000] <- immediate oracle
+   [all seven] learned 0.4296
+     mem:o:o:o:0.1:-:-:-                -0.0063 [-0.0073, -0.0053] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0059 [-0.0070, -0.0049]
+     mem:o:c:o:0.1:evid:-:2.0           -0.0010 [-0.0013, -0.0007]
+     mem:o:c:e:0.1:evid:-:2.0           -0.0001 [-0.0007, +0.0007]
+     mem:c:o:o:0.1:evid:3.0:-           -0.0014 [-0.0019, -0.0010]
+     mem:c:o:e:0.1:evid:3.0:-           -0.0014 [-0.0019, -0.0009]
+     mem:c:c:o:0.1:evid:3.0:2.0         -0.0001 [-0.0004, +0.0001]
+     mem:c:c:e:0.1:evid:3.0:2.0         -0.0000 [-0.0004, +0.0003] <- causal retrieval
+     mem:c:c:n:0.1:evid:3.0:2.0         -0.0001 [-0.0004, +0.0002]
+     mem:c:c:r:0.1:evid:3.0:2.0         -0.0001 [-0.0004, +0.0002]
+     mem:c:c:m:0.1:evid:3.0:2.0         -0.0002 [-0.0004, -0.0000]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0002 [-0.0000, +0.0004]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0002 [-0.0000, +0.0004]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0002]
+     lrecall2:i:0.1                     -0.0099 [-0.0112, -0.0087] <- immediate oracle
+   fraction of the matched oracle gain recovered (returning): 0.04 [0.01, 0.08]; of the immediate oracle's: 0.03
+   causal retrieval - best simple control (mem:c:d:m:0.1:evid:3.0:-): all seven -0.0001 [adj -0.0007, +0.0004] -> equivalent (margin 0.005); returning -0.0005 [-0.0012, -0.0000]
+     [recurring] causal - simple -0.0005 [-0.0013, +0.0002]
+     [svs-rec] causal - simple -0.0011 [-0.0026, -0.0000]
+     [rec3] causal - simple +0.0000 [-0.0006, +0.0007]
+   Stage 1 gate: returning -0.0006 [adj -0.0015, +0.0001], non-returning cost +0.0004 -> not passed
+   factorial on the returning pool (gain vs learned): ooo -0.0146; ooe -0.0138; oco -0.0023; oce -0.0014; coo -0.0034; coe -0.0033; cco -0.0005; cce -0.0006
+   main effect of making each part ORACLE (averaged over the other two): allocation (memory slots) -0.0061; trigger (when to retrieve) -0.0076; identification (which memory) -0.0004
+   detection (allocation detector, all seven): changes detected within 0/1/3 tasks 0.02/0.03/0.04; false-alarm rate per unchanged task 0.006
+   trigger (returning): returns followed by a CORRECT retrieval within 0/1/3 tasks 0.01/0.02/0.03; retrieval rate outside the first 4 tasks of returns 0.004 (all seven)
+   identification: retrievals in the first 4 tasks of a return that retrieve the true world's memory 0.67 (n = 87)
+   timing (first correct retrieval after a return): 0 0.01, 1 0.01, 2-3 0.01, >=4 0.02, never 0.95, n = 2002
+   recognition AUC (oracle memory; first returning task vs unchanged task): 0.777 (n pos 2002); change-detection AUC of evid on the same streams: 0.651
+   recognition AUC (causal memory; first returning task vs unchanged task): 0.646 (n pos 541); change-detection AUC of evid on the same streams: 0.649
+   downstream by tasks since the change (returning environments; return segments / new or same world): e(1-10)
+     return    k 0-0   learned 0.515 | causal 0.515 | matched oracle 0.542 | immediate oracle 0.404  (n 502)
+     return    k 1-1   learned 0.528 | causal 0.528 | matched oracle 0.456 | immediate oracle 0.454  (n 488)
+     return    k 2-3   learned 0.515 | causal 0.515 | matched oracle 0.447 | immediate oracle 0.445  (n 863)
+     return    k >=4   learned 0.383 | causal 0.382 | matched oracle 0.369 | immediate oracle 0.368  (n 3139)
+     new/same  k 0-0   learned 0.690 | causal 0.689 | matched oracle 0.689 | immediate oracle 0.689  (n 178)
+     new/same  k 1-1   learned 0.420 | causal 0.420 | matched oracle 0.420 | immediate oracle 0.420  (n 162)
+     new/same  k 2-3   learned 0.349 | causal 0.351 | matched oracle 0.350 | immediate oracle 0.350  (n 249)
+     new/same  k >=4   learned 0.415 | causal 0.415 | matched oracle 0.415 | immediate oracle 0.415  (n 3059)
+
+  0-A summary (b): pooled fraction of matched oracle gain 0.06; H12.2 between 0.75 and 0.85; H12.3 falsified (f < 0.25); H12.3b no contribution (equivalent) (equivalent/equivalent/equivalent); Stage 1 gate not passed
+
+######## 0-A CAUSAL RETRIEVAL (c0); controllers selected per seed on split a; native e(1-10); contrasts vs 'learned'
+
+  seed 0: selected causal retrieval mem:c:c:e:0.1:geo:1.0:2.0; tuned simple controls det-n mem:c:d:n:0.1:evid:3.0:-, det-r mem:c:d:r:0.1:evid:3.0:-, det-m mem:c:d:m:0.1:evid:3.0:- (best simple on split a: det-m)
+   [returning] learned 0.4272
+     mem:o:o:o:0.1:-:-:-                -0.0125 [-0.0148, -0.0103] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0120 [-0.0144, -0.0098]
+     mem:o:c:o:0.1:geo:-:2.0            -0.0012 [-0.0018, -0.0006]
+     mem:o:c:e:0.1:geo:-:2.0            -0.0012 [-0.0020, -0.0004]
+     mem:c:o:o:0.1:geo:1.0:-            -0.0073 [-0.0093, -0.0054]
+     mem:c:o:e:0.1:geo:1.0:-            -0.0066 [-0.0084, -0.0049]
+     mem:c:c:o:0.1:geo:1.0:2.0          -0.0011 [-0.0024, +0.0005]
+     mem:c:c:e:0.1:geo:1.0:2.0          -0.0011 [-0.0025, +0.0006] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0002 [-0.0007, +0.0011]
+     mem:c:c:r:0.1:geo:1.0:2.0          -0.0004 [-0.0014, +0.0007]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0012 [-0.0017, -0.0006]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0001 [-0.0004, +0.0007]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0001 [-0.0004, +0.0007]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0000 [-0.0002, +0.0003]
+     lrecall2:i:0.1                     -0.0187 [-0.0215, -0.0162] <- immediate oracle
+   [non-returning] learned 0.4357
+     mem:o:o:o:0.1:-:-:-                +0.0000 [+0.0000, +0.0000] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                +0.0000 [+0.0000, +0.0000]
+     mem:o:c:o:0.1:geo:-:2.0            +0.0000 [+0.0000, +0.0000]
+     mem:o:c:e:0.1:geo:-:2.0            +0.0013 [+0.0007, +0.0020]
+     mem:c:o:o:0.1:geo:1.0:-            +0.0000 [+0.0000, +0.0000]
+     mem:c:o:e:0.1:geo:1.0:-            +0.0000 [+0.0000, +0.0000]
+     mem:c:c:o:0.1:geo:1.0:2.0          +0.0009 [+0.0003, +0.0015]
+     mem:c:c:e:0.1:geo:1.0:2.0          +0.0012 [+0.0004, +0.0020] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0009 [+0.0003, +0.0015]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0017 [+0.0007, +0.0027]
+     mem:c:c:m:0.1:geo:1.0:2.0          +0.0001 [-0.0003, +0.0005]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0002 [+0.0000, +0.0005]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0002 [+0.0000, +0.0005]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0002]
+     lrecall2:i:0.1                     +0.0000 [+0.0000, +0.0000] <- immediate oracle
+   [all seven] learned 0.4321
+     mem:o:o:o:0.1:-:-:-                -0.0053 [-0.0064, -0.0044] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0052 [-0.0062, -0.0042]
+     mem:o:c:o:0.1:geo:-:2.0            -0.0005 [-0.0008, -0.0002]
+     mem:o:c:e:0.1:geo:-:2.0            +0.0003 [-0.0003, +0.0007]
+     mem:c:o:o:0.1:geo:1.0:-            -0.0031 [-0.0039, -0.0024]
+     mem:c:o:e:0.1:geo:1.0:-            -0.0028 [-0.0036, -0.0021]
+     mem:c:c:o:0.1:geo:1.0:2.0          +0.0000 [-0.0006, +0.0008]
+     mem:c:c:e:0.1:geo:1.0:2.0          +0.0002 [-0.0005, +0.0011] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0006 [+0.0001, +0.0011]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0008 [+0.0001, +0.0016]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0004 [-0.0008, -0.0001]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0002 [-0.0001, +0.0005]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0002 [-0.0001, +0.0005]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0002]
+     lrecall2:i:0.1                     -0.0080 [-0.0093, -0.0070] <- immediate oracle
+   fraction of the matched oracle gain recovered (returning): 0.09 [-0.05, 0.20]; of the immediate oracle's: 0.06
+   causal retrieval - best simple control (mem:c:d:m:0.1:evid:3.0:-): all seven +0.0002 [adj -0.0008, +0.0013] -> equivalent (margin 0.005); returning -0.0011 [-0.0024, +0.0005]
+     [recurring] causal - simple -0.0047 [-0.0073, -0.0019]
+     [svs-rec] causal - simple +0.0020 [-0.0004, +0.0055]
+     [rec3] causal - simple -0.0006 [-0.0020, +0.0009]
+   Stage 1 gate: returning -0.0011 [adj -0.0028, +0.0014], non-returning cost +0.0012 -> not passed
+   factorial on the returning pool (gain vs learned): ooo -0.0125; ooe -0.0120; oco -0.0012; oce -0.0012; coo -0.0073; coe -0.0066; cco -0.0011; cce -0.0011
+   main effect of making each part ORACLE (averaged over the other two): allocation (memory slots) -0.0027; trigger (when to retrieve) -0.0085; identification (which memory) -0.0003
+   detection (allocation detector, all seven): changes detected within 0/1/3 tasks 0.38/0.57/0.70; false-alarm rate per unchanged task 0.134
+   trigger (returning): returns followed by a CORRECT retrieval within 0/1/3 tasks 0.10/0.14/0.17; retrieval rate outside the first 4 tasks of returns 0.020 (all seven)
+   identification: retrievals in the first 4 tasks of a return that retrieve the true world's memory 0.73 (n = 470)
+   timing (first correct retrieval after a return): 0 0.10, 1 0.04, 2-3 0.03, >=4 0.05, never 0.78, n = 1995
+   recognition AUC (oracle memory; first returning task vs unchanged task): 0.778 (n pos 1995); change-detection AUC of geo on the same streams: 0.682
+   recognition AUC (causal memory; first returning task vs unchanged task): 0.706 (n pos 1976); change-detection AUC of geo on the same streams: 0.685
+   downstream by tasks since the change (returning environments; return segments / new or same world): e(1-10)
+     return    k 0-0   learned 0.513 | causal 0.513 | matched oracle 0.527 | immediate oracle 0.431  (n 519)
+     return    k 1-1   learned 0.419 | causal 0.411 | matched oracle 0.361 | immediate oracle 0.358  (n 502)
+     return    k 2-3   learned 0.443 | causal 0.439 | matched oracle 0.391 | immediate oracle 0.388  (n 834)
+     return    k >=4   learned 0.429 | causal 0.428 | matched oracle 0.415 | immediate oracle 0.415  (n 3105)
+     new/same  k 0-0   learned 0.449 | causal 0.449 | matched oracle 0.450 | immediate oracle 0.450  (n 167)
+     new/same  k 1-1   learned 0.446 | causal 0.448 | matched oracle 0.447 | immediate oracle 0.447  (n 188)
+     new/same  k 2-3   learned 0.493 | causal 0.492 | matched oracle 0.494 | immediate oracle 0.494  (n 246)
+     new/same  k >=4   learned 0.400 | causal 0.402 | matched oracle 0.400 | immediate oracle 0.400  (n 3079)
+
+  seed 1: selected causal retrieval mem:c:c:e:0.1:geo:1.0:2.0; tuned simple controls det-n mem:c:d:n:0.1:evid:3.0:-, det-r mem:c:d:r:0.1:evid:3.0:-, det-m mem:c:d:m:0.1:evid:3.0:- (best simple on split a: det-m)
+   [returning] learned 0.4278
+     mem:o:o:o:0.1:-:-:-                -0.0116 [-0.0139, -0.0095] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0112 [-0.0134, -0.0091]
+     mem:o:c:o:0.1:geo:-:2.0            -0.0014 [-0.0020, -0.0008]
+     mem:o:c:e:0.1:geo:-:2.0            -0.0013 [-0.0020, -0.0006]
+     mem:c:o:o:0.1:geo:1.0:-            -0.0070 [-0.0086, -0.0052]
+     mem:c:o:e:0.1:geo:1.0:-            -0.0062 [-0.0077, -0.0046]
+     mem:c:c:o:0.1:geo:1.0:2.0          -0.0003 [-0.0014, +0.0010]
+     mem:c:c:e:0.1:geo:1.0:2.0          -0.0003 [-0.0015, +0.0009] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0012 [+0.0004, +0.0021]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0002 [-0.0010, +0.0014]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0009 [-0.0015, -0.0002]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0001 [-0.0003, +0.0007]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0001 [-0.0003, +0.0007]
+     mem:c:d:m:0.1:evid:3.0:-           +0.0000 [-0.0002, +0.0002]
+     lrecall2:i:0.1                     -0.0174 [-0.0200, -0.0150] <- immediate oracle
+   [non-returning] learned 0.4361
+     mem:o:o:o:0.1:-:-:-                +0.0000 [+0.0000, +0.0000] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                +0.0000 [+0.0000, +0.0000]
+     mem:o:c:o:0.1:geo:-:2.0            +0.0000 [+0.0000, +0.0000]
+     mem:o:c:e:0.1:geo:-:2.0            +0.0012 [+0.0006, +0.0017]
+     mem:c:o:o:0.1:geo:1.0:-            +0.0000 [+0.0000, +0.0000]
+     mem:c:o:e:0.1:geo:1.0:-            +0.0000 [+0.0000, +0.0000]
+     mem:c:c:o:0.1:geo:1.0:2.0          +0.0011 [+0.0005, +0.0018]
+     mem:c:c:e:0.1:geo:1.0:2.0          +0.0016 [+0.0009, +0.0024] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0010 [+0.0004, +0.0016]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0015 [+0.0008, +0.0023]
+     mem:c:c:m:0.1:geo:1.0:2.0          +0.0002 [-0.0003, +0.0008]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0001 [-0.0002, +0.0004]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0001 [-0.0002, +0.0004]
+     mem:c:d:m:0.1:evid:3.0:-           -0.0000 [-0.0002, +0.0002]
+     lrecall2:i:0.1                     +0.0000 [+0.0000, +0.0000] <- immediate oracle
+   [all seven] learned 0.4325
+     mem:o:o:o:0.1:-:-:-                -0.0050 [-0.0060, -0.0041] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0048 [-0.0058, -0.0039]
+     mem:o:c:o:0.1:geo:-:2.0            -0.0006 [-0.0009, -0.0003]
+     mem:o:c:e:0.1:geo:-:2.0            +0.0001 [-0.0003, +0.0006]
+     mem:c:o:o:0.1:geo:1.0:-            -0.0030 [-0.0037, -0.0023]
+     mem:c:o:e:0.1:geo:1.0:-            -0.0027 [-0.0033, -0.0020]
+     mem:c:c:o:0.1:geo:1.0:2.0          +0.0005 [-0.0001, +0.0012]
+     mem:c:c:e:0.1:geo:1.0:2.0          +0.0008 [+0.0001, +0.0015] <- causal retrieval
+     mem:c:c:n:0.1:geo:1.0:2.0          +0.0011 [+0.0006, +0.0016]
+     mem:c:c:r:0.1:geo:1.0:2.0          +0.0009 [+0.0002, +0.0016]
+     mem:c:c:m:0.1:geo:1.0:2.0          -0.0002 [-0.0006, +0.0002]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0004]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0004]
+     mem:c:d:m:0.1:evid:3.0:-           -0.0000 [-0.0002, +0.0001]
+     lrecall2:i:0.1                     -0.0074 [-0.0086, -0.0064] <- immediate oracle
+   fraction of the matched oracle gain recovered (returning): 0.03 [-0.08, 0.13]; of the immediate oracle's: 0.02
+   causal retrieval - best simple control (mem:c:d:m:0.1:evid:3.0:-): all seven +0.0008 [adj -0.0001, +0.0017] -> equivalent (margin 0.005); returning -0.0004 [-0.0015, +0.0008]
+     [recurring] causal - simple -0.0013 [-0.0036, +0.0011]
+     [svs-rec] causal - simple +0.0002 [-0.0016, +0.0020]
+     [rec3] causal - simple +0.0000 [-0.0018, +0.0017]
+   Stage 1 gate: returning -0.0003 [adj -0.0021, +0.0014], non-returning cost +0.0016 -> not passed
+   factorial on the returning pool (gain vs learned): ooo -0.0116; ooe -0.0112; oco -0.0014; oce -0.0013; coo -0.0070; coe -0.0062; cco -0.0003; cce -0.0003
+   main effect of making each part ORACLE (averaged over the other two): allocation (memory slots) -0.0029; trigger (when to retrieve) -0.0082; identification (which memory) -0.0003
+   detection (allocation detector, all seven): changes detected within 0/1/3 tasks 0.39/0.58/0.71; false-alarm rate per unchanged task 0.134
+   trigger (returning): returns followed by a CORRECT retrieval within 0/1/3 tasks 0.11/0.14/0.18; retrieval rate outside the first 4 tasks of returns 0.022 (all seven)
+   identification: retrievals in the first 4 tasks of a return that retrieve the true world's memory 0.77 (n = 472)
+   timing (first correct retrieval after a return): 0 0.11, 1 0.04, 2-3 0.03, >=4 0.05, never 0.77, n = 1995
+   recognition AUC (oracle memory; first returning task vs unchanged task): 0.779 (n pos 1995); change-detection AUC of geo on the same streams: 0.687
+   recognition AUC (causal memory; first returning task vs unchanged task): 0.704 (n pos 1965); change-detection AUC of geo on the same streams: 0.693
+   downstream by tasks since the change (returning environments; return segments / new or same world): e(1-10)
+     return    k 0-0   learned 0.513 | causal 0.513 | matched oracle 0.528 | immediate oracle 0.438  (n 519)
+     return    k 1-1   learned 0.419 | causal 0.413 | matched oracle 0.362 | immediate oracle 0.360  (n 502)
+     return    k 2-3   learned 0.443 | causal 0.440 | matched oracle 0.393 | immediate oracle 0.391  (n 834)
+     return    k >=4   learned 0.431 | causal 0.430 | matched oracle 0.419 | immediate oracle 0.419  (n 3105)
+     new/same  k 0-0   learned 0.450 | causal 0.450 | matched oracle 0.452 | immediate oracle 0.452  (n 167)
+     new/same  k 1-1   learned 0.445 | causal 0.444 | matched oracle 0.445 | immediate oracle 0.445  (n 188)
+     new/same  k 2-3   learned 0.487 | causal 0.487 | matched oracle 0.488 | immediate oracle 0.488  (n 246)
+     new/same  k >=4   learned 0.400 | causal 0.403 | matched oracle 0.400 | immediate oracle 0.400  (n 3079)
+
+  seed 2: selected causal retrieval mem:c:c:e:0.1:evid:3.0:2.0; tuned simple controls det-n mem:c:d:n:0.1:evid:3.0:-, det-r mem:c:d:r:0.1:evid:3.0:-, det-m mem:c:d:m:0.1:evid:3.0:- (best simple on split a: det-m)
+   [returning] learned 0.4269
+     mem:o:o:o:0.1:-:-:-                -0.0124 [-0.0148, -0.0102] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0118 [-0.0142, -0.0097]
+     mem:o:c:o:0.1:evid:-:2.0           -0.0015 [-0.0022, -0.0009]
+     mem:o:c:e:0.1:evid:-:2.0           -0.0009 [-0.0017, -0.0002]
+     mem:c:o:o:0.1:evid:3.0:-           -0.0027 [-0.0039, -0.0016]
+     mem:c:o:e:0.1:evid:3.0:-           -0.0024 [-0.0036, -0.0013]
+     mem:c:c:o:0.1:evid:3.0:2.0         -0.0006 [-0.0012, -0.0001]
+     mem:c:c:e:0.1:evid:3.0:2.0         -0.0006 [-0.0012, -0.0000] <- causal retrieval
+     mem:c:c:n:0.1:evid:3.0:2.0         -0.0006 [-0.0012, -0.0000]
+     mem:c:c:r:0.1:evid:3.0:2.0         -0.0005 [-0.0011, -0.0000]
+     mem:c:c:m:0.1:evid:3.0:2.0         -0.0002 [-0.0005, +0.0001]
+     mem:c:d:n:0.1:evid:3.0:-           -0.0001 [-0.0007, +0.0004]
+     mem:c:d:r:0.1:evid:3.0:-           -0.0001 [-0.0007, +0.0004]
+     mem:c:d:m:0.1:evid:3.0:-           -0.0002 [-0.0004, +0.0001]
+     lrecall2:i:0.1                     -0.0186 [-0.0214, -0.0161] <- immediate oracle
+   [non-returning] learned 0.4354
+     mem:o:o:o:0.1:-:-:-                +0.0000 [+0.0000, +0.0000] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                +0.0000 [+0.0000, +0.0000]
+     mem:o:c:o:0.1:evid:-:2.0           +0.0000 [+0.0000, +0.0000]
+     mem:o:c:e:0.1:evid:-:2.0           +0.0010 [+0.0004, +0.0017]
+     mem:c:o:o:0.1:evid:3.0:-           +0.0000 [+0.0000, +0.0000]
+     mem:c:o:e:0.1:evid:3.0:-           +0.0000 [+0.0000, +0.0000]
+     mem:c:c:o:0.1:evid:3.0:2.0         +0.0002 [-0.0001, +0.0005]
+     mem:c:c:e:0.1:evid:3.0:2.0         +0.0003 [-0.0001, +0.0007] <- causal retrieval
+     mem:c:c:n:0.1:evid:3.0:2.0         +0.0003 [-0.0001, +0.0007]
+     mem:c:c:r:0.1:evid:3.0:2.0         +0.0002 [-0.0002, +0.0006]
+     mem:c:c:m:0.1:evid:3.0:2.0         -0.0000 [-0.0002, +0.0002]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0004]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0001 [-0.0001, +0.0004]
+     mem:c:d:m:0.1:evid:3.0:-           -0.0000 [-0.0002, +0.0002]
+     lrecall2:i:0.1                     +0.0000 [+0.0000, +0.0000] <- immediate oracle
+   [all seven] learned 0.4317
+     mem:o:o:o:0.1:-:-:-                -0.0053 [-0.0064, -0.0044] <- matched oracle
+     mem:o:o:e:0.1:-:-:-                -0.0051 [-0.0061, -0.0042]
+     mem:o:c:o:0.1:evid:-:2.0           -0.0006 [-0.0009, -0.0004]
+     mem:o:c:e:0.1:evid:-:2.0           +0.0002 [-0.0003, +0.0006]
+     mem:c:o:o:0.1:evid:3.0:-           -0.0012 [-0.0017, -0.0006]
+     mem:c:o:e:0.1:evid:3.0:-           -0.0010 [-0.0015, -0.0006]
+     mem:c:c:o:0.1:evid:3.0:2.0         -0.0001 [-0.0005, +0.0001]
+     mem:c:c:e:0.1:evid:3.0:2.0         -0.0001 [-0.0004, +0.0002] <- causal retrieval
+     mem:c:c:n:0.1:evid:3.0:2.0         -0.0001 [-0.0004, +0.0002]
+     mem:c:c:r:0.1:evid:3.0:2.0         -0.0001 [-0.0005, +0.0002]
+     mem:c:c:m:0.1:evid:3.0:2.0         -0.0001 [-0.0003, +0.0001]
+     mem:c:d:n:0.1:evid:3.0:-           +0.0000 [-0.0002, +0.0003]
+     mem:c:d:r:0.1:evid:3.0:-           +0.0000 [-0.0002, +0.0003]
+     mem:c:d:m:0.1:evid:3.0:-           -0.0001 [-0.0002, +0.0001]
+     lrecall2:i:0.1                     -0.0080 [-0.0092, -0.0069] <- immediate oracle
+   fraction of the matched oracle gain recovered (returning): 0.05 [0.00, 0.10]; of the immediate oracle's: 0.03
+   causal retrieval - best simple control (mem:c:d:m:0.1:evid:3.0:-): all seven -0.0000 [adj -0.0005, +0.0004] -> equivalent (margin 0.005); returning -0.0005 [-0.0010, +0.0001]
+     [recurring] causal - simple -0.0012 [-0.0022, -0.0003]
+     [svs-rec] causal - simple +0.0002 [-0.0005, +0.0011]
+     [rec3] causal - simple -0.0004 [-0.0014, +0.0007]
+   Stage 1 gate: returning -0.0006 [adj -0.0015, +0.0002], non-returning cost +0.0003 -> not passed
+   factorial on the returning pool (gain vs learned): ooo -0.0124; ooe -0.0118; oco -0.0015; oce -0.0009; coo -0.0027; coe -0.0024; cco -0.0006; cce -0.0006
+   main effect of making each part ORACLE (averaged over the other two): allocation (memory slots) -0.0051; trigger (when to retrieve) -0.0064; identification (which memory) -0.0004
+   detection (allocation detector, all seven): changes detected within 0/1/3 tasks 0.03/0.04/0.06; false-alarm rate per unchanged task 0.006
+   trigger (returning): returns followed by a CORRECT retrieval within 0/1/3 tasks 0.02/0.03/0.04; retrieval rate outside the first 4 tasks of returns 0.004 (all seven)
+   identification: retrievals in the first 4 tasks of a return that retrieve the true world's memory 0.71 (n = 105)
+   timing (first correct retrieval after a return): 0 0.02, 1 0.01, 2-3 0.01, >=4 0.02, never 0.94, n = 1995
+   recognition AUC (oracle memory; first returning task vs unchanged task): 0.781 (n pos 1995); change-detection AUC of evid on the same streams: 0.640
+   recognition AUC (causal memory; first returning task vs unchanged task): 0.660 (n pos 632); change-detection AUC of evid on the same streams: 0.638
+   downstream by tasks since the change (returning environments; return segments / new or same world): e(1-10)
+     return    k 0-0   learned 0.514 | causal 0.515 | matched oracle 0.528 | immediate oracle 0.433  (n 519)
+     return    k 1-1   learned 0.417 | causal 0.417 | matched oracle 0.360 | immediate oracle 0.358  (n 502)
+     return    k 2-3   learned 0.445 | causal 0.443 | matched oracle 0.393 | immediate oracle 0.390  (n 834)
+     return    k >=4   learned 0.430 | causal 0.428 | matched oracle 0.416 | immediate oracle 0.415  (n 3105)
+     new/same  k 0-0   learned 0.453 | causal 0.453 | matched oracle 0.454 | immediate oracle 0.454  (n 167)
+     new/same  k 1-1   learned 0.445 | causal 0.449 | matched oracle 0.446 | immediate oracle 0.446  (n 188)
+     new/same  k 2-3   learned 0.488 | causal 0.489 | matched oracle 0.489 | immediate oracle 0.489  (n 246)
+     new/same  k >=4   learned 0.399 | causal 0.399 | matched oracle 0.399 | immediate oracle 0.399  (n 3079)
+
+  0-A summary (c0): pooled fraction of matched oracle gain 0.06; H12.2 between 0.75 and 0.85; H12.3 falsified (f < 0.25); H12.3b no contribution (equivalent) (equivalent/equivalent/equivalent); Stage 1 gate not passed
+
+######## 0-C VOLATILITY DOSE-RESPONSE (b); 144-task lifetimes; gain = controller - learned (negative = better)
+  seed 0 h8 (both variants): learned 0.4299; environment-level oracle -0.0034 [-0.0048, -0.0021]; Nassar -0.0018 [-0.0024, -0.0012]
+     vol-h8-fresh     env-oracle (floor:0.3) -0.0000 [-0.0007, +0.0006]; Nassar -0.0013 [-0.0021, -0.0006]
+     vol-h8-rec       env-oracle (floor:0.1) -0.0068 [-0.0097, -0.0039]; Nassar -0.0024 [-0.0032, -0.0015]
+  seed 0 h4 (both variants): learned 0.4246; environment-level oracle -0.0064 [-0.0081, -0.0046]; Nassar -0.0026 [-0.0031, -0.0021]
+     vol-h4-fresh     env-oracle (floor:0.2) -0.0030 [-0.0046, -0.0014]; Nassar -0.0018 [-0.0025, -0.0011]
+     vol-h4-rec       env-oracle (floor:0.1) -0.0097 [-0.0127, -0.0068]; Nassar -0.0034 [-0.0041, -0.0028]
+  seed 0 h2 (both variants): learned 0.4102; environment-level oracle -0.0067 [-0.0082, -0.0052]; Nassar -0.0025 [-0.0029, -0.0020]
+     vol-h2-fresh     env-oracle (floor:0.2) -0.0033 [-0.0048, -0.0019]; Nassar -0.0017 [-0.0022, -0.0012]
+     vol-h2-rec       env-oracle (floor:0.1) -0.0101 [-0.0127, -0.0072]; Nassar -0.0032 [-0.0040, -0.0024]
+  seed 1 h8 (both variants): learned 0.4307; environment-level oracle -0.0050 [-0.0068, -0.0033]; Nassar -0.0024 [-0.0029, -0.0019]
+     vol-h8-fresh     env-oracle (floor:0.2) -0.0027 [-0.0043, -0.0010]; Nassar -0.0017 [-0.0024, -0.0010]
+     vol-h8-rec       env-oracle (floor:0.1) -0.0073 [-0.0105, -0.0042]; Nassar -0.0031 [-0.0038, -0.0023]
+  seed 1 h4 (both variants): learned 0.4263; environment-level oracle -0.0078 [-0.0098, -0.0060]; Nassar -0.0038 [-0.0045, -0.0032]
+     vol-h4-fresh     env-oracle (floor:0.2) -0.0039 [-0.0061, -0.0018]; Nassar -0.0024 [-0.0032, -0.0015]
+     vol-h4-rec       env-oracle (floor:0.1) -0.0118 [-0.0149, -0.0089]; Nassar -0.0052 [-0.0063, -0.0044]
+  seed 1 h2 (both variants): learned 0.4120; environment-level oracle -0.0072 [-0.0087, -0.0058]; Nassar -0.0034 [-0.0040, -0.0029]
+     vol-h2-fresh     env-oracle (floor:0.2) -0.0045 [-0.0059, -0.0029]; Nassar -0.0029 [-0.0037, -0.0021]
+     vol-h2-rec       env-oracle (floor:0.1) -0.0100 [-0.0122, -0.0074]; Nassar -0.0040 [-0.0047, -0.0031]
+  seed 2 h8 (both variants): learned 0.4294; environment-level oracle -0.0037 [-0.0057, -0.0021]; Nassar -0.0018 [-0.0023, -0.0012]
+     vol-h8-fresh     env-oracle (floor:0.3) -0.0001 [-0.0007, +0.0004]; Nassar -0.0012 [-0.0019, -0.0006]
+     vol-h8-rec       env-oracle (floor:0.1) -0.0074 [-0.0110, -0.0040]; Nassar -0.0023 [-0.0032, -0.0015]
+  seed 2 h4 (both variants): learned 0.4243; environment-level oracle -0.0065 [-0.0082, -0.0048]; Nassar -0.0026 [-0.0031, -0.0020]
+     vol-h4-fresh     env-oracle (floor:0.2) -0.0031 [-0.0051, -0.0012]; Nassar -0.0017 [-0.0024, -0.0010]
+     vol-h4-rec       env-oracle (floor:0.1) -0.0099 [-0.0126, -0.0072]; Nassar -0.0035 [-0.0042, -0.0028]
+  seed 2 h2 (both variants): learned 0.4095; environment-level oracle -0.0062 [-0.0077, -0.0048]; Nassar -0.0024 [-0.0029, -0.0019]
+     vol-h2-fresh     env-oracle (floor:0.2) -0.0037 [-0.0053, -0.0021]; Nassar -0.0018 [-0.0025, -0.0011]
+     vol-h2-rec       env-oracle (floor:0.1) -0.0088 [-0.0112, -0.0060]; Nassar -0.0030 [-0.0036, -0.0023]
+  H12.5 environment-level oracle: gain at h = 1/8 -0.0040, h = 1/2 -0.0067 (seeds averaged) -> falsified (flat)
+  H12.5 Nassar: gain at h = 1/8 -0.0020, h = 1/2 -0.0028 (seeds averaged) -> falsified (flat)
+
+######## 0-C VOLATILITY DOSE-RESPONSE (c0); 144-task lifetimes; gain = controller - learned (negative = better)
+  seed 0 h8 (both variants): learned 0.4168; environment-level oracle -0.0035 [-0.0053, -0.0018]; Nassar -0.0027 [-0.0035, -0.0019]
+     vol-h8-fresh     env-oracle (floor:0.3) -0.0006 [-0.0015, +0.0003]; Nassar -0.0023 [-0.0034, -0.0013]
+     vol-h8-rec       env-oracle (floor:0.1) -0.0065 [-0.0099, -0.0031]; Nassar -0.0030 [-0.0042, -0.0020]
+  seed 0 h4 (both variants): learned 0.4230; environment-level oracle -0.0104 [-0.0177, -0.0060]; Nassar -0.0035 [-0.0049, -0.0025]
+     vol-h4-fresh     env-oracle (floor:0.2) -0.0041 [-0.0058, -0.0023]; Nassar -0.0026 [-0.0034, -0.0017]
+     vol-h4-rec       env-oracle (floor:0.1) -0.0168 [-0.0304, -0.0086]; Nassar -0.0045 [-0.0071, -0.0028]
+  seed 0 h2 (both variants): learned 0.4002; environment-level oracle -0.0066 [-0.0085, -0.0051]; Nassar -0.0028 [-0.0037, -0.0020]
+     vol-h2-fresh     env-oracle (floor:0.2) -0.0025 [-0.0049, -0.0006]; Nassar -0.0018 [-0.0032, -0.0006]
+     vol-h2-rec       env-oracle (floor:0.1) -0.0108 [-0.0138, -0.0082]; Nassar -0.0038 [-0.0051, -0.0028]
+  seed 1 h8 (both variants): learned 0.4174; environment-level oracle -0.0046 [-0.0067, -0.0025]; Nassar -0.0029 [-0.0039, -0.0019]
+     vol-h8-fresh     env-oracle (floor:0.2) -0.0030 [-0.0053, -0.0008]; Nassar -0.0022 [-0.0038, -0.0007]
+     vol-h8-rec       env-oracle (floor:0.1) -0.0063 [-0.0097, -0.0028]; Nassar -0.0037 [-0.0049, -0.0025]
+  seed 1 h4 (both variants): learned 0.4250; environment-level oracle -0.0119 [-0.0197, -0.0069]; Nassar -0.0044 [-0.0055, -0.0033]
+     vol-h4-fresh     env-oracle (floor:0.2) -0.0054 [-0.0073, -0.0036]; Nassar -0.0038 [-0.0048, -0.0029]
+     vol-h4-rec       env-oracle (floor:0.1) -0.0184 [-0.0331, -0.0088]; Nassar -0.0049 [-0.0071, -0.0032]
+  seed 1 h2 (both variants): learned 0.4020; environment-level oracle -0.0080 [-0.0099, -0.0061]; Nassar -0.0041 [-0.0050, -0.0033]
+     vol-h2-fresh     env-oracle (floor:0.2) -0.0033 [-0.0057, -0.0011]; Nassar -0.0026 [-0.0041, -0.0013]
+     vol-h2-rec       env-oracle (floor:0.1) -0.0126 [-0.0156, -0.0096]; Nassar -0.0055 [-0.0064, -0.0046]
+  seed 2 h8 (both variants): learned 0.4168; environment-level oracle -0.0030 [-0.0048, -0.0013]; Nassar -0.0022 [-0.0030, -0.0014]
+     vol-h8-fresh     env-oracle (floor:0.3) +0.0001 [-0.0007, +0.0010]; Nassar -0.0014 [-0.0026, -0.0001]
+     vol-h8-rec       env-oracle (floor:0.1) -0.0062 [-0.0097, -0.0029]; Nassar -0.0031 [-0.0042, -0.0020]
+  seed 2 h4 (both variants): learned 0.4227; environment-level oracle -0.0104 [-0.0172, -0.0060]; Nassar -0.0032 [-0.0041, -0.0023]
+     vol-h4-fresh     env-oracle (floor:0.2) -0.0045 [-0.0064, -0.0026]; Nassar -0.0031 [-0.0040, -0.0022]
+     vol-h4-rec       env-oracle (floor:0.1) -0.0163 [-0.0289, -0.0081]; Nassar -0.0032 [-0.0049, -0.0019]
+  seed 2 h2 (both variants): learned 0.4000; environment-level oracle -0.0067 [-0.0084, -0.0051]; Nassar -0.0029 [-0.0036, -0.0024]
+     vol-h2-fresh     env-oracle (floor:0.2) -0.0024 [-0.0045, -0.0007]; Nassar -0.0020 [-0.0031, -0.0011]
+     vol-h2-rec       env-oracle (floor:0.1) -0.0110 [-0.0138, -0.0084]; Nassar -0.0039 [-0.0046, -0.0032]
+  H12.5 environment-level oracle: gain at h = 1/8 -0.0037, h = 1/2 -0.0071 (seeds averaged) -> not supported
+  H12.5 Nassar: gain at h = 1/8 -0.0026, h = 1/2 -0.0033 (seeds averaged) -> falsified (flat)
+
+######## 0-D RESTRICTED-ORACLE RATE RESULT on c0 (split-a selections frozen; original p12_head code); six changing environments pooled
+  seed 0: learned 0.4364
+     const:0.3                            +0.0002 [-0.0003, +0.0008] [adj -0.0005, +0.0010] equivalent   (causal)
+     floor:0.3                            -0.0002 [-0.0007, +0.0003] [adj -0.0009, +0.0004] equivalent   (causal)
+     nassar:0.125:0.3:0.2                 -0.0009 [-0.0013, -0.0004] [adj -0.0015, -0.0002] equivalent   (causal)
+     soft:evid:0.1:0.7:1.0:1.0            +0.0001 [-0.0006, +0.0008] [adj -0.0009, +0.0011] equivalent   (causal)
+     oreset:0.2:0.6                       -0.0017 [-0.0026, -0.0008] [adj -0.0030, -0.0004] equivalent   (restricted oracle)
+     environment-level oracle             -0.0010 [-0.0017, -0.0003] [adj -0.0020, -0.0001] equivalent   (restricted oracle)
+     piecewise oracle (seed-0 descent)    -0.0038 [-0.0049, -0.0028] [adj -0.0052, -0.0025] equivalent   (restricted oracle)
+  seed 1: learned 0.4364
+     const:0.3                            -0.0001 [-0.0007, +0.0006] [adj -0.0010, +0.0008] equivalent   (causal)
+     floor:0.3                            -0.0004 [-0.0010, +0.0001] [adj -0.0013, +0.0003] equivalent   (causal)
+     nassar:0.125:0.3:0.2                 -0.0013 [-0.0019, -0.0007] [adj -0.0021, -0.0005] equivalent   (causal)
+     soft:evid:0.1:0.7:1.0:1.0            -0.0008 [-0.0015, -0.0001] [adj -0.0019, +0.0002] equivalent   (causal)
+     oreset:0.2:0.6                       -0.0019 [-0.0028, -0.0010] [adj -0.0032, -0.0005] equivalent   (restricted oracle)
+     environment-level oracle             -0.0012 [-0.0019, -0.0006] [adj -0.0022, -0.0003] equivalent   (restricted oracle)
+     piecewise oracle (seed-0 descent)    -0.0041 [-0.0052, -0.0032] [adj -0.0056, -0.0029] equivalent   (restricted oracle)
+  seed 2: learned 0.4360
+     const:0.3                            -0.0002 [-0.0007, +0.0003] [adj -0.0009, +0.0005] equivalent   (causal)
+     floor:0.3                            -0.0005 [-0.0010, -0.0001] [adj -0.0011, +0.0001] equivalent   (causal)
+     nassar:0.125:0.3:0.2                 -0.0012 [-0.0016, -0.0007] [adj -0.0018, -0.0006] equivalent   (causal)
+     soft:evid:0.1:0.7:1.0:1.0            -0.0005 [-0.0012, +0.0002] [adj -0.0014, +0.0005] equivalent   (causal)
+     oreset:0.2:0.6                       -0.0015 [-0.0024, -0.0008] [adj -0.0027, -0.0004] equivalent   (restricted oracle)
+     environment-level oracle             -0.0012 [-0.0018, -0.0007] [adj -0.0021, -0.0006] equivalent   (restricted oracle)
+     piecewise oracle (seed-0 descent)    -0.0036 [-0.0047, -0.0026] [adj -0.0052, -0.0022] equivalent   (restricted oracle)
+  H12.1 (restricted-oracle rate result): causal controllers equivalent within +-0.01 on all seeds: ['const:0.3', 'floor:0.3', 'nassar:0.125:0.3:0.2', 'soft:evid:0.1:0.7:1.0:1.0']; superior: [] -> supported
+  The oracle rows are restricted-oracle results: lower bounds on a privileged rate controller's gain, not a ceiling.

@@ -20,6 +20,10 @@ no oracle is tuned per stream. Wherever this proposal says "ceiling" or "privile
 and 6), read "restricted-oracle result". H12.1 is renamed "restricted-oracle rate result". The original text is kept unchanged
 below. Stage 0 was approved on 2026-12-26; its pre-registration is research/rsi_phase12_stage0_plan.md.
 
+## Addendum 2026-12-26 (Stage 0 results)
+
+Stage 0 (evaluation only) is complete; see research/rsi_phase12_stage0_findings.md. The Stage 1 gate for causal retrieval was **not passed** on any seed (causal retrieval recovers 6% of the matched privileged retrieval gain and is equivalent to equal-weight mixing). 0-B attributes 91-96% of the remaining gap to what is written (biased geometry estimation 64-70%, observations 28%). The recommendation is to prioritise learning better geometry updates; nothing in this proposal is started without approval. The sections below are unchanged.
+
 ## 1. Bottom line
 
 **Rate regulation has no meaningful achievable headroom** in our setting, even for privileged oracles. Inside the identical frozen

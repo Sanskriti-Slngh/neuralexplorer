@@ -6,3 +6,14 @@
 - 14:59 **Wave 1 done, 0 failed** (7,212 s wall; recorded CPU of outputs 5.92 h).
 - 15:00 Per-seed selection on split a only (p12_s0_analyse.py select -> results/rsi/p12/s0/selected.json, committed 44d1407 before any split-b/c0 output was read). Selected causal recognition controller: mem:c:c:e:0.1:geo:1.0:2.0 (seeds 0, 1), mem:c:c:e:0.1:evid:3.0:2.0 (seed 2); the trigger threshold 2.0 is the edge of the pre-registered grid (recorded, not extended). Best simple retrieval control on every seed: det-m (equal-weight mixing after detection). Wave 2 (p12_s0_jobs2.txt, 102 jobs; projected about 1.8 CPU-h, Stage 0 total about 7.8 of the 10 cap) launched.
 - The 0-B section of the pre-registered report (p12_s0_report.report_b) was run on b and c0 after selection (it needs only wave-1 outputs). It replicates across seeds and splits; numbers go into the findings. Limitation found: every probe has k_eff >= 4 (world changes align with the 4-task probe blocks), so the pre-registered change-instant comparison (k_eff = 0) has no probes and prints NaN. It is reported as not estimable; no definition is changed.
+- 15:37 **Wave 2 done, 0 failed** (2,236 s wall). `verify`: 544 of 544 expected outputs present, 3 seeds on every configuration. Recorded Stage 0 CPU 7.57 h (cap 10; no cut needed). Programme total about 80.2 of 100 CPU-h.
+- 15:45 Full pre-registered report run (`p12_s0_analyse.py report` -> results/rsi/p12/s0/report.txt, decisions.json). It ran without code changes. Confirmatory decisions on c0:
+  - H12.1 supported;
+  - H12.2 inconclusive (AUC 0.78);
+  - H12.3 falsified (f = 0.06 pooled);
+  - H12.3b no contribution (equivalent to equal-weight mixing);
+  - H12.4a supported (timing 2-3%);
+  - H12.4b supported (write share 96%);
+  - H12.5 not supported for the oracle, falsified (flat) for Nassar;
+  - Stage 1 gate not passed.
+- 16:00 Findings written: research/rsi_phase12_stage0_findings.md, with the comparative recommendation (prioritise better geometry updates over learned retrieval). Stopped before any training or redesign.
