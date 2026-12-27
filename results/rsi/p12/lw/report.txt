@@ -1,0 +1,351 @@
+PHASE 12 LEARNED GEOMETRY WRITER REPORT (pre-registration research/rsi_phase12_lw_plan.md). Earlier results unchanged.
+COVERAGE: 116 of 116 expected outputs present
+  selected checkpoints (split a): seed 0: dir 2000, rw 2000; seed 1: dir 2000, rw 1000; seed 2: dir 2000, rw 1500
+  recorded CPU of present outputs: 8.13 h
+
+######## ESTIMATION split b: arms with identical readouts (R* primary, native secondary)
+  seed 0 (dir step 2000, rw step 2000): net 0.4245/0.4289; dir@0 0.4245/0.4289; dir@2000 0.4175/0.4222; rw@0 0.4245/0.4289; rw@2000 0.4246/0.4294; dir-ns@2000 0.4175/0.4223; wqp:0.5 0.4289/0.4337
+  seed 1 (dir step 2000, rw step 1000): net 0.4255/0.4299; dir@0 0.4254/0.4298; dir@2000 0.4175/0.4222; rw@0 0.4255/0.4299; rw@1000 0.4249/0.4296; dir-ns@2000 0.4175/0.4222; wqp:0.5 0.4294/0.4340
+  seed 2 (dir step 2000, rw step 1500): net 0.4249/0.4296; dir@0 0.4251/0.4299; dir@2000 0.4173/0.4224; rw@0 0.4249/0.4296; rw@1500 0.4247/0.4296; dir-ns@2000 0.4173/0.4224; wqp:0.5 0.4294/0.4342
+  PRIMARY dir@sel - net (R*, 95% CI): -0.0070 [-0.0081, -0.0059] ; -0.0080 [-0.0090, -0.0068] ; -0.0076 [-0.0086, -0.0065]
+    -> primary NOT MET (needs <= -0.010 with the CI below 0 on all three seeds)  [estimation split: not a decision]
+  S1 dir@sel - rw@sel                  (adjusted CI): -0.0071 [-0.0085, -0.0056] ; -0.0074 [-0.0087, -0.0059] ; -0.0074 [-0.0087, -0.0059]
+  S2 dir@sel - dir@0 (untrained)       (adjusted CI): -0.0070 [-0.0084, -0.0055] ; -0.0079 [-0.0093, -0.0064] ; -0.0078 [-0.0092, -0.0064]
+  S3 rw@sel - net                      (adjusted CI): +0.0001 [-0.0005, +0.0005] ; -0.0006 [-0.0011, -0.0001] ; -0.0002 [-0.0006, +0.0003]
+  S4 dir@sel - net (native readout)    (adjusted CI): -0.0067 [-0.0080, -0.0053] ; -0.0077 [-0.0090, -0.0062] ; -0.0072 [-0.0085, -0.0058]
+  untrained dir@0 - net                (95% CI): -0.0000 [-0.0001, +0.0000] ; -0.0001 [-0.0002, -0.0000] ; +0.0002 [+0.0001, +0.0003]
+  untrained rw@0 - net                 (95% CI): +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; +0.0000 [-0.0000, +0.0000]
+  isolation dir-ns@sel - net           (95% CI): -0.0070 [-0.0081, -0.0059] ; -0.0080 [-0.0090, -0.0068] ; -0.0076 [-0.0086, -0.0065]
+  wqp:0.5 - net                        (95% CI): +0.0044 [+0.0035, +0.0052] ; +0.0039 [+0.0030, +0.0048] ; +0.0045 [+0.0037, +0.0053]
+  per environment, dir@sel - net (R*):
+    stationary  dir -0.0064 [-0.0091, -0.0036] ; -0.0072 [-0.0099, -0.0045] ; -0.0075 [-0.0101, -0.0048]   | rw +0.0015 [+0.0009, +0.0020] ; +0.0018 [+0.0010, +0.0026] ; +0.0006 [+0.0000, +0.0012]
+    gradual     dir -0.0103 [-0.0137, -0.0073] ; -0.0098 [-0.0132, -0.0069] ; -0.0107 [-0.0142, -0.0075]   | rw +0.0010 [-0.0001, +0.0021] ; +0.0005 [-0.0001, +0.0011] ; +0.0009 [+0.0004, +0.0015]
+    abrupt      dir -0.0047 [-0.0079, -0.0014] ; -0.0075 [-0.0097, -0.0053] ; -0.0061 [-0.0085, -0.0035]   | rw -0.0013 [-0.0021, -0.0004] ; -0.0023 [-0.0033, -0.0012] ; -0.0015 [-0.0024, -0.0005]
+    recurring   dir -0.0068 [-0.0094, -0.0043] ; -0.0070 [-0.0099, -0.0042] ; -0.0062 [-0.0084, -0.0036]   | rw -0.0007 [-0.0014, +0.0001] ; -0.0012 [-0.0025, -0.0000] ; +0.0003 [-0.0010, +0.0020]
+    svs         dir -0.0055 [-0.0075, -0.0035] ; -0.0064 [-0.0082, -0.0048] ; -0.0051 [-0.0077, -0.0027]   | rw +0.0002 [-0.0009, +0.0015] ; -0.0013 [-0.0022, -0.0002] ; -0.0008 [-0.0016, -0.0000]
+    svs-rec     dir -0.0074 [-0.0106, -0.0043] ; -0.0089 [-0.0127, -0.0053] ; -0.0076 [-0.0110, -0.0047]   | rw +0.0005 [-0.0006, +0.0017] ; -0.0009 [-0.0020, +0.0004] ; +0.0005 [-0.0003, +0.0013]
+    rec3        dir -0.0083 [-0.0114, -0.0052] ; -0.0087 [-0.0126, -0.0054] ; -0.0096 [-0.0133, -0.0063]   | rw -0.0008 [-0.0023, +0.0005] ; -0.0008 [-0.0019, +0.0001] ; -0.0013 [-0.0022, -0.0005]
+  early adaptation, six changing environments, dir@sel - net by k_eff (tasks already written in the current world):
+    k=0    -0.0063 [-0.0456, +0.0171] ; -0.0150 [-0.0543, +0.0059] ; -0.0164 [-0.0601, +0.0067]
+    k=1-2  -0.0019 [-0.0101, +0.0069] ; -0.0043 [-0.0128, +0.0040] ; -0.0045 [-0.0128, +0.0030]
+    k=3-7  -0.0063 [-0.0087, -0.0038] ; -0.0073 [-0.0096, -0.0051] ; -0.0081 [-0.0105, -0.0056]
+    k>=8   -0.0079 [-0.0092, -0.0066] ; -0.0084 [-0.0100, -0.0069] ; -0.0077 [-0.0092, -0.0062]
+  stationary, early probes (p <= 12): -0.0052 [-0.0115, +0.0015] ; -0.0084 [-0.0141, -0.0031] ; -0.0095 [-0.0150, -0.0044]
+  stationary, later probes (p > 12): -0.0066 [-0.0095, -0.0036] ; -0.0070 [-0.0098, -0.0041] ; -0.0071 [-0.0101, -0.0040]
+  rank-1 worlds, dir@sel - net: -0.0099 [-0.0115, -0.0081] ; -0.0115 [-0.0131, -0.0098] ; -0.0106 [-0.0122, -0.0089]
+  rank-2 worlds, dir@sel - net: -0.0045 [-0.0058, -0.0032] ; -0.0050 [-0.0062, -0.0036] ; -0.0050 [-0.0061, -0.0037]
+  SECTION 5 (wqp:0.5 - net, R*):
+    H5a stationary: -0.0034 [-0.0053, -0.0017] ; -0.0038 [-0.0060, -0.0018] ; -0.0034 [-0.0053, -0.0016]  -> holds
+    changing, k=0   : -0.0036 [-0.0397, +0.0168] ; +0.0000 [-0.0302, +0.0167] ; -0.0042 [-0.0384, +0.0155]
+    changing, k=1-2 : +0.0106 [+0.0066, +0.0150] ; +0.0103 [+0.0058, +0.0152] ; +0.0105 [+0.0064, +0.0147]
+    changing, k=3-7 : +0.0107 [+0.0081, +0.0137] ; +0.0099 [+0.0072, +0.0128] ; +0.0105 [+0.0079, +0.0134]
+    changing, k>=8  : +0.0041 [+0.0031, +0.0052] ; +0.0032 [+0.0021, +0.0043] ; +0.0042 [+0.0030, +0.0053]
+    H5b k<=2 (> 0 expected): +0.0060 [-0.0066, +0.0142] ; +0.0070 [-0.0041, +0.0141] ; +0.0058 [-0.0064, +0.0134]; (k>=8) - (k<=2) (< 0 expected): -0.0036 [-0.0121, +0.0092] ; -0.0057 [-0.0129, +0.0057] ; -0.0033 [-0.0114, +0.0093]  -> does not hold
+  ADDITIONAL ANALYSES on b (review 2026-12-26; reported separately; the registered verdict above is unchanged)
+    e(1-3) dir@sel - net (R*, 95% CI): -0.0044 [-0.0054, -0.0033] ; -0.0050 [-0.0059, -0.0039] ; -0.0046 [-0.0055, -0.0036]
+    e(1-3) S1 dir@sel - rw@sel      (adjusted CI): -0.0043 [-0.0056, -0.0030] ; -0.0047 [-0.0059, -0.0033] ; -0.0047 [-0.0058, -0.0035]
+    e(1-3) S2 dir@sel - dir@0       (adjusted CI): -0.0044 [-0.0056, -0.0031] ; -0.0050 [-0.0062, -0.0037] ; -0.0047 [-0.0058, -0.0033]
+    e(1-3) S3 rw@sel - net          (adjusted CI): -0.0000 [-0.0005, +0.0005] ; -0.0003 [-0.0007, +0.0001] ; +0.0001 [-0.0003, +0.0005]
+    e(1-3) per environment, dir@sel - net:
+      stationary  -0.0050 [-0.0077, -0.0026] ; -0.0060 [-0.0084, -0.0038] ; -0.0055 [-0.0076, -0.0034]
+      gradual     -0.0053 [-0.0076, -0.0029] ; -0.0049 [-0.0077, -0.0020] ; -0.0058 [-0.0082, -0.0035]
+      abrupt      -0.0031 [-0.0064, +0.0005] ; -0.0054 [-0.0083, -0.0025] ; -0.0029 [-0.0056, +0.0003]
+      recurring   -0.0049 [-0.0072, -0.0027] ; -0.0041 [-0.0061, -0.0020] ; -0.0045 [-0.0067, -0.0024]
+      svs         -0.0048 [-0.0068, -0.0028] ; -0.0045 [-0.0071, -0.0020] ; -0.0047 [-0.0071, -0.0024]
+      svs-rec     -0.0048 [-0.0085, -0.0016] ; -0.0059 [-0.0090, -0.0030] ; -0.0052 [-0.0086, -0.0020]
+      rec3        -0.0028 [-0.0050, -0.0005] ; -0.0041 [-0.0064, -0.0019] ; -0.0037 [-0.0057, -0.0016]
+    recovery by tasks since the latest change (probes after a change; abrupt, recurring, svs, svs-rec, rec3), e(1-10) | e(1-3):
+      new       since=0    dir@sel - net: -0.0063 [-0.0456, +0.0171] ; -0.0150 [-0.0543, +0.0059] ; -0.0164 [-0.0601, +0.0067] | -0.0006 [-0.0343, +0.0220] ; -0.0058 [-0.0369, +0.0142] ; -0.0061 [-0.0361, +0.0153]
+      new       since=0    rw@sel - net: -0.0038 [-0.0060, -0.0017] ; -0.0032 [-0.0058, -0.0010] ; -0.0034 [-0.0063, -0.0004] | -0.0016 [-0.0049, +0.0019] ; +0.0001 [-0.0033, +0.0036] ; +0.0012 [-0.0022, +0.0056]
+      new       since=1-2  dir@sel - net: -0.0013 [-0.0100, +0.0083] ; -0.0036 [-0.0128, +0.0052] ; -0.0041 [-0.0134, +0.0045] | -0.0024 [-0.0073, +0.0022] ; -0.0042 [-0.0093, +0.0004] ; -0.0028 [-0.0100, +0.0027]
+      new       since=1-2  rw@sel - net: -0.0032 [-0.0048, -0.0013] ; -0.0040 [-0.0058, -0.0020] ; -0.0043 [-0.0056, -0.0029] | -0.0004 [-0.0014, +0.0009] ; -0.0014 [-0.0025, -0.0004] ; -0.0014 [-0.0024, -0.0004]
+      new       since=3-7  dir@sel - net: -0.0095 [-0.0137, -0.0055] ; -0.0105 [-0.0147, -0.0068] ; -0.0108 [-0.0149, -0.0072] | -0.0032 [-0.0065, -0.0000] ; -0.0038 [-0.0067, -0.0007] ; -0.0042 [-0.0076, -0.0010]
+      new       since=3-7  rw@sel - net: -0.0009 [-0.0026, +0.0006] ; -0.0016 [-0.0035, -0.0000] ; -0.0012 [-0.0027, +0.0001] | +0.0004 [-0.0015, +0.0021] ; -0.0003 [-0.0024, +0.0015] ; +0.0002 [-0.0015, +0.0018]
+      new       since>=8   dir@sel - net: -0.0096 [-0.0122, -0.0071] ; -0.0106 [-0.0138, -0.0078] ; -0.0097 [-0.0124, -0.0070] | -0.0052 [-0.0075, -0.0027] ; -0.0069 [-0.0090, -0.0048] ; -0.0058 [-0.0078, -0.0038]
+      new       since>=8   rw@sel - net: +0.0008 [-0.0005, +0.0019] ; +0.0006 [-0.0002, +0.0015] ; +0.0003 [-0.0006, +0.0012] | -0.0001 [-0.0018, +0.0012] ; -0.0005 [-0.0017, +0.0005] ; -0.0006 [-0.0021, +0.0006]
+      returning since=0    dir@sel - net: +0.0024 [-0.0047, +0.0099] ; -0.0052 [-0.0155, +0.0030] ; -0.0008 [-0.0071, +0.0054] | -0.0002 [-0.0054, +0.0052] ; -0.0032 [-0.0101, +0.0037] ; -0.0003 [-0.0046, +0.0035]
+      returning since=0    rw@sel - net: -0.0015 [-0.0044, +0.0017] ; -0.0040 [-0.0072, -0.0006] ; -0.0028 [-0.0053, +0.0002] | -0.0016 [-0.0038, +0.0007] ; -0.0024 [-0.0053, +0.0003] ; -0.0024 [-0.0041, -0.0008]
+      returning since=1-2  dir@sel - net: -0.0069 [-0.0126, -0.0003] ; -0.0050 [-0.0102, +0.0007] ; -0.0034 [-0.0087, +0.0032] | -0.0033 [-0.0091, +0.0033] ; -0.0020 [-0.0064, +0.0028] ; -0.0030 [-0.0075, +0.0022]
+      returning since=1-2  rw@sel - net: -0.0038 [-0.0059, -0.0015] ; -0.0023 [-0.0060, +0.0010] ; +0.0009 [-0.0025, +0.0056] | -0.0028 [-0.0048, -0.0009] ; -0.0004 [-0.0020, +0.0014] ; +0.0005 [-0.0012, +0.0025]
+      returning since=3-7  dir@sel - net: -0.0064 [-0.0096, -0.0031] ; -0.0053 [-0.0094, -0.0011] ; -0.0053 [-0.0093, -0.0013] | -0.0052 [-0.0081, -0.0023] ; -0.0034 [-0.0062, -0.0008] ; -0.0045 [-0.0073, -0.0017]
+      returning since=3-7  rw@sel - net: -0.0012 [-0.0027, +0.0004] ; -0.0012 [-0.0026, +0.0001] ; -0.0023 [-0.0039, -0.0011] | -0.0007 [-0.0019, +0.0004] ; -0.0011 [-0.0026, +0.0001] ; -0.0009 [-0.0020, +0.0001]
+      returning since>=8   dir@sel - net: -0.0091 [-0.0113, -0.0071] ; -0.0101 [-0.0124, -0.0078] ; -0.0093 [-0.0115, -0.0071] | -0.0051 [-0.0075, -0.0027] ; -0.0069 [-0.0090, -0.0047] ; -0.0051 [-0.0080, -0.0022]
+      returning since>=8   rw@sel - net: +0.0013 [+0.0003, +0.0021] ; +0.0008 [-0.0001, +0.0017] ; +0.0015 [+0.0007, +0.0022] | +0.0013 [+0.0005, +0.0021] ; +0.0009 [+0.0001, +0.0015] ; +0.0010 [+0.0004, +0.0016]
+    directional ablation (evaluation only): trained dir writer with off-diagonal components in the original write's eigenbasis removed
+      dirdiag - net                                  e(1-10) -0.0007 [-0.0012, -0.0001] ; -0.0012 [-0.0019, -0.0006] ; -0.0009 [-0.0015, -0.0003] | e(1-3) +0.0002 [-0.0003, +0.0007] ; +0.0004 [-0.0002, +0.0009] ; -0.0001 [-0.0007, +0.0004]
+      dir - dirdiag (benefit of direction changes)   e(1-10) -0.0064 [-0.0074, -0.0054] ; -0.0067 [-0.0077, -0.0058] ; -0.0066 [-0.0076, -0.0057] | e(1-3) -0.0046 [-0.0054, -0.0036] ; -0.0053 [-0.0062, -0.0045] ; -0.0045 [-0.0053, -0.0037]
+
+######## CONFIRMATION (PRIMARY) split c1: arms with identical readouts (R* primary, native secondary)
+  seed 0 (dir step 2000, rw step 2000): net 0.4178/0.4212; dir@0 0.4177/0.4211; dir@2000 0.4095/0.4140; rw@0 0.4178/0.4212; rw@2000 0.4170/0.4209; dir-ns@2000 0.4094/0.4139; wqp:0.5 0.4223/0.4268
+  seed 1 (dir step 2000, rw step 1000): net 0.4180/0.4214; dir@0 0.4179/0.4213; dir@2000 0.4097/0.4140; rw@0 0.4180/0.4214; rw@1000 0.4176/0.4213; dir-ns@2000 0.4097/0.4140; wqp:0.5 0.4219/0.4261
+  seed 2 (dir step 2000, rw step 1500): net 0.4166/0.4202; dir@0 0.4167/0.4204; dir@2000 0.4098/0.4142; rw@0 0.4166/0.4202; rw@1500 0.4161/0.4200; dir-ns@2000 0.4098/0.4142; wqp:0.5 0.4213/0.4254
+  PRIMARY dir@sel - net (R*, 95% CI): -0.0083 [-0.0097, -0.0071] ; -0.0083 [-0.0095, -0.0071] ; -0.0068 [-0.0080, -0.0057]
+    -> primary NOT MET (needs <= -0.010 with the CI below 0 on all three seeds)
+  S1 dir@sel - rw@sel                  (adjusted CI): -0.0075 [-0.0091, -0.0060] ; -0.0079 [-0.0094, -0.0064] ; -0.0063 [-0.0078, -0.0048]
+  S2 dir@sel - dir@0 (untrained)       (adjusted CI): -0.0083 [-0.0099, -0.0067] ; -0.0082 [-0.0098, -0.0066] ; -0.0070 [-0.0085, -0.0055]
+  S3 rw@sel - net                      (adjusted CI): -0.0008 [-0.0013, -0.0003] ; -0.0004 [-0.0011, +0.0002] ; -0.0005 [-0.0010, -0.0001]
+  S4 dir@sel - net (native readout)    (adjusted CI): -0.0072 [-0.0088, -0.0058] ; -0.0075 [-0.0088, -0.0060] ; -0.0059 [-0.0073, -0.0045]
+  untrained dir@0 - net                (95% CI): -0.0000 [-0.0001, +0.0000] ; -0.0001 [-0.0002, -0.0000] ; +0.0001 [+0.0000, +0.0002]
+  untrained rw@0 - net                 (95% CI): +0.0000 [-0.0000, +0.0000] ; +0.0000 [-0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+  isolation dir-ns@sel - net           (95% CI): -0.0083 [-0.0097, -0.0071] ; -0.0083 [-0.0095, -0.0071] ; -0.0068 [-0.0080, -0.0057]
+  wqp:0.5 - net                        (95% CI): +0.0046 [+0.0036, +0.0056] ; +0.0039 [+0.0029, +0.0048] ; +0.0047 [+0.0038, +0.0056]
+  per environment, dir@sel - net (R*):
+    stationary  dir -0.0108 [-0.0144, -0.0079] ; -0.0109 [-0.0148, -0.0076] ; -0.0092 [-0.0124, -0.0062]   | rw +0.0008 [-0.0001, +0.0016] ; +0.0009 [-0.0005, +0.0022] ; +0.0010 [+0.0002, +0.0018]
+    gradual     dir -0.0075 [-0.0097, -0.0053] ; -0.0080 [-0.0106, -0.0055] ; -0.0049 [-0.0077, -0.0015]   | rw -0.0005 [-0.0016, +0.0004] ; -0.0004 [-0.0017, +0.0008] ; +0.0006 [-0.0000, +0.0014]
+    abrupt      dir -0.0070 [-0.0119, -0.0021] ; -0.0091 [-0.0120, -0.0062] ; -0.0070 [-0.0104, -0.0033]   | rw -0.0013 [-0.0026, -0.0002] ; +0.0005 [-0.0013, +0.0025] ; -0.0011 [-0.0022, +0.0001]
+    recurring   dir -0.0078 [-0.0108, -0.0052] ; -0.0082 [-0.0107, -0.0055] ; -0.0062 [-0.0093, -0.0032]   | rw -0.0006 [-0.0015, +0.0003] ; -0.0013 [-0.0024, -0.0004] ; -0.0005 [-0.0014, +0.0004]
+    svs         dir -0.0102 [-0.0143, -0.0068] ; -0.0088 [-0.0126, -0.0053] ; -0.0085 [-0.0123, -0.0052]   | rw -0.0017 [-0.0031, -0.0003] ; -0.0007 [-0.0019, +0.0006] ; -0.0018 [-0.0034, -0.0003]
+    svs-rec     dir -0.0078 [-0.0115, -0.0047] ; -0.0066 [-0.0097, -0.0038] ; -0.0065 [-0.0092, -0.0041]   | rw -0.0000 [-0.0010, +0.0009] ; -0.0001 [-0.0020, +0.0013] ; -0.0002 [-0.0008, +0.0004]
+    rec3        dir -0.0070 [-0.0099, -0.0041] ; -0.0066 [-0.0094, -0.0038] ; -0.0055 [-0.0081, -0.0030]   | rw -0.0021 [-0.0031, -0.0010] ; -0.0017 [-0.0030, -0.0003] ; -0.0018 [-0.0027, -0.0010]
+  early adaptation, six changing environments, dir@sel - net by k_eff (tasks already written in the current world):
+    k=0    -0.0041 [-0.0229, +0.0077] ; -0.0118 [-0.0370, +0.0020] ; -0.0054 [-0.0186, +0.0043]
+    k=1-2  +0.0018 [-0.0053, +0.0113] ; -0.0020 [-0.0078, +0.0043] ; -0.0010 [-0.0070, +0.0066]
+    k=3-7  -0.0075 [-0.0111, -0.0040] ; -0.0063 [-0.0097, -0.0029] ; -0.0029 [-0.0085, +0.0042]
+    k>=8   -0.0096 [-0.0114, -0.0080] ; -0.0091 [-0.0107, -0.0076] ; -0.0074 [-0.0089, -0.0061]
+  stationary, early probes (p <= 12): -0.0111 [-0.0203, -0.0037] ; -0.0125 [-0.0193, -0.0066] ; -0.0088 [-0.0166, -0.0017]
+  stationary, later probes (p > 12): -0.0108 [-0.0148, -0.0073] ; -0.0106 [-0.0153, -0.0066] ; -0.0093 [-0.0132, -0.0055]
+  rank-1 worlds, dir@sel - net: -0.0124 [-0.0146, -0.0105] ; -0.0119 [-0.0138, -0.0104] ; -0.0103 [-0.0122, -0.0088]
+  rank-2 worlds, dir@sel - net: -0.0043 [-0.0062, -0.0023] ; -0.0049 [-0.0066, -0.0033] ; -0.0034 [-0.0052, -0.0015]
+  SECTION 5 (wqp:0.5 - net, R*):
+    H5a stationary: -0.0041 [-0.0062, -0.0019] ; -0.0047 [-0.0072, -0.0026] ; -0.0029 [-0.0049, -0.0009]  -> holds
+    changing, k=0   : +0.0073 [-0.0018, +0.0235] ; +0.0043 [-0.0035, +0.0159] ; +0.0038 [-0.0031, +0.0125]
+    changing, k=1-2 : +0.0111 [+0.0069, +0.0153] ; +0.0132 [+0.0087, +0.0176] ; +0.0079 [+0.0036, +0.0127]
+    changing, k=3-7 : +0.0134 [+0.0086, +0.0209] ; +0.0099 [+0.0079, +0.0118] ; +0.0098 [+0.0080, +0.0118]
+    changing, k>=8  : +0.0040 [+0.0027, +0.0052] ; +0.0030 [+0.0018, +0.0041] ; +0.0044 [+0.0031, +0.0056]
+    H5b k<=2 (> 0 expected): +0.0102 [+0.0056, +0.0166] ; +0.0105 [+0.0062, +0.0161] ; +0.0070 [+0.0031, +0.0118]; (k>=8) - (k<=2) (< 0 expected): -0.0080 [-0.0145, -0.0034] ; -0.0090 [-0.0147, -0.0046] ; -0.0043 [-0.0091, -0.0004]  -> holds
+  ADDITIONAL ANALYSES on c1 (review 2026-12-26; reported separately; the registered verdict above is unchanged)
+    e(1-3) dir@sel - net (R*, 95% CI): -0.0053 [-0.0073, -0.0035] ; -0.0054 [-0.0069, -0.0040] ; -0.0041 [-0.0054, -0.0028]
+    e(1-3) S1 dir@sel - rw@sel      (adjusted CI): -0.0052 [-0.0077, -0.0030] ; -0.0053 [-0.0075, -0.0035] ; -0.0039 [-0.0055, -0.0022]
+    e(1-3) S2 dir@sel - dir@0       (adjusted CI): -0.0052 [-0.0079, -0.0031] ; -0.0053 [-0.0072, -0.0037] ; -0.0042 [-0.0060, -0.0024]
+    e(1-3) S3 rw@sel - net          (adjusted CI): -0.0001 [-0.0006, +0.0004] ; -0.0001 [-0.0007, +0.0005] ; -0.0002 [-0.0006, +0.0001]
+    e(1-3) per environment, dir@sel - net:
+      stationary  -0.0082 [-0.0113, -0.0052] ; -0.0082 [-0.0107, -0.0059] ; -0.0079 [-0.0107, -0.0050]
+      gradual     -0.0036 [-0.0058, -0.0014] ; -0.0047 [-0.0073, -0.0023] ; -0.0035 [-0.0057, -0.0014]
+      abrupt      -0.0058 [-0.0201, +0.0049] ; -0.0071 [-0.0171, -0.0002] ; -0.0035 [-0.0099, +0.0036]
+      recurring   -0.0048 [-0.0065, -0.0031] ; -0.0040 [-0.0057, -0.0022] ; -0.0033 [-0.0060, -0.0001]
+      svs         -0.0065 [-0.0093, -0.0035] ; -0.0067 [-0.0100, -0.0028] ; -0.0057 [-0.0090, -0.0020]
+      svs-rec     -0.0041 [-0.0063, -0.0019] ; -0.0034 [-0.0060, -0.0008] ; -0.0026 [-0.0045, -0.0007]
+      rec3        -0.0040 [-0.0065, -0.0015] ; -0.0035 [-0.0057, -0.0013] ; -0.0025 [-0.0049, -0.0003]
+    recovery by tasks since the latest change (probes after a change; abrupt, recurring, svs, svs-rec, rec3), e(1-10) | e(1-3):
+      new       since=0    dir@sel - net: -0.0041 [-0.0229, +0.0077] ; -0.0118 [-0.0370, +0.0020] ; -0.0054 [-0.0186, +0.0043] | +0.0015 [-0.0135, +0.0150] ; -0.0024 [-0.0221, +0.0136] ; +0.0016 [-0.0106, +0.0147]
+      new       since=0    rw@sel - net: -0.0105 [-0.0266, -0.0034] ; -0.0142 [-0.0453, -0.0024] ; -0.0062 [-0.0105, -0.0033] | -0.0032 [-0.0162, +0.0034] ; -0.0091 [-0.0349, +0.0009] ; -0.0018 [-0.0054, +0.0010]
+      new       since=1-2  dir@sel - net: +0.0029 [-0.0042, +0.0126] ; -0.0013 [-0.0074, +0.0054] ; -0.0002 [-0.0064, +0.0076] | +0.0074 [-0.0018, +0.0218] ; +0.0030 [-0.0037, +0.0121] ; +0.0055 [-0.0028, +0.0187]
+      new       since=1-2  rw@sel - net: -0.0035 [-0.0062, -0.0008] ; -0.0010 [-0.0042, +0.0024] ; -0.0051 [-0.0074, -0.0027] | -0.0001 [-0.0019, +0.0018] ; -0.0003 [-0.0024, +0.0025] ; -0.0022 [-0.0039, -0.0003]
+      new       since=3-7  dir@sel - net: -0.0078 [-0.0119, -0.0038] ; -0.0099 [-0.0141, -0.0056] ; -0.0087 [-0.0124, -0.0050] | -0.0063 [-0.0174, +0.0002] ; -0.0059 [-0.0146, -0.0006] ; -0.0032 [-0.0080, +0.0008]
+      new       since=3-7  rw@sel - net: -0.0017 [-0.0029, -0.0006] ; -0.0013 [-0.0026, +0.0000] ; -0.0013 [-0.0023, -0.0002] | -0.0000 [-0.0011, +0.0009] ; +0.0007 [-0.0006, +0.0021] ; -0.0000 [-0.0010, +0.0008]
+      new       since>=8   dir@sel - net: -0.0108 [-0.0151, -0.0072] ; -0.0105 [-0.0135, -0.0077] ; -0.0085 [-0.0118, -0.0053] | -0.0073 [-0.0097, -0.0048] ; -0.0071 [-0.0092, -0.0050] ; -0.0050 [-0.0080, -0.0015]
+      new       since>=8   rw@sel - net: -0.0001 [-0.0016, +0.0012] ; +0.0004 [-0.0007, +0.0015] ; +0.0008 [-0.0008, +0.0024] | +0.0007 [-0.0003, +0.0016] ; +0.0006 [-0.0005, +0.0017] ; +0.0010 [+0.0003, +0.0017]
+      returning since=0    dir@sel - net: +0.0028 [-0.0069, +0.0121] ; +0.0044 [-0.0022, +0.0118] ; +0.0065 [-0.0007, +0.0150] | -0.0020 [-0.0101, +0.0049] ; +0.0013 [-0.0050, +0.0073] ; -0.0020 [-0.0122, +0.0062]
+      returning since=0    rw@sel - net: +0.0023 [-0.0003, +0.0058] ; -0.0029 [-0.0059, -0.0005] ; +0.0017 [-0.0019, +0.0064] | +0.0007 [-0.0008, +0.0026] ; -0.0006 [-0.0026, +0.0014] ; -0.0000 [-0.0015, +0.0014]
+      returning since=1-2  dir@sel - net: -0.0021 [-0.0057, +0.0014] ; -0.0009 [-0.0048, +0.0034] ; -0.0015 [-0.0053, +0.0023] | -0.0040 [-0.0077, -0.0005] ; -0.0012 [-0.0058, +0.0043] ; -0.0017 [-0.0052, +0.0021]
+      returning since=1-2  rw@sel - net: -0.0003 [-0.0017, +0.0010] ; +0.0004 [-0.0015, +0.0024] ; -0.0008 [-0.0019, +0.0003] | +0.0010 [-0.0004, +0.0021] ; +0.0015 [-0.0004, +0.0041] ; +0.0000 [-0.0010, +0.0010]
+      returning since=3-7  dir@sel - net: -0.0078 [-0.0109, -0.0049] ; -0.0069 [-0.0095, -0.0041] ; -0.0057 [-0.0092, -0.0021] | -0.0035 [-0.0060, -0.0010] ; -0.0037 [-0.0068, -0.0006] ; -0.0022 [-0.0049, +0.0008]
+      returning since=3-7  rw@sel - net: -0.0002 [-0.0011, +0.0007] ; -0.0008 [-0.0018, +0.0002] ; -0.0007 [-0.0015, +0.0001] | -0.0002 [-0.0010, +0.0007] ; -0.0012 [-0.0027, +0.0001] ; -0.0003 [-0.0010, +0.0004]
+      returning since>=8   dir@sel - net: -0.0074 [-0.0101, -0.0048] ; -0.0066 [-0.0093, -0.0041] ; -0.0070 [-0.0099, -0.0041] | -0.0044 [-0.0064, -0.0026] ; -0.0034 [-0.0055, -0.0015] ; -0.0045 [-0.0066, -0.0024]
+      returning since>=8   rw@sel - net: +0.0008 [+0.0001, +0.0016] ; +0.0009 [-0.0002, +0.0020] ; +0.0007 [-0.0001, +0.0015] | +0.0005 [-0.0001, +0.0011] ; +0.0008 [-0.0000, +0.0016] ; +0.0004 [-0.0001, +0.0010]
+
+######## SECTION 6: CORRECTED DECOMPOSITION on b (k_eff >= 1; tau 0.05; fixed readouts ('d0.125:0.5', 'd1:1'))
+  O = P X P (injects the true subspace), M = missing current directions filled, W = retained eigenvalues equalised; OMW = P.
+  [d0.125:0.5, rank-1 worlds, six changing]
+    net0   X 0.3528 -> P 0.2683 (gap +0.0845); O alone 0.2683; shares O +117% M -0% W -17%; off-subspace mass 0.258 (isotropic 0.750)
+    net1   X 0.3528 -> P 0.2683 (gap +0.0845); O alone 0.2683; shares O +117% M -0% W -17%; off-subspace mass 0.256 (isotropic 0.750)
+    net2   X 0.3526 -> P 0.2683 (gap +0.0843); O alone 0.2683; shares O +116% M -0% W -16%; off-subspace mass 0.256 (isotropic 0.750)
+    I      X 0.4785 -> P 0.2683 (gap +0.2102); O alone 0.2683; shares O +100% M -0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4906 -> P 0.2683 (gap +0.2223); O alone 0.2683; shares O +104% M +0% W -4%; off-subspace mass 0.749 (isotropic 0.750)
+    rand2  X 0.5471 -> P 0.2683 (gap +0.2787); O alone 0.2683; shares O +100% M +0% W -0%; off-subspace mass 0.751 (isotropic 0.750)
+    network closes +60% / +60% / +60% of the identity -> P gap
+  [d0.125:0.5, rank-1 worlds, stationary]
+    net0   X 0.2921 -> P 0.2527 (gap +0.0395); O alone 0.2527; shares O +124% M -0% W -24%; off-subspace mass 0.114 (isotropic 0.750)
+    net1   X 0.2955 -> P 0.2527 (gap +0.0429); O alone 0.2527; shares O +124% M -0% W -24%; off-subspace mass 0.121 (isotropic 0.750)
+    net2   X 0.2929 -> P 0.2527 (gap +0.0403); O alone 0.2527; shares O +117% M +0% W -17%; off-subspace mass 0.112 (isotropic 0.750)
+    I      X 0.4614 -> P 0.2527 (gap +0.2087); O alone 0.2527; shares O +100% M -0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4728 -> P 0.2527 (gap +0.2201); O alone 0.2527; shares O +103% M +0% W -3%; off-subspace mass 0.753 (isotropic 0.750)
+    rand2  X 0.5313 -> P 0.2527 (gap +0.2786); O alone 0.2527; shares O +101% M +0% W -1%; off-subspace mass 0.756 (isotropic 0.750)
+    network closes +81% / +79% / +81% of the identity -> P gap
+  [d0.125:0.5, rank-1 worlds, all seven]
+    net0   X 0.3441 -> P 0.2661 (gap +0.0780); O alone 0.2661; shares O +118% M -0% W -18%; off-subspace mass 0.238 (isotropic 0.750)
+    net1   X 0.3446 -> P 0.2661 (gap +0.0786); O alone 0.2661; shares O +117% M -0% W -17%; off-subspace mass 0.237 (isotropic 0.750)
+    net2   X 0.3441 -> P 0.2661 (gap +0.0780); O alone 0.2661; shares O +116% M -0% W -16%; off-subspace mass 0.235 (isotropic 0.750)
+    I      X 0.4760 -> P 0.2661 (gap +0.2100); O alone 0.2661; shares O +100% M -0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4881 -> P 0.2661 (gap +0.2220); O alone 0.2661; shares O +104% M +0% W -4%; off-subspace mass 0.749 (isotropic 0.750)
+    rand2  X 0.5448 -> P 0.2661 (gap +0.2787); O alone 0.2661; shares O +100% M +0% W -0%; off-subspace mass 0.751 (isotropic 0.750)
+    network closes +63% / +63% / +63% of the identity -> P gap
+  [d0.125:0.5, rank-2 worlds, six changing]
+    net0   X 0.4936 -> P 0.3978 (gap +0.0957); O alone 0.4280; shares O +84% M +18% W -2%; off-subspace mass 0.181 (isotropic 0.500)
+    net1   X 0.4947 -> P 0.3978 (gap +0.0968); O alone 0.4296; shares O +81% M +20% W -1%; off-subspace mass 0.177 (isotropic 0.500)
+    net2   X 0.4939 -> P 0.3978 (gap +0.0961); O alone 0.4289; shares O +81% M +19% W -1%; off-subspace mass 0.178 (isotropic 0.500)
+    I      X 0.5357 -> P 0.3978 (gap +0.1379); O alone 0.3978; shares O +100% M +0% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5648 -> P 0.3978 (gap +0.1669); O alone 0.4211; shares O +94% M +6% W -0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand2  X 0.6357 -> P 0.3978 (gap +0.2378); O alone 0.4590; shares O +74% M +25% W +2%; off-subspace mass 0.504 (isotropic 0.500)
+    network closes +31% / +30% / +30% of the identity -> P gap
+  [d0.125:0.5, rank-2 worlds, stationary]
+    net0   X 0.4253 -> P 0.3661 (gap +0.0592); O alone 0.3904; shares O +72% M +24% W +4%; off-subspace mass 0.086 (isotropic 0.500)
+    net1   X 0.4283 -> P 0.3661 (gap +0.0622); O alone 0.3935; shares O +66% M +29% W +5%; off-subspace mass 0.088 (isotropic 0.500)
+    net2   X 0.4278 -> P 0.3661 (gap +0.0617); O alone 0.3921; shares O +67% M +30% W +3%; off-subspace mass 0.084 (isotropic 0.500)
+    I      X 0.5003 -> P 0.3661 (gap +0.1343); O alone 0.3661; shares O +100% M -0% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5374 -> P 0.3661 (gap +0.1713); O alone 0.3894; shares O +97% M +4% W -1%; off-subspace mass 0.497 (isotropic 0.500)
+    rand2  X 0.5966 -> P 0.3661 (gap +0.2305); O alone 0.4376; shares O +69% M +31% W +0%; off-subspace mass 0.508 (isotropic 0.500)
+    network closes +56% / +54% / +54% of the identity -> P gap
+  [d0.125:0.5, rank-2 worlds, all seven]
+    net0   X 0.4832 -> P 0.3930 (gap +0.0902); O alone 0.4222; shares O +82% M +19% W -1%; off-subspace mass 0.166 (isotropic 0.500)
+    net1   X 0.4845 -> P 0.3930 (gap +0.0915); O alone 0.4241; shares O +80% M +21% W -0%; off-subspace mass 0.164 (isotropic 0.500)
+    net2   X 0.4838 -> P 0.3930 (gap +0.0908); O alone 0.4233; shares O +80% M +20% W -0%; off-subspace mass 0.164 (isotropic 0.500)
+    I      X 0.5303 -> P 0.3930 (gap +0.1373); O alone 0.3930; shares O +100% M -0% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5606 -> P 0.3930 (gap +0.1676); O alone 0.4163; shares O +94% M +6% W -0%; off-subspace mass 0.499 (isotropic 0.500)
+    rand2  X 0.6297 -> P 0.3930 (gap +0.2367); O alone 0.4558; shares O +73% M +25% W +1%; off-subspace mass 0.505 (isotropic 0.500)
+    network closes +34% / +33% / +34% of the identity -> P gap
+  [d1:1, rank-1 worlds, six changing]
+    net0   X 0.3957 -> P 0.3636 (gap +0.0321); O alone 0.3636; shares O +134% M +0% W -34%; off-subspace mass 0.258 (isotropic 0.750)
+    net1   X 0.3957 -> P 0.3636 (gap +0.0320); O alone 0.3636; shares O +134% M +0% W -34%; off-subspace mass 0.256 (isotropic 0.750)
+    net2   X 0.3960 -> P 0.3636 (gap +0.0324); O alone 0.3636; shares O +132% M -0% W -32%; off-subspace mass 0.256 (isotropic 0.750)
+    I      X 0.4785 -> P 0.3636 (gap +0.1149); O alone 0.3636; shares O +100% M +0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4697 -> P 0.3636 (gap +0.1061); O alone 0.3636; shares O +103% M +0% W -3%; off-subspace mass 0.749 (isotropic 0.750)
+    rand2  X 0.4706 -> P 0.3636 (gap +0.1069); O alone 0.3636; shares O +102% M -0% W -2%; off-subspace mass 0.751 (isotropic 0.750)
+    network closes +72% / +72% / +72% of the identity -> P gap
+  [d1:1, rank-1 worlds, stationary]
+    net0   X 0.3578 -> P 0.3465 (gap +0.0113); O alone 0.3465; shares O +177% M +0% W -77%; off-subspace mass 0.114 (isotropic 0.750)
+    net1   X 0.3591 -> P 0.3465 (gap +0.0126); O alone 0.3465; shares O +174% M +0% W -74%; off-subspace mass 0.121 (isotropic 0.750)
+    net2   X 0.3581 -> P 0.3465 (gap +0.0117); O alone 0.3465; shares O +166% M -0% W -66%; off-subspace mass 0.112 (isotropic 0.750)
+    I      X 0.4614 -> P 0.3465 (gap +0.1149); O alone 0.3465; shares O +100% M +0% W -0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4540 -> P 0.3465 (gap +0.1075); O alone 0.3465; shares O +103% M +0% W -3%; off-subspace mass 0.753 (isotropic 0.750)
+    rand2  X 0.4528 -> P 0.3465 (gap +0.1064); O alone 0.3465; shares O +103% M -0% W -3%; off-subspace mass 0.756 (isotropic 0.750)
+    network closes +90% / +89% / +90% of the identity -> P gap
+  [d1:1, rank-1 worlds, all seven]
+    net0   X 0.3903 -> P 0.3612 (gap +0.0291); O alone 0.3612; shares O +136% M +0% W -36%; off-subspace mass 0.238 (isotropic 0.750)
+    net1   X 0.3904 -> P 0.3612 (gap +0.0293); O alone 0.3612; shares O +136% M -0% W -36%; off-subspace mass 0.237 (isotropic 0.750)
+    net2   X 0.3906 -> P 0.3612 (gap +0.0294); O alone 0.3612; shares O +134% M +0% W -34%; off-subspace mass 0.235 (isotropic 0.750)
+    I      X 0.4760 -> P 0.3612 (gap +0.1149); O alone 0.3612; shares O +100% M +0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4674 -> P 0.3612 (gap +0.1063); O alone 0.3612; shares O +103% M +0% W -3%; off-subspace mass 0.749 (isotropic 0.750)
+    rand2  X 0.4680 -> P 0.3612 (gap +0.1069); O alone 0.3612; shares O +102% M -0% W -2%; off-subspace mass 0.751 (isotropic 0.750)
+    network closes +75% / +75% / +74% of the identity -> P gap
+  [d1:1, rank-2 worlds, six changing]
+    net0   X 0.5005 -> P 0.4689 (gap +0.0316); O alone 0.4817; shares O +85% M +10% W +5%; off-subspace mass 0.181 (isotropic 0.500)
+    net1   X 0.5005 -> P 0.4689 (gap +0.0316); O alone 0.4822; shares O +82% M +10% W +7%; off-subspace mass 0.177 (isotropic 0.500)
+    net2   X 0.5003 -> P 0.4689 (gap +0.0314); O alone 0.4820; shares O +83% M +10% W +7%; off-subspace mass 0.178 (isotropic 0.500)
+    I      X 0.5357 -> P 0.4689 (gap +0.0668); O alone 0.4689; shares O +100% M -0% W -0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5342 -> P 0.4689 (gap +0.0653); O alone 0.4800; shares O +92% M +3% W +4%; off-subspace mass 0.500 (isotropic 0.500)
+    rand2  X 0.5364 -> P 0.4689 (gap +0.0675); O alone 0.4869; shares O +81% M +15% W +4%; off-subspace mass 0.504 (isotropic 0.500)
+    network closes +53% / +53% / +53% of the identity -> P gap
+  [d1:1, rank-2 worlds, stationary]
+    net0   X 0.4508 -> P 0.4342 (gap +0.0166); O alone 0.4435; shares O +72% M +11% W +16%; off-subspace mass 0.086 (isotropic 0.500)
+    net1   X 0.4527 -> P 0.4342 (gap +0.0185); O alone 0.4451; shares O +66% M +12% W +22%; off-subspace mass 0.088 (isotropic 0.500)
+    net2   X 0.4519 -> P 0.4342 (gap +0.0178); O alone 0.4443; shares O +67% M +16% W +17%; off-subspace mass 0.084 (isotropic 0.500)
+    I      X 0.5003 -> P 0.4342 (gap +0.0662); O alone 0.4342; shares O +100% M +0% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5007 -> P 0.4342 (gap +0.0665); O alone 0.4452; shares O +94% M +2% W +4%; off-subspace mass 0.497 (isotropic 0.500)
+    rand2  X 0.4999 -> P 0.4342 (gap +0.0657); O alone 0.4537; shares O +78% M +18% W +4%; off-subspace mass 0.508 (isotropic 0.500)
+    network closes +75% / +72% / +73% of the identity -> P gap
+  [d1:1, rank-2 worlds, all seven]
+    net0   X 0.4929 -> P 0.4636 (gap +0.0293); O alone 0.4759; shares O +84% M +10% W +6%; off-subspace mass 0.166 (isotropic 0.500)
+    net1   X 0.4932 -> P 0.4636 (gap +0.0296); O alone 0.4766; shares O +81% M +11% W +8%; off-subspace mass 0.164 (isotropic 0.500)
+    net2   X 0.4929 -> P 0.4636 (gap +0.0293); O alone 0.4763; shares O +81% M +10% W +8%; off-subspace mass 0.164 (isotropic 0.500)
+    I      X 0.5303 -> P 0.4636 (gap +0.0667); O alone 0.4636; shares O +100% M -0% W -0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5291 -> P 0.4636 (gap +0.0655); O alone 0.4747; shares O +92% M +3% W +4%; off-subspace mass 0.499 (isotropic 0.500)
+    rand2  X 0.5308 -> P 0.4636 (gap +0.0672); O alone 0.4818; shares O +81% M +15% W +4%; off-subspace mass 0.505 (isotropic 0.500)
+    network closes +56% / +56% / +56% of the identity -> P gap
+  rank-1 six changing: O share network 117%/117%/116%, identity 100%, random 104% -> O share differs from the controls by > 10 points
+  rank-1 stationary: O share network 124%/124%/117%, identity 100%, random 103% -> O share differs from the controls by > 10 points
+  rank-2 six changing: O share network 84%/81%/81%, identity 100%, random 94% -> O share differs from the controls by > 10 points
+  rank-2 stationary: O share network 72%/66%/67%, identity 100%, random 97% -> O share differs from the controls by > 10 points
+
+######## SECTION 6: CORRECTED DECOMPOSITION on c0 (k_eff >= 1; tau 0.05; fixed readouts ('d0.125:0.5', 'd1:1'))
+  O = P X P (injects the true subspace), M = missing current directions filled, W = retained eigenvalues equalised; OMW = P.
+  [d0.125:0.5, rank-1 worlds, six changing]
+    net0   X 0.3460 -> P 0.2641 (gap +0.0819); O alone 0.2641; shares O +117% M -0% W -17%; off-subspace mass 0.259 (isotropic 0.750)
+    net1   X 0.3458 -> P 0.2641 (gap +0.0818); O alone 0.2641; shares O +117% M +0% W -17%; off-subspace mass 0.258 (isotropic 0.750)
+    net2   X 0.3461 -> P 0.2641 (gap +0.0820); O alone 0.2641; shares O +117% M -0% W -17%; off-subspace mass 0.257 (isotropic 0.750)
+    I      X 0.4725 -> P 0.2641 (gap +0.2084); O alone 0.2641; shares O +100% M -0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4836 -> P 0.2641 (gap +0.2195); O alone 0.2641; shares O +104% M -0% W -4%; off-subspace mass 0.750 (isotropic 0.750)
+    rand2  X 0.5418 -> P 0.2641 (gap +0.2777); O alone 0.2641; shares O +100% M +0% W -0%; off-subspace mass 0.751 (isotropic 0.750)
+    network closes +61% / +61% / +61% of the identity -> P gap
+  [d0.125:0.5, rank-1 worlds, stationary]
+    net0   X 0.3155 -> P 0.2722 (gap +0.0433); O alone 0.2722; shares O +121% M -0% W -21%; off-subspace mass 0.121 (isotropic 0.750)
+    net1   X 0.3179 -> P 0.2722 (gap +0.0457); O alone 0.2722; shares O +120% M +0% W -20%; off-subspace mass 0.128 (isotropic 0.750)
+    net2   X 0.3141 -> P 0.2722 (gap +0.0419); O alone 0.2722; shares O +123% M -0% W -23%; off-subspace mass 0.116 (isotropic 0.750)
+    I      X 0.4871 -> P 0.2722 (gap +0.2149); O alone 0.2722; shares O +100% M -0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4928 -> P 0.2722 (gap +0.2206); O alone 0.2722; shares O +104% M -0% W -4%; off-subspace mass 0.748 (isotropic 0.750)
+    rand2  X 0.5731 -> P 0.2722 (gap +0.3009); O alone 0.2722; shares O +98% M -0% W +2%; off-subspace mass 0.750 (isotropic 0.750)
+    network closes +80% / +79% / +80% of the identity -> P gap
+  [d0.125:0.5, rank-1 worlds, all seven]
+    net0   X 0.3412 -> P 0.2653 (gap +0.0758); O alone 0.2653; shares O +117% M -0% W -17%; off-subspace mass 0.237 (isotropic 0.750)
+    net1   X 0.3414 -> P 0.2653 (gap +0.0761); O alone 0.2653; shares O +117% M +0% W -17%; off-subspace mass 0.238 (isotropic 0.750)
+    net2   X 0.3410 -> P 0.2653 (gap +0.0757); O alone 0.2653; shares O +117% M -0% W -17%; off-subspace mass 0.235 (isotropic 0.750)
+    I      X 0.4748 -> P 0.2653 (gap +0.2094); O alone 0.2653; shares O +100% M -0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4850 -> P 0.2653 (gap +0.2197); O alone 0.2653; shares O +104% M -0% W -4%; off-subspace mass 0.750 (isotropic 0.750)
+    rand2  X 0.5467 -> P 0.2653 (gap +0.2814); O alone 0.2653; shares O +100% M +0% W +0%; off-subspace mass 0.751 (isotropic 0.750)
+    network closes +64% / +64% / +64% of the identity -> P gap
+  [d0.125:0.5, rank-2 worlds, six changing]
+    net0   X 0.5106 -> P 0.4125 (gap +0.0980); O alone 0.4466; shares O +79% M +22% W -1%; off-subspace mass 0.185 (isotropic 0.500)
+    net1   X 0.5107 -> P 0.4125 (gap +0.0981); O alone 0.4485; shares O +78% M +24% W -1%; off-subspace mass 0.182 (isotropic 0.500)
+    net2   X 0.5094 -> P 0.4125 (gap +0.0968); O alone 0.4468; shares O +79% M +23% W -1%; off-subspace mass 0.182 (isotropic 0.500)
+    I      X 0.5517 -> P 0.4125 (gap +0.1392); O alone 0.4125; shares O +100% M -0% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5828 -> P 0.4125 (gap +0.1703); O alone 0.4340; shares O +94% M +5% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand2  X 0.6587 -> P 0.4125 (gap +0.2461); O alone 0.4822; shares O +70% M +28% W +2%; off-subspace mass 0.501 (isotropic 0.500)
+    network closes +30% / +29% / +30% of the identity -> P gap
+  [d0.125:0.5, rank-2 worlds, stationary]
+    net0   X 0.4958 -> P 0.4208 (gap +0.0750); O alone 0.4538; shares O +67% M +21% W +12%; off-subspace mass 0.095 (isotropic 0.500)
+    net1   X 0.4983 -> P 0.4208 (gap +0.0775); O alone 0.4571; shares O +64% M +25% W +11%; off-subspace mass 0.095 (isotropic 0.500)
+    net2   X 0.4957 -> P 0.4208 (gap +0.0749); O alone 0.4563; shares O +64% M +24% W +12%; off-subspace mass 0.093 (isotropic 0.500)
+    I      X 0.5666 -> P 0.4208 (gap +0.1458); O alone 0.4208; shares O +100% M +0% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5930 -> P 0.4208 (gap +0.1722); O alone 0.4423; shares O +93% M +8% W -1%; off-subspace mass 0.497 (isotropic 0.500)
+    rand2  X 0.6502 -> P 0.4208 (gap +0.2294); O alone 0.4751; shares O +77% M +23% W +0%; off-subspace mass 0.492 (isotropic 0.500)
+    network closes +49% / +47% / +49% of the identity -> P gap
+  [d0.125:0.5, rank-2 worlds, all seven]
+    net0   X 0.5085 -> P 0.4137 (gap +0.0949); O alone 0.4476; shares O +78% M +22% W +0%; off-subspace mass 0.173 (isotropic 0.500)
+    net1   X 0.5090 -> P 0.4137 (gap +0.0953); O alone 0.4497; shares O +76% M +24% W +0%; off-subspace mass 0.170 (isotropic 0.500)
+    net2   X 0.5075 -> P 0.4137 (gap +0.0938); O alone 0.4481; shares O +77% M +23% W +0%; off-subspace mass 0.170 (isotropic 0.500)
+    I      X 0.5538 -> P 0.4137 (gap +0.1401); O alone 0.4137; shares O +100% M -0% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5842 -> P 0.4137 (gap +0.1705); O alone 0.4351; shares O +94% M +6% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand2  X 0.6575 -> P 0.4137 (gap +0.2438); O alone 0.4812; shares O +71% M +28% W +1%; off-subspace mass 0.500 (isotropic 0.500)
+    network closes +32% / +32% / +33% of the identity -> P gap
+  [d1:1, rank-1 worlds, six changing]
+    net0   X 0.3890 -> P 0.3580 (gap +0.0311); O alone 0.3580; shares O +136% M -0% W -36%; off-subspace mass 0.259 (isotropic 0.750)
+    net1   X 0.3888 -> P 0.3580 (gap +0.0308); O alone 0.3580; shares O +136% M +0% W -36%; off-subspace mass 0.258 (isotropic 0.750)
+    net2   X 0.3890 -> P 0.3580 (gap +0.0311); O alone 0.3580; shares O +135% M -0% W -35%; off-subspace mass 0.257 (isotropic 0.750)
+    I      X 0.4725 -> P 0.3580 (gap +0.1145); O alone 0.3580; shares O +100% M +0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4631 -> P 0.3580 (gap +0.1051); O alone 0.3580; shares O +104% M +0% W -4%; off-subspace mass 0.750 (isotropic 0.750)
+    rand2  X 0.4637 -> P 0.3580 (gap +0.1057); O alone 0.3580; shares O +102% M +0% W -2%; off-subspace mass 0.751 (isotropic 0.750)
+    network closes +73% / +73% / +73% of the identity -> P gap
+  [d1:1, rank-1 worlds, stationary]
+    net0   X 0.3796 -> P 0.3679 (gap +0.0117); O alone 0.3679; shares O +184% M +0% W -84%; off-subspace mass 0.121 (isotropic 0.750)
+    net1   X 0.3819 -> P 0.3679 (gap +0.0140); O alone 0.3679; shares O +168% M -0% W -68%; off-subspace mass 0.128 (isotropic 0.750)
+    net2   X 0.3794 -> P 0.3679 (gap +0.0115); O alone 0.3679; shares O +188% M -0% W -88%; off-subspace mass 0.116 (isotropic 0.750)
+    I      X 0.4871 -> P 0.3679 (gap +0.1192); O alone 0.3679; shares O +100% M -0% W -0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4751 -> P 0.3679 (gap +0.1072); O alone 0.3679; shares O +104% M +0% W -4%; off-subspace mass 0.748 (isotropic 0.750)
+    rand2  X 0.4788 -> P 0.3679 (gap +0.1109); O alone 0.3679; shares O +102% M +0% W -2%; off-subspace mass 0.750 (isotropic 0.750)
+    network closes +90% / +88% / +90% of the identity -> P gap
+  [d1:1, rank-1 worlds, all seven]
+    net0   X 0.3875 -> P 0.3595 (gap +0.0280); O alone 0.3595; shares O +139% M +0% W -39%; off-subspace mass 0.237 (isotropic 0.750)
+    net1   X 0.3877 -> P 0.3595 (gap +0.0282); O alone 0.3595; shares O +138% M +0% W -38%; off-subspace mass 0.238 (isotropic 0.750)
+    net2   X 0.3875 -> P 0.3595 (gap +0.0280); O alone 0.3595; shares O +138% M -0% W -38%; off-subspace mass 0.235 (isotropic 0.750)
+    I      X 0.4748 -> P 0.3595 (gap +0.1152); O alone 0.3595; shares O +100% M +0% W +0%; off-subspace mass 0.750 (isotropic 0.750)
+    rand4  X 0.4650 -> P 0.3595 (gap +0.1054); O alone 0.3595; shares O +104% M +0% W -4%; off-subspace mass 0.750 (isotropic 0.750)
+    rand2  X 0.4661 -> P 0.3595 (gap +0.1065); O alone 0.3595; shares O +102% M +0% W -2%; off-subspace mass 0.751 (isotropic 0.750)
+    network closes +76% / +76% / +76% of the identity -> P gap
+  [d1:1, rank-2 worlds, six changing]
+    net0   X 0.5164 -> P 0.4842 (gap +0.0322); O alone 0.4977; shares O +81% M +12% W +7%; off-subspace mass 0.185 (isotropic 0.500)
+    net1   X 0.5160 -> P 0.4842 (gap +0.0318); O alone 0.4981; shares O +79% M +12% W +8%; off-subspace mass 0.182 (isotropic 0.500)
+    net2   X 0.5155 -> P 0.4842 (gap +0.0314); O alone 0.4974; shares O +81% M +12% W +7%; off-subspace mass 0.182 (isotropic 0.500)
+    I      X 0.5517 -> P 0.4842 (gap +0.0676); O alone 0.4842; shares O +100% M +0% W +0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5503 -> P 0.4842 (gap +0.0661); O alone 0.4936; shares O +93% M +2% W +4%; off-subspace mass 0.500 (isotropic 0.500)
+    rand2  X 0.5524 -> P 0.4842 (gap +0.0683); O alone 0.5018; shares O +80% M +16% W +4%; off-subspace mass 0.501 (isotropic 0.500)
+    network closes +52% / +53% / +54% of the identity -> P gap
+  [d1:1, rank-2 worlds, stationary]
+    net0   X 0.5184 -> P 0.4962 (gap +0.0222); O alone 0.5082; shares O +69% M +14% W +16%; off-subspace mass 0.095 (isotropic 0.500)
+    net1   X 0.5192 -> P 0.4962 (gap +0.0230); O alone 0.5095; shares O +66% M +20% W +14%; off-subspace mass 0.095 (isotropic 0.500)
+    net2   X 0.5179 -> P 0.4962 (gap +0.0217); O alone 0.5089; shares O +66% M +17% W +17%; off-subspace mass 0.093 (isotropic 0.500)
+    I      X 0.5666 -> P 0.4962 (gap +0.0704); O alone 0.4962; shares O +100% M -0% W -0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5629 -> P 0.4962 (gap +0.0667); O alone 0.5054; shares O +95% M +4% W +1%; off-subspace mass 0.497 (isotropic 0.500)
+    rand2  X 0.5604 -> P 0.4962 (gap +0.0642); O alone 0.5086; shares O +87% M +11% W +2%; off-subspace mass 0.492 (isotropic 0.500)
+    network closes +68% / +67% / +69% of the identity -> P gap
+  [d1:1, rank-2 worlds, all seven]
+    net0   X 0.5166 -> P 0.4858 (gap +0.0308); O alone 0.4991; shares O +80% M +12% W +8%; off-subspace mass 0.173 (isotropic 0.500)
+    net1   X 0.5164 -> P 0.4858 (gap +0.0306); O alone 0.4996; shares O +78% M +13% W +9%; off-subspace mass 0.170 (isotropic 0.500)
+    net2   X 0.5158 -> P 0.4858 (gap +0.0300); O alone 0.4990; shares O +79% M +13% W +8%; off-subspace mass 0.170 (isotropic 0.500)
+    I      X 0.5538 -> P 0.4858 (gap +0.0680); O alone 0.4858; shares O +100% M +0% W -0%; off-subspace mass 0.500 (isotropic 0.500)
+    rand4  X 0.5520 -> P 0.4858 (gap +0.0662); O alone 0.4952; shares O +93% M +3% W +4%; off-subspace mass 0.500 (isotropic 0.500)
+    rand2  X 0.5535 -> P 0.4858 (gap +0.0677); O alone 0.5027; shares O +81% M +15% W +4%; off-subspace mass 0.500 (isotropic 0.500)
+    network closes +55% / +55% / +56% of the identity -> P gap
+  rank-1 six changing: O share network 117%/117%/117%, identity 100%, random 104% -> O share differs from the controls by > 10 points
+  rank-1 stationary: O share network 121%/120%/123%, identity 100%, random 104% -> O share differs from the controls by > 10 points
+  rank-2 six changing: O share network 79%/78%/79%, identity 100%, random 94% -> O share differs from the controls by > 10 points
+  rank-2 stationary: O share network 67%/64%/64%, identity 100%, random 93% -> O share differs from the controls by > 10 points

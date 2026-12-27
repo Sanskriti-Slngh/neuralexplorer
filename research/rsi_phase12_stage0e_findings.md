@@ -243,3 +243,7 @@ over all seven environments and Δ against the network with R\*:
    a better memory.
 4. Testing whether such a writer can be learned requires training (a Stage 1). That needs the user's approval. Nothing has been
    started. About 14.5 CPU-h of the 100 remain, and `p12-conf-s1` is still reserved and never generated.
+
+## Addendum 2026-12-27 (interpretation only; verdicts unchanged)
+
+The decomposition reading above ("dominant defect = off-subspace mass, O share about 90%") is superseded by the corrected analysis in research/rsi_phase12_lw_findings.md §6: O injects the true subspace, so O alone gives about 100% for the identity and 73–104% for random geometries. The network's O share differs from these controls (rank 1: 116–118% because W hurts; rank 2: 64–84% with missing directions M 19–30%), and the informative quantities are the share of the identity → P gap it closes (63% rank 1, 33% rank 2, R*) and its off-subspace mass (about a third of isotropic).
