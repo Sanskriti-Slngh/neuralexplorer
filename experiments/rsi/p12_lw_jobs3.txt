@@ -1,0 +1,33 @@
+# Phase 12 LW wave 3: split-a extras for the analysis dry run; estimation split b (all arms); section-6 decomposition (b, c0)
+../p12/lw/a/s0/dir-ns_2000.pt | p12_lw.py eval 0 a dir-ns@2000
+../p12/lw/a/s0/wqp_0.5.pt | p12_lw.py eval 0 a wqp:0.5
+../p12/lw/a/s1/dir-ns_2000.pt | p12_lw.py eval 1 a dir-ns@2000
+../p12/lw/a/s1/wqp_0.5.pt | p12_lw.py eval 1 a wqp:0.5
+../p12/lw/a/s2/dir-ns_2000.pt | p12_lw.py eval 2 a dir-ns@2000
+../p12/lw/a/s2/wqp_0.5.pt | p12_lw.py eval 2 a wqp:0.5
+../p12/lw/b/s0/net.pt | p12_lw.py eval 0 b net
+../p12/lw/b/s0/dir_0.pt | p12_lw.py eval 0 b dir@0
+../p12/lw/b/s0/dir_2000.pt | p12_lw.py eval 0 b dir@2000
+../p12/lw/b/s0/rw_0.pt | p12_lw.py eval 0 b rw@0
+../p12/lw/b/s0/rw_2000.pt | p12_lw.py eval 0 b rw@2000
+../p12/lw/b/s0/dir-ns_2000.pt | p12_lw.py eval 0 b dir-ns@2000
+../p12/lw/b/s0/wqp_0.5.pt | p12_lw.py eval 0 b wqp:0.5
+../p12/lw/b/s0/dirdiag_2000.pt | p12_lw.py eval 0 b dirdiag@2000
+../p12/lw/b/s1/net.pt | p12_lw.py eval 1 b net
+../p12/lw/b/s1/dir_0.pt | p12_lw.py eval 1 b dir@0
+../p12/lw/b/s1/dir_2000.pt | p12_lw.py eval 1 b dir@2000
+../p12/lw/b/s1/rw_0.pt | p12_lw.py eval 1 b rw@0
+../p12/lw/b/s1/rw_1000.pt | p12_lw.py eval 1 b rw@1000
+../p12/lw/b/s1/dir-ns_2000.pt | p12_lw.py eval 1 b dir-ns@2000
+../p12/lw/b/s1/wqp_0.5.pt | p12_lw.py eval 1 b wqp:0.5
+../p12/lw/b/s1/dirdiag_2000.pt | p12_lw.py eval 1 b dirdiag@2000
+../p12/lw/b/s2/net.pt | p12_lw.py eval 2 b net
+../p12/lw/b/s2/dir_0.pt | p12_lw.py eval 2 b dir@0
+../p12/lw/b/s2/dir_2000.pt | p12_lw.py eval 2 b dir@2000
+../p12/lw/b/s2/rw_0.pt | p12_lw.py eval 2 b rw@0
+../p12/lw/b/s2/rw_1500.pt | p12_lw.py eval 2 b rw@1500
+../p12/lw/b/s2/dir-ns_2000.pt | p12_lw.py eval 2 b dir-ns@2000
+../p12/lw/b/s2/wqp_0.5.pt | p12_lw.py eval 2 b wqp:0.5
+../p12/lw/b/s2/dirdiag_2000.pt | p12_lw.py eval 2 b dirdiag@2000
+../p12/lw/b/dec.pt | p12_lw.py dec b
+../p12/lw/c0/dec.pt | p12_lw.py dec c0
