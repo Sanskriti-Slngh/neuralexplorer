@@ -17,3 +17,4 @@
   - H12.5 not supported for the oracle, falsified (flat) for Nassar;
   - Stage 1 gate not passed.
 - 16:00 Findings written: research/rsi_phase12_stage0_findings.md, with the comparative recommendation (prioritise better geometry updates over learned retrieval). Stopped before any training or redesign.
+- 19:34 **Correction (user review).** The 15:00 entry's claim that every probe has k_eff >= 4 is wrong: the check printed only stationary and gradual. There are 695 (b) and 686 (c0) eligible k_eff = 0 probes in abrupt, recurring, svs, svs-rec and rec3, matching the user's reconstruction. The NaN in the registered row came from averaging without skipping missing values. The registered output is preserved; the corrected analysis is part of Stage 0-E. Stage 0-E (evaluation only, approved) is pre-registered in research/rsi_phase12_stage0e_plan.md.

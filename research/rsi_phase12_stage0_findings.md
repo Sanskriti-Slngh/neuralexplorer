@@ -7,6 +7,10 @@ split-b / c0 output was read). Full output: `results/rsi/p12/s0/report.txt`, `de
 Nothing was trained. No architecture was changed beyond the approved evaluation-only geometry memory in the controller. Phase 11
 and headroom-study verdicts are unchanged. **No RSI claim is made.**
 
+## Addendum 2026-12-26 (user review): the change-instant claim was wrong
+
+§3 says the change-instant comparison (k_eff = 0) is not estimable because every probe has k_eff ≥ 4. **That is wrong.** The check behind it printed only stationary and gradual, where the world id never changes. An independent reconstruction by the user, confirmed here, finds **695 eligible probes on b and 686 on c0**, in abrupt, recurring, svs, svs-rec and rec3. The registered row printed NaN because the report averaged over all six changing environments and over streams without skipping missing values; gradual and many streams have no eligible probe. The registered output is preserved as printed. The corrected per-environment analysis is in Stage 0-E (research/rsi_phase12_stage0e_plan.md §2). No other Stage 0 result depends on this row.
+
 ## 0. Bottom line
 
 1. **Where the remaining ~0.10 error gap comes from (0-B, run first).** The gap is measured on the six changing environments,
