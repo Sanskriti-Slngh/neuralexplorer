@@ -35,7 +35,7 @@ from p3_model import ID0, LINK, MARK, USE, X, Y, Backbone, nfeat
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P4 = os.environ.get("RSI_OUT") or os.path.normpath(os.path.join(HERE, "../../results/rsi/p4"))
-FEAT, HID, R, SCR = 32, 28, 2, 12
+FEAT, HID, R, SCR = D + 28, 28, 2, 12   # Phase 13: FEAT = D + 28 (32 at D = 4, unchanged)
 
 
 def load_backbone(bb, seed):

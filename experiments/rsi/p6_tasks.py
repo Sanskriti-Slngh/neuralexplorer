@@ -41,9 +41,14 @@ def seed6(*names):
 
 
 # ------------------------------------------------------------------------------------------------ worlds
+RANKS = None   # Phase 13: optional tuple of ranks drawn uniformly when r is None (None = the original r in {1, 2} draw, unchanged)
+
+
 def draw_world(N, g, r=None):
-    """U [N, D, RMAX] (orthonormal columns; zero second column when r = 1), r [N]."""
-    if r is None:
+    """U [N, D, RMAX] (orthonormal columns; zero columns beyond r), r [N]."""
+    if r is None and RANKS is not None:
+        r = torch.tensor(RANKS)[torch.randint(len(RANKS), (N,), generator=g)]
+    elif r is None:
         r = 1 + (torch.rand(N, generator=g) < 0.5).long()
     elif isinstance(r, int):
         r = torch.full((N,), r, dtype=torch.long)
@@ -111,6 +116,11 @@ def raw_values(kind, S, a, which, xt, Pm):
 SCALE6 = {}
 
 
+def scales(kind):
+    """Phase 13: per-rank scales for ranks 1..RMAX (RMAX read at call time); identical to the former [scale6(kind, 1), scale6(kind, 2)] at RMAX = 2."""
+    return torch.tensor([scale6(kind, j) for j in range(1, RMAX + 1)])
+
+
 def scale6(kind, r):
     """Weight scale so that E[y^2] = 4 under the world projection with subspace dimension r (Monte Carlo, fixed seed; cached)."""
     key = (kind, int(r))
@@ -134,7 +144,7 @@ def values(kind, S, a, which, x, U, r):
     """Noiseless y of raw inputs x [N, T, n, D] in worlds (U, r) [N]."""
     Pm = proj(U)
     v = raw_values(kind, S, a, which, project(x, Pm), Pm)
-    sc = torch.tensor([scale6(kind, 1), scale6(kind, 2)])[r - 1]
+    sc = scales(kind)[r - 1]
     return v * sc.view(-1, *[1] * (v.dim() - 1))
 
 
@@ -179,7 +189,7 @@ def batch_world(B, g, n_ex, kinds=TRAIN):
     xq = torch.randn(B, n_ex + 1, 2, D, generator=g)
     U, r = draw_world(B, g)
     Pm = proj(U)
-    sc_of = lambda kind: torch.tensor([scale6(kind, 1), scale6(kind, 2)])[r - 1]
+    sc_of = lambda kind: scales(kind)[r - 1]
     xt, xqt = project(x, Pm), project(xq, Pm)
     y = torch.zeros(B, n_ex)
     yq = torch.zeros(B, n_ex + 1, 2)

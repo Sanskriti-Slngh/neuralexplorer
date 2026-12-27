@@ -10,6 +10,7 @@ import torch
 
 import p4_tasks as T
 from p2_tasks import D, IDS, NOISE, tokens
+import p6_tasks as W6
 from p6_tasks import TRAIN, draw_world, proj, project, scale6, draw_family, n_weights, n_comp, raw_values
 
 CUT, TAIL_W = 60, 2.0
@@ -49,7 +50,7 @@ def batch_world7(B, g, n_ex, kinds=TRAIN):
     xq = torch.randn(B, n_ex + 1, 2, D, generator=g)
     U, r = draw_world(B, g)
     Pm = proj(U)
-    sc_of = lambda kind: torch.tensor([scale6(kind, 1), scale6(kind, 2)])[r - 1]
+    sc_of = lambda kind: W6.scales(kind)[r - 1]
     xt, xqt = project(x, Pm), project(xq, Pm)
     y = torch.zeros(B, n_ex)
     yq = torch.zeros(B, n_ex + 1, 2)

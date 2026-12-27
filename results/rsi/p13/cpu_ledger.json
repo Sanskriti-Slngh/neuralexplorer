@@ -1,6 +1,6 @@
 {
  "cap_s": 7200,
- "used_s": 8.423148,
+ "used_s": 128.53275200000002,
  "runs": [
   {
    "t": "2026-12-27 14:16",
@@ -15,6 +15,76 @@
    "cpu_s": 7.1,
    "rc": 0,
    "limit_s": 7198
+  },
+  {
+   "t": "2026-12-27 14:18",
+   "label": "profile_D4",
+   "cpu_s": 17.9,
+   "rc": 0,
+   "limit_s": 7191
+  },
+  {
+   "t": "2026-12-27 14:18",
+   "label": "profile_D16",
+   "cpu_s": 4.9,
+   "rc": 0,
+   "limit_s": 7173
+  },
+  {
+   "t": "2026-12-27 14:19",
+   "label": "profile_D16b",
+   "cpu_s": 30.6,
+   "rc": 0,
+   "limit_s": 7168
+  },
+  {
+   "t": "2026-12-27 14:20",
+   "label": "profile_D32",
+   "cpu_s": 46.6,
+   "rc": 0,
+   "limit_s": 7138
+  },
+  {
+   "t": "2026-12-27 14:21",
+   "label": "rank_default_check",
+   "cpu_s": 3.3,
+   "rc": 0,
+   "limit_s": 7091
+  },
+  {
+   "t": "2026-12-27 14:21",
+   "label": "rank4_smoke_D16",
+   "cpu_s": 3.3,
+   "rc": 1,
+   "limit_s": 7088
+  },
+  {
+   "t": "2026-12-27 14:22",
+   "label": "rank_default_check2",
+   "cpu_s": 3.4,
+   "rc": 0,
+   "limit_s": 7084
+  },
+  {
+   "t": "2026-12-27 14:22",
+   "label": "rank4_smoke_D16b",
+   "cpu_s": 3.4,
+   "rc": 1,
+   "limit_s": 7081
+  },
+  {
+   "t": "2026-12-27 14:22",
+   "label": "rank_default_check3",
+   "cpu_s": 3.4,
+   "rc": 0,
+   "limit_s": 7078
+  },
+  {
+   "t": "2026-12-27 14:22",
+   "label": "rank4_smoke_D16c",
+   "cpu_s": 3.3,
+   "rc": 0,
+   "limit_s": 7074
   }
  ]
 }

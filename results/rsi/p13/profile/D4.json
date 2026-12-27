@@ -1,0 +1,18 @@
+{
+ "D": 4,
+ "ERR_NORM": 4.0,
+ "net_train_step_s": 1.6364943333333333,
+ "net_params": 28165,
+ "net_loss_init": 0.5474011898040771,
+ "writer_train_step_s": 1.892684,
+ "writer_params": 8519,
+ "writer_loss_init": 0.4824243187904358,
+ "eval_streams_s": 0.06494900000000037,
+ "eval_traj_s": 1.2686090000000014,
+ "eval_gp_s": 0.044024000000000285,
+ "eval_own_s": 0.721972000000001,
+ "eval_streams_per_stratum": 40,
+ "conv_revid_traj_s": 0.04008999999999929,
+ "max_rss_mb": 1454.15625,
+ "profile_cpu_s": 17.193405000000002
+}

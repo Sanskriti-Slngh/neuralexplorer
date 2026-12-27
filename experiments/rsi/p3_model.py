@@ -31,7 +31,7 @@ from p2_tasks import D, IDS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P3 = os.environ.get("RSI_OUT") or os.path.normpath(os.path.join(HERE, "../../results/rsi/p3"))
-FEAT, SCRATCH, CAP = 32, 12, 200.0  # SCRATCH 8 in Phase 3 (tasks of at most 6 examples); 12 for Phase 4
+FEAT, SCRATCH, CAP = D + 28, 12, 200.0  # Phase 13: D + 28 keeps the 28 hidden tanh features at every D (32 at D = 4, unchanged);  # SCRATCH 8 in Phase 3 (tasks of at most 6 examples); 12 for Phase 4
 X, Y, ID0, MARK, USE, LINK = slice(0, D), D, D + 2, D + 2 + IDS, D + 3 + IDS, D + 4 + IDS
 
 

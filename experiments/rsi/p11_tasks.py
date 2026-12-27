@@ -13,6 +13,7 @@ import torch
 
 import p4_tasks as T
 from p2_tasks import D, IDS, NOISE, tokens
+import p6_tasks as W6
 from p6_tasks import RMAX, TRAIN, draw_world, proj, scale6, draw_family, n_weights, n_comp, raw_values
 from p7_tasks import CUT, TAIL_W
 
@@ -35,11 +36,11 @@ def world_schedule(B, Tn, g, U0, r, typ=None):
     ch[:, :4] = False
     seg = ch.long().cumsum(1)                                                               # [B, Tn]
     Un, _ = draw_world(B * (Tn + 1), g, r.repeat_interleave(Tn + 1))
-    Un = Un.view(B, Tn + 1, D, RMAX).clone()
+    Un = Un.view(B, Tn + 1, D, W6.RMAX).clone()
     Un[:, 0] = U0
-    Ua = Un.gather(1, seg[..., None, None].expand(B, Tn, D, RMAX))
-    Ur = torch.where((seg % 2 == 0)[..., None, None], U0[:, None].expand(B, Tn, D, RMAX), Un[:, 1:2].expand(B, Tn, D, RMAX))
-    Us = U0[:, None].expand(B, Tn, D, RMAX)
+    Ua = Un.gather(1, seg[..., None, None].expand(B, Tn, D, W6.RMAX))
+    Ur = torch.where((seg % 2 == 0)[..., None, None], U0[:, None].expand(B, Tn, D, W6.RMAX), Un[:, 1:2].expand(B, Tn, D, W6.RMAX))
+    Us = U0[:, None].expand(B, Tn, D, W6.RMAX)
     ty = typ.view(B, 1, 1, 1)
     Ut = torch.where(ty == 1, Ug, torch.where(ty == 2, Ua, torch.where(ty == 3, Ur, Us)))
     change = ch & (typ >= 2)[:, None]
@@ -79,11 +80,11 @@ def batch_drift(B, g, n_ex, kinds=TRAIN, typ=None):
     xq = torch.randn(B, n_ex + 1, 2, D, generator=g)
     U, r = draw_world(B, g)
     Ut, typ_, change = world_schedule(B, Tn, g, U, r, typ)
-    Pt = proj(Ut.reshape(B * Tn, D, RMAX)).view(B, Tn, D, D)
+    Pt = proj(Ut.reshape(B * Tn, D, W6.RMAX)).view(B, Tn, D, D)
     P_ex = Pt.gather(1, te[..., None, None].expand(B, n_ex, D, D))                           # [B, n_ex, D, D]
     nq = (n_ex + 1) * 2
     P_q = Pt.gather(1, which_t.reshape(B, nq)[..., None, None].expand(B, nq, D, D))         # [B, nq, D, D]
-    sc_of = lambda kind: torch.tensor([scale6(kind, 1), scale6(kind, 2)])[r - 1]
+    sc_of = lambda kind: W6.scales(kind)[r - 1]
     xt = (x[..., None, :] @ P_ex)[..., 0, :]
     xqt = (xq.reshape(B, nq, D)[..., None, :] @ P_q)[..., 0, :].reshape(B, n_ex + 1, 2, D)
     y = torch.zeros(B, n_ex)

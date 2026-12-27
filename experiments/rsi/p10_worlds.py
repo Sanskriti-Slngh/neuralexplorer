@@ -93,7 +93,7 @@ def values10(kind, S, a, which, x, U, r):
 
 
 @contextlib.contextmanager
-def setting(noise=None, pmax=None, short=None, rmax=None, units=None, train_kinds=None):
+def setting(noise=None, pmax=None, short=None, rmax=None, units=None, train_kinds=None, ranks=None):
     """Patch the generators for one axis level; restore everything on exit. Scale caches are cleared on entry and exit."""
     W.draw_family, W.features, W.n_weights, W.values = draw_family10, features10, n_weights10, values10
     W.OWN = ("quad", "bump", "abs") + NEW
@@ -107,6 +107,9 @@ def setting(noise=None, pmax=None, short=None, rmax=None, units=None, train_kind
         W.RMAX = rmax
     if units is not None:
         UNITS[0] = units
+    if ranks is not None:                                                  # Phase 13: e.g. ranks=(1, 2, 4) with rmax=4
+        assert max(ranks) <= W.RMAX, (ranks, W.RMAX)
+        W.RANKS = tuple(ranks)
     if train_kinds is not None:
         assert not set(train_kinds) & set(CONF)
         W.TRAIN = tuple(train_kinds)
@@ -117,6 +120,7 @@ def setting(noise=None, pmax=None, short=None, rmax=None, units=None, train_kind
         W.draw_family, W.features, W.n_weights, W.values, W.OWN = (ORIG[k] for k in ("draw_family", "features", "n_weights", "values", "OWN"))
         W.NOISE, RF.NOISE, W.PMAX, T.SHORT, W.RMAX, W.TRAIN = (ORIG[k] for k in ("NOISE", "RF_NOISE", "PMAX", "SHORT", "RMAX", "TRAIN"))
         UNITS[0] = 3
+        W.RANKS = None
         W.SCALE6.clear()
 
 
