@@ -257,3 +257,50 @@ dir-ns, then §6 on c0. The essential comparisons (net, dir@0, dir@sel, rw@sel o
 6. Report and stop.
 
 Definitions do not change after any result is seen. Bug fixes are allowed and documented.
+
+## Addendum 2026-12-26 (review, before any split-b or confirmation result)
+
+The six trainings continue unchanged. **The registered primary, its secondaries and the registered k_eff analysis are unchanged.**
+Everything below is either a safeguard or an additional analysis, reported separately from the registered verdict. There is no
+additional training and no architecture change.
+
+1. **Checkpoint hashes.** Before every confirmation (c1) evaluation of a writer arm, the checkpoint must be a frozen selection (step
+   0 or the selected step). Its SHA-256 must equal the one in `frozen.json`. A mismatch raises `HashMismatch` and nothing is
+   evaluated (`p12_lw.verify_ckpt`; tested on accept, non-frozen step and modified file).
+2. **Step-0 selections.** If split a selects step 0, `dir@sel` and `dir@0` (or `rw@sel` and `rw@0`) are one arm. Arms are
+   deduplicated, the job is run once, and the report notes it. S2 is then zero by construction.
+3. **Recovery since the latest change** (additional; the registered k_eff bins are kept). This covers probes after at least one
+   change in abrupt, recurring, svs, svs-rec and rec3. They are binned by tasks since the latest change (0, 1–2, 3–7, ≥ 8) and
+   reported separately for **new** worlds (never visited before the current segment) and **returning** worlds. The comparisons are
+   dir@sel − net and rw@sel − net, for e(1–10) and e(1–3).
+4. **Bootstrap weighting for masked comparisons.** With a mask, streams and schedules carry different numbers of scored probes. The
+   estimand is now explicitly the probe-weighted mean within each (environment, class) stratum, averaged equally over strata. Every
+   bootstrap resample computes the same ratio, so the point estimate and the bootstrap target the same quantity.
+   - Without a mask (the primary and S1–S4), every stream has 18 probes and every schedule has 4 streams. The new estimator then
+     equals the registered one exactly: same point, same resamples (tested).
+   - The masked analyses (k_eff bins, stationary early/late, rank, §5, recovery) use the ratio form.
+5. **The writer and the control differ in size and information.**
+
+   | | `dir` | `rw` |
+   |---|---|---|
+   | Parameters | **8,519** | **4,929** |
+   | Sees | all 5 examples jointly: the 7 vectors per example (x_i, g_i, M̂x_i, M̂g_i, b, M̂b, mean g) and all their Gram entries, plus yc_i and sd(y) | only the eigenbasis of the network's write. Five summaries per eigen-direction: λ_k, u_kᵀM̂u_k, mean (u_kᵀx_i)², (mean yc_i u_kᵀx_i)², mean (u_kᵀĝ_i)², and their mean over directions |
+   | Can | change directions | rescale existing directions only |
+
+   So S1 (dir − rw) compares two writers that differ in capacity and input information as well as in whether they can change
+   directions. It is not a clean test of direction changes alone. Item 6 adds that test.
+6. **Directional ablation** (additional, evaluation only, split b).
+   - The trained `dir` writer at its selected step runs at every task as usual. Its write is then expressed in the eigenbasis of the
+     original network write, its off-diagonal components are removed, and it is renormalised. The trajectory is rerun with this
+     write (arm `dirdiag@sel`, `p12_lw.DiagAblate`; tested).
+   - **dir − dirdiag** is the benefit of direction changes within the same trained architecture. **dirdiag − net** is what the
+     same writer achieves by reweighting only.
+7. **Early examples.** The error after examples 1–3, e(1–3), is reported alongside the registered e(1–10) average. This covers the
+   primary contrast, S1–S3, every environment and the recovery bins.
+8. **What "unseen" means.**
+   - Training tasks come in families of 4 related tasks. **54 of the 71 training transitions** (task t written, task t+1 scored)
+     stay within a family; 17 cross to a new family. The training objective therefore mostly rewards geometry that helps the next
+     related task.
+   - Checkpoint selection uses the held-out function classes (quad, bump, abs, sine-two) on the development worlds of split a. These
+     classes are therefore **held out from gradient training**, not unseen by the whole procedure. Selection saw them on split a,
+     through one scalar per checkpoint. The confirmation worlds (c1) are unseen, and so are the b worlds before estimation.

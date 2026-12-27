@@ -26,7 +26,9 @@ Usage:
   .venv/bin/python p12_lw.py train SEED KIND STEPS                      -> results/rsi/p12/lw/train/{KIND}_{SEED}/
   .venv/bin/python p12_lw.py eval SEED SPLIT ARM[,ARM...]               -> results/rsi/p12/lw/{SPLIT}/s{SEED}/{ARM}.pt
   .venv/bin/python p12_lw.py dec SPLIT                                  item-6 corrected decomposition -> {SPLIT}/dec.pt
-ARMs: net | dir@STEP | rw@STEP | dir-ns@STEP (writer, the network's recorded eta schedule) | wqp:0.5 (Stage 0-E rule)
+ARMs: net | dir@STEP | rw@STEP | dir-ns@STEP (writer, the network's recorded eta schedule) | wqp:0.5 (Stage 0-E rule) |
+      dirdiag@STEP (review item 6, evaluation-only, split b: trained dir writer with off-diagonal components in the original write's
+      eigenbasis removed). Confirmation (c1) writer evaluations verify the checkpoint SHA-256 against frozen.json first.
 """
 import hashlib
 import json
@@ -122,6 +124,21 @@ class RwWriter(nn.Module):
 
 
 WRITERS = {"dir": DirWriter, "rw": RwWriter}
+
+
+class DiagAblate(nn.Module):
+    """Evaluation-only directional ablation (review item 6): the trained writer's write with its off-diagonal components in the
+    eigenbasis of the original network write removed, then renormalised. Same trained architecture, no direction changes."""
+
+    def __init__(self, writer):
+        super().__init__()
+        self.inner = writer
+
+    def forward(self, x, y, g, Mcur, Gnet):
+        Gw = self.inner(x, y, g, Mcur, Gnet)
+        _, U = torch.linalg.eigh(0.5 * (Gnet + Gnet.mT))
+        dg = torch.diagonal(U.mT @ Gw @ U, dim1=-2, dim2=-1).clamp(min=0)
+        return G.unitF(U @ torch.diag_embed(dg) @ U.mT)
 
 
 def init_params(mod, gen, init_scale):
@@ -341,10 +358,27 @@ def train(seed, kind, steps):
 
 
 # ------------------------------------------------------------------------------------------------ evaluation
-def load_writer(seed, kind, step):
+def load_writer(seed, kind, step, verify=False):
+    path = f"{tdir(seed, kind)}/step_{step:06d}.pt"
+    if verify:
+        verify_ckpt(seed, kind, step, path)
     wr = WRITERS[kind](seed)
-    wr.load_state_dict(torch.load(f"{tdir(seed, kind)}/step_{step:06d}.pt", weights_only=True))
+    wr.load_state_dict(torch.load(path, weights_only=True))
     return wr.eval()
+
+
+class HashMismatch(RuntimeError):
+    pass
+
+
+def verify_ckpt(seed, kind, step, path):
+    """Review item 1: before every confirmation evaluation, the checkpoint must be one frozen in frozen.json with the same SHA-256."""
+    fz = json.load(open(f"{RL}/frozen.json"))
+    key = path.split("/lw/")[1]
+    if step not in (0, fz["selected"][str(seed)][kind]):
+        raise HashMismatch(f"{key}: step {step} is not a frozen selection")
+    if key not in fz["sha256"] or fz["sha256"][key] != sha(path):
+        raise HashMismatch(f"{key}: SHA-256 does not match frozen.json")
 
 
 def eval_streams(cls, split, env):
@@ -379,11 +413,16 @@ def run_eval(seed, split, arms):
                     m = E.load_net(seed)
                     Ms, _, _ = S.traj0(m, s, f"wr:{base}", info=S.Poison())
                 else:
-                    kind = base.split("-")[0]
+                    kind = "dir" if base in ("dir-ns", "dirdiag") else base
+                    if base == "dirdiag":
+                        assert split in ("a", "b"), "the directional ablation is an evaluation-only analysis on split b"
                     ns = None
                     if base == "dir-ns":
                         ns = ns_all[f"eta/{env}/{cls}"] if ns_all is not None else net_etas(seed, s)
-                    m = load_lw(seed, load_writer(seed, kind, int(step)), ns)
+                    wr = load_writer(seed, kind, int(step), verify=(split == "c1"))
+                    if base == "dirdiag":
+                        wr = DiagAblate(wr)
+                    m = load_lw(seed, wr, ns)
                     Ms, _ = traj(m, s, "w")
                 eps = m.log_eps.exp().item()
                 res[f"M/{env}/{cls}"] = Ms
@@ -391,6 +430,9 @@ def run_eval(seed, split, arms):
                     res[f"{nm}/{env}/{cls}"] = S.probe_e(s, Ms, E.readout_fn(nm, eps))
                 res[f"keff/{env}/{cls}"], res[f"r/{env}/{cls}"] = S.k_eff(s), s["r"]
                 res[f"sched/{env}/{cls}"], res[f"pchange/{env}/{cls}"] = s["sched"], s["change"][:, PROBES]
+                pi = torch.tensor(PROBES)                                     # review item 3: recovery since the latest change
+                res[f"since/{env}/{cls}"], res[f"ret/{env}/{cls}"] = s["k"][:, pi], s["seen"][:, pi]
+                res[f"afterchg/{env}/{cls}"] = s["change"].long().cumsum(1)[:, pi] > 0
         res["meta"]["cpu_s"] = time.process_time() - t0
         E.save(res, out)
         print(time.strftime("%H:%M"), "eval", split, seed, arm, f"{res['meta']['cpu_s']:.0f} cpu-s", flush=True)

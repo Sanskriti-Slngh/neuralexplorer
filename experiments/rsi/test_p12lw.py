@@ -161,5 +161,77 @@ wr = L.WRITERS["dir"](0, init_scale=1.0)
 W1 = wr(x, y, g, Mc, Gn)
 check("dir: write can change directions", (W1 @ Gn - Gn @ W1).abs().max() > 1e-2)
 
+# 7. review additions: directional ablation, checkpoint hash verification, recovery fields
+wr = L.WRITERS["dir"](0, init_scale=1.0)
+ab = L.DiagAblate(wr)
+W1 = ab(x, y, g, Mc, Gn)
+check("ablation: write commutes with the original write", (W1 @ Gn - Gn @ W1).abs().max() < 1e-5, f"{(W1 @ Gn - Gn @ W1).abs().max():.1e}")
+_, U = torch.linalg.eigh(Gn)
+Wf = wr(x, y, g, Mc, Gn)
+dg = torch.diagonal(U.mT @ Wf @ U, dim1=-2, dim2=-1)
+check("ablation: keeps the diagonal in the original eigenbasis (renormalised)",
+      (torch.diagonal(U.mT @ W1 @ U, dim1=-2, dim2=-1) - G.unitF(torch.diag_embed(dg)).diagonal(dim1=-2, dim2=-1)).abs().max() < 1e-5)
+ab0 = L.DiagAblate(L.WRITERS["dir"](0, init_scale=0.0))
+check("ablation of a zero-residual writer == network write", (ab0(x, y, g, Mc, Gn) - Gn).abs().max() < 1e-5)
+import json, tempfile
+old = L.RL
+with tempfile.TemporaryDirectory() as tmp:
+    L.RL = tmp + "/lw"
+    os.makedirs(L.tdir(0, "dir"))
+    torch.save(L.WRITERS["dir"](0).state_dict(), f"{L.tdir(0, 'dir')}/step_000250.pt")
+    torch.save(L.WRITERS["dir"](0).state_dict(), f"{L.tdir(0, 'dir')}/step_000500.pt")
+    pth = f"{L.tdir(0, 'dir')}/step_000250.pt"
+    json.dump({"selected": {"0": {"dir": 250, "rw": 0}}, "sha256": {"train/dir_0/step_000250.pt": L.sha(pth)}}, open(f"{L.RL}/frozen.json", "w"))
+    try:
+        L.load_writer(0, "dir", 250, verify=True)
+        check("hash verification accepts the frozen checkpoint", True)
+    except L.HashMismatch as e:
+        check("hash verification accepts the frozen checkpoint", False, str(e))
+    try:
+        L.load_writer(0, "dir", 500, verify=True)
+        check("hash verification rejects a non-frozen step", False)
+    except L.HashMismatch:
+        check("hash verification rejects a non-frozen step", True)
+    sd_ = torch.load(pth, weights_only=True)
+    sd_["mlp.0.bias"] += 1e-3
+    torch.save(sd_, pth)
+    try:
+        L.load_writer(0, "dir", 250, verify=True)
+        check("hash verification rejects a modified checkpoint", False)
+    except L.HashMismatch:
+        check("hash verification rejects a modified checkpoint", True)
+L.RL = old
+check("real confirmation lock untouched", not os.path.exists(f"{L.RL}/frozen.json"))
+sa = H.streams("quad", "a", "abrupt")
+ch = sa["change"]
+ok = True
+for i in range(0, 40, 7):
+    for p in S.PROBES:
+        last = max([t for t in range(p + 1) if ch[i, t]] or [0])
+        ok &= int(sa["k"][i, p]) == p - last
+check("since (k at the probe) == tasks since the latest change", bool(ok))
+
+# 8. ratio bootstrap (review item 4): unmasked == registered estimator; masked point == probe-weighted mean; dedup of arms
+import p12_lw_analyse as AN
+import p12_s0_report as SR
+gg = torch.Generator().manual_seed(1)
+sch = {(e, c): torch.arange(10).repeat_interleave(4) for e in ("x", "y") for c in ("p", "q")}
+va = {k: torch.randn(40, 18, generator=gg) for k in sch}
+vb = {k: torch.randn(40, 18, generator=gg) for k in sch}
+SC = lambda v, m: ({k: (v[k] * m[k]).sum(1) for k in v}, {k: m[k].sum(1).float() for k in v})
+full = {k: torch.ones(40, 18, dtype=torch.bool) for k in sch}
+(sa, ca), (sb, cb) = SC(va, full), SC(vb, full)
+r = AN.boot_ratio([(1, sa, ca), (-1, sb, cb)], sch)
+pts, bs = SR.boot([{k: (va[k] - vb[k]).mean(1) for k in sch}], sch)
+check("ratio bootstrap without a mask == registered estimator (point and CI)",
+      abs(r[0] - pts[0]) < 1e-6 and abs(r[1] - SR.ci(bs[0])[0]) < 1e-6 and abs(r[2] - SR.ci(bs[0])[1]) < 1e-6)
+msk = {k: torch.rand(40, 18, generator=gg) < 0.2 for k in sch}
+(sa, ca), (sb, cb) = SC(va, msk), SC(vb, msk)
+r = AN.boot_ratio([(1, sa, ca), (-1, sb, cb)], sch)
+pw = torch.stack([(va[k] - vb[k])[msk[k]].mean() for k in sch]).mean().item()
+check("ratio bootstrap with a mask: point == probe-weighted mean", abs(r[0] - pw) < 1e-6)
+arms = AN.arms_for({"0": {"dir": 0, "rw": 0}}, 0, "b")
+check("step-0 selection gives no duplicate arms", len(arms) == len(set(arms)) and arms.count("dir@0") == 1, arms)
+
 print("\nALL PASS" if not FAIL else f"\nFAILED: {FAIL}")
 sys.exit(1 if FAIL else 0)

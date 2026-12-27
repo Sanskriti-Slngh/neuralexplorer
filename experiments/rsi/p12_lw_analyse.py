@@ -63,9 +63,14 @@ def score(d, ro=RSTAR, envs=ENVS):
     return torch.stack([d[f"{ro}/{e}/{c}"][..., 0].mean() for e in envs for c in CLS]).mean().item()
 
 
-def arms_for(sel, sd):
+def arms_for(sel, sd, split=None):
+    """Arms per seed, deduplicated (review item 2: a step-0 selection must not duplicate dir@0 / rw@0). Split b also gets the
+    evaluation-only directional ablation (review item 6)."""
     o = sel[str(sd)]
-    return ["net", "dir@0", f"dir@{o['dir']}", "rw@0", f"rw@{o['rw']}", f"dir-ns@{o['dir']}", "wqp:0.5"]
+    arms = ["net", "dir@0", f"dir@{o['dir']}", "rw@0", f"rw@{o['rw']}", f"dir-ns@{o['dir']}", "wqp:0.5"]
+    if split == "b":
+        arms.append(f"dirdiag@{o['dir']}")
+    return list(dict.fromkeys(arms))
 
 
 def select():
@@ -85,7 +90,7 @@ def select():
     for sd in SEEDS:
         lines += [job("a", sd, a) for a in arms_for(sel, sd) if not os.path.exists(L.fname_eval("a", sd, a))]
     for sd in SEEDS:
-        lines += [job("b", sd, a) for a in arms_for(sel, sd)]
+        lines += [job("b", sd, a) for a in arms_for(sel, sd, "b")]
     lines += ["../p12/lw/b/dec.pt | p12_lw.py dec b", "../p12/lw/c0/dec.pt | p12_lw.py dec c0"]
     open(os.path.join(os.path.dirname(__file__), "p12_lw_jobs3.txt"), "w").write("\n".join(lines) + "\n")
     say(len(lines) - 1, "jobs -> p12_lw_jobs3.txt")
@@ -119,7 +124,7 @@ def verify(splits=("a", "b", "c1")):
                 miss.append(f"train {k} {sd}")
         exp = {"a": ["net"] + [f"{k}@{st}" for k in KINDS for st in STEPS]}
         if sel:
-            exp["b"] = exp["c1"] = arms_for(sel, sd)
+            exp["b"], exp["c1"] = arms_for(sel, sd, "b"), arms_for(sel, sd)
             exp["a"] = sorted(set(exp["a"]) | set(arms_for(sel, sd)))
         for sp in splits:
             for a in exp.get(sp, []):
@@ -135,33 +140,38 @@ def verify(splits=("a", "b", "c1")):
 
 
 # ------------------------------------------------------------------------------------------------ statistics
-def strata(d, ro, envs, mask=None):
-    """{(env, cls): per-stream mean e(1-10) over the masked probes (NaN where none)}, schedules."""
-    out, sch = {}, {}
+# Review item 4: with masks, streams and schedules carry different numbers of scored probes. The estimand is the probe-weighted mean
+# within each (environment, class) stratum (sum of scored probe values / number of scored probes), averaged with equal weight over
+# strata; every bootstrap resample (schedules resampled within strata) computes the same ratio, so the point estimate and the bootstrap
+# target the same quantity. Without a mask every stream has 18 probes and every schedule 4 streams, so this equals the registered
+# stream-mean / schedule-mean estimator exactly (same point, same resamples): the primary is unchanged.
+def strata(d, ro, envs, mask=None, idx=0):
+    """-> per-stream sums and counts of the masked probes' errors ({(env, cls): [N]}), schedules. idx 0 = e(1-10), 1 = e(1-3)."""
+    sums, cnts, sch = {}, {}, {}
     for e in envs:
         for c in CLS:
-            v = d[f"{ro}/{e}/{c}"][..., 0]
+            v = d[f"{ro}/{e}/{c}"][..., idx]
             m = torch.ones_like(v, dtype=torch.bool) if mask is None else mask(d, e, c)
-            out[(e, c)] = torch.where(m.any(1), (v * m).sum(1) / m.sum(1).clamp(min=1), torch.full((len(v),), float("nan")))
+            sums[(e, c)], cnts[(e, c)] = (v * m).sum(1), m.sum(1).float()
             sch[(e, c)] = d[f"sched/{e}/{c}"]
-    return out, sch
+    return sums, cnts, sch
 
 
-def diff(a, b):
-    return {k: a[k] - b[k] for k in a}
-
-
-def boot_diffs(pairs, alpha=0.05):
-    """pairs: list of (dA, dB) strata dicts with a shared schedule dict -> [(point, lo, hi)]."""
-    ds = [diff(a, b) for a, b, _ in pairs]
-    clean = []
-    for d in ds:
-        clean.append({k: v for k, v in d.items() if not torch.isnan(v).all()})
-    keys = set.intersection(*[set(c) for c in clean])
-    ds = [{k: c[k] for k in sorted(keys)} for c in clean]
-    sch = {k: pairs[0][2][k] for k in sorted(keys)}
-    pts, bs = SR.boot(ds, sch)
-    return [(p, *SR.ci(b, alpha)) for p, b in zip(pts, bs)]
+def boot_ratio(terms, sch, alpha=0.05, B=2000, seed=0):
+    """terms: [(sign, sums, cnts)] -> (point, lo, hi) of mean over strata of sum_i sign_i * (sum_i / count_i)."""
+    keys = [k for k in sch if all(t[2][k].sum() > 0 for t in terms)]
+    g = torch.Generator().manual_seed(seed)
+    pts, bs = [], torch.zeros(len(keys), B)
+    for ki, k in enumerate(keys):
+        sc = sch[k]
+        ids = sc.unique()
+        Ss = [torch.stack([t[1][k][sc == u].sum() for u in ids]) for t in terms]
+        Cs = [torch.stack([t[2][k][sc == u].sum() for u in ids]) for t in terms]
+        pts.append(sum(t[0] * (S_.sum() / C_.sum()) for t, S_, C_ in zip(terms, Ss, Cs)).item())
+        pick = torch.randint(len(ids), (B, len(ids)), generator=g)
+        bs[ki] = sum(t[0] * (S_[pick].sum(1) / C_[pick].sum(1)) for t, S_, C_ in zip(terms, Ss, Cs))
+    bt = torch.nanmean(bs, 0)
+    return (sum(pts) / len(pts), *SR.ci(bt, alpha))
 
 
 def f3(t):
@@ -170,6 +180,12 @@ def f3(t):
 
 def kmask(lo, hi):
     return lambda d, e, c: (d[f"keff/{e}/{c}"] >= lo) & (d[f"keff/{e}/{c}"] <= hi)
+
+
+def smask(lo, hi, returning):
+    """Review item 3: probes after at least one change, in a new (returning=False) or returning world, lo <= tasks since change <= hi."""
+    return lambda d, e, c: (d[f"afterchg/{e}/{c}"] & (d[f"ret/{e}/{c}"] == returning) & (d[f"since/{e}/{c}"] >= lo)
+                            & (d[f"since/{e}/{c}"] <= hi))
 
 
 def pmask(early):
@@ -181,10 +197,10 @@ def rmask(r):
     return lambda d, e, c: (d[f"r/{e}/{c}"] == r)[:, None].expand_as(d[f"keff/{e}/{c}"])
 
 
-def contrast(sp, sd, A, B, ro=RSTAR, envs=ENVS, mask=None, alpha=0.05):
-    a, sch = strata(ld(sp, sd, A), ro, envs, mask)
-    b, _ = strata(ld(sp, sd, B), ro, envs, mask)
-    return boot_diffs([(a, b, sch)], alpha)[0]
+def contrast(sp, sd, A, B, ro=RSTAR, envs=ENVS, mask=None, alpha=0.05, idx=0):
+    sa, ca, sch = strata(ld(sp, sd, A), ro, envs, mask, idx)
+    sb, cb, _ = strata(ld(sp, sd, B), ro, envs, mask, idx)
+    return boot_ratio([(1, sa, ca), (-1, sb, cb)], sch, alpha)
 
 
 # ------------------------------------------------------------------------------------------------ report
@@ -247,19 +263,54 @@ def report_split(sp, sel, dec):
         say(f"    changing, {b:6s}: {' ; '.join(f3(x) for x in r)}")
     gap = []
     for sd in SEEDS:
-        w, sch = strata(ld(sp, sd, "wqp:0.5"), RSTAR, CHG, kmask(8, 99))
-        n_, _ = strata(ld(sp, sd, "net"), RSTAR, CHG, kmask(8, 99))
-        w2, _ = strata(ld(sp, sd, "wqp:0.5"), RSTAR, CHG, kmask(0, 2))
-        n2, _ = strata(ld(sp, sd, "net"), RSTAR, CHG, kmask(0, 2))
-        hi_d, lo_d = diff(w, n_), diff(w2, n2)
-        keys = [k for k in hi_d if not torch.isnan(hi_d[k]).all() and not torch.isnan(lo_d[k]).all()]
-        dd = {k: hi_d[k] - lo_d[k] for k in keys}
-        pts, bs = SR.boot([dd], {k: sch[k] for k in keys})
-        gap.append((pts[0], *SR.ci(bs[0])))
+        W_, N_ = ld(sp, sd, "wqp:0.5"), ld(sp, sd, "net")
+        wh, ch_, sch = strata(W_, RSTAR, CHG, kmask(8, 99))
+        nh, _, _ = strata(N_, RSTAR, CHG, kmask(8, 99))
+        wl, cl_, _ = strata(W_, RSTAR, CHG, kmask(0, 2))
+        nl, _, _ = strata(N_, RSTAR, CHG, kmask(0, 2))
+        gap.append(boot_ratio([(1, wh, ch_), (-1, nh, ch_), (-1, wl, cl_), (1, nl, cl_)], sch))
     h5b = all(x[1] > 0 for x in low) and all(x[2] < 0 for x in gap)
     say(f"    H5b k<=2 (> 0 expected): {' ; '.join(f3(x) for x in low)}; (k>=8) - (k<=2) (< 0 expected): {' ; '.join(f3(x) for x in gap)}"
         f"  -> {'holds' if h5b else 'does not hold'}")
     D["H5a"], D["H5b"], D["H5_bins"], D["H5_gap"] = h5a, h5b, bins, gap
+    # ---------------------------------------------------------------- review additions (not part of the registered verdict)
+    say(f"  ADDITIONAL ANALYSES on {sp} (review 2026-12-26; reported separately; the registered verdict above is unchanged)")
+    for sd in SEEDS:
+        for k in KINDS:
+            if sel[str(sd)][k] == 0:
+                say(f"    note: seed {sd} selected {k} step 0 (the untrained writer); {k}@sel and {k}@0 are one evaluation")
+    A = {}
+    A["primary_e13"] = [contrast(sp, sd, lab(sd, "dir"), "net", idx=1) for sd in SEEDS]
+    say(f"    e(1-3) dir@sel - net (R*, 95% CI): " + " ; ".join(f3(x) for x in A["primary_e13"]))
+    for nm, (X, Y_) in {"S1 dir@sel - rw@sel": ("dir", "rw"), "S2 dir@sel - dir@0": ("dir", "dir@0"), "S3 rw@sel - net": ("rw", "net")}.items():
+        r = [contrast(sp, sd, lab(sd, X), Y_ if "@" in Y_ or Y_ == "net" else lab(sd, Y_), alpha=a4, idx=1) for sd in SEEDS]
+        say(f"    e(1-3) {nm:24s} (adjusted CI): " + " ; ".join(f3(x) for x in r))
+        A[f"e13/{nm}"] = r
+    say("    e(1-3) per environment, dir@sel - net:")
+    for e in ENVS:
+        r = [contrast(sp, sd, lab(sd, "dir"), "net", envs=(e,), idx=1) for sd in SEEDS]
+        say(f"      {e:11s} {' ; '.join(f3(x) for x in r)}")
+        A[f"e13/env/{e}"] = r
+    REC = ("abrupt", "recurring", "svs", "svs-rec", "rec3")
+    say("    recovery by tasks since the latest change (probes after a change; abrupt, recurring, svs, svs-rec, rec3), e(1-10) | e(1-3):")
+    for returning in (False, True):
+        for b, (lo, hi) in KBINS.items():
+            m_ = smask(lo, hi, returning)
+            for X in ("dir", "rw"):
+                r = [contrast(sp, sd, lab(sd, X), "net", envs=REC, mask=m_) for sd in SEEDS]
+                r3 = [contrast(sp, sd, lab(sd, X), "net", envs=REC, mask=m_, idx=1) for sd in SEEDS]
+                say(f"      {'returning' if returning else 'new':9s} {b.replace('k', 'since'):10s} {X}@sel - net: {' ; '.join(f3(x) for x in r)} | "
+                    f"{' ; '.join(f3(x) for x in r3)}")
+                A[f"rec/{'ret' if returning else 'new'}/{b}/{X}"] = (r, r3)
+    if sp == "b":
+        say("    directional ablation (evaluation only): trained dir writer with off-diagonal components in the original write's eigenbasis removed")
+        for nm, (X, Y_) in {"dirdiag - net": ("dirdiag", "net"), "dir - dirdiag (benefit of direction changes)": ("dir", "dirdiag")}.items():
+            lab2 = lambda sd, k: f"{k}@{sel[str(sd)]['dir']}" if k in ("dir", "dirdiag") else k
+            r = [contrast(sp, sd, lab2(sd, X), lab2(sd, Y_)) for sd in SEEDS]
+            r3 = [contrast(sp, sd, lab2(sd, X), lab2(sd, Y_), idx=1) for sd in SEEDS]
+            say(f"      {nm:46s} e(1-10) {' ; '.join(f3(x) for x in r)} | e(1-3) {' ; '.join(f3(x) for x in r3)}")
+            A[f"ablation/{nm}"] = (r, r3)
+    D["additional"] = A
     dec[f"split/{sp}"] = D
     return D
 
