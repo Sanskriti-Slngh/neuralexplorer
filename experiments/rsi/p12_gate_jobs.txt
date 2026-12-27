@@ -1,0 +1,16 @@
+# Phase 12 LW follow-up E (exploratory, evaluation only): research/rsi_phase12_gate_plan.md
+../p12/lw/gate/a/tune_s0.json | p12_gate.py tune 0
+../p12/lw/gate/a/tune_s1.json | p12_gate.py tune 1
+../p12/lw/gate/a/tune_s2.json | p12_gate.py tune 2
+../p12/lw/gate/c1/alpha_s0.pt | p12_gate.py alpha c1 0
+../p12/lw/gate/c1/alpha_s1.pt | p12_gate.py alpha c1 1
+../p12/lw/gate/c1/alpha_s2.pt | p12_gate.py alpha c1 2
+../p12/lw/gate/b/alpha_s0.pt | p12_gate.py alpha b 0
+../p12/lw/gate/b/alpha_s1.pt | p12_gate.py alpha b 1
+../p12/lw/gate/b/alpha_s2.pt | p12_gate.py alpha b 2
+../p12/lw/gate/c1/cond_s0.pt | p12_gate.py ceval c1 0 | after=../p12/lw/gate/a/tune_s0.json
+../p12/lw/gate/c1/cond_s1.pt | p12_gate.py ceval c1 1 | after=../p12/lw/gate/a/tune_s1.json
+../p12/lw/gate/c1/cond_s2.pt | p12_gate.py ceval c1 2 | after=../p12/lw/gate/a/tune_s2.json
+../p12/lw/gate/b/cond_s0.pt | p12_gate.py ceval b 0 | after=../p12/lw/gate/a/tune_s0.json
+../p12/lw/gate/b/cond_s1.pt | p12_gate.py ceval b 1 | after=../p12/lw/gate/a/tune_s1.json
+../p12/lw/gate/b/cond_s2.pt | p12_gate.py ceval b 2 | after=../p12/lw/gate/a/tune_s2.json
