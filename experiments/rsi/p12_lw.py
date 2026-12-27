@@ -413,6 +413,49 @@ def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
+# ------------------------------------------------------------------------------------------------ section 6: corrected decomposition
+DEC_RO = (RSTAR, "d1:1")                  # fixed readouts: the same for every geometry and every cell
+DEC_TAU = 0.05
+
+
+def rand_psd(N, P, rank, seed):
+    g = torch.Generator().manual_seed(seed)
+    A = torch.randn(N, P, D, rank, generator=g)
+    return G.unitF(A @ A.mT)
+
+
+def run_dec(split):
+    """Evaluation only. Decomposition cells for the network geometry (N5-NS, seeds 0-2), the identity and random geometries, with
+    fixed readouts. -> {RL}/{split}/dec.pt with errors e(1-10) [N, 18] per geometry | cell | readout / env / class."""
+    out = f"{RL}/{split}/dec.pt"
+    if os.path.exists(out):
+        return
+    assert split in ("b", "c0")
+    t0 = time.process_time()
+    res = {"meta": dict(split=split, readouts=DEC_RO, tau=DEC_TAU, cells=E.DEC_CELLS)}
+    nets = {sd: torch.load(E.fname_net(split, sd, 5), weights_only=True) for sd in SEEDS}
+    for ie, env in enumerate(ENVS):
+        for ic, cls in enumerate(CLS):
+            s = H.streams(cls, split, env)
+            N = len(s["xp"])
+            Pn = s["Up"] @ s["Up"].mT
+            geoms = {f"net{sd}": nets[sd][f"M/{env}/{cls}"] for sd in SEEDS}
+            geoms["I"] = torch.eye(D).expand(N, len(PROBES), D, D).clone()
+            geoms["rand4"] = rand_psd(N, len(PROBES), 4, 7_000 + 10 * ie + ic)
+            geoms["rand2"] = rand_psd(N, len(PROBES), 2, 8_000 + 10 * ie + ic)
+            for gname, X in geoms.items():
+                Xn = G.unitF(E.sym(X))
+                res[f"off|{gname}/{env}/{cls}"] = 1 - (Pn * Xn).sum((-1, -2)) / torch.diagonal(Xn, dim1=-2, dim2=-1).sum(-1).clamp(min=1e-12)
+                for c in E.DEC_CELLS:
+                    Xc = X if c == "" else (Pn if c == "OMW" else E.correct(X, Pn, c, DEC_TAU))
+                    for ro in DEC_RO:
+                        res[f"{gname}|{c}|{ro}/{env}/{cls}"] = S.probe_e(s, Xc, E.readout_fn(ro, None))[..., 0]
+            res[f"keff/{env}/{cls}"], res[f"r/{env}/{cls}"], res[f"sched/{env}/{cls}"] = S.k_eff(s), s["r"], s["sched"]
+    res["meta"]["cpu_s"] = time.process_time() - t0
+    E.save(res, out)
+    print(time.strftime("%H:%M"), "dec", split, f"{res['meta']['cpu_s']:.0f} cpu-s", flush=True)
+
+
 # ------------------------------------------------------------------------------------------------ profile
 def profile(seed, kind):
     torch.set_num_threads(1)
@@ -454,5 +497,7 @@ if __name__ == "__main__":
         train(int(a[2]), a[3], int(a[4]))
     elif a[1] == "eval":
         run_eval(int(a[2]), a[3], a[4].split(","))
+    elif a[1] == "dec":
+        run_dec(a[2])
     else:
         raise SystemExit(__doc__)
