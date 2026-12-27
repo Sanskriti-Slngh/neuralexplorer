@@ -352,7 +352,7 @@ def wr_readouts(split, seed, rule, sel):
     o = sel[str(seed)]
     names = {"native", o["wr_tuned"][rule]}
     if rule == "net":
-        names |= {o["Rstar"], o["wr_tuned"]["net"], o["kr_net"]}
+        names |= {o["Rstar"], o["wr_tuned"]["net"], o["kr_net"], o["down_net"]}
     if rule == o["best_rule"]:
         names.add(o["best_ro"])
     if rule == o["best_native_rule"]:
@@ -439,7 +439,8 @@ def run_diag(split, seed):
     out = f"{RE}/{split}/diag_{seed}.pt"
     if os.path.exists(out):
         return
-    sel = None if split == "a" else json.load(open(f"{RE}/selected.json"))["diag"]
+    selall = None if split == "a" else json.load(open(f"{RE}/selected.json"))
+    sel = None if selall is None else selall["diag"]
     t0 = time.process_time()
     res = {"meta": dict(split=split, seed=seed)}
     if seed != "x":
@@ -456,7 +457,10 @@ def run_diag(split, seed):
             key = f"{env}/{cls}"
             gs = geoms_x(s, wr0) if seed == "x" else geoms_s(s, wr0, net5, net10, b5r, b10r, b5n, b10n, key)
             for gname, Ms in gs.items():
-                for nm, v in eval_geom(s, Ms, diag_names(gname, split, sel, seed), eps).items():
+                names = diag_names(gname, split, sel, seed)
+                if split != "a" and gname == "N5-NS":
+                    names = sorted(set(names) | {selall[str(seed)]["Rstar"]})
+                for nm, v in eval_geom(s, Ms, names, eps).items():
                     res[f"{gname}|{nm}/{key}"] = v
             if seed == "x":
                 res[f"keff/{key}"], res[f"r/{key}"] = S.k_eff(s), s["r"]
