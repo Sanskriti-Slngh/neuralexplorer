@@ -1,0 +1,27 @@
+# Phase 12 Stage 0-E, wave 2: estimation (b), diagnostic replication (c0), confirmation (e0); selections frozen from split a
+../p12/s0e/e0/s0/wr_wmix_0.5.pt | p12_s0e.py wr 0 e0 net,weq:0.5,wqp:0,wsec,wmix:0.5
+../p12/s0e/e0/s0/wr_wtrue.pt | p12_s0e.py wr 0 e0 weq:0.1,wpow:0.5,wqp:0.5,wsecqp,wtrue
+../p12/s0e/e0/s0/wr_wtrueP.pt | p12_s0e.py wr 0 e0 weq:0.3,wpow:2,wdir,wgp,wtrueP
+../p12/s0e/e0/s1/wr_wmix_0.5.pt | p12_s0e.py wr 1 e0 net,weq:0.5,wqp:0,wsec,wmix:0.5
+../p12/s0e/e0/s1/wr_wtrue.pt | p12_s0e.py wr 1 e0 weq:0.1,wpow:0.5,wqp:0.5,wsecqp,wtrue
+../p12/s0e/e0/s1/wr_wtrueP.pt | p12_s0e.py wr 1 e0 weq:0.3,wpow:2,wdir,wgp,wtrueP
+../p12/s0e/e0/s2/wr_wmix_0.5.pt | p12_s0e.py wr 2 e0 net,weq:0.5,wqp:0,wsec,wmix:0.5
+../p12/s0e/e0/s2/wr_wtrue.pt | p12_s0e.py wr 2 e0 weq:0.1,wpow:0.5,wqp:0.5,wsecqp,wtrue
+../p12/s0e/e0/s2/wr_wtrueP.pt | p12_s0e.py wr 2 e0 weq:0.3,wpow:2,wdir,wgp,wtrueP
+../p12/s0e/b/s0/wr_wmix_0.5.pt | p12_s0e.py wr 0 b net,weq:0.5,wqp:0,wsec,wmix:0.5
+../p12/s0e/b/s0/wr_wtrue.pt | p12_s0e.py wr 0 b weq:0.1,wpow:0.5,wqp:0.5,wsecqp,wtrue
+../p12/s0e/b/s0/wr_wtrueP.pt | p12_s0e.py wr 0 b weq:0.3,wpow:2,wdir,wgp,wtrueP
+../p12/s0e/b/s1/wr_wmix_0.5.pt | p12_s0e.py wr 1 b net,weq:0.5,wqp:0,wsec,wmix:0.5
+../p12/s0e/b/s1/wr_wtrue.pt | p12_s0e.py wr 1 b weq:0.1,wpow:0.5,wqp:0.5,wsecqp,wtrue
+../p12/s0e/b/s1/wr_wtrueP.pt | p12_s0e.py wr 1 b weq:0.3,wpow:2,wdir,wgp,wtrueP
+../p12/s0e/b/s2/wr_wmix_0.5.pt | p12_s0e.py wr 2 b net,weq:0.5,wqp:0,wsec,wmix:0.5
+../p12/s0e/b/s2/wr_wtrue.pt | p12_s0e.py wr 2 b weq:0.1,wpow:0.5,wqp:0.5,wsecqp,wtrue
+../p12/s0e/b/s2/wr_wtrueP.pt | p12_s0e.py wr 2 b weq:0.3,wpow:2,wdir,wgp,wtrueP
+../p12/s0e/b/diag_x.pt | p12_s0e.py diag b x
+../p12/s0e/b/diag_0.pt | p12_s0e.py diag b 0 | after=../p12/s0e/b/s0/net_x10.pt
+../p12/s0e/b/diag_1.pt | p12_s0e.py diag b 1 | after=../p12/s0e/b/s1/net_x10.pt
+../p12/s0e/b/diag_2.pt | p12_s0e.py diag b 2 | after=../p12/s0e/b/s2/net_x10.pt
+../p12/s0e/c0/diag_x.pt | p12_s0e.py diag c0 x
+../p12/s0e/c0/diag_0.pt | p12_s0e.py diag c0 0 | after=../p12/s0e/c0/s0/net_x10.pt
+../p12/s0e/c0/diag_1.pt | p12_s0e.py diag c0 1 | after=../p12/s0e/c0/s1/net_x10.pt
+../p12/s0e/c0/diag_2.pt | p12_s0e.py diag c0 2 | after=../p12/s0e/c0/s2/net_x10.pt
