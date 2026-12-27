@@ -1,0 +1,10 @@
+# Phase 12 LW follow-up D (exploratory, evaluation only): research/rsi_phase12_supp_plan.md
+../p12/lw/supp/a/sel_s0.json | p12_supp.py sel 0
+../p12/lw/supp/a/sel_s1.json | p12_supp.py sel 1
+../p12/lw/supp/a/sel_s2.json | p12_supp.py sel 2
+../p12/lw/supp/c1/mech_s0.pt | p12_supp.py mech c1 0 | after=../p12/lw/supp/a/sel_s0.json
+../p12/lw/supp/c1/mech_s1.pt | p12_supp.py mech c1 1 | after=../p12/lw/supp/a/sel_s1.json
+../p12/lw/supp/c1/mech_s2.pt | p12_supp.py mech c1 2 | after=../p12/lw/supp/a/sel_s2.json
+../p12/lw/supp/b/mech_s0.pt | p12_supp.py mech b 0 | after=../p12/lw/supp/a/sel_s0.json
+../p12/lw/supp/b/mech_s1.pt | p12_supp.py mech b 1 | after=../p12/lw/supp/a/sel_s1.json
+../p12/lw/supp/b/mech_s2.pt | p12_supp.py mech b 2 | after=../p12/lw/supp/a/sel_s2.json
