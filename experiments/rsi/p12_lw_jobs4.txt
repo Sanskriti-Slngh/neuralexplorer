@@ -1,0 +1,22 @@
+# Phase 12 LW wave 4: CONFIRMATION split c1 = p12-conf-s1 (generated only now; checkpoints frozen in frozen.json)
+../p12/lw/c1/s0/net.pt | p12_lw.py eval 0 c1 net
+../p12/lw/c1/s0/dir_0.pt | p12_lw.py eval 0 c1 dir@0
+../p12/lw/c1/s0/dir_2000.pt | p12_lw.py eval 0 c1 dir@2000
+../p12/lw/c1/s0/rw_0.pt | p12_lw.py eval 0 c1 rw@0
+../p12/lw/c1/s0/rw_2000.pt | p12_lw.py eval 0 c1 rw@2000
+../p12/lw/c1/s0/dir-ns_2000.pt | p12_lw.py eval 0 c1 dir-ns@2000
+../p12/lw/c1/s0/wqp_0.5.pt | p12_lw.py eval 0 c1 wqp:0.5
+../p12/lw/c1/s1/net.pt | p12_lw.py eval 1 c1 net
+../p12/lw/c1/s1/dir_0.pt | p12_lw.py eval 1 c1 dir@0
+../p12/lw/c1/s1/dir_2000.pt | p12_lw.py eval 1 c1 dir@2000
+../p12/lw/c1/s1/rw_0.pt | p12_lw.py eval 1 c1 rw@0
+../p12/lw/c1/s1/rw_1000.pt | p12_lw.py eval 1 c1 rw@1000
+../p12/lw/c1/s1/dir-ns_2000.pt | p12_lw.py eval 1 c1 dir-ns@2000
+../p12/lw/c1/s1/wqp_0.5.pt | p12_lw.py eval 1 c1 wqp:0.5
+../p12/lw/c1/s2/net.pt | p12_lw.py eval 2 c1 net
+../p12/lw/c1/s2/dir_0.pt | p12_lw.py eval 2 c1 dir@0
+../p12/lw/c1/s2/dir_2000.pt | p12_lw.py eval 2 c1 dir@2000
+../p12/lw/c1/s2/rw_0.pt | p12_lw.py eval 2 c1 rw@0
+../p12/lw/c1/s2/rw_1500.pt | p12_lw.py eval 2 c1 rw@1500
+../p12/lw/c1/s2/dir-ns_2000.pt | p12_lw.py eval 2 c1 dir-ns@2000
+../p12/lw/c1/s2/wqp_0.5.pt | p12_lw.py eval 2 c1 wqp:0.5

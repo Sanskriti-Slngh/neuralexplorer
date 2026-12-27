@@ -1,0 +1,32 @@
+{
+ "selected": {
+  "0": {
+   "dir": 2000,
+   "rw": 2000
+  },
+  "1": {
+   "dir": 2000,
+   "rw": 1000
+  },
+  "2": {
+   "dir": 2000,
+   "rw": 1500
+  }
+ },
+ "sha256": {
+  "train/dir_0/step_000000.pt": "aaa8fde38f588bb6169531e79e8f71832d6e87401e0f2f9a673fa6656db143af",
+  "train/dir_0/step_002000.pt": "4f5bf748320ab9ec455775e6df8af59af7887f4de93a3ba4c3abbb01fd819835",
+  "train/rw_0/step_000000.pt": "d78ad9c09cdf38d2eb226692b6f69e6ca708f51cf952aa215a41cdc45c545c07",
+  "train/rw_0/step_002000.pt": "63086cb0fec33e17584b832ca5780506b4712ac119c12eb9d15c3c9cd1694803",
+  "train/dir_1/step_000000.pt": "c5bff0543aca80f4235141cbb3d316b175e42b3482b29bb8256c0d43ced414fd",
+  "train/dir_1/step_002000.pt": "62a367c6cd7856966a02611c1f44bf6e3b39c0781872f47934847e81983bb176",
+  "train/rw_1/step_000000.pt": "e0888ac38709a862fb65d4af917cd5e5031e055978d54a670bd708ee812ae781",
+  "train/rw_1/step_001000.pt": "884060ca257813d208656157f7f02a18a6050f3ba95bb3c2dd026e056db94984",
+  "train/dir_2/step_000000.pt": "1b4ca7aab6f31711a9934057e212ec292e9dbdfa13e31dd78148cc9c250cf60b",
+  "train/dir_2/step_002000.pt": "e236d9b048ea1caa3255d990dedd8bd8b4c8f4eccf5c5ff6965e6f208cb5478d",
+  "train/rw_2/step_000000.pt": "fd420499508e6ec1a27f6cf292d3809640f591119fb5887b0c5315489fac23c6",
+  "train/rw_2/step_001500.pt": "42d3019a27cd2f9fbf21956761a1e5ba9f3a7f28d4ec8eb9b900f0d676600515"
+ },
+ "code_commit": "b8a53869fa871314eb59ccdaf6352d07efe23314",
+ "note": "checkpoints and design frozen before the confirmation worlds p12-conf-s1 are generated"
+}
