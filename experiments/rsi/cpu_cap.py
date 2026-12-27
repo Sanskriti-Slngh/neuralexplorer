@@ -6,7 +6,7 @@
 Enforcement: runs are serialised with an exclusive lock on the ledger, so no two capped runs overlap. Each run gets
 RLIMIT_CPU = remaining seconds (the kernel kills it with SIGXCPU/SIGKILL at the limit; the limit counts all threads of the
 process). The CPU actually used (user + system of the child and its descendants, from wait4) is added to the ledger after the
-run, also when the run fails or is killed. Ledger: results/rsi/p13/cpu_ledger.json.
+run, also when the run fails or is killed. Ledger: results/rsi/p13/cpu_ledger.json, or CPU_CAP_LEDGER (a new ledger takes its cap from CPU_CAP_S).
 """
 import fcntl
 import json
@@ -16,8 +16,10 @@ import subprocess
 import sys
 import time
 
-CAP_S = int(os.environ.get("CPU_CAP_TEST_S", 2 * 3600))                 # the test override is used only by the self-test below
-LEDGER = os.environ.get("CPU_CAP_TEST_LEDGER") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../results/rsi/p13/cpu_ledger.json")
+CAP_S = int(os.environ.get("CPU_CAP_S", os.environ.get("CPU_CAP_TEST_S", 2 * 3600)))   # cap used only when a ledger is created
+LEDGER = (os.environ.get("CPU_CAP_LEDGER") or os.environ.get("CPU_CAP_TEST_LEDGER")
+          or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../results/rsi/p13/cpu_ledger.json"))
+# Stage ledgers: Phase 13 prep = cpu_ledger.json (2 CPU-h); M0 + I1 = cpu_ledger_m0i1.json (2 CPU-h, approved 2026-12-27)
 
 
 def load():
