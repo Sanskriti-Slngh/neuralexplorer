@@ -240,3 +240,8 @@ recurrence model, and transfers to unseen recurrence structures.
 1. Approve Stage 0, items A-D. Say whether 0-A's evaluation-only geometry memory counts as an architectural change.
 2. Stage 1 (learned retrieval) is conditional on Stage 0-A recovering ≥ 0.01 on the returning environments, and needs separate
    approval and budget.
+
+## Addendum 2026-12-26: Stage 0-E results (evaluation only)
+
+Pre-registered in research/rsi_phase12_stage0e_plan.md; findings in research/rsi_phase12_stage0e_findings.md. Stage 0 verdicts unchanged.
+Primary on the new independent split e0 NOT MET: the best causal write rule from the 5 stored examples (wpow:2) is worse than the network with its strongest readout-only correction (+0.0016 / +0.0014 / +0.0016, CIs above 0). No conventional write rule or spectral readout improves on the network. Privileged headroom at the same 5 inputs (true-gradient AGOP, same schedule) is 0.044, so an opportunity for a learned writer exists in principle; whether it is learnable from 5 examples is not established and would need training (not started; requires approval). The dominant defect in the network's geometry is mass in wrong directions from biased 5-example gradients, not weighting, rank, or (under the network's own schedule) outdated history.

@@ -18,3 +18,11 @@
   - Stage 1 gate not passed.
 - 16:00 Findings written: research/rsi_phase12_stage0_findings.md, with the comparative recommendation (prioritise better geometry updates over learned retrieval). Stopped before any training or redesign.
 - 19:34 **Correction (user review).** The 15:00 entry's claim that every probe has k_eff >= 4 is wrong: the check printed only stationary and gradual. There are 695 (b) and 686 (c0) eligible k_eff = 0 probes in abrupt, recurring, svs, svs-rec and rec3, matching the user's reconstruction. The NaN in the registered row came from averaging without skipping missing values. The registered output is preserved; the corrected analysis is part of Stage 0-E. Stage 0-E (evaluation only, approved) is pre-registered in research/rsi_phase12_stage0e_plan.md.
+
+## 2026-12-26 Stage 0-E (evaluation only)
+
+- 19:34 Wave 1 launched (25 jobs: network trajectories on a/b/c0/e0, split-a write rules and diagnostics).
+- 20:52 Wave 1 done: 25/25, 0 failed, 3.89 CPU-h. Split-a selection frozen (selected.json, 8a902bd): R* = grid readout d0.125:0.5 on all seeds; rule* = wpow:2; best write-only = wpow:0.5. Analysis dry run on a passed without code changes.
+- 20:53 Wave 2 launched (26 jobs: write rules on e0 and b; diagnostics on b and c0).
+- 21:23 Wave 2 done: 26/26, 0 failed, 1.47 CPU-h. Verify: 171/171 expected outputs, all three seeds on every split. Stage 0-E total 5.26 CPU-h (cap 8); Phase 12 about 85.5 of 100.
+- 21:24 Report written. Primary on e0 NOT MET (rule* - net with R* = +0.0016/+0.0014/+0.0016; no causal rule beats the network). Privileged headroom at the same 5 inputs 0.044. Findings: research/rsi_phase12_stage0e_findings.md. Stopped before training.
