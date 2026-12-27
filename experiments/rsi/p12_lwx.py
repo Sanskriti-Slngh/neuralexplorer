@@ -124,7 +124,7 @@ def run(split, seed):
         return
     assert split in ("b", "c1")
     if split == "c1":
-        assert os.path.exists(f"{L.RL}/frozen.json")
+        L.register_conf()                                      # asserts frozen.json exists, then registers the confirmation tag
     torch.set_num_threads(1)
     t0 = time.process_time()
     sel = selected(seed)
@@ -195,6 +195,8 @@ def run_dec(split):
     if os.path.exists(out):
         return
     assert split in ("b", "c1")
+    if split == "c1":
+        L.register_conf()
     torch.set_num_threads(1)
     t0 = time.process_time()
     stored = {(a, sd): torch.load(L.fname_eval(split, sd, arm), weights_only=True) for sd in SEEDS for a, arm in selected(sd).items()}
