@@ -14,7 +14,7 @@ import time
 import torch
 
 from fwp import Learner
-from p2_tasks import D, D_IN, LONG, batch
+from p2_tasks import D, D_IN, ERR_NORM, LONG, batch
 
 B, SAVE, LOG = 96, 2500, 100
 DIM = {"srwm": 76, "delta": 64, "tf": 64, "gdelta": 64}  # about 135,000 to 139,000 weights each
@@ -29,7 +29,7 @@ def build(arch):
 
 def loss_of(model, data):
     demos, q, target, weight = data
-    return ((model(demos, q)[0] - target).square() * weight).sum() / weight.sum() / D
+    return ((model(demos, q)[0] - target).square() * weight).sum() / weight.sum() / ERR_NORM
 
 
 @torch.no_grad()

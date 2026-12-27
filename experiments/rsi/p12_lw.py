@@ -51,7 +51,7 @@ import p10_geom as G
 import p12_head as H
 import p12_s0 as S
 import p12_s0e as E
-from p2_tasks import NOISE
+from p2_tasks import ERR_NORM, NOISE
 from p4_eval import read
 
 RL = f"{H.R12}/lw"
@@ -263,7 +263,7 @@ def kern_G(A, B, Gm, ell):
 
 def gp_err_diff(xn, yn, xq, yq, Gm):
     """RF.probe_err with the metric applied as a quadratic form (no matrix square root): errors after 0..n examples [N, n+1]."""
-    out = [(yq.square().mean(1) / D)]
+    out = [(yq.square().mean(1) / ERR_NORM)]
     for n in range(1, xn.shape[1] + 1):
         X, y = xn[:, :n], yn[:, :n]
         mus, levs = [], []
@@ -275,7 +275,7 @@ def gp_err_diff(xn, yn, xq, yq, Gm):
             mus.append((kern_G(xq, X, Gm, ell) @ al[..., None])[..., 0])
         w = torch.softmax(torch.stack(levs, 1), 1)
         m = (w[:, :, None] * torch.stack(mus, 1)).sum(1)
-        out.append((m - yq).square().mean(1) / D)
+        out.append((m - yq).square().mean(1) / ERR_NORM)
     return torch.stack(out, 1)
 
 

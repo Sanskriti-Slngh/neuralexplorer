@@ -21,7 +21,7 @@ import sys
 import torch
 
 import p6_tasks as W
-from p2_tasks import D, NOISE
+from p2_tasks import D, ERR_NORM, NOISE
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../results/rsi/p6"))
 ELLS = (0.5, 0.8, 1.2, 2.0, 3.0)
@@ -55,7 +55,7 @@ def probe_err(xn, yn, xq, yq, G):
         mus, levs = zip(*[gp(zn[:, :n], yn[:, :n], zq, ell) for ell in ELLS])
         w = torch.softmax(torch.stack(levs, 1), 1)
         m = (w[:, :, None] * torch.stack(mus, 1)).sum(1)
-        out.append((m - yq).square().mean(1) / D)
+        out.append((m - yq).square().mean(1) / ERR_NORM)
     return torch.stack(out, 1)
 
 

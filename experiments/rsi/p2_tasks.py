@@ -4,10 +4,13 @@ Every task is y = w.x + noise, with w = c + L z, z ~ N(0, I) and E|w|^2 = 4.
 A family is made from standard normal latents, so drawing latents draws a family from its prior.
 """
 import math
+import os
 
 import torch
 
-D, N_EX, IDS, NOISE = 4, 48, 24, 0.1
+D, N_EX, IDS, NOISE = int(os.environ.get("RSI_D", 4)), 48, 24, 0.1   # Phase 13: RSI_D selects the input dimension (default 4)
+ERR_NORM = 4.0   # Phase 13: target second moment E[y^2] (scale6 calibrates it to 4 at every D); errors and losses are / ERR_NORM.
+                 # Up to Phase 12 they were / D, which equals / ERR_NORM exactly at D = 4, so no earlier result changes.
 LONG = 6
 TRAIN_KINDS = ("mean", "line", "plane", "none")
 HELD_OUT = ("ellipsoid", "offset-line", "two-lines")

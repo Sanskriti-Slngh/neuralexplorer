@@ -14,7 +14,7 @@ import sys
 import torch
 
 import p4_tasks as T
-from p2_tasks import D
+from p2_tasks import D, ERR_NORM
 from p2_tasks import tokens as tok
 from p4_train import build
 
@@ -42,7 +42,7 @@ def learn(m, st, xn, yn, xq, yq, ids, mark, use, target=None):
         yn, yq = yn + sh[:, :xn.shape[1]], yq + sh[:, xn.shape[1]:]
     q = tok(xq, None, ids[:, None], mark, use, 0.0)[:, None].expand(-1, T.LONG + 1, -1, -1)
     p = m(tok(xn, yn, ids[:, None], mark, use, 0.0), q, st)[0]
-    return (p - yq[:, None]).square().mean(2) / D
+    return (p - yq[:, None]).square().mean(2) / ERR_NORM
 
 
 def history(m, t, n_keep, marks, use):

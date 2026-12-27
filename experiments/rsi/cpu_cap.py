@@ -1,0 +1,62 @@
+"""Hard CPU budget for Phase 13 preparation and profiling (user cap: 2 CPU-hours in total).
+
+  cpu_cap.py LABEL -- CMD ...     run CMD under the remaining budget; refuse if none is left
+  cpu_cap.py status               print the ledger
+
+Enforcement: runs are serialised with an exclusive lock on the ledger, so no two capped runs overlap. Each run gets
+RLIMIT_CPU = remaining seconds (the kernel kills it with SIGXCPU/SIGKILL at the limit; the limit counts all threads of the
+process). The CPU actually used (user + system of the child and its descendants, from wait4) is added to the ledger after the
+run, also when the run fails or is killed. Ledger: results/rsi/p13/cpu_ledger.json.
+"""
+import fcntl
+import json
+import os
+import resource
+import subprocess
+import sys
+import time
+
+CAP_S = int(os.environ.get("CPU_CAP_TEST_S", 2 * 3600))                 # the test override is used only by the self-test below
+LEDGER = os.environ.get("CPU_CAP_TEST_LEDGER") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../results/rsi/p13/cpu_ledger.json")
+
+
+def load():
+    if os.path.exists(LEDGER):
+        return json.load(open(LEDGER))
+    return {"cap_s": CAP_S, "used_s": 0.0, "runs": []}
+
+
+def main():
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    if sys.argv[1:2] == ["status"]:
+        d = load()
+        print(f"used {d['used_s']:.0f} of {d['cap_s']} CPU-s ({d['used_s'] / 3600:.3f} of {d['cap_s'] / 3600:.2f} CPU-h); {len(d['runs'])} runs")
+        for r in d["runs"]:
+            print(f"  {r['t']} {r['label']}: {r['cpu_s']:.0f} s rc {r['rc']}")
+        return
+    label, sep, cmd = sys.argv[1], sys.argv[2], sys.argv[3:]
+    assert sep == "--" and cmd, __doc__
+    lockf = open(LEDGER + ".lock", "w")
+    fcntl.flock(lockf, fcntl.LOCK_EX)                                     # serialise capped runs
+    d = load()
+    remaining = int(d["cap_s"] - d["used_s"])
+    if remaining <= 5:
+        print(f"CPU CAP REACHED: used {d['used_s']:.0f} of {d['cap_s']} s; refusing {label}", file=sys.stderr)
+        sys.exit(3)
+
+    def limit():
+        resource.setrlimit(resource.RLIMIT_CPU, (remaining, remaining + 5))
+
+    p = subprocess.Popen(cmd, preexec_fn=limit)
+    _, status, ru = os.wait4(p.pid, 0)
+    rc = os.waitstatus_to_exitcode(status)
+    used = ru.ru_utime + ru.ru_stime
+    d["used_s"] += used
+    d["runs"].append(dict(t=time.strftime("%Y-%m-%d %H:%M"), label=label, cpu_s=round(used, 1), rc=rc, limit_s=remaining))
+    json.dump(d, open(LEDGER, "w"), indent=1)
+    print(f"[cpu_cap] {label}: {used:.0f} CPU-s (rc {rc}); total {d['used_s']:.0f} of {d['cap_s']} s", file=sys.stderr)
+    sys.exit(rc)
+
+
+if __name__ == "__main__":
+    main()
