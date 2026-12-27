@@ -1,0 +1,850 @@
+PHASE 12 LW EXPLORATORY FOLLOW-UP (research/rsi_phase12_lwx_plan.md). EXPLORATORY: the registered verdict (report.txt: primary on c1
+NOT MET) is unchanged and not re-tested. Evaluation only; no training or architecture change.
+COVERAGE: 8 of 8 expected outputs present
+  recorded CPU: 1.33 h
+
+######## ITEM 1 (exploratory): Q7's OWN neural predictions (frozen Q7-drift learner, not the downstream GP)
+  own  = identical fresh state (bank initial, N = probe position), only Macc / Q = Qof(Macc) differ between arms
+  life = each arm's own lifetime state (bank differs between arms; secondary)
+  gp   = the registered GP R* learner on the same geometries (reference; recomputed, equals the stored values)
+
+  ==== split b
+  seed 0: checks {"gp|net": 0.0, "lifeM|net": 0.0, "gp|dir": 0.0, "lifeM|dir": 0.0, "gp|rw": 0.0, "lifeM|rw": 0.0}
+  seed 1: checks {"gp|net": 0.0, "lifeM|net": 0.0, "gp|dir": 0.0, "lifeM|dir": 0.0, "gp|rw": 0.0, "lifeM|rw": 0.0}
+  seed 2: checks {"gp|net": 0.0, "lifeM|net": 0.0, "gp|dir": 0.0, "lifeM|dir": 0.0, "gp|rw": 0.0, "lifeM|rw": 0.0}
+  [own, e(1-10)]
+    seed 0: net 0.5173 dir 0.5077 rw 0.5179 I 0.6185 P 0.4224
+    seed 1: net 0.5052 dir 0.4933 rw 0.5048 I 0.5956 P 0.4084
+    seed 2: net 0.5094 dir 0.4989 rw 0.5100 I 0.6011 P 0.4132
+    dir - net: -0.0095 [-0.0120, -0.0071] ; -0.0119 [-0.0151, -0.0086] ; -0.0105 [-0.0137, -0.0076]
+    rw - net: +0.0006 [-0.0002, +0.0014] ; -0.0004 [-0.0011, +0.0004] ; +0.0006 [-0.0002, +0.0015]
+    dir - rw: -0.0102 [-0.0125, -0.0079] ; -0.0115 [-0.0146, -0.0083] ; -0.0111 [-0.0142, -0.0082]
+  [own, e(1-3)]
+    seed 0: net 0.7117 dir 0.7064 rw 0.7118 I 0.8144 P 0.6695
+    seed 1: net 0.6882 dir 0.6813 rw 0.6874 I 0.7704 P 0.6435
+    seed 2: net 0.6986 dir 0.6931 rw 0.6981 I 0.7864 P 0.6562
+    dir - net: -0.0053 [-0.0077, -0.0030] ; -0.0069 [-0.0101, -0.0037] ; -0.0055 [-0.0083, -0.0027]
+    rw - net: +0.0001 [-0.0009, +0.0010] ; -0.0008 [-0.0018, +0.0002] ; -0.0006 [-0.0014, +0.0002]
+    dir - rw: -0.0054 [-0.0077, -0.0032] ; -0.0061 [-0.0091, -0.0031] ; -0.0050 [-0.0075, -0.0025]
+  [own, e(1-10)] per environment, dir - net | rw - net:
+    stationary  -0.0082 [-0.0163, -0.0013] ; -0.0111 [-0.0236, -0.0023] ; -0.0112 [-0.0213, -0.0042]   | +0.0009 [-0.0003, +0.0020] ; +0.0013 [-0.0003, +0.0030] ; -0.0012 [-0.0027, +0.0001]
+    gradual     -0.0141 [-0.0203, -0.0084] ; -0.0178 [-0.0286, -0.0093] ; -0.0153 [-0.0281, -0.0058]   | +0.0008 [-0.0019, +0.0034] ; -0.0001 [-0.0016, +0.0012] ; +0.0015 [-0.0001, +0.0037]
+    abrupt      -0.0064 [-0.0120, -0.0014] ; -0.0132 [-0.0230, -0.0056] ; -0.0067 [-0.0124, -0.0018]   | +0.0008 [-0.0003, +0.0020] ; -0.0020 [-0.0045, +0.0004] ; +0.0006 [-0.0010, +0.0031]
+    recurring   -0.0116 [-0.0178, -0.0053] ; -0.0053 [-0.0101, -0.0002] ; -0.0045 [-0.0096, +0.0011]   | -0.0006 [-0.0033, +0.0014] ; +0.0003 [-0.0009, +0.0015] ; +0.0006 [-0.0022, +0.0040]
+    svs         -0.0103 [-0.0157, -0.0052] ; -0.0104 [-0.0170, -0.0045] ; -0.0104 [-0.0188, -0.0040]   | +0.0007 [-0.0012, +0.0025] ; -0.0009 [-0.0027, +0.0009] ; +0.0014 [-0.0008, +0.0038]
+    svs-rec     -0.0069 [-0.0158, +0.0028] ; -0.0136 [-0.0237, -0.0058] ; -0.0146 [-0.0238, -0.0071]   | +0.0020 [-0.0002, +0.0046] ; -0.0005 [-0.0033, +0.0018] ; +0.0013 [-0.0003, +0.0027]
+    rec3        -0.0092 [-0.0143, -0.0045] ; -0.0120 [-0.0219, -0.0033] ; -0.0110 [-0.0193, -0.0043]   | +0.0000 [-0.0021, +0.0018] ; -0.0006 [-0.0028, +0.0014] ; -0.0001 [-0.0022, +0.0024]
+  [own, e(1-10)] six changing environments by k_eff, dir - net:
+    k=0    -0.0305 [-0.1018, +0.0032] ; -0.0640 [-0.2130, +0.0023] ; -0.0485 [-0.1639, +0.0046]
+    k=1-2  -0.0111 [-0.0216, -0.0009] ; -0.0091 [-0.0219, +0.0038] ; -0.0163 [-0.0402, +0.0021]
+    k=3-7  -0.0130 [-0.0190, -0.0079] ; -0.0139 [-0.0229, -0.0063] ; -0.0087 [-0.0146, -0.0030]
+    k>=8   -0.0087 [-0.0116, -0.0056] ; -0.0112 [-0.0145, -0.0081] ; -0.0099 [-0.0133, -0.0068]
+  [life, e(1-10)]
+    seed 0: net 0.5540 dir 0.5424 rw 0.5535
+    seed 1: net 0.5526 dir 0.5400 rw 0.5525
+    seed 2: net 0.5497 dir 0.5370 rw 0.5495
+    dir - net: -0.0116 [-0.0140, -0.0093] ; -0.0126 [-0.0156, -0.0098] ; -0.0126 [-0.0155, -0.0099]
+    rw - net: -0.0005 [-0.0016, +0.0004] ; -0.0001 [-0.0010, +0.0007] ; -0.0002 [-0.0011, +0.0008]
+    dir - rw: -0.0111 [-0.0132, -0.0090] ; -0.0124 [-0.0153, -0.0097] ; -0.0124 [-0.0153, -0.0099]
+  [life, e(1-3)]
+    seed 0: net 0.8185 dir 0.8105 rw 0.8169
+    seed 1: net 0.8164 dir 0.8076 rw 0.8148
+    seed 2: net 0.8169 dir 0.8064 rw 0.8148
+    dir - net: -0.0080 [-0.0110, -0.0051] ; -0.0089 [-0.0128, -0.0049] ; -0.0106 [-0.0148, -0.0065]
+    rw - net: -0.0016 [-0.0027, -0.0006] ; -0.0017 [-0.0027, -0.0007] ; -0.0022 [-0.0035, -0.0010]
+    dir - rw: -0.0064 [-0.0093, -0.0037] ; -0.0072 [-0.0110, -0.0034] ; -0.0084 [-0.0124, -0.0047]
+  [life, e(1-10)] per environment, dir - net | rw - net:
+    stationary  -0.0089 [-0.0160, -0.0030] ; -0.0118 [-0.0240, -0.0029] ; -0.0129 [-0.0229, -0.0053]   | +0.0009 [-0.0005, +0.0024] ; +0.0019 [-0.0002, +0.0038] ; -0.0022 [-0.0046, -0.0001]
+    gradual     -0.0171 [-0.0241, -0.0108] ; -0.0180 [-0.0268, -0.0109] ; -0.0176 [-0.0281, -0.0096]   | -0.0015 [-0.0042, +0.0011] ; -0.0002 [-0.0018, +0.0015] ; +0.0002 [-0.0011, +0.0015]
+    abrupt      -0.0067 [-0.0118, -0.0019] ; -0.0113 [-0.0205, -0.0045] ; -0.0061 [-0.0098, -0.0022]   | +0.0007 [-0.0012, +0.0027] ; -0.0015 [-0.0043, +0.0016] ; +0.0012 [-0.0007, +0.0039]
+    recurring   -0.0144 [-0.0209, -0.0084] ; -0.0064 [-0.0118, -0.0008] ; -0.0076 [-0.0123, -0.0035]   | -0.0015 [-0.0059, +0.0016] ; +0.0014 [-0.0007, +0.0034] ; -0.0016 [-0.0044, +0.0018]
+    svs         -0.0109 [-0.0161, -0.0058] ; -0.0102 [-0.0160, -0.0047] ; -0.0145 [-0.0213, -0.0085]   | -0.0015 [-0.0041, +0.0009] ; -0.0014 [-0.0035, +0.0005] ; +0.0012 [-0.0016, +0.0051]
+    svs-rec     -0.0095 [-0.0160, -0.0009] ; -0.0161 [-0.0233, -0.0090] ; -0.0177 [-0.0262, -0.0102]   | +0.0008 [-0.0011, +0.0030] ; -0.0003 [-0.0032, +0.0020] ; -0.0002 [-0.0019, +0.0013]
+    rec3        -0.0139 [-0.0199, -0.0086] ; -0.0142 [-0.0236, -0.0060] ; -0.0120 [-0.0204, -0.0045]   | -0.0017 [-0.0052, +0.0011] ; -0.0008 [-0.0026, +0.0009] ; -0.0003 [-0.0027, +0.0026]
+  [life, e(1-10)] six changing environments by k_eff, dir - net:
+    k=0    -0.0195 [-0.0526, +0.0005] ; -0.0488 [-0.1537, -0.0028] ; -0.0488 [-0.1457, -0.0045]
+    k=1-2  -0.0111 [-0.0236, +0.0003] ; -0.0094 [-0.0220, +0.0041] ; -0.0100 [-0.0239, +0.0018]
+    k=3-7  -0.0147 [-0.0202, -0.0095] ; -0.0150 [-0.0243, -0.0073] ; -0.0108 [-0.0174, -0.0045]
+    k>=8   -0.0119 [-0.0148, -0.0088] ; -0.0126 [-0.0157, -0.0097] ; -0.0130 [-0.0165, -0.0097]
+  [gp, e(1-10)]
+    seed 0: net 0.4245 dir 0.4175 rw 0.4246 I 0.5075 P 0.3356
+    seed 1: net 0.4255 dir 0.4175 rw 0.4249 I 0.5075 P 0.3356
+    seed 2: net 0.4249 dir 0.4173 rw 0.4247 I 0.5075 P 0.3356
+    dir - net: -0.0070 [-0.0081, -0.0059] ; -0.0080 [-0.0090, -0.0068] ; -0.0076 [-0.0086, -0.0065]
+    rw - net: +0.0001 [-0.0003, +0.0004] ; -0.0006 [-0.0010, -0.0002] ; -0.0002 [-0.0005, +0.0002]
+    dir - rw: -0.0071 [-0.0082, -0.0060] ; -0.0074 [-0.0084, -0.0062] ; -0.0074 [-0.0084, -0.0063]
+  [gp, e(1-3)]
+    seed 0: net 0.5767 dir 0.5724 rw 0.5767 I 0.6595 P 0.5287
+    seed 1: net 0.5773 dir 0.5723 rw 0.5770 I 0.6595 P 0.5287
+    seed 2: net 0.5769 dir 0.5723 rw 0.5770 I 0.6595 P 0.5287
+    dir - net: -0.0044 [-0.0054, -0.0033] ; -0.0050 [-0.0059, -0.0039] ; -0.0046 [-0.0055, -0.0036]
+    rw - net: -0.0000 [-0.0004, +0.0003] ; -0.0003 [-0.0007, +0.0001] ; +0.0001 [-0.0002, +0.0004]
+    dir - rw: -0.0043 [-0.0054, -0.0033] ; -0.0047 [-0.0056, -0.0036] ; -0.0047 [-0.0056, -0.0037]
+
+  ==== split c1
+  seed 0: checks {"gp|net": 0.0, "lifeM|net": 0.0, "gp|dir": 0.0, "lifeM|dir": 0.0, "gp|rw": 0.0, "lifeM|rw": 0.0}
+  seed 1: checks {"gp|net": 0.0, "lifeM|net": 0.0, "gp|dir": 0.0, "lifeM|dir": 0.0, "gp|rw": 0.0, "lifeM|rw": 0.0}
+  seed 2: checks {"gp|net": 0.0, "lifeM|net": 0.0, "gp|dir": 0.0, "lifeM|dir": 0.0, "gp|rw": 0.0, "lifeM|rw": 0.0}
+  [own, e(1-10)]
+    seed 0: net 0.5039 dir 0.4937 rw 0.5036 I 0.6196 P 0.4126
+    seed 1: net 0.4924 dir 0.4820 rw 0.4928 I 0.5981 P 0.3993
+    seed 2: net 0.4934 dir 0.4857 rw 0.4932 I 0.6049 P 0.4031
+    dir - net: -0.0103 [-0.0138, -0.0074] ; -0.0104 [-0.0130, -0.0081] ; -0.0078 [-0.0102, -0.0054]
+    rw - net: -0.0003 [-0.0019, +0.0008] ; +0.0004 [-0.0009, +0.0015] ; -0.0003 [-0.0007, +0.0002]
+    dir - rw: -0.0099 [-0.0126, -0.0075] ; -0.0108 [-0.0133, -0.0086] ; -0.0075 [-0.0099, -0.0051]
+  [own, e(1-3)]
+    seed 0: net 0.6961 dir 0.6928 rw 0.6967 I 0.8062 P 0.6557
+    seed 1: net 0.6732 dir 0.6693 rw 0.6746 I 0.7623 P 0.6295
+    seed 2: net 0.6831 dir 0.6818 rw 0.6827 I 0.7806 P 0.6404
+    dir - net: -0.0033 [-0.0062, +0.0002] ; -0.0039 [-0.0073, -0.0007] ; -0.0013 [-0.0049, +0.0034]
+    rw - net: +0.0006 [-0.0004, +0.0014] ; +0.0013 [+0.0001, +0.0027] ; -0.0004 [-0.0009, +0.0002]
+    dir - rw: -0.0039 [-0.0067, -0.0006] ; -0.0053 [-0.0087, -0.0022] ; -0.0009 [-0.0044, +0.0035]
+  [own, e(1-10)] per environment, dir - net | rw - net:
+    stationary  -0.0106 [-0.0162, -0.0052] ; -0.0086 [-0.0118, -0.0057] ; -0.0083 [-0.0112, -0.0055]   | +0.0015 [-0.0018, +0.0043] ; +0.0028 [+0.0001, +0.0059] ; -0.0002 [-0.0018, +0.0010]
+    gradual     -0.0076 [-0.0116, -0.0037] ; -0.0075 [-0.0113, -0.0041] ; -0.0074 [-0.0110, -0.0040]   | -0.0011 [-0.0042, +0.0015] ; +0.0006 [-0.0007, +0.0021] ; +0.0001 [-0.0011, +0.0013]
+    abrupt      -0.0055 [-0.0127, +0.0032] ; -0.0151 [-0.0263, -0.0076] ; -0.0064 [-0.0115, -0.0008]   | -0.0004 [-0.0020, +0.0011] ; +0.0013 [-0.0017, +0.0057] ; -0.0001 [-0.0011, +0.0008]
+    recurring   -0.0078 [-0.0122, -0.0038] ; -0.0095 [-0.0136, -0.0055] ; -0.0082 [-0.0126, -0.0036]   | -0.0013 [-0.0042, +0.0007] ; -0.0011 [-0.0036, +0.0009] ; -0.0003 [-0.0013, +0.0006]
+    svs         -0.0122 [-0.0191, -0.0054] ; -0.0103 [-0.0181, -0.0039] ; -0.0088 [-0.0183, +0.0004]   | +0.0009 [-0.0013, +0.0032] ; -0.0011 [-0.0026, +0.0006] ; -0.0011 [-0.0025, +0.0001]
+    svs-rec     -0.0107 [-0.0216, -0.0025] ; -0.0083 [-0.0172, -0.0020] ; -0.0120 [-0.0202, -0.0053]   | +0.0015 [+0.0002, +0.0029] ; +0.0021 [+0.0004, +0.0041] ; +0.0008 [-0.0004, +0.0022]
+    rec3        -0.0177 [-0.0364, -0.0055] ; -0.0137 [-0.0235, -0.0063] ; -0.0036 [-0.0101, +0.0055]   | -0.0035 [-0.0119, +0.0012] ; -0.0018 [-0.0091, +0.0027] ; -0.0009 [-0.0029, +0.0007]
+  [own, e(1-10)] six changing environments by k_eff, dir - net:
+    k=0    -0.0101 [-0.0257, +0.0010] ; -0.0047 [-0.0190, +0.0119] ; -0.0106 [-0.0311, +0.0046]
+    k=1-2  +0.0114 [+0.0006, +0.0265] ; -0.0003 [-0.0102, +0.0104] ; +0.0039 [-0.0063, +0.0167]
+    k=3-7  -0.0067 [-0.0141, +0.0014] ; -0.0110 [-0.0197, -0.0035] ; -0.0067 [-0.0155, +0.0017]
+    k>=8   -0.0131 [-0.0187, -0.0089] ; -0.0113 [-0.0151, -0.0080] ; -0.0087 [-0.0121, -0.0056]
+  [life, e(1-10)]
+    seed 0: net 0.5405 dir 0.5299 rw 0.5394
+    seed 1: net 0.5398 dir 0.5291 rw 0.5402
+    seed 2: net 0.5323 dir 0.5237 rw 0.5315
+    dir - net: -0.0105 [-0.0138, -0.0076] ; -0.0107 [-0.0133, -0.0082] ; -0.0085 [-0.0109, -0.0062]
+    rw - net: -0.0011 [-0.0028, +0.0002] ; +0.0004 [-0.0011, +0.0016] ; -0.0008 [-0.0014, -0.0003]
+    dir - rw: -0.0095 [-0.0121, -0.0071] ; -0.0110 [-0.0134, -0.0088] ; -0.0077 [-0.0100, -0.0054]
+  [life, e(1-3)]
+    seed 0: net 0.8021 dir 0.7975 rw 0.8013
+    seed 1: net 0.8033 dir 0.7974 rw 0.8043
+    seed 2: net 0.7996 dir 0.7954 rw 0.7976
+    dir - net: -0.0046 [-0.0081, -0.0008] ; -0.0059 [-0.0101, -0.0022] ; -0.0042 [-0.0078, -0.0007]
+    rw - net: -0.0007 [-0.0019, +0.0003] ; +0.0010 [-0.0005, +0.0029] ; -0.0020 [-0.0031, -0.0011]
+    dir - rw: -0.0039 [-0.0073, -0.0001] ; -0.0069 [-0.0113, -0.0030] ; -0.0022 [-0.0055, +0.0014]
+  [life, e(1-10)] per environment, dir - net | rw - net:
+    stationary  -0.0083 [-0.0121, -0.0043] ; -0.0081 [-0.0116, -0.0047] ; -0.0085 [-0.0121, -0.0049]   | +0.0012 [-0.0004, +0.0031] ; +0.0036 [+0.0003, +0.0076] ; -0.0014 [-0.0033, +0.0002]
+    gradual     -0.0054 [-0.0100, -0.0011] ; -0.0056 [-0.0105, -0.0011] ; -0.0066 [-0.0099, -0.0036]   | -0.0018 [-0.0037, +0.0003] ; +0.0004 [-0.0008, +0.0017] ; -0.0009 [-0.0020, +0.0000]
+    abrupt      -0.0051 [-0.0122, +0.0030] ; -0.0165 [-0.0287, -0.0082] ; -0.0036 [-0.0074, +0.0009]   | -0.0006 [-0.0025, +0.0015] ; +0.0018 [-0.0014, +0.0058] ; +0.0004 [-0.0005, +0.0013]
+    recurring   -0.0128 [-0.0216, -0.0053] ; -0.0109 [-0.0151, -0.0068] ; -0.0121 [-0.0172, -0.0072]   | -0.0023 [-0.0062, +0.0002] ; -0.0011 [-0.0024, +0.0001] ; -0.0008 [-0.0017, +0.0001]
+    svs         -0.0162 [-0.0254, -0.0086] ; -0.0122 [-0.0197, -0.0052] ; -0.0116 [-0.0205, -0.0029]   | -0.0003 [-0.0045, +0.0031] ; -0.0013 [-0.0035, +0.0008] ; -0.0017 [-0.0035, -0.0001]
+    svs-rec     -0.0136 [-0.0244, -0.0041] ; -0.0100 [-0.0182, -0.0038] ; -0.0111 [-0.0209, -0.0017]   | +0.0010 [-0.0007, +0.0029] ; +0.0019 [-0.0003, +0.0044] ; +0.0003 [-0.0009, +0.0017]
+    rec3        -0.0125 [-0.0263, -0.0029] ; -0.0112 [-0.0217, -0.0036] ; -0.0063 [-0.0111, -0.0017]   | -0.0049 [-0.0144, +0.0008] ; -0.0027 [-0.0110, +0.0023] ; -0.0018 [-0.0039, +0.0002]
+  [life, e(1-10)] six changing environments by k_eff, dir - net:
+    k=0    -0.0143 [-0.0294, -0.0043] ; -0.0075 [-0.0256, +0.0102] ; -0.0137 [-0.0351, +0.0024]
+    k=1-2  +0.0136 [+0.0030, +0.0284] ; -0.0005 [-0.0104, +0.0107] ; +0.0038 [-0.0062, +0.0165]
+    k=3-7  -0.0071 [-0.0149, +0.0014] ; -0.0118 [-0.0210, -0.0041] ; -0.0066 [-0.0169, +0.0036]
+    k>=8   -0.0143 [-0.0194, -0.0102] ; -0.0117 [-0.0155, -0.0083] ; -0.0100 [-0.0130, -0.0073]
+  [gp, e(1-10)]
+    seed 0: net 0.4178 dir 0.4095 rw 0.4170 I 0.5052 P 0.3296
+    seed 1: net 0.4180 dir 0.4097 rw 0.4176 I 0.5052 P 0.3296
+    seed 2: net 0.4166 dir 0.4098 rw 0.4161 I 0.5052 P 0.3296
+    dir - net: -0.0083 [-0.0097, -0.0071] ; -0.0083 [-0.0095, -0.0071] ; -0.0068 [-0.0080, -0.0057]
+    rw - net: -0.0008 [-0.0012, -0.0004] ; -0.0004 [-0.0010, +0.0001] ; -0.0005 [-0.0009, -0.0002]
+    dir - rw: -0.0075 [-0.0087, -0.0064] ; -0.0079 [-0.0090, -0.0067] ; -0.0063 [-0.0075, -0.0052]
+  [gp, e(1-3)]
+    seed 0: net 0.5744 dir 0.5691 rw 0.5743 I 0.6567 P 0.5231
+    seed 1: net 0.5747 dir 0.5693 rw 0.5747 I 0.6567 P 0.5231
+    seed 2: net 0.5740 dir 0.5699 rw 0.5738 I 0.6567 P 0.5231
+    dir - net: -0.0053 [-0.0073, -0.0035] ; -0.0054 [-0.0069, -0.0040] ; -0.0041 [-0.0054, -0.0028]
+    rw - net: -0.0001 [-0.0005, +0.0003] ; -0.0001 [-0.0006, +0.0004] ; -0.0002 [-0.0005, +0.0000]
+    dir - rw: -0.0052 [-0.0071, -0.0035] ; -0.0053 [-0.0070, -0.0038] ; -0.0039 [-0.0052, -0.0026]
+
+######## ITEM 2 (exploratory): corrected decomposition on the writer geometries; second relevant direction
+
+  ==== split b (k_eff >= 1; tau 0.05; fixed readouts)
+  [d0.125:0.5, rank-1 worlds, six changing]
+    net0   X 0.3528 -> P 0.2683; shares O +117% M -0% W -17%; off-subspace 0.258; closes +60% of identity -> P
+    net1   X 0.3528 -> P 0.2683; shares O +117% M -0% W -17%; off-subspace 0.256; closes +60% of identity -> P
+    net2   X 0.3526 -> P 0.2683; shares O +116% M -0% W -16%; off-subspace 0.256; closes +60% of identity -> P
+    dir0   X 0.3428 -> P 0.2683; shares O +114% M -0% W -14%; off-subspace 0.221; closes +65% of identity -> P
+    dir1   X 0.3420 -> P 0.2683; shares O +115% M -0% W -15%; off-subspace 0.221; closes +65% of identity -> P
+    dir2   X 0.3426 -> P 0.2683; shares O +114% M -0% W -14%; off-subspace 0.220; closes +65% of identity -> P
+    rw0    X 0.3527 -> P 0.2683; shares O +117% M -0% W -17%; off-subspace 0.258; closes +60% of identity -> P
+    rw1    X 0.3522 -> P 0.2683; shares O +117% M -0% W -17%; off-subspace 0.257; closes +60% of identity -> P
+    rw2    X 0.3526 -> P 0.2683; shares O +116% M -0% W -16%; off-subspace 0.258; closes +60% of identity -> P
+    I      X 0.4785 -> P 0.2683; shares O +100% M -0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4906 -> P 0.2683; shares O +104% M +0% W -4%; off-subspace 0.749; closes -6% of identity -> P
+    rand2  X 0.5471 -> P 0.2683; shares O +100% M +0% W -0%; off-subspace 0.751; closes -33% of identity -> P
+  [d0.125:0.5, rank-1 worlds, stationary]
+    net0   X 0.2921 -> P 0.2527; shares O +124% M -0% W -24%; off-subspace 0.114; closes +81% of identity -> P
+    net1   X 0.2955 -> P 0.2527; shares O +124% M -0% W -24%; off-subspace 0.121; closes +79% of identity -> P
+    net2   X 0.2929 -> P 0.2527; shares O +117% M +0% W -17%; off-subspace 0.112; closes +81% of identity -> P
+    dir0   X 0.2785 -> P 0.2527; shares O +103% M -0% W -3%; off-subspace 0.054; closes +88% of identity -> P
+    dir1   X 0.2797 -> P 0.2527; shares O +106% M -0% W -6%; off-subspace 0.059; closes +87% of identity -> P
+    dir2   X 0.2785 -> P 0.2527; shares O +100% M +0% W +0%; off-subspace 0.057; closes +88% of identity -> P
+    rw0    X 0.2931 -> P 0.2527; shares O +121% M -0% W -21%; off-subspace 0.115; closes +81% of identity -> P
+    rw1    X 0.2960 -> P 0.2527; shares O +119% M -0% W -19%; off-subspace 0.121; closes +79% of identity -> P
+    rw2    X 0.2941 -> P 0.2527; shares O +116% M +0% W -16%; off-subspace 0.114; closes +80% of identity -> P
+    I      X 0.4614 -> P 0.2527; shares O +100% M -0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4728 -> P 0.2527; shares O +103% M +0% W -3%; off-subspace 0.753; closes -5% of identity -> P
+    rand2  X 0.5313 -> P 0.2527; shares O +101% M +0% W -1%; off-subspace 0.756; closes -33% of identity -> P
+  [d0.125:0.5, rank-1 worlds, all seven]
+    net0   X 0.3441 -> P 0.2661; shares O +118% M -0% W -18%; off-subspace 0.238; closes +63% of identity -> P
+    net1   X 0.3446 -> P 0.2661; shares O +117% M -0% W -17%; off-subspace 0.237; closes +63% of identity -> P
+    net2   X 0.3441 -> P 0.2661; shares O +116% M -0% W -16%; off-subspace 0.235; closes +63% of identity -> P
+    dir0   X 0.3336 -> P 0.2661; shares O +113% M -0% W -13%; off-subspace 0.197; closes +68% of identity -> P
+    dir1   X 0.3331 -> P 0.2661; shares O +114% M -0% W -14%; off-subspace 0.198; closes +68% of identity -> P
+    dir2   X 0.3334 -> P 0.2661; shares O +113% M -0% W -13%; off-subspace 0.196; closes +68% of identity -> P
+    rw0    X 0.3442 -> P 0.2661; shares O +117% M -0% W -17%; off-subspace 0.238; closes +63% of identity -> P
+    rw1    X 0.3442 -> P 0.2661; shares O +118% M -0% W -18%; off-subspace 0.237; closes +63% of identity -> P
+    rw2    X 0.3443 -> P 0.2661; shares O +116% M -0% W -16%; off-subspace 0.237; closes +63% of identity -> P
+    I      X 0.4760 -> P 0.2661; shares O +100% M -0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4881 -> P 0.2661; shares O +104% M +0% W -4%; off-subspace 0.749; closes -6% of identity -> P
+    rand2  X 0.5448 -> P 0.2661; shares O +100% M +0% W -0%; off-subspace 0.751; closes -33% of identity -> P
+  [d0.125:0.5, rank-2 worlds, six changing]
+    net0   X 0.4936 -> P 0.3978; shares O +84% M +18% W -2%; off-subspace 0.181; closes +31% of identity -> P
+    net1   X 0.4947 -> P 0.3978; shares O +81% M +20% W -1%; off-subspace 0.177; closes +30% of identity -> P
+    net2   X 0.4939 -> P 0.3978; shares O +81% M +19% W -1%; off-subspace 0.178; closes +30% of identity -> P
+    dir0   X 0.4886 -> P 0.3978; shares O +88% M +15% W -3%; off-subspace 0.182; closes +34% of identity -> P
+    dir1   X 0.4891 -> P 0.3978; shares O +87% M +17% W -3%; off-subspace 0.181; closes +34% of identity -> P
+    dir2   X 0.4887 -> P 0.3978; shares O +87% M +17% W -4%; off-subspace 0.180; closes +34% of identity -> P
+    rw0    X 0.4936 -> P 0.3978; shares O +83% M +19% W -1%; off-subspace 0.184; closes +31% of identity -> P
+    rw1    X 0.4936 -> P 0.3978; shares O +82% M +21% W -2%; off-subspace 0.182; closes +31% of identity -> P
+    rw2    X 0.4936 -> P 0.3978; shares O +83% M +18% W -1%; off-subspace 0.183; closes +31% of identity -> P
+    I      X 0.5357 -> P 0.3978; shares O +100% M +0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5648 -> P 0.3978; shares O +94% M +6% W -0%; off-subspace 0.500; closes -21% of identity -> P
+    rand2  X 0.6357 -> P 0.3978; shares O +74% M +25% W +2%; off-subspace 0.504; closes -73% of identity -> P
+  [d0.125:0.5, rank-2 worlds, stationary]
+    net0   X 0.4253 -> P 0.3661; shares O +72% M +24% W +4%; off-subspace 0.086; closes +56% of identity -> P
+    net1   X 0.4283 -> P 0.3661; shares O +66% M +29% W +5%; off-subspace 0.088; closes +54% of identity -> P
+    net2   X 0.4278 -> P 0.3661; shares O +67% M +30% W +3%; off-subspace 0.084; closes +54% of identity -> P
+    dir0   X 0.4250 -> P 0.3661; shares O +77% M +20% W +3%; off-subspace 0.093; closes +56% of identity -> P
+    dir1   X 0.4283 -> P 0.3661; shares O +77% M +19% W +3%; off-subspace 0.099; closes +54% of identity -> P
+    dir2   X 0.4260 -> P 0.3661; shares O +75% M +18% W +6%; off-subspace 0.092; closes +55% of identity -> P
+    rw0    X 0.4273 -> P 0.3661; shares O +72% M +22% W +6%; off-subspace 0.093; closes +54% of identity -> P
+    rw1    X 0.4312 -> P 0.3661; shares O +68% M +29% W +3%; off-subspace 0.096; closes +52% of identity -> P
+    rw2    X 0.4280 -> P 0.3661; shares O +71% M +26% W +3%; off-subspace 0.092; closes +54% of identity -> P
+    I      X 0.5003 -> P 0.3661; shares O +100% M -0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5374 -> P 0.3661; shares O +97% M +4% W -1%; off-subspace 0.497; closes -28% of identity -> P
+    rand2  X 0.5966 -> P 0.3661; shares O +69% M +31% W +0%; off-subspace 0.508; closes -72% of identity -> P
+  [d0.125:0.5, rank-2 worlds, all seven]
+    net0   X 0.4832 -> P 0.3930; shares O +82% M +19% W -1%; off-subspace 0.166; closes +34% of identity -> P
+    net1   X 0.4845 -> P 0.3930; shares O +80% M +21% W -0%; off-subspace 0.164; closes +33% of identity -> P
+    net2   X 0.4838 -> P 0.3930; shares O +80% M +20% W -0%; off-subspace 0.164; closes +34% of identity -> P
+    dir0   X 0.4789 -> P 0.3930; shares O +87% M +15% W -3%; off-subspace 0.169; closes +37% of identity -> P
+    dir1   X 0.4798 -> P 0.3930; shares O +86% M +17% W -3%; off-subspace 0.169; closes +37% of identity -> P
+    dir2   X 0.4791 -> P 0.3930; shares O +85% M +17% W -3%; off-subspace 0.167; closes +37% of identity -> P
+    rw0    X 0.4835 -> P 0.3930; shares O +82% M +19% W -1%; off-subspace 0.170; closes +34% of identity -> P
+    rw1    X 0.4840 -> P 0.3930; shares O +80% M +22% W -2%; off-subspace 0.169; closes +34% of identity -> P
+    rw2    X 0.4836 -> P 0.3930; shares O +81% M +19% W -0%; off-subspace 0.170; closes +34% of identity -> P
+    I      X 0.5303 -> P 0.3930; shares O +100% M -0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5606 -> P 0.3930; shares O +94% M +6% W -0%; off-subspace 0.499; closes -22% of identity -> P
+    rand2  X 0.6297 -> P 0.3930; shares O +73% M +25% W +1%; off-subspace 0.505; closes -72% of identity -> P
+  [d1:1, rank-1 worlds, six changing]
+    net0   X 0.3957 -> P 0.3636; shares O +134% M +0% W -34%; off-subspace 0.258; closes +72% of identity -> P
+    net1   X 0.3957 -> P 0.3636; shares O +134% M +0% W -34%; off-subspace 0.256; closes +72% of identity -> P
+    net2   X 0.3960 -> P 0.3636; shares O +132% M -0% W -32%; off-subspace 0.256; closes +72% of identity -> P
+    dir0   X 0.3908 -> P 0.3636; shares O +129% M +0% W -29%; off-subspace 0.221; closes +76% of identity -> P
+    dir1   X 0.3905 -> P 0.3636; shares O +132% M +0% W -32%; off-subspace 0.221; closes +77% of identity -> P
+    dir2   X 0.3911 -> P 0.3636; shares O +129% M +0% W -29%; off-subspace 0.220; closes +76% of identity -> P
+    rw0    X 0.3956 -> P 0.3636; shares O +135% M -0% W -35%; off-subspace 0.258; closes +72% of identity -> P
+    rw1    X 0.3955 -> P 0.3636; shares O +135% M +0% W -35%; off-subspace 0.257; closes +72% of identity -> P
+    rw2    X 0.3961 -> P 0.3636; shares O +133% M +0% W -33%; off-subspace 0.258; closes +72% of identity -> P
+    I      X 0.4785 -> P 0.3636; shares O +100% M +0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4697 -> P 0.3636; shares O +103% M +0% W -3%; off-subspace 0.749; closes +8% of identity -> P
+    rand2  X 0.4706 -> P 0.3636; shares O +102% M -0% W -2%; off-subspace 0.751; closes +7% of identity -> P
+  [d1:1, rank-1 worlds, stationary]
+    net0   X 0.3578 -> P 0.3465; shares O +177% M +0% W -77%; off-subspace 0.114; closes +90% of identity -> P
+    net1   X 0.3591 -> P 0.3465; shares O +174% M +0% W -74%; off-subspace 0.121; closes +89% of identity -> P
+    net2   X 0.3581 -> P 0.3465; shares O +166% M -0% W -66%; off-subspace 0.112; closes +90% of identity -> P
+    dir0   X 0.3524 -> P 0.3465; shares O +142% M +0% W -42%; off-subspace 0.054; closes +95% of identity -> P
+    dir1   X 0.3528 -> P 0.3465; shares O +148% M -0% W -48%; off-subspace 0.059; closes +94% of identity -> P
+    dir2   X 0.3525 -> P 0.3465; shares O +136% M +0% W -36%; off-subspace 0.057; closes +95% of identity -> P
+    rw0    X 0.3579 -> P 0.3465; shares O +175% M -0% W -75%; off-subspace 0.115; closes +90% of identity -> P
+    rw1    X 0.3590 -> P 0.3465; shares O +169% M +0% W -69%; off-subspace 0.121; closes +89% of identity -> P
+    rw2    X 0.3582 -> P 0.3465; shares O +169% M -0% W -69%; off-subspace 0.114; closes +90% of identity -> P
+    I      X 0.4614 -> P 0.3465; shares O +100% M +0% W -0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4540 -> P 0.3465; shares O +103% M +0% W -3%; off-subspace 0.753; closes +6% of identity -> P
+    rand2  X 0.4528 -> P 0.3465; shares O +103% M -0% W -3%; off-subspace 0.756; closes +7% of identity -> P
+  [d1:1, rank-1 worlds, all seven]
+    net0   X 0.3903 -> P 0.3612; shares O +136% M +0% W -36%; off-subspace 0.238; closes +75% of identity -> P
+    net1   X 0.3904 -> P 0.3612; shares O +136% M -0% W -36%; off-subspace 0.237; closes +75% of identity -> P
+    net2   X 0.3906 -> P 0.3612; shares O +134% M +0% W -34%; off-subspace 0.235; closes +74% of identity -> P
+    dir0   X 0.3853 -> P 0.3612; shares O +129% M +0% W -29%; off-subspace 0.197; closes +79% of identity -> P
+    dir1   X 0.3851 -> P 0.3612; shares O +133% M +0% W -33%; off-subspace 0.198; closes +79% of identity -> P
+    dir2   X 0.3856 -> P 0.3612; shares O +129% M +0% W -29%; off-subspace 0.196; closes +79% of identity -> P
+    rw0    X 0.3902 -> P 0.3612; shares O +137% M +0% W -37%; off-subspace 0.238; closes +75% of identity -> P
+    rw1    X 0.3903 -> P 0.3612; shares O +137% M +0% W -37%; off-subspace 0.237; closes +75% of identity -> P
+    rw2    X 0.3906 -> P 0.3612; shares O +135% M +0% W -35%; off-subspace 0.237; closes +74% of identity -> P
+    I      X 0.4760 -> P 0.3612; shares O +100% M +0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4674 -> P 0.3612; shares O +103% M +0% W -3%; off-subspace 0.749; closes +7% of identity -> P
+    rand2  X 0.4680 -> P 0.3612; shares O +102% M -0% W -2%; off-subspace 0.751; closes +7% of identity -> P
+  [d1:1, rank-2 worlds, six changing]
+    net0   X 0.5005 -> P 0.4689; shares O +85% M +10% W +5%; off-subspace 0.181; closes +53% of identity -> P
+    net1   X 0.5005 -> P 0.4689; shares O +82% M +10% W +7%; off-subspace 0.177; closes +53% of identity -> P
+    net2   X 0.5003 -> P 0.4689; shares O +83% M +10% W +7%; off-subspace 0.178; closes +53% of identity -> P
+    dir0   X 0.4990 -> P 0.4689; shares O +95% M +7% W -2%; off-subspace 0.182; closes +55% of identity -> P
+    dir1   X 0.4987 -> P 0.4689; shares O +94% M +9% W -3%; off-subspace 0.181; closes +55% of identity -> P
+    dir2   X 0.4986 -> P 0.4689; shares O +93% M +9% W -2%; off-subspace 0.180; closes +56% of identity -> P
+    rw0    X 0.5009 -> P 0.4689; shares O +87% M +10% W +3%; off-subspace 0.184; closes +52% of identity -> P
+    rw1    X 0.5004 -> P 0.4689; shares O +87% M +11% W +2%; off-subspace 0.182; closes +53% of identity -> P
+    rw2    X 0.5008 -> P 0.4689; shares O +87% M +9% W +4%; off-subspace 0.183; closes +52% of identity -> P
+    I      X 0.5357 -> P 0.4689; shares O +100% M -0% W -0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5342 -> P 0.4689; shares O +92% M +3% W +4%; off-subspace 0.500; closes +2% of identity -> P
+    rand2  X 0.5364 -> P 0.4689; shares O +81% M +15% W +4%; off-subspace 0.504; closes -1% of identity -> P
+  [d1:1, rank-2 worlds, stationary]
+    net0   X 0.4508 -> P 0.4342; shares O +72% M +11% W +16%; off-subspace 0.086; closes +75% of identity -> P
+    net1   X 0.4527 -> P 0.4342; shares O +66% M +12% W +22%; off-subspace 0.088; closes +72% of identity -> P
+    net2   X 0.4519 -> P 0.4342; shares O +67% M +16% W +17%; off-subspace 0.084; closes +73% of identity -> P
+    dir0   X 0.4510 -> P 0.4342; shares O +84% M +14% W +2%; off-subspace 0.093; closes +75% of identity -> P
+    dir1   X 0.4528 -> P 0.4342; shares O +83% M +11% W +6%; off-subspace 0.099; closes +72% of identity -> P
+    dir2   X 0.4516 -> P 0.4342; shares O +81% M +8% W +12%; off-subspace 0.092; closes +74% of identity -> P
+    rw0    X 0.4517 -> P 0.4342; shares O +75% M +10% W +14%; off-subspace 0.093; closes +74% of identity -> P
+    rw1    X 0.4537 -> P 0.4342; shares O +71% M +14% W +15%; off-subspace 0.096; closes +70% of identity -> P
+    rw2    X 0.4522 -> P 0.4342; shares O +75% M +14% W +12%; off-subspace 0.092; closes +73% of identity -> P
+    I      X 0.5003 -> P 0.4342; shares O +100% M +0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5007 -> P 0.4342; shares O +94% M +2% W +4%; off-subspace 0.497; closes -1% of identity -> P
+    rand2  X 0.4999 -> P 0.4342; shares O +78% M +18% W +4%; off-subspace 0.508; closes +1% of identity -> P
+  [d1:1, rank-2 worlds, all seven]
+    net0   X 0.4929 -> P 0.4636; shares O +84% M +10% W +6%; off-subspace 0.166; closes +56% of identity -> P
+    net1   X 0.4932 -> P 0.4636; shares O +81% M +11% W +8%; off-subspace 0.164; closes +56% of identity -> P
+    net2   X 0.4929 -> P 0.4636; shares O +81% M +10% W +8%; off-subspace 0.164; closes +56% of identity -> P
+    dir0   X 0.4917 -> P 0.4636; shares O +94% M +7% W -2%; off-subspace 0.169; closes +58% of identity -> P
+    dir1   X 0.4917 -> P 0.4636; shares O +93% M +9% W -2%; off-subspace 0.169; closes +58% of identity -> P
+    dir2   X 0.4914 -> P 0.4636; shares O +92% M +9% W -1%; off-subspace 0.167; closes +58% of identity -> P
+    rw0    X 0.4934 -> P 0.4636; shares O +86% M +10% W +4%; off-subspace 0.170; closes +55% of identity -> P
+    rw1    X 0.4933 -> P 0.4636; shares O +85% M +12% W +3%; off-subspace 0.169; closes +55% of identity -> P
+    rw2    X 0.4934 -> P 0.4636; shares O +86% M +10% W +5%; off-subspace 0.170; closes +55% of identity -> P
+    I      X 0.5303 -> P 0.4636; shares O +100% M -0% W -0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5291 -> P 0.4636; shares O +92% M +3% W +4%; off-subspace 0.499; closes +2% of identity -> P
+    rand2  X 0.5308 -> P 0.4636; shares O +81% M +15% W +4%; off-subspace 0.505; closes -1% of identity -> P
+  second-direction metrics (rank-2 worlds, k_eff >= 1): mean per geometry; dir - net and rw - net (95% CI)
+  [all seven]
+    on       net0 0.832 net1 0.834 net2 0.834 dir0 0.829 dir1 0.829 dir2 0.831 rw0 0.828 rw1 0.829 rw2 0.828 I 0.500 rand4 0.501 rand2 0.496
+      dir - net: -0.0028 [-0.0046, -0.0011] ; -0.0052 [-0.0070, -0.0036] ; -0.0028 [-0.0048, -0.0011]
+      rw - net: -0.0040 [-0.0048, -0.0033] ; -0.0050 [-0.0056, -0.0043] ; -0.0055 [-0.0062, -0.0049]
+    s2       net0 0.220 net1 0.209 net2 0.216 dir0 0.254 dir1 0.247 dir2 0.251 rw0 0.213 rw1 0.208 rw2 0.215 I 1.000 rand4 0.286 rand2 0.139
+      dir - net: +0.0344 [+0.0318, +0.0372] ; +0.0385 [+0.0359, +0.0413] ; +0.0346 [+0.0322, +0.0372]
+      rw - net: -0.0061 [-0.0074, -0.0048] ; -0.0010 [-0.0022, +0.0003] ; -0.0009 [-0.0018, +0.0001]
+    present2 net0 0.851 net1 0.830 net2 0.841 dir0 0.883 dir1 0.874 dir2 0.875 rw0 0.855 rw1 0.834 rw2 0.854 I 1.000 rand4 0.921 rand2 0.572
+      dir - net: +0.0326 [+0.0265, +0.0386] ; +0.0435 [+0.0373, +0.0497] ; +0.0344 [+0.0282, +0.0400]
+      rw - net: +0.0047 [+0.0010, +0.0079] ; +0.0035 [+0.0000, +0.0068] ; +0.0130 [+0.0094, +0.0164]
+    align    net0 0.790 net1 0.787 net2 0.791 dir0 0.804 dir1 0.800 dir2 0.804 rw0 0.791 rw1 0.787 rw2 0.791 I 0.496 rand4 0.499 rand2 0.496
+      dir - net: +0.0134 [+0.0108, +0.0157] ; +0.0139 [+0.0115, +0.0159] ; +0.0131 [+0.0105, +0.0152]
+      rw - net: +0.0003 [-0.0008, +0.0015] ; +0.0004 [-0.0006, +0.0015] ; +0.0005 [-0.0006, +0.0016]
+  [six changing]
+    on       net0 0.818 net1 0.821 net2 0.820 dir0 0.816 dir1 0.817 dir2 0.818 rw0 0.814 rw1 0.817 rw2 0.815 I 0.500 rand4 0.501 rand2 0.496
+      dir - net: -0.0021 [-0.0041, -0.0003] ; -0.0043 [-0.0063, -0.0025] ; -0.0021 [-0.0041, -0.0001]
+      rw - net: -0.0035 [-0.0044, -0.0028] ; -0.0044 [-0.0051, -0.0037] ; -0.0052 [-0.0060, -0.0045]
+    s2       net0 0.217 net1 0.207 net2 0.215 dir0 0.252 dir1 0.246 dir2 0.249 rw0 0.212 rw1 0.207 rw2 0.214 I 1.000 rand4 0.287 rand2 0.138
+      dir - net: +0.0345 [+0.0317, +0.0374] ; +0.0389 [+0.0360, +0.0419] ; +0.0346 [+0.0320, +0.0373]
+      rw - net: -0.0053 [-0.0066, -0.0037] ; -0.0003 [-0.0017, +0.0012] ; -0.0003 [-0.0014, +0.0007]
+    present2 net0 0.849 net1 0.830 net2 0.841 dir0 0.883 dir1 0.874 dir2 0.876 rw0 0.854 rw1 0.835 rw2 0.855 I 1.000 rand4 0.919 rand2 0.573
+      dir - net: +0.0339 [+0.0275, +0.0405] ; +0.0444 [+0.0374, +0.0513] ; +0.0346 [+0.0283, +0.0411]
+      rw - net: +0.0055 [+0.0014, +0.0093] ; +0.0049 [+0.0009, +0.0089] ; +0.0139 [+0.0098, +0.0176]
+    align    net0 0.774 net1 0.771 net2 0.775 dir0 0.788 dir1 0.786 dir2 0.788 rw0 0.775 rw1 0.772 rw2 0.775 I 0.495 rand4 0.499 rand2 0.496
+      dir - net: +0.0143 [+0.0115, +0.0169] ; +0.0150 [+0.0125, +0.0173] ; +0.0137 [+0.0109, +0.0162]
+      rw - net: +0.0006 [-0.0007, +0.0019] ; +0.0006 [-0.0006, +0.0018] ; +0.0006 [-0.0006, +0.0016]
+  [stationary]
+    on       net0 0.914 net1 0.912 net2 0.915 dir0 0.907 dir1 0.901 dir2 0.908 rw0 0.907 rw1 0.904 rw2 0.908 I 0.500 rand4 0.503 rand2 0.492
+      dir - net: -0.0072 [-0.0110, -0.0032] ; -0.0111 [-0.0138, -0.0085] ; -0.0072 [-0.0104, -0.0041]
+      rw - net: -0.0070 [-0.0081, -0.0056] ; -0.0081 [-0.0097, -0.0062] ; -0.0076 [-0.0089, -0.0061]
+    s2       net0 0.232 net1 0.219 net2 0.226 dir0 0.266 dir1 0.255 dir2 0.260 rw0 0.221 rw1 0.213 rw2 0.221 I 1.000 rand4 0.285 rand2 0.140
+      dir - net: +0.0336 [+0.0272, +0.0401] ; +0.0366 [+0.0317, +0.0416] ; +0.0346 [+0.0285, +0.0405]
+      rw - net: -0.0113 [-0.0143, -0.0084] ; -0.0053 [-0.0079, -0.0028] ; -0.0042 [-0.0069, -0.0019]
+    present2 net0 0.862 net1 0.834 net2 0.840 dir0 0.887 dir1 0.872 dir2 0.873 rw0 0.863 rw1 0.829 rw2 0.847 I 1.000 rand4 0.932 rand2 0.564
+      dir - net: +0.0248 [+0.0104, +0.0405] ; +0.0376 [+0.0253, +0.0483] ; +0.0333 [+0.0226, +0.0447]
+      rw - net: +0.0002 [-0.0065, +0.0067] ; -0.0050 [-0.0105, +0.0008] ; +0.0075 [+0.0015, +0.0139]
+    align    net0 0.889 net1 0.880 net2 0.886 dir0 0.897 dir1 0.887 dir2 0.895 rw0 0.887 rw1 0.879 rw2 0.885 I 0.500 rand4 0.502 rand2 0.497
+      dir - net: +0.0080 [+0.0024, +0.0138] ; +0.0072 [+0.0020, +0.0122] ; +0.0092 [+0.0032, +0.0146]
+      rw - net: -0.0013 [-0.0037, +0.0009] ; -0.0009 [-0.0032, +0.0016] ; -0.0001 [-0.0037, +0.0035]
+  rank-1 worlds (k_eff >= 1, all seven): on-subspace mass and top-1 alignment, dir - net and rw - net
+    on     dir - net: +0.0411 [+0.0383, +0.0440] ; +0.0398 [+0.0371, +0.0426] ; +0.0392 [+0.0368, +0.0418]
+    on     rw - net: +0.0002 [-0.0004, +0.0010] ; -0.0005 [-0.0013, +0.0002] ; -0.0022 [-0.0029, -0.0016]
+    align  dir - net: +0.0239 [+0.0213, +0.0266] ; +0.0270 [+0.0244, +0.0300] ; +0.0247 [+0.0223, +0.0272]
+    align  rw - net: +0.0021 [+0.0011, +0.0031] ; +0.0020 [+0.0010, +0.0030] ; +0.0016 [+0.0009, +0.0024]
+
+  ==== split c1 (k_eff >= 1; tau 0.05; fixed readouts)
+  [d0.125:0.5, rank-1 worlds, six changing]
+    net0   X 0.3457 -> P 0.2632; shares O +117% M +0% W -17%; off-subspace 0.257; closes +60% of identity -> P
+    net1   X 0.3453 -> P 0.2632; shares O +116% M -0% W -16%; off-subspace 0.255; closes +60% of identity -> P
+    net2   X 0.3445 -> P 0.2632; shares O +118% M -0% W -18%; off-subspace 0.253; closes +60% of identity -> P
+    dir0   X 0.3339 -> P 0.2632; shares O +115% M -0% W -15%; off-subspace 0.218; closes +65% of identity -> P
+    dir1   X 0.3338 -> P 0.2632; shares O +115% M +0% W -15%; off-subspace 0.216; closes +66% of identity -> P
+    dir2   X 0.3348 -> P 0.2632; shares O +113% M -0% W -13%; off-subspace 0.217; closes +65% of identity -> P
+    rw0    X 0.3450 -> P 0.2632; shares O +117% M +0% W -17%; off-subspace 0.255; closes +60% of identity -> P
+    rw1    X 0.3452 -> P 0.2632; shares O +116% M +0% W -16%; off-subspace 0.255; closes +60% of identity -> P
+    rw2    X 0.3445 -> P 0.2632; shares O +117% M +0% W -17%; off-subspace 0.255; closes +60% of identity -> P
+    I      X 0.4681 -> P 0.2632; shares O +100% M -0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4849 -> P 0.2632; shares O +104% M -0% W -4%; off-subspace 0.749; closes -8% of identity -> P
+    rand2  X 0.5379 -> P 0.2632; shares O +100% M +0% W -0%; off-subspace 0.748; closes -34% of identity -> P
+  [d0.125:0.5, rank-1 worlds, stationary]
+    net0   X 0.3280 -> P 0.2837; shares O +121% M -0% W -21%; off-subspace 0.106; closes +80% of identity -> P
+    net1   X 0.3277 -> P 0.2837; shares O +119% M -0% W -19%; off-subspace 0.110; closes +80% of identity -> P
+    net2   X 0.3255 -> P 0.2837; shares O +119% M -0% W -19%; off-subspace 0.100; closes +81% of identity -> P
+    dir0   X 0.3108 -> P 0.2837; shares O +96% M -0% W +4%; off-subspace 0.053; closes +88% of identity -> P
+    dir1   X 0.3111 -> P 0.2837; shares O +100% M +0% W +0%; off-subspace 0.056; closes +88% of identity -> P
+    dir2   X 0.3101 -> P 0.2837; shares O +93% M +0% W +7%; off-subspace 0.052; closes +88% of identity -> P
+    rw0    X 0.3281 -> P 0.2837; shares O +117% M -0% W -17%; off-subspace 0.106; closes +80% of identity -> P
+    rw1    X 0.3272 -> P 0.2837; shares O +120% M +0% W -20%; off-subspace 0.109; closes +80% of identity -> P
+    rw2    X 0.3261 -> P 0.2837; shares O +113% M -0% W -13%; off-subspace 0.103; closes +81% of identity -> P
+    I      X 0.5037 -> P 0.2837; shares O +100% M +0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.5175 -> P 0.2837; shares O +104% M -0% W -4%; off-subspace 0.755; closes -6% of identity -> P
+    rand2  X 0.5856 -> P 0.2837; shares O +100% M +0% W +0%; off-subspace 0.756; closes -37% of identity -> P
+  [d0.125:0.5, rank-1 worlds, all seven]
+    net0   X 0.3430 -> P 0.2663; shares O +118% M +0% W -18%; off-subspace 0.234; closes +63% of identity -> P
+    net1   X 0.3426 -> P 0.2663; shares O +116% M -0% W -16%; off-subspace 0.233; closes +63% of identity -> P
+    net2   X 0.3416 -> P 0.2663; shares O +118% M -0% W -18%; off-subspace 0.230; closes +64% of identity -> P
+    dir0   X 0.3304 -> P 0.2663; shares O +114% M -0% W -14%; off-subspace 0.192; closes +69% of identity -> P
+    dir1   X 0.3304 -> P 0.2663; shares O +114% M +0% W -14%; off-subspace 0.191; closes +69% of identity -> P
+    dir2   X 0.3310 -> P 0.2663; shares O +112% M -0% W -12%; off-subspace 0.192; closes +69% of identity -> P
+    rw0    X 0.3424 -> P 0.2663; shares O +117% M +0% W -17%; off-subspace 0.233; closes +63% of identity -> P
+    rw1    X 0.3425 -> P 0.2663; shares O +116% M +0% W -16%; off-subspace 0.232; closes +63% of identity -> P
+    rw2    X 0.3417 -> P 0.2663; shares O +117% M +0% W -17%; off-subspace 0.232; closes +64% of identity -> P
+    I      X 0.4735 -> P 0.2663; shares O +100% M -0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4899 -> P 0.2663; shares O +104% M -0% W -4%; off-subspace 0.750; closes -8% of identity -> P
+    rand2  X 0.5452 -> P 0.2663; shares O +100% M +0% W -0%; off-subspace 0.749; closes -35% of identity -> P
+  [d0.125:0.5, rank-2 worlds, six changing]
+    net0   X 0.5046 -> P 0.4083; shares O +83% M +20% W -3%; off-subspace 0.182; closes +32% of identity -> P
+    net1   X 0.5049 -> P 0.4083; shares O +81% M +21% W -2%; off-subspace 0.179; closes +32% of identity -> P
+    net2   X 0.5034 -> P 0.4083; shares O +82% M +20% W -2%; off-subspace 0.179; closes +33% of identity -> P
+    dir0   X 0.5002 -> P 0.4083; shares O +87% M +16% W -3%; off-subspace 0.186; closes +35% of identity -> P
+    dir1   X 0.5006 -> P 0.4083; shares O +87% M +16% W -3%; off-subspace 0.187; closes +35% of identity -> P
+    dir2   X 0.5001 -> P 0.4083; shares O +86% M +17% W -2%; off-subspace 0.183; closes +35% of identity -> P
+    rw0    X 0.5036 -> P 0.4083; shares O +84% M +18% W -3%; off-subspace 0.186; closes +33% of identity -> P
+    rw1    X 0.5042 -> P 0.4083; shares O +82% M +20% W -3%; off-subspace 0.184; closes +32% of identity -> P
+    rw2    X 0.5020 -> P 0.4083; shares O +84% M +19% W -3%; off-subspace 0.184; closes +34% of identity -> P
+    I      X 0.5500 -> P 0.4083; shares O +100% M -0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5780 -> P 0.4083; shares O +95% M +5% W +0%; off-subspace 0.498; closes -20% of identity -> P
+    rand2  X 0.6502 -> P 0.4083; shares O +73% M +26% W +1%; off-subspace 0.500; closes -71% of identity -> P
+  [d0.125:0.5, rank-2 worlds, stationary]
+    net0   X 0.4558 -> P 0.3840; shares O +64% M +27% W +9%; off-subspace 0.090; closes +46% of identity -> P
+    net1   X 0.4604 -> P 0.3840; shares O +62% M +27% W +11%; off-subspace 0.092; closes +43% of identity -> P
+    net2   X 0.4575 -> P 0.3840; shares O +63% M +27% W +10%; off-subspace 0.091; closes +45% of identity -> P
+    dir0   X 0.4526 -> P 0.3840; shares O +69% M +21% W +10%; off-subspace 0.100; closes +49% of identity -> P
+    dir1   X 0.4563 -> P 0.3840; shares O +69% M +22% W +10%; off-subspace 0.104; closes +46% of identity -> P
+    dir2   X 0.4557 -> P 0.3840; shares O +69% M +19% W +13%; off-subspace 0.099; closes +46% of identity -> P
+    rw0    X 0.4575 -> P 0.3840; shares O +67% M +26% W +7%; off-subspace 0.098; closes +45% of identity -> P
+    rw1    X 0.4629 -> P 0.3840; shares O +63% M +30% W +7%; off-subspace 0.099; closes +41% of identity -> P
+    rw2    X 0.4591 -> P 0.3840; shares O +65% M +25% W +10%; off-subspace 0.098; closes +44% of identity -> P
+    I      X 0.5177 -> P 0.3840; shares O +100% M -0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5450 -> P 0.3840; shares O +94% M +6% W +1%; off-subspace 0.502; closes -20% of identity -> P
+    rand2  X 0.6269 -> P 0.3840; shares O +72% M +27% W +0%; off-subspace 0.501; closes -82% of identity -> P
+  [d0.125:0.5, rank-2 worlds, all seven]
+    net0   X 0.4976 -> P 0.4049; shares O +81% M +21% W -2%; off-subspace 0.169; closes +34% of identity -> P
+    net1   X 0.4986 -> P 0.4049; shares O +79% M +22% W -0%; off-subspace 0.167; closes +33% of identity -> P
+    net2   X 0.4968 -> P 0.4049; shares O +79% M +21% W -1%; off-subspace 0.166; closes +35% of identity -> P
+    dir0   X 0.4935 -> P 0.4049; shares O +85% M +16% W -2%; off-subspace 0.174; closes +37% of identity -> P
+    dir1   X 0.4942 -> P 0.4049; shares O +85% M +17% W -2%; off-subspace 0.175; closes +36% of identity -> P
+    dir2   X 0.4938 -> P 0.4049; shares O +84% M +17% W -1%; off-subspace 0.171; closes +37% of identity -> P
+    rw0    X 0.4970 -> P 0.4049; shares O +82% M +19% W -2%; off-subspace 0.173; closes +34% of identity -> P
+    rw1    X 0.4983 -> P 0.4049; shares O +80% M +22% W -1%; off-subspace 0.172; closes +34% of identity -> P
+    rw2    X 0.4959 -> P 0.4049; shares O +81% M +20% W -1%; off-subspace 0.172; closes +35% of identity -> P
+    I      X 0.5454 -> P 0.4049; shares O +100% M -0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5733 -> P 0.4049; shares O +95% M +5% W +0%; off-subspace 0.499; closes -20% of identity -> P
+    rand2  X 0.6469 -> P 0.4049; shares O +73% M +26% W +1%; off-subspace 0.500; closes -72% of identity -> P
+  [d1:1, rank-1 worlds, six changing]
+    net0   X 0.3872 -> P 0.3560; shares O +134% M +0% W -34%; off-subspace 0.257; closes +72% of identity -> P
+    net1   X 0.3872 -> P 0.3560; shares O +132% M -0% W -32%; off-subspace 0.255; closes +72% of identity -> P
+    net2   X 0.3868 -> P 0.3560; shares O +134% M +0% W -34%; off-subspace 0.253; closes +73% of identity -> P
+    dir0   X 0.3821 -> P 0.3560; shares O +131% M +0% W -31%; off-subspace 0.218; closes +77% of identity -> P
+    dir1   X 0.3815 -> P 0.3560; shares O +134% M +0% W -34%; off-subspace 0.216; closes +77% of identity -> P
+    dir2   X 0.3820 -> P 0.3560; shares O +131% M +0% W -31%; off-subspace 0.217; closes +77% of identity -> P
+    rw0    X 0.3868 -> P 0.3560; shares O +135% M +0% W -35%; off-subspace 0.255; closes +73% of identity -> P
+    rw1    X 0.3870 -> P 0.3560; shares O +134% M +0% W -34%; off-subspace 0.255; closes +72% of identity -> P
+    rw2    X 0.3868 -> P 0.3560; shares O +135% M +0% W -35%; off-subspace 0.255; closes +73% of identity -> P
+    I      X 0.4681 -> P 0.3560; shares O +100% M +0% W +0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4597 -> P 0.3560; shares O +104% M -0% W -4%; off-subspace 0.749; closes +8% of identity -> P
+    rand2  X 0.4592 -> P 0.3560; shares O +102% M -0% W -2%; off-subspace 0.748; closes +8% of identity -> P
+  [d1:1, rank-1 worlds, stationary]
+    net0   X 0.3964 -> P 0.3847; shares O +179% M +0% W -79%; off-subspace 0.106; closes +90% of identity -> P
+    net1   X 0.3967 -> P 0.3847; shares O +174% M +0% W -74%; off-subspace 0.110; closes +90% of identity -> P
+    net2   X 0.3957 -> P 0.3847; shares O +179% M +0% W -79%; off-subspace 0.100; closes +91% of identity -> P
+    dir0   X 0.3911 -> P 0.3847; shares O +129% M -0% W -29%; off-subspace 0.053; closes +95% of identity -> P
+    dir1   X 0.3909 -> P 0.3847; shares O +145% M -0% W -45%; off-subspace 0.056; closes +95% of identity -> P
+    dir2   X 0.3906 -> P 0.3847; shares O +126% M -0% W -26%; off-subspace 0.052; closes +95% of identity -> P
+    rw0    X 0.3962 -> P 0.3847; shares O +177% M -0% W -77%; off-subspace 0.106; closes +90% of identity -> P
+    rw1    X 0.3964 -> P 0.3847; shares O +175% M +0% W -75%; off-subspace 0.109; closes +90% of identity -> P
+    rw2    X 0.3957 -> P 0.3847; shares O +172% M -0% W -72%; off-subspace 0.103; closes +91% of identity -> P
+    I      X 0.5037 -> P 0.3847; shares O +100% M +0% W -0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4945 -> P 0.3847; shares O +104% M -0% W -4%; off-subspace 0.755; closes +8% of identity -> P
+    rand2  X 0.4953 -> P 0.3847; shares O +102% M +0% W -2%; off-subspace 0.756; closes +7% of identity -> P
+  [d1:1, rank-1 worlds, all seven]
+    net0   X 0.3886 -> P 0.3604; shares O +137% M -0% W -37%; off-subspace 0.234; closes +75% of identity -> P
+    net1   X 0.3886 -> P 0.3604; shares O +135% M -0% W -35%; off-subspace 0.233; closes +75% of identity -> P
+    net2   X 0.3881 -> P 0.3604; shares O +137% M +0% W -37%; off-subspace 0.230; closes +75% of identity -> P
+    dir0   X 0.3835 -> P 0.3604; shares O +131% M +0% W -31%; off-subspace 0.192; closes +80% of identity -> P
+    dir1   X 0.3829 -> P 0.3604; shares O +134% M -0% W -34%; off-subspace 0.191; closes +80% of identity -> P
+    dir2   X 0.3833 -> P 0.3604; shares O +130% M -0% W -30%; off-subspace 0.192; closes +80% of identity -> P
+    rw0    X 0.3883 -> P 0.3604; shares O +138% M -0% W -38%; off-subspace 0.233; closes +75% of identity -> P
+    rw1    X 0.3885 -> P 0.3604; shares O +137% M -0% W -37%; off-subspace 0.232; closes +75% of identity -> P
+    rw2    X 0.3881 -> P 0.3604; shares O +137% M +0% W -37%; off-subspace 0.232; closes +75% of identity -> P
+    I      X 0.4735 -> P 0.3604; shares O +100% M +0% W -0%; off-subspace 0.750; closes +0% of identity -> P
+    rand4  X 0.4650 -> P 0.3604; shares O +104% M +0% W -4%; off-subspace 0.750; closes +8% of identity -> P
+    rand2  X 0.4647 -> P 0.3604; shares O +102% M +0% W -2%; off-subspace 0.749; closes +8% of identity -> P
+  [d1:1, rank-2 worlds, six changing]
+    net0   X 0.5121 -> P 0.4813; shares O +87% M +13% W -0%; off-subspace 0.182; closes +55% of identity -> P
+    net1   X 0.5121 -> P 0.4813; shares O +85% M +13% W +3%; off-subspace 0.179; closes +55% of identity -> P
+    net2   X 0.5115 -> P 0.4813; shares O +86% M +12% W +1%; off-subspace 0.179; closes +56% of identity -> P
+    dir0   X 0.5115 -> P 0.4813; shares O +95% M +9% W -5%; off-subspace 0.186; closes +56% of identity -> P
+    dir1   X 0.5113 -> P 0.4813; shares O +96% M +10% W -6%; off-subspace 0.187; closes +56% of identity -> P
+    dir2   X 0.5114 -> P 0.4813; shares O +94% M +10% W -4%; off-subspace 0.183; closes +56% of identity -> P
+    rw0    X 0.5123 -> P 0.4813; shares O +91% M +12% W -2%; off-subspace 0.186; closes +55% of identity -> P
+    rw1    X 0.5124 -> P 0.4813; shares O +89% M +12% W -1%; off-subspace 0.184; closes +55% of identity -> P
+    rw2    X 0.5118 -> P 0.4813; shares O +91% M +11% W -2%; off-subspace 0.184; closes +56% of identity -> P
+    I      X 0.5500 -> P 0.4813; shares O +100% M -0% W -0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5470 -> P 0.4813; shares O +95% M +2% W +3%; off-subspace 0.498; closes +4% of identity -> P
+    rand2  X 0.5480 -> P 0.4813; shares O +83% M +15% W +2%; off-subspace 0.500; closes +3% of identity -> P
+  [d1:1, rank-2 worlds, stationary]
+    net0   X 0.4763 -> P 0.4540; shares O +59% M +16% W +25%; off-subspace 0.090; closes +65% of identity -> P
+    net1   X 0.4779 -> P 0.4540; shares O +58% M +16% W +26%; off-subspace 0.092; closes +62% of identity -> P
+    net2   X 0.4772 -> P 0.4540; shares O +57% M +17% W +26%; off-subspace 0.091; closes +64% of identity -> P
+    dir0   X 0.4760 -> P 0.4540; shares O +69% M +11% W +20%; off-subspace 0.100; closes +66% of identity -> P
+    dir1   X 0.4776 -> P 0.4540; shares O +66% M +10% W +23%; off-subspace 0.104; closes +63% of identity -> P
+    dir2   X 0.4772 -> P 0.4540; shares O +67% M +9% W +24%; off-subspace 0.099; closes +64% of identity -> P
+    rw0    X 0.4773 -> P 0.4540; shares O +64% M +16% W +20%; off-subspace 0.098; closes +63% of identity -> P
+    rw1    X 0.4789 -> P 0.4540; shares O +61% M +19% W +19%; off-subspace 0.099; closes +61% of identity -> P
+    rw2    X 0.4777 -> P 0.4540; shares O +63% M +14% W +24%; off-subspace 0.098; closes +63% of identity -> P
+    I      X 0.5177 -> P 0.4540; shares O +100% M -0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5172 -> P 0.4540; shares O +88% M +3% W +9%; off-subspace 0.502; closes +1% of identity -> P
+    rand2  X 0.5235 -> P 0.4540; shares O +78% M +19% W +3%; off-subspace 0.501; closes -9% of identity -> P
+  [d1:1, rank-2 worlds, all seven]
+    net0   X 0.5070 -> P 0.4774; shares O +84% M +13% W +2%; off-subspace 0.169; closes +57% of identity -> P
+    net1   X 0.5072 -> P 0.4774; shares O +81% M +13% W +6%; off-subspace 0.167; closes +56% of identity -> P
+    net2   X 0.5067 -> P 0.4774; shares O +83% M +13% W +4%; off-subspace 0.166; closes +57% of identity -> P
+    dir0   X 0.5064 -> P 0.4774; shares O +93% M +10% W -2%; off-subspace 0.174; closes +57% of identity -> P
+    dir1   X 0.5065 -> P 0.4774; shares O +93% M +10% W -3%; off-subspace 0.175; closes +57% of identity -> P
+    dir2   X 0.5066 -> P 0.4774; shares O +91% M +10% W -1%; off-subspace 0.171; closes +57% of identity -> P
+    rw0    X 0.5073 -> P 0.4774; shares O +88% M +12% W +0%; off-subspace 0.173; closes +56% of identity -> P
+    rw1    X 0.5076 -> P 0.4774; shares O +85% M +13% W +1%; off-subspace 0.172; closes +56% of identity -> P
+    rw2    X 0.5069 -> P 0.4774; shares O +88% M +12% W +1%; off-subspace 0.172; closes +57% of identity -> P
+    I      X 0.5454 -> P 0.4774; shares O +100% M +0% W +0%; off-subspace 0.500; closes +0% of identity -> P
+    rand4  X 0.5428 -> P 0.4774; shares O +94% M +2% W +4%; off-subspace 0.499; closes +4% of identity -> P
+    rand2  X 0.5445 -> P 0.4774; shares O +82% M +16% W +2%; off-subspace 0.500; closes +1% of identity -> P
+  second-direction metrics (rank-2 worlds, k_eff >= 1): mean per geometry; dir - net and rw - net (95% CI)
+  [all seven]
+    on       net0 0.831 net1 0.833 net2 0.834 dir0 0.826 dir1 0.826 dir2 0.829 rw0 0.827 rw1 0.829 rw2 0.828 I 0.500 rand4 0.501 rand2 0.500
+      dir - net: -0.0047 [-0.0064, -0.0027] ; -0.0072 [-0.0090, -0.0054] ; -0.0046 [-0.0064, -0.0028]
+      rw - net: -0.0042 [-0.0050, -0.0034] ; -0.0044 [-0.0053, -0.0035] ; -0.0053 [-0.0061, -0.0045]
+    s2       net0 0.219 net1 0.209 net2 0.215 dir0 0.255 dir1 0.248 dir2 0.251 rw0 0.214 rw1 0.206 rw2 0.215 I 1.000 rand4 0.288 rand2 0.139
+      dir - net: +0.0366 [+0.0338, +0.0392] ; +0.0394 [+0.0365, +0.0422] ; +0.0353 [+0.0329, +0.0377]
+      rw - net: -0.0049 [-0.0063, -0.0036] ; -0.0028 [-0.0040, -0.0015] ; -0.0000 [-0.0010, +0.0011]
+    present2 net0 0.852 net1 0.834 net2 0.846 dir0 0.889 dir1 0.882 dir2 0.884 rw0 0.859 rw1 0.841 rw2 0.857 I 1.000 rand4 0.919 rand2 0.568
+      dir - net: +0.0364 [+0.0301, +0.0424] ; +0.0479 [+0.0414, +0.0538] ; +0.0386 [+0.0324, +0.0444]
+      rw - net: +0.0070 [+0.0034, +0.0109] ; +0.0069 [+0.0033, +0.0108] ; +0.0110 [+0.0077, +0.0143]
+    align    net0 0.788 net1 0.785 net2 0.789 dir0 0.800 dir1 0.796 dir2 0.802 rw0 0.788 rw1 0.786 rw2 0.790 I 0.506 rand4 0.501 rand2 0.498
+      dir - net: +0.0125 [+0.0098, +0.0155] ; +0.0109 [+0.0084, +0.0135] ; +0.0133 [+0.0109, +0.0158]
+      rw - net: +0.0005 [-0.0009, +0.0017] ; +0.0012 [-0.0002, +0.0026] ; +0.0009 [-0.0002, +0.0020]
+  [six changing]
+    on       net0 0.818 net1 0.820 net2 0.821 dir0 0.814 dir1 0.814 dir2 0.817 rw0 0.814 rw1 0.816 rw2 0.816 I 0.500 rand4 0.501 rand2 0.500
+      dir - net: -0.0039 [-0.0059, -0.0019] ; -0.0065 [-0.0084, -0.0046] ; -0.0042 [-0.0061, -0.0022]
+      rw - net: -0.0036 [-0.0046, -0.0028] ; -0.0041 [-0.0051, -0.0031] ; -0.0051 [-0.0059, -0.0042]
+    s2       net0 0.217 net1 0.208 net2 0.215 dir0 0.255 dir1 0.249 dir2 0.251 rw0 0.213 rw1 0.206 rw2 0.216 I 1.000 rand4 0.288 rand2 0.138
+      dir - net: +0.0372 [+0.0341, +0.0400] ; +0.0409 [+0.0378, +0.0439] ; +0.0360 [+0.0334, +0.0390]
+      rw - net: -0.0041 [-0.0056, -0.0026] ; -0.0017 [-0.0031, -0.0003] ; +0.0009 [-0.0003, +0.0022]
+    present2 net0 0.853 net1 0.833 net2 0.844 dir0 0.890 dir1 0.885 dir2 0.885 rw0 0.860 rw1 0.841 rw2 0.856 I 1.000 rand4 0.918 rand2 0.568
+      dir - net: +0.0368 [+0.0304, +0.0435] ; +0.0518 [+0.0451, +0.0580] ; +0.0404 [+0.0334, +0.0468]
+      rw - net: +0.0067 [+0.0027, +0.0107] ; +0.0082 [+0.0041, +0.0124] ; +0.0114 [+0.0075, +0.0149]
+    align    net0 0.772 net1 0.770 net2 0.774 dir0 0.785 dir1 0.782 dir2 0.787 rw0 0.773 rw1 0.772 rw2 0.775 I 0.498 rand4 0.501 rand2 0.498
+      dir - net: +0.0131 [+0.0101, +0.0163] ; +0.0114 [+0.0087, +0.0141] ; +0.0133 [+0.0106, +0.0161]
+      rw - net: +0.0009 [-0.0007, +0.0023] ; +0.0013 [-0.0002, +0.0027] ; +0.0008 [-0.0003, +0.0020]
+  [stationary]
+    on       net0 0.911 net1 0.909 net2 0.910 dir0 0.902 dir1 0.897 dir2 0.903 rw0 0.903 rw1 0.902 rw2 0.903 I 0.500 rand4 0.499 rand2 0.498
+      dir - net: -0.0092 [-0.0141, -0.0042] ; -0.0114 [-0.0169, -0.0055] ; -0.0076 [-0.0120, -0.0030]
+      rw - net: -0.0074 [-0.0096, -0.0057] ; -0.0062 [-0.0084, -0.0033] ; -0.0069 [-0.0085, -0.0049]
+    s2       net0 0.225 net1 0.216 net2 0.220 dir0 0.258 dir1 0.247 dir2 0.251 rw0 0.215 rw1 0.207 rw2 0.214 I 1.000 rand4 0.289 rand2 0.145
+      dir - net: +0.0329 [+0.0252, +0.0403] ; +0.0307 [+0.0243, +0.0377] ; +0.0307 [+0.0248, +0.0366]
+      rw - net: -0.0099 [-0.0130, -0.0067] ; -0.0093 [-0.0125, -0.0061] ; -0.0056 [-0.0082, -0.0027]
+    present2 net0 0.848 net1 0.843 net2 0.856 dir0 0.882 dir1 0.868 dir2 0.884 rw0 0.857 rw1 0.843 rw2 0.864 I 1.000 rand4 0.925 rand2 0.567
+      dir - net: +0.0344 [+0.0186, +0.0490] ; +0.0243 [+0.0070, +0.0387] ; +0.0278 [+0.0146, +0.0401]
+      rw - net: +0.0089 [-0.0004, +0.0214] ; -0.0007 [-0.0085, +0.0075] ; +0.0086 [-0.0004, +0.0161]
+    align    net0 0.883 net1 0.874 net2 0.879 dir0 0.892 dir1 0.882 dir2 0.892 rw0 0.881 rw1 0.875 rw2 0.880 I 0.550 rand4 0.498 rand2 0.496
+      dir - net: +0.0087 [+0.0005, +0.0160] ; +0.0079 [+0.0002, +0.0164] ; +0.0136 [+0.0062, +0.0208]
+      rw - net: -0.0020 [-0.0059, +0.0015] ; +0.0009 [-0.0025, +0.0051] ; +0.0013 [-0.0008, +0.0037]
+  rank-1 worlds (k_eff >= 1, all seven): on-subspace mass and top-1 alignment, dir - net and rw - net
+    on     dir - net: +0.0406 [+0.0383, +0.0431] ; +0.0406 [+0.0385, +0.0430] ; +0.0373 [+0.0351, +0.0398]
+    on     rw - net: +0.0010 [+0.0003, +0.0018] ; -0.0000 [-0.0008, +0.0008] ; -0.0021 [-0.0028, -0.0014]
+    align  dir - net: +0.0241 [+0.0216, +0.0266] ; +0.0274 [+0.0249, +0.0299] ; +0.0233 [+0.0211, +0.0256]
+    align  rw - net: +0.0020 [+0.0009, +0.0030] ; +0.0025 [+0.0014, +0.0036] ; +0.0023 [+0.0012, +0.0033]
+
+######## ITEM 3 (exploratory): per function class; unfamiliar classes (never used in any training, selection or tuning)
+
+  ==== split b
+  [gp, e(1-10)] held-out classes (held out from gradient training; used for checkpoint selection): dir - net | rw - net
+    quad      -0.0098 [-0.0133, -0.0064] ; -0.0102 [-0.0132, -0.0072] ; -0.0105 [-0.0139, -0.0074]   | +0.0009 [-0.0001, +0.0019] ; +0.0001 [-0.0008, +0.0011] ; +0.0003 [-0.0003, +0.0010]
+    bump      -0.0068 [-0.0083, -0.0053] ; -0.0078 [-0.0092, -0.0064] ; -0.0069 [-0.0082, -0.0056]   | -0.0001 [-0.0008, +0.0005] ; -0.0006 [-0.0012, -0.0001] ; -0.0005 [-0.0011, -0.0000]
+    abs       -0.0059 [-0.0076, -0.0042] ; -0.0076 [-0.0102, -0.0053] ; -0.0069 [-0.0092, -0.0049]   | +0.0001 [-0.0008, +0.0009] ; -0.0009 [-0.0018, -0.0000] ; +0.0003 [-0.0005, +0.0013]
+    sine-two  -0.0056 [-0.0068, -0.0044] ; -0.0062 [-0.0073, -0.0050] ; -0.0059 [-0.0071, -0.0047]   | -0.0006 [-0.0013, -0.0001] ; -0.0010 [-0.0015, -0.0004] ; -0.0008 [-0.0014, -0.0003]
+  [gp, e(1-10)] unfamiliar classes (probes in the same worlds): net level; dir - net | rw - net
+    prod      net 0.871/0.872/0.871  -0.0093 [-0.0112, -0.0075] ; -0.0099 [-0.0116, -0.0081] ; -0.0093 [-0.0110, -0.0077]   | -0.0008 [-0.0015, -0.0002] ; -0.0009 [-0.0016, -0.0002] ; -0.0011 [-0.0018, -0.0005]
+    cubic     net 0.896/0.898/0.896  -0.0078 [-0.0094, -0.0061] ; -0.0088 [-0.0103, -0.0074] ; -0.0080 [-0.0095, -0.0066]   | -0.0004 [-0.0009, +0.0002] ; -0.0007 [-0.0014, -0.0000] ; -0.0009 [-0.0017, -0.0002]
+    saw       net 0.718/0.719/0.718  -0.0173 [-0.0189, -0.0156] ; -0.0179 [-0.0195, -0.0165] ; -0.0174 [-0.0189, -0.0158]   | -0.0011 [-0.0017, -0.0006] ; -0.0017 [-0.0023, -0.0011] ; -0.0017 [-0.0023, -0.0011]
+    gpsample  net 0.431/0.432/0.431  -0.0097 [-0.0107, -0.0086] ; -0.0102 [-0.0112, -0.0091] ; -0.0100 [-0.0110, -0.0089]   | -0.0004 [-0.0008, -0.0001] ; -0.0005 [-0.0009, -0.0001] ; -0.0007 [-0.0011, -0.0004]
+  [gp, e(1-3)] unfamiliar classes, dir - net:
+    prod      -0.0065 [-0.0087, -0.0043] ; -0.0074 [-0.0094, -0.0056] ; -0.0062 [-0.0082, -0.0043]
+    cubic     -0.0067 [-0.0085, -0.0052] ; -0.0082 [-0.0103, -0.0064] ; -0.0076 [-0.0100, -0.0057]
+    saw       -0.0118 [-0.0131, -0.0104] ; -0.0123 [-0.0135, -0.0111] ; -0.0121 [-0.0133, -0.0107]
+    gpsample  -0.0079 [-0.0088, -0.0069] ; -0.0078 [-0.0086, -0.0069] ; -0.0080 [-0.0089, -0.0072]
+  [own, e(1-10)] held-out classes (held out from gradient training; used for checkpoint selection): dir - net | rw - net
+    quad      -0.0225 [-0.0314, -0.0139] ; -0.0286 [-0.0409, -0.0169] ; -0.0278 [-0.0394, -0.0176]   | +0.0011 [-0.0014, +0.0037] ; -0.0010 [-0.0035, +0.0015] ; +0.0015 [-0.0009, +0.0042]
+    bump      -0.0062 [-0.0079, -0.0045] ; -0.0061 [-0.0079, -0.0044] ; -0.0052 [-0.0068, -0.0037]   | +0.0005 [-0.0001, +0.0011] ; -0.0002 [-0.0008, +0.0004] ; -0.0001 [-0.0005, +0.0004]
+    abs       -0.0052 [-0.0087, -0.0021] ; -0.0070 [-0.0114, -0.0031] ; -0.0042 [-0.0084, +0.0000]   | +0.0008 [-0.0010, +0.0023] ; +0.0000 [-0.0012, +0.0013] ; +0.0002 [-0.0013, +0.0020]
+    sine-two  -0.0042 [-0.0058, -0.0023] ; -0.0058 [-0.0073, -0.0044] ; -0.0049 [-0.0067, -0.0033]   | +0.0002 [-0.0004, +0.0008] ; -0.0003 [-0.0009, +0.0003] ; +0.0007 [-0.0001, +0.0018]
+  [own, e(1-10)] unfamiliar classes (probes in the same worlds): net level; dir - net | rw - net
+    prod      net 1.167/1.151/1.148  -0.0213 [-0.0267, -0.0163] ; -0.0191 [-0.0250, -0.0129] ; -0.0158 [-0.0213, -0.0103]   | -0.0007 [-0.0020, +0.0007] ; +0.0003 [-0.0023, +0.0035] ; -0.0003 [-0.0029, +0.0025]
+    cubic     net 1.251/1.271/1.268  -0.0062 [-0.0122, -0.0002] ; -0.0085 [-0.0140, -0.0031] ; -0.0084 [-0.0142, -0.0025]   | +0.0005 [-0.0006, +0.0016] ; -0.0007 [-0.0019, +0.0005] ; +0.0011 [-0.0004, +0.0025]
+    saw       net 1.085/1.074/1.077  -0.0111 [-0.0135, -0.0087] ; -0.0106 [-0.0129, -0.0084] ; -0.0101 [-0.0125, -0.0076]   | -0.0005 [-0.0014, +0.0003] ; +0.0005 [-0.0004, +0.0015] ; -0.0000 [-0.0008, +0.0008]
+    gpsample  net 0.558/0.552/0.554  -0.0075 [-0.0089, -0.0061] ; -0.0078 [-0.0090, -0.0064] ; -0.0075 [-0.0087, -0.0063]   | +0.0001 [-0.0004, +0.0006] ; -0.0005 [-0.0011, +0.0000] ; -0.0003 [-0.0008, +0.0001]
+  [own, e(1-3)] unfamiliar classes, dir - net:
+    prod      -0.0100 [-0.0162, -0.0036] ; -0.0132 [-0.0182, -0.0085] ; -0.0082 [-0.0138, -0.0030]
+    cubic     -0.0044 [-0.0096, +0.0005] ; -0.0075 [-0.0129, -0.0027] ; -0.0048 [-0.0109, +0.0014]
+    saw       -0.0086 [-0.0111, -0.0062] ; -0.0089 [-0.0114, -0.0064] ; -0.0095 [-0.0119, -0.0070]
+    gpsample  -0.0092 [-0.0108, -0.0075] ; -0.0091 [-0.0107, -0.0075] ; -0.0095 [-0.0111, -0.0078]
+
+  ==== split c1
+  [gp, e(1-10)] held-out classes (held out from gradient training; used for checkpoint selection): dir - net | rw - net
+    quad      -0.0136 [-0.0178, -0.0095] ; -0.0136 [-0.0170, -0.0104] ; -0.0113 [-0.0144, -0.0080]   | -0.0008 [-0.0018, +0.0002] ; +0.0000 [-0.0015, +0.0015] ; -0.0001 [-0.0011, +0.0008]
+    bump      -0.0069 [-0.0082, -0.0056] ; -0.0068 [-0.0081, -0.0056] ; -0.0055 [-0.0067, -0.0043]   | -0.0011 [-0.0017, -0.0004] ; -0.0009 [-0.0020, +0.0001] ; -0.0010 [-0.0015, -0.0005]
+    abs       -0.0083 [-0.0107, -0.0061] ; -0.0078 [-0.0104, -0.0052] ; -0.0057 [-0.0085, -0.0029]   | -0.0007 [-0.0016, +0.0002] ; -0.0004 [-0.0014, +0.0006] ; -0.0002 [-0.0012, +0.0007]
+    sine-two  -0.0045 [-0.0058, -0.0032] ; -0.0050 [-0.0062, -0.0038] ; -0.0048 [-0.0061, -0.0036]   | -0.0005 [-0.0011, +0.0001] ; -0.0003 [-0.0009, +0.0002] ; -0.0007 [-0.0012, -0.0003]
+  [gp, e(1-10)] unfamiliar classes (probes in the same worlds): net level; dir - net | rw - net
+    prod      net 0.858/0.859/0.857  -0.0126 [-0.0146, -0.0105] ; -0.0131 [-0.0149, -0.0112] ; -0.0118 [-0.0135, -0.0101]   | -0.0003 [-0.0009, +0.0004] ; -0.0006 [-0.0012, +0.0001] ; -0.0005 [-0.0011, +0.0002]
+    cubic     net 0.892/0.893/0.891  -0.0080 [-0.0098, -0.0062] ; -0.0095 [-0.0111, -0.0081] ; -0.0073 [-0.0090, -0.0056]   | -0.0002 [-0.0007, +0.0004] ; -0.0007 [-0.0014, +0.0001] ; -0.0007 [-0.0012, -0.0002]
+    saw       net 0.688/0.689/0.686  -0.0163 [-0.0180, -0.0147] ; -0.0166 [-0.0180, -0.0152] ; -0.0150 [-0.0164, -0.0135]   | -0.0005 [-0.0010, -0.0000] ; -0.0012 [-0.0017, -0.0006] ; -0.0011 [-0.0016, -0.0006]
+    gpsample  net 0.413/0.414/0.412  -0.0101 [-0.0111, -0.0091] ; -0.0102 [-0.0111, -0.0093] ; -0.0093 [-0.0102, -0.0083]   | -0.0008 [-0.0012, -0.0004] ; -0.0008 [-0.0012, -0.0004] ; -0.0007 [-0.0011, -0.0004]
+  [gp, e(1-3)] unfamiliar classes, dir - net:
+    prod      -0.0083 [-0.0100, -0.0064] ; -0.0080 [-0.0095, -0.0065] ; -0.0075 [-0.0090, -0.0059]
+    cubic     -0.0034 [-0.0061, -0.0005] ; -0.0055 [-0.0074, -0.0034] ; -0.0044 [-0.0065, -0.0022]
+    saw       -0.0113 [-0.0126, -0.0100] ; -0.0112 [-0.0124, -0.0101] ; -0.0102 [-0.0113, -0.0090]
+    gpsample  -0.0085 [-0.0093, -0.0076] ; -0.0082 [-0.0090, -0.0073] ; -0.0077 [-0.0085, -0.0069]
+  [own, e(1-10)] held-out classes (held out from gradient training; used for checkpoint selection): dir - net | rw - net
+    quad      -0.0228 [-0.0353, -0.0118] ; -0.0238 [-0.0335, -0.0155] ; -0.0176 [-0.0262, -0.0095]   | -0.0026 [-0.0082, +0.0016] ; +0.0002 [-0.0043, +0.0045] ; -0.0001 [-0.0017, +0.0014]
+    bump      -0.0060 [-0.0080, -0.0040] ; -0.0060 [-0.0079, -0.0043] ; -0.0048 [-0.0064, -0.0034]   | +0.0002 [-0.0007, +0.0013] ; +0.0008 [-0.0004, +0.0022] ; -0.0003 [-0.0009, +0.0003]
+    abs       -0.0086 [-0.0116, -0.0054] ; -0.0083 [-0.0117, -0.0048] ; -0.0048 [-0.0084, -0.0007]   | +0.0003 [-0.0010, +0.0018] ; +0.0001 [-0.0012, +0.0016] ; -0.0004 [-0.0013, +0.0004]
+    sine-two  -0.0038 [-0.0052, -0.0023] ; -0.0037 [-0.0054, -0.0019] ; -0.0039 [-0.0056, -0.0022]   | +0.0007 [+0.0001, +0.0014] ; +0.0005 [-0.0002, +0.0012] ; -0.0002 [-0.0007, +0.0002]
+  [own, e(1-10)] unfamiliar classes (probes in the same worlds): net level; dir - net | rw - net
+    prod      net 1.136/1.120/1.118  -0.0224 [-0.0277, -0.0173] ; -0.0195 [-0.0238, -0.0152] ; -0.0189 [-0.0233, -0.0144]   | -0.0001 [-0.0016, +0.0017] ; +0.0006 [-0.0013, +0.0027] ; +0.0002 [-0.0021, +0.0024]
+    cubic     net 1.242/1.255/1.253  -0.0085 [-0.0157, -0.0025] ; -0.0080 [-0.0143, -0.0019] ; -0.0082 [-0.0134, -0.0034]   | -0.0027 [-0.0084, +0.0020] ; -0.0046 [-0.0101, -0.0009] ; -0.0017 [-0.0037, +0.0000]
+    saw       net 1.042/1.027/1.030  -0.0098 [-0.0124, -0.0073] ; -0.0064 [-0.0085, -0.0043] ; -0.0062 [-0.0086, -0.0038]   | +0.0001 [-0.0008, +0.0009] ; -0.0008 [-0.0015, -0.0000] ; -0.0003 [-0.0011, +0.0006]
+    gpsample  net 0.532/0.528/0.528  -0.0064 [-0.0079, -0.0048] ; -0.0072 [-0.0088, -0.0055] ; -0.0061 [-0.0074, -0.0047]   | +0.0000 [-0.0005, +0.0005] ; -0.0002 [-0.0009, +0.0004] ; -0.0003 [-0.0007, +0.0001]
+  [own, e(1-3)] unfamiliar classes, dir - net:
+    prod      -0.0066 [-0.0107, -0.0026] ; -0.0062 [-0.0111, -0.0016] ; -0.0055 [-0.0105, +0.0001]
+    cubic     -0.0038 [-0.0105, +0.0024] ; -0.0059 [-0.0130, +0.0009] ; -0.0020 [-0.0082, +0.0040]
+    saw       -0.0086 [-0.0108, -0.0063] ; -0.0053 [-0.0074, -0.0032] ; -0.0040 [-0.0063, -0.0015]
+    gpsample  -0.0078 [-0.0094, -0.0062] ; -0.0082 [-0.0096, -0.0066] ; -0.0068 [-0.0084, -0.0052]
+
+######## ITEM 4 (exploratory): sample efficiency. n_net(n) = examples the NETWORK geometry needs to reach the error the writer
+  geometry reaches after n examples (interpolated on the network curve from its maximum; '>10' if not reached; 95% bootstrap CI)
+
+  ==== split b
+  [gp, held-out classes]
+    seed 0 net curve e(0..10): 0.983 0.668 0.565 0.497 0.449 0.410 0.377 0.351 0.327 0.309 0.293
+      dir: curve 0.983 0.665 0.561 0.491 0.441 0.403 0.369 0.343 0.318 0.300 0.284
+      dir: n_net n=1: 1.03 [1.02, 1.04] | n=2: 2.06 [2.04, 2.07] | n=3: 3.12 [3.09, 3.15] | n=5: 5.22 [5.18, 5.27] | n=7: 7.35 [7.29, 7.41] | n=10: >10 [>10, >10]
+      rw: curve 0.983 0.668 0.565 0.497 0.449 0.410 0.377 0.351 0.327 0.309 0.292
+      rw: n_net n=1: 1.00 [1.00, 1.00] | n=2: 2.00 [2.00, 2.01] | n=3: 3.00 [2.99, 3.01] | n=5: 5.00 [4.99, 5.02] | n=7: 6.98 [6.96, 7.00] | n=10: >10 [9.98, >10]
+    seed 1 net curve e(0..10): 0.983 0.668 0.565 0.498 0.450 0.410 0.378 0.352 0.329 0.310 0.294
+      dir: curve 0.983 0.665 0.560 0.492 0.441 0.402 0.369 0.343 0.319 0.300 0.284
+      dir: n_net n=1: 1.03 [1.02, 1.04] | n=2: 2.07 [2.06, 2.09] | n=3: 3.14 [3.11, 3.17] | n=5: 5.25 [5.20, 5.29] | n=7: 7.40 [7.34, 7.47] | n=10: >10 [>10, >10]
+      rw: curve 0.983 0.668 0.565 0.498 0.449 0.410 0.378 0.352 0.328 0.309 0.293
+      rw: n_net n=1: 1.00 [1.00, 1.00] | n=2: 2.00 [2.00, 2.01] | n=3: 3.01 [3.00, 3.02] | n=5: 5.01 [5.00, 5.03] | n=7: 7.02 [7.00, 7.05] | n=10: >10 [>10, >10]
+    seed 2 net curve e(0..10): 0.983 0.668 0.565 0.498 0.449 0.410 0.377 0.352 0.328 0.309 0.293
+      dir: curve 0.983 0.665 0.561 0.491 0.442 0.402 0.369 0.343 0.318 0.299 0.283
+      dir: n_net n=1: 1.03 [1.02, 1.04] | n=2: 2.07 [2.05, 2.08] | n=3: 3.13 [3.10, 3.16] | n=5: 5.23 [5.19, 5.27] | n=7: 7.38 [7.32, 7.44] | n=10: >10 [>10, >10]
+      rw: curve 0.983 0.668 0.565 0.497 0.449 0.410 0.377 0.352 0.328 0.309 0.292
+      rw: n_net n=1: 1.00 [1.00, 1.00] | n=2: 2.00 [2.00, 2.01] | n=3: 3.00 [3.00, 3.01] | n=5: 5.00 [4.99, 5.01] | n=7: 7.00 [6.98, 7.02] | n=10: >10 [>10, >10]
+  [gp, unfamiliar classes]
+    seed 0 net curve e(0..10): 0.979 0.986 0.890 0.808 0.753 0.711 0.677 0.650 0.626 0.604 0.584
+      dir: curve 0.979 0.980 0.882 0.798 0.742 0.700 0.665 0.638 0.613 0.591 0.571
+      dir: n_net n=1: 1.07 [1.05, 1.08] | n=2: 2.10 [2.09, 2.11] | n=3: 3.19 [3.17, 3.21] | n=5: 5.34 [5.31, 5.37] | n=7: 7.50 [7.46, 7.55] | n=10: >10 [>10, >10]
+      rw: curve 0.979 0.985 0.890 0.808 0.753 0.711 0.677 0.650 0.625 0.602 0.582
+      rw: n_net n=1: 1.01 [1.01, 1.01] | n=2: 2.01 [2.00, 2.01] | n=3: 3.01 [3.00, 3.01] | n=5: 5.01 [5.00, 5.02] | n=7: 7.03 [7.01, 7.04] | n=10: >10 [>10, >10]
+    seed 1 net curve e(0..10): 0.979 0.988 0.891 0.809 0.754 0.712 0.678 0.652 0.627 0.605 0.585
+      dir: curve 0.979 0.981 0.882 0.798 0.742 0.700 0.666 0.639 0.614 0.591 0.571
+      dir: n_net n=1: 1.07 [1.06, 1.09] | n=2: 2.10 [2.09, 2.12] | n=3: 3.20 [3.18, 3.22] | n=5: 5.36 [5.33, 5.38] | n=7: 7.52 [7.47, 7.57] | n=10: >10 [>10, >10]
+      rw: curve 0.979 0.986 0.890 0.808 0.753 0.712 0.678 0.651 0.626 0.604 0.584
+      rw: n_net n=1: 1.02 [1.01, 1.02] | n=2: 2.01 [2.01, 2.02] | n=3: 3.02 [3.01, 3.02] | n=5: 5.01 [5.00, 5.02] | n=7: 7.03 [7.01, 7.05] | n=10: >10 [>10, >10]
+    seed 2 net curve e(0..10): 0.979 0.987 0.891 0.808 0.753 0.711 0.677 0.650 0.626 0.604 0.584
+      dir: curve 0.979 0.980 0.883 0.797 0.742 0.700 0.666 0.638 0.613 0.590 0.570
+      dir: n_net n=1: 1.07 [1.06, 1.09] | n=2: 2.10 [2.08, 2.11] | n=3: 3.19 [3.17, 3.21] | n=5: 5.34 [5.31, 5.36] | n=7: 7.50 [7.46, 7.54] | n=10: >10 [>10, >10]
+      rw: curve 0.979 0.985 0.889 0.807 0.752 0.711 0.677 0.649 0.625 0.602 0.582
+      rw: n_net n=1: 1.02 [1.02, 1.03] | n=2: 2.02 [2.01, 2.02] | n=3: 3.02 [3.01, 3.02] | n=5: 5.01 [5.00, 5.02] | n=7: 7.03 [7.02, 7.05] | n=10: >10 [>10, >10]
+  [own, held-out classes]
+    seed 0 net curve e(0..10): 0.983 0.794 0.703 0.638 0.572 0.516 0.460 0.416 0.384 0.356 0.333
+      dir: curve 0.983 0.790 0.697 0.632 0.564 0.509 0.449 0.404 0.372 0.343 0.318
+      dir: n_net n=1: 1.04 [1.02, 1.07] | n=2: 2.10 [2.04, 2.17] | n=3: 3.09 [3.03, 3.15] | n=5: 5.12 [5.04, 5.22] | n=7: 7.37 [7.26, 7.51] | n=10: >10 [>10, >10]
+      rw: curve 0.983 0.795 0.702 0.638 0.573 0.518 0.461 0.417 0.386 0.356 0.333
+      rw: n_net n=1: 1.00 [0.99, 1.00] | n=2: 2.01 [1.99, 2.03] | n=3: 3.00 [2.98, 3.02] | n=5: 4.97 [4.94, 4.99] | n=7: 6.99 [6.96, 7.05] | n=10: 10.00 [9.95, >10]
+    seed 1 net curve e(0..10): 0.983 0.754 0.683 0.628 0.562 0.506 0.451 0.409 0.379 0.351 0.329
+      dir: curve 0.983 0.750 0.675 0.620 0.549 0.493 0.438 0.395 0.364 0.337 0.313
+      dir: n_net n=1: 1.05 [1.02, 1.09] | n=2: 2.15 [2.08, 2.24] | n=3: 3.13 [3.04, 3.22] | n=5: 5.23 [5.15, 5.32] | n=7: 7.49 [7.33, 7.70] | n=10: >10 [>10, >10]
+      rw: curve 0.983 0.753 0.681 0.628 0.561 0.506 0.450 0.409 0.379 0.352 0.329
+      rw: n_net n=1: 1.01 [1.00, 1.02] | n=2: 2.03 [2.01, 2.05] | n=3: 3.00 [2.96, 3.03] | n=5: 4.99 [4.97, 5.02] | n=7: 7.02 [6.99, 7.06] | n=10: 9.96 [9.91, >10]
+    seed 2 net curve e(0..10): 0.983 0.766 0.693 0.637 0.566 0.513 0.454 0.409 0.380 0.351 0.326
+      dir: curve 0.983 0.762 0.687 0.631 0.558 0.503 0.441 0.395 0.364 0.336 0.312
+      dir: n_net n=1: 1.05 [1.03, 1.08] | n=2: 2.11 [2.04, 2.21] | n=3: 3.09 [3.02, 3.16] | n=5: 5.17 [5.05, 5.26] | n=7: 7.47 [7.32, 7.65] | n=10: >10 [>10, >10]
+      rw: curve 0.983 0.766 0.692 0.637 0.567 0.514 0.454 0.411 0.381 0.352 0.327
+      rw: n_net n=1: 1.00 [1.00, 1.01] | n=2: 2.02 [1.99, 2.05] | n=3: 3.01 [2.99, 3.02] | n=5: 4.98 [4.95, 5.01] | n=7: 6.96 [6.93, 6.98] | n=10: 9.95 [9.90, 10.00]
+  [own, unfamiliar classes]
+    seed 0 net curve e(0..10): 0.979 1.043 1.107 1.128 1.120 1.077 1.026 0.979 0.933 0.890 0.852
+      dir: curve 0.979 1.037 1.099 1.118 1.108 1.063 1.013 0.964 0.921 0.878 0.838
+      dir: n_net n=3: 4.06 [3.55, 4.28] | n=5: 5.27 [5.20, 5.36] | n=7: 7.32 [7.24, 7.40] | n=10: >10 [>10, >10]
+      rw: curve 0.979 1.043 1.105 1.126 1.119 1.077 1.027 0.979 0.933 0.891 0.852
+      rw: n_net n=3: 3.19 [3.03, 4.07] | n=5: 4.99 [4.96, 5.01] | n=7: 6.99 [6.97, 7.01] | n=10: 9.99 [9.97, >10]
+    seed 1 net curve e(0..10): 0.979 1.051 1.121 1.133 1.117 1.065 1.015 0.965 0.923 0.883 0.845
+      dir: curve 0.979 1.045 1.111 1.122 1.104 1.053 1.006 0.955 0.911 0.869 0.830
+      dir: n_net n=3: 3.72 [3.42, 4.11] | n=5: 5.23 [5.17, 5.31] | n=7: 7.24 [7.16, 7.33] | n=10: >10 [>10, >10]
+      rw: curve 0.979 1.050 1.119 1.130 1.116 1.066 1.016 0.967 0.924 0.884 0.846
+      rw: n_net n=3: 3.21 [3.12, 3.54] | n=5: 4.99 [4.96, 5.02] | n=7: 6.96 [6.92, 7.00] | n=10: 9.98 [9.95, >10]
+    seed 2 net curve e(0..10): 0.979 1.053 1.130 1.144 1.120 1.067 1.014 0.960 0.917 0.874 0.837
+      dir: curve 0.979 1.047 1.121 1.135 1.110 1.055 1.005 0.950 0.905 0.860 0.822
+      dir: n_net n=3: 3.38 [3.22, 3.66] | n=5: 5.23 [5.15, 5.32] | n=7: 7.23 [7.14, 7.32] | n=10: >10 [>10, >10]
+      rw: curve 0.979 1.052 1.127 1.141 1.120 1.068 1.017 0.961 0.919 0.875 0.838
+      rw: n_net n=3: 3.12 [3.06, 3.24] | n=5: 4.99 [4.97, 5.02] | n=7: 6.98 [6.95, 7.02] | n=10: 9.98 [9.95, 10.00]
+
+  ==== split c1
+  [gp, held-out classes]
+    seed 0 net curve e(0..10): 0.973 0.665 0.571 0.487 0.437 0.401 0.367 0.342 0.321 0.303 0.285
+      dir: curve 0.973 0.664 0.563 0.480 0.428 0.391 0.357 0.332 0.311 0.292 0.276
+      dir: n_net n=1: 1.01 [1.00, 1.03] | n=2: 2.09 [2.05, 2.15] | n=3: 3.14 [3.11, 3.17] | n=5: 5.27 [5.23, 5.32] | n=7: 7.45 [7.37, 7.53] | n=10: >10 [>10, >10]
+      rw: curve 0.973 0.666 0.570 0.487 0.436 0.400 0.366 0.341 0.319 0.301 0.284
+      rw: n_net n=1: 1.00 [1.00, 1.00] | n=2: 2.00 [2.00, 2.01] | n=3: 3.01 [3.00, 3.02] | n=5: 5.02 [5.01, 5.04] | n=7: 7.06 [7.03, 7.08] | n=10: >10 [>10, >10]
+    seed 1 net curve e(0..10): 0.973 0.666 0.571 0.487 0.437 0.400 0.366 0.342 0.321 0.304 0.287
+      dir: curve 0.973 0.664 0.564 0.480 0.428 0.391 0.357 0.333 0.311 0.293 0.276
+      dir: n_net n=1: 1.02 [1.00, 1.06] | n=2: 2.08 [2.06, 2.10] | n=3: 3.14 [3.11, 3.16] | n=5: 5.26 [5.22, 5.31] | n=7: 7.44 [7.37, 7.52] | n=10: >10 [>10, >10]
+      rw: curve 0.973 0.666 0.571 0.487 0.436 0.400 0.366 0.341 0.320 0.303 0.286
+      rw: n_net n=1: 1.00 [1.00, 1.00] | n=2: 2.00 [1.99, 2.01] | n=3: 3.00 [2.99, 3.02] | n=5: 5.00 [4.98, 5.03] | n=7: 7.03 [6.99, 7.06] | n=10: >10 [>10, >10]
+    seed 2 net curve e(0..10): 0.973 0.665 0.570 0.487 0.436 0.399 0.365 0.340 0.319 0.301 0.284
+      dir: curve 0.973 0.664 0.565 0.480 0.428 0.392 0.357 0.332 0.311 0.293 0.276
+      dir: n_net n=1: 1.01 [1.00, 1.03] | n=2: 2.06 [2.04, 2.08] | n=3: 3.13 [3.10, 3.15] | n=5: 5.22 [5.17, 5.26] | n=7: 7.38 [7.30, 7.46] | n=10: >10 [>10, >10]
+      rw: curve 0.973 0.665 0.570 0.486 0.435 0.399 0.365 0.340 0.318 0.300 0.283
+      rw: n_net n=1: 1.00 [1.00, 1.00] | n=2: 2.00 [2.00, 2.01] | n=3: 3.01 [3.00, 3.02] | n=5: 5.01 [5.00, 5.02] | n=7: 7.02 [6.99, 7.04] | n=10: >10 [>10, >10]
+  [gp, unfamiliar classes]
+    seed 0 net curve e(0..10): 0.978 0.970 0.872 0.792 0.738 0.696 0.662 0.633 0.608 0.587 0.567
+      dir: curve 0.978 0.966 0.864 0.780 0.726 0.683 0.649 0.620 0.594 0.573 0.553
+      dir: n_net n=1: 1.04 [1.02, 1.05] | n=2: 2.10 [2.08, 2.12] | n=3: 3.21 [3.20, 3.23] | n=5: 5.38 [5.35, 5.41] | n=7: 7.53 [7.48, 7.58] | n=10: >10 [>10, >10]
+      rw: curve 0.978 0.968 0.872 0.792 0.738 0.696 0.662 0.633 0.608 0.586 0.567
+      rw: n_net n=1: 1.01 [1.01, 1.02] | n=2: 2.00 [1.99, 2.01] | n=3: 3.01 [3.00, 3.01] | n=5: 5.00 [4.99, 5.01] | n=7: 7.01 [6.99, 7.02] | n=10: >10 [>10, >10]
+    seed 1 net curve e(0..10): 0.978 0.971 0.873 0.792 0.739 0.697 0.663 0.635 0.610 0.589 0.569
+      dir: curve 0.978 0.966 0.865 0.781 0.726 0.684 0.650 0.621 0.595 0.574 0.554
+      dir: n_net n=1: 1.05 [1.04, 1.07] | n=2: 2.10 [2.08, 2.12] | n=3: 3.21 [3.19, 3.23] | n=5: 5.40 [5.37, 5.42] | n=7: 7.57 [7.52, 7.61] | n=10: >10 [>10, >10]
+      rw: curve 0.978 0.969 0.873 0.791 0.738 0.696 0.663 0.634 0.609 0.587 0.568
+      rw: n_net n=1: 1.02 [1.01, 1.02] | n=2: 2.01 [1.99, 2.02] | n=3: 3.01 [3.00, 3.02] | n=5: 5.02 [5.01, 5.03] | n=7: 7.02 [7.01, 7.04] | n=10: >10 [>10, >10]
+    seed 2 net curve e(0..10): 0.978 0.971 0.871 0.791 0.737 0.695 0.661 0.632 0.607 0.586 0.567
+      dir: curve 0.978 0.966 0.864 0.780 0.725 0.683 0.649 0.620 0.594 0.573 0.553
+      dir: n_net n=1: 1.05 [1.03, 1.06] | n=2: 2.09 [2.07, 2.11] | n=3: 3.19 [3.17, 3.21] | n=5: 5.35 [5.32, 5.38] | n=7: 7.49 [7.44, 7.53] | n=10: >10 [>10, >10]
+      rw: curve 0.978 0.969 0.870 0.790 0.736 0.695 0.661 0.632 0.606 0.585 0.565
+      rw: n_net n=1: 1.02 [1.02, 1.02] | n=2: 2.01 [2.01, 2.02] | n=3: 3.01 [3.01, 3.02] | n=5: 5.00 [4.99, 5.01] | n=7: 7.01 [7.00, 7.03] | n=10: >10 [>10, >10]
+  [own, held-out classes]
+    seed 0 net curve e(0..10): 0.973 0.787 0.687 0.614 0.564 0.513 0.449 0.402 0.369 0.340 0.315
+      dir: curve 0.973 0.788 0.680 0.610 0.549 0.496 0.437 0.389 0.358 0.327 0.302
+      dir: n_net n=1: 1.00 [0.97, 1.04] | n=2: 2.09 [2.03, 2.15] | n=3: 3.08 [3.01, 3.16] | n=5: 5.27 [5.14, 5.41] | n=7: 7.39 [7.25, 7.53] | n=10: >10 [>10, >10]
+      rw: curve 0.973 0.787 0.687 0.616 0.564 0.507 0.449 0.402 0.369 0.339 0.315
+      rw: n_net n=1: 1.00 [0.99, 1.03] | n=2: 2.00 [1.99, 2.02] | n=3: 2.98 [2.96, 2.99] | n=5: 5.08 [4.97, 5.23] | n=7: 7.00 [6.97, 7.04] | n=10: 9.99 [9.96, >10]
+    seed 1 net curve e(0..10): 0.973 0.747 0.666 0.607 0.553 0.502 0.445 0.395 0.365 0.334 0.311
+      dir: curve 0.973 0.745 0.661 0.601 0.544 0.492 0.427 0.381 0.351 0.320 0.297
+      dir: n_net n=1: 1.02 [0.99, 1.06] | n=2: 2.08 [2.01, 2.15] | n=3: 3.11 [3.02, 3.20] | n=5: 5.17 [5.10, 5.24] | n=7: 7.47 [7.34, 7.60] | n=10: >10 [>10, >10]
+      rw: curve 0.973 0.748 0.666 0.609 0.553 0.503 0.442 0.395 0.366 0.335 0.311
+      rw: n_net n=1: 0.99 [0.98, 1.01] | n=2: 2.00 [1.98, 2.02] | n=3: 2.96 [2.92, 2.99] | n=5: 4.97 [4.95, 5.00] | n=7: 7.01 [6.96, 7.10] | n=10: 9.98 [9.91, >10]
+    seed 2 net curve e(0..10): 0.973 0.758 0.678 0.614 0.561 0.498 0.439 0.390 0.359 0.331 0.307
+      dir: curve 0.973 0.759 0.674 0.613 0.555 0.490 0.429 0.379 0.346 0.318 0.294
+      dir: n_net n=1: 1.00 [0.98, 1.02] | n=2: 2.06 [2.00, 2.12] | n=3: 3.02 [2.85, 3.15] | n=5: 5.14 [5.06, 5.23] | n=7: 7.36 [7.26, 7.47] | n=10: >10 [>10, >10]
+      rw: curve 0.973 0.758 0.677 0.613 0.560 0.497 0.439 0.391 0.359 0.331 0.307
+      rw: n_net n=1: 1.00 [1.00, 1.01] | n=2: 2.01 [2.00, 2.03] | n=3: 3.01 [2.99, 3.03] | n=5: 5.03 [4.99, 5.09] | n=7: 6.99 [6.97, 7.00] | n=10: >10 [9.98, >10]
+  [own, unfamiliar classes]
+    seed 0 net curve e(0..10): 0.978 1.021 1.078 1.114 1.096 1.049 0.997 0.948 0.901 0.856 0.819
+      dir: curve 0.978 1.019 1.073 1.101 1.089 1.039 0.985 0.931 0.882 0.839 0.804
+      dir: n_net n=3: 3.73 [3.45, 4.08] | n=5: 5.19 [5.11, 5.28] | n=7: 7.36 [7.27, 7.45] | n=10: >10 [>10, >10]
+      rw: curve 0.978 1.021 1.077 1.112 1.095 1.048 0.996 0.948 0.901 0.856 0.819
+      rw: n_net n=3: 3.11 [3.01, 3.27] | n=5: 5.03 [4.98, 5.11] | n=7: 7.00 [6.98, 7.03] | n=10: 10.00 [9.95, >10]
+    seed 1 net curve e(0..10): 0.978 1.028 1.089 1.111 1.089 1.038 0.986 0.934 0.890 0.850 0.813
+      dir: curve 0.978 1.024 1.082 1.103 1.082 1.030 0.975 0.921 0.876 0.834 0.796
+      dir: n_net n=3: 3.38 [3.18, 3.65] | n=5: 5.15 [5.09, 5.21] | n=7: 7.30 [7.22, 7.38] | n=10: >10 [>10, >10]
+      rw: curve 0.978 1.027 1.087 1.108 1.087 1.037 0.985 0.933 0.889 0.848 0.812
+      rw: n_net n=3: 3.14 [3.05, 3.29] | n=5: 5.02 [4.98, 5.07] | n=7: 7.01 [6.98, 7.04] | n=10: >10 [9.98, >10]
+    seed 2 net curve e(0..10): 0.978 1.030 1.096 1.125 1.096 1.040 0.984 0.930 0.883 0.840 0.801
+      dir: curve 0.978 1.027 1.092 1.118 1.090 1.030 0.973 0.916 0.868 0.824 0.787
+      dir: n_net n=3: 3.23 [3.10, 3.37] | n=5: 5.19 [5.13, 5.25] | n=7: 7.29 [7.22, 7.37] | n=10: >10 [>10, >10]
+      rw: curve 0.978 1.029 1.093 1.126 1.094 1.040 0.985 0.929 0.883 0.839 0.801
+      rw: n_net n=3: 3.00 [3.00, 3.04] | n=5: 5.01 [4.98, 5.04] | n=7: 7.02 [6.99, 7.06] | n=10: 9.99 [9.96, >10]
+
+######## ITEM 5 (exploratory): shuffled-world geometry (each stream gets the geometry of another world, same rank and lifetime position)
+
+  ==== split b
+  [gp, e(1-10)]
+    dir_shuf - net_shuf (writer gain with irrelevant experience): +0.0000 [-0.0015, +0.0017] ; -0.0017 [-0.0031, -0.0000] ; -0.0013 [-0.0029, +0.0005]
+    rw_shuf - net_shuf (reweighter gain with irrelevant experience): -0.0043 [-0.0048, -0.0038] ; -0.0048 [-0.0054, -0.0043] ; -0.0056 [-0.0060, -0.0052]
+    dir - dir_shuf (value of relevant experience, writer): -0.1253 [-0.1321, -0.1190] ; -0.1247 [-0.1315, -0.1183] ; -0.1257 [-0.1325, -0.1191]
+    net - net_shuf (value of relevant experience, network): -0.1182 [-0.1240, -0.1124] ; -0.1185 [-0.1244, -0.1128] ; -0.1194 [-0.1253, -0.1136]
+    net_shuf - I (irrelevant geometry vs identity): +0.0352 [+0.0313, +0.0389] ; +0.0364 [+0.0326, +0.0400] ; +0.0368 [+0.0329, +0.0404]
+  [gp, e(1-3)]
+    dir_shuf - net_shuf (writer gain with irrelevant experience): +0.0018 [+0.0002, +0.0036] ; +0.0002 [-0.0012, +0.0018] ; +0.0008 [-0.0008, +0.0024]
+    rw_shuf - net_shuf (reweighter gain with irrelevant experience): -0.0019 [-0.0023, -0.0015] ; -0.0023 [-0.0028, -0.0019] ; -0.0026 [-0.0030, -0.0023]
+    dir - dir_shuf (value of relevant experience, writer): -0.0761 [-0.0813, -0.0707] ; -0.0755 [-0.0805, -0.0704] ; -0.0764 [-0.0816, -0.0712]
+    net - net_shuf (value of relevant experience, network): -0.0699 [-0.0743, -0.0653] ; -0.0703 [-0.0748, -0.0658] ; -0.0710 [-0.0754, -0.0665]
+    net_shuf - I (irrelevant geometry vs identity): -0.0129 [-0.0172, -0.0086] ; -0.0118 [-0.0162, -0.0078] ; -0.0116 [-0.0159, -0.0074]
+  [gp, e(1-10)] dir_shuf - net_shuf by environment:
+    stationary  +0.0034 [-0.0020, +0.0098] ; +0.0005 [-0.0041, +0.0058] ; +0.0029 [-0.0030, +0.0102]
+    gradual     -0.0035 [-0.0075, +0.0003] ; -0.0054 [-0.0091, -0.0016] ; -0.0050 [-0.0084, -0.0017]
+    abrupt      -0.0002 [-0.0039, +0.0040] ; -0.0002 [-0.0048, +0.0060] ; +0.0027 [-0.0018, +0.0086]
+    recurring   -0.0005 [-0.0046, +0.0035] ; -0.0006 [-0.0044, +0.0029] ; -0.0013 [-0.0055, +0.0024]
+    svs         -0.0017 [-0.0052, +0.0022] ; -0.0028 [-0.0059, +0.0003] ; -0.0044 [-0.0077, -0.0014]
+    svs-rec     +0.0024 [-0.0022, +0.0073] ; +0.0006 [-0.0032, +0.0045] ; -0.0014 [-0.0056, +0.0033]
+    rec3        +0.0003 [-0.0034, +0.0047] ; -0.0039 [-0.0070, -0.0002] ; -0.0022 [-0.0053, +0.0014]
+  [own, e(1-10)]
+    dir_shuf - net_shuf (writer gain with irrelevant experience): -0.0033 [-0.0056, -0.0011] ; -0.0025 [-0.0046, -0.0005] ; -0.0021 [-0.0041, -0.0002]
+    rw_shuf - net_shuf (reweighter gain with irrelevant experience): -0.0007 [-0.0016, +0.0003] ; -0.0005 [-0.0012, +0.0002] ; -0.0014 [-0.0020, -0.0007]
+    dir - dir_shuf (value of relevant experience, writer): -0.1385 [-0.1491, -0.1273] ; -0.1431 [-0.1546, -0.1315] ; -0.1408 [-0.1528, -0.1293]
+    net - net_shuf (value of relevant experience, network): -0.1323 [-0.1427, -0.1214] ; -0.1337 [-0.1449, -0.1226] ; -0.1324 [-0.1436, -0.1216]
+    net_shuf - I (irrelevant geometry vs identity): +0.0311 [+0.0229, +0.0390] ; +0.0432 [+0.0348, +0.0520] ; +0.0407 [+0.0329, +0.0483]
+  [own, e(1-3)]
+    dir_shuf - net_shuf (writer gain with irrelevant experience): -0.0018 [-0.0047, +0.0009] ; -0.0004 [-0.0036, +0.0028] ; +0.0003 [-0.0026, +0.0036]
+    rw_shuf - net_shuf (reweighter gain with irrelevant experience): -0.0007 [-0.0016, +0.0002] ; -0.0004 [-0.0019, +0.0013] ; -0.0012 [-0.0021, -0.0003]
+    dir - dir_shuf (value of relevant experience, writer): -0.0714 [-0.0805, -0.0631] ; -0.0736 [-0.0832, -0.0641] ; -0.0751 [-0.0854, -0.0653]
+    net - net_shuf (value of relevant experience, network): -0.0679 [-0.0769, -0.0593] ; -0.0671 [-0.0769, -0.0578] ; -0.0693 [-0.0789, -0.0602]
+    net_shuf - I (irrelevant geometry vs identity): -0.0348 [-0.0425, -0.0262] ; -0.0151 [-0.0230, -0.0074] ; -0.0185 [-0.0268, -0.0102]
+  [own, e(1-10)] dir_shuf - net_shuf by environment:
+    stationary  -0.0017 [-0.0076, +0.0041] ; +0.0022 [-0.0027, +0.0085] ; -0.0003 [-0.0057, +0.0055]
+    gradual     -0.0077 [-0.0169, +0.0004] ; -0.0030 [-0.0080, +0.0027] ; -0.0031 [-0.0074, +0.0012]
+    abrupt      -0.0007 [-0.0070, +0.0059] ; -0.0007 [-0.0076, +0.0067] ; -0.0014 [-0.0082, +0.0044]
+    recurring   -0.0041 [-0.0090, -0.0000] ; -0.0013 [-0.0068, +0.0036] ; -0.0032 [-0.0085, +0.0016]
+    svs         -0.0070 [-0.0112, -0.0033] ; -0.0038 [-0.0080, +0.0007] ; -0.0039 [-0.0093, +0.0014]
+    svs-rec     -0.0031 [-0.0073, +0.0011] ; -0.0054 [-0.0087, -0.0019] ; -0.0059 [-0.0110, -0.0014]
+    rec3        +0.0013 [-0.0050, +0.0083] ; -0.0056 [-0.0134, +0.0005] ; +0.0030 [-0.0016, +0.0082]
+
+  ==== split c1
+  [gp, e(1-10)]
+    dir_shuf - net_shuf (writer gain with irrelevant experience): +0.0014 [-0.0001, +0.0031] ; -0.0007 [-0.0022, +0.0009] ; -0.0004 [-0.0019, +0.0012]
+    rw_shuf - net_shuf (reweighter gain with irrelevant experience): -0.0045 [-0.0050, -0.0040] ; -0.0050 [-0.0056, -0.0043] ; -0.0055 [-0.0061, -0.0050]
+    dir - dir_shuf (value of relevant experience, writer): -0.1370 [-0.1441, -0.1301] ; -0.1358 [-0.1426, -0.1291] ; -0.1356 [-0.1424, -0.1292]
+    net - net_shuf (value of relevant experience, network): -0.1272 [-0.1338, -0.1210] ; -0.1281 [-0.1349, -0.1216] ; -0.1292 [-0.1361, -0.1229]
+    net_shuf - I (irrelevant geometry vs identity): +0.0398 [+0.0358, +0.0441] ; +0.0410 [+0.0369, +0.0454] ; +0.0406 [+0.0364, +0.0449]
+  [gp, e(1-3)]
+    dir_shuf - net_shuf (writer gain with irrelevant experience): +0.0016 [+0.0002, +0.0032] ; +0.0008 [-0.0007, +0.0023] ; +0.0001 [-0.0017, +0.0018]
+    rw_shuf - net_shuf (reweighter gain with irrelevant experience): -0.0019 [-0.0023, -0.0015] ; -0.0020 [-0.0025, -0.0014] ; -0.0024 [-0.0028, -0.0019]
+    dir - dir_shuf (value of relevant experience, writer): -0.0839 [-0.0912, -0.0771] ; -0.0833 [-0.0895, -0.0772] ; -0.0819 [-0.0879, -0.0762]
+    net - net_shuf (value of relevant experience, network): -0.0770 [-0.0833, -0.0709] ; -0.0772 [-0.0835, -0.0710] ; -0.0777 [-0.0840, -0.0718]
+    net_shuf - I (irrelevant geometry vs identity): -0.0053 [-0.0113, +0.0006] ; -0.0048 [-0.0108, +0.0012] ; -0.0050 [-0.0109, +0.0010]
+  [gp, e(1-10)] dir_shuf - net_shuf by environment:
+    stationary  +0.0041 [+0.0006, +0.0081] ; +0.0016 [-0.0010, +0.0044] ; +0.0016 [-0.0012, +0.0046]
+    gradual     +0.0048 [-0.0002, +0.0099] ; +0.0018 [-0.0031, +0.0072] ; +0.0020 [-0.0026, +0.0070]
+    abrupt      -0.0016 [-0.0063, +0.0030] ; -0.0023 [-0.0067, +0.0026] ; -0.0018 [-0.0064, +0.0027]
+    recurring   +0.0026 [-0.0018, +0.0068] ; +0.0000 [-0.0041, +0.0043] ; +0.0016 [-0.0030, +0.0062]
+    svs         +0.0014 [-0.0026, +0.0058] ; -0.0027 [-0.0072, +0.0015] ; -0.0038 [-0.0088, +0.0004]
+    svs-rec     -0.0001 [-0.0031, +0.0031] ; -0.0011 [-0.0036, +0.0014] ; -0.0009 [-0.0037, +0.0018]
+    rec3        -0.0012 [-0.0053, +0.0027] ; -0.0020 [-0.0051, +0.0012] ; -0.0014 [-0.0047, +0.0019]
+  [own, e(1-10)]
+    dir_shuf - net_shuf (writer gain with irrelevant experience): +0.0005 [-0.0018, +0.0028] ; +0.0019 [-0.0017, +0.0061] ; +0.0018 [-0.0021, +0.0049]
+    rw_shuf - net_shuf (reweighter gain with irrelevant experience): -0.0012 [-0.0022, -0.0003] ; -0.0003 [-0.0013, +0.0008] ; -0.0005 [-0.0015, +0.0004]
+    dir - dir_shuf (value of relevant experience, writer): -0.1577 [-0.1700, -0.1468] ; -0.1609 [-0.1748, -0.1492] ; -0.1590 [-0.1701, -0.1486]
+    net - net_shuf (value of relevant experience, network): -0.1468 [-0.1580, -0.1368] ; -0.1485 [-0.1631, -0.1365] ; -0.1494 [-0.1617, -0.1386]
+    net_shuf - I (irrelevant geometry vs identity): +0.0312 [+0.0225, +0.0393] ; +0.0428 [+0.0321, +0.0541] ; +0.0379 [+0.0278, +0.0476]
+  [own, e(1-3)]
+    dir_shuf - net_shuf (writer gain with irrelevant experience): -0.0007 [-0.0040, +0.0023] ; +0.0009 [-0.0022, +0.0038] ; +0.0038 [-0.0004, +0.0081]
+    rw_shuf - net_shuf (reweighter gain with irrelevant experience): -0.0017 [-0.0034, -0.0004] ; -0.0013 [-0.0024, -0.0003] ; -0.0008 [-0.0019, +0.0002]
+    dir - dir_shuf (value of relevant experience, writer): -0.0826 [-0.0920, -0.0735] ; -0.0835 [-0.0939, -0.0743] ; -0.0840 [-0.0935, -0.0749]
+    net - net_shuf (value of relevant experience, network): -0.0800 [-0.0898, -0.0706] ; -0.0787 [-0.0893, -0.0692] ; -0.0788 [-0.0884, -0.0692]
+    net_shuf - I (irrelevant geometry vs identity): -0.0301 [-0.0385, -0.0214] ; -0.0104 [-0.0192, -0.0011] ; -0.0187 [-0.0281, -0.0098]
+  [own, e(1-10)] dir_shuf - net_shuf by environment:
+    stationary  +0.0029 [-0.0028, +0.0084] ; -0.0000 [-0.0035, +0.0039] ; +0.0021 [-0.0019, +0.0061]
+    gradual     -0.0017 [-0.0089, +0.0049] ; +0.0005 [-0.0042, +0.0052] ; -0.0015 [-0.0080, +0.0042]
+    abrupt      +0.0026 [-0.0033, +0.0087] ; -0.0010 [-0.0052, +0.0033] ; +0.0014 [-0.0027, +0.0058]
+    recurring   +0.0037 [-0.0020, +0.0097] ; +0.0052 [-0.0010, +0.0124] ; +0.0107 [+0.0045, +0.0174]
+    svs         -0.0005 [-0.0063, +0.0055] ; +0.0002 [-0.0126, +0.0113] ; +0.0023 [-0.0046, +0.0097]
+    svs-rec     +0.0010 [-0.0026, +0.0045] ; -0.0014 [-0.0135, +0.0072] ; -0.0062 [-0.0276, +0.0073]
+    rec3        -0.0041 [-0.0122, +0.0053] ; +0.0101 [-0.0038, +0.0318] ; +0.0036 [-0.0037, +0.0109]
