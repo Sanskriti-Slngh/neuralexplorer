@@ -185,11 +185,53 @@ Rank-2 probes (k_eff ≥ 1) are classified as recovered, then insufficient evide
 
 ## B1: independent worlds, unseen settings, conventional comparison
 
-(Filled in from report_x2.txt when B1 completes.)
+The worlds use a new tag, p12-lwx-ind, generated for the first time here. Fresh trajectories come from the frozen,
+hash-verified checkpoints. 15 of 15 jobs completed with 0 failures (1.43 CPU-h). All values are e(1–10), dir − net, 95% CIs by
+seed. The rank and equivalent-example lines of the report are also e(1–10).
+
+| setting | gp | own | consistent? |
+|---|---|---|---|
+| independent worlds, training settings | −0.0067 / −0.0072 / −0.0073 | −0.0070 / −0.0097 / −0.0082 | yes, both |
+| noise 0.03 (training 0.1) | −0.0042 / −0.0047 / −0.0046 | −0.0051 / −0.0064 / −0.0050 | yes, both |
+| noise 0.3 | −0.0025 / −0.0010 / −0.0016 | −0.0028 / −0.0026 / −0.0038 | gp yes; own no (seed 1 CI includes 0) |
+| 3 examples per history task (training 5) | −0.0082 / −0.0103 / −0.0092 | −0.0091 / −0.0094 / −0.0121 | yes, both |
+| 10 examples per history task | −0.0049 / −0.0047 / −0.0046 | −0.0058 / −0.0069 / −0.0041 | yes, both |
+
+- **The gain reproduces on completely independent worlds** (training settings):
+  - held-out classes: gp about −0.007, own about −0.008;
+  - unfamiliar classes: gp prod −0.011 to −0.012, cubic −0.007 to −0.008, saw −0.017 to −0.018, gpsample about −0.009, all
+    consistent;
+  - own on unfamiliar classes: consistent except cubic seed 1.
+- **It survives every unseen setting**, but its size depends on the setting:
+  - it is largest when history tasks carry less evidence (3 examples: −0.008 to −0.012);
+  - it is smaller with more evidence (10 examples: about −0.005) and with less noise (−0.004 to −0.006);
+  - it nearly vanishes with high noise (−0.001 to −0.004). There, the rank-1 gain is gone (gp +0.002 to −0.001) and only the
+    rank-2 gain remains (about −0.004).
+- **Task difficulty:**
+  - when difficulty comes from fewer examples per task, the gain grows (3 > 5 > 10 examples per task);
+  - when difficulty comes from noise or from rank 2, it shrinks.
+  - So the advantage is not a general function of difficulty. It is largest when the network's own 5-example gradient estimate is
+    poor but not noise-dominated, which is exactly the regime the writer was trained in, and below it.
+- **Equivalent examples saved:**
+  - n_net(5) is 5.1–5.4 (gp) and 5.0–5.4 (own) across settings, so about 2–8% of examples. It is highest for 3 examples per task
+    and for unfamiliar classes (about 5.35).
+  - For own in rank-2 worlds n_net(5) is 4.86–5.0: no saving at 5 examples, because rank-2 gains appear later in the probe.
+- **Against the strongest conventional rules** (identical downstream evaluation):
+  - the writer beats wpow:2, the best causal rule of Stage 0-E, by −0.0085 to −0.0090 (gp) and −0.009 to −0.011 (own);
+  - it beats wqp:0.5 by −0.011 to −0.015.
+  - The network itself also beats wpow:2 (gp −0.0017), so the ordering is writer < network ≤ best conventional rule.
+  - Under every unseen setting the writer beats wpow:2 consistently. With 10 examples per task wpow:2 equals the network.
+  - Phase 10–11 adaptive recursive AGOP (online RFM, R-evid) matched the network, so it is represented by net.
+- **Rank:**
+  - training settings: gp rank 1 about −0.009 and rank 2 −0.004 to −0.006; own rank 1 about −0.013 and rank 2 −0.001 to −0.006
+    (seed 0 CI includes 0).
+
+B2 did not apply: the writer improves Q7 itself, so there is no information-loss question between the GP and Q7.
 
 ## Compute
 
-- Follow-up: 1.33 CPU-h.
-- Stage A and B3: about 0.6.
-- B1: see report.
-- The total is within the approved 6 CPU-h.
+- Follow-up: 1.33 CPU-h (8 of 8 outputs).
+- Stage A and B3: 0.66 CPU-h (12 of 12; one rank-2 job rerun after a check-tolerance fix).
+- B1: 1.43 CPU-h (15 of 15).
+- Total: **3.42 CPU-h of the approved 6**, plus a few minutes of smoke tests. 0 outputs are missing. Phase 12 overall is about 97.5
+  CPU-h, counting the 100-hour budget plus this approval.

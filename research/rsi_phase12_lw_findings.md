@@ -154,3 +154,15 @@ Profiling and tests add an estimated ≤ 0.3 CPU-h. The total is within the 13 C
 12 total is about 94 of the 100 authorised CPU-h.
 
 Stopped after the results, as instructed. No further training, redesign or architecture change.
+
+## Addendum 2026-12-27: exploratory follow-up (the verdict above is unchanged)
+
+Evaluation-only follow-up analyses (research/rsi_phase12_lwx_findings.md) found the following:
+- the writer also improves Q7's own neural predictions (c1 −0.010 / −0.010 / −0.008);
+- it transfers to four function classes never used anywhere, and to completely independent worlds and unseen noise and
+  task-length settings;
+- its gain needs relevant lifetime experience (no gain with shuffled histories);
+- it changes directions (about 2/3) and eigenvalue shape (about 1/3), not magnitude;
+- it has learned to shift weight from the dominant direction to undiscovered true directions.
+
+These results are exploratory and do not alter the registered primary (NOT MET).

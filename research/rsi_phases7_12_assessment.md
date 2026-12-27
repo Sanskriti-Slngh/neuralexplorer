@@ -54,7 +54,7 @@ No weights change within a lifetime. Q is the only "learning-algorithm" state th
      with experience.
    - About 4–8% fewer examples for equal error.
    - The rank-2 residual is mostly wrong-direction mass, not a missing direction.
-7. **Independent worlds and unseen settings (B1):** see section 7.
+7. **Independent worlds and unseen settings (B1):** the gain holds on completely new worlds and in every unseen setting tested, smallest under high noise (section 7).
 
 ## 4. Three different things, kept separate
 
@@ -112,7 +112,15 @@ Machine. None of them demonstrates rule improvement in our controlled sense eith
 
 ## 7. Independent worlds and unseen settings (B1)
 
-(Filled in from results/rsi/p12/lw/x2/report_x2.txt.)
+- **Independent worlds** (new tag, generated for the first time here, frozen hash-verified checkpoints): dir − net gp −0.0067 to
+  −0.0073 and own −0.0070 to −0.0097, consistent. Unfamiliar classes are also consistent, −0.007 to −0.018 (gp).
+- **Unseen settings:**
+  - the gain is consistent for noise 0.03 and for 3 or 10 examples per history task;
+  - with high noise (0.3) it is small (gp −0.001 to −0.003; own not consistent).
+  - It is largest when per-task evidence is scarce (3 examples: −0.008 to −0.012).
+- **Against the strongest conventional rules** under identical evaluation: the writer beats wpow:2 (the best causal rule) by about
+  −0.009 and wqp:0.5 by −0.011 to −0.015. The network itself beats wpow:2 slightly.
+- **Equivalent examples saved:** about 2–8%. That is useful but modest.
 
 ## 8. The strongest next experiment
 
@@ -143,5 +151,5 @@ decisive form.
 
 ## Compute
 
-Phase 12 used about 94 CPU-h of the original 100. The follow-up and Stages A–B used **(filled from the final tally)** of the
-approved 6 CPU-h.
+Phase 12 used about 94 CPU-h of the original 100. The follow-up and Stages A–B used 3.42 CPU-h of the approved 6, with 0 missing
+outputs. Nothing was trained and no architecture was changed.
