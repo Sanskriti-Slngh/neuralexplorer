@@ -75,7 +75,7 @@ def segments(env, g):
     """One stream: list of (start task, world index) for env in abrupt | recurring | rec3 | svs | svs-rec."""
     ri = lambda lo, hi: int(torch.randint(lo, hi + 1, (1,), generator=g))
     starts = [0]
-    if env in ("abrupt", "recurring", "rec3"):
+    if env in ("abrupt", "recurring", "rec3", "stale", "decoy"):                  # Phase 13: stale / decoy use the abrupt schedule
         while starts[-1] <= P11:
             starts.append(starts[-1] + ri(6, 24))
     else:
@@ -87,7 +87,7 @@ def segments(env, g):
     starts = [s for s in starts if s <= P11]
     worlds = [0]
     for _ in starts[1:]:
-        if env in ("abrupt", "svs"):
+        if env in ("abrupt", "svs", "stale", "decoy"):
             worlds.append(len(worlds))
         elif env in ("recurring", "svs-rec"):
             worlds.append(1 - worlds[-1])
@@ -105,8 +105,12 @@ def env_worlds12(env, N, g, U0, r):
         Ut, _ = DR.env_worlds(env, N, g, U0, r)
         z = torch.zeros(N, T1, dtype=torch.long)
         return Ut, z.bool(), z, z.bool(), tt.expand(N, T1).clone()
-    Un, _ = DR.draw_many(N, KW, g, r)
-    Un[:, 0] = U0
+    if env == "stale":                                                       # Phase 13 (p13_arms): sequential stale-dominant worlds
+        import p13_arms
+        Un = p13_arms.stale_worlds(N, g, U0, r, KW)
+    else:
+        Un, _ = DR.draw_many(N, KW, g, r)
+        Un[:, 0] = U0
     wid, change, seen, k = (torch.zeros(N, T1, dtype=torch.long) for _ in range(4))
     for i in range(N):
         segs = segments(env, g)
@@ -129,6 +133,13 @@ def streams1(kind, N, tag, env, j):
     U0, r = W.draw_world(N, g)
     Ut, change, wid, seen, k = env_worlds12(env, N, g, U0, r)
     xs, ys = [], []
+    uold = None
+    if env == "decoy":                                                        # Phase 13: u_old = previous world's first column
+        import p13_arms
+        uold = torch.zeros(N, P11 + 1, D)
+        for t in range(1, P11 + 1):
+            uold[:, t] = torch.where(change[:, t:t + 1], Ut[:, t - 1, :, 0], uold[:, t - 1])
+    dec = (lambda x_, t_: p13_arms.decoy_term(x_, uold[:, t_])) if uold is not None else (lambda x_, t_: 0.0)
     for f in range(P11 // RUN):
         kk = W.TRAIN[int(torch.randint(len(W.TRAIN), (1,), generator=g))]
         Sf = W.draw_family(kk, N, g)
@@ -136,14 +147,16 @@ def streams1(kind, N, tag, env, j):
         for i in range(RUN):
             t = f * RUN + i
             x, y, _ = W.observe(kk, Sf, a[:, i:i + 1], w[:, i:i + 1], T.SHORT, g, Ut[:, t], r)
-            xs.append(x), ys.append(y)
+            xs.append(x), ys.append(y + dec(x, t))
     xn, yn, xq, yq = [], [], [], []
     for p in PROBES:
         S = W.draw_family(kind, N, g)
         a1, w1 = W.draw_tasks(kind, S, N, 1, g)
         x1, y1, _ = W.observe(kind, S, a1, w1, T.LONG, g, Ut[:, p], r)
         q = torch.randn(N, 1, 16, D, generator=g)
-        xn.append(x1[:, 0]), yn.append(y1[:, 0]), xq.append(q[:, 0]), yq.append(W.values(kind, S, a1, w1, q, Ut[:, p], r)[:, 0])
+        y1 = y1 + dec(x1, p)
+        xn.append(x1[:, 0]), yn.append(y1[:, 0]), xq.append(q[:, 0])
+        yq.append((W.values(kind, S, a1, w1, q, Ut[:, p], r) + dec(q, p))[:, 0])
     return dict(xp=torch.cat(xs, 1), yp=torch.cat(ys, 1), xn=torch.stack(xn, 1), yn=torch.stack(yn, 1), xq=torch.stack(xq, 1),
                 yq=torch.stack(yq, 1), ids=W.cyc_ids(N, g, P11 + 1), change=change, wid=wid, seen=seen, k=k, r=r,
                 sched=torch.full((N,), j), Up=Ut[:, PROBES])                      # Up: true subspace at the probes (references only)

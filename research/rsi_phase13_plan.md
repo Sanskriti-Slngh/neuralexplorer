@@ -22,9 +22,10 @@ Companion documents:
 | Rank > 2 worlds (`V10.setting(rmax, ranks)`); default streams unchanged (stored geometries reproduced exactly); rank-4 worlds at D = 16 generate and evaluate | done, verified |
 | **Identity selective-presence artefact corrected** (exact ties decided by float noise: 10.8–12.8% → 0.0%; other geometries change ≤ 0.0001) | done |
 | Profiles at D = 4 / 16 / 32 (all components, random init) | done |
-| Mechanism interventions (`p13_mech.py`: 7 writer wrappers, property-tested) | implemented, not run |
+| Mechanism interventions (`p13_mech.py`: 7 writer wrappers, property-tested) | **M0 run at D = 4** (`research/rsi_phase13_m0_findings.md`): matched_u1 retains 83–113% of the gain; labels essential; history restricts discovery right after a change |
 | Critical literature review | done |
-| Still to implement after approval: misleading environments (stale-dominant, decoy); learned baselines (gated fast-weight writer, writer without gradient / label inputs, fixed meta-learned metric); conventional baselines (online meta-gradient metric, FACT-RFM, AGOP^{1/2} at D, continuously optimised conditional suppression); ICL Transformer (data pipeline, training, identical probe protocol); D = 16 backbone pretraining | planned (section 7) |
+| I1 (2026-12-27): misleading environments stale / decoy (decoy variance verified 0.20 = 5% of E[y²]); learned writers dirng, dirny, fwp, fixm, **lam** (scalar strength along u1, M0-motivated); conventional metagrad (Denevi-style) and FACT-RFM (adapted to our Gaussian kernel; verify against the paper's Appendix E before use); CondSupp2 + CMA-ES; ICL Transformer (leak-free tokens, identical probe protocol). `test_p13_arms.py`: 21 of 21 pass | **implemented and smoke-tested, nothing trained** |
+| Still open: D = 16 backbone pretraining (part of T16a) | planned |
 
 ## 1. Measurement: comparable across dimensions
 
@@ -78,6 +79,9 @@ Companion documents:
 - **fwp**: a generic gated fast-weight writer (Gated-DeltaNet style). It emits k kᵀ writes from (x, y, M) with no gradient
   structure, at a matched parameter count.
 - **fixM**: one static PSD metric, meta-learned offline (no in-lifetime update).
+- **lam** (added after M0): the writer's inputs, one scalar output per task, the strength along the dominant direction. If lam ≈ dir
+  at D = 16, the contribution is a learned scalar gate on self-reinforcement (the general-principle claim); if dir > lam, the off-u1
+  component grows with D.
 - **ICL-TF**: a causal Transformer over the whole lifetime token stream (72 × 5 examples + probe), sizes about 0.24M and 1.3M
   parameters (6.5M if the GPU allows), trained on the same task distribution with matched lifetimes seen. It uses the identical
   probe protocol (0–20 probe examples, the same queries).
@@ -115,7 +119,7 @@ tolerance. present2 is not used alone. Results at D = 4 (existing checkpoints) f
 
 ## 5. Preregistered endpoints (thresholds fixed; NMSE units; frozen before any confirmation-world generation)
 
-**Primary (D = 16, conf worlds, GP R*, e(1-10)):**
+**Primary (D = 16, conf worlds, GP R*, e(1-10)):** (unchanged by M0; lam enters S6 below)
 - **P1 (beats conventional):** dir − C\* ≤ −0.010, with the CI below 0 on all 3 seeds. C\* is the best conventional arm on split a
   (min over online RFM, AGOP^{1/2}, FACT-RFM, R-evid, meta-gradient metric, fixed and conditional suppression).
 - **P2 (the AGOP structure matters):** dir − min(fwp, dir−g) < 0, with the CI below 0 on all 3 seeds.
@@ -130,7 +134,9 @@ tolerance. present2 is not used alone. Results at D = 4 (existing checkpoints) f
   - No threshold; the result decides the framing. If ICL-TF wins everywhere at matched data, Paper 1 becomes an
     interpretability / mechanism paper about learned feature-learning rules.
 - **S5 (own learner):** P1's contrast on Q7's own learner (consistent sign required for the "network itself benefits" claim).
-- **Mechanism:** the readings in section 4 (descriptive, with CIs).
+- **Mechanism:** the readings in section 4 (descriptive, with CIs), repeated at D = 16 (do they hold at scale?).
+- **S6 (scalar-gate principle; added after M0):** lam − dir on E-main and E-unfamiliar. Equivalence if |lam − dir| < 0.002 with CIs
+  inside ±0.004 on all seeds; dir superior if dir − lam < 0 (CI) on all seeds.
 
 **D = 32 is run only if P1 holds at D = 16**, with the same endpoints (P1 sign only; threshold not required).
 
@@ -150,14 +156,14 @@ Overhead factors come from measured D = 4 training (actual / profiled): network 
 |---|---|---|
 | backbone pretraining | 0.3 | 0.4 |
 | network training (5,000 steps) | 10.5 | 13.0 |
-| learned writers: dir, rw, dir−g, fwp (2,000 steps each) | 28.5 | 57.7 (dir and fwp only: 28.9) |
+| learned writers: dir, rw, dir−g, fwp, lam (2,000 steps each) | 35.6 | 57.7 (dir and fwp only: 28.9) |
 | dir−y, fixM | 7.5 | (skip unless needed) |
 | checkpoint selection on split a | 1.6 | 2.1 |
 | conventional tuning, including CMA-ES conditional suppression | 5 | 7 |
 | evaluation (about 21 geometries × 6 evaluation sets) | 8.4 | 10.8 |
 | mechanism interventions at D (7 × b + conf) | 1.7 | — |
-| **subtotal (CPU)** | **≈ 63** | **≈ 63 (reduced arms) to 91 (all)** |
-| with 30% contingency | **≈ 82** | **≈ 82–118** |
+| **subtotal (CPU)** | **≈ 70** | **≈ 63 (reduced arms) to 91 (all)** |
+| with 30% contingency | **≈ 91** | **≈ 82–118** |
 | ICL-TF: 2 sizes × 3 seeds × about 100k steps | about 23 CPU-h, or about 1 GPU-h | same (D-independent) |
 | mechanism interventions at D = 4 (existing checkpoints) | ≈ 1 | — |
 
@@ -168,7 +174,7 @@ Notes:
 
 **Hardware feasibility:**
 - **Laptop (Apple M5, 10 cores, 16 GB):** memory-bound at about 5 parallel jobs at D = 16 (2.3 GB each) and about 3 at D = 32.
-  - D = 16 is about 82 CPU-h, so about 17–20 h of wall time.
+  - D = 16 is about 91 CPU-h (with the lam arm), so about 18–22 h of wall time.
   - D = 32 is about 30–40 h of wall time.
   - Feasible for everything except the Transformer at scale. The recursive lifetime computation (tiny D×D operations, sequential
     over 73 tasks) does not benefit from a GPU at these batch sizes.
@@ -182,8 +188,8 @@ Notes:
 
 | stage | what | compute | why first |
 |---|---|---|---|
-| **M0** | Mechanism interventions at D = 4 on existing checkpoints (b and conf, 3 seeds) | ≈ 1 CPU-h, eval only | Cheap, and decides the mechanism story and which ablation writers matter at D = 16 |
-| **I1** | Implement the remaining arms and environments (section 0 list), with unit tests and the frozen D = 16 preregistration | ≈ 1 CPU-h smoke tests | Needed before any training |
+| **M0** | Mechanism interventions at D = 4 — **DONE** (0.73 CPU-h) | — | matched_u1 carries the gain; labels essential; motivates the lam arm |
+| **I1** | Implement the remaining arms and environments — **DONE** (smoke tests 21/21); freeze the D = 16 preregistration (this document) before T16a | — | — |
 | **T16a** | D = 16: backbone, network (3 seeds), dir and rw (3 seeds), conventional tuning, E-main b | ≈ 25 CPU-h laptop | Is there any gain at D = 16? Early exit if dir ≈ net on split a |
 | **T16b** | D = 16: dir−g, fwp, ICL-TF (GPU), the remaining evaluation sets, conf worlds, mechanism at D = 16 | ≈ 55 CPU-h + 1 GPU-h | Primary endpoints P1 and P2 and the novelty comparisons |
 | **T32** | D = 32 (only if P1 holds), reduced arm set | ≈ 80 CPU-h (ORCD recommended) + GPU | Scaling claim S1 |

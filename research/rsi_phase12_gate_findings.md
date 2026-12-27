@@ -128,3 +128,15 @@ The registered verdict is unchanged. Nothing was trained. No RSI claim is made.
 | α (6 jobs) | 0.65 |
 | **total** | **1.99** (approved: 1.22; overrun 0.77) |
 | Phase 12 LW extra budget | **6.77 of 6** |
+
+## Addendum 2026-12-27 (Phase 13 M0): correction to the Gate 0 interpretation
+
+The statement that the writer's dominant-direction (u1-axis) behaviour "is not the source of the gain" is **wrong**
+(`research/rsi_phase13_m0_findings.md`).
+- A control that applies the writer's **exact per-task** strength along u1, while keeping the network's remaining directional
+  distribution (matched_u1), retains 83–91% of the GP gain and 84–113% of the own-learner gain.
+- The writer's off-u1 changes retain only 13–32%.
+- What Gate 0 actually showed: this per-task strength cannot be predicted by simple conventional features (accumulated λ2/λ1, the
+  write's agreement with u1). The writer computes it from label-dependent evidence; shuffling labels within a task destroys the gain.
+
+The Gate 0 result itself stands (the conditional rule captured 0%); only its interpretation is corrected.
