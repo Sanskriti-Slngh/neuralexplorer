@@ -112,3 +112,12 @@ scalar: the sign and size of the write's spectral shaping, rather than α alone.
 
 The α-headroom check (~0.4 CPU-h, evaluation only) and Gate 0 are both cheap and independent. Running both before any scale-up is
 the most decisive next use of the remaining 1.2 CPU-h of the extra budget.
+
+## Update 2026-12-27: Gate 0 and the α check were run (follow-up E)
+
+- **Gate 0: WRITER BEYOND.** Conditional suppression captures 0%. Per the branch above, the scale-up is justified. cond-supp remains
+  in the arm list as a conventional control, not as the main comparator; the main comparators are online RFM, R-evid and the ICL
+  Transformer.
+- **α: NO HEADROOM.** The trained strength is optimal and per-world adaptation loses. The "relation to the earlier proposal" section
+  is superseded: in-lifetime adaptation of the writer's strength is not a route to the stated goal here.
+- Still a draft. It needs approval, training and probably GPU time.

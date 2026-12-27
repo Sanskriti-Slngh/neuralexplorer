@@ -211,3 +211,10 @@ gradients and its rule does not change during deployment.
 | mechanism jobs, b and c1 (6 jobs) | 0.91 |
 | **this study** | **1.36** (plus ~2 min tests) |
 | Phase 12 LW extra budget used | **4.78 of 6** |
+
+## Addendum 2026-12-27 (follow-up E)
+
+Gate 0 (`research/rsi_phase12_gate_findings.md`) implemented the conditional u1-axis shaping described in sections 3 and 4 as a
+3-parameter conventional rule, tuned on split a. The tuned rule is λ ≈ 0 on every seed and captures 0% of the gain. The σ pattern
+reported here is an accurate description of the writer, but it is not the source of its advantage. That lies in the writer's
+direction changes off the u1 axis.

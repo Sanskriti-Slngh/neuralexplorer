@@ -177,3 +177,18 @@ suppression. Sections 3–8 above are kept as written. Read them with these corr
   - the α-headroom check.
   - A D = 16 / 32 experiment is drafted in `research/rsi_phase13_scale_draft.md` (not approved, needs training).
 - **Compute:** 1.36 CPU-h; the extra budget used is 4.78 of 6. The registered verdict is unchanged. No RSI claim is made.
+
+## Addendum 2026-12-27 (follow-up E; exploratory): Gate 0 and α headroom
+
+Details: `research/rsi_phase12_gate_findings.md`.
+- **Gate 0: WRITER BEYOND.** A 3-parameter conditional suppression/sharpening rule, tuned on split a, collapses to λ ≈ 0 (the
+  network) on every seed. It captures 0% of the writer's gain on c1 and b, for both learners. The u1-axis pattern described in the
+  previous addendum is therefore not the source of the gain; the writer's off-u1 direction changes are.
+- **α headroom: NO HEADROOM.** The trained strength α = 1 is the best global α. A causal per-world α rule loses −0.0012 to −0.0018
+  against it (CIs below 0); only in-sample oracles gain. Section 8's recommended route, in-lifetime adaptation of the writer's
+  strength, is closed: it cannot improve the rule during deployment in this architecture.
+- **Consequence:** per the frozen branch, the scale-up in `research/rsi_phase13_scale_draft.md` is justified as a representation and
+  update-rule study. The stated goal (row 3, deployment-time rule improvement) would need a different design, whose own headroom
+  must be tested first.
+- **Compute:** 1.99 CPU-h against 1.22 approved (0.77 over; my estimate was about 2× low). The extra budget is 6.77 of 6. The
+  registered verdict is unchanged.
