@@ -241,7 +241,7 @@ def stageB3():
             say(f"  [{sp}] MISSING")
             continue
         ds = [ld(f) for f in fs]
-        say(f"\n  ==== split {sp} (checks " + ", ".join(f"{d['meta']['traj_check']:.1e}" for d in ds) + ")")
+        say(f"\n  ==== split {sp} (trajectory checks: max " + ", ".join(f"{d['meta']['traj_check']:.1e}" for d in ds) + "; fraction of probe geometries > 1e-4: " + ", ".join(f"{d['meta'].get('traj_frac_bad', 0):.4f}" for d in ds) + ")")
         for d in ds:                                                                  # derive class indicators
             for a in ("net", "dir"):
                 for e in ENVS:
