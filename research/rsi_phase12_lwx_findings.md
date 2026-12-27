@@ -235,3 +235,16 @@ B2 did not apply: the writer improves Q7 itself, so there is no information-loss
 - B1: 1.43 CPU-h (15 of 15).
 - Total: **3.42 CPU-h of the approved 6**, plus a few minutes of smoke tests. 0 outputs are missing. Phase 12 overall is about 97.5
   CPU-h, counting the 100-hour budget plus this approval.
+
+## Addendum 2026-12-27 (follow-up D; exploratory)
+
+The B3 statement above, "it learned a discovery bias", is corrected by `research/rsi_phase12_supp_findings.md`. The B3 numbers stand:
+full-batch trajectories reproduce them to 3 decimals, and excluding the single divergent stream (c1 seed 2, rec3/bump) changes one
+value by 0.001.
+
+The interpretation changes:
+- The weight moved off u1 is redistributed in proportion, slightly anti-selectively, not targeted at v2.
+- The writer's suppression is conditional: it reinforces u1 in rank-1 worlds and suppresses it in rank-2 worlds and when u1 is
+  stale.
+- Fixed suppression of the same size recovers the second direction more often, but does not reproduce the downstream gain.
+- The writer beats the best fixed suppression on all seeds (frozen rule: OUTPERFORMS).

@@ -1,0 +1,340 @@
+PHASE 12 LW FOLLOW-UP D (EXPLORATORY; registered verdict unchanged): COVERAGE 9 of 9 outputs
+  compute: 1.36 CPU-h
+######## 1a. Suppression writer lam selection on development split a only (R*, e(1-10), 7 envs x 4 classes, all probes)
+  seed 0: 0.0:0.4393 0.1:0.4392 0.2:0.4397 0.3:0.4410 0.4:0.4436 0.5:0.4481 0.6:0.4550 0.7:0.4642 0.8:0.4767 0.9:0.4840 1.0:0.4861 | stored net 0.4393 (lam 0 geometry check 2.3e-05)
+          -> lam_tuned 0.1; dir writer median per-write log-odds suppression 0.489 (mean 0.103) -> lam_matched 0.217; writer dir@sel score on a 0.4311
+  seed 1: 0.0:0.4394 0.1:0.4394 0.2:0.4401 0.3:0.4416 0.4:0.4444 0.5:0.4491 0.6:0.4558 0.7:0.4654 0.8:0.4770 0.9:0.4840 1.0:0.4872 | stored net 0.4394 (lam 0 geometry check 2.6e-05)
+          -> lam_tuned 0.0; dir writer median per-write log-odds suppression 0.452 (mean 0.184) -> lam_matched 0.202; writer dir@sel score on a 0.4309
+  seed 2: 0.0:0.4383 0.1:0.4382 0.2:0.4388 0.3:0.4403 0.4:0.4429 0.5:0.4471 0.6:0.4537 0.7:0.4629 0.8:0.4756 0.9:0.4828 1.0:0.4859 | stored net 0.4383 (lam 0 geometry check 1.3e-05)
+          -> lam_tuned 0.1; dir writer median per-write log-odds suppression 0.552 (mean 0.215) -> lam_matched 0.241; writer dir@sel score on a 0.4304
+
+######## 1b. Downstream comparison (identical evaluation: GP R* and Q7's own learner, fresh states), e(1-10) unless noted
+
+  ==== split c1 (trajectory checks vs stored: net 4.8e-05, dir 0.0e+00, rw 0.0e+00; net 2.0e-05, dir 0.0e+00, rw 0.0e+00; net 1.1e-05, dir 0.0e+00, rw 0.0e+00)
+  [gp, e(1-10)] levels: net 0.4178/0.4180/0.4166 dir 0.4095/0.4097/0.4098 rw 0.4170/0.4176/0.4161 supp@tuned 0.4178/0.4180/0.4166 supp@matched 0.4185/0.4188/0.4177
+    dir - net: -0.0083 [-0.0097, -0.0071] ; -0.0083 [-0.0095, -0.0071] ; -0.0068 [-0.0080, -0.0057]
+    supp@tuned - net: -0.0000 [-0.0003, +0.0003] ; +0.0000 [+0.0000, +0.0000] ; -0.0000 [-0.0003, +0.0003]
+    supp@matched - net: +0.0007 [+0.0001, +0.0013] ; +0.0008 [+0.0002, +0.0013] ; +0.0011 [+0.0004, +0.0018]
+    rw - net: -0.0008 [-0.0012, -0.0004] ; -0.0004 [-0.0010, +0.0001] ; -0.0005 [-0.0009, -0.0002]
+    dir - supp@tuned: -0.0083 [-0.0096, -0.0071] ; -0.0083 [-0.0095, -0.0071] ; -0.0068 [-0.0081, -0.0057]
+    dir - supp@matched: -0.0090 [-0.0105, -0.0077] ; -0.0091 [-0.0103, -0.0078] ; -0.0079 [-0.0093, -0.0067]
+    share of the writer's gain captured by supp@tuned: 0.00 / -0.00 / 0.00
+    share of the writer's gain captured by supp@matched: -0.09 / -0.09 / -0.16
+    rank-1 dir - supp@tuned: -0.0136 [-0.0158, -0.0118] ; -0.0119 [-0.0138, -0.0104] ; -0.0114 [-0.0136, -0.0098]
+    rank-2 dir - supp@tuned: -0.0030 [-0.0048, -0.0009] ; -0.0049 [-0.0066, -0.0033] ; -0.0022 [-0.0040, -0.0003]
+  [gp, e(1-3)] levels: net 0.5744/0.5747/0.5740 dir 0.5691/0.5693/0.5699 rw 0.5743/0.5747/0.5738 supp@tuned 0.5746/0.5747/0.5740 supp@matched 0.5756/0.5760/0.5750
+    dir - net: -0.0053 [-0.0073, -0.0035] ; -0.0054 [-0.0069, -0.0040] ; -0.0041 [-0.0054, -0.0028]
+    supp@tuned - net: +0.0002 [-0.0003, +0.0007] ; +0.0000 [+0.0000, +0.0000] ; -0.0000 [-0.0005, +0.0004]
+    supp@matched - net: +0.0012 [+0.0002, +0.0020] ; +0.0013 [+0.0008, +0.0018] ; +0.0010 [-0.0000, +0.0019]
+    rw - net: -0.0001 [-0.0005, +0.0003] ; -0.0001 [-0.0006, +0.0004] ; -0.0002 [-0.0005, +0.0000]
+    dir - supp@tuned: -0.0055 [-0.0072, -0.0039] ; -0.0054 [-0.0069, -0.0040] ; -0.0041 [-0.0053, -0.0027]
+    dir - supp@matched: -0.0064 [-0.0079, -0.0049] ; -0.0067 [-0.0084, -0.0051] ; -0.0051 [-0.0064, -0.0037]
+    share of the writer's gain captured by supp@tuned: -0.05 / -0.00 / 0.01
+    share of the writer's gain captured by supp@matched: -0.23 / -0.24 / -0.24
+  [own, e(1-10)] levels: net 0.5039/0.4924/0.4934 dir 0.4937/0.4820/0.4857 rw 0.5036/0.4928/0.4932 supp@tuned 0.5038/0.4924/0.4923 supp@matched 0.5039/0.4922/0.4924
+    dir - net: -0.0103 [-0.0138, -0.0074] ; -0.0104 [-0.0130, -0.0081] ; -0.0078 [-0.0102, -0.0054]
+    supp@tuned - net: -0.0001 [-0.0011, +0.0011] ; +0.0000 [+0.0000, +0.0000] ; -0.0011 [-0.0019, -0.0004]
+    supp@matched - net: -0.0000 [-0.0018, +0.0021] ; -0.0003 [-0.0016, +0.0012] ; -0.0010 [-0.0026, +0.0006]
+    rw - net: -0.0003 [-0.0019, +0.0008] ; +0.0004 [-0.0009, +0.0015] ; -0.0003 [-0.0007, +0.0002]
+    dir - supp@tuned: -0.0102 [-0.0141, -0.0069] ; -0.0104 [-0.0130, -0.0081] ; -0.0067 [-0.0090, -0.0044]
+    dir - supp@matched: -0.0102 [-0.0146, -0.0067] ; -0.0102 [-0.0132, -0.0075] ; -0.0068 [-0.0093, -0.0045]
+    share of the writer's gain captured by supp@tuned: 0.01 / -0.00 / 0.14
+    share of the writer's gain captured by supp@matched: 0.00 / 0.03 / 0.13
+    rank-1 dir - supp@tuned: -0.0176 [-0.0242, -0.0119] ; -0.0151 [-0.0192, -0.0116] ; -0.0108 [-0.0151, -0.0073]
+    rank-2 dir - supp@tuned: -0.0027 [-0.0067, +0.0014] ; -0.0054 [-0.0086, -0.0027] ; -0.0024 [-0.0053, +0.0005]
+  [own, e(1-3)] levels: net 0.6961/0.6732/0.6831 dir 0.6928/0.6693/0.6818 rw 0.6967/0.6746/0.6827 supp@tuned 0.6956/0.6732/0.6822 supp@matched 0.6958/0.6729/0.6816
+    dir - net: -0.0033 [-0.0062, +0.0002] ; -0.0039 [-0.0073, -0.0007] ; -0.0013 [-0.0049, +0.0034]
+    supp@tuned - net: -0.0005 [-0.0014, +0.0004] ; +0.0000 [+0.0000, +0.0000] ; -0.0009 [-0.0018, +0.0001]
+    supp@matched - net: -0.0003 [-0.0018, +0.0014] ; -0.0004 [-0.0022, +0.0020] ; -0.0015 [-0.0033, +0.0003]
+    rw - net: +0.0006 [-0.0004, +0.0014] ; +0.0013 [+0.0001, +0.0027] ; -0.0004 [-0.0009, +0.0002]
+    dir - supp@tuned: -0.0028 [-0.0056, +0.0006] ; -0.0039 [-0.0073, -0.0007] ; -0.0005 [-0.0042, +0.0043]
+    dir - supp@matched: -0.0030 [-0.0058, +0.0003] ; -0.0036 [-0.0063, -0.0008] ; +0.0002 [-0.0035, +0.0043]
+    share of the writer's gain captured by supp@tuned: 0.15 / -0.00 / 0.65
+    share of the writer's gain captured by supp@matched: 0.09 / 0.09 / 1.14
+
+  ==== split b (trajectory checks vs stored: net 2.9e-05, dir 0.0e+00, rw 0.0e+00; net 1.5e-05, dir 0.0e+00, rw 0.0e+00; net 1.9e-05, dir 0.0e+00, rw 0.0e+00)
+  [gp, e(1-10)] levels: net 0.4245/0.4255/0.4249 dir 0.4175/0.4175/0.4173 rw 0.4246/0.4249/0.4247 supp@tuned 0.4244/0.4255/0.4246 supp@matched 0.4248/0.4260/0.4253
+    dir - net: -0.0070 [-0.0081, -0.0059] ; -0.0080 [-0.0090, -0.0068] ; -0.0076 [-0.0086, -0.0065]
+    supp@tuned - net: -0.0002 [-0.0004, +0.0001] ; +0.0000 [+0.0000, +0.0000] ; -0.0002 [-0.0005, +0.0000]
+    supp@matched - net: +0.0003 [-0.0003, +0.0008] ; +0.0005 [+0.0000, +0.0009] ; +0.0004 [-0.0002, +0.0010]
+    rw - net: +0.0001 [-0.0003, +0.0004] ; -0.0006 [-0.0010, -0.0002] ; -0.0002 [-0.0005, +0.0002]
+    dir - supp@tuned: -0.0069 [-0.0079, -0.0058] ; -0.0080 [-0.0090, -0.0068] ; -0.0073 [-0.0083, -0.0062]
+    dir - supp@matched: -0.0073 [-0.0084, -0.0061] ; -0.0084 [-0.0096, -0.0073] ; -0.0080 [-0.0091, -0.0068]
+    share of the writer's gain captured by supp@tuned: 0.02 / -0.00 / 0.03
+    share of the writer's gain captured by supp@matched: -0.04 / -0.06 / -0.05
+    rank-1 dir - supp@tuned: -0.0108 [-0.0124, -0.0090] ; -0.0115 [-0.0131, -0.0098] ; -0.0116 [-0.0131, -0.0098]
+    rank-2 dir - supp@tuned: -0.0035 [-0.0046, -0.0021] ; -0.0050 [-0.0062, -0.0036] ; -0.0037 [-0.0047, -0.0026]
+  [gp, e(1-3)] levels: net 0.5767/0.5773/0.5769 dir 0.5724/0.5723/0.5723 rw 0.5767/0.5770/0.5770 supp@tuned 0.5771/0.5773/0.5772 supp@matched 0.5780/0.5789/0.5785
+    dir - net: -0.0044 [-0.0054, -0.0033] ; -0.0050 [-0.0059, -0.0039] ; -0.0046 [-0.0055, -0.0036]
+    supp@tuned - net: +0.0003 [+0.0001, +0.0006] ; +0.0000 [+0.0000, +0.0000] ; +0.0003 [+0.0001, +0.0005]
+    supp@matched - net: +0.0013 [+0.0008, +0.0017] ; +0.0016 [+0.0011, +0.0022] ; +0.0017 [+0.0011, +0.0023]
+    rw - net: -0.0000 [-0.0004, +0.0003] ; -0.0003 [-0.0007, +0.0001] ; +0.0001 [-0.0002, +0.0004]
+    dir - supp@tuned: -0.0047 [-0.0057, -0.0037] ; -0.0050 [-0.0059, -0.0039] ; -0.0049 [-0.0058, -0.0040]
+    dir - supp@matched: -0.0056 [-0.0066, -0.0046] ; -0.0066 [-0.0077, -0.0055] ; -0.0063 [-0.0073, -0.0053]
+    share of the writer's gain captured by supp@tuned: -0.08 / -0.00 / -0.07
+    share of the writer's gain captured by supp@matched: -0.29 / -0.33 / -0.36
+  [own, e(1-10)] levels: net 0.5173/0.5052/0.5094 dir 0.5077/0.4933/0.4989 rw 0.5179/0.5048/0.5100 supp@tuned 0.5163/0.5052/0.5086 supp@matched 0.5157/0.5040/0.5074
+    dir - net: -0.0095 [-0.0120, -0.0071] ; -0.0119 [-0.0151, -0.0086] ; -0.0105 [-0.0137, -0.0076]
+    supp@tuned - net: -0.0010 [-0.0018, -0.0003] ; +0.0000 [+0.0000, +0.0000] ; -0.0008 [-0.0016, -0.0000]
+    supp@matched - net: -0.0015 [-0.0031, -0.0001] ; -0.0012 [-0.0024, -0.0000] ; -0.0020 [-0.0039, -0.0002]
+    rw - net: +0.0006 [-0.0002, +0.0014] ; -0.0004 [-0.0011, +0.0004] ; +0.0006 [-0.0002, +0.0015]
+    dir - supp@tuned: -0.0085 [-0.0109, -0.0062] ; -0.0119 [-0.0151, -0.0086] ; -0.0097 [-0.0129, -0.0068]
+    dir - supp@matched: -0.0080 [-0.0106, -0.0055] ; -0.0107 [-0.0137, -0.0077] ; -0.0085 [-0.0117, -0.0057]
+    share of the writer's gain captured by supp@tuned: 0.10 / -0.00 / 0.08
+    share of the writer's gain captured by supp@matched: 0.16 / 0.10 / 0.19
+    rank-1 dir - supp@tuned: -0.0147 [-0.0184, -0.0110] ; -0.0178 [-0.0235, -0.0120] ; -0.0164 [-0.0221, -0.0103]
+    rank-2 dir - supp@tuned: -0.0029 [-0.0058, -0.0001] ; -0.0069 [-0.0098, -0.0039] ; -0.0046 [-0.0078, -0.0017]
+  [own, e(1-3)] levels: net 0.7117/0.6882/0.6986 dir 0.7064/0.6813/0.6931 rw 0.7118/0.6874/0.6981 supp@tuned 0.7115/0.6882/0.6982 supp@matched 0.7114/0.6874/0.6979
+    dir - net: -0.0053 [-0.0077, -0.0030] ; -0.0069 [-0.0101, -0.0037] ; -0.0055 [-0.0083, -0.0027]
+    supp@tuned - net: -0.0002 [-0.0011, +0.0006] ; +0.0000 [+0.0000, +0.0000] ; -0.0005 [-0.0013, +0.0004]
+    supp@matched - net: -0.0003 [-0.0019, +0.0015] ; -0.0008 [-0.0026, +0.0012] ; -0.0007 [-0.0030, +0.0020]
+    rw - net: +0.0001 [-0.0009, +0.0010] ; -0.0008 [-0.0018, +0.0002] ; -0.0006 [-0.0014, +0.0002]
+    dir - supp@tuned: -0.0051 [-0.0074, -0.0028] ; -0.0069 [-0.0101, -0.0037] ; -0.0051 [-0.0080, -0.0024]
+    dir - supp@matched: -0.0051 [-0.0073, -0.0028] ; -0.0061 [-0.0087, -0.0036] ; -0.0048 [-0.0079, -0.0020]
+    share of the writer's gain captured by supp@tuned: 0.04 / -0.00 / 0.08
+    share of the writer's gain captured by supp@matched: 0.05 / 0.11 / 0.13
+
+######## 2. Selective discovery vs generic suppression (rank-2 worlds, every valid write; network estimate vs arm's write on
+  the same write; u1 from the arm's own geometry). Pure suppression: Delta log kappa = 0 when u1 lies in the true subspace
+
+  ==== split c1
+  [all valid writes]
+    dir          aggregate: rho1 0.645->0.575 rho2 0.232->0.277 (proportional 0.2777 vs 0.2770) | rho1 0.642->0.569 rho2 0.233->0.278 (proportional 0.2802 vs 0.2779) | rho1 0.647->0.577 rho2 0.233->0.277 (proportional 0.2790 vs 0.2773)
+      Delta log kappa (v2 vs mean irrelevant direction): -0.0544 [-0.0670, -0.0429] ; -0.0439 [-0.0568, -0.0324] ; -0.0713 [-0.0842, -0.0596]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0040 [-0.0051, -0.0028] ; -0.0036 [-0.0048, -0.0025] ; -0.0093 [-0.0103, -0.0082]
+      fraction of writes with Delta log kappa > 0: 0.493 / 0.494 / 0.485
+    rw           aggregate: rho1 0.646->0.639 rho2 0.231->0.232 (proportional 0.2358 vs 0.2316) | rho1 0.644->0.644 rho2 0.231->0.226 (proportional 0.2309 vs 0.2260) | rho1 0.646->0.642 rho2 0.233->0.231 (proportional 0.2356 vs 0.2306)
+      Delta log kappa (v2 vs mean irrelevant direction): -0.0464 [-0.0517, -0.0407] ; -0.0663 [-0.0721, -0.0610] ; -0.0634 [-0.0685, -0.0586]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0107 [-0.0114, -0.0100] ; -0.0126 [-0.0134, -0.0118] ; -0.0123 [-0.0129, -0.0115]
+      fraction of writes with Delta log kappa > 0: 0.347 / 0.327 / 0.314
+    supp@tuned   aggregate: rho1 0.643->0.613 rho2 0.234->0.251 (proportional 0.2529 vs 0.2513) | rho1 0.644->0.644 rho2 0.232->0.232 (proportional 0.2316 vs 0.2316) | rho1 0.645->0.615 rho2 0.234->0.252 (proportional 0.2533 vs 0.2516)
+      Delta log kappa (v2 vs mean irrelevant direction): +0.0818 [+0.0795, +0.0842] ; +0.0000 [+0.0000, +0.0000] ; +0.0837 [+0.0811, +0.0860]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0000 [-0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+      fraction of writes with Delta log kappa > 0: 0.746 / 0.000 / 0.747
+    supp@matched aggregate: rho1 0.638->0.569 rho2 0.235->0.276 (proportional 0.2798 vs 0.2758) | rho1 0.638->0.574 rho2 0.234->0.271 (proportional 0.2751 vs 0.2714) | rho1 0.639->0.561 rho2 0.236->0.282 (proportional 0.2867 vs 0.2820)
+      Delta log kappa (v2 vs mean irrelevant direction): +0.1467 [+0.1418, +0.1517] ; +0.1428 [+0.1376, +0.1477] ; +0.1571 [+0.1510, +0.1627]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0000 [-0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000] ; +0.0000 [-0.0000, +0.0000]
+      fraction of writes with Delta log kappa > 0: 0.719 / 0.724 / 0.713
+  [k >= 1 (as B3)]
+    dir          aggregate: rho1 0.653->0.586 rho2 0.231->0.276 (proportional 0.2764 vs 0.2759) | rho1 0.651->0.580 rho2 0.232->0.277 (proportional 0.2788 vs 0.2766) | rho1 0.656->0.588 rho2 0.232->0.276 (proportional 0.2775 vs 0.2761)
+      Delta log kappa (v2 vs mean irrelevant direction): -0.0624 [-0.0748, -0.0506] ; -0.0516 [-0.0644, -0.0401] ; -0.0819 [-0.0945, -0.0701]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0042 [-0.0054, -0.0029] ; -0.0036 [-0.0048, -0.0025] ; -0.0096 [-0.0107, -0.0085]
+      fraction of writes with Delta log kappa > 0: 0.488 / 0.489 / 0.479
+    rw           aggregate: rho1 0.654->0.647 rho2 0.230->0.230 (proportional 0.2346 vs 0.2304) | rho1 0.652->0.652 rho2 0.229->0.225 (proportional 0.2297 vs 0.2247) | rho1 0.653->0.650 rho2 0.232->0.229 (proportional 0.2342 vs 0.2291)
+      Delta log kappa (v2 vs mean irrelevant direction): -0.0518 [-0.0571, -0.0461] ; -0.0703 [-0.0762, -0.0648] ; -0.0671 [-0.0721, -0.0622]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0112 [-0.0119, -0.0104] ; -0.0132 [-0.0140, -0.0123] ; -0.0126 [-0.0133, -0.0118]
+      fraction of writes with Delta log kappa > 0: 0.340 / 0.323 / 0.309
+    supp@tuned   aggregate: rho1 0.651->0.621 rho2 0.232->0.250 (proportional 0.2519 vs 0.2502) | rho1 0.652->0.652 rho2 0.230->0.230 (proportional 0.2303 vs 0.2303) | rho1 0.653->0.624 rho2 0.232->0.250 (proportional 0.2518 vs 0.2502)
+      Delta log kappa (v2 vs mean irrelevant direction): +0.0788 [+0.0766, +0.0813] ; +0.0000 [+0.0000, +0.0000] ; +0.0806 [+0.0779, +0.0830]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0000 [-0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+      fraction of writes with Delta log kappa > 0: 0.740 / 0.000 / 0.741
+    supp@matched aggregate: rho1 0.646->0.577 rho2 0.233->0.275 (proportional 0.2789 vs 0.2747) | rho1 0.647->0.583 rho2 0.232->0.270 (proportional 0.2741 vs 0.2702) | rho1 0.648->0.570 rho2 0.234->0.281 (proportional 0.2856 vs 0.2807)
+      Delta log kappa (v2 vs mean irrelevant direction): +0.1403 [+0.1351, +0.1453] ; +0.1367 [+0.1315, +0.1418] ; +0.1501 [+0.1440, +0.1559]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0000 [-0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000] ; +0.0000 [-0.0000, +0.0000]
+      fraction of writes with Delta log kappa > 0: 0.713 / 0.718 / 0.707
+  -> reading (dir, all valid rank-2 writes): ANTI-SELECTIVE
+
+  ==== split b
+  [all valid writes]
+    dir          aggregate: rho1 0.650->0.580 rho2 0.230->0.275 (proportional 0.2760 vs 0.2753) | rho1 0.646->0.573 rho2 0.231->0.276 (proportional 0.2780 vs 0.2762) | rho1 0.650->0.579 rho2 0.231->0.277 (proportional 0.2780 vs 0.2766)
+      Delta log kappa (v2 vs mean irrelevant direction): -0.0593 [-0.0716, -0.0481] ; -0.0461 [-0.0591, -0.0339] ; -0.0702 [-0.0835, -0.0577]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0038 [-0.0048, -0.0027] ; -0.0034 [-0.0045, -0.0023] ; -0.0081 [-0.0090, -0.0072]
+      fraction of writes with Delta log kappa > 0: 0.495 / 0.491 / 0.488
+    rw           aggregate: rho1 0.651->0.644 rho2 0.229->0.229 (proportional 0.2335 vs 0.2292) | rho1 0.647->0.647 rho2 0.230->0.225 (proportional 0.2301 vs 0.2251) | rho1 0.650->0.646 rho2 0.230->0.227 (proportional 0.2326 vs 0.2274)
+      Delta log kappa (v2 vs mean irrelevant direction): -0.0466 [-0.0518, -0.0411] ; -0.0684 [-0.0739, -0.0628] ; -0.0659 [-0.0709, -0.0608]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0118 [-0.0125, -0.0111] ; -0.0133 [-0.0141, -0.0126] ; -0.0130 [-0.0137, -0.0123]
+      fraction of writes with Delta log kappa > 0: 0.351 / 0.331 / 0.319
+    supp@tuned   aggregate: rho1 0.647->0.618 rho2 0.231->0.249 (proportional 0.2508 vs 0.2492) | rho1 0.647->0.647 rho2 0.230->0.230 (proportional 0.2303 vs 0.2303) | rho1 0.648->0.618 rho2 0.232->0.249 (proportional 0.2511 vs 0.2494)
+      Delta log kappa (v2 vs mean irrelevant direction): +0.0833 [+0.0811, +0.0856] ; +0.0000 [+0.0000, +0.0000] ; +0.0846 [+0.0823, +0.0871]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0000 [-0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+      fraction of writes with Delta log kappa > 0: 0.752 / 0.000 / 0.748
+    supp@matched aggregate: rho1 0.643->0.573 rho2 0.233->0.274 (proportional 0.2781 vs 0.2741) | rho1 0.642->0.577 rho2 0.232->0.269 (proportional 0.2733 vs 0.2695) | rho1 0.643->0.564 rho2 0.233->0.280 (proportional 0.2844 vs 0.2797)
+      Delta log kappa (v2 vs mean irrelevant direction): +0.1475 [+0.1434, +0.1518] ; +0.1401 [+0.1358, +0.1444] ; +0.1593 [+0.1545, +0.1645]
+      share2(w) - share2(n) (v2's share of the weight left after u1): +0.0000 [-0.0000, +0.0000] ; +0.0000 [-0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+      fraction of writes with Delta log kappa > 0: 0.722 / 0.718 / 0.713
+  [k >= 1 (as B3)]
+    dir          aggregate: rho1 0.659->0.591 rho2 0.228->0.273 (proportional 0.2733 vs 0.2728) | rho1 0.655->0.584 rho2 0.228->0.274 (proportional 0.2753 vs 0.2737) | rho1 0.659->0.590 rho2 0.229->0.274 (proportional 0.2755 vs 0.2743)
+      Delta log kappa (v2 vs mean irrelevant direction): -0.0686 [-0.0809, -0.0571] ; -0.0553 [-0.0682, -0.0431] ; -0.0798 [-0.0922, -0.0671]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0040 [-0.0050, -0.0029] ; -0.0036 [-0.0048, -0.0026] ; -0.0085 [-0.0094, -0.0076]
+      fraction of writes with Delta log kappa > 0: 0.490 / 0.485 / 0.483
+    rw           aggregate: rho1 0.659->0.652 rho2 0.227->0.227 (proportional 0.2315 vs 0.2271) | rho1 0.655->0.655 rho2 0.228->0.223 (proportional 0.2278 vs 0.2228) | rho1 0.658->0.654 rho2 0.228->0.226 (proportional 0.2308 vs 0.2256)
+      Delta log kappa (v2 vs mean irrelevant direction): -0.0515 [-0.0567, -0.0460] ; -0.0709 [-0.0766, -0.0653] ; -0.0697 [-0.0749, -0.0646]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0122 [-0.0129, -0.0115] ; -0.0137 [-0.0144, -0.0129] ; -0.0134 [-0.0141, -0.0127]
+      fraction of writes with Delta log kappa > 0: 0.344 / 0.326 / 0.314
+    supp@tuned   aggregate: rho1 0.655->0.626 rho2 0.229->0.247 (proportional 0.2489 vs 0.2472) | rho1 0.656->0.656 rho2 0.228->0.228 (proportional 0.2282 vs 0.2282) | rho1 0.656->0.627 rho2 0.230->0.248 (proportional 0.2492 vs 0.2475)
+      Delta log kappa (v2 vs mean irrelevant direction): +0.0799 [+0.0776, +0.0821] ; +0.0000 [+0.0000, +0.0000] ; +0.0813 [+0.0789, +0.0837]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0000 [-0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+      fraction of writes with Delta log kappa > 0: 0.745 / 0.000 / 0.742
+    supp@matched aggregate: rho1 0.652->0.582 rho2 0.230->0.272 (proportional 0.2763 vs 0.2722) | rho1 0.651->0.587 rho2 0.229->0.267 (proportional 0.2711 vs 0.2672) | rho1 0.652->0.574 rho2 0.231->0.278 (proportional 0.2825 vs 0.2777)
+      Delta log kappa (v2 vs mean irrelevant direction): +0.1402 [+0.1360, +0.1444] ; +0.1337 [+0.1296, +0.1380] ; +0.1519 [+0.1470, +0.1571]
+      share2(w) - share2(n) (v2's share of the weight left after u1): -0.0000 [-0.0000, +0.0000] ; +0.0000 [-0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+      fraction of writes with Delta log kappa > 0: 0.715 / 0.711 / 0.707
+  -> reading (dir, all valid rank-2 writes): ANTI-SELECTIVE
+  -> overall (must agree on c1 and b): ANTI-SELECTIVE
+
+######## 3a. Does the writer suppress the dominant direction more when it is misleading? sigma = logit(rho1_n) - logit(rho1_w)
+  (m = off-subspace mass of u1; supp@tuned has a constant sigma = -2 log(1 - lam) by construction)
+
+  ==== split c1
+  dir          sigma by m: m<0.1 0.048/0.124/0.190 (n 56153/56092/56319); 0.1-0.5 0.273/0.341/0.306 (n 15347/15659/15314); m>=0.5 0.213/0.353/0.290 (n 8020/7769/7887)
+      sigma(m >= 0.5) - sigma(m < 0.1): +0.1640 [+0.1090, +0.2356] ; +0.2290 [+0.1788, +0.2877] ; +0.1004 [+0.0495, +0.1730]
+      first write in a new world (k = 0; sigma 0.230/0.330/0.300) - k >= 1: +0.0993 [+0.0494, +0.1465] ; +0.1184 [+0.0672, +0.1637] ; +0.0621 [+0.0123, +0.1080]
+  rw           sigma by m: m<0.1 0.078/0.032/0.075 (n 52441/52527/52933); 0.1-0.5 0.062/0.001/0.041 (n 18699/18689/18248); m>=0.5 0.133/-0.010/0.021 (n 8380/8304/8339)
+      sigma(m >= 0.5) - sigma(m < 0.1): +0.0549 [+0.0432, +0.0673] ; -0.0413 [-0.0508, -0.0319] ; -0.0542 [-0.0643, -0.0435]
+      first write in a new world (k = 0; sigma 0.101/-0.024/0.023) - k >= 1: +0.0196 [+0.0094, +0.0303] ; -0.0431 [-0.0539, -0.0329] ; -0.0375 [-0.0454, -0.0302]
+  supp@tuned   sigma by m: m<0.1 0.211/0.000/0.211 (n 52641/52180/52999); 0.1-0.5 0.211/0.000/0.211 (n 18429/18820/18161); m>=0.5 0.211/0.000/0.211 (n 8450/8520/8360)
+      sigma(m >= 0.5) - sigma(m < 0.1): -0.0000 [-0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+      first write in a new world (k = 0; sigma 0.211/0.000/0.211) - k >= 1: -0.0000 [-0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; -0.0000 [-0.0000, +0.0000]
+  -> dir suppresses more when u1 is misleading (contrast > 0 on all seeds): True
+
+  ==== split b
+  dir          sigma by m: m<0.1 0.084/0.153/0.216 (n 56478/56508/56461); 0.1-0.5 0.302/0.384/0.334 (n 15204/15363/15330); m>=0.5 0.311/0.433/0.396 (n 7838/7649/7729)
+      sigma(m >= 0.5) - sigma(m < 0.1): +0.2269 [+0.1783, +0.2778] ; +0.2797 [+0.2381, +0.3256] ; +0.1799 [+0.1374, +0.2333]
+      first write in a new world (k = 0; sigma 0.331/0.402/0.374) - k >= 1: +0.1832 [+0.1370, +0.2293] ; +0.1723 [+0.1339, +0.2097] ; +0.1199 [+0.0767, +0.1620]
+  rw           sigma by m: m<0.1 0.078/0.027/0.074 (n 52450/52786/52855); 0.1-0.5 0.066/0.004/0.040 (n 18783/18411/18360); m>=0.5 0.140/-0.004/0.036 (n 8287/8323/8305)
+      sigma(m >= 0.5) - sigma(m < 0.1): +0.0620 [+0.0501, +0.0736] ; -0.0308 [-0.0405, -0.0199] ; -0.0382 [-0.0498, -0.0264]
+      first write in a new world (k = 0; sigma 0.100/-0.019/0.020) - k >= 1: +0.0187 [+0.0086, +0.0297] ; -0.0381 [-0.0473, -0.0293] ; -0.0420 [-0.0510, -0.0324]
+  supp@tuned   sigma by m: m<0.1 0.211/0.000/0.211 (n 52820/52620/53131); 0.1-0.5 0.211/0.000/0.211 (n 18347/18441/18073); m>=0.5 0.211/0.000/0.211 (n 8353/8459/8316)
+      sigma(m >= 0.5) - sigma(m < 0.1): +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; +0.0000 [-0.0000, +0.0000]
+      first write in a new world (k = 0; sigma 0.211/0.000/0.211) - k >= 1: +0.0000 [+0.0000, +0.0000] ; +0.0000 [+0.0000, +0.0000] ; +0.0000 [-0.0000, +0.0000]
+  -> dir suppresses more when u1 is misleading (contrast > 0 on all seeds): True
+
+######## 3b. Does suppression vary with evidence that another direction is relevant? (u1 correct: m < 0.1)
+
+  ==== split c1
+  dir  e_true tertile cuts 0.105,0.497 / 0.102,0.495 / 0.105,0.503; sigma low 0.433/0.493/0.537 high 0.499/0.502/0.521
+       sigma(top) - sigma(bottom tertile): +0.0662 [+0.0235, +0.1133] ; +0.0089 [-0.0302, +0.0512] ; -0.0163 [-0.0530, +0.0286]
+  dir  e_net  tertile cuts 0.086,0.382 / 0.087,0.382 / 0.083,0.381; sigma low 0.670/0.684/0.748 high 0.387/0.395/0.413
+       sigma(top) - sigma(bottom tertile): -0.2824 [-0.3255, -0.2400] ; -0.2890 [-0.3295, -0.2495] ; -0.3353 [-0.3747, -0.2943]
+  dir  rank-1 worlds, u1 correct (no other relevant direction): sigma -0.3235 [-0.3493, -0.2972] ; -0.2019 [-0.2231, -0.1810] ; -0.1033 [-0.1280, -0.0799]
+  rw   e_true tertile cuts 0.135,0.522 / 0.129,0.522 / 0.135,0.530; sigma low 0.055/0.039/0.063 high 0.114/-0.024/0.010
+       sigma(top) - sigma(bottom tertile): +0.0583 [+0.0477, +0.0695] ; -0.0622 [-0.0700, -0.0530] ; -0.0530 [-0.0611, -0.0441]
+  rw   e_net  tertile cuts 0.094,0.376 / 0.092,0.376 / 0.094,0.383; sigma low 0.095/0.089/0.118 high 0.145/-0.027/0.006
+       sigma(top) - sigma(bottom tertile): +0.0499 [+0.0394, +0.0600] ; -0.1158 [-0.1243, -0.1072] ; -0.1119 [-0.1200, -0.1036]
+  rw   rank-1 worlds, u1 correct (no other relevant direction): sigma +0.0854 [+0.0814, +0.0893] ; +0.0556 [+0.0512, +0.0603] ; +0.1131 [+0.1080, +0.1183]
+  -> dir suppresses more with more true evidence for another direction (all seeds): False
+
+  ==== split b
+  dir  e_true tertile cuts 0.104,0.499 / 0.103,0.492 / 0.104,0.500; sigma low 0.445/0.482/0.530 high 0.510/0.494/0.527
+       sigma(top) - sigma(bottom tertile): +0.0650 [+0.0259, +0.1021] ; +0.0121 [-0.0239, +0.0452] ; -0.0040 [-0.0373, +0.0303]
+  dir  e_net  tertile cuts 0.085,0.381 / 0.087,0.381 / 0.084,0.377; sigma low 0.662/0.674/0.737 high 0.406/0.384/0.423
+       sigma(top) - sigma(bottom tertile): -0.2564 [-0.2912, -0.2193] ; -0.2900 [-0.3264, -0.2535] ; -0.3147 [-0.3485, -0.2806]
+  dir  rank-1 worlds, u1 correct (no other relevant direction): sigma -0.3394 [-0.3668, -0.3087] ; -0.2132 [-0.2363, -0.1891] ; -0.1131 [-0.1392, -0.0853]
+  rw   e_true tertile cuts 0.128,0.529 / 0.127,0.525 / 0.130,0.533; sigma low 0.061/0.036/0.072 high 0.119/-0.029/0.012
+       sigma(top) - sigma(bottom tertile): +0.0579 [+0.0485, +0.0689] ; -0.0649 [-0.0726, -0.0560] ; -0.0601 [-0.0666, -0.0525]
+  rw   e_net  tertile cuts 0.091,0.374 / 0.092,0.378 / 0.090,0.376; sigma low 0.111/0.093/0.128 high 0.149/-0.030/0.007
+       sigma(top) - sigma(bottom tertile): +0.0377 [+0.0284, +0.0482] ; -0.1227 [-0.1298, -0.1141] ; -0.1201 [-0.1267, -0.1124]
+  rw   rank-1 worlds, u1 correct (no other relevant direction): sigma +0.0857 [+0.0811, +0.0910] ; +0.0541 [+0.0497, +0.0591] ; +0.1150 [+0.1101, +0.1208]
+  -> dir suppresses more with more true evidence for another direction (all seeds): False
+
+######## 3c. Harmful vs beneficial corrections
+  downstream, per probe geometry: Delta = e_arm - e_net (e(1-10)); beneficial < -0.005, harmful > +0.005; sign with |Delta| > 1e-4
+
+  ==== split c1
+  [gp] dir          ben 0.346 (mean -0.0507) harm 0.220 (mean +0.0425) better/worse 0.575/0.397 | ben 0.346 (mean -0.0499) harm 0.216 (mean +0.0420) better/worse 0.572/0.399 | ben 0.339 (mean -0.0478) harm 0.219 (mean +0.0432) better/worse 0.567/0.406
+  [gp] rw           ben 0.146 (mean -0.0293) harm 0.144 (mean +0.0236) better/worse 0.398/0.480 | ben 0.148 (mean -0.0306) harm 0.149 (mean +0.0270) better/worse 0.399/0.480 | ben 0.135 (mean -0.0288) harm 0.137 (mean +0.0236) better/worse 0.378/0.497
+  [gp] supp@tuned   ben 0.131 (mean -0.0205) harm 0.129 (mean +0.0199) better/worse 0.404/0.505 | ben 0.000 (mean +0.0000) harm 0.000 (mean +0.0000) better/worse 0.000/0.000 | ben 0.134 (mean -0.0199) harm 0.126 (mean +0.0203) better/worse 0.409/0.496
+  [gp] supp@matched ben 0.196 (mean -0.0311) harm 0.232 (mean +0.0287) better/worse 0.402/0.551 | ben 0.192 (mean -0.0289) harm 0.221 (mean +0.0275) better/worse 0.402/0.548 | ben 0.209 (mean -0.0317) harm 0.246 (mean +0.0307) better/worse 0.405/0.552
+  [own] dir          ben 0.325 (mean -0.0759) harm 0.224 (mean +0.0649) better/worse 0.550/0.411 | ben 0.318 (mean -0.0746) harm 0.209 (mean +0.0641) better/worse 0.555/0.399 | ben 0.316 (mean -0.0702) harm 0.214 (mean +0.0678) better/worse 0.549/0.405
+  [own] rw           ben 0.119 (mean -0.0436) harm 0.122 (mean +0.0395) better/worse 0.388/0.420 | ben 0.117 (mean -0.0413) harm 0.121 (mean +0.0429) better/worse 0.391/0.404 | ben 0.107 (mean -0.0354) harm 0.108 (mean +0.0326) better/worse 0.381/0.412
+  [own] supp@tuned   ben 0.144 (mean -0.0329) harm 0.129 (mean +0.0358) better/worse 0.433/0.449 | ben 0.000 (mean +0.0000) harm 0.000 (mean +0.0000) better/worse 0.000/0.000 | ben 0.146 (mean -0.0335) harm 0.124 (mean +0.0302) better/worse 0.442/0.434
+  [own] supp@matched ben 0.211 (mean -0.0504) harm 0.214 (mean +0.0490) better/worse 0.442/0.494 | ben 0.195 (mean -0.0460) harm 0.198 (mean +0.0438) better/worse 0.440/0.484 | ben 0.221 (mean -0.0516) harm 0.217 (mean +0.0477) better/worse 0.449/0.485
+  per write (distance to the task's normalised true projector; +-1e-3): beneficial / harmful fractions by rank
+    dir          r1 0.521/0.469 0.528/0.460 0.496/0.493; r2 0.401/0.545 0.415/0.532 0.374/0.570
+    rw           r1 0.202/0.144 0.223/0.132 0.219/0.118; r2 0.331/0.337 0.399/0.258 0.445/0.243
+    supp@tuned   r1 0.311/0.645 0.000/0.000 0.315/0.642; r2 0.289/0.471 0.000/0.000 0.286/0.471
+    supp@matched r1 0.274/0.709 0.271/0.711 0.266/0.718; r2 0.304/0.559 0.301/0.556 0.301/0.575
+
+  ==== split b
+  [gp] dir          ben 0.352 (mean -0.0484) harm 0.229 (mean +0.0439) better/worse 0.569/0.408 | ben 0.353 (mean -0.0490) harm 0.226 (mean +0.0419) better/worse 0.567/0.406 | ben 0.348 (mean -0.0484) harm 0.226 (mean +0.0416) better/worse 0.565/0.408
+  [gp] rw           ben 0.141 (mean -0.0268) harm 0.150 (mean +0.0251) better/worse 0.400/0.488 | ben 0.154 (mean -0.0292) harm 0.156 (mean +0.0245) better/worse 0.410/0.483 | ben 0.140 (mean -0.0265) harm 0.145 (mean +0.0232) better/worse 0.382/0.508
+  [gp] supp@tuned   ben 0.142 (mean -0.0203) harm 0.135 (mean +0.0194) better/worse 0.416/0.499 | ben 0.000 (mean +0.0000) harm 0.000 (mean +0.0000) better/worse 0.000/0.000 | ben 0.143 (mean -0.0199) harm 0.129 (mean +0.0196) better/worse 0.421/0.490
+  [gp] supp@matched ben 0.214 (mean -0.0307) harm 0.235 (mean +0.0284) better/worse 0.419/0.539 | ben 0.204 (mean -0.0283) harm 0.225 (mean +0.0271) better/worse 0.416/0.541 | ben 0.223 (mean -0.0322) harm 0.246 (mean +0.0303) better/worse 0.422/0.540
+  [own] dir          ben 0.329 (mean -0.0736) harm 0.232 (mean +0.0638) better/worse 0.549/0.414 | ben 0.320 (mean -0.0798) harm 0.218 (mean +0.0628) better/worse 0.554/0.403 | ben 0.320 (mean -0.0784) harm 0.225 (mean +0.0650) better/worse 0.548/0.413
+  [own] rw           ben 0.118 (mean -0.0382) harm 0.127 (mean +0.0402) better/worse 0.392/0.432 | ben 0.122 (mean -0.0407) harm 0.121 (mean +0.0380) better/worse 0.401/0.413 | ben 0.112 (mean -0.0340) harm 0.115 (mean +0.0381) better/worse 0.387/0.421
+  [own] supp@tuned   ben 0.154 (mean -0.0336) harm 0.134 (mean +0.0309) better/worse 0.443/0.446 | ben 0.000 (mean +0.0000) harm 0.000 (mean +0.0000) better/worse 0.000/0.000 | ben 0.154 (mean -0.0323) harm 0.125 (mean +0.0332) better/worse 0.450/0.437
+  [own] supp@matched ben 0.221 (mean -0.0511) harm 0.220 (mean +0.0442) better/worse 0.452/0.484 | ben 0.211 (mean -0.0466) harm 0.201 (mean +0.0428) better/worse 0.454/0.475 | ben 0.232 (mean -0.0543) harm 0.222 (mean +0.0476) better/worse 0.454/0.486
+  per write (distance to the task's normalised true projector; +-1e-3): beneficial / harmful fractions by rank
+    dir          r1 0.519/0.470 0.523/0.465 0.493/0.496; r2 0.401/0.544 0.415/0.531 0.376/0.568
+    rw           r1 0.208/0.152 0.230/0.137 0.226/0.123; r2 0.335/0.343 0.402/0.262 0.448/0.244
+    supp@tuned   r1 0.313/0.646 0.000/0.000 0.318/0.641; r2 0.298/0.461 0.000/0.000 0.295/0.461
+    supp@matched r1 0.274/0.709 0.273/0.710 0.270/0.715; r2 0.314/0.552 0.302/0.553 0.304/0.569
+
+######## 3d. B3 classes recomputed on full-batch trajectories; with and without numerically divergent streams
+
+  ==== split c1: divergent streams (of 1120) 0 / 0 / 1; strata - | - | rec3/bump
+  [all streams]
+    net          rec 0.851/0.834/0.845; ins 0.053/0.057/0.054; est 0.021/0.021/0.021; ret 0.075/0.088/0.080
+    dir          rec 0.888/0.881/0.884; ins 0.043/0.044/0.044; est 0.011/0.011/0.012; ret 0.059/0.064/0.061
+    supp@tuned   rec 0.876/0.834/0.868; ins 0.048/0.057/0.049; est 0.016/0.021/0.017; ret 0.061/0.088/0.066
+    supp@matched rec 0.901/0.883/0.899; ins 0.040/0.046/0.043; est 0.012/0.011/0.010; ret 0.047/0.060/0.048
+    dir - net fraction recovered: +0.0367 [+0.0303, +0.0428] ; +0.0476 [+0.0413, +0.0535] ; +0.0389 [+0.0326, +0.0448]
+    supp@tuned - net fraction recovered: +0.0244 [+0.0208, +0.0281] ; +0.0000 [+0.0000, +0.0000] ; +0.0229 [+0.0196, +0.0261]
+    supp@matched - net fraction recovered: +0.0498 [+0.0450, +0.0549] ; +0.0494 [+0.0443, +0.0543] ; +0.0538 [+0.0487, +0.0587]
+    dir - supp@tuned fraction recovered: +0.0122 [+0.0067, +0.0179] ; +0.0476 [+0.0413, +0.0535] ; +0.0160 [+0.0102, +0.0214]
+  [excluding divergent streams]
+    net          rec 0.851/0.834/0.845; ins 0.053/0.057/0.054; est 0.021/0.021/0.021; ret 0.075/0.088/0.080
+    dir          rec 0.888/0.881/0.883; ins 0.043/0.044/0.044; est 0.011/0.011/0.012; ret 0.059/0.064/0.061
+    supp@tuned   rec 0.876/0.834/0.868; ins 0.048/0.057/0.049; est 0.016/0.021/0.017; ret 0.061/0.088/0.066
+    supp@matched rec 0.901/0.883/0.898; ins 0.040/0.046/0.043; est 0.012/0.011/0.010; ret 0.047/0.060/0.048
+    dir - net fraction recovered: +0.0367 [+0.0303, +0.0428] ; +0.0476 [+0.0413, +0.0535] ; +0.0388 [+0.0325, +0.0448]
+    supp@tuned - net fraction recovered: +0.0244 [+0.0208, +0.0281] ; +0.0000 [+0.0000, +0.0000] ; +0.0230 [+0.0197, +0.0262]
+    supp@matched - net fraction recovered: +0.0498 [+0.0450, +0.0549] ; +0.0494 [+0.0443, +0.0543] ; +0.0539 [+0.0488, +0.0589]
+    dir - supp@tuned fraction recovered: +0.0122 [+0.0067, +0.0179] ; +0.0476 [+0.0413, +0.0535] ; +0.0158 [+0.0101, +0.0213]
+  published B3 (rank-2-subset trajectories): net rec 0.851/0.834/0.845, dir rec 0.888/0.881/0.884
+
+  ==== split b: divergent streams (of 1120) 0 / 0 / 0; strata - | - | -
+  [all streams]
+    net          rec 0.850/0.830/0.840; ins 0.049/0.054/0.051; est 0.026/0.024/0.027; ret 0.074/0.092/0.081
+    dir          rec 0.882/0.874/0.875; ins 0.042/0.043/0.044; est 0.015/0.015/0.017; ret 0.061/0.068/0.064
+    supp@tuned   rec 0.875/0.830/0.865; ins 0.044/0.054/0.047; est 0.020/0.024/0.021; ret 0.061/0.092/0.067
+    supp@matched rec 0.899/0.882/0.898; ins 0.040/0.044/0.039; est 0.013/0.014/0.014; ret 0.047/0.060/0.048
+    dir - net fraction recovered: +0.0318 [+0.0257, +0.0379] ; +0.0435 [+0.0373, +0.0499] ; +0.0341 [+0.0279, +0.0399]
+    supp@tuned - net fraction recovered: +0.0242 [+0.0213, +0.0271] ; +0.0000 [+0.0000, +0.0000] ; +0.0247 [+0.0215, +0.0279]
+    supp@matched - net fraction recovered: +0.0492 [+0.0448, +0.0537] ; +0.0524 [+0.0480, +0.0569] ; +0.0580 [+0.0531, +0.0628]
+    dir - supp@tuned fraction recovered: +0.0076 [+0.0014, +0.0136] ; +0.0435 [+0.0373, +0.0499] ; +0.0094 [+0.0037, +0.0152]
+  [excluding divergent streams]
+    net          rec 0.850/0.830/0.840; ins 0.049/0.054/0.051; est 0.026/0.024/0.027; ret 0.074/0.092/0.081
+    dir          rec 0.882/0.874/0.875; ins 0.042/0.043/0.044; est 0.015/0.015/0.017; ret 0.061/0.068/0.064
+    supp@tuned   rec 0.875/0.830/0.865; ins 0.044/0.054/0.047; est 0.020/0.024/0.021; ret 0.061/0.092/0.067
+    supp@matched rec 0.899/0.882/0.898; ins 0.040/0.044/0.039; est 0.013/0.014/0.014; ret 0.047/0.060/0.048
+    dir - net fraction recovered: +0.0318 [+0.0257, +0.0379] ; +0.0435 [+0.0373, +0.0499] ; +0.0341 [+0.0279, +0.0399]
+    supp@tuned - net fraction recovered: +0.0242 [+0.0213, +0.0271] ; +0.0000 [+0.0000, +0.0000] ; +0.0247 [+0.0215, +0.0279]
+    supp@matched - net fraction recovered: +0.0492 [+0.0448, +0.0537] ; +0.0524 [+0.0480, +0.0569] ; +0.0580 [+0.0531, +0.0628]
+    dir - supp@tuned fraction recovered: +0.0076 [+0.0014, +0.0136] ; +0.0435 [+0.0373, +0.0499] ; +0.0094 [+0.0037, +0.0152]
+  published B3 (rank-2-subset trajectories): net rec 0.850/0.830/0.840, dir rec 0.882/0.874/0.875
+
+######## 3e. Why do identity and random geometries beat the learned model on 'second-direction presence'?
+  rank-2 probes with k_eff >= 1. present2 = s2 >= tau uses only the eigenvalues inside the true subspace; selective presence
+  additionally requires the weaker true direction to outweigh every irrelevant direction. gp = R* e(1-10)
+
+  ==== split c1
+  net          on-subspace 0.831/0.833/0.834 s2 0.219/0.209/0.215 present2 0.852/0.834/0.846 SELECTIVE presence 0.515/0.495/0.515 c_min 0.132/0.127/0.131 max irrelevant 0.138/0.137/0.136 gp 0.4876/0.4885/0.4869
+  dir          on-subspace 0.826/0.826/0.829 s2 0.255/0.248/0.251 present2 0.889/0.882/0.884 SELECTIVE presence 0.561/0.547/0.561 c_min 0.149/0.145/0.147 max irrelevant 0.136/0.136/0.134 gp 0.4835/0.4839/0.4836
+  rw           on-subspace 0.827/0.829/0.828 s2 0.214/0.206/0.215 present2 0.859/0.841/0.857 SELECTIVE presence 0.502/0.481/0.504 c_min 0.128/0.124/0.129 max irrelevant 0.138/0.136/0.136 gp 0.4869/0.4882/0.4857
+  supp@tuned   on-subspace 0.826/0.833/0.829 s2 0.235/0.209/0.232 present2 0.877/0.834/0.869 SELECTIVE presence 0.533/0.495/0.533 c_min 0.140/0.127/0.139 max irrelevant 0.140/0.137/0.138 gp 0.4864/0.4885/0.4857
+  supp@matched on-subspace 0.818/0.822/0.820 s2 0.257/0.243/0.259 present2 0.902/0.883/0.899 SELECTIVE presence 0.543/0.529/0.548 c_min 0.150/0.143/0.151 max irrelevant 0.145/0.143/0.143 gp 0.4854/0.4861/0.4847
+  I            on-subspace 0.500 s2 1.000 present2 1.000 SELECTIVE presence 0.112 c_min 0.250 max irrelevant 0.250 gp 0.5343
+  rand4        on-subspace 0.501 s2 0.288 present2 0.919 SELECTIVE presence 0.055 c_min 0.103 max irrelevant 0.397 gp 0.5635
+  rand2        on-subspace 0.500 s2 0.139 present2 0.568 SELECTIVE presence 0.042 c_min 0.053 max irrelevant 0.446 gp 0.6392
+
+  ==== split b
+  net          on-subspace 0.832/0.834/0.834 s2 0.220/0.209/0.216 present2 0.851/0.830/0.841 SELECTIVE presence 0.523/0.502/0.517 c_min 0.133/0.127/0.131 max irrelevant 0.137/0.136/0.136 gp 0.4821/0.4836/0.4829
+  dir          on-subspace 0.829/0.829/0.831 s2 0.254/0.247/0.251 present2 0.883/0.874/0.875 SELECTIVE presence 0.567/0.553/0.564 c_min 0.149/0.145/0.148 max irrelevant 0.134/0.134/0.132 gp 0.4779/0.4788/0.4781
+  rw           on-subspace 0.828/0.829/0.828 s2 0.213/0.208/0.215 present2 0.855/0.834/0.854 SELECTIVE presence 0.506/0.489/0.505 c_min 0.128/0.124/0.129 max irrelevant 0.137/0.135/0.136 gp 0.4824/0.4830/0.4826
+  supp@tuned   on-subspace 0.827/0.834/0.830 s2 0.236/0.209/0.232 present2 0.875/0.830/0.866 SELECTIVE presence 0.537/0.502/0.534 c_min 0.141/0.127/0.139 max irrelevant 0.139/0.136/0.138 gp 0.4810/0.4836/0.4817
+  supp@matched on-subspace 0.820/0.822/0.821 s2 0.258/0.243/0.259 present2 0.900/0.883/0.899 SELECTIVE presence 0.552/0.533/0.552 c_min 0.151/0.143/0.151 max irrelevant 0.143/0.142/0.143 gp 0.4799/0.4818/0.4804
+  I            on-subspace 0.500 s2 1.000 present2 1.000 SELECTIVE presence 0.124 c_min 0.250 max irrelevant 0.250 gp 0.5286
+  rand4        on-subspace 0.501 s2 0.286 present2 0.921 SELECTIVE presence 0.057 c_min 0.102 max irrelevant 0.397 gp 0.5589
+  rand2        on-subspace 0.496 s2 0.139 present2 0.572 SELECTIVE presence 0.038 c_min 0.052 max irrelevant 0.451 gp 0.6282
+
+######## POST HOC (descriptive, defined after seeing 3a-3b): dir's sigma by world rank x misleadingness m
+  c1 rank-1: m<0.1 -0.3235 [-0.3493, -0.2972] ; -0.2019 [-0.2231, -0.1810] ; -0.1033 [-0.1280, -0.0799] | 0.1-0.5 -0.0790 [-0.1212, -0.0345] ; +0.0351 [+0.0016, +0.0796] ; +0.0032 [-0.0295, +0.0423] | m>=0.5 +0.0033 [-0.0613, +0.0958] ; +0.1810 [+0.1193, +0.2637] ; +0.1089 [+0.0506, +0.2076]
+  c1 rank-2: m<0.1 +0.4592 [+0.4423, +0.4762] ; +0.4903 [+0.4744, +0.5064] ; +0.5149 [+0.4984, +0.5308] | 0.1-0.5 +0.5652 [+0.5402, +0.5929] ; +0.5827 [+0.5598, +0.6079] ; +0.5491 [+0.5226, +0.5788] | m>=0.5 +0.6056 [+0.5508, +0.6749] ; +0.6555 [+0.5962, +0.7090] ; +0.6036 [+0.5308, +0.6822]
+  b rank-1: m<0.1 -0.3394 [-0.3668, -0.3087] ; -0.2132 [-0.2363, -0.1891] ; -0.1131 [-0.1392, -0.0853] | 0.1-0.5 -0.0792 [-0.1276, -0.0117] ; +0.0506 [+0.0159, +0.1029] ; -0.0003 [-0.0476, +0.0589] | m>=0.5 +0.0828 [-0.0106, +0.1653] ; +0.2522 [+0.1902, +0.3248] ; +0.1510 [+0.0860, +0.2368]
+  b rank-2: m<0.1 +0.4579 [+0.4402, +0.4760] ; +0.4781 [+0.4636, +0.4935] ; +0.5072 [+0.4928, +0.5235] | 0.1-0.5 +0.5537 [+0.5320, +0.5787] ; +0.5947 [+0.5741, +0.6158] ; +0.5566 [+0.5357, +0.5794] | m>=0.5 +0.6543 [+0.5881, +0.7066] ; +0.6861 [+0.6279, +0.7376] ; +0.7484 [+0.6738, +0.7989]
+
+######## 4. Decision (frozen rule, supp@tuned; e(1-10), both learners, all three seeds)
+  dir - supp@tuned < 0 (CI) on all seeds, both learners, c1 and b: True
+  share captured by supp@tuned on c1 (gp / own): 0.00/-0.00/0.00 | 0.01/-0.00/0.14
+  -> OUTPERFORMS

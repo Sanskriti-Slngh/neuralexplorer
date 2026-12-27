@@ -153,3 +153,27 @@ decisive form.
 
 Phase 12 used about 94 CPU-h of the original 100. The follow-up and Stages A–B used 3.42 CPU-h of the approved 6, with 0 missing
 outputs. Nothing was trained and no architecture was changed.
+
+## Addendum 2026-12-27 (follow-up D; exploratory): "discovery bias" corrected
+
+Follow-up D (`research/rsi_phase12_supp_findings.md`) tested whether the mechanism in section 3 item 5 is genuine or simple
+suppression. Sections 3–8 above are kept as written. Read them with these corrections:
+- **Item 5 is mis-described.** The weight the writer removes from the dominant direction is redistributed in proportion, slightly
+  anti-selectively:
+  - Δshare2 is −0.004 to −0.009 and Δlog κ is −0.04 to −0.07, consistent on c1 and b;
+  - proportional prediction 27.8% vs 27.7% observed.
+  - It is not selective discovery of the missing direction. "Discovery bias against self-reinforcement" (sections 4, 5, 6 and 8)
+    should read **context-dependent spectral shaping of the write**:
+    - it reinforces a correct, solitary dominant direction (rank-1 worlds: σ −0.10 to −0.34);
+    - it suppresses it when the world looks rank-2 (σ +0.46 to +0.51) or the direction is stale.
+- **The writer still beats conventional suppression.** The best fixed λ (selected on split a) captures 0–14% of the gain; the frozen
+  rule reads OUTPERFORMS. Most of the lead over suppression is in rank-1 worlds.
+- **Rank-2 recovery** (84% → 88%) is reproduced, and exceeded, by fixed suppression of the same size (88–90%), which is nonetheless
+  worse than the network downstream. Recovery is not where the gain comes from.
+- **present2 measures non-collapse, not discovery** (identity: 1.00). Selective presence (dir 0.55–0.56, identity 0.11) is the
+  meaningful version.
+- **Section 8.** Before any α adaptation or scale-up, two evaluation-only checks are recommended:
+  - Gate 0: a conditional conventional suppression rule (rank and staleness), the comparator implied by follow-up D;
+  - the α-headroom check.
+  - A D = 16 / 32 experiment is drafted in `research/rsi_phase13_scale_draft.md` (not approved, needs training).
+- **Compute:** 1.36 CPU-h; the extra budget used is 4.78 of 6. The registered verdict is unchanged. No RSI claim is made.
