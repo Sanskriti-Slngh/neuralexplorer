@@ -1,0 +1,7 @@
+# Phase 12 learned geometry writer, wave 1: 6 trainings (dir and rw writers, network seeds 0-2), 2000 steps each
+../p12/lw/train/dir_0/done.json | p12_lw.py train 0 dir 2000
+../p12/lw/train/dir_1/done.json | p12_lw.py train 1 dir 2000
+../p12/lw/train/dir_2/done.json | p12_lw.py train 2 dir 2000
+../p12/lw/train/rw_0/done.json | p12_lw.py train 0 rw 2000
+../p12/lw/train/rw_1/done.json | p12_lw.py train 1 rw 2000
+../p12/lw/train/rw_2/done.json | p12_lw.py train 2 rw 2000
