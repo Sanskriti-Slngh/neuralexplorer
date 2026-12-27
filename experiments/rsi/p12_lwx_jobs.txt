@@ -1,0 +1,9 @@
+# Phase 12 LW exploratory follow-up (research/rsi_phase12_lwx_plan.md): evaluation only
+../p12/lw/x/b/s0.pt | p12_lwx.py run b 0
+../p12/lw/x/b/s1.pt | p12_lwx.py run b 1
+../p12/lw/x/b/s2.pt | p12_lwx.py run b 2
+../p12/lw/x/c1/s0.pt | p12_lwx.py run c1 0
+../p12/lw/x/c1/s1.pt | p12_lwx.py run c1 1
+../p12/lw/x/c1/s2.pt | p12_lwx.py run c1 2
+../p12/lw/x/b/dec.pt | p12_lwx.py dec b
+../p12/lw/x/c1/dec.pt | p12_lwx.py dec c1
