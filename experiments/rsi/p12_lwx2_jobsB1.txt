@@ -1,0 +1,16 @@
+# Phase 12 LW Stage B1 (only if own improves consistently on c1 and b): independent worlds p12-lwx-ind, default and unseen settings
+../p12/lw/x2/ind/default_s0.pt | p12_lwx2.py ind default 0
+../p12/lw/x2/ind/default_s1.pt | p12_lwx2.py ind default 1
+../p12/lw/x2/ind/default_s2.pt | p12_lwx2.py ind default 2
+../p12/lw/x2/ind/noise0.03_s0.pt | p12_lwx2.py ind noise0.03 0
+../p12/lw/x2/ind/noise0.03_s1.pt | p12_lwx2.py ind noise0.03 1
+../p12/lw/x2/ind/noise0.03_s2.pt | p12_lwx2.py ind noise0.03 2
+../p12/lw/x2/ind/noise0.3_s0.pt | p12_lwx2.py ind noise0.3 0
+../p12/lw/x2/ind/noise0.3_s1.pt | p12_lwx2.py ind noise0.3 1
+../p12/lw/x2/ind/noise0.3_s2.pt | p12_lwx2.py ind noise0.3 2
+../p12/lw/x2/ind/short3_s0.pt | p12_lwx2.py ind short3 0
+../p12/lw/x2/ind/short3_s1.pt | p12_lwx2.py ind short3 1
+../p12/lw/x2/ind/short3_s2.pt | p12_lwx2.py ind short3 2
+../p12/lw/x2/ind/short10_s0.pt | p12_lwx2.py ind short10 0
+../p12/lw/x2/ind/short10_s1.pt | p12_lwx2.py ind short10 1
+../p12/lw/x2/ind/short10_s2.pt | p12_lwx2.py ind short10 2

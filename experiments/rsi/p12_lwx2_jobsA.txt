@@ -1,0 +1,13 @@
+# Phase 12 LW Stage A (A1 cells) and B3 (rank-2; condition met on the registered c1 rank results): research/rsi_phase12_lwx2_plan.md
+../p12/lw/x2/c1/facs_s0.pt | p12_lwx2.py facs c1 0
+../p12/lw/x2/c1/facs_s1.pt | p12_lwx2.py facs c1 1
+../p12/lw/x2/c1/facs_s2.pt | p12_lwx2.py facs c1 2
+../p12/lw/x2/c1/rank2_s0.pt | p12_lwx2.py rank2 c1 0
+../p12/lw/x2/c1/rank2_s1.pt | p12_lwx2.py rank2 c1 1
+../p12/lw/x2/c1/rank2_s2.pt | p12_lwx2.py rank2 c1 2
+../p12/lw/x2/b/facs_s0.pt | p12_lwx2.py facs b 0
+../p12/lw/x2/b/facs_s1.pt | p12_lwx2.py facs b 1
+../p12/lw/x2/b/facs_s2.pt | p12_lwx2.py facs b 2
+../p12/lw/x2/b/rank2_s0.pt | p12_lwx2.py rank2 b 0
+../p12/lw/x2/b/rank2_s1.pt | p12_lwx2.py rank2 b 1
+../p12/lw/x2/b/rank2_s2.pt | p12_lwx2.py rank2 b 2
