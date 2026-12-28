@@ -90,7 +90,7 @@ ok("cma_es minimises a quadratic", fb < 1e-3, f"f {fb:.1e} x {np.round(xb, 3)}")
 
 # 7. ICL Transformer: leak-free tokens, trains, identical probe protocol
 v = I.eval_view(s8, 3)
-tok, y, qs = I.build_seq(v, 4)
+tok, y, qs, pos = I.build_seq(v, 4)
 nl = qs.start
 ok("ICL: no label leakage at the predicted position", tok[:, 0, I.D + 1].sum() == 0 and torch.equal(tok[:, 1:nl + 1, I.D], y[:, :nl]))
 model = I.ICL("small")
