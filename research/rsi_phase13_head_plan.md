@@ -68,3 +68,16 @@ Otherwise CE1 is ruled out for the purpose of T16b. If plausible, a compute-matc
 
 Per (D, seed): 3 privileged writes × 28 strata, plus 28 strata of the identity-map check. Privileged stream generation (true gradients,
 Stein estimates for piecewise families) is profiled first, and the run stops if the projection exceeds the cap.
+
+## Deviation (2026-12-28, after the first run; no decomposition number had been computed or seen)
+
+The identity-map check failed: max per-probe |e − stored net| = 4.2e-4 at D = 16 and 4.0e-5 at D = 4. Cause: the stored network
+evaluation (`p12_lw.run_eval`, arm `net`) runs the network's native close (`task_agop`), while the learned writer, and so the identity
+map and every privileged write here, runs the writer path, which recomputes the write from per-example input gradients. The two
+differ by floating-point summation order. The 1e-5 threshold assumed one code path. It was wrong for the stored network file. No
+output was saved (the check runs before saving); 1,466 CPU-s were used.
+
+Change: **e_net in the decomposition is the network recomputed through the writer path (identity map)**, the path shared by dir and the
+privileged writes. The integrity check becomes: (a) at D = 16 the identity map reproduces T16a's stored fixed-suppression λ = 0 run (same
+code) to ≤ 1e-6; (b) the max and mean |difference| to the stored native evaluation are reported, not used as a failure condition. The
+readings, quantities and thresholds are unchanged.

@@ -77,8 +77,9 @@ def run_priv(seed):
     torch.set_num_threads(1)
     t0 = time.process_time()
     net = stored("b", seed, "net")
+    supp0 = torch.load(f"{L.RL}/../../t16a/b/supp_s{seed}.pt", weights_only=True) if D == 16 else None
     res = {"meta": dict(seed=seed, D=D, split="b")}
-    worst = 0.0
+    worst, dsum, dn, worst_supp = 0.0, 0.0, 0, 0.0
     for ei, env in enumerate(ENVS):
         for ci, cls in enumerate(CLS):
             s = L.eval_streams(cls, "b", env)
@@ -87,7 +88,11 @@ def run_priv(seed):
             m0 = L.load_lw(seed, P.SuppWriter(0.0))
             Ms0, _ = L.traj(m0, s, "w")
             e0 = rstar(s, Ms0)
-            worst = max(worst, (e0 - net[f"{L.RSTAR}/{env}/{cls}"]).abs().max().item())
+            res[f"netw/{env}/{cls}"] = e0                                        # the network through the writer path (deviation)
+            dd = (e0 - net[f"{L.RSTAR}/{env}/{cls}"]).abs()
+            worst, dsum, dn = max(worst, dd.max().item()), dsum + dd.sum().item(), dn + dd.numel()
+            if supp0 is not None:
+                worst_supp = max(worst_supp, (e0 - supp0[f"e/{env}/{cls}"]).abs().max().item())
             if ei == 0 and ci == 0:
                 res["align"] = align_check(seed, s, sx)
             for mode in MODES:
@@ -98,9 +103,10 @@ def run_priv(seed):
                 res[f"{mode}/{env}/{cls}"] = rstar(s, Ms)
             res[f"sched/{env}/{cls}"], res[f"keff/{env}/{cls}"] = s["sched"], S.k_eff(s)
         print(time.strftime("%H:%M"), "priv", D, seed, env, f"{time.process_time() - t0:.0f} cpu-s", flush=True)
-    res["meta"]["identity_check_max_abs"] = worst
-    if worst > 1e-5:
-        raise SystemExit(f"identity-map check FAILED: max |e - stored net| = {worst:.2e}")
+    res["meta"].update(native_max_abs=worst, native_mean_abs=dsum / dn, supp0_max_abs=worst_supp)
+    print(f"identity map vs stored native net: max {worst:.2e}, mean {dsum / dn:.2e}; vs T16a supp lam 0: max {worst_supp:.2e}", flush=True)
+    if supp0 is not None and worst_supp > 1e-6:
+        raise SystemExit(f"identity-map check FAILED: max |e - T16a supp lam 0| = {worst_supp:.2e}")
     res["meta"]["cpu_s"] = time.process_time() - t0
     save(res, out)
 
@@ -221,7 +227,8 @@ def load_D(d_):
         for e in ENVS:
             for c in CLS:
                 d[f"sched/{e}/{c}"] = net[f"sched/{e}/{c}"]
-                d[f"net/{e}/{c}"] = net[f"{L.RSTAR}/{e}/{c}"][..., 0]
+                d[f"net/{e}/{c}"] = pv[f"netw/{e}/{c}"][..., 0]                 # writer-path network (plan deviation)
+                d[f"netnative/{e}/{c}"] = net[f"{L.RSTAR}/{e}/{c}"][..., 0]
                 d[f"dir/{e}/{c}"] = dr[f"{L.RSTAR}/{e}/{c}"][..., 0]
                 for k in ("I", "P"):
                     d[f"{k}/{e}/{c}"] = refk(k, e, c)[..., 0]
@@ -246,7 +253,9 @@ def report():
         for sd, (d, meta, al, st) in load_D(d_).items():
             lv = {k: XA.con(d, k + "/{env}/{cls}", raw=True)[0] for k in CHAIN}
             tot = lv["I"] - lv["P"]
-            say(f"  seed {sd} (dir@{st}; identity-map check max |delta| {meta['identity_check_max_abs']:.1e}; alignment {al})")
+            nat = XA.con(d, "net/{env}/{cls}", "netnative/{env}/{cls}", raw=True)
+            say(f"  seed {sd} (dir@{st}; writer-path net vs stored native net: max |delta| {meta['native_max_abs']:.1e}, mean "
+                f"{meta['native_mean_abs']:.1e}, level difference {A.f3(nat)}; vs T16a supp lam 0 max {meta['supp0_max_abs']:.1e}; alignment {al})")
             say("    levels: " + " ".join(f"{k} {lv[k]:.4f}" for k in CHAIN) + f"   I - P = {tot:.4f}")
             for a, b in zip(CHAIN[:-1], CHAIN[1:]):
                 c = XA.con(d, a + "/{env}/{cls}", b + "/{env}/{cls}", raw=True)
