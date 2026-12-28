@@ -30,11 +30,11 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from p2_tasks import D, IDS
+from p2_tasks import D, IDS, result_root
 from p3_model import ID0, LINK, MARK, USE, X, Y, Backbone, nfeat
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-P4 = os.environ.get("RSI_OUT") or os.path.normpath(os.path.join(HERE, "../../results/rsi/p4"))
+P4 = result_root("p4", os.environ.get("RSI_OUT") or os.path.normpath(os.path.join(HERE, "../../results/rsi/p4")))   # Phase 13: D-namespaced
 FEAT, HID, R, SCR = D + 28, 28, 2, 12   # Phase 13: FEAT = D + 28 (32 at D = 4, unchanged)
 
 

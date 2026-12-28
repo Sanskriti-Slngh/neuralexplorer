@@ -1,0 +1,35 @@
+{
+ "cap_s": 108000,
+ "used_s": 216.526892,
+ "runs": [
+  {
+   "t": "2026-12-27 16:01",
+   "label": "smoke_pretrain16",
+   "cpu_s": 3.0,
+   "rc": 1,
+   "limit_s": 108000
+  },
+  {
+   "t": "2026-12-27 16:02",
+   "label": "smoke_train16",
+   "cpu_s": 9.4,
+   "rc": 1,
+   "limit_s": 107996
+  },
+  {
+   "t": "2026-12-27 16:02",
+   "label": "smoke_pretrain16b",
+   "cpu_s": 2.9,
+   "rc": 0,
+   "limit_s": 107987
+  },
+  {
+   "t": "2026-12-27 16:05",
+   "label": "smoke_train16b",
+   "cpu_s": 201.2,
+   "rc": 0,
+   "limit_s": 107984
+  }
+ ],
+ "reserved": {}
+}

@@ -1,6 +1,7 @@
 """Hard CPU budget for Phase 13 preparation and profiling (user cap: 2 CPU-hours in total).
 
-  cpu_cap.py LABEL -- CMD ...     run CMD under the remaining budget; refuse if none is left
+  cpu_cap.py LABEL -- CMD ...     run CMD under the remaining budget (serial: holds the lock); refuse if none is left
+  cpu_cap.py LABEL --reserve S -- CMD ...   parallel: reserve S CPU-s (refused if used + reserved + S > cap), run with limit S
   cpu_cap.py status               print the ledger
 
 Enforcement: runs are serialised with an exclusive lock on the ledger, so no two capped runs overlap. Each run gets
@@ -36,25 +37,46 @@ def main():
         for r in d["runs"]:
             print(f"  {r['t']} {r['label']}: {r['cpu_s']:.0f} s rc {r['rc']}")
         return
-    label, sep, cmd = sys.argv[1], sys.argv[2], sys.argv[3:]
+    args = sys.argv[1:]
+    label, reserve = args[0], None
+    if len(args) > 2 and args[1] == "--reserve":                          # parallel mode: reserve a fixed limit for this run
+        reserve, args = int(args[2]), [label] + args[3:]
+    sep, cmd = args[1], args[2:]
     assert sep == "--" and cmd, __doc__
     lockf = open(LEDGER + ".lock", "w")
-    fcntl.flock(lockf, fcntl.LOCK_EX)                                     # serialise capped runs
+    fcntl.flock(lockf, fcntl.LOCK_EX)
     d = load()
-    remaining = int(d["cap_s"] - d["used_s"])
-    if remaining <= 5:
+    d.setdefault("reserved", {})
+    free = int(d["cap_s"] - d["used_s"] - sum(d["reserved"].values()))
+    if reserve is None:
+        limit = free                                                     # serial mode: the lock is held for the whole run
+    else:
+        if reserve > free:
+            print(f"CPU CAP: {label} needs {reserve} s, only {free} s free (used {d['used_s']:.0f}, reserved "
+                  f"{sum(d['reserved'].values())}); refusing", file=sys.stderr)
+            sys.exit(3)
+        limit = reserve
+        key = f"{label}#{os.getpid()}"
+        d["reserved"][key] = reserve
+        json.dump(d, open(LEDGER, "w"), indent=1)
+        fcntl.flock(lockf, fcntl.LOCK_UN)                                # other reserved runs may start in parallel
+    if limit <= 5:
         print(f"CPU CAP REACHED: used {d['used_s']:.0f} of {d['cap_s']} s; refusing {label}", file=sys.stderr)
         sys.exit(3)
 
-    def limit():
-        resource.setrlimit(resource.RLIMIT_CPU, (remaining, remaining + 5))
+    def lim():
+        resource.setrlimit(resource.RLIMIT_CPU, (limit, limit + 5))
 
-    p = subprocess.Popen(cmd, preexec_fn=limit)
+    p = subprocess.Popen(cmd, preexec_fn=lim)
     _, status, ru = os.wait4(p.pid, 0)
     rc = os.waitstatus_to_exitcode(status)
     used = ru.ru_utime + ru.ru_stime
+    if reserve is not None:
+        fcntl.flock(lockf, fcntl.LOCK_EX)
+        d = load()
+        d["reserved"].pop(key, None)
     d["used_s"] += used
-    d["runs"].append(dict(t=time.strftime("%Y-%m-%d %H:%M"), label=label, cpu_s=round(used, 1), rc=rc, limit_s=remaining))
+    d["runs"].append(dict(t=time.strftime("%Y-%m-%d %H:%M"), label=label, cpu_s=round(used, 1), rc=rc, limit_s=limit))
     json.dump(d, open(LEDGER, "w"), indent=1)
     print(f"[cpu_cap] {label}: {used:.0f} CPU-s (rc {rc}); total {d['used_s']:.0f} of {d['cap_s']} s", file=sys.stderr)
     sys.exit(rc)

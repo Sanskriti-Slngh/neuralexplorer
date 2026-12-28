@@ -9,6 +9,13 @@ import os
 import torch
 
 D, N_EX, IDS, NOISE = int(os.environ.get("RSI_D", 4)), 48, 24, 0.1   # Phase 13: RSI_D selects the input dimension (default 4)
+def result_root(sub, default):
+    """Phase 13: results of runs at D != 4 live under results/rsi/p13/d{D}/{sub} so they never mix with the D = 4 results."""
+    if D == 4:
+        return default
+    return os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"../../results/rsi/p13/d{D}/{sub}"))
+
+
 ERR_NORM = 4.0   # Phase 13: target second moment E[y^2] (scale6 calibrates it to 4 at every D); errors and losses are / ERR_NORM.
                  # Up to Phase 12 they were / D, which equals / ERR_NORM exactly at D = 4, so no earlier result changes.
 LONG = 6

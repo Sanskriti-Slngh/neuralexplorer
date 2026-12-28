@@ -58,6 +58,8 @@ import p11_model as M11
 from p4_eval import read
 
 R12 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../results/rsi/p12"))
+import p2_tasks as _T2
+R12 = _T2.result_root("p12", R12)   # Phase 13: D-namespaced
 ENVS12 = ("stationary", "gradual", "abrupt", "recurring", "svs", "svs-rec", "rec3")
 P11ENVS = ("gradual", "abrupt", "recurring")
 NEWENVS = ("svs", "svs-rec", "rec3")

@@ -31,6 +31,8 @@ import p11_model as M11
 from p4_eval import learn, read
 
 R11 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../results/rsi/p11"))
+import p2_tasks as _T2
+R11 = _T2.result_root("p11", R11)   # Phase 13: D-namespaced
 R7 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../results/rsi/p7"))
 ENVS = ("stationary", "gradual", "abrupt", "recurring")
 CHANGING = ("gradual", "abrupt", "recurring")

@@ -27,10 +27,11 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from p2_tasks import D, IDS
+from p2_tasks import D, IDS, result_root
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P3 = os.environ.get("RSI_OUT") or os.path.normpath(os.path.join(HERE, "../../results/rsi/p3"))
+P3 = result_root("p4", P3)   # Phase 13: D != 4 -> results/rsi/p13/d{D}/p4 (backbones), regardless of RSI_OUT
 FEAT, SCRATCH, CAP = D + 28, 12, 200.0  # Phase 13: D + 28 keeps the 28 hidden tanh features at every D (32 at D = 4, unchanged);  # SCRATCH 8 in Phase 3 (tasks of at most 6 examples); 12 for Phase 4
 X, Y, ID0, MARK, USE, LINK = slice(0, D), D, D + 2, D + 2 + IDS, D + 3 + IDS, D + 4 + IDS
 
