@@ -1,0 +1,64 @@
+PHASE 13 HEADROOM CHECK (split b, e(1-10), GP R* readout; same network, schedule and readout for every write)
+
+D = 4
+  seed 0 (dir@2000; writer-path net vs stored native net: max |delta| 4.0e-05, mean 1.7e-07, level difference +0.0000 [-0.0000, +0.0000]; vs T16a supp lam 0 max 0.0e+00; alignment {'-1': 0.7754208445549011, '0': 0.8335984945297241, '1': 0.7486856579780579})
+    levels: I 0.5075 net 0.4245 dir 0.4175 t5 0.3808 t40 0.3805 tP 0.3658 P 0.3356   I - P = 0.1720
+       I -> net : +0.0830 [+0.0791, +0.0872]   fraction of I - P +0.483
+     net -> dir : +0.0070 [+0.0059, +0.0081]   fraction of I - P +0.041
+     dir -> t5  : +0.0367 [+0.0344, +0.0390]   fraction of I - P +0.213
+      t5 -> t40 : +0.0003 [+0.0001, +0.0006]   fraction of I - P +0.002
+     t40 -> tP  : +0.0147 [+0.0131, +0.0164]   fraction of I - P +0.085
+      tP -> P   : +0.0302 [+0.0282, +0.0322]   fraction of I - P +0.175
+    H_priv5 = net - t5 +0.0437 [+0.0413, +0.0463]; dir - t5 +0.0367 [+0.0344, +0.0390]; capture (net - dir) / H_priv5 = +0.161
+  seed 1 (dir@2000; writer-path net vs stored native net: max |delta| 4.5e-05, mean 1.6e-07, level difference +0.0000 [-0.0000, +0.0000]; vs T16a supp lam 0 max 0.0e+00; alignment {'-1': 0.7753244638442993, '0': 0.8327170610427856, '1': 0.7474483847618103})
+    levels: I 0.5075 net 0.4255 dir 0.4175 t5 0.3811 t40 0.3808 tP 0.3649 P 0.3356   I - P = 0.1720
+       I -> net : +0.0820 [+0.0781, +0.0862]   fraction of I - P +0.477
+     net -> dir : +0.0080 [+0.0068, +0.0090]   fraction of I - P +0.046
+     dir -> t5  : +0.0364 [+0.0342, +0.0386]   fraction of I - P +0.212
+      t5 -> t40 : +0.0004 [+0.0001, +0.0007]   fraction of I - P +0.002
+     t40 -> tP  : +0.0159 [+0.0142, +0.0177]   fraction of I - P +0.092
+      tP -> P   : +0.0293 [+0.0273, +0.0313]   fraction of I - P +0.170
+    H_priv5 = net - t5 +0.0443 [+0.0419, +0.0469]; dir - t5 +0.0364 [+0.0342, +0.0386]; capture (net - dir) / H_priv5 = +0.179
+  seed 2 (dir@2000; writer-path net vs stored native net: max |delta| 9.2e-05, mean 1.6e-07, level difference -0.0000 [-0.0000, +0.0000]; vs T16a supp lam 0 max 0.0e+00; alignment {'-1': 0.7779991030693054, '0': 0.8358061909675598, '1': 0.7522765398025513})
+    levels: I 0.5075 net 0.4249 dir 0.4173 t5 0.3809 t40 0.3806 tP 0.3657 P 0.3356   I - P = 0.1720
+       I -> net : +0.0826 [+0.0787, +0.0868]   fraction of I - P +0.481
+     net -> dir : +0.0076 [+0.0065, +0.0086]   fraction of I - P +0.044
+     dir -> t5  : +0.0364 [+0.0342, +0.0386]   fraction of I - P +0.212
+      t5 -> t40 : +0.0003 [+0.0001, +0.0006]   fraction of I - P +0.002
+     t40 -> tP  : +0.0149 [+0.0133, +0.0166]   fraction of I - P +0.087
+      tP -> P   : +0.0301 [+0.0282, +0.0322]   fraction of I - P +0.175
+    H_priv5 = net - t5 +0.0440 [+0.0415, +0.0465]; dir - t5 +0.0364 [+0.0342, +0.0386]; capture (net - dir) / H_priv5 = +0.172
+
+D = 16
+  seed 0 (dir@2000; writer-path net vs stored native net: max |delta| 4.2e-04, mean 1.4e-06, level difference -0.0000 [-0.0000, +0.0000]; vs T16a supp lam 0 max 0.0e+00; alignment {'-1': 0.5191295742988586, '0': 0.5326898694038391, '1': 0.495071679353714})
+    levels: I 0.7179 net 0.5285 dir 0.5194 t5 0.4208 t40 0.4205 tP 0.4156 P 0.3850   I - P = 0.3328
+       I -> net : +0.1894 [+0.1831, +0.1951]   fraction of I - P +0.569
+     net -> dir : +0.0091 [+0.0079, +0.0103]   fraction of I - P +0.027
+     dir -> t5  : +0.0986 [+0.0933, +0.1042]   fraction of I - P +0.296
+      t5 -> t40 : +0.0003 [+0.0001, +0.0006]   fraction of I - P +0.001
+     t40 -> tP  : +0.0049 [+0.0031, +0.0066]   fraction of I - P +0.015
+      tP -> P   : +0.0305 [+0.0270, +0.0353]   fraction of I - P +0.092
+    H_priv5 = net - t5 +0.1077 [+0.1022, +0.1134]; dir - t5 +0.0986 [+0.0933, +0.1042]; capture (net - dir) / H_priv5 = +0.085
+  seed 1 (dir@1750; writer-path net vs stored native net: max |delta| 5.1e-04, mean 1.5e-06, level difference -0.0000 [-0.0000, +0.0000]; vs T16a supp lam 0 max 0.0e+00; alignment {'-1': 0.5202512145042419, '0': 0.5340636372566223, '1': 0.49639827013015747})
+    levels: I 0.7179 net 0.5285 dir 0.5193 t5 0.4210 t40 0.4207 tP 0.4158 P 0.3850   I - P = 0.3328
+       I -> net : +0.1893 [+0.1831, +0.1951]   fraction of I - P +0.569
+     net -> dir : +0.0093 [+0.0079, +0.0106]   fraction of I - P +0.028
+     dir -> t5  : +0.0983 [+0.0932, +0.1038]   fraction of I - P +0.295
+      t5 -> t40 : +0.0003 [+0.0001, +0.0006]   fraction of I - P +0.001
+     t40 -> tP  : +0.0049 [+0.0030, +0.0065]   fraction of I - P +0.015
+      tP -> P   : +0.0308 [+0.0273, +0.0355]   fraction of I - P +0.092
+    H_priv5 = net - t5 +0.1075 [+0.1020, +0.1138]; dir - t5 +0.0983 [+0.0932, +0.1038]; capture (net - dir) / H_priv5 = +0.086
+  seed 2 (dir@2000; writer-path net vs stored native net: max |delta| 8.1e-04, mean 1.7e-06, level difference +0.0000 [-0.0000, +0.0000]; vs T16a supp lam 0 max 0.0e+00; alignment {'-1': 0.5210408568382263, '0': 0.5347515940666199, '1': 0.4962441325187683})
+    levels: I 0.7179 net 0.5284 dir 0.5205 t5 0.4205 t40 0.4201 tP 0.4150 P 0.3850   I - P = 0.3328
+       I -> net : +0.1894 [+0.1830, +0.1953]   fraction of I - P +0.569
+     net -> dir : +0.0079 [+0.0068, +0.0090]   fraction of I - P +0.024
+     dir -> t5  : +0.1001 [+0.0946, +0.1060]   fraction of I - P +0.301
+      t5 -> t40 : +0.0003 [+0.0001, +0.0006]   fraction of I - P +0.001
+     t40 -> tP  : +0.0052 [+0.0033, +0.0068]   fraction of I - P +0.016
+      tP -> P   : +0.0299 [+0.0264, +0.0347]   fraction of I - P +0.090
+    H_priv5 = net - t5 +0.1080 [+0.1024, +0.1139]; dir - t5 +0.1001 [+0.0946, +0.1060]; capture (net - dir) / H_priv5 = +0.073
+
+CE1 (D = 16, split a, network alone): e(2,500) - e(5,000); undertraining plausible if >= 0.003 on any seed
+  seed 0: e(2,500) 0.5190, e(5,000) 0.5163, difference +0.0027
+  seed 1: e(2,500) 0.5181, e(5,000) 0.5165, difference +0.0016
+  seed 2: e(2,500) 0.5191, e(5,000) 0.5162, difference +0.0029

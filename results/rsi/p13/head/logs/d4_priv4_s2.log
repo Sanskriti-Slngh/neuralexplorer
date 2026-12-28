@@ -1,0 +1,10 @@
+alignment cosines (offset -1, 0, +1): {'-1': 0.7779991030693054, '0': 0.8358061909675598, '1': 0.7522765398025513}
+12:11 priv 4 2 stationary 28 cpu-s
+12:11 priv 4 2 gradual 55 cpu-s
+12:12 priv 4 2 abrupt 81 cpu-s
+12:12 priv 4 2 recurring 107 cpu-s
+12:13 priv 4 2 svs 133 cpu-s
+12:13 priv 4 2 svs-rec 159 cpu-s
+12:14 priv 4 2 rec3 184 cpu-s
+identity map vs stored native net: max 9.16e-05, mean 1.59e-07; vs T16a supp lam 0: max 0.00e+00
+[cpu_cap] head2_d4_priv4_s2: 185 CPU-s (rc 0); total 3349 of 10800 s
