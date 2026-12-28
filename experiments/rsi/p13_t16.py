@@ -179,7 +179,12 @@ def report():
                     d[f"{k}10/{e}/{c}"] = d[f"{k}/{e}/{c}"][..., 0]
         lv = {k: XA.con(d, f"{k}10" + "/{env}/{cls}", raw=True)[0] for k in ("net", "dir", "rw", "supp", "I", "P") + RULES}
         say(f"\n  seed {sd} levels e(1-10): " + " ".join(f"{k} {v:.4f}" for k, v in lv.items()))
-        cstar = min(RULES, key=lambda r: sel["conv_score"][r])
+        # C* (plan section 5) = best conventional arm on split a, fixed suppression included (v1 of this report used RULES only;
+        # corrected 2026-12-28, see research/rsi_phase13_t16a_findings.md)
+        ca = {r: sel["conv_score"][r] for r in RULES}
+        ca["supp"] = sel["supp_score"][str(sd)][str(sel["supp"][str(sd)])]
+        cstar = min(ca, key=ca.get)
+        say(f"    C* candidates on split a: " + ", ".join(f"{k} {v:.4f}" for k, v in ca.items()) + f" -> C* = {cstar}")
         for a, b in (("dir", "net"), ("rw", "net"), ("dir", "rw"), ("dir", "supp"), ("dir", cstar), ("net", cstar)):
             say(f"    {a} - {b}: " + f"{A.f3(con(a + '10', b + '10'))}")
         hf = (lv[cstar] - lv["dir"]) / (lv["I"] - lv["P"])

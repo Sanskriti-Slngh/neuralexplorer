@@ -1,0 +1,40 @@
+PHASE 13 T16a (D = 16; NMSE = MSE / 4.0; GP R* readout, identical for every arm)
+  selection on split a: dir steps {'0': 2000, '1': 1750, '2': 2000}, rw steps {'0': 1750, '1': 1250, '2': 1000}, supp lam {'0': 0.0, '1': 0.0, '2': 0.0}
+  split-a gains net - dir@sel: [0.0093, 0.0098, 0.0098] -> CONTINUE (exit if any < 0.003)
+  conventional configurations (split a scores): R-evid 0.5293 {'eta_min': 0.1, 'eta_max': 0.6, 'kappa': 1.0, 'eps': 0.3, 's': 1.0}; R-sched 0.5294 {'eta_min': 0.2, 'alpha': 0.5, 'eps': 0.3, 's': 1.0}; R-mean 0.5515 {'eps': 0.3, 's': 1.0}
+
+  seed 0 levels e(1-10): net 0.5285 dir 0.5194 rw 0.5281 supp 0.5285 I 0.7179 P 0.3850 R-evid 0.5387 R-sched 0.5382 R-mean 0.5567
+    dir - net: -0.0091 [-0.0103, -0.0079]
+    rw - net: -0.0004 [-0.0006, -0.0001]
+    dir - rw: -0.0087 [-0.0099, -0.0075]
+    dir - supp: -0.0091 [-0.0103, -0.0079]
+    dir - R-evid: -0.0194 [-0.0214, -0.0172]
+    net - R-evid: -0.0103 [-0.0119, -0.0085]
+    headroom fraction HF(dir vs C* = R-evid) = +0.058; HF(dir vs net) = +0.027
+    CE6 per-stream gain net - dir: mean +0.0091, median +0.0075, 10%-trimmed mean +0.0083, dir better on 74.9% of 1120 streams
+    CE6 per-stream gain R-evid - dir: mean +0.0194, median +0.0168, 10%-trimmed mean +0.0182, dir better on 77.9% of 1120 streams
+    CE9 a-to-b: split-a gain net - dir@sel +0.0093; split-b level gain +0.0091
+
+  seed 1 levels e(1-10): net 0.5285 dir 0.5193 rw 0.5278 supp 0.5285 I 0.7179 P 0.3850 R-evid 0.5387 R-sched 0.5382 R-mean 0.5567
+    dir - net: -0.0093 [-0.0106, -0.0079]
+    rw - net: -0.0007 [-0.0009, -0.0005]
+    dir - rw: -0.0086 [-0.0100, -0.0072]
+    dir - supp: -0.0093 [-0.0106, -0.0079]
+    dir - R-evid: -0.0195 [-0.0213, -0.0175]
+    net - R-evid: -0.0102 [-0.0119, -0.0084]
+    headroom fraction HF(dir vs C* = R-evid) = +0.059; HF(dir vs net) = +0.028
+    CE6 per-stream gain net - dir: mean +0.0093, median +0.0065, 10%-trimmed mean +0.0075, dir better on 73.4% of 1120 streams
+    CE6 per-stream gain R-evid - dir: mean +0.0195, median +0.0170, 10%-trimmed mean +0.0181, dir better on 78.4% of 1120 streams
+    CE9 a-to-b: split-a gain net - dir@sel +0.0098; split-b level gain +0.0093
+
+  seed 2 levels e(1-10): net 0.5284 dir 0.5205 rw 0.5280 supp 0.5284 I 0.7179 P 0.3850 R-evid 0.5387 R-sched 0.5382 R-mean 0.5567
+    dir - net: -0.0079 [-0.0090, -0.0068]
+    rw - net: -0.0005 [-0.0007, -0.0002]
+    dir - rw: -0.0074 [-0.0085, -0.0064]
+    dir - supp: -0.0079 [-0.0090, -0.0068]
+    dir - R-evid: -0.0182 [-0.0201, -0.0162]
+    net - R-evid: -0.0103 [-0.0120, -0.0085]
+    headroom fraction HF(dir vs C* = R-evid) = +0.055; HF(dir vs net) = +0.024
+    CE6 per-stream gain net - dir: mean +0.0079, median +0.0064, 10%-trimmed mean +0.0071, dir better on 74.7% of 1120 streams
+    CE6 per-stream gain R-evid - dir: mean +0.0182, median +0.0163, 10%-trimmed mean +0.0175, dir better on 78.5% of 1120 streams
+    CE9 a-to-b: split-a gain net - dir@sel +0.0098; split-b level gain +0.0079

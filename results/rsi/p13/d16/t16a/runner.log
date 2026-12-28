@@ -1,0 +1,74 @@
+16:06 allowed jobs: 4 (clear)
+16:08 ok ../p13/d16/t16a/a/conv_R-evid.pt 131 s
+16:10 ok ../p13/d16/t16a/a/conv_R-sched.pt 113 s
+16:11 ok ../p13/d16/t16a/a/conv_R-mean.pt 40 s
+16:11 ok ../p13/d16/t16a/b/refs.pt 8 s
+16:11 ok ../p13/d16/p4/backbone_0.pt 312 s
+16:11 ok ../p13/d16/p4/backbone_1.pt 312 s
+16:11 ok ../p13/d16/p4/backbone_2.pt 312 s
+16:13 allowed jobs: 3 (other programs use 2.8 cores)
+16:13 allowed jobs: 4 (clear)
+16:41 allowed jobs: 3 (other programs use 2.1 cores)
+16:42 allowed jobs: 4 (clear)
+17:01 allowed jobs: 3 (other programs use 2.5 cores)
+17:01 allowed jobs: 4 (clear)
+17:20 allowed jobs: 3 (other programs use 3.2 cores)
+17:20 allowed jobs: 4 (clear)
+19:30 ok ../p13/d16/p11/train/Q7-drift_0/done.json 11899 s
+19:30 ok ../p13/d16/p11/train/Q7-drift_1/done.json 11921 s
+19:30 ok ../p13/d16/p11/train/Q7-drift_2/done.json 11921 s
+19:57 allowed jobs: 2 (other programs use 4.7 cores)
+19:58 allowed jobs: 4 (clear)
+20:02 allowed jobs: 2 (on battery)
+23:11 allowed jobs: 4 (clear)
+23:22 allowed jobs: 3 (other programs use 2.2 cores)
+23:22 allowed jobs: 4 (clear)
+23:40 allowed jobs: 3 (other programs use 2.0 cores)
+23:40 allowed jobs: 4 (clear)
+23:57 allowed jobs: 2 (on battery)
+23:58 allowed jobs: 4 (clear)
+00:15 allowed jobs: 3 (another experiment is running (pid 11345))
+00:16 ok ../p13/d16/p12/lw/train/dir_0/done.json 17168 s
+00:16 allowed jobs: 4 (clear)
+00:17 ok ../p13/d16/p12/lw/train/dir_1/done.json 17204 s
+00:18 ok ../p13/d16/p12/lw/train/rw_1/done.json 17264 s
+00:18 ok ../p13/d16/p12/lw/train/rw_0/done.json 17318 s
+00:22 ok ../p13/d16/t16a/a/supp_s0.pt 259 s
+00:23 ok ../p13/d16/t16a/a/supp_s1.pt 264 s
+00:27 ok ../p13/d16/t16a/a/supp_s2.pt 268 s
+00:34 ok ../p13/d16/p12/lw/a/s0/dir_2000.pt 658 s
+00:36 ok ../p13/d16/p12/lw/a/s0/rw_2000.pt 587 s
+00:44 ok ../p13/d16/p12/lw/a/s1/dir_2000.pt 647 s
+00:46 allowed jobs: 3 (other programs use 2.1 cores)
+00:46 ok ../p13/d16/p12/lw/a/s1/rw_2000.pt 589 s
+00:47 allowed jobs: 4 (clear)
+00:51 allowed jobs: 2 (memory is short)
+00:52 allowed jobs: 4 (clear)
+01:00 allowed jobs: 3 (another experiment is running (pid 12596))
+01:00 allowed jobs: 4 (clear)
+01:02 allowed jobs: 3 (another experiment is running (pid 12596))
+01:03 allowed jobs: 4 (clear)
+01:05 allowed jobs: 2 (memory is short)
+01:06 allowed jobs: 4 (clear)
+01:08 allowed jobs: 3 (other programs use 3.1 cores)
+01:08 allowed jobs: 3 (another experiment is running (pid 12596))
+01:09 allowed jobs: 4 (clear)
+02:31 allowed jobs: 3 (other programs use 2.2 cores)
+02:32 allowed jobs: 4 (clear)
+02:39 ok ../p13/d16/p12/lw/train/dir_2/done.json 8579 s
+02:41 ok ../p13/d16/p12/lw/train/rw_2/done.json 8640 s
+02:42 allowed jobs: 3 (other programs use 2.4 cores)
+02:43 allowed jobs: 4 (clear)
+02:48 ok ../p13/d16/p12/lw/a/s2/dir_2000.pt 563 s
+02:49 ok ../p13/d16/p12/lw/a/s2/rw_2000.pt 509 s
+02:49 ok ../p13/d16/t16a/selected.json 2 s
+02:49 ok ../p13/d16/t16a/b/conv_R-evid.pt 8 s
+02:50 ok ../p13/d16/t16a/b/conv_R-sched.pt 8 s
+02:50 ok ../p13/d16/t16a/b/conv_R-mean.pt 8 s
+02:51 ok ../p13/d16/t16a/b/supp_s0.pt 66 s
+02:52 ok ../p13/d16/t16a/b/supp_s1.pt 64 s
+02:52 ok ../p13/d16/t16a/b/evalb_s0.done 193 s
+02:52 ok ../p13/d16/t16a/b/evalb_s1.done 193 s
+02:52 ok ../p13/d16/t16a/b/evalb_s2.done 193 s
+02:53 ok ../p13/d16/t16a/b/supp_s2.pt 60 s
+finished list in 38805 s, 0 failed
