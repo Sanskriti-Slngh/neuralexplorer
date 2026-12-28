@@ -184,8 +184,24 @@ def report():
             say(f"    {a} - {b}: " + f"{A.f3(con(a + '10', b + '10'))}")
         hf = (lv[cstar] - lv["dir"]) / (lv["I"] - lv["P"])
         say(f"    headroom fraction HF(dir vs C* = {cstar}) = {hf:+.3f}; HF(dir vs net) = {(lv['net'] - lv['dir']) / (lv['I'] - lv['P']):+.3f}")
+        for b in ("net", cstar):                                               # CE6 (plan section 9): typical-case vs rescue
+            g = per_stream_gain(d, b, "dir")
+            say(f"    CE6 per-stream gain {b} - dir: " + ce6_text(g))
+        say(f"    CE9 a-to-b: split-a gain net - dir@sel {sel['exit_gains_a'][SEEDS.index(sd)]:+.4f}; split-b level gain {lv['net'] - lv['dir']:+.4f}")
     os.makedirs(T16, exist_ok=True)
     open(f"{T16}/report_t16a.txt", "w").write("\n".join(out) + "\n")
+
+
+def per_stream_gain(d, a, b):
+    """Paired per-stream gains a - b in e(1-10) (mean over probes), pooled over every (env, class) stratum: same streams for both."""
+    return torch.cat([(d[f"{a}/{e}/{c}"][..., 0].mean(-1) - d[f"{b}/{e}/{c}"][..., 0].mean(-1)).flatten() for e in ENVS for c in CLS])
+
+
+def ce6_text(g):
+    gs = g.sort().values
+    k = int(0.1 * len(gs))
+    return (f"mean {g.mean().item():+.4f}, median {g.median().item():+.4f}, 10%-trimmed mean {gs[k:len(gs) - k].mean().item():+.4f}, "
+            f"dir better on {(g > 0).float().mean().item():.1%} of {len(g)} streams")
 
 
 if __name__ == "__main__":
