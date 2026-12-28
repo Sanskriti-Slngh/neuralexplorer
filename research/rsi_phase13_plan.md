@@ -212,3 +212,24 @@ diagnostic variants of B3 classes. None of these can change the direction.
   in that regime, which would cap the writer's possible gain. The even-link and higher-leap classes in E-unfamiliar address this.
 - **Compute overrun** (as in follow-up E). Stage budgets carry a 30% contingency, profiling was done under load, and each stage
   stops at its budget.
+
+## 9. Competing-explanations register (addendum 2026-12-27, written while T16a ran, before any T16a result was seen; changes no endpoint, threshold or arm in sections 1–7)
+
+Each row is an alternative explanation for "dir beats net / C\*". Its distinguishing prediction is a test, not an assumption.
+Tests marked *proposed* need approval with T16b. All are evaluation-only unless stated.
+
+| # | competing explanation | distinguishing prediction | test | status |
+|---|---|---|---|---|
+| CE1 | **The network is undertrained**, so any extra meta-training would help; the writer's structure is irrelevant | net@2,500 vs net@5,000 on split a still improving by ≥ the dir gain; a network continued for 2,000 more steps closes the gap | evaluate the stored `step_002500.pt` vs `last.pt` (eval only, ≈ 0.1 CPU-h); if still improving, a compute-matched continuation `net+2000` (training, ≈ 3.5 CPU-h) | *proposed* (T16b) |
+| CE2 | **Extra parameters / meta-training of any writer** help, not the AGOP structure | fwp (matched parameters, no gradient structure) ≈ dir | P2 | preregistered |
+| CE3 | **A static learned metric** suffices; nothing is learned *from experience* within a lifetime | fixM ≈ dir; no_history ≈ dir after the first few tasks | fixM arm; no_history at D = 16 | preregistered (fixM, mechanism) |
+| CE4 | **A learned scalar strength schedule** is the whole effect | lam ≈ dir | S6 | preregistered |
+| CE5 | **Readout artefact**: the gain exists only for the GP R* readout chosen in earlier phases | own-learner contrast has the opposite sign or ≈ 0 | S5 | preregistered |
+| CE6 | **Rescue of rare failures**: dir only avoids net's divergent / pathological streams, with no typical-case improvement | the median per-stream gain ≈ 0 while the mean is negative | report median and trimmed-mean per-stream gains alongside the mean (analysis of stored outputs, no compute) | to be reported in every findings doc from T16a on |
+| CE7 | **Distribution memorisation**: the writer exploits the four training families' structure, not general feature learning | the gain vanishes on E-unfamiliar (incl. even-link, higher-leap classes) and on decoy/stale worlds | S3 | preregistered |
+| CE8 | **ICL subsumes it**: a sequence model given the same data learns the same or better | ICL-TF ≥ dir at matched data | S4 | preregistered (framing, no threshold) |
+| CE9 | **Selection on noise**: the checkpoint/λ chosen on a merely fits split-a noise | the split-b gain is ≪ the split-a gain, or flips sign | a → b → conf structure; report the a-to-b shrinkage | built in |
+
+Reading rule: a positive P1 is reported as "a learned correction of the AGOP write" only if CE1, CE2 and CE6 are each ruled out.
+Otherwise the result is reported with the surviving explanation named. CE1 is new here; it was not in the preregistration and
+is recorded as an added check, not an endpoint.
