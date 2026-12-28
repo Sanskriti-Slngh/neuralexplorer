@@ -1,6 +1,6 @@
 {
  "cap_s": 57600,
- "used_s": 32.953931000000004,
+ "used_s": 41806.79949499999,
  "runs": [
   {
    "t": "2026-12-28 12:35",
@@ -29,6 +29,198 @@
    "cpu_s": 12.0,
    "rc": 0,
    "limit_s": 600
+  },
+  {
+   "t": "2026-12-28 12:44",
+   "label": "r0_mechdir_s0",
+   "cpu_s": 346.4,
+   "rc": 0,
+   "limit_s": 900
+  },
+  {
+   "t": "2026-12-28 12:44",
+   "label": "r0_mechdir_s1",
+   "cpu_s": 348.3,
+   "rc": 0,
+   "limit_s": 900
+  },
+  {
+   "t": "2026-12-28 12:50",
+   "label": "r0_mechdir_s2",
+   "cpu_s": 323.7,
+   "rc": 0,
+   "limit_s": 900
+  },
+  {
+   "t": "2026-12-28 14:10",
+   "label": "r0_preeval_dirA_0",
+   "cpu_s": 177.0,
+   "rc": 0,
+   "limit_s": 200
+  },
+  {
+   "t": "2026-12-28 14:10",
+   "label": "r0_preeval_dirH_0",
+   "cpu_s": 178.7,
+   "rc": 0,
+   "limit_s": 200
+  },
+  {
+   "t": "2026-12-28 14:10",
+   "label": "r0_preeval_dirAH_0",
+   "cpu_s": 178.6,
+   "rc": 0,
+   "limit_s": 200
+  },
+  {
+   "t": "2026-12-28 14:12",
+   "label": "r0_preeval_dirA_250_killed",
+   "cpu_s": 200.0,
+   "rc": -15,
+   "limit_s": 200,
+   "note": "pre-eval stopped by me when restarting with a larger reserve; wrapper killed too, so charged at the 200 s limit (upper bound)"
+  },
+  {
+   "t": "2026-12-28 14:12",
+   "label": "r0_preeval_dirH_250_killed",
+   "cpu_s": 200.0,
+   "rc": -15,
+   "limit_s": 200,
+   "note": "pre-eval stopped by me when restarting with a larger reserve; wrapper killed too, so charged at the 200 s limit (upper bound)"
+  },
+  {
+   "t": "2026-12-28 14:12",
+   "label": "r0_preeval_dirAH_250_killed",
+   "cpu_s": 200.0,
+   "rc": -15,
+   "limit_s": 200,
+   "note": "pre-eval stopped by me when restarting with a larger reserve; wrapper killed too, so charged at the 200 s limit (upper bound)"
+  },
+  {
+   "t": "2026-12-28 14:15",
+   "label": "r0_preeval_dirH_250",
+   "cpu_s": 164.1,
+   "rc": -15,
+   "limit_s": 400
+  },
+  {
+   "t": "2026-12-28 14:15",
+   "label": "r0_preeval_dirA_250",
+   "cpu_s": 164.3,
+   "rc": -15,
+   "limit_s": 400
+  },
+  {
+   "t": "2026-12-28 14:15",
+   "label": "r0_preeval_dirAH_250",
+   "cpu_s": 163.9,
+   "rc": -15,
+   "limit_s": 400
+  },
+  {
+   "t": "2026-12-28 14:15",
+   "label": "r0_train_dirS",
+   "cpu_s": 5523.8,
+   "rc": 0,
+   "limit_s": 12000
+  },
+  {
+   "t": "2026-12-28 14:25",
+   "label": "r0_eval_dirS",
+   "cpu_s": 601.9,
+   "rc": 0,
+   "limit_s": 1200
+  },
+  {
+   "t": "2026-12-28 14:30",
+   "label": "r0_mech_dirS",
+   "cpu_s": 302.1,
+   "rc": 0,
+   "limit_s": 900
+  },
+  {
+   "t": "2026-12-28 15:35",
+   "label": "r0_train_dirH",
+   "cpu_s": 9967.7,
+   "rc": 0,
+   "limit_s": 12000
+  },
+  {
+   "t": "2026-12-28 15:40",
+   "label": "r0_train_dirA",
+   "cpu_s": 10161.6,
+   "rc": 0,
+   "limit_s": 12000
+  },
+  {
+   "t": "2026-12-28 15:43",
+   "label": "r0_train_dirAH",
+   "cpu_s": 10338.0,
+   "rc": 0,
+   "limit_s": 12000
+  },
+  {
+   "t": "2026-12-28 15:44",
+   "label": "r0_eval_dirH",
+   "cpu_s": 511.1,
+   "rc": 0,
+   "limit_s": 1200
+  },
+  {
+   "t": "2026-12-28 15:48",
+   "label": "r0_eval_dirA",
+   "cpu_s": 493.3,
+   "rc": 0,
+   "limit_s": 1200
+  },
+  {
+   "t": "2026-12-28 15:48",
+   "label": "r0_mech_dirH",
+   "cpu_s": 254.9,
+   "rc": 0,
+   "limit_s": 900
+  },
+  {
+   "t": "2026-12-28 15:51",
+   "label": "r0_eval_dirAH",
+   "cpu_s": 484.2,
+   "rc": 0,
+   "limit_s": 1200
+  },
+  {
+   "t": "2026-12-28 15:52",
+   "label": "r0_mech_dirA",
+   "cpu_s": 247.3,
+   "rc": 0,
+   "limit_s": 900
+  },
+  {
+   "t": "2026-12-28 15:55",
+   "label": "r0_mech_dirAH",
+   "cpu_s": 240.5,
+   "rc": 0,
+   "limit_s": 900
+  },
+  {
+   "t": "2026-12-28 15:55",
+   "label": "r0_report",
+   "cpu_s": 1.1,
+   "rc": 0,
+   "limit_s": 300
+  },
+  {
+   "t": "2026-12-28 15:56",
+   "label": "r0_mechseeds",
+   "cpu_s": 0.7,
+   "rc": 0,
+   "limit_s": 15794
+  },
+  {
+   "t": "2026-12-28 15:56",
+   "label": "r0_supp",
+   "cpu_s": 0.6,
+   "rc": 0,
+   "limit_s": 15793
   }
  ],
  "reserved": {}

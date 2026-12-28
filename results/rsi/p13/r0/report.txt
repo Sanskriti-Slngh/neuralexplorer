@@ -1,0 +1,21 @@
+PHASE 13 R0 PILOT (D = 16, seed 0, split a: EXPLORATORY selection; GP R* readout, e(1-10))
+  references (reachability run, same streams): net 0.5163
+  dirA  selected step 2000: net - X +0.0096 [+0.0076, +0.0120], rho +0.084; X - dir@2000 -0.0003 [-0.0014, +0.0007]
+        split-a curve: 0:0.5164 250:0.5093 500:0.5085 750:0.5080 1000:0.5071 1250:0.5076 1500:0.5070 1750:0.5070 2000:0.5067
+  dirH  selected step 1250: net - X +0.0096 [+0.0074, +0.0123], rho +0.084; X - dir@2000 -0.0003 [-0.0014, +0.0006]
+        split-a curve: 0:0.5167 250:0.5090 500:0.5084 750:0.5079 1000:0.5085 1250:0.5067 1500:0.5073 1750:0.5067 2000:0.5070
+  dirAH selected step 1750: net - X +0.0099 [+0.0077, +0.0127], rho +0.087; X - dir@2000 -0.0006 [-0.0019, +0.0006]
+        split-a curve: 0:0.5167 250:0.5089 500:0.5089 750:0.5078 1000:0.5073 1250:0.5075 1500:0.5067 1750:0.5064 2000:0.5067
+  dirS  selected step 1000: net - X +0.0078 [+0.0061, +0.0097], rho +0.068; X - dir@2000 +0.0015 [+0.0005, +0.0024]
+        split-a curve: 0:0.5164 250:0.5105 500:0.5107 750:0.5106 1000:0.5085 1250:0.5101 1500:0.5094 1750:0.5095 2000:0.5088
+  H_priv5 (a) = +0.1140 [+0.1073, +0.1225]
+
+  GATE (frozen): X* = dirAH (best rho among dirA, dirH, dirAH); rho +0.087 (>= 0.15?), X* - dir -0.0006 [-0.0019, +0.0006] (<= -0.005 with CI < 0?) -> NOT PASSED
+
+  attribution at the selected checkpoints (retention R = (e_net - e_interv) / (e_net - e_arm); cosines to the true-gradient write)
+    net cos 0.423; dir cos 0.480
+    dir  @2000: gain +0.0093; R(matched_u1: regulation of the dominant direction) +0.78; R(complement: other directions) +0.15; cos arm 0.480; privileged supervision False
+    dirA @2000: gain +0.0096; R(matched_u1: regulation of the dominant direction) +0.82; R(complement: other directions) -0.05; cos arm 0.503; privileged supervision True
+    dirH @1250: gain +0.0096; R(matched_u1: regulation of the dominant direction) +0.75; R(complement: other directions) +0.03; cos arm 0.478; privileged supervision False
+    dirAH@1750: gain +0.0099; R(matched_u1: regulation of the dominant direction) +0.75; R(complement: other directions) -0.00; cos arm 0.508; privileged supervision True
+    dirS @1000: gain +0.0078; R(matched_u1: regulation of the dominant direction) +0.89; R(complement: other directions) -0.27; cos arm 0.495; privileged supervision True
