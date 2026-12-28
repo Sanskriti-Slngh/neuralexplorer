@@ -1,0 +1,8 @@
+12:18 reach 1 stationary 63 cpu-s
+12:19 reach 1 gradual 133 cpu-s
+12:20 reach 1 abrupt 199 cpu-s
+12:21 reach 1 recurring 266 cpu-s
+12:22 reach 1 svs 327 cpu-s
+12:23 reach 1 svs-rec 386 cpu-s
+12:24 reach 1 rec3 445 cpu-s
+[cpu_cap] reach_s1: 446 CPU-s (rc 0); total 1343 of 3600 s

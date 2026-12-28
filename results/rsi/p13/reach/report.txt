@@ -1,0 +1,31 @@
+PHASE 13 REACHABILITY (D = 16, split a, e(1-10), GP R* readout, same network / schedule / readout)
+
+  seed 0 (dir@2000; identity map vs stored net mean |delta| 1.5e-06)
+    levels: net 0.5163 dir 0.5070 gp5 0.5784 gp5M 0.5469 gp40M 0.4677 t5 0.4023 poolnet 0.5299
+    H_priv5 (a) = net - t5 +0.1140 [+0.1073, +0.1225]
+    net - dir    : +0.0093 [+0.0076, +0.0111]   rho = +0.081
+    net - gp5    : -0.0622 [-0.0672, -0.0578]   rho = -0.545
+    net - gp5M   : -0.0306 [-0.0345, -0.0272]   rho = -0.268
+    net - gp40M  : +0.0486 [+0.0458, +0.0516]   rho = +0.426
+    net - poolnet: -0.0137 [-0.0167, -0.0111]   rho = -0.120
+    write cosine to t5: net 0.423 dir 0.480 gp5 0.170 gp5M 0.305 gp40M 0.829 t5 0.998
+
+  seed 1 (dir@1750; identity map vs stored net mean |delta| 1.6e-06)
+    levels: net 0.5165 dir 0.5067 gp5 0.5786 gp5M 0.5455 gp40M 0.4671 t5 0.4025 poolnet 0.5296
+    H_priv5 (a) = net - t5 +0.1140 [+0.1071, +0.1231]
+    net - dir    : +0.0098 [+0.0078, +0.0123]   rho = +0.086
+    net - gp5    : -0.0621 [-0.0666, -0.0581]   rho = -0.545
+    net - gp5M   : -0.0290 [-0.0324, -0.0260]   rho = -0.254
+    net - gp40M  : +0.0494 [+0.0466, +0.0525]   rho = +0.434
+    net - poolnet: -0.0131 [-0.0157, -0.0108]   rho = -0.115
+    write cosine to t5: net 0.424 dir 0.480 gp5 0.170 gp5M 0.312 gp40M 0.831 t5 0.998
+
+  seed 2 (dir@2000; identity map vs stored net mean |delta| 1.6e-06)
+    levels: net 0.5162 dir 0.5064 gp5 0.5779 gp5M 0.5455 gp40M 0.4667 t5 0.4019 poolnet 0.5289
+    H_priv5 (a) = net - t5 +0.1143 [+0.1069, +0.1241]
+    net - dir    : +0.0098 [+0.0080, +0.0122]   rho = +0.086
+    net - gp5    : -0.0617 [-0.0664, -0.0576]   rho = -0.540
+    net - gp5M   : -0.0294 [-0.0329, -0.0264]   rho = -0.257
+    net - gp40M  : +0.0495 [+0.0463, +0.0528]   rho = +0.433
+    net - poolnet: -0.0128 [-0.0153, -0.0105]   rho = -0.112
+    write cosine to t5: net 0.423 dir 0.479 gp5 0.170 gp5M 0.310 gp40M 0.830 t5 0.998
