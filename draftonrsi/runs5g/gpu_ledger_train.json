@@ -1,0 +1,20 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "task5g:select",
+   "start": 1798574834.244609,
+   "wall_s": 32.87,
+   "status": "ok",
+   "pid": 21851
+  },
+  {
+   "name": "task5g:adapt",
+   "start": 1798574881.9733708,
+   "wall_s": 44.16,
+   "status": "ok",
+   "pid": 21866
+  }
+ ],
+ "used_s": 77.03
+}

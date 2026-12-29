@@ -1,0 +1,13 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task5g:zeroshot",
+   "start": 1798574815.0091982,
+   "wall_s": 1.78,
+   "status": "ok",
+   "pid": 21840
+  }
+ ],
+ "used_s": 1.78
+}

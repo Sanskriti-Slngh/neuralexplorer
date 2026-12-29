@@ -1,0 +1,13 @@
+{
+ "cap_s": 120.0,
+ "runs": [
+  {
+   "name": "task5g:profile",
+   "start": 1798574811.17978,
+   "wall_s": 3.1,
+   "status": "ok",
+   "pid": 21837
+  }
+ ],
+ "used_s": 3.1
+}
