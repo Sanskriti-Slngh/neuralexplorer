@@ -45,6 +45,7 @@ EXTENT_INIT_SEED = 12345
 RECURRENCE_INIT_SEED = 23456
 RECURRENCES = ("original", "norm", "gated")
 RMS_EPS = 1e-6
+OP_INIT_SEED = 54321
 
 
 @dataclass
@@ -58,6 +59,7 @@ class ModelConfig:
     checkpoint_loops: bool = False
     dim_aware: bool = False   # opt-in extent encoding (Task 5B review); off = the unchanged 409k model
     recurrence: str = "original"   # "original" (A) | "norm" (B) | "gated" (C); Task 5D-R
+    n_ops: int = 0            # opt-in operation-conditioning token (Task 5D curriculum scaffolding); 0 = off
 
 
 def sinusoid(n: int, dim: int) -> torch.Tensor:
@@ -135,6 +137,13 @@ class LoopedReasoner(nn.Module):
                 if cfg.recurrence == "gated":
                     self.gate = nn.Linear(2 * d, 1)                   # +2d+1 params
                     nn.init.zeros_(self.gate.weight); nn.init.zeros_(self.gate.bias)
+        if cfg.n_ops:
+            # One learned embedding per operation, used as the WHOLE embedding of a single extra
+            # conditioning token (no position, colour, role or pair term). Built in a forked RNG with
+            # its own seed, so all shared parameters equal the original model's from the same seed.
+            with torch.random.fork_rng(devices=[]):
+                torch.manual_seed(OP_INIT_SEED)
+                self.op_embed = nn.Embedding(cfg.n_ops, d)
         if cfg.dim_aware:
             # Learned projection of the fixed sinusoids of (H-1-r, W-1-c) for visible grid tokens
             # (d x d, no bias: +d^2 parameters). Built LAST and inside a forked RNG with its own seed,
@@ -165,6 +174,10 @@ class LoopedReasoner(nn.Module):
             known = ((rr >= 0) & (rc >= 0) & batch["valid"]).float()[..., None]
             ext = torch.cat([self.pe_row[rr.clamp_min(0)], self.pe_col[rc.clamp_min(0)]], -1)
             x = x + self.extent(ext) * known
+        if "op_mask" in batch:
+            if not self.cfg.n_ops:
+                raise KeyError("batch has an operation token but the model has n_ops = 0")
+            x = torch.where(batch["op_mask"][..., None], self.op_embed(batch["op"]), x)
         return x
 
     def read(self, h, batch, canvas_side):

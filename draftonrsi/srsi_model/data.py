@@ -49,10 +49,16 @@ def tokens_for(demos, query, canvas_side, dim_aware=False):
     return [np.concatenate(x).astype(np.int64) for x in base]
 
 
-def collate(samples, canvas_side, device, dim_aware=False):
-    """Pad a list of samples into a batch. Padding tokens are masked out of attention."""
+def collate(samples, canvas_side, device, dim_aware=False, ops=None):
+    """Pad a list of samples into a batch. Padding tokens are masked out of attention.
+
+    ops (opt-in, Task 5D): one operation id per sample, or None for "no operation token". A given
+    id adds ONE extra token after the sample's size token; its embedding is the model's op_embed
+    (it carries no position). The token never counts as canvas or size."""
     toks = [tokens_for(d, q, canvas_side, dim_aware) for _, _, d, q, _ in samples]
-    L = max(len(t[0]) for t in toks)
+    if ops is not None and len(ops) != len(samples):
+        raise ValueError("ops must give one entry per sample")
+    L = max(len(t[0]) for t in toks) + (1 if ops is not None and any(o is not None for o in ops) else 0)
     B = len(samples)
     colour = np.full((B, L), PAD_TOKEN, np.int64)
     row = np.zeros((B, L), np.int64); col = np.zeros((B, L), np.int64)
@@ -66,11 +72,21 @@ def collate(samples, canvas_side, device, dim_aware=False):
         if dim_aware:
             rrow[i, :n], rcol[i, :n] = rx
         valid[i, :n] = True
+    has_op = ops is not None and any(o is not None for o in ops)
+    if has_op:
+        op_mask = np.zeros((B, L), bool); op_id = np.zeros((B, L), np.int64)
+        for i, o in enumerate(ops):
+            if o is not None:
+                n = len(toks[i][0])
+                colour[i, n], role[i, n], pair[i, n], valid[i, n] = PAD_TOKEN, ROLE_QUERY_IN, QUERY_PAIR, True
+                op_mask[i, n], op_id[i, n] = True, int(o)
     role_pad = role.copy(); role_pad[~valid] = ROLE_DEMO_IN  # padded slots never count as canvas/size
     batch = {k: torch.from_numpy(v).to(device) for k, v in
              dict(colour=colour, row=row, col=col, role=role_pad, pair=pair, valid=valid).items()}
     if dim_aware:
         batch["rrow"] = torch.from_numpy(rrow).to(device); batch["rcol"] = torch.from_numpy(rcol).to(device)
+    if has_op:
+        batch["op_mask"] = torch.from_numpy(op_mask).to(device); batch["op"] = torch.from_numpy(op_id).to(device)
     batch["canvas_mask"] = (batch["role"] == ROLE_CANVAS) & batch["valid"]
     batch["size_mask"] = (batch["role"] == ROLE_SIZE) & batch["valid"]
     batch["canvas_side"] = canvas_side

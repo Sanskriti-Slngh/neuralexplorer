@@ -1,0 +1,15 @@
+{
+ "task": "5D: conditional execution with an explicit learned operation token",
+ "written": "2026-12-29, before any 5D training",
+ "model": "unchanged LoopedReasoner (original recurrence and positional encoding) + n_ops=4 operation token (+512 params; shared init identical to the original)",
+ "evaluated_checkpoint": "the FINAL checkpoint (no selection on the held-out grids); curves and last-3 means are reported alongside",
+ "held_out": "128 grids drawn without reference to any operation, each evaluated under all 4 tokens; excluded from training",
+ "success_criteria": {
+  "per_operation": "exact >= 0.90 for each of COPY, FLIPH, FLIPV, ROT90 (loop 2)",
+  "complete_group": "all four operations exact on the same grid in >= 0.80 of grids",
+  "token_change": "over the 12 ordered pairs (a -> b), among grids where token a is answered exactly: mean P(token b answered exactly) >= 0.90 and min over pairs >= 0.80, and the output changes in >= 0.95 of those cases (mean)"
+ },
+ "also_reported": ["fg precision / recall per op", "learning curves", "token-removed outputs (which op, if any, they match)", "confusion matrix of outputs by token", "loop 1 / 4 behaviour of the final model"],
+ "operation_not_inferable": "grids are sampled before and independently of the operation, and are accepted only if all four outputs differ; operations are assigned to batch slots in rotation",
+ "budget": {"training_gpu_s_cap": 900, "profile_gpu_s_cap": 120, "note": "GPU option (not CPU); tests on CPU reported separately"}
+}
