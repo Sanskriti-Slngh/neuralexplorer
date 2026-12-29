@@ -1,0 +1,27 @@
+{
+ "cap_s": 3000.0,
+ "runs": [
+  {
+   "name": "task5b:p2",
+   "start": 1798537075.260829,
+   "wall_s": 2464.46,
+   "status": "ok",
+   "pid": 8798
+  },
+  {
+   "name": "task5b:analysis-eval",
+   "start": 1798539574.113875,
+   "wall_s": 13.63,
+   "status": "error: IndexError",
+   "pid": 9766
+  },
+  {
+   "name": "task5b:analysis-eval",
+   "start": 1798539598.8241978,
+   "wall_s": 16.5,
+   "status": "ok",
+   "pid": 9784
+  }
+ ],
+ "used_s": 2494.59
+}

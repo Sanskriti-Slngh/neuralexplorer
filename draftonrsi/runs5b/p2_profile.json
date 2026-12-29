@@ -1,0 +1,9 @@
+{
+ "profile_steps": 30,
+ "mean_step_s": 0.26523364031756363,
+ "examples_per_step": 18.133333333333333,
+ "profile_wall_s": 11.6,
+ "cpu_ratio_so_far": 0.14224237869740464,
+ "planned_steps": 9048,
+ "n_evals": 5
+}

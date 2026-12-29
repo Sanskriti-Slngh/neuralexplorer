@@ -12,7 +12,25 @@
    "cpu_s": 21.45,
    "status": "ok",
    "pid": 8703
+  },
+  {
+   "name": "task5b:p2",
+   "cpu_s": 606.73,
+   "status": "ok",
+   "pid": 8798
+  },
+  {
+   "name": "task5b:analyse",
+   "cpu_s": 3.67,
+   "status": "error: IndexError",
+   "pid": 9766
+  },
+  {
+   "name": "task5b:analyse",
+   "cpu_s": 6.72,
+   "status": "ok",
+   "pid": 9784
   }
  ],
- "used_s": 33.32
+ "used_s": 650.44
 }
