@@ -70,3 +70,53 @@ class GPUBudget:
         signal.setitimer(signal.ITIMER_REAL, 0)
         self._record("ok" if et is None else f"error: {et.__name__}")
         return False
+
+
+class CPUBudget:
+    """Aggregate CPU-time watchdog (Task 3). Records this process's user+system CPU (self and
+    children) in a shared ledger; RLIMIT_CPU is set to the remaining budget, so the kernel stops
+    the process (SIGXCPU) if the aggregate would be exceeded."""
+
+    def __init__(self, ledger, cap_s, name):
+        self.path, self.cap, self.name = Path(ledger), float(cap_s), name
+
+    def _cpu(self):
+        import resource
+        s = resource.getrusage(resource.RUSAGE_SELF); c = resource.getrusage(resource.RUSAGE_CHILDREN)
+        return s.ru_utime + s.ru_stime + c.ru_utime + c.ru_stime
+
+    def _load(self):
+        return json.loads(self.path.read_text()) if self.path.exists() else {"cap_s": self.cap, "runs": []}
+
+    def _record(self, status):
+        L = self._load()
+        L["runs"][self.idx].update({"cpu_s": round(self._cpu() - self.c0, 2), "status": status})
+        L["used_s"] = round(sum(r["cpu_s"] for r in L["runs"]), 2)
+        tmp = self.path.with_suffix(".tmp"); tmp.write_text(json.dumps(L, indent=1)); os.replace(tmp, self.path)
+
+    def heartbeat(self):
+        self._record("running")
+
+    def __enter__(self):
+        import resource
+        L = self._load()
+        used = sum(r["cpu_s"] for r in L["runs"])
+        rem = self.cap - used
+        if rem <= 1:
+            raise BudgetExhausted(f"CPU budget exhausted ({used:.0f}/{self.cap:.0f} s)")
+        self.c0 = self._cpu()
+        L["runs"].append({"name": self.name, "cpu_s": 0.0, "status": "running", "pid": os.getpid()})
+        self.idx = len(L["runs"]) - 1
+        tmp = self.path.with_suffix(".tmp"); tmp.write_text(json.dumps(L, indent=1)); os.replace(tmp, self.path)
+        soft = int(self.c0 + rem) + 1
+        _, hard = resource.getrlimit(resource.RLIMIT_CPU)
+        resource.setrlimit(resource.RLIMIT_CPU, (soft, hard))
+
+        def xcpu(*_):
+            self._record("killed_by_cpu_watchdog"); os._exit(4)
+        signal.signal(signal.SIGXCPU, xcpu)
+        return self
+
+    def __exit__(self, et, ev, tb):
+        self._record("ok" if et is None else f"error: {et.__name__}")
+        return False

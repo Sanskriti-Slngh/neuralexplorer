@@ -1,0 +1,8 @@
+{"device": "mps", "checkpoint": "runs2b/frozen/selected.pt",
+ "checkpoint_sha256": "0e75f47ed2a9c01992a8ab806d4ad51beaffce72deb981182d97e5011f7c211a",
+ "split_file": "configs/backbone_splits_v2.json",
+ "gpu_ledger": "runs3/gpu_ledger.json", "gpu_cap_s": 1800,
+ "cpu_ledger": "runs3/cpu_ledger.json", "cpu_cap_s": 900,
+ "max_tokens": 8192, "train_sample_per_family": 40, "fit_episodes": 6000,
+ "lambdas": [0.05, 0.1, 0.2, 0.4], "head_epochs": 300, "head_lr": 0.003, "head_seed": 0,
+ "max_exact_loss": 0.01, "n_boot": 5000, "random_draws": 20}
