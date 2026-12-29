@@ -15,7 +15,7 @@
   "K": 8,
   "fwd": 8,
   "bwd": 8,
-  "wall_s": 0.003162860870361328,
+  "wall_s": 0.003258943557739258,
   "saturation_rate": 0.0
  },
  "passed": false,
@@ -46,7 +46,7 @@
   "meta_steps": 3,
   "adapt_fwd": 24,
   "adapt_bwd": 24,
-  "wall_s": 0.01679515838623047,
+  "wall_s": 0.016634225845336914,
   "mode": "first",
   "K": 8
  }

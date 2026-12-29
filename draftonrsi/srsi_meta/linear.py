@@ -70,7 +70,9 @@ class LinearEnv:
     F_test (held-out unfamiliar family). Task streams are namespaced by split, so no task is shared."""
     SPLITS = {"train": ("structured", "F_train"), "val_in": ("structured", "F_train"), "val_out": ("structured", "F_val"),
               "val_unstr": ("unstructured", None), "test_in": ("structured", "F_train"), "test_out": ("structured", "F_test"),
-              "test_unstr": ("unstructured", None)}
+              "test_unstr": ("unstructured", None),
+              # Phase D only (amendment 2): a FRESH, separately seeded final set, never used before architecture selection
+              "testD_in": ("structured", "F_train"), "testD_out": ("structured", "F_test"), "testD_unstr": ("unstructured", None)}
 
     def __init__(self, cfg: EnvConfig, dtype=torch.float64, device="cpu"):
         self.cfg, self.dtype, self.dev = cfg, dtype, torch.device(device)

@@ -15,6 +15,14 @@ Implementation commit: the commit that adds this file. Changing anything below a
 
 The grid backbone is reliable only at loop 2, so flexible-depth inference remains an unresolved prerequisite for the second objective.
 
+## Amendments before training (reviewer approval of `15c0228`; pushed before any training)
+
+- **A1. Bounded learning-rate grid extension:** if validation selects a boundary rate of the original grid for a method and K, the grid is extended in that direction by half-decade steps (× or ÷ √10), at most **two** extra points, still selected on val_in only. The original-grid scores, the original selection, the extension points and the final selection are all saved (`B_tune.json`). A rate still at the edge after two extensions is flagged.
+- **A2. Phase D test set:** a conditional Phase D architecture is evaluated on a **fresh, separately seeded** final set (`testD_in`, `testD_out`, `testD_unstr`; their own task namespaces). The Phase B test set is not reused as independent evidence after architecture selection.
+- **A3. Family overlap:** reported as singular values of U_aᵀU_b and V_aᵀV_b, with principal angles for both the input and output subspaces (§1).
+- **A4. Analytical baselines prominent:** the projected-gradient closed-form step and the rank-r least-squares oracle are reported prominently, with paired differences to G1 (`analytical_*` entries in the criteria output). Beating conventional *iterative* optimisers (C2, C3) is kept distinct from matching or beating stronger *analytical* methods (reported, not a criterion).
+- **A5. Comparator selected by validation:** the primary conventional comparator for C2 and C3 is the method with the lowest **validation** (val_in, K = 8) score at its selected rate. The test residuals of all conventional methods are reported for reference only. (The first implementation selected it by test residual; corrected before any training.)
+
 ## 1. Environment (Phase A; `srsi_meta/linear.py`, `EnvConfig` defaults)
 
 **The frozen model:**
@@ -46,7 +54,15 @@ The grid backbone is reliable only at loop 2, so flexible-depth inference remain
 | test_out | structured, F_test (unseen family) | secondary: unfamiliar family |
 | test_unstr | unstructured | secondary: no shared structure |
 
-**Family overlap caveat:** random 3-dimensional families in 8 dimensions overlap substantially (‖U_aᵀ U_b‖₂ ≈ 0.97–1.08, against a maximum of √3). So "unfamiliar family" means **partially** novel structure, and test_out results must be read that way.
+**Family overlap caveat** (terminology corrected by amendment A3): the overlap between two families is described by the singular values of U_aᵀU_b (output subspaces) and V_aᵀV_b (input subspaces). These are the cosines of the principal angles between the subspaces (`runs6c/env_validity.json`).
+
+| families | output (U): singular values / principal angles | input (V): singular values / principal angles |
+|---|---|---|
+| F_train vs F_val | 0.840, 0.647, 0.191 / 32.8°, 49.6°, 79.0° | 0.872, 0.655, 0.066 / 29.3°, 49.1°, 86.2° |
+| F_train vs F_test | 0.854, 0.434, 0.152 / 31.3°, 64.3°, 81.3° | 0.971, 0.626, 0.437 / 13.9°, 51.2°, 64.1° |
+| F_val vs F_test | 0.788, 0.658, 0.052 / 38.0°, 48.8°, 87.0° | 0.866, 0.672, 0.433 / 30.0°, 47.8°, 64.4° |
+
+Random 3-dimensional subspaces of ℝ⁸ share substantial directions. F_test's input subspace is within 13.9° of F_train's along one direction. So "unfamiliar family" means **partially** novel structure, and test_out results must be read that way. (The earlier text quoted only the spectral norm ‖U_aᵀU_b‖₂ of the output side, which is the largest singular value.)
 
 **Environment validity:** measured on 200 tasks per split (`runs6c/env_validity.json`); all criteria pass.
 - The float64 least-squares oracle recovers ΔW* with relative error ≤ 3.3e-15 (criterion < 1e-5).
@@ -145,7 +161,7 @@ Everything else is unchanged:
 
 ## 4. Preregistered success criteria
 
-**Primary:** test_in, K = 8 (≤ 8 updates), 100 fresh tasks, one meta-training seed. The best conventional baseline is the lowest mean residual at K = 8 among SGD_dense, Adam_dense, LoRA_SGD and LoRA_Adam, each tuned on val_in at K = 8.
+**Primary:** test_in, K = 8 (≤ 8 updates), 100 fresh tasks, one meta-training seed. The best conventional baseline is the method among SGD_dense, Adam_dense, LoRA_SGD and LoRA_Adam with the lowest **validation** score (val_in, K = 8) at its selected rate (amendment A5). Its test residual is then used.
 
 | id | criterion |
 |---|---|
@@ -181,7 +197,7 @@ Everything else is unchanged:
 
 - **GPU:** none planned. The 300 GPU-s cap is not used; everything runs on CPU in float64 with 1 thread.
 - **CPU training cap:** **1,800 CPU-s** (`runs6c/cpu_ledger.json`, enforced by `CPUBudget`), for every B_* and C_* stage.
-- **Check ledger:** validation, smoke testing and profiling have a separate 300 CPU-s cap (`runs6c/cpu_ledger_checks.json`); 8.4 s used at freezing.
+- **Check ledger:** validation, smoke testing and profiling have a separate 300 CPU-s cap (`runs6c/cpu_ledger_checks.json`); 8.4 s used at freezing, and 11.2 s after re-checking the amendments.
 
 | stage (priority order) | estimate from the measured profile (CPU-s) |
 |---|---|

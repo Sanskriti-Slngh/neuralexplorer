@@ -27,7 +27,7 @@
   "meta_steps": 3,
   "adapt_fwd": 12,
   "adapt_bwd": 12,
-  "wall_s": 0.008873939514160156,
+  "wall_s": 0.00913095474243164,
   "mode": "first",
   "K": 2
  },
@@ -93,7 +93,7 @@
   "curve": [
    {
     "step": 1,
-    "t": 0.0,
+    "t": 0.01,
     "grad_norm": NaN,
     "group_grad_norms": {
      "log_alpha": NaN,
@@ -116,7 +116,7 @@
   "meta_steps": 3,
   "adapt_fwd": 12,
   "adapt_bwd": 12,
-  "wall_s": 0.014757871627807617,
+  "wall_s": 0.015047073364257812,
   "mode": "second",
   "K": 2
  },
@@ -206,7 +206,7 @@
   "meta_steps": 1,
   "adapt_fwd": 4,
   "adapt_bwd": 4,
-  "wall_s": 0.004892110824584961,
+  "wall_s": 0.0049610137939453125,
   "mode": "second",
   "K": 2
  },

@@ -28,7 +28,7 @@
   "meta_steps": 4,
   "adapt_fwd": 64,
   "adapt_bwd": 64,
-  "wall_s": 0.03652024269104004,
+  "wall_s": 0.036221981048583984,
   "mode": "first",
   "K": 8,
   "val_in_residual_K8": 0.24401644427993863

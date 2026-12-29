@@ -43,6 +43,7 @@ VARIANTS = ["G1", "metasgd", "conv_blind", "G0"]
 LR_GRID = {"SGD_dense": [1e-2, 3e-2, 0.1, 0.3, 1.0, 3.0], "Adam_dense": [1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.3],
            "LoRA_SGD": [1e-2, 3e-2, 0.1, 0.3, 1.0, 3.0], "LoRA_Adam": [1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.3]}
 SIZES = {"val": 32, "test": 100}
+MAX_EXTENSIONS = 2                                            # amendment 1: at most two extra points per method and K
 SMOKE = False
 
 
@@ -106,7 +107,16 @@ def stage_validate():
             U, V = torch.tensor(U), torch.tensor(V)
             res["per_split"][split]["family_span_residual_max"] = max(
                 float(((torch.eye(env.cfg.d, dtype=torch.float64) - U @ U.T) @ dw).norm() + (dw @ (torch.eye(env.cfg.d, dtype=torch.float64) - V @ V.T)).norm()) for dw in dws)
-    res["family_overlap"] = {f"{a}|{b}": float(np.linalg.norm(env.families[a][0].T @ env.families[b][0])) for a in env.families for b in env.families if a < b}
+    # amendment 3: singular values of U_a^T U_b (= cosines of the principal angles) for the OUTPUT (U) and INPUT (V) subspaces
+    res["family_overlap"] = {}
+    for a in env.families:
+        for b in env.families:
+            if a < b:
+                row = {}
+                for k, side in ((0, "output_U"), (1, "input_V")):
+                    sv = np.linalg.svd(env.families[a][k].T @ env.families[b][k], compute_uv=False)
+                    row[side] = {"singular_values": sv.tolist(), "principal_angles_deg": np.degrees(np.arccos(np.clip(sv, -1, 1))).tolist()}
+                res["family_overlap"][f"{a}|{b}"] = row
     res["penalty_bias_at_rho_max"] = L.penalty_bias(env.cfg.rho[1])
     ok = all(v["oracle_rel_error_max"] < 1e-5 and v["support_rank_min"] == env.cfg.d and v["edit_rank_max"] <= env.cfg.rank
              and v["edit_rel_norm"]["max"] < env.cfg.tau and v["frozen_relative_mse"]["min"] > 1e-3 for v in res["per_split"].values())
@@ -128,13 +138,26 @@ def stage_B_overfit(steps=200):
 
 def stage_B_tune():
     env, model, space = setup(); val = tasks(env, "val_in", SIZES["val"]); res = {"selection": "mean normalised eval residual on val_in", "by_method": {}}
+    score = lambda name, cls, lr, K: float(np.mean(per_task(L.evaluate_linear(env, model, space, (lambda: cls(lr)), val, [K], DEV, env.cfg.tau), K)))
     for name, cls in CONV.items():
         res["by_method"][name] = {}
         for K in KS[1:]:
-            scores = {lr: float(np.mean(per_task(L.evaluate_linear(env, model, space, (lambda lr=lr, cls=cls: cls(lr)), val, [K], DEV, env.cfg.tau), K)))
-                      for lr in LR_GRID[name]}
+            orig = {lr: score(name, cls, lr, K) for lr in LR_GRID[name]}
+            best0 = min(orig, key=lambda lr: (orig[lr], lr))
+            scores, added = dict(orig), []
+            for _ in range(MAX_EXTENSIONS):                       # amendment 1: bounded half-decade extension at a boundary
+                best = min(scores, key=lambda lr: (scores[lr], lr))
+                if best == min(scores):
+                    new = best / 10 ** 0.5
+                elif best == max(scores):
+                    new = best * 10 ** 0.5
+                else:
+                    break
+                scores[new] = score(name, cls, new, K); added.append(new)
             best = min(scores, key=lambda lr: (scores[lr], lr))
-            res["by_method"][name][str(K)] = {"scores": scores, "selected": best, "at_grid_edge": best in (LR_GRID[name][0], LR_GRID[name][-1])}
+            res["by_method"][name][str(K)] = {"original_grid_scores": orig, "original_selected": best0, "extension_points": added,
+                                              "scores": scores, "selected": best, "selected_val_score": scores[best],
+                                              "still_at_edge": best in (min(scores), max(scores))}
     (OUT / "B_tune.json").write_text(json.dumps(res, indent=1)); print(json.dumps({m: {K: v["selected"] for K, v in d.items()} for m, d in res["by_method"].items()}))
 
 
@@ -198,14 +221,22 @@ def stage_B_eval():
 def criteria(res, tune):
     R = res["splits"]["test_in"]["rows"]; K = K_PRIMARY
     g1 = per_task(R["G1"], K)
-    conv = {m: float(np.mean(per_task(R[m], K))) for m in CONV}
-    best = min(conv, key=conv.get); bv = per_task(R[best], K)
-    out = {"K": K, "G1_mean_residual": float(np.mean(g1)), "best_conventional": best, "best_conventional_residual": conv[best],
-           "C1_mse_reduction_ge_80pct": float(np.mean(g1)) <= 0.20}
-    if conv[best] < 1e-6:
+    # amendment 5: the primary comparator is chosen by VALIDATION score (val_in, K = 8), never by test performance
+    val_score = {m: tune[m][str(K)]["selected_val_score"] for m in CONV}
+    best = min(val_score, key=val_score.get); bv = per_task(R[best], K)
+    conv_test = {m: float(np.mean(per_task(R[m], K))) for m in CONV}
+    out = {"K": K, "G1_mean_residual": float(np.mean(g1)), "best_conventional": best, "best_conventional_selected_by": "val_in score at K = 8",
+           "best_conventional_val_score": val_score[best], "best_conventional_residual": conv_test[best],
+           "conventional_test_residuals_for_reference": conv_test, "C1_mse_reduction_ge_80pct": float(np.mean(g1)) <= 0.20}
+    # amendment 4: analytical / closed-form methods, reported separately from iterative optimisers
+    for name in ("projected_gradient_step", "oracle_ls_rank_r"):
+        a = [r["normalised_residual"] for r in R[name]]
+        out[f"analytical_{name}_mean_residual"] = float(np.mean(a))
+        out[f"analytical_{name}_minus_G1"] = paired_difference([a], [g1])
+    if conv_test[best] < 1e-6:
         out["ceiling"] = "best conventional baseline at numerical precision: C2 / C3 not applicable"
     else:
-        out["C2_residual_le_0.8x_best_conventional"] = float(np.mean(g1)) <= 0.8 * conv[best]
+        out["C2_residual_le_0.8x_best_conventional"] = float(np.mean(g1)) <= 0.8 * conv_test[best]
         d = paired_difference([bv], [g1]); out["C3_paired_ci_best_conv_minus_G1"] = d; out["C3_ci_excludes_zero"] = d["lo"] > 0
     if "metasgd" in R:
         d = paired_difference([per_task(R["metasgd"], K)], [g1]); out["C4_paired_ci_metasgd_minus_G1"] = d; out["C4_learned_correction_beyond_step_sizes"] = d["lo"] > 0
