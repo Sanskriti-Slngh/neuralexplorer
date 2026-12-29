@@ -1,0 +1,36 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "task3:sensitivity",
+   "cpu_s": 40.91,
+   "status": "ok",
+   "pid": 5314
+  },
+  {
+   "name": "task3:cache",
+   "cpu_s": 14.49,
+   "status": "ok",
+   "pid": 5383
+  },
+  {
+   "name": "task3:probe",
+   "cpu_s": 5.78,
+   "status": "ok",
+   "pid": 5422
+  },
+  {
+   "name": "task3:halting",
+   "cpu_s": 2.67,
+   "status": "ok",
+   "pid": 5440
+  },
+  {
+   "name": "task3:latency",
+   "cpu_s": 15.21,
+   "status": "ok",
+   "pid": 5462
+  }
+ ],
+ "used_s": 79.06
+}

@@ -149,6 +149,37 @@ def summarise_sensitivity(per):
     return out
 
 
+# ---------------------------------------------------------------- Part A control probe
+def stage_probe():
+    """Diagnostic control for cf_relabel: keep the ORIGINAL demos and recolour only the query with
+    the same pi. If predictions still equal pi(target), colour handling comes from the query, not
+    from the demonstrations. (No verified expected answer exists here; we report what it follows.)"""
+    dev = torch.device(CFG["device"])
+    with GPUBudget(ROOT / CFG["gpu_ledger"], CFG["gpu_cap_s"], "task3:probe") as gb, \
+            CPUBudget(ROOT / CFG["cpu_ledger"], CFG["cpu_cap_s"], "task3:probe") as cb:
+        model = load_model(dev)
+        d = ARCData(V2_ROOT); fam = family_map()
+        tg = d.training_targets("base", "train")
+        S = subsets(d, fam)
+        out = {}
+        for name in ("instval", "trainsample"):
+            eps = d.episodes("base", uids=S[name])
+            orig = {e.uid: e.demos for e in eps}
+            conds, _ = build_conditions(eps, tg, fam)
+            items = [(u, k, orig[u], q_pi, new_t, t) for u, k, _, q_pi, new_t, t in conds["cf_relabel"]]
+            preds = predict_items(model, items, dev)
+            rows = {t: {"follows_pi_target": [], "equals_original_target": []} for t in LOOPS}
+            for it, p in zip(items, preds):
+                for t in LOOPS:
+                    g = p[t][0]
+                    rows[t]["follows_pi_target"].append(g.shape == it[4].shape and np.array_equal(g, it[4]))
+                    rows[t]["equals_original_target"].append(g.shape == it[5].shape and np.array_equal(g, it[5]))
+            out[name] = {"n": len(items), **{str(t): {k: float(np.mean(v)) for k, v in rows[t].items()} for t in LOOPS}}
+            gb.heartbeat(); cb.heartbeat()
+        (OUT / "probe_query_only_relabel.json").write_text(json.dumps(out, indent=1))
+        print({n: {t: out[n][str(t)] for t in (1, 8, 16)} for n in out})
+
+
 # ---------------------------------------------------------------- cache for B and C
 def stage_cache():
     dev = torch.device(CFG["device"])
@@ -191,6 +222,8 @@ if __name__ == "__main__":
         stage_sensitivity()
     elif stage == "cache":
         stage_cache()
+    elif stage == "probe":
+        stage_probe()
     elif stage in ("halting", "latency"):
         from scripts.task3_halt import stage_halting, stage_latency
         (stage_halting if stage == "halting" else stage_latency)()

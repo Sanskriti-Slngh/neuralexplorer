@@ -1,0 +1,47 @@
+{
+ "fixed_ms_per_query": {
+  "1": 0.4662679301367866,
+  "2": 0.9366055329640707,
+  "4": 1.6248868571387396,
+  "8": 3.18895247247484,
+  "16": 6.350411088378341
+ },
+ "policies": {
+  "learned": {
+   "ms_per_query": 2.652077983926844,
+   "mean_loops": 1.8722222222222222,
+   "exact_query": 0.25925925925925924,
+   "prediction_mismatch_vs_cache": 0,
+   "stop_loops_match_simulation": true
+  },
+  "confidence": {
+   "ms_per_query": 7.290918517995764,
+   "mean_loops": 11.605555555555556,
+   "exact_query": 0.26481481481481484,
+   "prediction_mismatch_vs_cache": 0,
+   "stop_loops_match_simulation": true
+  },
+  "stability": {
+   "ms_per_query": 5.4482102394104,
+   "mean_loops": 5.698148148148148,
+   "exact_query": 0.27037037037037037,
+   "prediction_mismatch_vs_cache": 0,
+   "stop_loops_match_simulation": true
+  },
+  "oracle": {
+   "ms_per_query": 2.1887953634615296,
+   "mean_loops": 1.7962962962962963,
+   "exact_query": 0.3611111111111111,
+   "prediction_mismatch_vs_cache": 0,
+   "stop_loops_match_simulation": true
+  },
+  "random_matched(1 draw)": {
+   "ms_per_query": 2.287881683420252,
+   "mean_loops": 1.8888888888888888,
+   "exact_query": 0.13148148148148148,
+   "prediction_mismatch_vs_cache": 0,
+   "stop_loops_match_simulation": null
+  }
+ },
+ "wall_s": 74.2
+}

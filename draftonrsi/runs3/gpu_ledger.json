@@ -1,0 +1,41 @@
+{
+ "cap_s": 1800.0,
+ "runs": [
+  {
+   "name": "task3:sensitivity",
+   "start": 1798530481.4233558,
+   "wall_s": 247.25,
+   "status": "ok",
+   "pid": 5314
+  },
+  {
+   "name": "task3:cache",
+   "start": 1798530764.215868,
+   "wall_s": 69.42,
+   "status": "ok",
+   "pid": 5383
+  },
+  {
+   "name": "task3:probe",
+   "start": 1798530878.1069372,
+   "wall_s": 34.83,
+   "status": "ok",
+   "pid": 5422
+  },
+  {
+   "name": "task3:halting-fit",
+   "start": 1798530921.0225909,
+   "wall_s": 21.45,
+   "status": "ok",
+   "pid": 5440
+  },
+  {
+   "name": "task3:latency",
+   "start": 1798530966.25228,
+   "wall_s": 74.22,
+   "status": "ok",
+   "pid": 5462
+  }
+ ],
+ "used_s": 447.17
+}
