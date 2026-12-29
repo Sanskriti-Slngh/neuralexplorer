@@ -286,13 +286,86 @@ def loop_gradients(model, batch, depth):
     return [float(t.grad.norm(dim=-1)[v].mean()) for t in hs]
 
 
+# ---------------------------------------------------------------- flood-fill baselines and splits (review of d819e3e)
+def has_unreachable(g):
+    """True if some empty cell is NOT 4-connected to the seed (fill-everything is then wrong)."""
+    y, _ = flood(g)
+    return bool(((g == 0) & (y == 0)).any())
+
+
+def baseline_preds(g):
+    """Model-free predictions: copy, fill every empty cell, fill empty cells within Manhattan distance k
+    of the seed (walls ignored), and k-step geodesic spreading (the flood truncated at distance k)."""
+    H, W = g.shape
+    (r, c), = np.argwhere(g == SEED_C)
+    rr, cc = np.mgrid[:H, :W]; man = np.abs(rr - r) + np.abs(cc - c)
+    out = {"copy": g.copy(), "fill_all_empty": np.where(g == 0, FILL, g).astype(np.int8)}
+    dist = -np.ones((H, W), int); dist[r, c] = 0; q = [(r, c)]
+    for a, b in q:
+        for da, db in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            x, y = a + da, b + db
+            if 0 <= x < H and 0 <= y < W and g[x, y] == 0 and dist[x, y] < 0:
+                dist[x, y] = dist[a, b] + 1; q.append((x, y))
+    for k in range(1, 11):
+        out[f"manhattan_le{k}"] = np.where((g == 0) & (man <= k), FILL, g).astype(np.int8)
+        out[f"geodesic_le{k}"] = np.where((g == 0) & (dist >= 1) & (dist <= k), FILL, g).astype(np.int8)
+    return out
+
+
+def subsets(ev, diff):
+    unr = [has_unreachable(s[3]) for s in ev]
+    hard = [d >= 5 for d in diff]
+    return {"all": [True] * len(ev), "hard_d>=5": hard, "easy_d<=4": [not h for h in hard],
+            "has_unreachable": unr, "all_reachable": [not u for u in unr],
+            "hard_and_unreachable": [h and u for h, u in zip(hard, unr)]}
+
+
+def flood_baselines(ev, diff):
+    S = subsets(ev, diff)
+    preds = [baseline_preds(s[3]) for s in ev]
+    out = {"n": {k: int(sum(v)) for k, v in S.items()}, "exact": {}}
+    for name in preds[0]:
+        ex = [bool(np.array_equal(p[name], s[4])) for p, s in zip(preds, ev)]
+        out["exact"][name] = {k: float(np.mean([e for e, m in zip(ex, v) if m])) for k, v in S.items()}
+        out["exact"][name]["by_bin"] = {f"{lo}-{hi}": float(np.mean([e for e, d in zip(ex, diff) if lo <= d <= hi])) for lo, hi in BINS}
+    for fam in ("manhattan", "geodesic"):
+        best = max(range(1, 11), key=lambda k: out["exact"][f"{fam}_le{k}"]["all"])
+        out[f"best_{fam}_k"] = best
+    return out
+
+
+def depth_gains(pred, ev, diff):
+    """Within one model: exact per loop on each subset, supervised (8) vs unsupervised loops, and
+    wrong->correct / correct->wrong transitions between measured loops on each subset."""
+    S = subsets(ev, diff); ts = sorted(pred)
+    ex = {t: np.array([bool(m["exact"]) for _, m in pred[t]]) for t in ts}
+    out = {"supervised_loop": FLOOD_DEPTH, "unsupervised_loops": [t for t in ts if t != FLOOD_DEPTH], "subsets": {}}
+    for k, v in S.items():
+        msk = np.array(v)
+        row = {"n": int(msk.sum()), "exact_by_loop": {str(t): float(ex[t][msk].mean()) for t in ts}}
+        row["transitions"] = {f"{a}->{b}": {"wrong_to_correct": float((~ex[a] & ex[b])[msk].mean()),
+                                             "correct_to_wrong": float((ex[a] & ~ex[b])[msk].mean())} for a, b in zip(ts, ts[1:])}
+        row["gain_1_to_8"] = row["exact_by_loop"]["8"] - row["exact_by_loop"]["1"]
+        row["gain_2_to_8"] = row["exact_by_loop"]["8"] - row["exact_by_loop"]["2"]
+        row["change_8_to_16"] = row["exact_by_loop"]["16"] - row["exact_by_loop"]["8"]
+        out["subsets"][k] = row
+    out["exact_by_bin_by_loop"] = {str(t): {f"{lo}-{hi}": float(np.mean([ex[t][i] for i, d in enumerate(diff) if lo <= d <= hi])) for lo, hi in BINS} for t in ts}
+    return out
+
+
 def stage_analyse():
     dev = device()
     fl = json.loads((OUT / "flood.json").read_text())
     ev, diff, _ = flood_eval_set()
-    res = {"flood": {}, "iso_fliph_var": {}}
+    res = {"flood": {}, "iso_fliph_var": {}, "flood_baselines": flood_baselines(ev, diff)}
+    print("baselines", json.dumps({k: v["all"] for k, v in res["flood_baselines"]["exact"].items() if not k[-1].isdigit() or k.endswith(("le4", "le6", "le8"))}), flush=True)
     for variant in RECURRENCES:
         m = load_ckpt(OUT / "ckpt" / f"flood_{variant}_step{fl['steps']}.pt", dev)
+        dg = depth_gains(predict(m, ev, DEPTHS, dev), ev, diff)
+        mid = {}
+        for st in (int(fl["steps"] * f) for f in (0.25, 0.5, 0.75)):           # within-model depth use during training
+            mm = load_ckpt(OUT / "ckpt" / f"flood_{variant}_step{st}.pt", dev)
+            mid[str(st)] = depth_gains(predict(mm, ev, DEPTHS, dev), ev, diff)["subsets"]["hard_d>=5"]["exact_by_loop"]
         batch = collate([(*s[:4], None) for s in ev], CANVAS, dev)          # all 320 held-out grids, one batch
         r, _ = loop_trace(m, batch, 16)
         trace = {str(t): {"all": r[t - 1]["all"], "readout_change": r[t - 1].get("readout_change")} for t in DEPTHS}
@@ -306,7 +379,8 @@ def stage_analyse():
                 for _ in range(7):
                     sync(dev); t0 = time.time(); m(batch, t, read_at=[t]); sync(dev); ts.append(time.time() - t0)
                 lat[str(t)] = {"batch_s_median": float(np.median(ts[2:])), "per_example_ms": float(np.median(ts[2:]) / len(ev) * 1e3)}
-        res["flood"][variant] = {"trace": trace, "loop_grad_norms": lg, "latency": lat, "n_eval": len(ev)}
+        res["flood"][variant] = {"depth_gains": dg, "hard_exact_by_loop_at_checkpoints": mid,
+                                 "trace": trace, "loop_grad_norms": lg, "latency": lat, "n_eval": len(ev)}
         print(variant, json.dumps({t: {k: round(v, 3) for k, v in trace[t]["all"].items() if k in ("h_norm", "dh_rel", "cos_h_hprev", "input_over_state", "gate_mean", "gate_saturated") and v is not None} for t in trace}), flush=True)
     # loop audit of the stage-1 models on the hardest isolated task, for the same quantities
     ev2, _ = iso_eval_set("fliph_var")

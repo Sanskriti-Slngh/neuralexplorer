@@ -1,0 +1,13 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task5dr:analyse",
+   "start": 1798570947.4360828,
+   "wall_s": 29.21,
+   "status": "ok",
+   "pid": 19910
+  }
+ ],
+ "used_s": 29.21
+}

@@ -1,0 +1,8 @@
+{
+ "original|depth2": 0.0095,
+ "original|depth8": 0.0319,
+ "norm|depth2": 0.0098,
+ "norm|depth8": 0.0331,
+ "gated|depth2": 0.0105,
+ "gated|depth8": 0.0362
+}

@@ -1,0 +1,20 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "task5dr:competence",
+   "start": 1798570232.484361,
+   "wall_s": 111.36,
+   "status": "ok",
+   "pid": 19661
+  },
+  {
+   "name": "task5dr:flood",
+   "start": 1798570365.405132,
+   "wall_s": 576.14,
+   "status": "ok",
+   "pid": 19721
+  }
+ ],
+ "used_s": 687.5
+}
