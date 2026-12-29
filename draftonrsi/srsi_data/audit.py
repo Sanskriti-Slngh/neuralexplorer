@@ -1,8 +1,9 @@
 """Leakage, shortcut and quality audit for srsi-arctgi-v1. No models are trained.
 
-    .venv/bin/python -m srsi_data.audit [--rebuild]
+    .venv/bin/python -m srsi_data.audit --version v2 [--rebuild]
 
-Writes reports/audit.json (+ figures under reports/figures/). The only code path that
+Writes reports/audit.json for v1, reports/v2/audit.json for v2 (+ figures).
+The sealed split is unsealed only here, for fixed heuristics and rendering. The only code path that
 unseals the transfer split is `shortcut_baselines`, which scores fixed, non-learned
 heuristics; nothing here selects or tunes anything.
 """
@@ -21,7 +22,8 @@ from pathlib import Path
 
 import numpy as np
 
-from srsi_data import selection as S
+from srsi_data import config
+from srsi_data import selection as S  # rebound to the requested version in main()
 from srsi_data import tgi
 from srsi_data.loader import ARCData, UNSEAL_PHRASE
 from srsi_data.prepare import grid_hash, pair_hash
@@ -44,7 +46,7 @@ import sys, json, numpy as np
 sys.path.insert(0, %r)
 from srsi_data import tgi
 from srsi_data.loader import ARCData, UNSEAL_PHRASE
-d = ARCData(verify=False)
+d = ARCData(%r, verify=False)
 bad = 0; n = 0
 for split in d.splits:
     meta = d.research_metadata(split)
@@ -61,7 +63,7 @@ for split in d.splits:
             ok &= all(np.array_equal(t, y) for (_, t), y in zip(te, tg[u]))
             bad += not ok
 print(json.dumps({'checked': n, 'mismatch': bad}))
-""" % str(ROOT)
+""" % (str(ROOT), str(d.root))
     env = {**os.environ, "PYTHONHASHSEED": "987654"}
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env, cwd=ROOT)
     out["regenerate_from_seed"] = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else {"error": r.stderr[-500:]}
@@ -69,7 +71,8 @@ print(json.dumps({'checked': n, 'mismatch': bad}))
     if rebuild:
         scratch = Path(os.environ.get("SRSI_SCRATCH", "/tmp")) / "srsi_rebuild"
         env2 = {**os.environ, "PYTHONHASHSEED": "13"}
-        r = subprocess.run([sys.executable, "-m", "srsi_data.prepare", "--out", str(scratch)],
+        scratch = scratch.with_name(scratch.name + "_" + d.C.DATASET_VERSION)
+        r = subprocess.run([sys.executable, "-m", "srsi_data.prepare", "--version", d.C.DATASET_VERSION, "--out", str(scratch)],
                            capture_output=True, text=True, env=env2, cwd=ROOT)
         if r.returncode != 0:
             out["full_rebuild"] = {"error": r.stderr[-500:]}
@@ -289,7 +292,7 @@ def shortcut_baselines(d: ARCData, allt):
     top_template = template.most_common(1)[0]
     for split in d.splits:
         meta = d.research_metadata(split)
-        eval_parts = {"heldout_instances", "eval", "adapt"}
+        eval_parts = {"heldout_instances", "eval", "adapt", "update_val"}
         acc = defaultdict(lambda: defaultdict(list))
         for e in d.episodes(split):
             part = meta[e.uid]["partition"]
@@ -335,15 +338,15 @@ def separation(d: ARCData):
     # guards
     checks = {}
     try:
-        d.training_targets("lifetime", "eval"); checks["eval_targets_blocked"] = False
+        d.training_targets(S.LIFETIME_SPLITS[1], "eval"); checks["eval_targets_blocked"] = False
     except PermissionError:
         checks["eval_targets_blocked"] = True
     try:
-        d.training_targets("foundational", "heldout_instances"); checks["heldout_targets_blocked"] = False
+        d.training_targets(S.PRETRAIN_SPLITS[0], "heldout_instances"); checks["heldout_targets_blocked"] = False
     except PermissionError:
         checks["heldout_targets_blocked"] = True
     try:
-        d.oracle("transfer"); checks["transfer_sealed"] = False
+        d.oracle(sorted(S.SEALED_SPLITS)[0]); checks["transfer_sealed"] = False
     except PermissionError:
         checks["transfer_sealed"] = True
     out["guards"] = checks
@@ -356,19 +359,50 @@ def separation(d: ARCData):
     # streams: matched exposure, adapt/eval disjoint, eval never used as prefix
     sm = d.streams()["lifetimes"]
     sc = {"matched_exposure": True, "adapt_eval_disjoint": True, "lifetimes_disjoint": True, "prefix_from_trainable_families_only": True}
-    allowed_prefix = set(d.uids("foundational", "lifetime_prefix")) | set(d.uids("advanced", "lifetime_prefix"))
+    allowed_prefix = set().union(*[set(d.uids(s, "lifetime_prefix")) for s in S.PRETRAIN_SPLITS])
     for split, lives in sm.items():
         used = set()
         for L in lives:
             b, i, ev = L["adapt"]["blocked"], L["adapt"]["interleaved"], L["eval"]
+            uv = L.get("update_val", [])
             sc["matched_exposure"] &= sorted(b) == sorted(i)
-            sc["adapt_eval_disjoint"] &= not (set(b) & set(ev))
-            cur = set(b) | set(ev)
+            sc["adapt_eval_disjoint"] &= not (set(b) & set(ev)) and not (set(b) & set(uv)) and not (set(uv) & set(ev))
+            cur = set(b) | set(ev) | set(uv)
             sc["lifetimes_disjoint"] &= not (cur & used)
             used |= cur
             sc["prefix_from_trainable_families_only"] &= set(L["prefix"]) <= allowed_prefix
     out["streams"] = sc
+    # oracle feedback modes (v2: eval returns a receipt only; scores only after close())
+    lt = S.LIFETIME_SPLITS[1]
+    o = d.oracle(lt)
+    modes = {}
+    for part in ("adapt", "update_val", "eval"):
+        us = d.uids(lt, part)
+        if not us:
+            continue
+        e = d.episodes(lt, uids=[us[0]])[0]
+        r = o.submit(us[0], list(e.queries))
+        modes[part] = sorted(r)
+    try:
+        o.accuracy(); modes["scores_before_close_blocked"] = False
+    except PermissionError:
+        modes["scores_before_close_blocked"] = True
+    out["oracle_feedback"] = modes
     return out
+
+
+def v2_subsets(d: ARCData):
+    p = d.root / "eval_subsets.json"
+    if not p.exists():
+        return None
+    z = json.loads(p.read_text())
+    return {"counts_by_bin_category": z["counts_by_bin_category"],
+            "matched_cross_category": {b: {"n_per_category": v["n_per_category"], "categories": sorted(v["uids"])}
+                                       for b, v in z["matched_cross_category"].items()},
+            "matched_within_split": {s: {b: {"n_per_family": v["n_per_family"], "n_families": len(v["uids"])}
+                                         for b, v in bins.items()} for s, bins in z["matched_within_split_across_families"].items()},
+            "transfer_classes": {g: {k: c[k] for k in ("split", "class", "primary_primitive", "shares_primary_with", "shares_secondary_tags")}
+                                 for g, c in z["transfer_classes"].items()}}
 
 
 # ------------------------------------------------------------------ figures
@@ -390,7 +424,9 @@ def figures(d: ARCData, stats):
                 viz.render_episode(e.demos, e.queries, tg[u], figdir / f"{split}__{g.split('/')[-1]}__{tag}.png",
                                    f"{split} | {meta[u]['category']} | {g.split('/')[-1]} | {tag} (p10/p90 visible cells) | {meta[u]['primitive_tag']}")
     # size + difficulty distributions per category
-    cats = {"ARC-Mini": ["foundational"], "ARC-AGI-1": ["advanced", "validation", "lifetime"], "ARC-AGI-2": ["transfer"]}
+    cats = defaultdict(list)
+    for s_, (c_, _, _) in S.SPLITS.items():
+        cats[c_].append(s_)
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.0))
     colours = {"ARC-Mini": "#4C72B0", "ARC-AGI-1": "#DD8452", "ARC-AGI-2": "#55A868"}
     for cat, splits in cats.items():
@@ -412,18 +448,27 @@ def figures(d: ARCData, stats):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rebuild", action="store_true")
+    ap.add_argument("--version", default="v2")
+    ap.add_argument("--n-eps", type=int, default=30)
+    ap.add_argument("--n-alt", type=int, default=40)
     args = ap.parse_args()
     t0, c0 = time.time(), time.process_time()
-    REP.mkdir(exist_ok=True)
-    d = ARCData()
+    global S, REP
+    S = config.load(args.version)
+    if S.DATASET_VERSION != "srsi-arctgi-v1":
+        REP = ROOT / "reports" / "v2"
+    REP.mkdir(parents=True, exist_ok=True)
+    from srsi_data.loader import V1_ROOT, V2_ROOT
+    d = ARCData(V1_ROOT if S.DATASET_VERSION == "srsi-arctgi-v1" else V2_ROOT)
     allt = {s: d.oracle(s, unseal=UNSEAL_PHRASE)._t for s in d.splits}  # audit only
     report = {"reproducibility": reproducibility(d, args.rebuild)}
     report["duplicates"] = duplicates(d, allt)
     report["semantic_overlap"] = semantic_overlap()
     report["quality"], report["stats"] = quality_and_stats(d, allt)
-    report["inferability"] = inferability(d)
+    report["inferability"] = inferability(d, args.n_eps, args.n_alt)
     report["shortcuts"] = shortcut_baselines(d, allt)
     report["separation"] = separation(d)
+    report["matched_size_and_transfer_classes"] = v2_subsets(d)
     figures(d, report["stats"])
     report["compute"] = {"wall_s": round(time.time() - t0, 1), "main_process_cpu_s": round(time.process_time() - c0, 1)}
     (REP / "audit.json").write_text(json.dumps(report, indent=1, default=str))

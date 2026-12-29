@@ -1,3 +1,5 @@
+> **Superseded for the revised protocol by [REPORT_v2.md](REPORT_v2.md) (dataset srsi-arctgi-v2, Task 1B).** This v1 report and its data (`data/arctgi_v1`) are preserved unchanged for reproducibility.
+
 # Task 1 report: ARC-TGI dataset for speculative RSI (srsi-arctgi-v1)
 
 Date: 2026-12-28. No models were built or trained. CPU only. Total compute was about 10 CPU-minutes and about 25 minutes elapsed, against a cap of 1 CPU-hour and 60 minutes. The scans, five full generations, three audits (each with a full rebuild) and the tests are all included in that total.

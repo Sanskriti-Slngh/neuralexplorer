@@ -7,7 +7,7 @@ import pytest
 
 from srsi_data import selection as S
 from srsi_data import tgi
-from srsi_data.loader import ARCData, Episode, PAD, UNSEAL_PHRASE
+from srsi_data.loader import ARCData, Episode, PAD, UNSEAL_PHRASE, V1_ROOT
 from srsi_data.prepare import build_generator, pair_hash
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.fixture(scope="module")
 def d():
-    return ARCData()
+    return ARCData(V1_ROOT)
 
 
 @pytest.fixture(scope="module")

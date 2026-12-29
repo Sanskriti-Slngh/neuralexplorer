@@ -1,14 +1,16 @@
 """Loader for srsi-arctgi-v1 with enforced separation of model-visible and privileged data.
 
     from srsi_data.loader import ARCData
-    d = ARCData()                                   # data/arctgi_v1
-    eps = d.episodes("foundational", "train")       # model-visible Episode objects
+    d = ARCData()                                   # data/arctgi_v2 (ARCData(V1_ROOT) for v1)
+    eps = d.episodes("base", "train")               # model-visible Episode objects
     batch = d.padded(eps, canvas=10)                # arrays + padding masks
-    y = d.training_targets("foundational", "train") # only for TRAINABLE partitions
-    oracle = d.oracle("lifetime")                   # predict-then-reveal for everything else
-    res = oracle.submit(uid, [pred_grid, ...])      # -> exact-match, and the target
-                                                    #    only for adaptation episodes
-    sealed = d.oracle("transfer", unseal="final-transfer-evaluation")
+    y = d.training_targets("base", "train")         # only for TRAINABLE partitions
+    oracle = d.oracle("rsi")                        # predict-then-reveal for everything else
+    res = oracle.submit(uid, [pred_grid, ...])      # feedback depends on the partition:
+        # v2: adapt/lifetime_prefix -> correctness + targets; update_val -> correctness only;
+        #     eval/heldout_instances -> receipt only (scores via oracle.close(); oracle.report())
+        # v1: adapt/lifetime_prefix -> correctness + targets; everything else -> correctness
+    sealed = d.oracle("final_transfer", unseal="final-transfer-evaluation")
 
 Model-visible: demonstration input/output grids, query input grids, grid shapes and masks.
 Never in Episode: query targets or their shapes, generator id, family, seed, taskvars,
@@ -23,9 +25,11 @@ from pathlib import Path
 
 import numpy as np
 
-from srsi_data import selection as S
+from srsi_data import config
 
-DEFAULT_ROOT = Path(__file__).resolve().parent.parent / "data" / "arctgi_v1"
+V1_ROOT = Path(__file__).resolve().parent.parent / "data" / "arctgi_v1"
+V2_ROOT = Path(__file__).resolve().parent.parent / "data" / "arctgi_v2"
+DEFAULT_ROOT = V2_ROOT
 UNSEAL_PHRASE = "final-transfer-evaluation"
 PAD = -1
 
@@ -56,6 +60,7 @@ class ARCData:
     def __init__(self, root: str | Path = DEFAULT_ROOT, verify: bool = True):
         self.root = Path(root)
         self.manifest = json.loads((self.root / "manifest.json").read_text())
+        self.C = config.load(self.manifest["dataset"])
         if verify:
             self.verify_hashes()
         self._pub = {}
@@ -125,7 +130,7 @@ class ARCData:
 
     # ------------------------------------------------------------- targets
     def _targets(self, split):
-        sealed = split in S.SEALED_SPLITS
+        sealed = split in self.C.SEALED_SPLITS
         p = self.root / ("sealed" if sealed else "targets") / (f"{split}_targets.npz" if sealed else f"{split}.npz")
         z = np.load(p, allow_pickle=False)
         rg = _Ragged(z)
@@ -136,17 +141,17 @@ class ARCData:
 
     def training_targets(self, split, partition):
         """Query targets for supervised training. Allowed only for TRAINABLE partitions."""
-        if (split, partition) not in S.TRAINABLE:
+        if (split, partition) not in self.C.TRAINABLE:
             raise PermissionError(f"targets of ({split}, {partition}) are evaluation-only; use oracle()")
         t = self._targets(split)
         return {u: t[u] for u in self.uids(split, partition)}
 
     def oracle(self, split, unseal: str | None = None):
-        if split in S.SEALED_SPLITS and unseal != UNSEAL_PHRASE:
+        if split in self.C.SEALED_SPLITS and unseal != UNSEAL_PHRASE:
             raise PermissionError(f"'{split}' is sealed; pass unseal='{UNSEAL_PHRASE}' only for the final run")
         z = self._public(split)
         part = {str(u): str(p) for u, p in zip(z["uid"], z["partition"])}
-        return Oracle(split, self._targets(split), part)
+        return Oracle(split, self._targets(split), part, self.C.FEEDBACK, self.C.DEFAULT_FEEDBACK)
 
     # ------------------------------------------------------------- privileged
     def research_metadata(self, split):
@@ -159,17 +164,36 @@ class ARCData:
 
 
 class Oracle:
-    """Predict-then-reveal scorer. Each query of an episode may be submitted once.
-    Adaptation-partition episodes return the targets after scoring (online feedback);
-    every other partition returns scores only."""
-    FEEDBACK_PARTITIONS = {"adapt", "lifetime_prefix"}
+    """Predict-then-reveal scorer. Each episode may be submitted once.
 
-    def __init__(self, split, targets, partitions):
+    Feedback per partition comes from the dataset config: 'targets' (correctness + targets),
+    'score' (correctness only) or 'none' (receipt only; per-partition accuracy is released by
+    report() once close() has been called, i.e. after the learning mechanism is done)."""
+
+    def __init__(self, split, targets, partitions, feedback=None, default="score"):
         self.split, self._t, self._part = split, targets, partitions
-        self.log = []
+        self.feedback = dict(feedback or {"adapt": "targets", "lifetime_prefix": "targets"})
+        self.default = default
+        self.log, self._seen, self.closed = [], set(), False
+
+    def mode(self, uid):
+        return self.feedback.get(self._part[uid], self.default)
+
+    def close(self):
+        self.closed = True
+
+    def report(self):
+        if not self.closed:
+            raise PermissionError("close() the oracle before reading evaluation scores")
+        by = {}
+        for r in self.log:
+            by.setdefault(r["partition"], []).extend(r["correct"])
+        return {k: {"n": len(v), "accuracy": float(np.mean(v))} for k, v in by.items()}
 
     def submit(self, uid, predictions):
-        if any(r["uid"] == uid for r in self.log):
+        if self.closed:
+            raise PermissionError("oracle closed")
+        if uid in self._seen:
             raise PermissionError(f"{uid} already scored; resubmission is not allowed")
         tg = self._t[uid]
         if len(predictions) != len(tg):
@@ -177,12 +201,17 @@ class Oracle:
         correct = [bool(np.asarray(p).shape == t.shape and np.array_equal(np.asarray(p), t))
                    for p, t in zip(predictions, tg)]
         rec = {"uid": uid, "correct": correct, "partition": self._part[uid]}
-        self.log.append(rec)
+        self.log.append(rec); self._seen.add(uid)
+        m = self.mode(uid)
+        if m == "none":
+            return {"recorded": True}
         out = {"correct": correct}
-        if self._part[uid] in self.FEEDBACK_PARTITIONS:
+        if m == "targets":
             out["targets"] = tuple(t.copy() for t in tg)
         return out
 
     def accuracy(self):
+        if any(self.mode(r["uid"]) == "none" for r in self.log) and not self.closed:
+            raise PermissionError("close() the oracle before reading evaluation scores")
         c = [x for r in self.log for x in r["correct"]]
         return float(np.mean(c)) if c else float("nan")

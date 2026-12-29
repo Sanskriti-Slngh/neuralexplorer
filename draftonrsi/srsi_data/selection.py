@@ -69,3 +69,13 @@ GEN_ORDER = ["transfer", "lifetime", "validation", "advanced", "foundational"]
 
 def all_selected():
     return [(role, cat, n, g, tag) for role, (cat, n, gens) in SPLITS.items() for g, tag in gens]
+
+
+# ---- v1 defaults for the version-generic code paths (added in Task 1B; no data change)
+SEED_NAMESPACE = MASTER_SEED
+UID_NAMESPACE = MASTER_SEED
+GEN_CPU_CAP_S = None
+PRETRAIN_SPLITS = ("foundational", "advanced")
+LIFETIME_SPLITS = ("validation", "lifetime", "transfer")
+FEEDBACK = {"lifetime_prefix": "targets", "adapt": "targets"}
+DEFAULT_FEEDBACK = "score"

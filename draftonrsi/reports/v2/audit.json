@@ -1,0 +1,3146 @@
+{
+ "reproducibility": {
+  "regenerate_from_seed": {
+   "checked": 870,
+   "mismatch": 0
+  },
+  "full_rebuild": {
+   "files_compared": 21,
+   "differing": []
+  }
+ },
+ "duplicates": {
+  "within_split_duplicate_episodes": {},
+  "cross_split_duplicate_episodes": 0,
+  "cross_split_shared_query_pairs": 0,
+  "cross_split_shared_any_pair": 0,
+  "cross_split_shared_query_inputs": 25
+ },
+ "semantic_overlap": {
+  "top_pairs": [
+   {
+    "a": "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ_1",
+    "a_role": "base",
+    "b": "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF",
+    "b_role": "base",
+    "tfidf_cosine": 0.62
+   },
+   {
+    "a": "ARC-AGI-1/Train/taskd2abd087",
+    "a_role": "inter_transfer",
+    "b": "ARC-AGI-2/Train/task17829a00",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.617
+   },
+   {
+    "a": "ARC-Mini/taskNAcaAjFvaFB5bNtmqdCgR4",
+    "a_role": "base",
+    "b": "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF",
+    "b_role": "base",
+    "tfidf_cosine": 0.569
+   },
+   {
+    "a": "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF",
+    "a_role": "base",
+    "b": "ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt",
+    "b_role": "base",
+    "tfidf_cosine": 0.526
+   },
+   {
+    "a": "ARC-Mini/taskQyGcGH5Y2igBpVBj6GXZ99",
+    "a_role": "base",
+    "b": "ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1",
+    "b_role": "devval",
+    "tfidf_cosine": 0.518
+   },
+   {
+    "a": "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF",
+    "a_role": "base",
+    "b": "ARC-Mini/taskcenVXPA4aNeA34ece59fra",
+    "b_role": "base",
+    "tfidf_cosine": 0.496
+   },
+   {
+    "a": "ARC-Mini/taskbNToUif2Y2QempJv3jPMba",
+    "a_role": "base",
+    "b": "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am",
+    "b_role": "metatrain",
+    "tfidf_cosine": 0.476
+   },
+   {
+    "a": "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ_1",
+    "a_role": "base",
+    "b": "ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt",
+    "b_role": "base",
+    "tfidf_cosine": 0.467
+   },
+   {
+    "a": "ARC-Mini/taskA9KQWNurWPPwxye5H3bq5v",
+    "a_role": "base",
+    "b": "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF",
+    "b_role": "base",
+    "tfidf_cosine": 0.441
+   },
+   {
+    "a": "ARC-Mini/taskbNToUif2Y2QempJv3jPMba",
+    "a_role": "base",
+    "b": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "b_role": "base",
+    "tfidf_cosine": 0.437
+   },
+   {
+    "a": "ARC-Mini/taskNAcaAjFvaFB5bNtmqdCgR4",
+    "a_role": "base",
+    "b": "ARC-Mini/taskcenVXPA4aNeA34ece59fra",
+    "b_role": "base",
+    "tfidf_cosine": 0.434
+   },
+   {
+    "a": "ARC-Mini/taskNAcaAjFvaFB5bNtmqdCgR4",
+    "a_role": "base",
+    "b": "ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt",
+    "b_role": "base",
+    "tfidf_cosine": 0.432
+   },
+   {
+    "a": "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-2/Train/task17829a00",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.431
+   },
+   {
+    "a": "ARC-Mini/taskGfeLUUbTmLCbMRPjZPbaAR",
+    "a_role": "devval",
+    "b": "ARC-AGI-1/Train/task4093f84a",
+    "b_role": "rsi",
+    "tfidf_cosine": 0.43
+   },
+   {
+    "a": "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ",
+    "a_role": "base",
+    "b": "ARC-Mini/taskXzUjuEvzsofWzjW3Jy2vY2",
+    "b_role": "base",
+    "tfidf_cosine": 0.425
+   }
+  ],
+  "cross_role_pairs_over_0.25": [
+   {
+    "a": "ARC-AGI-1/Train/taskd2abd087",
+    "a_role": "inter_transfer",
+    "b": "ARC-AGI-2/Train/task17829a00",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.617
+   },
+   {
+    "a": "ARC-Mini/taskQyGcGH5Y2igBpVBj6GXZ99",
+    "a_role": "base",
+    "b": "ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1",
+    "b_role": "devval",
+    "tfidf_cosine": 0.518
+   },
+   {
+    "a": "ARC-Mini/taskbNToUif2Y2QempJv3jPMba",
+    "a_role": "base",
+    "b": "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am",
+    "b_role": "metatrain",
+    "tfidf_cosine": 0.476
+   },
+   {
+    "a": "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-2/Train/task17829a00",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.431
+   },
+   {
+    "a": "ARC-Mini/taskGfeLUUbTmLCbMRPjZPbaAR",
+    "a_role": "devval",
+    "b": "ARC-AGI-1/Train/task4093f84a",
+    "b_role": "rsi",
+    "tfidf_cosine": 0.43
+   },
+   {
+    "a": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "a_role": "base",
+    "b": "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN",
+    "b_role": "metatrain",
+    "tfidf_cosine": 0.414
+   },
+   {
+    "a": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "a_role": "base",
+    "b": "ARC-AGI-2/Train/task11dc524f",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.407
+   },
+   {
+    "a": "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE",
+    "a_role": "metatrain",
+    "b": "ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1",
+    "b_role": "devval",
+    "tfidf_cosine": 0.395
+   },
+   {
+    "a": "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF",
+    "a_role": "base",
+    "b": "ARC-AGI-1/Train/task9dfd6313",
+    "b_role": "inter_transfer",
+    "tfidf_cosine": 0.388
+   },
+   {
+    "a": "ARC-Mini/taskbNToUif2Y2QempJv3jPMba",
+    "a_role": "base",
+    "b": "ARC-Mini/taskVUoN2Euv3vJadQ35Fb3ery",
+    "b_role": "metatrain",
+    "tfidf_cosine": 0.354
+   },
+   {
+    "a": "ARC-Mini/taskbNToUif2Y2QempJv3jPMba",
+    "a_role": "base",
+    "b": "ARC-AGI-2/Train/task11dc524f",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.342
+   },
+   {
+    "a": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "a_role": "base",
+    "b": "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am",
+    "b_role": "metatrain",
+    "tfidf_cosine": 0.342
+   },
+   {
+    "a": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "a_role": "base",
+    "b": "ARC-Mini/taskVUoN2Euv3vJadQ35Fb3ery",
+    "b_role": "metatrain",
+    "tfidf_cosine": 0.342
+   },
+   {
+    "a": "ARC-Mini/taskNAcaAjFvaFB5bNtmqdCgR4",
+    "a_role": "base",
+    "b": "ARC-AGI-1/Train/task9dfd6313",
+    "b_role": "inter_transfer",
+    "tfidf_cosine": 0.34
+   },
+   {
+    "a": "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-1/Train/taskd2abd087",
+    "b_role": "inter_transfer",
+    "tfidf_cosine": 0.332
+   },
+   {
+    "a": "ARC-Mini/taskGfeLUUbTmLCbMRPjZPbaAR",
+    "a_role": "devval",
+    "b": "ARC-AGI-2/Train/task11dc524f",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.328
+   },
+   {
+    "a": "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-2/Train/task18447a8d",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.321
+   },
+   {
+    "a": "ARC-Mini/taskbNToUif2Y2QempJv3jPMba",
+    "a_role": "base",
+    "b": "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN",
+    "b_role": "metatrain",
+    "tfidf_cosine": 0.32
+   },
+   {
+    "a": "ARC-Mini/taskbNToUif2Y2QempJv3jPMba",
+    "a_role": "base",
+    "b": "ARC-AGI-1/Train/taskf25fbde4",
+    "b_role": "rsi",
+    "tfidf_cosine": 0.317
+   },
+   {
+    "a": "ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt",
+    "a_role": "base",
+    "b": "ARC-AGI-1/Train/task9dfd6313",
+    "b_role": "inter_transfer",
+    "tfidf_cosine": 0.308
+   },
+   {
+    "a": "ARC-AGI-1/Train/task4093f84a",
+    "a_role": "rsi",
+    "b": "ARC-AGI-2/Train/task11dc524f",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.308
+   },
+   {
+    "a": "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ_1",
+    "a_role": "base",
+    "b": "ARC-AGI-1/Train/task9dfd6313",
+    "b_role": "inter_transfer",
+    "tfidf_cosine": 0.303
+   },
+   {
+    "a": "ARC-Mini/taskYP3iGGttPxFFL2qWyBArRr",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-2/Train/task11dc524f",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.302
+   },
+   {
+    "a": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "a_role": "base",
+    "b": "ARC-AGI-1/Train/taskf25fbde4",
+    "b_role": "rsi",
+    "tfidf_cosine": 0.294
+   },
+   {
+    "a": "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-1/Train/taske3497940",
+    "b_role": "inter_transfer",
+    "tfidf_cosine": 0.293
+   },
+   {
+    "a": "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-2/Eval/task291dc1e1",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.291
+   },
+   {
+    "a": "ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1",
+    "a_role": "devval",
+    "b": "ARC-AGI-1/Train/taske3497940",
+    "b_role": "inter_transfer",
+    "tfidf_cosine": 0.28
+   },
+   {
+    "a": "ARC-Mini/taskcenVXPA4aNeA34ece59fra",
+    "a_role": "base",
+    "b": "ARC-AGI-1/Train/task9dfd6313",
+    "b_role": "inter_transfer",
+    "tfidf_cosine": 0.277
+   },
+   {
+    "a": "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-2/Train/task11dc524f",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.275
+   },
+   {
+    "a": "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-1/Train/task08ed6ac7",
+    "b_role": "rsi",
+    "tfidf_cosine": 0.273
+   },
+   {
+    "a": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "a_role": "base",
+    "b": "ARC-AGI-1/Train/task4093f84a",
+    "b_role": "rsi",
+    "tfidf_cosine": 0.265
+   },
+   {
+    "a": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "a_role": "base",
+    "b": "ARC-Mini/taskGfeLUUbTmLCbMRPjZPbaAR",
+    "b_role": "devval",
+    "tfidf_cosine": 0.261
+   },
+   {
+    "a": "ARC-Mini/taskYP3iGGttPxFFL2qWyBArRr",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-1/Train/task4093f84a",
+    "b_role": "rsi",
+    "tfidf_cosine": 0.256
+   },
+   {
+    "a": "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ_1",
+    "a_role": "base",
+    "b": "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE",
+    "b_role": "metatrain",
+    "tfidf_cosine": 0.255
+   },
+   {
+    "a": "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-2/Train/task18447a8d",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.255
+   },
+   {
+    "a": "ARC-Mini/taskYP3iGGttPxFFL2qWyBArRr",
+    "a_role": "metatrain",
+    "b": "ARC-Mini/taskGfeLUUbTmLCbMRPjZPbaAR",
+    "b_role": "devval",
+    "tfidf_cosine": 0.255
+   },
+   {
+    "a": "ARC-Mini/taskVUoN2Euv3vJadQ35Fb3ery",
+    "a_role": "metatrain",
+    "b": "ARC-AGI-2/Train/task11dc524f",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.254
+   },
+   {
+    "a": "ARC-AGI-1/Train/task08ed6ac7",
+    "a_role": "rsi",
+    "b": "ARC-AGI-2/Eval/task291dc1e1",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.252
+   },
+   {
+    "a": "ARC-Mini/taskRUScYCCvhkYNDu6tAMZCU6",
+    "a_role": "devval",
+    "b": "ARC-AGI-2/Eval/task135a2760",
+    "b_role": "final_transfer",
+    "tfidf_cosine": 0.251
+   }
+  ],
+  "families_in_multiple_roles": {}
+ },
+ "quality": {
+  "final_transfer": {
+   "episodes": 3000,
+   "invalid_values": 0,
+   "identity_episode": 0,
+   "query_target_equals_input": 0,
+   "target_single_colour": 0,
+   "target_equals_a_demo_output": 0,
+   "all_demo_outputs_identical": 0
+  },
+  "inter_transfer": {
+   "episodes": 1000,
+   "invalid_values": 0,
+   "identity_episode": 0,
+   "query_target_equals_input": 0,
+   "target_single_colour": 0,
+   "target_equals_a_demo_output": 0,
+   "all_demo_outputs_identical": 0
+  },
+  "rsi": {
+   "episodes": 4000,
+   "invalid_values": 0,
+   "identity_episode": 0,
+   "query_target_equals_input": 0,
+   "target_single_colour": 396,
+   "target_equals_a_demo_output": 92,
+   "all_demo_outputs_identical": 1
+  },
+  "devval": {
+   "episodes": 1000,
+   "invalid_values": 0,
+   "identity_episode": 0,
+   "query_target_equals_input": 0,
+   "target_single_colour": 0,
+   "target_equals_a_demo_output": 98,
+   "all_demo_outputs_identical": 1
+  },
+  "metatrain": {
+   "episodes": 12000,
+   "invalid_values": 0,
+   "identity_episode": 0,
+   "query_target_equals_input": 0,
+   "target_single_colour": 0,
+   "target_equals_a_demo_output": 103,
+   "all_demo_outputs_identical": 95
+  },
+  "base": {
+   "episodes": 24000,
+   "invalid_values": 0,
+   "identity_episode": 0,
+   "query_target_equals_input": 0,
+   "target_single_colour": 0,
+   "target_equals_a_demo_output": 53,
+   "all_demo_outputs_identical": 2
+  }
+ },
+ "stats": {
+  "final_transfer": {
+   "category": "ARC-AGI-2",
+   "n_generators": 6,
+   "n_episodes": 3000,
+   "partitions": {
+    "adapt": 1500,
+    "update_val": 600,
+    "eval": 900
+   },
+   "max_side_hist": {
+    "7": 16,
+    "8": 81,
+    "9": 133,
+    "10": 100,
+    "11": 120,
+    "12": 94,
+    "13": 153,
+    "14": 87,
+    "15": 179,
+    "16": 57,
+    "17": 169,
+    "18": 87,
+    "19": 164,
+    "20": 69,
+    "21": 202,
+    "22": 236,
+    "23": 158,
+    "24": 81,
+    "25": 231,
+    "26": 47,
+    "27": 142,
+    "28": 64,
+    "29": 259,
+    "30": 71
+   },
+   "visible_cells": {
+    "0": 245.0,
+    "10": 636.0,
+    "50": 1575.0,
+    "90": 4675.0,
+    "100": 9251.0
+   },
+   "n_objects_query": {
+    "0": 2.0,
+    "10": 2.0,
+    "50": 7.0,
+    "90": 12.0,
+    "100": 33.0
+   },
+   "n_colors_visible": {
+    "0": 3.0,
+    "10": 3.0,
+    "50": 8.0,
+    "90": 10.0,
+    "100": 10.0
+   },
+   "n_demo": {
+    "2": 252,
+    "3": 1508,
+    "4": 684,
+    "5": 432,
+    "6": 124
+   },
+   "n_query": {
+    "1": 3000
+   },
+   "shape_change_frac": 0.16666666666666666,
+   "per_generator": {
+    "ARC-AGI-2/Train/task1190bc91": {
+     "max_side": [
+      7,
+      30
+     ],
+     "visible_cells_p10_p50_p90": [
+      500,
+      1805,
+      4732
+     ],
+     "n_objects_query_p10_p50_p90": [
+      4,
+      6,
+      8
+     ],
+     "demo_change_frac_median": 0.514
+    },
+    "ARC-AGI-2/Train/task18447a8d": {
+     "max_side": [
+      11,
+      29
+     ],
+     "visible_cells_p10_p50_p90": [
+      1449,
+      3087,
+      5775
+     ],
+     "n_objects_query_p10_p50_p90": [
+      4,
+      10,
+      14
+     ],
+     "demo_change_frac_median": 0.281
+    },
+    "ARC-AGI-2/Train/task17829a00": {
+     "max_side": [
+      8,
+      15
+     ],
+     "visible_cells_p10_p50_p90": [
+      448,
+      1008,
+      1575
+     ],
+     "n_objects_query_p10_p50_p90": [
+      6,
+      7,
+      8
+     ],
+     "demo_change_frac_median": 0.178
+    },
+    "ARC-AGI-2/Eval/task135a2760": {
+     "max_side": [
+      15,
+      25
+     ],
+     "visible_cells_p10_p50_p90": [
+      1479,
+      2230,
+      3384
+     ],
+     "n_objects_query_p10_p50_p90": [
+      4,
+      9,
+      19
+     ],
+     "demo_change_frac_median": 0.013
+    },
+    "ARC-AGI-2/Train/task11dc524f": {
+     "max_side": [
+      9,
+      29
+     ],
+     "visible_cells_p10_p50_p90": [
+      847,
+      2601,
+      5887
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      2,
+      2
+     ],
+     "demo_change_frac_median": 0.029
+    },
+    "ARC-AGI-2/Eval/task291dc1e1": {
+     "max_side": [
+      12,
+      30
+     ],
+     "visible_cells_p10_p50_p90": [
+      639,
+      888,
+      1152
+     ],
+     "n_objects_query_p10_p50_p90": [
+      7,
+      9,
+      9
+     ],
+     "demo_change_frac_median": 1.0
+    }
+   }
+  },
+  "inter_transfer": {
+   "category": "ARC-AGI-1",
+   "n_generators": 4,
+   "n_episodes": 1000,
+   "partitions": {
+    "adapt": 500,
+    "update_val": 200,
+    "eval": 300
+   },
+   "max_side_hist": {
+    "5": 11,
+    "6": 13,
+    "7": 56,
+    "8": 285,
+    "9": 59,
+    "10": 61,
+    "11": 70,
+    "12": 55,
+    "13": 66,
+    "14": 61,
+    "15": 81,
+    "16": 43,
+    "17": 38,
+    "18": 37,
+    "19": 29,
+    "20": 35
+   },
+   "visible_cells": {
+    "0": 148.0,
+    "10": 277.0,
+    "50": 717.5,
+    "90": 2246.0,
+    "100": 5200.0
+   },
+   "n_objects_query": {
+    "0": 1.0,
+    "10": 3.0,
+    "50": 4.0,
+    "90": 15.0,
+    "100": 24.0
+   },
+   "n_colors_visible": {
+    "0": 4.0,
+    "10": 4.0,
+    "50": 8.0,
+    "90": 10.0,
+    "100": 10.0
+   },
+   "n_demo": {
+    "3": 217,
+    "4": 445,
+    "5": 205,
+    "6": 133
+   },
+   "n_query": {
+    "1": 1000
+   },
+   "shape_change_frac": 0.5,
+   "per_generator": {
+    "ARC-AGI-1/Train/taske3497940": {
+     "max_side": [
+      8,
+      15
+     ],
+     "visible_cells_p10_p50_p90": [
+      376,
+      727,
+      1247
+     ],
+     "n_objects_query_p10_p50_p90": [
+      9,
+      13,
+      19
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-AGI-1/Train/task9dfd6313": {
+     "max_side": [
+      7,
+      8
+     ],
+     "visible_cells_p10_p50_p90": [
+      245,
+      302,
+      345
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      5,
+      9
+     ],
+     "demo_change_frac_median": 0.402
+    },
+    "ARC-AGI-1/Train/taskd2abd087": {
+     "max_side": [
+      8,
+      20
+     ],
+     "visible_cells_p10_p50_p90": [
+      700,
+      1792,
+      3615
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      4,
+      6
+     ],
+     "demo_change_frac_median": 0.13
+    },
+    "ARC-AGI-1/Train/taska61ba2ce": {
+     "max_side": [
+      5,
+      20
+     ],
+     "visible_cells_p10_p50_p90": [
+      244,
+      1072,
+      2024
+     ],
+     "n_objects_query_p10_p50_p90": [
+      4,
+      4,
+      4
+     ],
+     "demo_change_frac_median": 1.0
+    }
+   }
+  },
+  "rsi": {
+   "category": "ARC-AGI-1",
+   "n_generators": 8,
+   "n_episodes": 4000,
+   "partitions": {
+    "adapt": 2000,
+    "update_val": 800,
+    "eval": 1200
+   },
+   "max_side_hist": {
+    "5": 68,
+    "6": 165,
+    "7": 235,
+    "8": 723,
+    "9": 367,
+    "10": 292,
+    "11": 367,
+    "12": 285,
+    "13": 371,
+    "14": 242,
+    "15": 339,
+    "16": 184,
+    "17": 83,
+    "18": 152,
+    "19": 64,
+    "21": 63
+   },
+   "visible_cells": {
+    "0": 110.0,
+    "10": 221.90000000000003,
+    "50": 576.0,
+    "90": 1521.0,
+    "100": 2511.0
+   },
+   "n_objects_query": {
+    "0": 1.0,
+    "10": 1.0,
+    "50": 5.0,
+    "90": 12.0,
+    "100": 48.0
+   },
+   "n_colors_visible": {
+    "0": 2.0,
+    "10": 2.0,
+    "50": 6.0,
+    "90": 10.0,
+    "100": 10.0
+   },
+   "n_demo": {
+    "3": 866,
+    "4": 2383,
+    "5": 370,
+    "6": 381
+   },
+   "n_query": {
+    "1": 4000
+   },
+   "shape_change_frac": 0.75,
+   "per_generator": {
+    "ARC-AGI-1/Train/task4093f84a": {
+     "max_side": [
+      8,
+      15
+     ],
+     "visible_cells_p10_p50_p90": [
+      567,
+      1008,
+      1764
+     ],
+     "n_objects_query_p10_p50_p90": [
+      5,
+      6,
+      8
+     ],
+     "demo_change_frac_median": 0.079
+    },
+    "ARC-AGI-1/Train/task08ed6ac7": {
+     "max_side": [
+      5,
+      15
+     ],
+     "visible_cells_p10_p50_p90": [
+      225,
+      1089,
+      2025
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      5,
+      7
+     ],
+     "demo_change_frac_median": 0.247
+    },
+    "ARC-AGI-1/Train/taskd13f3404": {
+     "max_side": [
+      6,
+      18
+     ],
+     "visible_cells_p10_p50_p90": [
+      234,
+      784,
+      1984
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      6,
+      9
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-AGI-1/Train/taskce4f8723": {
+     "max_side": [
+      9,
+      15
+     ],
+     "visible_cells_p10_p50_p90": [
+      300,
+      427,
+      623
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      5,
+      7
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-AGI-1/Train/task0520fde7": {
+     "max_side": [
+      7,
+      21
+     ],
+     "visible_cells_p10_p50_p90": [
+      259,
+      590,
+      1242
+     ],
+     "n_objects_query_p10_p50_p90": [
+      5,
+      9,
+      15
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-AGI-1/Train/taskf9012d9b": {
+     "max_side": [
+      6,
+      8
+     ],
+     "visible_cells_p10_p50_p90": [
+      173,
+      222,
+      272
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      13,
+      25
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-AGI-1/Train/taskf25fbde4": {
+     "max_side": [
+      5,
+      18
+     ],
+     "visible_cells_p10_p50_p90": [
+      254,
+      661,
+      1317
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      1,
+      1
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-AGI-1/Train/task7fe24cdd": {
+     "max_side": [
+      6,
+      18
+     ],
+     "visible_cells_p10_p50_p90": [
+      336,
+      756,
+      1701
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      4,
+      6
+     ],
+     "demo_change_frac_median": 1.0
+    }
+   }
+  },
+  "devval": {
+   "category": "ARC-Mini",
+   "n_generators": 4,
+   "n_episodes": 1000,
+   "partitions": {
+    "adapt": 500,
+    "update_val": 200,
+    "eval": 300
+   },
+   "max_side_hist": {
+    "5": 59,
+    "6": 55,
+    "7": 223,
+    "8": 129,
+    "9": 368,
+    "10": 166
+   },
+   "visible_cells": {
+    "0": 175.0,
+    "10": 251.30000000000004,
+    "50": 441.0,
+    "90": 729.0,
+    "100": 1170.0
+   },
+   "n_objects_query": {
+    "0": 1.0,
+    "10": 1.0,
+    "50": 2.0,
+    "90": 5.0,
+    "100": 8.0
+   },
+   "n_colors_visible": {
+    "0": 3.0,
+    "10": 3.0,
+    "50": 3.0,
+    "90": 9.0,
+    "100": 10.0
+   },
+   "n_demo": {
+    "3": 279,
+    "4": 519,
+    "5": 135,
+    "6": 67
+   },
+   "n_query": {
+    "1": 1000
+   },
+   "shape_change_frac": 0.0,
+   "per_generator": {
+    "ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      315,
+      495,
+      819
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      3,
+      5
+     ],
+     "demo_change_frac_median": 0.097
+    },
+    "ARC-Mini/taskX6HCwSYD7eu8ZURWuN5EVg": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      315,
+      486,
+      810
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      2,
+      2
+     ],
+     "demo_change_frac_median": 0.225
+    },
+    "ARC-Mini/taskRUScYCCvhkYNDu6tAMZCU6": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      270,
+      441,
+      770
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      1,
+      1
+     ],
+     "demo_change_frac_median": 0.483
+    },
+    "ARC-Mini/taskGfeLUUbTmLCbMRPjZPbaAR": {
+     "max_side": [
+      5,
+      9
+     ],
+     "visible_cells_p10_p50_p90": [
+      225,
+      343,
+      567
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      4,
+      5
+     ],
+     "demo_change_frac_median": 0.163
+    }
+   }
+  },
+  "metatrain": {
+   "category": "ARC-Mini",
+   "n_generators": 12,
+   "n_episodes": 12000,
+   "partitions": {
+    "train": 10500,
+    "heldout_instances": 1200,
+    "lifetime_prefix": 300
+   },
+   "max_side_hist": {
+    "4": 1025,
+    "5": 725,
+    "6": 740,
+    "7": 1698,
+    "8": 2098,
+    "9": 2811,
+    "10": 2903
+   },
+   "visible_cells": {
+    "0": 80.0,
+    "10": 135.0,
+    "50": 416.0,
+    "90": 810.0,
+    "100": 1300.0
+   },
+   "n_objects_query": {
+    "0": 1.0,
+    "10": 1.0,
+    "50": 3.0,
+    "90": 13.0,
+    "100": 20.0
+   },
+   "n_colors_visible": {
+    "0": 3.0,
+    "10": 3.0,
+    "50": 6.0,
+    "90": 10.0,
+    "100": 10.0
+   },
+   "n_demo": {
+    "2": 1000,
+    "3": 5000,
+    "4": 2994,
+    "5": 2032,
+    "6": 974
+   },
+   "n_query": {
+    "1": 12000
+   },
+   "shape_change_frac": 0.25,
+   "per_generator": {
+    "ARC-Mini/taskMCvs8GJdqaKcrG3QMPSdDp": {
+     "max_side": [
+      4,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      224,
+      448,
+      880
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      2,
+      2
+     ],
+     "demo_change_frac_median": 0.094
+    },
+    "ARC-Mini/taskP497R3Hy2fJSuajmfPL8oU": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      280,
+      495,
+      810
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      1,
+      1
+     ],
+     "demo_change_frac_median": 0.571
+    },
+    "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE": {
+     "max_side": [
+      7,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      189,
+      392,
+      630
+     ],
+     "n_objects_query_p10_p50_p90": [
+      7,
+      7,
+      11
+     ],
+     "demo_change_frac_median": 0.127
+    },
+    "ARC-Mini/taskf6gsVEQtdb9ujWw6JS4ud2": {
+     "max_side": [
+      7,
+      9
+     ],
+     "visible_cells_p10_p50_p90": [
+      269,
+      352,
+      555
+     ],
+     "n_objects_query_p10_p50_p90": [
+      9,
+      13,
+      16
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN": {
+     "max_side": [
+      4,
+      4
+     ],
+     "visible_cells_p10_p50_p90": [
+      80,
+      80,
+      80
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      3,
+      3
+     ],
+     "demo_change_frac_median": 0.5
+    },
+    "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh": {
+     "max_side": [
+      6,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      378,
+      624,
+      990
+     ],
+     "n_objects_query_p10_p50_p90": [
+      11,
+      15,
+      19
+     ],
+     "demo_change_frac_median": 0.5
+    },
+    "ARC-Mini/taskVUoN2Euv3vJadQ35Fb3ery": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      252,
+      567,
+      1053
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      1,
+      1
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-Mini/taskYP3iGGttPxFFL2qWyBArRr": {
+     "max_side": [
+      6,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      324,
+      540,
+      720
+     ],
+     "n_objects_query_p10_p50_p90": [
+      4,
+      4,
+      4
+     ],
+     "demo_change_frac_median": 0.933
+    },
+    "ARC-Mini/task6gaAGVbchx3Ub78pE7Y8RJ": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      225,
+      539,
+      900
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      2,
+      2
+     ],
+     "demo_change_frac_median": 0.294
+    },
+    "ARC-Mini/task5PJUgdaxHdKx8X4YhscY9a": {
+     "max_side": [
+      5,
+      9
+     ],
+     "visible_cells_p10_p50_p90": [
+      135,
+      189,
+      243
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      4,
+      4
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am": {
+     "max_side": [
+      8,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      448,
+      700,
+      1100
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      1,
+      2
+     ],
+     "demo_change_frac_median": 0.094
+    },
+    "ARC-Mini/taskW8tGS5zKCegimNhtyiabHD": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      125,
+      190,
+      280
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      5,
+      7
+     ],
+     "demo_change_frac_median": 1.0
+    }
+   }
+  },
+  "base": {
+   "category": "ARC-Mini",
+   "n_generators": 24,
+   "n_episodes": 24000,
+   "partitions": {
+    "train": 21000,
+    "heldout_instances": 2400,
+    "lifetime_prefix": 600
+   },
+   "max_side_hist": {
+    "5": 1744,
+    "6": 3067,
+    "7": 3309,
+    "8": 5052,
+    "9": 5337,
+    "10": 5491
+   },
+   "visible_cells": {
+    "0": 75.0,
+    "10": 225.0,
+    "50": 448.0,
+    "90": 832.0,
+    "100": 1300.0
+   },
+   "n_objects_query": {
+    "0": 0.0,
+    "10": 1.0,
+    "50": 7.0,
+    "90": 30.0,
+    "100": 70.0
+   },
+   "n_colors_visible": {
+    "0": 3.0,
+    "10": 3.0,
+    "50": 9.0,
+    "90": 10.0,
+    "100": 10.0
+   },
+   "n_demo": {
+    "2": 1499,
+    "3": 8335,
+    "4": 8627,
+    "5": 3564,
+    "6": 1975
+   },
+   "n_query": {
+    "1": 21000,
+    "2": 3000
+   },
+   "shape_change_frac": 0.159875,
+   "per_generator": {
+    "ARC-Mini/taskdTdkTfHesy2RQ8ixmnsjQf": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      315,
+      486,
+      729
+     ],
+     "n_objects_query_p10_p50_p90": [
+      8,
+      12,
+      17
+     ],
+     "demo_change_frac_median": 0.28
+    },
+    "ARC-Mini/taske5vP8V72jk8pw3xU7zUfMm": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      252,
+      567,
+      1100
+     ],
+     "n_objects_query_p10_p50_p90": [
+      15,
+      34,
+      56
+     ],
+     "demo_change_frac_median": 0.773
+    },
+    "ARC-Mini/taskcenVXPA4aNeA34ece59fra": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      252,
+      539,
+      1053
+     ],
+     "n_objects_query_p10_p50_p90": [
+      5,
+      6,
+      7
+     ],
+     "demo_change_frac_median": 0.109
+    },
+    "ARC-Mini/taskbNToUif2Y2QempJv3jPMba": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      250,
+      640,
+      1000
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      1,
+      1
+     ],
+     "demo_change_frac_median": 0.455
+    },
+    "ARC-Mini/taskXzUjuEvzsofWzjW3Jy2vY2": {
+     "max_side": [
+      6,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      324,
+      700,
+      1100
+     ],
+     "n_objects_query_p10_p50_p90": [
+      14,
+      27,
+      44
+     ],
+     "demo_change_frac_median": 0.375
+    },
+    "ARC-Mini/taskA9KQWNurWPPwxye5H3bq5v": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      270,
+      441,
+      700
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      4,
+      6
+     ],
+     "demo_change_frac_median": 0.429
+    },
+    "ARC-Mini/taskWXFqRz6U2kgzcaugRKMaKn": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      288,
+      480,
+      720
+     ],
+     "n_objects_query_p10_p50_p90": [
+      7,
+      10,
+      14
+     ],
+     "demo_change_frac_median": 0.533
+    },
+    "ARC-Mini/taskEtNkMm8QHrBXgZSy343Tpz": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      294,
+      486,
+      792
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      3,
+      3
+     ],
+     "demo_change_frac_median": 0.395
+    },
+    "ARC-Mini/taskcLpAqHMFgGScEdjba3Qv84": {
+     "max_side": [
+      7,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      350,
+      567,
+      836
+     ],
+     "n_objects_query_p10_p50_p90": [
+      11,
+      16,
+      21
+     ],
+     "demo_change_frac_median": 0.399
+    },
+    "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ_1": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      162,
+      329,
+      621
+     ],
+     "n_objects_query_p10_p50_p90": [
+      15,
+      33,
+      57
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      288,
+      640,
+      1000
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      1,
+      1
+     ],
+     "demo_change_frac_median": 0.062
+    },
+    "ARC-Mini/task4odGuajvdxnCdJktv8MqgL": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      280,
+      486,
+      770
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      5,
+      8
+     ],
+     "demo_change_frac_median": 0.296
+    },
+    "ARC-Mini/taskdaCbhyzckiZtpwEXJPCUa5": {
+     "max_side": [
+      5,
+      8
+     ],
+     "visible_cells_p10_p50_p90": [
+      131,
+      203,
+      281
+     ],
+     "n_objects_query_p10_p50_p90": [
+      0,
+      0,
+      0
+     ],
+     "demo_change_frac_median": 0.599
+    },
+    "ARC-Mini/taskTKboHv7Euxfcxf3HzF8JPB": {
+     "max_side": [
+      6,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      171,
+      304,
+      475
+     ],
+     "n_objects_query_p10_p50_p90": [
+      5,
+      10,
+      17
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      170,
+      270,
+      430
+     ],
+     "n_objects_query_p10_p50_p90": [
+      15,
+      24,
+      35
+     ],
+     "demo_change_frac_median": 1.0
+    },
+    "ARC-Mini/task46doKrgAAegbVUKxffJdEx": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      225,
+      539,
+      900
+     ],
+     "n_objects_query_p10_p50_p90": [
+      7,
+      14,
+      27
+     ],
+     "demo_change_frac_median": 0.5
+    },
+    "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      252,
+      567,
+      1053
+     ],
+     "n_objects_query_p10_p50_p90": [
+      5,
+      8,
+      10
+     ],
+     "demo_change_frac_median": 0.875
+    },
+    "ARC-Mini/taskefuWq63Q4GHkkWrXtaWurn": {
+     "max_side": [
+      9,
+      9
+     ],
+     "visible_cells_p10_p50_p90": [
+      261,
+      261,
+      261
+     ],
+     "n_objects_query_p10_p50_p90": [
+      1,
+      1,
+      1
+     ],
+     "demo_change_frac_median": 0.482
+    },
+    "ARC-Mini/taskNhQ2VK7K9bmD9sQ6LsBe7W": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      252,
+      420,
+      648
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      2,
+      2
+     ],
+     "demo_change_frac_median": 0.37
+    },
+    "ARC-Mini/taskNAcaAjFvaFB5bNtmqdCgR4": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      225,
+      448,
+      729
+     ],
+     "n_objects_query_p10_p50_p90": [
+      2,
+      2,
+      2
+     ],
+     "demo_change_frac_median": 0.203
+    },
+    "ARC-Mini/taskfGQvY4ECGiqPNkpCgwjFqj": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      225,
+      448,
+      729
+     ],
+     "n_objects_query_p10_p50_p90": [
+      3,
+      3,
+      3
+     ],
+     "demo_change_frac_median": 0.313
+    },
+    "ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      225,
+      448,
+      891
+     ],
+     "n_objects_query_p10_p50_p90": [
+      16,
+      33,
+      55
+     ],
+     "demo_change_frac_median": 0.438
+    },
+    "ARC-Mini/taskQyGcGH5Y2igBpVBj6GXZ99": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      294,
+      520,
+      880
+     ],
+     "n_objects_query_p10_p50_p90": [
+      9,
+      14,
+      20
+     ],
+     "demo_change_frac_median": 0.363
+    },
+    "ARC-Mini/taskgVmQ7zacFDL7HzJtWpbPLH": {
+     "max_side": [
+      5,
+      10
+     ],
+     "visible_cells_p10_p50_p90": [
+      287,
+      539,
+      950
+     ],
+     "n_objects_query_p10_p50_p90": [
+      4,
+      5,
+      7
+     ],
+     "demo_change_frac_median": 1.0
+    }
+   }
+  }
+ },
+ "inferability": {
+  "ARC-AGI-2/Train/task17829a00": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-2/Train/task1190bc91": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-2/Eval/task135a2760": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-2/Train/task11dc524f": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-2/Eval/task291dc1e1": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-2/Train/task18447a8d": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/task9dfd6313": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/taskd2abd087": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/taske3497940": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/taska61ba2ce": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/task0520fde7": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/taskce4f8723": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/task08ed6ac7": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/task7fe24cdd": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/taskd13f3404": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/task4093f84a": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/taskf25fbde4": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-AGI-1/Train/taskf9012d9b": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskX6HCwSYD7eu8ZURWuN5EVg": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskGfeLUUbTmLCbMRPjZPbaAR": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskRUScYCCvhkYNDu6tAMZCU6": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/task5PJUgdaxHdKx8X4YhscY9a": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskW8tGS5zKCegimNhtyiabHD": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskVUoN2Euv3vJadQ35Fb3ery": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskP497R3Hy2fJSuajmfPL8oU": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/task6gaAGVbchx3Ub78pE7Y8RJ": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskf6gsVEQtdb9ujWw6JS4ud2": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskYP3iGGttPxFFL2qWyBArRr": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskMCvs8GJdqaKcrG3QMPSdDp": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskbNToUif2Y2QempJv3jPMba": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskTKboHv7Euxfcxf3HzF8JPB": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/task4odGuajvdxnCdJktv8MqgL": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskfGQvY4ECGiqPNkpCgwjFqj": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskefuWq63Q4GHkkWrXtaWurn": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskQyGcGH5Y2igBpVBj6GXZ99": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ_1": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskXzUjuEvzsofWzjW3Jy2vY2": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskA9KQWNurWPPwxye5H3bq5v": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskEtNkMm8QHrBXgZSy343Tpz": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskNhQ2VK7K9bmD9sQ6LsBe7W": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskNAcaAjFvaFB5bNtmqdCgR4": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskdaCbhyzckiZtpwEXJPCUa5": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taske5vP8V72jk8pw3xU7zUfMm": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskWXFqRz6U2kgzcaugRKMaKn": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskdTdkTfHesy2RQ8ixmnsjQf": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskcLpAqHMFgGScEdjba3Qv84": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/task46doKrgAAegbVUKxffJdEx": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskcenVXPA4aNeA34ece59fra": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  },
+  "ARC-Mini/taskgVmQ7zacFDL7HzJtWpbPLH": {
+   "tested": 20,
+   "ambiguous": 0,
+   "n_alternative_taskvars": 30
+  }
+ },
+ "shortcuts": {
+  "exact_match_by_generator": {
+   "final_transfer": {
+    "ARC-AGI-2/Train/task1190bc91": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-2/Train/task18447a8d": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-2/Train/task17829a00": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-2/Eval/task135a2760": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-2/Train/task11dc524f": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-2/Eval/task291dc1e1": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    }
+   },
+   "inter_transfer": {
+    "ARC-AGI-1/Train/taske3497940": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 250
+    },
+    "ARC-AGI-1/Train/task9dfd6313": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 250
+    },
+    "ARC-AGI-1/Train/taskd2abd087": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 250
+    },
+    "ARC-AGI-1/Train/taska61ba2ce": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 250
+    }
+   },
+   "rsi": {
+    "ARC-AGI-1/Train/task4093f84a": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-1/Train/task08ed6ac7": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-1/Train/taskd13f3404": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-1/Train/taskce4f8723": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-1/Train/task0520fde7": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-1/Train/taskf9012d9b": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.018,
+     "most_common_demo_output": 0.026,
+     "constant_fill_mode_colour": 0.026,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-1/Train/taskf25fbde4": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.04,
+     "most_common_demo_output": 0.022,
+     "constant_fill_mode_colour": 0.028,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    },
+    "ARC-AGI-1/Train/task7fe24cdd": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 500
+    }
+   },
+   "devval": {
+    "ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 250
+    },
+    "ARC-Mini/taskX6HCwSYD7eu8ZURWuN5EVg": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 250
+    },
+    "ARC-Mini/taskRUScYCCvhkYNDu6tAMZCU6": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.1,
+     "most_common_demo_output": 0.1,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 250
+    },
+    "ARC-Mini/taskGfeLUUbTmLCbMRPjZPbaAR": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 250
+    }
+   },
+   "metatrain": {
+    "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.01,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/task6gaAGVbchx3Ub78pE7Y8RJ": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskP497R3Hy2fJSuajmfPL8oU": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/task5PJUgdaxHdKx8X4YhscY9a": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskYP3iGGttPxFFL2qWyBArRr": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.02,
+     "most_common_demo_output": 0.05,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 1.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskW8tGS5zKCegimNhtyiabHD": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskf6gsVEQtdb9ujWw6JS4ud2": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskVUoN2Euv3vJadQ35Fb3ery": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 1.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskMCvs8GJdqaKcrG3QMPSdDp": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    }
+   },
+   "base": {
+    "ARC-Mini/taskcLpAqHMFgGScEdjba3Qv84": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskcenVXPA4aNeA34ece59fra": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskdTdkTfHesy2RQ8ixmnsjQf": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskA9KQWNurWPPwxye5H3bq5v": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskfGQvY4ECGiqPNkpCgwjFqj": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 1.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/task46doKrgAAegbVUKxffJdEx": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskEtNkMm8QHrBXgZSy343Tpz": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskdaCbhyzckiZtpwEXJPCUa5": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ_1": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskNAcaAjFvaFB5bNtmqdCgR4": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.03,
+     "most_common_demo_output": 0.01,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskXzUjuEvzsofWzjW3Jy2vY2": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskgVmQ7zacFDL7HzJtWpbPLH": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskWXFqRz6U2kgzcaugRKMaKn": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskefuWq63Q4GHkkWrXtaWurn": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/task4odGuajvdxnCdJktv8MqgL": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskQyGcGH5Y2igBpVBj6GXZ99": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskbNToUif2Y2QempJv3jPMba": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taske5vP8V72jk8pw3xU7zUfMm": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskNhQ2VK7K9bmD9sQ6LsBe7W": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    },
+    "ARC-Mini/taskTKboHv7Euxfcxf3HzF8JPB": {
+     "copy_query_input": 0.0,
+     "copy_last_demo_output": 0.0,
+     "most_common_demo_output": 0.0,
+     "constant_fill_mode_colour": 0.0,
+     "colour_map_from_demos": 0.0,
+     "memorised_train_lookup": 0.0,
+     "global_train_template": 0.0,
+     "n": 100
+    }
+   }
+  },
+  "flagged_over_5pct": [
+   [
+    "devval",
+    "ARC-Mini/taskRUScYCCvhkYNDu6tAMZCU6",
+    "copy_last_demo_output",
+    0.1
+   ],
+   [
+    "devval",
+    "ARC-Mini/taskRUScYCCvhkYNDu6tAMZCU6",
+    "most_common_demo_output",
+    0.1
+   ],
+   [
+    "metatrain",
+    "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN",
+    "colour_map_from_demos",
+    1.0
+   ],
+   [
+    "metatrain",
+    "ARC-Mini/taskVUoN2Euv3vJadQ35Fb3ery",
+    "colour_map_from_demos",
+    1.0
+   ],
+   [
+    "base",
+    "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+    "colour_map_from_demos",
+    1.0
+   ]
+  ],
+  "top_train_template_count": 8
+ },
+ "separation": {
+  "public_keys": [
+   "demo_in",
+   "demo_out",
+   "grids",
+   "lifetime",
+   "n_demo",
+   "n_query",
+   "offsets",
+   "partition",
+   "query_in",
+   "shapes",
+   "uid"
+  ],
+  "forbidden_keys_in_public": [],
+  "generator_names_in_public_strings": [],
+  "generator_names_in_streams": [],
+  "episode_fields": [
+   "uid",
+   "demos",
+   "queries"
+  ],
+  "guards": {
+   "eval_targets_blocked": true,
+   "heldout_targets_blocked": true,
+   "transfer_sealed": true
+  },
+  "families_in_multiple_splits": {},
+  "streams": {
+   "matched_exposure": true,
+   "adapt_eval_disjoint": true,
+   "lifetimes_disjoint": true,
+   "prefix_from_trainable_families_only": true
+  },
+  "oracle_feedback": {
+   "adapt": [
+    "correct",
+    "targets"
+   ],
+   "update_val": [
+    "correct"
+   ],
+   "eval": [
+    "recorded"
+   ],
+   "scores_before_close_blocked": true
+  }
+ },
+ "matched_size_and_transfer_classes": {
+  "counts_by_bin_category": {
+   "1-6": {
+    "ARC-Mini": 728,
+    "ARC-AGI-1": 87
+   },
+   "11-15": {
+    "ARC-AGI-1": 567,
+    "ARC-AGI-2": 184
+   },
+   "16-20": {
+    "ARC-AGI-1": 196,
+    "ARC-AGI-2": 170
+   },
+   "21-30": {
+    "ARC-AGI-1": 24,
+    "ARC-AGI-2": 445
+   },
+   "7-8": {
+    "ARC-Mini": 1344,
+    "ARC-AGI-1": 373,
+    "ARC-AGI-2": 28
+   },
+   "9-10": {
+    "ARC-Mini": 1828,
+    "ARC-AGI-1": 253,
+    "ARC-AGI-2": 73
+   }
+  },
+  "matched_cross_category": {
+   "1-6": {
+    "n_per_category": 87,
+    "categories": [
+     "ARC-AGI-1",
+     "ARC-Mini"
+    ]
+   },
+   "11-15": {
+    "n_per_category": 184,
+    "categories": [
+     "ARC-AGI-1",
+     "ARC-AGI-2"
+    ]
+   },
+   "16-20": {
+    "n_per_category": 170,
+    "categories": [
+     "ARC-AGI-1",
+     "ARC-AGI-2"
+    ]
+   },
+   "21-30": {
+    "n_per_category": 24,
+    "categories": [
+     "ARC-AGI-1",
+     "ARC-AGI-2"
+    ]
+   },
+   "7-8": {
+    "n_per_category": 28,
+    "categories": [
+     "ARC-AGI-1",
+     "ARC-AGI-2",
+     "ARC-Mini"
+    ]
+   },
+   "9-10": {
+    "n_per_category": 73,
+    "categories": [
+     "ARC-AGI-1",
+     "ARC-AGI-2",
+     "ARC-Mini"
+    ]
+   }
+  },
+  "matched_within_split": {
+   "base": {
+    "1-6": {
+     "n_per_family": 10,
+     "n_families": 19
+    },
+    "7-8": {
+     "n_per_family": 27,
+     "n_families": 22
+    },
+    "9-10": {
+     "n_per_family": 28,
+     "n_families": 22
+    }
+   },
+   "metatrain": {
+    "1-6": {
+     "n_per_family": 18,
+     "n_families": 5
+    },
+    "7-8": {
+     "n_per_family": 26,
+     "n_families": 11
+    },
+    "9-10": {
+     "n_per_family": 24,
+     "n_families": 11
+    }
+   },
+   "devval": {
+    "7-8": {
+     "n_per_family": 15,
+     "n_families": 4
+    },
+    "9-10": {
+     "n_per_family": 37,
+     "n_families": 4
+    }
+   },
+   "rsi": {
+    "1-6": {
+     "n_per_family": 13,
+     "n_families": 4
+    },
+    "11-15": {
+     "n_per_family": 32,
+     "n_families": 7
+    },
+    "16-20": {
+     "n_per_family": 46,
+     "n_families": 3
+    },
+    "7-8": {
+     "n_per_family": 19,
+     "n_families": 6
+    },
+    "9-10": {
+     "n_per_family": 18,
+     "n_families": 7
+    }
+   },
+   "inter_transfer": {
+    "11-15": {
+     "n_per_family": 21,
+     "n_families": 3
+    },
+    "16-20": {
+     "n_per_family": 21,
+     "n_families": 2
+    },
+    "7-8": {
+     "n_per_family": 10,
+     "n_families": 3
+    },
+    "9-10": {
+     "n_per_family": 14,
+     "n_families": 2
+    }
+   },
+   "final_transfer": {
+    "11-15": {
+     "n_per_family": 31,
+     "n_families": 3
+    },
+    "16-20": {
+     "n_per_family": 25,
+     "n_families": 5
+    },
+    "21-30": {
+     "n_per_family": 56,
+     "n_families": 5
+    },
+    "7-8": {
+     "n_per_family": 13,
+     "n_families": 2
+    },
+    "9-10": {
+     "n_per_family": 13,
+     "n_families": 3
+    }
+   }
+  },
+  "transfer_classes": {
+   "ARC-AGI-1/Train/task0520fde7": {
+    "split": "rsi",
+    "class": "far",
+    "primary_primitive": "boolean",
+    "shares_primary_with": [],
+    "shares_secondary_tags": [
+     "crop"
+    ]
+   },
+   "ARC-AGI-1/Train/taskce4f8723": {
+    "split": "rsi",
+    "class": "far",
+    "primary_primitive": "boolean",
+    "shares_primary_with": [],
+    "shares_secondary_tags": [
+     "crop"
+    ]
+   },
+   "ARC-AGI-1/Train/task08ed6ac7": {
+    "split": "rsi",
+    "class": "near",
+    "primary_primitive": "recolour_prop",
+    "shares_primary_with": [
+     "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am",
+     "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE"
+    ],
+    "shares_secondary_tags": []
+   },
+   "ARC-AGI-1/Train/task7fe24cdd": {
+    "split": "rsi",
+    "class": "near",
+    "primary_primitive": "geom",
+    "shares_primary_with": [
+     "ARC-Mini/task6gaAGVbchx3Ub78pE7Y8RJ",
+     "ARC-Mini/taskbNToUif2Y2QempJv3jPMba"
+    ],
+    "shares_secondary_tags": [
+     "tile"
+    ]
+   },
+   "ARC-AGI-1/Train/taskd13f3404": {
+    "split": "rsi",
+    "class": "near",
+    "primary_primitive": "ray",
+    "shares_primary_with": [
+     "ARC-Mini/taskA9KQWNurWPPwxye5H3bq5v",
+     "ARC-Mini/taskNhQ2VK7K9bmD9sQ6LsBe7W",
+     "ARC-Mini/taskWXFqRz6U2kgzcaugRKMaKn",
+     "ARC-Mini/taskdTdkTfHesy2RQ8ixmnsjQf",
+     "ARC-Mini/taske5vP8V72jk8pw3xU7zUfMm",
+     "ARC-Mini/taskfGQvY4ECGiqPNkpCgwjFqj"
+    ],
+    "shares_secondary_tags": [
+     "diag"
+    ]
+   },
+   "ARC-AGI-1/Train/task4093f84a": {
+    "split": "rsi",
+    "class": "near",
+    "primary_primitive": "move",
+    "shares_primary_with": [
+     "ARC-Mini/taskP497R3Hy2fJSuajmfPL8oU",
+     "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh"
+    ],
+    "shares_secondary_tags": []
+   },
+   "ARC-AGI-1/Train/taskf25fbde4": {
+    "split": "rsi",
+    "class": "far",
+    "primary_primitive": "crop",
+    "shares_primary_with": [],
+    "shares_secondary_tags": [
+     "scale"
+    ]
+   },
+   "ARC-AGI-1/Train/taskf9012d9b": {
+    "split": "rsi",
+    "class": "far",
+    "primary_primitive": "periodic",
+    "shares_primary_with": [],
+    "shares_secondary_tags": [
+     "crop"
+    ]
+   },
+   "ARC-AGI-1/Train/task9dfd6313": {
+    "split": "inter_transfer",
+    "class": "near",
+    "primary_primitive": "geom",
+    "shares_primary_with": [
+     "ARC-AGI-1/Train/task7fe24cdd",
+     "ARC-Mini/task6gaAGVbchx3Ub78pE7Y8RJ",
+     "ARC-Mini/taskbNToUif2Y2QempJv3jPMba"
+    ],
+    "shares_secondary_tags": []
+   },
+   "ARC-AGI-1/Train/taskd2abd087": {
+    "split": "inter_transfer",
+    "class": "near",
+    "primary_primitive": "recolour_prop",
+    "shares_primary_with": [
+     "ARC-AGI-1/Train/task08ed6ac7",
+     "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am",
+     "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE"
+    ],
+    "shares_secondary_tags": [
+     "count"
+    ]
+   },
+   "ARC-AGI-1/Train/taske3497940": {
+    "split": "inter_transfer",
+    "class": "near",
+    "primary_primitive": "symmetry",
+    "shares_primary_with": [
+     "ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1"
+    ],
+    "shares_secondary_tags": [
+     "boolean"
+    ]
+   },
+   "ARC-AGI-1/Train/taska61ba2ce": {
+    "split": "inter_transfer",
+    "class": "far",
+    "primary_primitive": "compose",
+    "shares_primary_with": [],
+    "shares_secondary_tags": [
+     "crop"
+    ]
+   },
+   "ARC-AGI-2/Train/task17829a00": {
+    "split": "final_transfer",
+    "class": "near",
+    "primary_primitive": "move",
+    "shares_primary_with": [
+     "ARC-AGI-1/Train/task4093f84a",
+     "ARC-Mini/taskP497R3Hy2fJSuajmfPL8oU",
+     "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh"
+    ],
+    "shares_secondary_tags": []
+   },
+   "ARC-AGI-2/Train/task1190bc91": {
+    "split": "final_transfer",
+    "class": "near",
+    "primary_primitive": "ray",
+    "shares_primary_with": [
+     "ARC-AGI-1/Train/taskd13f3404",
+     "ARC-Mini/taskA9KQWNurWPPwxye5H3bq5v",
+     "ARC-Mini/taskNhQ2VK7K9bmD9sQ6LsBe7W",
+     "ARC-Mini/taskWXFqRz6U2kgzcaugRKMaKn",
+     "ARC-Mini/taskdTdkTfHesy2RQ8ixmnsjQf",
+     "ARC-Mini/taske5vP8V72jk8pw3xU7zUfMm",
+     "ARC-Mini/taskfGQvY4ECGiqPNkpCgwjFqj"
+    ],
+    "shares_secondary_tags": [
+     "fill_region"
+    ]
+   },
+   "ARC-AGI-2/Eval/task135a2760": {
+    "split": "final_transfer",
+    "class": "near",
+    "primary_primitive": "periodic",
+    "shares_primary_with": [
+     "ARC-AGI-1/Train/taskf9012d9b"
+    ],
+    "shares_secondary_tags": [
+     "frame"
+    ]
+   },
+   "ARC-AGI-2/Train/task11dc524f": {
+    "split": "final_transfer",
+    "class": "near",
+    "primary_primitive": "move",
+    "shares_primary_with": [
+     "ARC-AGI-1/Train/task4093f84a",
+     "ARC-Mini/taskP497R3Hy2fJSuajmfPL8oU",
+     "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh"
+    ],
+    "shares_secondary_tags": []
+   },
+   "ARC-AGI-2/Eval/task291dc1e1": {
+    "split": "final_transfer",
+    "class": "far",
+    "primary_primitive": "sort",
+    "shares_primary_with": [],
+    "shares_secondary_tags": [
+     "crop"
+    ]
+   },
+   "ARC-AGI-2/Train/task18447a8d": {
+    "split": "final_transfer",
+    "class": "near",
+    "primary_primitive": "compose",
+    "shares_primary_with": [
+     "ARC-AGI-1/Train/taska61ba2ce"
+    ],
+    "shares_secondary_tags": []
+   }
+  }
+ },
+ "compute": {
+  "wall_s": 68.8,
+  "main_process_cpu_s": 41.4
+ }
+}
