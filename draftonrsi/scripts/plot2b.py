@@ -110,9 +110,10 @@ def main():
         a.hlines(y, lo, hi, color=GRID, lw=3, zorder=1)
         a.scatter(g, y, color=c, s=28, zorder=2, edgecolor="white", linewidth=1)
         a.axvline(0, color=TEXT2, lw=1)
-        a.set_yticks(y); a.set_yticklabels([f[4:14] for f in fams], fontsize=7)
-        a.set_xlabel("exact@16 - exact@1 (95% bootstrap CI)")
-        a.set_title(f"{lab} (exploratory)", loc="left", color=TEXT, fontsize=9)
+        a.set_yticks(y); a.set_yticklabels([f[4:12] + ("_1" if f.endswith("_1") else "") for f in fams], fontsize=7)
+        a.set_xlabel("exact@16 - exact@1 (95% CI)")
+        a.set_title(lab, loc="left", color=TEXT, fontsize=9)
+    fig.suptitle("Per-generator loop gain (exploratory)", x=0.01, ha="left", fontsize=9, color=TEXT)
     fig.tight_layout(); fig.savefig(figs / "6_per_generator_loop_gain.png", dpi=150); plt.close(fig)
 
     # 7. accuracy vs measured inference time

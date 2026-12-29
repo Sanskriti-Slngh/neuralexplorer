@@ -1,0 +1,55 @@
+{
+ "exact_episode@16 >= 0.10": {
+  "value": 0.265,
+  "pass": true
+ },
+ "dims@16 >= 0.85": {
+  "value": 0.9833333333333333,
+  "pass": true
+ },
+ "cell_pred@16 >= 0.65": {
+  "value": 0.8236672479657157,
+  "pass": true,
+  "note": "cell accuracy with predicted dimensions; cell_true_region reported alongside"
+ },
+ "exact_episode@16 excluding QBfDBScs >= 0.05": {
+  "value": 0.27608695652173915,
+  "pass": true
+ },
+ "gain 16-1 >= 0.02 with CI lower > 0": {
+  "value": 0.18083333333333335,
+  "ci95": [
+   0.16416666666666666,
+   0.19791666666666666
+  ],
+  "pass": true
+ },
+ ">= 3 generators with positive 16-1 gain": {
+  "value": 11,
+  "generators": [
+   "task46doKrgAAegbVUKxffJdEx",
+   "task9NqP9sGUmXHdA69KKT9gGF",
+   "taskBmszN4FfYKKSiswJRzvBeQ_1",
+   "taskQBfDBScsibpM2ASDDAHZE",
+   "taskQfFKb3t2kUaEQQBKerMhjt",
+   "taskWXFqRz6U2kgzcaugRKMaKn",
+   "taskXzUjuEvzsofWzjW3Jy2vY2",
+   "taskcLpAqHMFgGScEdjba3Qv84",
+   "taskcenVXPA4aNeA34ece59fra",
+   "taskdaCbhyzckiZtpwEXJPCUa5",
+   "taskgVmQ7zacFDL7HzJtWpbPLH"
+  ],
+  "pass": true,
+  "stricter_ci_lower_gt_0": [
+   "task46doKrgAAegbVUKxffJdEx",
+   "taskBmszN4FfYKKSiswJRzvBeQ_1",
+   "taskQfFKb3t2kUaEQQBKerMhjt",
+   "taskWXFqRz6U2kgzcaugRKMaKn",
+   "taskcLpAqHMFgGScEdjba3Qv84",
+   "taskcenVXPA4aNeA34ece59fra",
+   "taskdaCbhyzckiZtpwEXJPCUa5",
+   "taskgVmQ7zacFDL7HzJtWpbPLH"
+  ]
+ }
+}
+wall 89.0
