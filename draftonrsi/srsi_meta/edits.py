@@ -75,6 +75,7 @@ class EditSpace:
         if tau is None:
             return st
         rel = self.rel_norms(st)
+        self.last_saturated = [bool(r.detach() > tau) for r in rel]      # diagnostic: which matrices hit the trust region
         if "D" in st:
             return {"D": [D / torch.clamp(r / tau, min=1.0) for D, r in zip(st["D"], rel)]}
         return {"A": st["A"], "B": [B / torch.clamp(r / tau, min=1.0) for B, r in zip(st["B"], rel)]}

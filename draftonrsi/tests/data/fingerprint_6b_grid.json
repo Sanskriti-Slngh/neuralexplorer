@@ -1,0 +1,70 @@
+{
+ "adam|first": {
+  "edit": "32bc1d75566b734682354b633fbe518dd66e8a5ac50ea70e4365f3ec480734e1",
+  "obj": 13.09074706286839,
+  "fwd": 3,
+  "bwd": 3
+ },
+ "adam|second": {
+  "edit": "6ffa8e69db6a6a61a3792c49d4c51a18c42c9e15b3f26d0bd7a74cb38c8dee32",
+  "obj": 13.09074706286839,
+  "fwd": 3,
+  "bwd": 3
+ },
+ "G1|first": {
+  "edit": "0d4f84ed04f24d4e83facc05f475b3f9651e2711c72375948c798fa79558d7c0",
+  "obj": 13.072540355448337,
+  "fwd": 3,
+  "bwd": 3,
+  "meta_grad": "2e9943ca022d82661fee4ee25f55dd78da5c343e1477dd8c893d416475a5a8c6"
+ },
+ "G1|second": {
+  "edit": "6bc5dc5367ad9191763bc1855a5a6087a2369baf20311c61f8e0b8e513106a3a",
+  "obj": 13.072540355448337,
+  "fwd": 3,
+  "bwd": 3,
+  "meta_grad": "1f46c68ebc98dfb9adac936c6ddd9a55db84d1ba738d7f55c3b80b488f1f6342"
+ },
+ "G0|first": {
+  "edit": "ba10893cb5456453a461ba592f89b7834854d89d7a81e267be08186903fe84dc",
+  "obj": 13.440534711665752,
+  "fwd": 3,
+  "bwd": 3,
+  "meta_grad": "07203708f14dcdc274183f34e8c67f6567d7ee22d45fa1b3d2469e2542df11ec"
+ },
+ "G0|second": {
+  "edit": "5393e18f4cf87c1a5be8e1b451a9d69892af0ce9e59bdf8bf1ef6b04ad923df6",
+  "obj": 13.440534711665752,
+  "fwd": 3,
+  "bwd": 3,
+  "meta_grad": "f7b4e03c3fca02f88e7699cec6c8fa83525f28201d4802a1beccf6528def2af6"
+ },
+ "metasgd|first": {
+  "edit": "758e8cecf04444dfcea532c53cf1aa6023928b5ddb59d7d0b25b89acb943c85c",
+  "obj": 13.095670604869234,
+  "fwd": 3,
+  "bwd": 3,
+  "meta_grad": "bda405daf9321fc0aca6f82286bc051888c504625baa0f8ab8e8e6690f15fcb4"
+ },
+ "metasgd|second": {
+  "edit": "1542b63a94e4503c517eccee69e706782cffaad4bfe86da061ac4bd5967a00e1",
+  "obj": 13.095670604869234,
+  "fwd": 3,
+  "bwd": 3,
+  "meta_grad": "fcf70cd2c2412c484f678bb61b8d9e18b91922cca9dc02460addae8b34136111"
+ },
+ "conv_blind|first": {
+  "edit": "9af1a520d18f80111f70872ffa27017c8db536aa2ef0afcbb511e9de7183ee7e",
+  "obj": 13.091661957809858,
+  "fwd": 3,
+  "bwd": 3,
+  "meta_grad": "a968eb8bfb7727c3380f87879104276d707df44f61014759b47eb5be7c689be5"
+ },
+ "conv_blind|second": {
+  "edit": "4c709b5e0f2264ff75f82f4d98d00fcddf6a29904666627cd7fb54de45814c8a",
+  "obj": 13.091661957809858,
+  "fwd": 3,
+  "bwd": 3,
+  "meta_grad": "d61d18a9bb5a3acd4cc99f2552196e06024f06d43c96f923db12b0768d499bc1"
+ }
+}

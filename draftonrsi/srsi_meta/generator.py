@@ -42,8 +42,10 @@ MOD_TYPES = {"qkv": (0, 0), "proj": (0, 1), "ff1": (1, 0), "ff2": (1, 1)}
 class UpdateGenerator(nn.Module):
     dense = False
 
-    def __init__(self, space, lr0, variant="G1", sigma0=1.0, n_slots=32, rule_dim=128):
+    def __init__(self, space, lr0, variant="G1", sigma0=1.0, n_slots=None, rule_dim=128, log_components=False):
         super().__init__()
+        n_slots = 2 * space.n if n_slots is None else n_slots           # one slot per (matrix, factor); 32 for the grid model
+        self.log_components = log_components
         assert variant in VARIANTS
         self.variant, self.cfg, self.lr0, self.sigma0 = variant, VARIANTS[variant], float(lr0), float(sigma0)
         self.log_alpha = nn.Parameter(torch.zeros(n_slots))
@@ -58,7 +60,10 @@ class UpdateGenerator(nn.Module):
         # static slot descriptors (6 dims): log in, log out, network, block, module-type bits
         desc = []
         for l, (name, (o, i)) in enumerate(zip(space.names, space.shapes)):
-            mt = MOD_TYPES[name.split(".")[-1]]; blk = int(name.split(".")[2]); net = 1.0 if name.startswith("encoder") else 0.0
+            parts = name.split(".")
+            mt = MOD_TYPES.get(parts[-1], (0, 0))                               # neutral for non-grid models (Task 6C)
+            blk = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 0
+            net = 1.0 if name.startswith("encoder") else 0.0
             d = [math.log(i) / math.log(512), math.log(o) / math.log(512), net, float(blk), float(mt[0]), float(mt[1])]
             desc.append(d)
         self.register_buffer("slot_desc", torch.tensor([desc[s // 2] for s in range(n_slots)], dtype=torch.float32))
@@ -143,7 +148,7 @@ class UpdateGenerator(nn.Module):
                 for j in range(len(FEAT_EMA)):
                     new_state["e"][j].append(state["e"][j][i])
                 new_state["s2"].append(state["s2"][i])
-        out = []
+        out, comps = [], []
         for i, ((slot, l, fac, shape), p, m, denom, bc1) in enumerate(zip(layout, ts, ms, ds, bcs)):
             alpha_scale = torch.exp(self.log_alpha[slot])
             if self.cfg["base"] is not None:
@@ -153,9 +158,15 @@ class UpdateGenerator(nn.Module):
                 q = torch.addcdiv(p, m * scale, denom, value=-(self.lr0 / bc1))
             else:
                 q = p
+            q_base = q
             if self.cfg["residual"]:
                 amp = (alpha_scale if self.cfg["base"] != "fixed" else 1.0) * self.sigma0 * torch.exp(self.log_sigma[slot])
                 q = q + self.lr0 * amp * torch.tanh(o2[i])
+            if self.log_components:                                             # diagnostics only; no effect on q
+                comps.append({"conventional": float((q_base - p).detach().norm()), "learned": float((q - q_base).detach().norm()),
+                              "cos": float(F.cosine_similarity((q_base - p).detach().reshape(1, -1), (q - q_base).detach().reshape(1, -1), eps=1e-30)[0])})
             new_state["du"].append(sg(q - p))
             out.append(q)
+        if self.log_components:
+            self.last_components = comps
         return out, new_state

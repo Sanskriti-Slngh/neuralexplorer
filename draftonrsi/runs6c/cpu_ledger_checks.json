@@ -1,0 +1,36 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task6c:validate",
+   "cpu_s": 0.15,
+   "status": "ok",
+   "pid": 25598
+  },
+  {
+   "name": "task6c:smoke",
+   "cpu_s": 1.29,
+   "status": "ok",
+   "pid": 25607
+  },
+  {
+   "name": "task6c:profile",
+   "cpu_s": 2.84,
+   "status": "ok",
+   "pid": 25621
+  },
+  {
+   "name": "task6c:profile",
+   "cpu_s": 2.77,
+   "status": "ok",
+   "pid": 25645
+  },
+  {
+   "name": "task6c:smoke",
+   "cpu_s": 1.3,
+   "status": "ok",
+   "pid": 25653
+  }
+ ],
+ "used_s": 8.35
+}

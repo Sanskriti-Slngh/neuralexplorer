@@ -1,0 +1,36 @@
+{
+ "variant": "G1",
+ "lr0": 0.1,
+ "log": {
+  "curve": [
+   {
+    "step": 1,
+    "t": 0.01,
+    "grad_norm": 1.0492213141293587,
+    "group_grad_norms": {
+     "log_alpha": 0.1908318668222153,
+     "log_sigma": 0.0,
+     "enc_summary": 0.0,
+     "ctx1": 0.0,
+     "ctx2": 0.0,
+     "slot_emb": 0.0,
+     "coord1": 0.0,
+     "coord2": 0.0,
+     "coord_out": 1.0317211661241068,
+     "film": 0.0
+    },
+    "eval_norm_mse": 0.35367212319251734,
+    "eval_norm_mse_k1": 1.0327816231638667,
+    "mag": 0.07422069482731569,
+    "smooth": 0.002935568139861385
+   }
+  ],
+  "meta_steps": 6,
+  "adapt_fwd": 96,
+  "adapt_bwd": 96,
+  "wall_s": 0.057508230209350586,
+  "mode": "first",
+  "K": 8,
+  "val_in_residual_K8": 0.24527151323499197
+ }
+}

@@ -31,7 +31,7 @@ class Held:
     LOCK = False
 
     def __init__(self, episodes):
-        self._eps = list(episodes)
+        self._eps = episodes if isinstance(episodes, dict) else list(episodes)     # dicts: Task 6C linear data
 
     def get(self):
         if Held.LOCK:
@@ -133,15 +133,21 @@ def task_stats(outs, batch, loss_cell, loss_size, prev_loss, keep_graph=False):
 
 
 # ---------------------------------------------------------------- the adaptation loop
-def adapt(ind, space, rule, support, K, dev, mode="first", tau=0.1):
-    if isinstance(support, Held) or not isinstance(support, list):
-        raise TypeError("adapt() receives the support episodes only, as a plain list")
+def adapt_core(space, rule, K, dev, forward, stats, mode="first", tau=0.1, n_support=0):
+    """Problem-independent adaptation loop (shared by the grid tasks and the Task 6C linear environment).
+
+    forward()  -> dict with "loss" (support loss under the currently applied edit) and "rep" (a [n, rep_dim]
+                  task representation for the generator context: grid = encoder rule vectors, linear =
+                  support residuals), plus anything stats() needs.
+    stats(out, prev, keep_graph) -> (8 task statistics, value carried to the next step).
+    """
     dense = getattr(rule, "dense", False)
     st = space.dense_zeros() if dense else space.zeros()
     state = rule.init(space.tensors(st))
     layout = space.slot_layout(dense)
-    log = {"fwd": 0, "bwd": 0, "support_episodes": len(support), "presentations": 0, "t_fwd_bwd": 0.0, "t_rule": 0.0, "trace": [st]}
-    samples = to_samples(support); prev = None
+    log = {"fwd": 0, "bwd": 0, "support_episodes": n_support, "presentations": 0, "t_fwd_bwd": 0.0, "t_rule": 0.0,
+           "trace": [st], "saturated": []}
+    prev = None
     sync = (lambda: torch.mps.synchronize()) if dev.type == "mps" else (lambda: None)
     with adaptation_lock():
         for k in range(1, K + 1):
@@ -153,24 +159,43 @@ def adapt(ind, space, rule, support, K, dev, mode="first", tau=0.1):
             # implement it, the reference (MATH) backend does
             sdpa = sdpa_kernel([SDPBackend.MATH]) if mode == "second" else contextlib.nullcontext()
             with Capture(space, keep_graph=(mode == "second")) as cap, sdpa:
-                outs, b = ind(samples, DEPTH, CANVAS, dev, read_at=[DEPTH])
-                loss, lc, ls = loss_parts(outs[DEPTH], b)
-                grads = torch.autograd.grad(loss, ts_in, create_graph=(mode == "second"))
-            sync(); log["t_fwd_bwd"] += time.time() - t0; log["fwd"] += 1; log["bwd"] += 1; log["presentations"] += len(samples)
+                out = forward()
+                grads = torch.autograd.grad(out["loss"], ts_in, create_graph=(mode == "second"))
+            sync(); log["t_fwd_bwd"] += time.time() - t0; log["fwd"] += 1; log["bwd"] += 1; log["presentations"] += n_support
             t0 = time.time()
             feats = None
             if hasattr(rule, "cfg"):
                 sk, act = cap.features(space.from_tensors(st, ts_in))
-                stats, prev = task_stats(outs[DEPTH], b, lc, ls, prev, keep_graph=(mode == "second"))
-                rv = b["rule_vec"] if mode == "second" else b["rule_vec"].detach()
-                feats = {"sketch": sk, "act": act, "rule_vecs": rv, "task_stats": stats}
+                st_stats, prev = stats(out, prev, mode == "second")
+                rv = out["rep"] if mode == "second" else out["rep"].detach()
+                feats = {"sketch": sk, "act": act, "rule_vecs": rv, "task_stats": st_stats}
             new_ts, state = rule.step(ts, list(grads), state, feats=feats, k=k, K=K, space=space, st=st, layout=layout,
                                       fo=(mode == "first"))
             st = space.project(space.from_tensors(st, new_ts), tau)
+            log["saturated"].append(list(getattr(space, "last_saturated", [])))
             sync(); log["t_rule"] += time.time() - t0
             log["trace"].append(st)
+            if hasattr(rule, "last_components"):
+                log.setdefault("components", []).append(rule.last_components)
     space.clear()
     return st, log
+
+
+def adapt(ind, space, rule, support, K, dev, mode="first", tau=0.1):
+    """Grid tasks (Task 6B): support episodes through the RuleInducer at loop 2."""
+    if isinstance(support, Held) or not isinstance(support, list):
+        raise TypeError("adapt() receives the support episodes only, as a plain list")
+    samples = to_samples(support)
+
+    def forward():
+        outs, b = ind(samples, DEPTH, CANVAS, dev, read_at=[DEPTH])
+        loss, lc, ls = loss_parts(outs[DEPTH], b)
+        return {"loss": loss, "outs": outs[DEPTH], "b": b, "lc": lc, "ls": ls, "rep": b["rule_vec"]}
+
+    def stats(out, prev, keep_graph):
+        return task_stats(out["outs"], out["b"], out["lc"], out["ls"], prev, keep_graph=keep_graph)
+
+    return adapt_core(space, rule, K, dev, forward, stats, mode=mode, tau=tau, n_support=len(samples))
 
 
 # ---------------------------------------------------------------- outer (meta) objective
@@ -180,6 +205,17 @@ def edit_loss(ind, space, st, samples, dev):
     outs, b = ind(samples, DEPTH, CANVAS, dev, read_at=[DEPTH])
     space.clear()
     return loss_per_example(outs[DEPTH], b)[0]
+
+
+def edit_penalties(space, st_K, trace):
+    """(update-magnitude, update-smoothness): sum_l (|dW_l| / |W_l|)^2 and
+    sum_k sum_l |dW_l,k - dW_l,k-1|^2 / |W_l|^2 / K. Neither measures or reduces compute."""
+    mag = sum(r ** 2 for r in space.rel_norms(st_K))
+    smooth = torch.zeros((), device=mag.device, dtype=mag.dtype)
+    if trace is not None and len(trace) > 1:
+        dW = [space.dense(s) for s in trace]
+        smooth = sum(sum((a - b).pow(2).sum() / (w ** 2) for a, b, w in zip(dW[k], dW[k - 1], space.wnorm)) for k in range(1, len(dW))) / (len(dW) - 1)
+    return mag, smooth
 
 
 def meta_objective(ind, space, st_K, st_1, held_eval, held_ret, ret_base, dev, lam_ret=1.0, margin=0.01, lam_mag=0.1,
@@ -192,11 +228,7 @@ def meta_objective(ind, space, st_K, st_1, held_eval, held_ret, ret_base, dev, l
     l1 = edit_loss(ind, space, st_1, Q, dev) if (w_any and st_1 is not None) else torch.zeros((), device=lq.device)
     lr = edit_loss(ind, space, st_K, R, dev)
     ret = torch.clamp(lr - ret_base - margin, min=0.0)
-    mag = sum(r ** 2 for r in space.rel_norms(st_K))
-    smooth = torch.zeros((), device=lq.device)
-    if trace is not None and len(trace) > 1:
-        dW = [space.dense(s) for s in trace]
-        smooth = sum(sum((a - b).pow(2).sum() / (w ** 2) for a, b, w in zip(dW[k], dW[k - 1], space.wnorm)) for k in range(1, len(dW))) / (len(dW) - 1)
+    mag, smooth = edit_penalties(space, st_K, trace)
     total = lq + w_any * l1 + lam_ret * ret + lam_mag * mag + lam_smooth * smooth
     return total, {k: float(v.detach()) for k, v in (("eval", lq), ("eval_k1", l1), ("ret", lr), ("ret_hinge", ret), ("mag", mag), ("smooth", smooth))}
 
