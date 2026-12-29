@@ -122,6 +122,17 @@ def make_contrastive(rng, pool):
     xs = [sample_grid(rng) for _ in range(int(rng.integers(3, 5)))]
     q = sample_grid(rng)
     kind = ["geom", "recol", "mixed"][int(rng.integers(3))]
+    return _contrastive_members(rng, pool, xs, q, kind)
+
+
+def make_contrastive_kind(rng, pool, kind):
+    """As make_contrastive but with the group kind fixed (training stream balancing)."""
+    xs = [sample_grid(rng) for _ in range(int(rng.integers(3, 5)))]
+    q = sample_grid(rng)
+    return _contrastive_members(rng, pool, xs, q, kind)
+
+
+def _contrastive_members(rng, pool, xs, q, kind):
     qc = sorted(set(np.unique(q).tolist()) - {0})
     if kind == "geom":
         ops = list(rng.choice(GEOM, int(rng.integers(2, 4)), replace=False))
@@ -152,8 +163,8 @@ def make_contrastive(rng, pool):
     return members, "accept:" + kind
 
 
-def make_pairing(rng):
-    pa, pb = PAIRING_PAIRS[int(rng.integers(len(PAIRING_PAIRS)))]
+def make_pairing(rng, pair=None):
+    pa, pb = PAIRING_PAIRS[int(rng.integers(len(PAIRING_PAIRS)))] if pair is None else pair
     if rng.random() < 0.5:
         pa, pb = pb, pa
     g = (pb,) + d4_inverse_word((pa,))          # apply pB, then pA^-1  ->  g = pA^-1 o pB
