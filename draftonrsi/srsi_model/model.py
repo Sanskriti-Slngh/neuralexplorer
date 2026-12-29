@@ -9,8 +9,14 @@ The position code is factorised and parameter-free: half the channels are a sinu
 the row and half a sinusoid of the column, defined for any index < MAX_POS. Unseen grid
 sizes up to 30x30 therefore need no new parameters.
 
-Reasoning: h_0 = 0; for t = 1..T: h_t = B2(B1(h_{t-1} + x)). The two pre-norm blocks are
-the same modules at every loop (weights shared), and the input is re-injected every loop.
+Reasoning: h_0 = 0; for t = 1..T: h_t = B2(B1(u_t)). The two pre-norm blocks are the same modules
+at every loop (weights shared), and the input is re-injected every loop. The block input u_t
+depends on ModelConfig.recurrence (Task 5D-R; default "original" = the Task 2-5B model):
+  A "original"  u_t = h_{t-1} + x
+  B "norm"      u_t = RMSNorm(h_{t-1} + x)
+  C "gated"     u_t = RMSNorm(h_{t-1} + g_t * x),  g_t = 2 sigmoid(w . [rms(h_{t-1}); rms(x)] + b)
+                one bounded scalar per token in (0, 2); w = 0, b = 0 at init, so g = 1 and C starts
+                as exactly B. rms() is parameter-free RMS normalisation of the gate's inputs.
 A single shared head reads h_t after any loop:
   * size token  -> output height and width (30-way each)
   * canvas cells -> colour (10-way), non-autoregressively, for every cell of a C x C canvas
@@ -36,6 +42,9 @@ QUERY_PAIR = 6
 MAX_SIDE = 30
 MAX_POS = 64
 EXTENT_INIT_SEED = 12345
+RECURRENCE_INIT_SEED = 23456
+RECURRENCES = ("original", "norm", "gated")
+RMS_EPS = 1e-6
 
 
 @dataclass
@@ -48,6 +57,7 @@ class ModelConfig:
     dropout: float = 0.0
     checkpoint_loops: bool = False
     dim_aware: bool = False   # opt-in extent encoding (Task 5B review); off = the unchanged 409k model
+    recurrence: str = "original"   # "original" (A) | "norm" (B) | "gated" (C); Task 5D-R
 
 
 def sinusoid(n: int, dim: int) -> torch.Tensor:
@@ -115,6 +125,16 @@ class LoopedReasoner(nn.Module):
         self.cell_head = nn.Linear(d, N_COLOURS)
         self.h_head = nn.Linear(d, MAX_SIDE)
         self.w_head = nn.Linear(d, MAX_SIDE)
+        assert cfg.recurrence in RECURRENCES, cfg.recurrence
+        if cfg.recurrence != "original":
+            # Built after every shared module, in a forked RNG with its own seed: shared parameters
+            # and the global RNG stream are identical to the original model built from the same seed.
+            with torch.random.fork_rng(devices=[]):
+                torch.manual_seed(RECURRENCE_INIT_SEED)
+                self.rec_norm = nn.RMSNorm(d, eps=RMS_EPS)            # weight = 1 at init (+d params)
+                if cfg.recurrence == "gated":
+                    self.gate = nn.Linear(2 * d, 1)                   # +2d+1 params
+                    nn.init.zeros_(self.gate.weight); nn.init.zeros_(self.gate.bias)
         if cfg.dim_aware:
             # Learned projection of the fixed sinusoids of (H-1-r, W-1-c) for visible grid tokens
             # (d x d, no bias: +d^2 parameters). Built LAST and inside a forked RNG with its own seed,
@@ -174,8 +194,20 @@ class LoopedReasoner(nn.Module):
                 outs[t] = self.read(h, batch, C)
         return outs
 
+    def block_input(self, h, x):
+        """(u_t, g_t): the block input for state h = h_{t-1}, and the gate (None unless 'gated')."""
+        r = self.cfg.recurrence
+        if r == "original":
+            return h + x, None
+        if r == "norm":
+            return self.rec_norm(h + x), None
+        d = x.shape[-1]
+        z = self.gate(torch.cat([F.rms_norm(h, (d,), eps=RMS_EPS), F.rms_norm(x, (d,), eps=RMS_EPS)], -1))
+        g = 2.0 * torch.sigmoid(z)                                    # [B, L, 1], bounded in (0, 2)
+        return self.rec_norm(h + g * x), g
+
     def _loop(self, h, x, attn_mask):
-        h = h + x
+        h, _ = self.block_input(h, x)
         for blk in self.blocks:
             h = blk(h, attn_mask)
         return h

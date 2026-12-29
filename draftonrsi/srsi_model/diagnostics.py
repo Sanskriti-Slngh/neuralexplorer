@@ -66,6 +66,9 @@ def loop_trace(model, batch, n_loops=None):
       x_norm, h_prev_norm, u_norm, h_norm         mean L2 norm per token
       dh_norm, dh_rel                             ||h_t - h_{t-1}||, and / ||h_{t-1}|| (t >= 2)
       x_over_hprev                                ||x|| / ||h_{t-1}||: weight of the re-injected input (t >= 2)
+      input_over_state                            ||g_t x|| / ||h_{t-1}|| (= x_over_hprev unless gated)
+      u_rms                                       RMS of the block input u_t (~ RMSNorm weight for B, C)
+      gate_mean / std / min / max / saturated     variant C only; saturated = share of g < 0.1 or > 1.9
       cos_h_x, cos_h_hprev                        cosine of h_t with x and with h_{t-1}
       h_over_tx                                   ||h_t|| / (t ||x||): 1 if h_t were pure accumulation t * x
       block{k}_attn, block{k}_ffn                 mean norm of each residual update inside the blocks
@@ -91,7 +94,8 @@ def loop_trace(model, batch, n_loops=None):
     h = torch.zeros_like(x); z_prev = None
     rows, states = [], []
     for t in range(1, n_loops + 1):
-        u = h + x
+        u, gate = model.block_input(h, x)                  # the model's own recurrence (A / B / C)
+        gx = x if gate is None else gate * x               # input actually re-injected this loop
         z = u; parts = {}
         for k, blk in enumerate(model.blocks):
             z, ua, uf = _block_parts(blk, z, attn_mask)
@@ -101,11 +105,18 @@ def loop_trace(model, batch, n_loops=None):
         for g, m in groups.items():
             s = {"x_norm": nm(x, m), "h_prev_norm": nm(h, m), "u_norm": nm(u, m), "h_norm": nm(hn, m),
                  "dh_norm": nm(hn - h, m), "cos_h_x": cos(hn, x, m)}
+            s["u_rms"] = float((u.pow(2).mean(-1).sqrt())[m].mean()) if m.any() else None
             if t >= 2:
                 hp = h.norm(dim=-1).clamp_min(1e-8)
                 s["dh_rel"] = float(((hn - h).norm(dim=-1) / hp)[m].mean()) if m.any() else None
                 s["x_over_hprev"] = float((x.norm(dim=-1) / hp)[m].mean()) if m.any() else None
+                s["input_over_state"] = float((gx.norm(dim=-1) / hp)[m].mean()) if m.any() else None
                 s["cos_h_hprev"] = cos(hn, h, m)
+            if gate is not None and m.any():
+                gv = gate[..., 0][m]
+                s["gate_mean"] = float(gv.mean()); s["gate_std"] = float(gv.std()) if gv.numel() > 1 else 0.0
+                s["gate_min"] = float(gv.min()); s["gate_max"] = float(gv.max())
+                s["gate_saturated"] = float(((gv < 0.1) | (gv > 1.9)).float().mean())
             s["h_over_tx"] = float((hn.norm(dim=-1) / (t * x.norm(dim=-1).clamp_min(1e-8)))[m].mean()) if m.any() else None
             for name, v in parts.items():
                 s[name] = nm(v, m)

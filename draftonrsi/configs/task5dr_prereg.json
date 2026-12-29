@@ -1,0 +1,18 @@
+{
+ "task": "5D-R: repair and evaluate recurrent computation",
+ "written": "2026-12-29, before any 5D-R training",
+ "variants": {"A": "original: h' = B(h + x)", "B": "norm: h' = B(RMSNorm(h + x))", "C": "gated: h' = B(RMSNorm(h + g(h, x) x)), g = 2 sigmoid(w.[rms h; rms x] + b) in (0, 2), w = b = 0 at init"},
+ "matched": ["torch seed 0, identical shared initial weights (asserted)", "identical batch sequence", "AdamW (0.9, 0.95) lr 1e-3, 20-step warm-up, no weight decay, clip 1.0", "supervision at one fixed loop (2 for stage 1, 8 for flood fill)", "identical step counts", "matched compute: curves carry training wall time"],
+ "decision_rule": {
+  "statement": "B or C is preferable to A only if ALL of 1-3 hold; otherwise A is retained. Changing hidden states alone is not evidence; dynamism is never a selection criterion.",
+  "1_controls_accumulation": "flood held-out, mean ||h_16|| / ||h_2|| <= 2 (A grows ~linearly, ~8)",
+  "2_preserves_execution": "each of the 4 isolated tasks: final held-out exact at loop 2 >= A's - 0.05",
+  "3_useful_computation": {
+   "a": "flood held-out, exact at loop 8 on the hard bins (d >= 5: bins 5-6, 7-8, >= 9; 192 grids) >= A's + 0.05, both at equal steps and at equal training wall time",
+   "b": "flood held-out, exact at loop 16 >= exact at loop 8 - 0.02 (extra loops do not destroy answers)"
+  },
+  "tie_break": "if B and C both qualify, prefer B unless C exceeds B by >= 0.05 on 3a",
+  "caveat": "single seed; on 192 hard grids SE ~ 3.5 points, so 0.05 is ~1.4 SE"
+ },
+ "budget": {"training_gpu_s_cap": 900, "profile_gpu_s_cap": 120, "analysis_gpu_s_cap": 300, "note": "GPU option chosen (not CPU); tests run on CPU and are reported separately"}
+}
