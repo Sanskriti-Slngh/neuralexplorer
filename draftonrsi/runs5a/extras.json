@@ -1,0 +1,39 @@
+{
+ "enumeration_cost": {
+  "programs_in_bound": "(spatial word, colour map) pairs with |s| + d(phi) <= 2: 2341 + 5 x 73 + 25 = 2731; these cover all 6,007 explicit token sequences of <= 2 operations",
+  "check_ms": {
+   "50": 0.5989999999999607,
+   "90": 0.7392000000000288,
+   "99": 0.919459999999987
+  },
+  "unordered_check_ms_pairing": {
+   "50": 3.131999999999996,
+   "90": 4.081599999999986,
+   "99": 7.347760000000112
+  },
+  "n_consistent_programs": {
+   "50": 33.0,
+   "90": 49.0,
+   "99": 57.0
+  },
+  "n_dev_episodes": 659
+ },
+ "examples": [
+  "L1_C.png",
+  "L1_H.png",
+  "L1_R.png",
+  "L1_RECOL.png",
+  "L1_S.png",
+  "L1_V.png",
+  "L2_contrastive_geom.png",
+  "L2_contrastive_mixed.png",
+  "L2_contrastive_recol.png",
+  "L2_pairing.png",
+  "heldout_recol_dev.png"
+ ],
+ "cpu_s_extras_excl_rebuild": 2.62,
+ "rebuild_reproducibility": {
+  "files_compared": 9,
+  "differing": []
+ }
+}

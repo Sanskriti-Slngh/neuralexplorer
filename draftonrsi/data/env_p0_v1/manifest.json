@@ -1,0 +1,192 @@
+{
+ "dataset": "srsi-env-p0-v1",
+ "seed": "srsi-env-p0-v1",
+ "splits": {
+  "train": {
+   "n_episodes": 3672,
+   "partitions": {
+    "train": 3672
+   },
+   "units": {
+    "single": 1422,
+    "contrastive": 674,
+    "pairing": 349
+   },
+   "episodes_by_kind": {
+    "single": 1422,
+    "contrastive": 1552,
+    "pairing": 698
+   },
+   "heldout_param_episodes": 0
+  },
+  "eval": {
+   "n_episodes": 671,
+   "partitions": {
+    "eval": 671
+   },
+   "units": {
+    "single": 304,
+    "contrastive": 102,
+    "pairing": 67
+   },
+   "episodes_by_kind": {
+    "single": 304,
+    "contrastive": 233,
+    "pairing": 134
+   },
+   "heldout_param_episodes": 50
+  },
+  "dev": {
+   "n_episodes": 659,
+   "partitions": {
+    "dev": 659
+   },
+   "units": {
+    "single": 274,
+    "contrastive": 97,
+    "pairing": 84
+   },
+   "episodes_by_kind": {
+    "single": 274,
+    "contrastive": 217,
+    "pairing": 168
+   },
+   "heldout_param_episodes": 55
+  }
+ },
+ "file_sha256": {
+  "privileged/dev.jsonl": "725681cc5d4a6c4574fc6db2473ba4d80dd8647a2b0293349c3ec0f868d4ee3b",
+  "privileged/eval.jsonl": "4c668ac9c16805180d292d80f08df5c103435ecd14bfaf1b03678e5dc54a9266",
+  "privileged/train.jsonl": "92dfb260ad6ffa0f89cd024710b976de2e760dba69b4482363e00664100ee277",
+  "public/dev.npz": "8cd76adb39d7b019337491a35a81e6ddebcbf9faac35df4f4edd19bb0ba1221c",
+  "public/eval.npz": "7ef77af66d662310af8528a54bafb6404bca7431d661b5ca8b541143391731b5",
+  "public/train.npz": "45bb71107ed36a2acb83ff396ca1a65b2e5be473176d19d787a4a8e167700b79",
+  "sealed/eval_targets.npz": "f2f2e319d1e2b37d12af7362bd1b3beb7f2b6e99370a661419195c755b29240e",
+  "targets/dev.npz": "a0c44fa7967dddf9cc3abf845aa267d702f251a2e947bd8b23dc4ba9a082b759",
+  "targets/train.npz": "533875b403577e99274771fb458144d5224cf644e73eea6df757d142b8b9f3b8"
+ },
+ "generation": {
+  "attempts": {
+   "single": 5940,
+   "contrastive": 2949,
+   "pairing": 2616
+  },
+  "accepted_units": {
+   "single": 2000,
+   "contrastive": 873,
+   "pairing": 500
+  },
+  "accepted_episodes": {
+   "single": 2000,
+   "contrastive_episodes": 2002,
+   "pairing_groups": 500
+  },
+  "rejections": {
+   "single": {
+    "degenerate:all_demo_outputs_equal_inputs": 455,
+    "reject:ambiguous": 3191,
+    "degenerate:query_answer_equals_query_input": 247,
+    "heldout_pair_outside_its_split": 2,
+    "recol:no_param_in_pool": 38,
+    "degenerate:query_answer_equals_a_demo_output": 2,
+    "reject:consistent_program_undefined_on_query": 3,
+    "duplicate_or_shared_query_answer_across_splits": 2
+   },
+   "contrastive": {
+    "contrastive:reject:ambiguous": 989,
+    "contrastive:degenerate:all_demo_outputs_equal_inputs": 817,
+    "contrastive:degenerate:query_answer_equals_query_input": 88,
+    "contrastive:pool": 155,
+    "contrastive:degenerate:query_answer_equals_a_demo_output": 3,
+    "heldout_pair_outside_its_split": 17,
+    "duplicate_or_shared_query_answer_across_splits": 4,
+    "contrastive:answers_not_distinct": 3
+   },
+   "pairing": {
+    "pairing:reject:ambiguous": 2112,
+    "duplicate_or_shared_query_answer_across_splits": 4
+   }
+  },
+  "acceptance_rate": {
+   "single": 0.3367003367003367,
+   "contrastive": 0.2960325534079349,
+   "pairing": 0.191131498470948
+  },
+  "cpu_s_generation": 11.67,
+  "cpu_s_in_builders_incl_checks": 11.52,
+  "heldout_pairs": {
+   "dev": [
+    [
+     3,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "eval": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     7,
+     6
+    ]
+   ]
+  },
+  "peak_rss_MB": 74.109375,
+  "cpu_s_total_incl_write": 11.8
+ },
+ "identifiability_bound": "unique answer among ALL programs of <= 2 operations over {ROT90, FLIPH, FLIPV, SHIFT(right), CROP, RECOL(a->b) for all 72 ordered colour pairs} plus identity, checked exhaustively on the actual demonstrations and query (srsi_env.identify); no claim beyond this vocabulary or beyond depth 2",
+ "vocabulary": [
+  "ROT90",
+  "FLIPH",
+  "FLIPV",
+  "SHIFT(right)",
+  "CROP",
+  "RECOL(a->b)"
+ ],
+ "max_side": 8
+}

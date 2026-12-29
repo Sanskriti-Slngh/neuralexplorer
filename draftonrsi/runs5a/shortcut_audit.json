@@ -1,0 +1,373 @@
+{
+ "structural_all_splits": {
+  "train": {
+   "contrastive:groups": 674,
+   "contrastive:identical_demo_inputs": 674,
+   "contrastive:identical_query": 674,
+   "contrastive:pairwise_distinct_answers": 674,
+   "pairing:groups": 349,
+   "pairing:identical_demo_inputs": 349,
+   "pairing:identical_query": 349,
+   "pairing:pairwise_distinct_answers": 349,
+   "pairing:identical_unordered_outputs": 349,
+   "pairing:different_ordered_pairing": 349,
+   "recol_episodes": 1079,
+   "train_recol_uses_heldout_pair": 0,
+   "train:heldout_param_episodes": 0
+  },
+  "eval": {
+   "contrastive:groups": 102,
+   "contrastive:identical_demo_inputs": 102,
+   "contrastive:identical_query": 102,
+   "contrastive:pairwise_distinct_answers": 102,
+   "pairing:groups": 67,
+   "pairing:identical_demo_inputs": 67,
+   "pairing:identical_query": 67,
+   "pairing:pairwise_distinct_answers": 67,
+   "pairing:identical_unordered_outputs": 67,
+   "pairing:different_ordered_pairing": 67,
+   "recol_episodes": 148,
+   "eval_uses_dev_heldout_pair": 0,
+   "eval:heldout_param_episodes": 50
+  },
+  "dev": {
+   "contrastive:groups": 97,
+   "contrastive:identical_demo_inputs": 97,
+   "contrastive:identical_query": 97,
+   "contrastive:pairwise_distinct_answers": 97,
+   "pairing:groups": 84,
+   "pairing:identical_demo_inputs": 84,
+   "pairing:identical_query": 84,
+   "pairing:pairwise_distinct_answers": 84,
+   "pairing:identical_unordered_outputs": 84,
+   "pairing:different_ordered_pairing": 84,
+   "recol_episodes": 112,
+   "dev_uses_eval_heldout_pair": 0,
+   "dev:heldout_param_episodes": 55
+  },
+  "units_in_more_than_one_split": 0,
+  "episodes_in_more_than_one_split": 0,
+  "query_answer_pairs_in_more_than_one_split": 0
+ },
+ "predictive_train_dev": {
+  "input_only_rule_classifier_single": {
+   "dev_accuracy": 0.22262773722627738,
+   "ci95": [
+    0.17153284671532848,
+    0.2737226277372263
+   ],
+   "majority_class_rate_dev": 0.19343065693430658,
+   "chance_uniform": 0.16666666666666666,
+   "train_accuracy": 0.2848101265822785,
+   "n_dev": 274,
+   "per_class_dev_accuracy": {
+    "R": 0.23255813953488372,
+    "H": 0.25,
+    "V": 0.07547169811320754,
+    "S": 0.39622641509433965,
+    "C": 0.14285714285714285,
+    "RECOL": 0.22857142857142856
+   }
+  },
+  "train_by_category": {
+   "single": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 230,
+    "query_only:apply_R:groups_complete": 230,
+    "query_only:apply_H:episodes_correct": 266,
+    "query_only:apply_H:groups_complete": 266,
+    "query_only:apply_V:episodes_correct": 234,
+    "query_only:apply_V:groups_complete": 234,
+    "query_only:apply_S:episodes_correct": 301,
+    "query_only:apply_S:groups_complete": 301,
+    "query_only:apply_C:episodes_correct": 176,
+    "query_only:apply_C:groups_complete": 176,
+    "episodes": 1422,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 244,
+    "dims_rule_a_query_or_last_output": 1047,
+    "dims_rule_b_with_transpose": 1251,
+    "output_shape_differs_from_query": 306,
+    "groups": 1422
+   },
+   "contrastive:recol": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 0,
+    "query_only:apply_R:groups_complete": 0,
+    "query_only:apply_H:episodes_correct": 0,
+    "query_only:apply_H:groups_complete": 0,
+    "query_only:apply_V:episodes_correct": 0,
+    "query_only:apply_V:groups_complete": 0,
+    "query_only:apply_S:episodes_correct": 0,
+    "query_only:apply_S:groups_complete": 0,
+    "query_only:apply_C:episodes_correct": 0,
+    "query_only:apply_C:groups_complete": 0,
+    "input_only_classifier:groups_all_members_op_type_correct": 49,
+    "input_only_classifier:identical_prediction_across_members": 245,
+    "episodes": 607,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 607,
+    "dims_rule_a_query_or_last_output": 607,
+    "dims_rule_b_with_transpose": 607,
+    "output_shape_differs_from_query": 0,
+    "groups": 245
+   },
+   "contrastive:geom": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 99,
+    "query_only:apply_R:groups_complete": 0,
+    "query_only:apply_H:episodes_correct": 104,
+    "query_only:apply_H:groups_complete": 0,
+    "query_only:apply_V:episodes_correct": 95,
+    "query_only:apply_V:groups_complete": 0,
+    "query_only:apply_S:episodes_correct": 116,
+    "query_only:apply_S:groups_complete": 0,
+    "query_only:apply_C:episodes_correct": 84,
+    "query_only:apply_C:groups_complete": 0,
+    "input_only_classifier:groups_all_members_op_type_correct": 0,
+    "input_only_classifier:identical_prediction_across_members": 201,
+    "episodes": 489,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 0,
+    "dims_rule_a_query_or_last_output": 313,
+    "dims_rule_b_with_transpose": 404,
+    "output_shape_differs_from_query": 144,
+    "groups": 201
+   },
+   "contrastive:mixed": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 48,
+    "query_only:apply_R:groups_complete": 0,
+    "query_only:apply_H:episodes_correct": 56,
+    "query_only:apply_H:groups_complete": 0,
+    "query_only:apply_V:episodes_correct": 43,
+    "query_only:apply_V:groups_complete": 0,
+    "query_only:apply_S:episodes_correct": 50,
+    "query_only:apply_S:groups_complete": 0,
+    "query_only:apply_C:episodes_correct": 33,
+    "query_only:apply_C:groups_complete": 0,
+    "input_only_classifier:groups_all_members_op_type_correct": 0,
+    "input_only_classifier:identical_prediction_across_members": 228,
+    "episodes": 456,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 228,
+    "dims_rule_a_query_or_last_output": 382,
+    "dims_rule_b_with_transpose": 426,
+    "output_shape_differs_from_query": 58,
+    "groups": 228
+   },
+   "pairing": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 229,
+    "query_only:apply_R:groups_complete": 0,
+    "query_only:apply_H:episodes_correct": 242,
+    "query_only:apply_H:groups_complete": 0,
+    "query_only:apply_V:episodes_correct": 227,
+    "query_only:apply_V:groups_complete": 0,
+    "query_only:apply_S:episodes_correct": 11,
+    "query_only:apply_S:groups_complete": 0,
+    "query_only:apply_C:episodes_correct": 0,
+    "query_only:apply_C:groups_complete": 0,
+    "input_only_classifier:groups_all_members_op_type_correct": 0,
+    "input_only_classifier:identical_prediction_across_members": 349,
+    "episodes": 698,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 0,
+    "dims_rule_a_query_or_last_output": 506,
+    "dims_rule_b_with_transpose": 670,
+    "output_shape_differs_from_query": 107,
+    "groups": 349
+   }
+  },
+  "dev_by_category": {
+   "single": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 43,
+    "query_only:apply_R:groups_complete": 43,
+    "query_only:apply_H:episodes_correct": 49,
+    "query_only:apply_H:groups_complete": 49,
+    "query_only:apply_V:episodes_correct": 53,
+    "query_only:apply_V:groups_complete": 53,
+    "query_only:apply_S:episodes_correct": 54,
+    "query_only:apply_S:groups_complete": 54,
+    "query_only:apply_C:episodes_correct": 42,
+    "query_only:apply_C:groups_complete": 42,
+    "episodes": 274,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 35,
+    "dims_rule_a_query_or_last_output": 196,
+    "dims_rule_b_with_transpose": 232,
+    "output_shape_differs_from_query": 61,
+    "groups": 274
+   },
+   "contrastive:recol": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 0,
+    "query_only:apply_R:groups_complete": 0,
+    "query_only:apply_H:episodes_correct": 0,
+    "query_only:apply_H:groups_complete": 0,
+    "query_only:apply_V:episodes_correct": 0,
+    "query_only:apply_V:groups_complete": 0,
+    "query_only:apply_S:episodes_correct": 0,
+    "query_only:apply_S:groups_complete": 0,
+    "query_only:apply_C:episodes_correct": 0,
+    "query_only:apply_C:groups_complete": 0,
+    "input_only_classifier:groups_all_members_op_type_correct": 3,
+    "input_only_classifier:identical_prediction_across_members": 17,
+    "episodes": 40,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 40,
+    "dims_rule_a_query_or_last_output": 40,
+    "dims_rule_b_with_transpose": 40,
+    "output_shape_differs_from_query": 0,
+    "groups": 17
+   },
+   "contrastive:geom": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 21,
+    "query_only:apply_R:groups_complete": 0,
+    "query_only:apply_H:episodes_correct": 19,
+    "query_only:apply_H:groups_complete": 0,
+    "query_only:apply_V:episodes_correct": 23,
+    "query_only:apply_V:groups_complete": 0,
+    "query_only:apply_S:episodes_correct": 25,
+    "query_only:apply_S:groups_complete": 0,
+    "query_only:apply_C:episodes_correct": 18,
+    "query_only:apply_C:groups_complete": 0,
+    "input_only_classifier:groups_all_members_op_type_correct": 0,
+    "input_only_classifier:identical_prediction_across_members": 43,
+    "episodes": 103,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 0,
+    "dims_rule_a_query_or_last_output": 69,
+    "dims_rule_b_with_transpose": 89,
+    "output_shape_differs_from_query": 31,
+    "groups": 43
+   },
+   "contrastive:mixed": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 7,
+    "query_only:apply_R:groups_complete": 0,
+    "query_only:apply_H:episodes_correct": 5,
+    "query_only:apply_H:groups_complete": 0,
+    "query_only:apply_V:episodes_correct": 8,
+    "query_only:apply_V:groups_complete": 0,
+    "query_only:apply_S:episodes_correct": 11,
+    "query_only:apply_S:groups_complete": 0,
+    "query_only:apply_C:episodes_correct": 8,
+    "query_only:apply_C:groups_complete": 0,
+    "input_only_classifier:groups_all_members_op_type_correct": 0,
+    "input_only_classifier:identical_prediction_across_members": 37,
+    "episodes": 74,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 37,
+    "dims_rule_a_query_or_last_output": 59,
+    "dims_rule_b_with_transpose": 66,
+    "output_shape_differs_from_query": 13,
+    "groups": 37
+   },
+   "pairing": {
+    "query_only:copy_query:episodes_correct": 0,
+    "query_only:copy_query:groups_complete": 0,
+    "query_only:apply_R:episodes_correct": 54,
+    "query_only:apply_R:groups_complete": 0,
+    "query_only:apply_H:episodes_correct": 59,
+    "query_only:apply_H:groups_complete": 0,
+    "query_only:apply_V:episodes_correct": 55,
+    "query_only:apply_V:groups_complete": 0,
+    "query_only:apply_S:episodes_correct": 4,
+    "query_only:apply_S:groups_complete": 0,
+    "query_only:apply_C:episodes_correct": 0,
+    "query_only:apply_C:groups_complete": 0,
+    "input_only_classifier:groups_all_members_op_type_correct": 0,
+    "input_only_classifier:identical_prediction_across_members": 84,
+    "episodes": 168,
+    "copy_last_demo_output": 0,
+    "copy_any_demo_output": 0,
+    "colour_map_heuristic": 0,
+    "dims_rule_a_query_or_last_output": 121,
+    "dims_rule_b_with_transpose": 158,
+    "output_shape_differs_from_query": 29,
+    "groups": 84
+   }
+  },
+  "dev_unordered_demo_predictor": {
+   "single": {
+    "n": 274,
+    "unique_and_correct": 274
+   },
+   "contrastive": {
+    "n": 217,
+    "unique_and_correct": 217
+   },
+   "pairing": {
+    "n": 168,
+    "multiple_answers": 168
+   }
+  },
+  "dev_shuffled_pairings": {
+   "single": {
+    "n": 274,
+    "no_consistent_program": 274
+   },
+   "contrastive": {
+    "n": 217,
+    "no_consistent_program": 217
+   },
+   "pairing": {
+    "n": 168,
+    "no_consistent_program": 147,
+    "unique_different_answer": 21
+   }
+  },
+  "train_unordered_demo_predictor": {
+   "contrastive": {
+    "n": 234,
+    "unique_and_correct": 234
+   },
+   "single": {
+    "n": 218,
+    "unique_and_correct": 218
+   },
+   "pairing": {
+    "n": 135,
+    "multiple_answers": 135
+   }
+  },
+  "train_shuffled_pairings": {
+   "contrastive": {
+    "n": 234,
+    "no_consistent_program": 234
+   },
+   "single": {
+    "n": 218,
+    "no_consistent_program": 218
+   },
+   "pairing": {
+    "n": 135,
+    "no_consistent_program": 126,
+    "unique_different_answer": 9
+   }
+  }
+ },
+ "note": "predictive baselines on train/dev only; eval pool never scored by any predictor",
+ "cpu_s": 3.24
+}
