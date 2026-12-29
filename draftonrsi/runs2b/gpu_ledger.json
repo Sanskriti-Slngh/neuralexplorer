@@ -7,7 +7,15 @@
    "wall_s": 41.8,
    "status": "ok",
    "pid": 73748
+  },
+  {
+   "name": "train2b:train",
+   "start": 1798521891.777153,
+   "wall_s": 2273.3,
+   "status": "interrupted_power_loss",
+   "pid": 73804,
+   "note": "battery died ~22:02; wall_s = last heartbeat (2243.3 s) + 30 s heartbeat interval (conservative upper bound)"
   }
  ],
- "used_s": 41.8
+ "used_s": 2315.1
 }
