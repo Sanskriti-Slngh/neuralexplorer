@@ -1,0 +1,70 @@
+{
+ "n": 64,
+ "by_op": {
+  "COPY": 16,
+  "FLIPH": 16,
+  "FLIPV": 16,
+  "ROT90": 16
+ },
+ "curve": [
+  {
+   "step": 1,
+   "loss": 1.0281051397323608,
+   "nearest_acc": 0.25,
+   "nmse": 0.9445998072624207,
+   "cosine": 0.36307159066200256,
+   "rule_norm": 7.550666809082031,
+   "nearest_by_op": {
+    "COPY": 1.0,
+    "FLIPH": 0.0,
+    "FLIPV": 0.0,
+    "ROT90": 0.0
+   }
+  },
+  {
+   "step": 50,
+   "loss": 0.6230971217155457,
+   "nearest_acc": 0.453125,
+   "nmse": 0.6136760711669922,
+   "cosine": 0.6149364709854126,
+   "rule_norm": 7.312125205993652,
+   "nearest_by_op": {
+    "COPY": 0.4375,
+    "FLIPH": 0.5,
+    "FLIPV": 0.875,
+    "ROT90": 0.0
+   }
+  },
+  {
+   "step": 100,
+   "loss": 0.03895196318626404,
+   "nearest_acc": 0.984375,
+   "nmse": 0.035915739834308624,
+   "cosine": 0.9819332361221313,
+   "rule_norm": 11.957176208496094,
+   "nearest_by_op": {
+    "COPY": 1.0,
+    "FLIPH": 1.0,
+    "FLIPV": 0.9375,
+    "ROT90": 1.0
+   }
+  },
+  {
+   "step": 150,
+   "loss": 0.0014228287618607283,
+   "nearest_acc": 1.0,
+   "nmse": 0.00137963960878551,
+   "cosine": 0.9993389248847961,
+   "rule_norm": 12.022868156433105,
+   "nearest_by_op": {
+    "COPY": 1.0,
+    "FLIPH": 1.0,
+    "FLIPV": 1.0,
+    "ROT90": 1.0
+   }
+  }
+ ],
+ "passed": true,
+ "steps": 150,
+ "criterion": "nearest_acc == 1.0 and nmse < 0.05 on the 64 training episodes"
+}

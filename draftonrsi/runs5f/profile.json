@@ -1,0 +1,13 @@
+{
+ "A": {
+  "gpu_step_s_median": 0.019232511520385742,
+  "batch_gen_s_median": 0.0019333362579345703
+ },
+ "B": {
+  "gpu_step_s_median": 0.02363753318786621,
+  "batch_gen_s_median": 0.0019305944442749023
+ },
+ "monitor_eval_s": 0.9240710735321045,
+ "n_monitor": 196,
+ "n_final": 760
+}
