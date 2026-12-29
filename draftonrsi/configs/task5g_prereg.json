@@ -1,0 +1,21 @@
+{
+ "task": "5G: discovery of unfamiliar compositional rules",
+ "written": "2026-12-29, before any 5G training or evaluation",
+ "model": "Task 5F Phase B encoder (runs5f/ckpt/phaseB_final.pt) + unchanged Task 5D backbone; no op ids, target embeddings or programs as input; no recurrence changes",
+ "unfamiliar_rules": ["ROT180", "ROT270 (counter-clockwise)", "TRANSPOSE (main diagonal)", "ANTITRANSPOSE"],
+ "uniqueness": "every unfamiliar-rule grid has 8 pairwise-different D4 images: one demonstration identifies the rule among all 8 D4 elements and the 8 query answers differ; ambiguous grids excluded",
+ "sets": "fresh, mutually disjoint, excluding every earlier evaluation grid: unfamiliar final (32 square + 32 rectangular counterfactual groups over the 4 new rules, 60 verified pairing-dependent), familiar final (Task 5F generator: 24 mixed + 24 square groups, 36 pairing), and separate unfamiliar / familiar ADAPT-VAL sets used only for learning-rate selection",
+ "phase_A": "zero-shot evaluation of the 5F model on the unfamiliar final set (loop 2; loops 1/4 diagnostic): exact, cell, fg metrics, per rule, which D4 output each prediction equals, latent norms / distances / separation",
+ "phase_B_trigger": "run if zero-shot unfamiliar exact <= 0.80",
+ "phase_B_arms": {"enc": "encoder only, backbone frozen", "lora": "encoder + rank-4 LoRA on every backbone AdaptableLinear (B = 0 start), base frozen", "full": "encoder + all backbone weights (diagnostic ceiling)"},
+ "phase_B_protocol": "query loss only; every run starts from the identical Phase B weights; adaptation batch = 24 unfamiliar-rule episodes (6 per rule, square + rectangular, 1 or 3-4 demos) + 8 familiar replay episodes, fresh grids, identical across arms for a seed; AdamW constant lr, no weight decay, clip 1.0; measured after 0, 1, 2, 4, 8, 16, 32 updates",
+ "lr_selection": "grid enc {1e-3, 3e-3, 1e-2}, lora {1e-3, 3e-3, 1e-2}, full {1e-4, 3e-4, 1e-3}; pick by unfamiliar ADAPT-VAL exact after 32 updates (seed 0), tie -> familiar ADAPT-VAL, tie -> smaller lr; final sets never used for selection",
+ "main_runs": "each arm at its selected lr, seeds 0, 1, 2 (different adaptation streams); final sets evaluated at every update count",
+ "success_criteria_per_arm_at_32_updates_mean_of_3_seeds": {
+  "unfamiliar_exact": ">= 0.70 on fresh grids never used for adaptation (learning, not memorisation; the seen-vs-fresh gap is reported)",
+  "improvement_over_zero_shot": ">= 0.20 absolute, unless zero-shot already > 0.80",
+  "familiar_retention": "familiar final exact >= initial (5F model, same set) - 0.05"
+ },
+ "reported": ["per-rule results and failures", "update curves", "adaptation compute (update seconds, trainable parameters)", "seen adaptation episodes vs fresh evaluation"],
+ "budget": {"training_gpu_s_cap": 900, "profile_cap_s": 120, "evaluation_cap_s": 300, "note": "adaptation processes run evaluations in-process; their whole wall time is charged to the training ledger, and update time is reported separately"}
+}
