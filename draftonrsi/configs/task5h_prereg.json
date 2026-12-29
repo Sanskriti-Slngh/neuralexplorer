@@ -1,0 +1,21 @@
+{
+ "task": "5H: conventional learning ceiling for unfamiliar rules",
+ "written": "2026-12-29, before any 5H training",
+ "start": "Task 5F Phase B encoder + unchanged Task 5D backbone; every run from these identical weights (seed 0)",
+ "arms": {"enc": "encoder only", "lora": "encoder + rank-4 LoRA (base frozen)", "full": "encoder + all backbone weights"},
+ "loss": "query loss only; no representation supervision; no new components in the primary arms",
+ "replay": {"balanced": "16 unfamiliar (4 per rule) + 16 familiar (4 per op)", "r25": "24 unfamiliar + 8 familiar (Task 5G configuration)"},
+ "schedule": "AdamW (0.9, 0.95), no weight decay, clip 1.0; warm-up over 5% of the schedule then cosine to 5% of peak. Main runs: one shared schedule of length 8,192, evaluated at 0, 64, 128, 256, 512, 1024, 2048, 4096 (and 8192 if extended)",
+ "sets": "fresh and disjoint from every earlier set INCLUDING the 5G final and ADAPT-VAL sets: unfamiliar / familiar FINAL (trajectories only, never used for a choice), unfamiliar / familiar ADAPT-VAL (all choices)",
+ "decisions": {
+  "1_lr_sweep": "each arm x lr in {1e-5, 1e-4, 1e-3}, balanced replay, its own 256-update warm-up + cosine schedule; select per arm by unfamiliar ADAPT-VAL exact at 256, tie -> familiar ADAPT-VAL, tie -> smaller lr",
+  "2_replay_comparison_arm": "the arm with the highest sweep unfamiliar ADAPT-VAL exact at its selected lr, tie -> higher unfamiliar ADAPT-VAL cell accuracy, tie -> full; it is also run with r25 to 4,096 updates",
+  "3_main_runs": "enc|balanced, lora|balanced, full|balanced and <replay arm>|r25, each to 4,096 updates (schedule length 8,192)",
+  "4_control": "run the explicit-token execution control iff no main run reaches >= 0.70 unfamiliar FINAL exact by 4,096 updates: 5D backbone + 4 new op-token rows (diagnostic only), full fine-tuning, explicit tokens, no demonstrations, 32 = 4 per rule x 8 rules, lr 1e-3, 2,048-update warm-up + cosine",
+  "5_extension_to_8192": "resume the balanced run of the arm with the highest unfamiliar ADAPT-VAL exact at 4,096 (tie -> full) from its saved 4,096 state, iff the remaining training budget >= 1.15 x that run's measured cost for 4,096 updates (including its evaluations)",
+  "order": "sweep -> 3 balanced main runs -> r25 run -> control (if triggered) -> extension (if budget)"
+ },
+ "budget": {"training_gpu_s_cap": 900, "estimated_allocation_s": {"sweep": 80, "balanced_main_x3": 420, "r25_main": 140, "control": 60, "extension": "remaining, conditional"}, "profile_cap_s": 120, "tests": "CPU, separate", "note": "in-process evaluations are charged to the training ledger; update compute is reported separately"},
+ "reported_per_run": ["unfamiliar exact / cell accuracy (FINAL) per checkpoint and per rule", "familiar retention", "adaptation training accuracy (most recent 96 episodes)", "latent separation (between-rule distance, within-rule spread) and displacement from the start", "gradient and parameter-update norms (every 16 updates), parameter displacement", "wall-clock adaptation compute", "presentations and unique episodes", "first checkpoint reaching 50 / 70 / 90% unfamiliar exact (overall and per rule)"],
+ "baseline_definition": "the conventional baseline for each arm = its trajectory; a run 'learns the unfamiliar rules with retention' at the first checkpoint where unfamiliar FINAL exact >= 0.70 and familiar FINAL exact >= initial - 0.05. Not every arm is required to succeed."
+}
