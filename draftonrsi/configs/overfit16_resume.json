@@ -1,0 +1,4 @@
+{"seed": 0, "device": "mps", "split_file": "configs/backbone_splits_v2.json", "subset": 16, "val_on_train": true,
+ "canvas": 10, "depths": [1, 2, 4, 8, 16], "model": {"d_model": 128, "n_heads": 4, "d_ffn": 512, "n_blocks": 2, "max_loops": 16},
+ "lr": 0.003, "weight_decay": 0.0, "warmup": 5, "lr_steps": 100000, "clip": 1.0, "max_tokens": 16384,
+ "minutes": 1.6, "max_steps": 2000, "eval_every_min": 5.0, "log_every": 50}

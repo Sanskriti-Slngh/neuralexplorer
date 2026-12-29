@@ -1,0 +1,9 @@
+{"device": "Apple M5 GPU via PyTorch MPS (TITAN RTX hosts not reachable: password/keyboard-interactive SSH)",
+ "budgets_min": {"smoke_and_profiling": 10, "initial_training": 60},
+ "runs": [
+  {"stage": "smoke", "name": "profile_mps", "wall_s": 26.5},
+  {"stage": "smoke", "name": "overfit (32 samples, lr 1e-3)", "wall_s": 243.5},
+  {"stage": "smoke", "name": "overfit16 (16 samples, lr 3e-3)", "wall_s": 212.7},
+  {"stage": "smoke", "name": "overfit16_resume", "wall_s": 98.5}
+ ],
+ "smoke_total_s": 581.2}
