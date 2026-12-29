@@ -1,0 +1,20 @@
+{
+ "task": "5F: scaffolded relationship learning",
+ "written": "2026-12-29, before any 5F training",
+ "encoder": "the unchanged Task 5E DemoEncoder (76,736 params), fresh initialisation; backbone = frozen Task 5D checkpoint (sha256 852a0e42...), original recurrence; no size increase",
+ "gate_0_overfit": "64 balanced episodes (16 per op; half square; 1 or 3 demonstrations), representation loss only, full batch, <= 1500 steps: pass iff nearest-embedding accuracy == 1.0 and nMSE < 0.05. If it fails: STOP, investigate the encoder architecture, no Phase A / B and no query-loss training.",
+ "phase_A": "loss = nMSE(r, E[op]) with E the frozen 5D operation embeddings (op id used only to look the target up); fresh stream; AdamW lr 1e-3, 5% warm-up + cosine to 5%",
+ "gate_A_to_B": "Phase B runs only if Phase A meets every Phase-A criterion on the MONITOR set at the end of Phase A",
+ "phase_B": "from the Phase A encoder; loss = query loss + lambda * nMSE, lambda 1 -> 0 linearly over the first 60% of steps then 0 for the last 40%; lr 3e-4 warm-up + cosine; backbone frozen; unseen stream episodes; rule vector unconstrained (no classifier, no selection)",
+ "final_set": "fresh (excludes every earlier evaluation grid and the monitor set): 64 mixed-shape + 64 square-only counterfactual groups (3-4 demos), 128 single-demonstration episodes, 120 verified pairing-dependent episodes; scored ONCE after all training; loop 2 primary, loops 1 / 4 diagnostic",
+ "criteria_phase_A_final_set": {
+  "nearest_embedding_accuracy": ">= 0.90 (all final episodes)",
+  "query_exact_through_frozen_backbone": ">= 0.85 (all final episodes)",
+  "pairing_dependent_exact": ">= 0.80",
+  "re_pairing_correct_given_original_correct": ">= 0.80 (same inputs and outputs re-paired = the other operation of the pair)",
+  "square_only_query_exact": ">= 0.85 (square-only groups)"
+ },
+ "criteria_phase_B_final_set": "the Phase A query, pairing, re-pairing and square-only criteria, plus retention: query exact >= max(0.85, Phase A query exact - 0.05); nearest-embedding accuracy reported, not required",
+ "reported": ["learning curves", "per-operation accuracy", "complete-group accuracy", "single-demonstration subset", "latent norms and distances to the embeddings", "gradient flow per encoder component", "removed / shuffled demonstrations", "explicit-token reference"],
+ "budget": {"training_gpu_s_cap": 900, "allocation": "overfit <= 60 s, Phase A <= 45%, Phase B <= 40%; steps from the profile", "profile_cap_s": 120, "evaluation_cap_s": 300, "tests": "CPU, reported separately"}
+}
