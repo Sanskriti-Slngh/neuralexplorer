@@ -1,0 +1,25 @@
+{
+ "device": "Apple M5 GPU (PyTorch MPS)",
+ "torch": "2.16.0",
+ "steps_timed": 35,
+ "median_step_s": 0.657463788986206,
+ "mean_step_s": 0.6677814892360142,
+ "p90_step_s": 0.8624017238616944,
+ "samples_per_s": 18.911233138581515,
+ "tokens_per_s": 11776.050546751912,
+ "batches_per_epoch": 1698,
+ "samples_per_epoch": 22545,
+ "val_pass_s": 12.850033044815063,
+ "mps_driver_MB": 1115.6875,
+ "memory_before": {
+  "pressure_level": 1,
+  "swap_used_MB": 5642.75
+ },
+ "memory_after": {
+  "pressure_level": 1,
+  "swap_used_MB": 5642.75
+ },
+ "planned_steps": 4243,
+ "planned_epochs": 2.498822143698469,
+ "wall_s": 41.8
+}

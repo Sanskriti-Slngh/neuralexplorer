@@ -1,0 +1,13 @@
+{
+ "cap_s": 3600.0,
+ "runs": [
+  {
+   "name": "profile2b",
+   "start": 1798521831.462278,
+   "wall_s": 41.8,
+   "status": "ok",
+   "pid": 73748
+  }
+ ],
+ "used_s": 41.8
+}
