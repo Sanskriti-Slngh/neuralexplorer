@@ -7,7 +7,8 @@ select_meta_lr      validation-only meta-learning-rate selection among healthy c
 shuffle_control     support targets permuted across examples (inputs fixed): edit change and held-out error.
 cross_task          edits generated from task i's support applied to task j's evaluation data (transfer matrix).
 diversity           pairwise alignment of true and generated edits, own vs unrelated true edits, learned-component
-                    direction / sign-pattern diversity, and a constant-correction index.
+                    direction / sign-pattern diversity, a constant-correction (alignment) index and the variability of
+                    correction magnitudes across tasks.
 ablations           forward-only network ablations on held-out tasks (o2 = 0, o1 = 0, both).
 All functions read held data only after the edit is final (same discipline as srsi_meta.linear.edit_metrics).
 """
@@ -113,7 +114,11 @@ def diversity(env, model, space, gen_fn, tasks, K, dev, tau):
     if learned and all(float(v.norm()) > 0 for v in learned):
         V = torch.stack(learned)
         out["learned_pairwise_abs_cos_mean"] = float(np.mean(pc(list(V))))
-        out["constant_correction_index"] = float(V.mean(0).norm() / V.norm(dim=1).mean())   # 1 = identical across tasks
+        # amendment 1: index = |mean vector| / mean |vector|. 1 means the per-task corrections are positively ALIGNED (same
+        # direction); it does not mean equal magnitudes, which are reported separately as a coefficient of variation.
+        out["constant_correction_index"] = float(V.mean(0).norm() / V.norm(dim=1).mean())
+        nrm = V.norm(dim=1)
+        out["learned_norm_mean"] = float(nrm.mean()); out["learned_norm_cv_across_tasks"] = float(nrm.std(unbiased=False) / nrm.mean())
         S = torch.sign(V)
         out["learned_sign_pattern_hamming_mean"] = float(np.mean([(S[i] != S[j]).double().mean().item() for i, j in itertools.combinations(range(n), 2)]))
     return out

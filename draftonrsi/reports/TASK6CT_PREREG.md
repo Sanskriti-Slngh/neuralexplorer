@@ -6,6 +6,13 @@ Frozen before any Task 6C-T training. Continues from `48ae25f`. Only checks have
 
 **Question:** does the stabilised gradient-informed generator learn **task-dependent, transferable** weight-modification strategies on fresh tasks? This task does **not** test inference-compute reduction or recursive self-improvement. Adaptation speed is secondary.
 
+## Amendments before execution (reviewer approval of `2e34031`; pushed before any training)
+
+- **T1. The constant-correction index** ‖mean vector‖ / mean ‖vector‖ = 1 means the per-task learned corrections are **positively aligned**, pointing the same way. It does **not** mean identical magnitudes. Correction-magnitude variability across tasks (the coefficient of variation of the learned-component norms) is reported next to directional and sign-pattern diversity.
+- **T2. Gradient-free is not feedback-free:** G0 receives no explicit gradients, but it does receive the **support residuals**, as its task representation and regression statistics, plus its own update history. A good G0 result therefore shows learning from error feedback without gradients, not learning without feedback.
+- **T3. Failure mechanisms are hypotheses** unless the diagnostics establish them directly. In particular, a failure is **not** attributed to coordinate-wise representational limits merely because the other suspected causes were ruled out. Such an attribution needs positive evidence (for example, a direction-recovery deficit that remains when optimisation, saturation and the gradient approximation are controlled for). Otherwise the cause is reported as unresolved.
+- **Selection fallback** (restated): if every meta-lr candidate for a variant is unhealthy, this is reported prominently. The finite fallback run is **diagnostic only** and is never described as healthy.
+
 ## 1. Environment (unchanged from Task 6C)
 
 - **Model and edits:** a frozen 8×8 W₀; hidden rank-1 edits with relative norm ρ ~ U(0.2, 0.4), inside τ = 0.5.
@@ -125,7 +132,7 @@ A nonzero internal gradient or a fixed-task fit is not evidence of one.
 - **insufficient optimisation:** validation curve still falling, or a large training–validation gap;
 - **harmful saturation:** the W warnings together with stalled curves;
 - **the first-order approximation:** the meta-gradient discrepancy (stage 6);
-- **coordinate-wise limits:** none of the above, with poor directional alignment.
+- **coordinate-wise limits:** only with positive evidence (amendment T3), never by elimination; otherwise reported as unresolved.
 
 **Then stop for review.** No architectural change (including rank-component pooling) is made in this task.
 

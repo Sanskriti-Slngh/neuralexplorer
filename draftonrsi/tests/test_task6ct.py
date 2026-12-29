@@ -68,6 +68,7 @@ def test_ablations_and_component_logging_do_not_alter_the_generator():
     assert not np.allclose(ab2["full"], ab2["step_sizes_only"])
     dv = X.diversity(env, m, sp, lambda: g, ts, 8, CPU, 0.5)
     assert 0 <= dv["constant_correction_index"] <= 1 + 1e-9 and 0 <= dv["learned_sign_pattern_hamming_mean"] <= 1
+    assert dv["learned_norm_mean"] > 0 and dv["learned_norm_cv_across_tasks"] >= 0
 
 
 def test_exact_second_order_meta_gradient_is_finite_and_correct_at_initialisation():
