@@ -24,7 +24,13 @@
    "cpu_s": 3.49,
    "status": "ok",
    "pid": 27544
+  },
+  {
+   "name": "task6ct:rank4:profile",
+   "cpu_s": 1.96,
+   "status": "ok",
+   "pid": 29197
   }
  ],
- "used_s": 9.53
+ "used_s": 11.49
 }

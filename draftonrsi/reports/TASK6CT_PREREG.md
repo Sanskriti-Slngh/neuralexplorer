@@ -159,3 +159,15 @@ A nonzero internal gradient or a fixed-task fit is not evidence of one.
 - **Order:** tuning → pilot → selection → main training → evaluation → diagnostics → first vs second order → (rank-4). If the cap would be exceeded, stop after the highest-priority completed stage and report. **The budget is not extended.**
 - **Other ledgers:** checks go to `runs6ct/cpu_ledger_checks.json` (9.5 s used at freezing). Task 6C-R keeps its own ledger (11.03 s).
 - **Cumulative project compute** is reported in the final report.
+
+## Addendum R4: rank-4 scope (written after the primary stages, before any rank-4 run)
+
+The rank-4 condition was met: G1 passed C1 and C2 at d = 8, and 1,298 of 1,800 CPU-s remained. This addendum fixes the scope **before** any rank-4 result exists.
+
+- **Environment:** the original Task 6C definition (TASK6C_PREREG §7): d = 16, r = 4, n_S = 32. Every other EnvConfig field is unchanged, including m = 3. **Consequence:** structured (in-family and out-of-family) hidden edits have rank ≤ 3; unstructured ones have rank 4. Validity is checked first (`--rank4 validate`); an invalid environment ends the extension.
+- **Cost:** profiled at rank 4 (`runs6ct/rank4/profile.json`), every per-step cost is 1.2–1.4× the d = 8 cost. The full protocol (four variants) is estimated at about 645 CPU-s, above the 400 CPU-s reserve.
+- **Scope, in order:** validate → conventional tuning → pilots for **G1 and metasgd** (the two variants that C1–C5 require) → selection → main training of G1 and metasgd → evaluation (C1–C5, analytical methods) → diagnostics → first vs second order, only if the remaining reserve covers its estimate. **conv_blind and G0 are not run at rank 4.**
+- **Budget enforcement:** every rank-4 stage charges the original Task 6C ledger, with the kernel watchdog cap set to (used at rank-4 start) + 400 (`runs6ct/rank4/reserve.json`). The reserve is not extended.
+- **Unchanged:** all protocol settings (pilot candidates and steps, 1,500 main steps, K = 8, sizes, selection and health rules, C1–C5) are as for d = 8. Rank-4 results are **secondary** and do not alter the primary verdict.
+
+**Recorded discrepancy (found here, not a protocol change):** §4.4 and §8 quote G1 = 3.41 ms per K = 8 adaptation from the first profile run. The profile was rerun after the `_sqrt0` fix, and the file committed in `2e34031` (which the evaluation reads) records G1 = 3.97 ms, LoRA-Adam 0.62 ms and Adam_dense 0.52 ms. The equal-wall-clock comparisons therefore used 50 (LoRA-Adam) and 60 (Adam_dense) updates rather than about 44 and 51. A post-hoc sensitivity check at 44 and 51 is reported.

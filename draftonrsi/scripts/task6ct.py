@@ -38,8 +38,26 @@ META_LRS = [1e-3, 3e-3, 1e-2]
 N = {"pilot_steps": 300, "train_steps": 1500, "meta_batch": 8, "val": 32, "test": 100, "cross": 30, "monitor_every": 25, "fo_so_steps": 1500}
 
 
+CFG = None                                                                # None = the primary d = 8, r = 1 environment
+
+
 def setup():
-    return T6.setup()
+    return T6.setup(CFG)
+
+
+def configure_rank4():
+    """Preregistered secondary rank-4 extension (TASK6C_PREREG section 7: d = 16, r = 4, n_S = 32; every other EnvConfig field,
+    the generator, the protocol and the selection rules unchanged). Results go to runs6ct/rank4/. Training stages charge the
+    original Task 6C ledger with the cap lowered to (ledger used at rank-4 start + 400 CPU-s): the TASK6CT_PREREG reserve."""
+    global CFG, OUT
+    CFG, OUT = L.EnvConfig(d=16, rank=4, n_support=32), ROOT / "runs6ct" / "rank4"
+    orig = T6.setup
+    T6.setup = lambda cfg=None: orig(cfg or CFG)                          # T6.stage_B_tune / stage_validate build the rank-4 env
+    T6.OUT = OUT
+
+
+def trained_variants():
+    return [v for v in VARIANTS if (OUT / "ckpt" / f"main_{v}.pt").exists() and (OUT / f"main_{v}.json").exists()]
 
 
 def gen(space, variant, d, lr0):
@@ -88,7 +106,7 @@ def stage_pilot(variant):
 
 def stage_select():
     sel = {}
-    for v in VARIANTS:
+    for v in [v for v in VARIANTS if (OUT / f"pilot_{v}.json").exists()]:
         c = json.loads((OUT / f"pilot_{v}.json").read_text())["candidates"]
         lr, why = X.select_meta_lr({float(k): {"val_residual": x["val_residual"], "healthy": x["healthy"]} for k, x in c.items()})
         sel[v] = {"meta_lr": lr, "reason": why, "val_residuals": {k: x["val_residual"] for k, x in c.items()}}
@@ -115,7 +133,7 @@ def load(space, variant, d, tag="main"):
 
 def stage_eval():
     env, model, space = setup(); tune = json.loads((OUT / "B_tune.json").read_text())["by_method"]
-    gens = {v: load(space, v, env.cfg.d) for v in VARIANTS}
+    gens = {v: load(space, v, env.cfg.d) for v in trained_variants()}
     prof = json.loads((OUT / "profile.json").read_text())
     res = {"n_tasks": N["test"], "splits": {}}
     for split in ("test_in", "test_out", "test_unstr"):
@@ -143,7 +161,7 @@ def stage_eval():
 
 def stage_diag():
     env, model, space = setup(); tune = json.loads((OUT / "B_tune.json").read_text())["by_method"]
-    gens = {v: load(space, v, env.cfg.d) for v in VARIANTS}
+    gens = {v: load(space, v, env.cfg.d) for v in trained_variants()}
     lra = lambda: Adam(tune["LoRA_Adam"][str(K)]["selected"])
     res = {}
     for split in ("test_in", "test_out", "test_unstr"):
@@ -153,7 +171,7 @@ def stage_diag():
         d["cross_task"] = {m: X.cross_task(env, model, space, f, cs, K, DEV, env.cfg.tau)
                            for m, f in (("G1", lambda: gens["G1"]), ("metasgd", lambda: gens["metasgd"]), ("LoRA_Adam", lra))}
         d["diversity"] = {m: X.diversity(env, model, space, f, ts, K, DEV, env.cfg.tau) for m, f in (("G1", lambda: gens["G1"]), ("LoRA_Adam", lra))}
-        d["ablations"] = {v: X.ablations(env, model, space, gens[v], ts, K, DEV, env.cfg.tau) for v in ("G1", "conv_blind", "G0")}
+        d["ablations"] = {v: X.ablations(env, model, space, gens[v], ts, K, DEV, env.cfg.tau) for v in ("G1", "conv_blind", "G0") if v in gens}
         d["metasgd_reference"] = [L.edit_metrics(env, t, X.edit_of(model, space, gens["metasgd"], t["support"], K, DEV, env.cfg.tau)[0])["normalised_residual"] for t in ts]
         res[split] = d
         (OUT / "diag.json").write_text(json.dumps(res, indent=1))
@@ -219,13 +237,22 @@ def stage_smoke():
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
+    args, prefix, cap = sys.argv[1:], "task6ct", TRAIN_CAP
+    if args[0] == "--rank4":
+        args, prefix = args[1:], "task6ct:rank4"; configure_rank4()
     (OUT / "ckpt").mkdir(parents=True, exist_ok=True)
-    stage = sys.argv[1]
+    stage = args[0]
     if stage in ("smoke", "profile"):
-        with CPUBudget(CHECK_LEDGER, CHECK_CAP, f"task6ct:{stage}"):
+        with CPUBudget(CHECK_LEDGER, CHECK_CAP, f"{prefix}:{stage}"):
             {"smoke": stage_smoke, "profile": stage_profile}[stage]()
         sys.exit(0)
+    if CFG is not None:                                                    # rank-4 reserve, fixed once at the first rank-4 training stage
+        rf = OUT / "reserve.json"
+        if not rf.exists():
+            used = json.loads(TRAIN_LEDGER.read_text())["used_s"]
+            rf.write_text(json.dumps({"train_ledger_used_at_rank4_start": used, "reserve_s": 400, "cap_s": min(TRAIN_CAP, used + 400)}, indent=1))
+        cap = json.loads(rf.read_text())["cap_s"]
     fn = {"tune": stage_tune, "select": stage_select, "eval": stage_eval, "diag": stage_diag, "fo_so": stage_fo_so,
-          "pilot": lambda: stage_pilot(sys.argv[2]), "train": lambda: stage_train(sys.argv[2])}[stage]
-    with CPUBudget(TRAIN_LEDGER, TRAIN_CAP, f"task6ct:{stage}" + "".join(f":{a}" for a in sys.argv[2:])):
+          "validate": T6.stage_validate, "pilot": lambda: stage_pilot(args[1]), "train": lambda: stage_train(args[1])}[stage]
+    with CPUBudget(TRAIN_LEDGER, cap, f"{prefix}:{stage}" + "".join(f":{a}" for a in args[1:])):
         fn()

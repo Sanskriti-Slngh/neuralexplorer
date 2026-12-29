@@ -1,0 +1,11 @@
+{
+ "LoRA_Adam_adapt_K8_cpu_ms": 0.6520999999999999,
+ "Adam_dense_adapt_K8_cpu_ms": 0.5317000000000016,
+ "G1_adapt_K8_cpu_ms": 4.942200000000002,
+ "metasgd_adapt_K8_cpu_ms": 1.098349999999998,
+ "conv_blind_adapt_K8_cpu_ms": 4.817450000000001,
+ "G0_adapt_K8_cpu_ms": 4.769500000000004,
+ "meta_step_first_K8_cpu_ms": 60.241500000000016,
+ "meta_step_first_K2_cpu_ms": 16.897800000000007,
+ "meta_step_second_K2_cpu_ms": 27.85000000000002
+}
