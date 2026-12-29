@@ -1,0 +1,91 @@
+"""Tokenisation and batching. Works on model-visible Episode objects; targets (when given)
+come only from ARCData.training_targets() for trainable partitions."""
+from __future__ import annotations
+
+import numpy as np
+import torch
+
+from srsi_model.model import (CANVAS_TOKEN, PAD_TOKEN, QUERY_PAIR, ROLE_CANVAS, ROLE_DEMO_IN, ROLE_DEMO_OUT,
+                              ROLE_QUERY_IN, ROLE_SIZE, SIZE_TOKEN)
+
+
+def episode_samples(ep, targets=None):
+    """One sample per query: (uid, query index, demos, query grid, target or None)."""
+    out = []
+    for k, q in enumerate(ep.queries):
+        out.append((ep.uid, k, ep.demos, q, None if targets is None else targets[k]))
+    return out
+
+
+def tokens_for(demos, query, canvas_side):
+    """Token arrays for one sample: colour, row, col, role, pair (int64, length L)."""
+    cols, rows, cs, roles, pairs = [], [], [], [], []
+
+    def add(g, role, pair):
+        h, w = g.shape
+        r, c = np.divmod(np.arange(h * w), w)
+        cols.append(g.reshape(-1).astype(np.int64)); rows.append(r); cs.append(c)
+        roles.append(np.full(h * w, role)); pairs.append(np.full(h * w, pair))
+
+    for j, (a, b) in enumerate(demos):
+        add(a, ROLE_DEMO_IN, j); add(b, ROLE_DEMO_OUT, j)
+    add(query, ROLE_QUERY_IN, QUERY_PAIR)
+    add(np.full((canvas_side, canvas_side), CANVAS_TOKEN), ROLE_CANVAS, QUERY_PAIR)
+    cols.append(np.array([SIZE_TOKEN])); rows.append(np.array([0])); cs.append(np.array([0]))
+    roles.append(np.array([ROLE_SIZE])); pairs.append(np.array([QUERY_PAIR]))
+    return [np.concatenate(x).astype(np.int64) for x in (cols, rows, cs, roles, pairs)]
+
+
+def collate(samples, canvas_side, device):
+    """Pad a list of samples into a batch. Padding tokens are masked out of attention."""
+    toks = [tokens_for(d, q, canvas_side) for _, _, d, q, _ in samples]
+    L = max(len(t[0]) for t in toks)
+    B = len(samples)
+    colour = np.full((B, L), PAD_TOKEN, np.int64)
+    row = np.zeros((B, L), np.int64); col = np.zeros((B, L), np.int64)
+    role = np.full((B, L), ROLE_SIZE, np.int64); pair = np.zeros((B, L), np.int64)
+    valid = np.zeros((B, L), bool)
+    for i, (c, r, k, ro, p) in enumerate(toks):
+        n = len(c)
+        colour[i, :n], row[i, :n], col[i, :n], role[i, :n], pair[i, :n] = c, r, k, ro, p
+        valid[i, :n] = True
+    role_pad = role.copy(); role_pad[~valid] = ROLE_DEMO_IN  # padded slots never count as canvas/size
+    batch = {k: torch.from_numpy(v).to(device) for k, v in
+             dict(colour=colour, row=row, col=col, role=role_pad, pair=pair, valid=valid).items()}
+    batch["canvas_mask"] = (batch["role"] == ROLE_CANVAS) & batch["valid"]
+    batch["size_mask"] = (batch["role"] == ROLE_SIZE) & batch["valid"]
+    batch["canvas_side"] = canvas_side
+    batch["n_tokens"] = int(valid.sum())
+    if samples[0][4] is not None:
+        tgt = np.full((B, canvas_side, canvas_side), -100, np.int64)
+        H = np.zeros(B, np.int64); W = np.zeros(B, np.int64)
+        for i, (*_, y) in enumerate(samples):
+            h, w = y.shape
+            if h > canvas_side or w > canvas_side:
+                raise ValueError(f"target {y.shape} exceeds canvas {canvas_side}")
+            tgt[i, :h, :w] = y; H[i], W[i] = h, w
+        batch["target_cells"] = torch.from_numpy(tgt).to(device)
+        batch["target_h"] = torch.from_numpy(H - 1).to(device)
+        batch["target_w"] = torch.from_numpy(W - 1).to(device)
+    return batch
+
+
+def sample_length(s, canvas_side):
+    _, _, demos, q, _ = s
+    return sum(a.size + b.size for a, b in demos) + q.size + canvas_side * canvas_side + 1
+
+
+def token_budget_batches(samples, canvas_side, max_tokens, rng=None, max_batch=64):
+    """Group samples of similar length so each padded batch stays under max_tokens."""
+    idx = sorted(range(len(samples)), key=lambda i: sample_length(samples[i], canvas_side))
+    batches, cur, cur_max = [], [], 0
+    for i in idx:
+        L = sample_length(samples[i], canvas_side)
+        if cur and (max(cur_max, L) * (len(cur) + 1) > max_tokens or len(cur) >= max_batch):
+            batches.append(cur); cur, cur_max = [], 0
+        cur.append(i); cur_max = max(cur_max, L)
+    if cur:
+        batches.append(cur)
+    if rng is not None:
+        rng.shuffle(batches)
+    return batches

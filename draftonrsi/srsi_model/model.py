@@ -1,0 +1,178 @@
+"""Looped reasoning backbone (Task 2).
+
+Every grid cell is a token. A token's embedding is
+    colour (0-9, 10 = output-canvas cell, 11 = size token) + role + pair id + fixed 2D position.
+Roles: 0 demo input, 1 demo output, 2 query input, 3 output canvas, 4 size token.
+Pair ids: 0..5 for demonstrations, 6 for the query.
+
+The position code is factorised and parameter-free: half the channels are a sinusoid of
+the row and half a sinusoid of the column, defined for any index < MAX_POS. Unseen grid
+sizes up to 30x30 therefore need no new parameters.
+
+Reasoning: h_0 = 0; for t = 1..T: h_t = B2(B1(h_{t-1} + x)). The two pre-norm blocks are
+the same modules at every loop (weights shared), and the input is re-injected every loop.
+A single shared head reads h_t after any loop:
+  * size token  -> output height and width (30-way each)
+  * canvas cells -> colour (10-way), non-autoregressively, for every cell of a C x C canvas
+The predicted grid is the canvas cropped to the predicted size.
+
+Every linear layer in the reasoning block is an AdaptableLinear: by default a plain linear
+layer, but it accepts an optional low-rank delta (A, B, scale) so later stages can modify
+the block without changing the architecture.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import asdict, dataclass
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
+
+N_COLOURS, CANVAS_TOKEN, SIZE_TOKEN, PAD_TOKEN = 10, 10, 11, 12
+ROLE_DEMO_IN, ROLE_DEMO_OUT, ROLE_QUERY_IN, ROLE_CANVAS, ROLE_SIZE = range(5)
+QUERY_PAIR = 6
+MAX_SIDE = 30
+MAX_POS = 64
+
+
+@dataclass
+class ModelConfig:
+    d_model: int = 128
+    n_heads: int = 4
+    d_ffn: int = 512
+    n_blocks: int = 2
+    max_loops: int = 16
+    dropout: float = 0.0
+    checkpoint_loops: bool = False
+
+
+def sinusoid(n: int, dim: int) -> torch.Tensor:
+    pos = torch.arange(n, dtype=torch.float32)[:, None]
+    freq = torch.exp(torch.arange(0, dim, 2, dtype=torch.float32) * (-math.log(100.0) / dim))
+    pe = torch.zeros(n, dim)
+    pe[:, 0::2] = torch.sin(pos * freq)
+    pe[:, 1::2] = torch.cos(pos * freq)
+    return pe
+
+
+class AdaptableLinear(nn.Module):
+    """y = x W^T + b (+ scale * (x A^T) B^T when a low-rank delta is attached)."""
+
+    def __init__(self, d_in, d_out, bias=True):
+        super().__init__()
+        self.base = nn.Linear(d_in, d_out, bias=bias)
+        self.delta = None  # (A [r, d_in], B [d_out, r], scale)
+
+    def set_delta(self, A=None, B=None, scale=1.0):
+        self.delta = None if A is None else (A, B, scale)
+
+    def forward(self, x):
+        y = self.base(x)
+        if self.delta is not None:
+            A, B, s = self.delta
+            y = y + s * F.linear(F.linear(x, A), B)
+        return y
+
+
+class Block(nn.Module):
+    def __init__(self, cfg: ModelConfig):
+        super().__init__()
+        d = cfg.d_model
+        self.h = cfg.n_heads
+        self.ln1, self.ln2 = nn.LayerNorm(d), nn.LayerNorm(d)
+        self.qkv = AdaptableLinear(d, 3 * d)
+        self.proj = AdaptableLinear(d, d)
+        self.ff1 = AdaptableLinear(d, cfg.d_ffn)
+        self.ff2 = AdaptableLinear(cfg.d_ffn, d)
+        self.drop = nn.Dropout(cfg.dropout)
+
+    def forward(self, x, attn_mask):
+        B, L, D = x.shape
+        q, k, v = self.qkv(self.ln1(x)).view(B, L, 3, self.h, D // self.h).permute(2, 0, 3, 1, 4)
+        a = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+        x = x + self.drop(self.proj(a.transpose(1, 2).reshape(B, L, D)))
+        x = x + self.drop(self.ff2(F.gelu(self.ff1(self.ln2(x)))))
+        return x
+
+
+class LoopedReasoner(nn.Module):
+    def __init__(self, cfg: ModelConfig = ModelConfig()):
+        super().__init__()
+        self.cfg = cfg
+        d = cfg.d_model
+        self.colour = nn.Embedding(PAD_TOKEN + 1, d)
+        self.role = nn.Embedding(5, d)
+        self.pair = nn.Embedding(7, d)
+        half = d // 2
+        self.register_buffer("pe_row", sinusoid(MAX_POS, half), persistent=False)
+        self.register_buffer("pe_col", sinusoid(MAX_POS, d - half), persistent=False)
+        self.blocks = nn.ModuleList([Block(cfg) for _ in range(cfg.n_blocks)])
+        self.ln_f = nn.LayerNorm(d)
+        self.cell_head = nn.Linear(d, N_COLOURS)
+        self.h_head = nn.Linear(d, MAX_SIDE)
+        self.w_head = nn.Linear(d, MAX_SIDE)
+
+    # ------------------------------------------------------------------ low-rank hooks
+    def adaptable_linears(self) -> dict:
+        return {n: m for n, m in self.named_modules() if isinstance(m, AdaptableLinear)}
+
+    def clear_deltas(self):
+        for m in self.adaptable_linears().values():
+            m.set_delta(None)
+
+    # ------------------------------------------------------------------ forward
+    def embed(self, batch):
+        cell = (batch["role"] != ROLE_SIZE).float()[..., None]
+        pos = torch.cat([self.pe_row[batch["row"]], self.pe_col[batch["col"]]], -1) * cell
+        return self.colour(batch["colour"]) + self.role(batch["role"]) + self.pair(batch["pair"]) + pos
+
+    def read(self, h, batch, canvas_side):
+        """Shared prediction head: (cell logits [B, C, C, 10], h logits [B, 30], w logits [B, 30])."""
+        z = self.ln_f(h)
+        B = z.shape[0]
+        cells = self.cell_head(z[batch["canvas_mask"]]).view(B, canvas_side, canvas_side, N_COLOURS)
+        s = z[batch["size_mask"]]
+        return cells, self.h_head(s), self.w_head(s)
+
+    def forward(self, batch, n_loops: int, read_at=None):
+        """Returns {loop t: (cell_logits, h_logits, w_logits)} for t in read_at (default: n_loops)."""
+        assert 1 <= n_loops <= self.cfg.max_loops
+        read_at = sorted(set(read_at or [n_loops]))
+        x = self.embed(batch)
+        keep = batch["valid"]  # [B, L] True for real tokens
+        attn_mask = keep[:, None, None, :]
+        C = batch["canvas_side"]
+        h = torch.zeros_like(x)
+        outs = {}
+        for t in range(1, n_loops + 1):
+            if self.cfg.checkpoint_loops and self.training:
+                h = checkpoint(self._loop, h, x, attn_mask, use_reentrant=False)
+            else:
+                h = self._loop(h, x, attn_mask)
+            if t in read_at:
+                outs[t] = self.read(h, batch, C)
+        return outs
+
+    def _loop(self, h, x, attn_mask):
+        h = h + x
+        for blk in self.blocks:
+            h = blk(h, attn_mask)
+        return h
+
+    def config_dict(self):
+        return asdict(self.cfg)
+
+
+def count_parameters(model: nn.Module) -> int:
+    return sum(p.numel() for p in model.parameters())
+
+
+@torch.no_grad()
+def decode(cells, hl, wl, canvas_side):
+    """Predicted grids (list of int8 numpy arrays) from one head read-out."""
+    hl = hl[:, :canvas_side]; wl = wl[:, :canvas_side]
+    H = hl.argmax(-1) + 1; W = wl.argmax(-1) + 1
+    col = cells.argmax(-1)
+    return [col[i, :H[i], :W[i]].to("cpu").numpy().astype("int8") for i in range(col.shape[0])], H, W

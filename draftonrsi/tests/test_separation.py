@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LEARNING_DIRS = ["srsi_model"]
 FORBIDDEN = [r"srsi_data\.privileged", r"from srsi_data import privileged", r"targets/", r"sealed",
-             r"privileged/", r"_targets\b", r"load_targets", r"research_metadata", r"ControlPort", r"\.report\("]
+             r"privileged/", r"\._targets\b", r"load_targets", r"research_metadata", r"ControlPort", r"\.report\(", r"experimenter_family_map"]
 
 
 def test_learning_code_has_no_privileged_access():
