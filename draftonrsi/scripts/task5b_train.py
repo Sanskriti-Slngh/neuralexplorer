@@ -115,7 +115,7 @@ def dev_predictions(model, d, dev, max_tokens):
     from srsi_model.data import token_budget_batches
     preds = {}
     for b in token_budget_batches(samples, 10, max_tokens):
-        batch = collate([samples[i] for i in b], 10, dev)
+        batch = collate([samples[i] for i in b], 10, dev, dim_aware=model.cfg.dim_aware)
         outs = model(batch, 16, read_at=DEPTHS)
         dec = {t: decode(*outs[t], 10)[0] for t in DEPTHS}
         for j, i in enumerate(b):
@@ -202,7 +202,7 @@ def train_steps(model, opt, batches, dev, rng, sched, state, log, max_steps=None
         if cpu_limit and cpu_now() + state.get("producer_cpu", 0.0) >= cpu_limit:
             return "cpu_budget"
         ts = time.time()
-        batch = collate(samples, 10, dev)
+        batch = collate(samples, 10, dev, dim_aware=model.cfg.dim_aware)
         dd = int(rng.integers(1, 17))
         for g in opt.param_groups:
             g["lr"] = sched(state["step"])
@@ -238,7 +238,7 @@ def exact_on(model, samples, dev, depths=DEPTHS, max_tokens=None):
     model.eval()
     res = {t: [None] * len(samples) for t in depths}
     for b in token_budget_batches(samples, 10, max_tokens or CFG["max_tokens"]):
-        batch = collate([samples[i] for i in b], 10, dev)
+        batch = collate([samples[i] for i in b], 10, dev, dim_aware=model.cfg.dim_aware)
         outs = model(batch, max(depths), read_at=depths)
         for t in depths:
             ex = batch_metrics(outs[t], batch)["exact"].cpu().tolist()

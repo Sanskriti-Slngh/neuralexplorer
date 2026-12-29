@@ -78,7 +78,7 @@ def evaluate(model, samples, depths, canvas, device, max_tokens):
     res = {d: {k: [] for k in ("exact", "dims", "cell_pred", "cell_true_region", "exact_true_dims")} for d in depths}
     order = []
     for b in token_budget_batches(samples, canvas, max_tokens):
-        batch = collate([samples[i] for i in b], canvas, device)
+        batch = collate([samples[i] for i in b], canvas, device, dim_aware=model.cfg.dim_aware)
         outs = model(batch, max(depths), read_at=depths)
         for d in depths:
             m = batch_metrics(outs[d], batch)
@@ -96,7 +96,7 @@ def predict(model, samples, depths, canvas, device, max_tokens):
     model.eval()
     preds = [dict() for _ in samples]
     for b in token_budget_batches(samples, canvas, max_tokens):
-        batch = collate([(*samples[i][:4], None) for i in b], canvas, device)
+        batch = collate([(*samples[i][:4], None) for i in b], canvas, device, dim_aware=model.cfg.dim_aware)
         outs = model(batch, max(depths), read_at=depths)
         for d in depths:
             grids, _, _ = decode(*outs[d], canvas)
@@ -181,7 +181,7 @@ def main(argv=None):
         for b in token_budget_batches(train, canvas, cfg["max_tokens"], rng=rng):
             if time.time() >= deadline or step >= cfg.get("max_steps", 10 ** 9):
                 done = True; break
-            batch = collate([train[i] for i in b], canvas, device)
+            batch = collate([train[i] for i in b], canvas, device, dim_aware=model.cfg.dim_aware)
             for g in opt.param_groups:
                 g["lr"] = lr_at(step)
             outs = model(batch, max(depths), read_at=depths)

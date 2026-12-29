@@ -70,7 +70,7 @@ def validate(model, val, val_uids_of_sample, canvas, device, max_tokens):
     loss_sum = {d: 0.0 for d in VAL_DEPTHS}; cell_l = {d: 0.0 for d in VAL_DEPTHS}; size_l = {d: 0.0 for d in VAL_DEPTHS}
     n = 0
     for b in token_budget_batches(val, canvas, max_tokens):
-        batch = collate([val[i] for i in b], canvas, device)
+        batch = collate([val[i] for i in b], canvas, device, dim_aware=model.cfg.dim_aware)
         outs = model(batch, 16, read_at=VAL_DEPTHS)
         for d in VAL_DEPTHS:
             l, lc, ls = loss_at(outs[d], batch)
@@ -205,7 +205,7 @@ def run(cfg, out, args, budget):
                 stop_reason = "deadline"; break
             ts = time.time()
             b = batches[bi]
-            batch = collate([train[i] for i in b], canvas, device)
+            batch = collate([train[i] for i in b], canvas, device, dim_aware=model.cfg.dim_aware)
             for g in opt.param_groups:
                 g["lr"] = lr_at(state["step"], cfg)
             outs = model(batch, max(depths), read_at=depths)

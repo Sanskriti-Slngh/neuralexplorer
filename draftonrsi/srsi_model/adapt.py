@@ -74,7 +74,7 @@ def predict(model, samples, dev, max_tokens, read_at=tuple(range(1, 17)), batche
     was = model.training; model.eval()
     out = [None] * len(samples)
     for b in (batches or token_budget_batches(samples, 10, max_tokens)):
-        batch = collate([(*samples[i][:4], None) for i in b], 10, dev)
+        batch = collate([(*samples[i][:4], None) for i in b], 10, dev, dim_aware=model.cfg.dim_aware)
         outs = model(batch, 16, read_at=list(read_at))
         dec = {t: decode(*outs[t], 10)[0] for t in read_at}
         for j, i in enumerate(b):
@@ -105,12 +105,12 @@ def run_session(frozen, method, lr, adapt_batches, gate, dev, checkpoints, eval_
         for s, samples in enumerate(adapt_batches, start=1):
             sync(dev); t0 = time.time()
             model.train()
-            batch = collate([(*x[:4], None) for x in samples], 10, dev)
+            batch = collate([(*x[:4], None) for x in samples], 10, dev, dim_aware=model.cfg.dim_aware)
             outs = model(batch, 16, read_at=DEPTHS)
             preds, _, _ = decode(*[o.detach() for o in outs[16]], 10)
             for x, p in zip(samples, preds):
                 gate.record((x[0], x[1]), p)
-            tb = collate([(*x[:4], gate.reveal((x[0], x[1]))) for x in samples], 10, dev)
+            tb = collate([(*x[:4], gate.reveal((x[0], x[1]))) for x in samples], 10, dev, dim_aware=model.cfg.dim_aware)
             for k in ("target_cells", "target_h", "target_w"):
                 batch[k] = tb[k]
             loss = sum(w[d] * loss_at(outs[d], batch)[0] for d in DEPTHS)

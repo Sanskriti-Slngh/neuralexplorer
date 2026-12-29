@@ -122,3 +122,50 @@ def test_loop_trace_reproduces_model_states():
         cells, hl, wl = model.read(states[t - 1], batch, 10)
         assert torch.allclose(cells, outs[t][0], atol=1e-5) and torch.allclose(hl, outs[t][1], atol=1e-5)
     assert rows[1]["all"]["x_over_hprev"] > 0 and "readout_change" in rows[1]
+
+
+# ---------------------------------------------------------------- round 2: controlled comparison
+def test_paired_init_identical_shared_weights_and_rng():
+    torch.manual_seed(0); a = LoopedReasoner(ModelConfig()); ra = torch.rand(4)
+    torch.manual_seed(0); b = LoopedReasoner(ModelConfig(dim_aware=True)); rb = torch.rand(4)
+    sa, sb = a.state_dict(), b.state_dict()
+    assert set(sb) - set(sa) == {"extent.weight"} and all(torch.equal(sa[k], sb[k]) for k in sa)
+    assert torch.equal(ra, rb)                                        # global RNG stream untouched
+    assert count_parameters(b) - count_parameters(a) == 128 * 128 == 16_384
+
+
+def test_dim_aware_model_rejects_plain_batches():
+    m = LoopedReasoner(ModelConfig(**{**TINY.__dict__, "dim_aware": True}))
+    b = collate([("u", 0, (), np.ones((2, 2), np.int8), None)], 10, "cpu")
+    try:
+        m(b, 1); raise AssertionError("expected KeyError")
+    except KeyError:
+        pass
+
+
+def test_dim_aware_end_to_end_train_and_evaluate():
+    """Train the dim-aware model through the real helpers (collate -> forward -> 5B loss -> AdamW),
+    then evaluate with exact_on and per_sample_metrics (which must build dim-aware batches)."""
+    from scripts.task5b_controlled import CANVAS, build, eval_set, grad_groups, run_one, train_batch
+    from scripts.task5b_train import loss_per_example
+    cfg = TINY.__dict__ | {"max_loops": 4}
+    m = build(True, cfg).train()
+    opt = torch.optim.AdamW(m.parameters(), lr=3e-3)
+    ev, ex = eval_set("fliph_fixed", 8)
+    fixed = collate(ev, CANVAS, "cpu", dim_aware=m.cfg.dim_aware)
+    losses, ext_grad = [], []
+    for _ in range(40):
+        loss = loss_per_example(m(fixed, 2, read_at=[2])[2], fixed)[0]
+        opt.zero_grad(); loss.backward(); g = grad_groups(m); opt.step()
+        losses.append(float(loss)); ext_grad.append(g["extent"])
+    assert losses[-1] < 0.6 * losses[0] and min(ext_grad) > 0          # learns; gradient reaches the extent projection
+    assert {"block0_attn", "block1_attn", "cell_head", "h_head", "w_head"} <= set(g)
+    ex1 = exact_on(m, ev, "cpu", depths=[2], max_tokens=600)[2]
+    ps = per_sample_metrics(m, ev, "cpu", [2], 600, canvas_side=CANVAS)[2]
+    assert [float(r["exact"]) for r in ps] == ex1 and len(ex1) == 8
+    # the paired runner: same shared start, logs gradient flow, evaluates
+    ref = build(False, cfg).state_dict()
+    r = run_one("rot90_var", True, 3, eval_every=3, cfg=cfg, batch=4, eval_n=4, ref_state=ref)
+    assert r["n_params"] == count_parameters(build(False, cfg)) + 32 * 32
+    assert r["curve"][-1]["grad_norm_mean"]["extent"] > 0 and r["curve"][-1]["exact"] is not None
+    assert all(len(train_batch("fliph_var", 1, ex, 4)[i][2]) == 0 for i in range(4))   # no demonstrations

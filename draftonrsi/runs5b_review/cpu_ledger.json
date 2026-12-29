@@ -1,0 +1,42 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "review5b:p1fix",
+   "cpu_s": 28.21,
+   "status": "ok",
+   "pid": 18891
+  },
+  {
+   "name": "review5b:exec",
+   "cpu_s": 70.0,
+   "status": "ok",
+   "pid": 18900
+  },
+  {
+   "name": "review5b:exec",
+   "cpu_s": 69.95,
+   "status": "ok",
+   "pid": 18921
+  },
+  {
+   "name": "review5b:loops",
+   "cpu_s": 11.46,
+   "status": "ok",
+   "pid": 18934
+  },
+  {
+   "name": "review5b:ladder",
+   "cpu_s": 35.44,
+   "status": "error: BrokenPipeError",
+   "pid": 18949
+  },
+  {
+   "name": "review5b:ladder",
+   "cpu_s": 196.5,
+   "status": "stopped: superseded by the controlled comparison (charged conservatively: last logged 136.5 s + 60 s)",
+   "pid": 18961
+  }
+ ],
+ "used_s": 411.56
+}

@@ -101,16 +101,20 @@ def summarise_rows(rows):
 
 @torch.no_grad()
 def copy_similarity(model, samples, depths):
-    """Fraction of the query region the prediction reproduces unchanged (does the model copy its input?)."""
+    """Does the model copy its input? Per sample: fraction of the query region reproduced unchanged
+    (copy_query_match) and the colour-correct recall of the QUERY's foreground (query_fg_recall);
+    compare with fg_recall against the target."""
+    from srsi_data.metrics import execution_metrics
     out = {t: [None] * len(samples) for t in depths}
     for b in token_budget_batches(samples, 10, 8192):
-        batch = collate([(*samples[i][:4], None) for i in b], 10, DEV)
+        batch = collate([(*samples[i][:4], None) for i in b], 10, DEV, dim_aware=model.cfg.dim_aware)
         outs = model(batch, max(depths), read_at=depths)
         for t in depths:
             cv = outs[t][0].argmax(-1).numpy()
             for j, i in enumerate(b):
                 q = samples[i][3]
-                out[t][i] = float((cv[j, :q.shape[0], :q.shape[1]] == q).mean())
+                out[t][i] = {"copy_query_match": float((cv[j, :q.shape[0], :q.shape[1]] == q).mean()),
+                             "query_fg_recall": execution_metrics(q, cv[j])["fg_recall"]}
     return out
 
 
@@ -119,7 +123,7 @@ def loss_by_depth(model, samples, depths):
     """Mean per-example training loss (the 5B objective) on `samples` when read at each depth."""
     tot = {t: [0.0, 0.0] for t in depths}; n = 0
     for b in token_budget_batches(samples, 10, 8192):
-        batch = collate([samples[i] for i in b], 10, DEV)
+        batch = collate([samples[i] for i in b], 10, DEV, dim_aware=model.cfg.dim_aware)
         outs = model(batch, max(depths), read_at=depths)
         for t in depths:
             _, c, s = loss_per_example(outs[t], batch)
@@ -190,9 +194,9 @@ def stage_exec():
             r[str(t)] = {"all": summarise_rows(ps[t])}
             for o in SM.OPTYPES:
                 idx = [i for i, oo in enumerate(ops) if oo == o]
-                r[str(t)][o] = {**summarise_rows([ps[t][i] for i in idx]), "copy_query_match": float(np.mean([cs[t][i] for i in idx]))}
+                r[str(t)][o] = {**summarise_rows([ps[t][i] for i in idx]), **{k: mean_metric([cs[t][i] for i in idx], k) for k in ("copy_query_match", "query_fg_recall")}}
         res["checkpoints"][name] = r
-        print(name, json.dumps({o: {k: round(v, 3) for k, v in r["16"][o].items() if k in ("exact", "exact_true_dims", "cell_true_region", "bg_frac", "fg_recall", "fg_detect_rec", "copy_query_match") and v is not None} for o in SM.OPTYPES}), flush=True)
+        print(name, json.dumps({o: {k: round(v, 3) for k, v in r["16"][o].items() if k in ("exact", "exact_true_dims", "cell_true_region", "bg_frac", "fg_recall", "fg_detect_rec", "copy_query_match", "query_fg_recall") and v is not None} for o in SM.OPTYPES}), flush=True)
     (OUT / "exec_probe.json").write_text(json.dumps(res, indent=1))
 
 
@@ -203,7 +207,7 @@ def stage_loops():
         model = load(name)
         acc = []
         for b in token_budget_batches(samples, 10, 8192):
-            batch = collate([(*samples[i][:4], None) for i in b], 10, DEV)
+            batch = collate([(*samples[i][:4], None) for i in b], 10, DEV, dim_aware=model.cfg.dim_aware)
             rows, _ = loop_trace(model, batch, 16)
             acc.append((len(b), rows))
         w = np.array([n for n, _ in acc], float); w /= w.sum()
@@ -236,7 +240,8 @@ def stage_ladder():
             ("B_6ep_uniformdepth_lr1e-3", six, ops6, None, 1e-3),
             ("C_6ep_depth8_lr3e-3", six, ops6, 8, 3e-3),
             ("D_24ep_depth8_lr1e-3", t24, ops24, 8, 1e-3)]
-    max_steps, eval_every, run_cpu_cap = 400, 50, 170
+    max_steps, eval_every, run_cpu_cap = 400, 50, 150
+    torch.set_num_threads(2)
     res = {"max_steps": max_steps, "runs": {}}
     import resource
 
@@ -247,7 +252,7 @@ def stage_ladder():
         model = LoopedReasoner(ModelConfig(d_model=128, n_heads=4, d_ffn=512, n_blocks=2, max_loops=16)).train()
         opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.0, betas=(0.9, 0.95))
         rng = np.random.default_rng(0)
-        batch = collate(samples, 10, DEV)
+        batch = collate(samples, 10, DEV, dim_aware=model.cfg.dim_aware)
         log, c0, t0 = [], cpu(), time.time()
         stop = "max_steps"
         for step in range(1, max_steps + 1):

@@ -56,7 +56,7 @@ def main():
     rng = random.Random(0)
     for mt in args.max_tokens:
         batches = token_budget_batches(samples, 10, mt, rng=rng)
-        bs = [collate([samples[i] for i in b], 10, dev) for b in batches[:args.reps + 1]]
+        bs = [collate([samples[i] for i in b], 10, dev, dim_aware=model.cfg.dim_aware) for b in batches[:args.reps + 1]]
         for loops in (1, 2, 4, 8, 16):
             depths = [x for x in (1, 2, 4, 8, 16) if x <= loops]
             w = depth_weights(depths)

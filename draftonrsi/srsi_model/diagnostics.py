@@ -27,7 +27,7 @@ def per_sample_metrics(model, samples, device, depths, max_tokens, canvas_side=1
     was = model.training; model.eval()
     out = {t: [None] * len(samples) for t in depths}
     for b in token_budget_batches(samples, canvas_side, max_tokens):
-        batch = collate([(*samples[i][:4], None) for i in b], canvas_side, device)   # no target in the batch
+        batch = collate([(*samples[i][:4], None) for i in b], canvas_side, device, dim_aware=model.cfg.dim_aware)   # no target in the batch
         outs = model(batch, max(depths), read_at=list(depths))
         for t in depths:
             grids, _, _ = decode(*outs[t], canvas_side)

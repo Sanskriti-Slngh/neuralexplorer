@@ -35,6 +35,7 @@ ROLE_DEMO_IN, ROLE_DEMO_OUT, ROLE_QUERY_IN, ROLE_CANVAS, ROLE_SIZE = range(5)
 QUERY_PAIR = 6
 MAX_SIDE = 30
 MAX_POS = 64
+EXTENT_INIT_SEED = 12345
 
 
 @dataclass
@@ -109,15 +110,20 @@ class LoopedReasoner(nn.Module):
         half = d // 2
         self.register_buffer("pe_row", sinusoid(MAX_POS, half), persistent=False)
         self.register_buffer("pe_col", sinusoid(MAX_POS, d - half), persistent=False)
-        if cfg.dim_aware:
-            # learned projection of the fixed sinusoids of (H-1-r, W-1-c) for visible grid tokens
-            self.extent = nn.Linear(d, d, bias=False)
-            nn.init.normal_(self.extent.weight, std=0.02)
         self.blocks = nn.ModuleList([Block(cfg) for _ in range(cfg.n_blocks)])
         self.ln_f = nn.LayerNorm(d)
         self.cell_head = nn.Linear(d, N_COLOURS)
         self.h_head = nn.Linear(d, MAX_SIDE)
         self.w_head = nn.Linear(d, MAX_SIDE)
+        if cfg.dim_aware:
+            # Learned projection of the fixed sinusoids of (H-1-r, W-1-c) for visible grid tokens
+            # (d x d, no bias: +d^2 parameters). Built LAST and inside a forked RNG with its own seed,
+            # so every shared parameter, and the global RNG state afterwards, are identical to the
+            # original model built from the same seed.
+            with torch.random.fork_rng(devices=[]):
+                torch.manual_seed(EXTENT_INIT_SEED)
+                self.extent = nn.Linear(d, d, bias=False)
+                nn.init.normal_(self.extent.weight, std=0.02)
 
     # ------------------------------------------------------------------ low-rank hooks
     def adaptable_linears(self) -> dict:
@@ -133,6 +139,8 @@ class LoopedReasoner(nn.Module):
         pos = torch.cat([self.pe_row[batch["row"]], self.pe_col[batch["col"]]], -1) * cell
         x = self.colour(batch["colour"]) + self.role(batch["role"]) + self.pair(batch["pair"]) + pos
         if self.cfg.dim_aware:
+            if "rrow" not in batch:
+                raise KeyError("dim_aware model needs collate(..., dim_aware=True) batches (rrow / rcol missing)")
             rr, rc = batch["rrow"], batch["rcol"]
             known = ((rr >= 0) & (rc >= 0) & batch["valid"]).float()[..., None]
             ext = torch.cat([self.pe_row[rr.clamp_min(0)], self.pe_col[rc.clamp_min(0)]], -1)
