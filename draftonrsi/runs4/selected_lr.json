@@ -1,0 +1,87 @@
+{
+ "dev_step16_depth16": {
+  "setting1|lora_sgd|0.0001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.31404439746577645
+  },
+  "setting1|lora_sgd|0.001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.31404439746577645
+  },
+  "setting1|lora_sgd|0.01": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.31456523079910975
+  },
+  "setting1|lora_adamw|0.0001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.31404439746577645
+  },
+  "setting1|lora_adamw|0.001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.32967820924666164
+  },
+  "setting1|lora_adamw|0.01": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.2596280352418745
+  },
+  "setting1|full_adamw|0.0001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.34822958002645504
+  },
+  "setting1|full_adamw|0.001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.3491693108570589
+  },
+  "setting1|full_adamw|0.01": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.2900654880007559
+  },
+  "setting2|lora_sgd|0.0001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.7080400972117241
+  },
+  "setting2|lora_sgd|0.001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.7080400972117241
+  },
+  "setting2|lora_sgd|0.01": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.7152458769001427
+  },
+  "setting2|lora_adamw|0.0001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.7165672503569329
+  },
+  "setting2|lora_adamw|0.001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.7362493569958848
+  },
+  "setting2|lora_adamw|0.01": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.7790038685227177
+  },
+  "setting2|full_adamw|0.0001": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.7555328798185942
+  },
+  "setting2|full_adamw|0.001": {
+   "exact_episode": 0.020833333333333332,
+   "cell_pred": 0.7801373929201311
+  },
+  "setting2|full_adamw|0.01": {
+   "exact_episode": 0.0,
+   "cell_pred": 0.19618682812631225
+  }
+ },
+ "selected_lr": {
+  "setting1|lora_sgd": 0.01,
+  "setting1|lora_adamw": 0.001,
+  "setting1|full_adamw": 0.001,
+  "setting2|lora_sgd": 0.01,
+  "setting2|lora_adamw": 0.01,
+  "setting2|full_adamw": 0.001
+ },
+ "rule": "max dev exact episode (setting 1: new rule) at step 16, depth 16; ties -> max dev cell_pred; then smaller lr",
+ "rule_change_note": "first sweep (exact only, ties -> smaller lr) tied at 0 almost everywhere; tie-break by dev cell accuracy added after seeing dev results only (no evaluation data touched); first file kept",
+ "frozen_at": 1798532206.423445
+}

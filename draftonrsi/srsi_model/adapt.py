@@ -114,6 +114,7 @@ def run_session(frozen, method, lr, adapt_batches, gate, dev, checkpoints, eval_
             for k in ("target_cells", "target_h", "target_w"):
                 batch[k] = tb[k]
             loss = sum(w[d] * loss_at(outs[d], batch)[0] for d in DEPTHS)
+            info.setdefault("loss", []).append(float(loss))
             opt.zero_grad(set_to_none=True); loss.backward()
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             opt.step()

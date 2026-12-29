@@ -158,6 +158,7 @@ def stage_sweep():
         dev = torch.device(CFG["device"]); model = load_model(dev); d = ARCData(V2_ROOT)
         fams = [(1, f) for f in CFG["sweep_families"]["setting1"]] + [(2, f) for f in CFG["sweep_families"]["setting2"]]
         stores = {"base": {}, "metatrain": {}}
+        losses = {}
         for setting, f in fams:
             spec = SETUP[f"setting{setting}"][f]
             fam = Family(d, setting, f, spec, "dev")
@@ -167,11 +168,13 @@ def stage_sweep():
                     def ev(model_, step, fam=fam, tag=tag):
                         for s, p in zip(fam.eval, predict(model_, fam.eval, dev, CFG["max_tokens"], read_at=(16,), batches=fam.eval_batches)):
                             add(stores[fam.split], s, variants_from(p, f"{tag}|{step}", fam.setting, depths=(16,)))
-                    run_session(model, m, lr, fam.batches, fam.gate(), dev, {16}, ev, CFG["max_tokens"])
+                    inf = run_session(model, m, lr, fam.batches, fam.gate(), dev, {16}, ev, CFG["max_tokens"])
+                    losses[f"setting{setting}|{f}|{tag}"] = inf["loss"]
                     gb.heartbeat(); cb.heartbeat()
         reps = {sp: submit_all(sp, finalize(st)) for sp, st in stores.items() if st}
+        (OUT / "sweep_reports.json").write_text(json.dumps({"reports": reps, "losses": losses}, default=float))
         fam_of = {u: (s, f) for s in (1, 2) for f, v in SETUP[f"setting{s}"].items() for u in v["dev"]}
-        score = defaultdict(list)
+        ex, cell = defaultdict(list), defaultdict(list)
         for sp, rep in reps.items():
             for u, r in rep.items():
                 s, f = fam_of[u]
@@ -180,15 +183,19 @@ def stage_sweep():
                     if s == 1 and parts[0] != "new":
                         continue
                     m, lr = (parts[1], parts[2]) if s == 1 else (parts[0], parts[1])
-                    score[(s, m, lr)].append(all(x["exact"] for x in ms))
-        table = {f"setting{s}|{m}|{lr}": float(np.mean(v)) for (s, m, lr), v in score.items()}
+                    ex[(s, m, lr)].append(all(x["exact"] for x in ms)); cell[(s, m, lr)].append(np.mean([x["cell_pred"] for x in ms]))
+        table = {f"setting{s}|{m}|{lr}": {"exact_episode": float(np.mean(ex[(s, m, lr)])), "cell_pred": float(np.mean(cell[(s, m, lr)]))}
+                 for (s, m, lr) in ex}
         selected = {}
         for s in (1, 2):
             for m in METHODS:
-                cand = [(table[f"setting{s}|{m}|{lr}"], -float(lr), lr) for lr in map(str, CFG["lrs"])]
-                selected[f"setting{s}|{m}"] = float(max(cand)[2])
-        out = {"dev_exact_episode_step16_depth16": table, "selected_lr": selected,
-               "rule": "max dev exact episode (setting 1: new rule) at step 16, depth 16; ties -> smaller lr",
+                cand = [(table[f"setting{s}|{m}|{lr}"]["exact_episode"], table[f"setting{s}|{m}|{lr}"]["cell_pred"], -float(lr), lr)
+                        for lr in map(str, CFG["lrs"])]
+                selected[f"setting{s}|{m}"] = float(max(cand)[3])
+        out = {"dev_step16_depth16": table, "selected_lr": selected,
+               "rule": "max dev exact episode (setting 1: new rule) at step 16, depth 16; ties -> max dev cell_pred; then smaller lr",
+               "rule_change_note": "first sweep (exact only, ties -> smaller lr) tied at 0 almost everywhere; tie-break by dev cell accuracy "
+                                   "added after seeing dev results only (no evaluation data touched); first file kept",
                "frozen_at": time.time()}
         (OUT / "selected_lr.json").write_text(json.dumps(out, indent=1))
         print(json.dumps(out, indent=1))
@@ -234,13 +241,14 @@ def stage_main():
                             retention(model_, f"{key}|{m}")
                             halting[f"{key}|{m}"] = halting_stops(model_, fam, head, dev)
                     info = run_session(model, m, lr, fam.batches, fam.gate(), dev, set(CHECKPOINTS) - {0}, ev_m, CFG["max_tokens"])
-                    info_all[f"{key}|{m}"] = {k: info[k] for k in ("method", "lr", "trainable_params", "peak_driver_MB", "online_exact16")} | {
+                    info_all[f"{key}|{m}"] = {k: info[k] for k in ("method", "lr", "trainable_params", "peak_driver_MB", "online_exact16", "loss")} | {
                         "step_s": info["step_s"], "n_adapt_samples": len(fam.adapt),
                         "adapt_tokens": int(sum(collate([(*x, None) for x in b], 10, "cpu")["n_tokens"] for b in fam.batches))}
                     gb.heartbeat(); cb.heartbeat()
         reps = {sp: submit_all(sp, finalize(st)) for sp, st in stores.items()}
-        (OUT / "main_report.json").write_text(json.dumps({"reports": reps, "sessions": info_all, "halting": halting,
-                                                          "timing": timing, "selected_lr": sel}, default=float))
+        import gzip
+        with gzip.open(OUT / "main_report.json.gz", "wt") as fh:
+            fh.write(json.dumps({"reports": reps, "sessions": info_all, "halting": halting, "timing": timing, "selected_lr": sel}, default=float))
         print("sessions", len(info_all), "eval passes", len(timing["eval_pass_s"]), "mean eval pass s", np.mean(timing["eval_pass_s"]))
 
 

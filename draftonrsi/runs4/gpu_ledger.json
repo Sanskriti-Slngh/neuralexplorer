@@ -1,0 +1,34 @@
+{
+ "cap_s": 1800.0,
+ "runs": [
+  {
+   "name": "task4a:profile",
+   "start": 1798531640.171419,
+   "wall_s": 17.15,
+   "status": "ok",
+   "pid": 5783
+  },
+  {
+   "name": "task4a:sweep",
+   "start": 1798531666.9653492,
+   "wall_s": 248.2,
+   "status": "ok",
+   "pid": 5795
+  },
+  {
+   "name": "task4a:sweep",
+   "start": 1798531947.808527,
+   "wall_s": 258.62,
+   "status": "ok",
+   "pid": 6239
+  },
+  {
+   "name": "task4a:main",
+   "start": 1798532218.822929,
+   "wall_s": 579.73,
+   "status": "ok",
+   "pid": 6336
+  }
+ ],
+ "used_s": 1103.7
+}

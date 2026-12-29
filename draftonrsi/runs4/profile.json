@@ -1,0 +1,27 @@
+{
+ "family": "task5PJUgdaxHdKx8X4YhscY9a",
+ "n_eval_queries": 40,
+ "sessions": {
+  "lora_sgd": {
+   "trainable_params": 16384,
+   "peak_driver_MB": 1089.6875,
+   "mean_step_s": 0.14637909829616547,
+   "eval_pass_s": 0.6906471649805704,
+   "session_s": 6.48594856262207
+  },
+  "lora_adamw": {
+   "trainable_params": 16384,
+   "peak_driver_MB": 1089.6875,
+   "mean_step_s": 0.09012441337108612,
+   "eval_pass_s": 0.6166412830352783,
+   "session_s": 5.141838312149048
+  },
+  "full_adamw": {
+   "trainable_params": 409030,
+   "peak_driver_MB": 1097.6875,
+   "mean_step_s": 0.08063092827796936,
+   "eval_pass_s": 0.5327388445536295,
+   "session_s": 4.486527919769287
+  }
+ }
+}

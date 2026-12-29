@@ -1,0 +1,32 @@
+{
+ "dev_exact_episode_step16_depth16": {
+  "setting1|lora_sgd|0.0001": 0.0,
+  "setting1|lora_sgd|0.001": 0.0,
+  "setting1|lora_sgd|0.01": 0.0,
+  "setting1|lora_adamw|0.0001": 0.0,
+  "setting1|lora_adamw|0.001": 0.0,
+  "setting1|lora_adamw|0.01": 0.0,
+  "setting1|full_adamw|0.0001": 0.0,
+  "setting1|full_adamw|0.001": 0.0,
+  "setting1|full_adamw|0.01": 0.0,
+  "setting2|lora_sgd|0.0001": 0.0,
+  "setting2|lora_sgd|0.001": 0.0,
+  "setting2|lora_sgd|0.01": 0.0,
+  "setting2|lora_adamw|0.0001": 0.0,
+  "setting2|lora_adamw|0.001": 0.0,
+  "setting2|lora_adamw|0.01": 0.0,
+  "setting2|full_adamw|0.0001": 0.0,
+  "setting2|full_adamw|0.001": 0.020833333333333332,
+  "setting2|full_adamw|0.01": 0.0
+ },
+ "selected_lr": {
+  "setting1|lora_sgd": 0.0001,
+  "setting1|lora_adamw": 0.0001,
+  "setting1|full_adamw": 0.0001,
+  "setting2|lora_sgd": 0.0001,
+  "setting2|lora_adamw": 0.0001,
+  "setting2|full_adamw": 0.001
+ },
+ "rule": "max dev exact episode (setting 1: new rule) at step 16, depth 16; ties -> smaller lr",
+ "frozen_at": 1798531915.1661901
+}

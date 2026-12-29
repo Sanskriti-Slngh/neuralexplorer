@@ -5,7 +5,37 @@
    "name": "task4a:setup (privileged, measured with /usr/bin/time)",
    "cpu_s": 16.25,
    "status": "ok"
+  },
+  {
+   "name": "task4a:profile",
+   "cpu_s": 4.9,
+   "status": "ok",
+   "pid": 5783
+  },
+  {
+   "name": "task4a:sweep",
+   "cpu_s": 52.04,
+   "status": "ok",
+   "pid": 5795
+  },
+  {
+   "name": "task4a:sweep",
+   "cpu_s": 53.37,
+   "status": "ok",
+   "pid": 6239
+  },
+  {
+   "name": "task4a:main",
+   "cpu_s": 105.82,
+   "status": "ok",
+   "pid": 6336
+  },
+  {
+   "name": "task4a:analyse",
+   "cpu_s": 5.1,
+   "status": "ok",
+   "pid": 6913
   }
  ],
- "used_s": 16.25
+ "used_s": 237.48
 }
