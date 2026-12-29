@@ -155,7 +155,7 @@
   "meta_steps": 6,
   "adapt_fwd": 48,
   "adapt_bwd": 48,
-  "wall_s": 0.036380767822265625,
+  "wall_s": 0.03620004653930664,
   "mode": "first",
   "K": 8,
   "monitor": [
@@ -184,7 +184,12 @@
      "sigma": [
       1.0,
       1.0
-     ]
+     ],
+     "alpha_x_sigma": [
+      1.0010004999353013,
+      1.0010005000145878
+     ],
+     "alpha_x_sigma_max": 1.0010005000145878
     },
     "weight_norms": {
      "log_alpha": 0.0014142132914492483,
@@ -222,6 +227,10 @@
     "ctx_raw_residual_summary_absmax_max_over_inner_steps": 0.6267732879305931,
     "ctx_raw_prev_absmax_max_over_inner_steps": 27.631021115928547,
     "features_absmax_max_over_inner_steps": 9.999958729666371,
+    "film_raw_gain_absmax_max_over_inner_steps": 0.0,
+    "film_raw_bias_absmax_max_over_inner_steps": 0.0,
+    "film_gain_bound_saturated_share_max_over_inner_steps": 0.0,
+    "film_bias_bound_saturated_share_max_over_inner_steps": 0.0,
     "learned_component_norm_mean": 6.207054830468858e-05,
     "conventional_component_norm_mean": 0.023659308753156895,
     "learned_component_norm_cv": 0.3289556692438921,
@@ -253,6 +262,10 @@
       "ctx_h1_rms": 1.2991300362662863,
       "ctx_out_rms": 0.5244473075826308,
       "ctx_out_absmax": 1.7789158929458706,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -281,6 +294,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "alpha_x_sigma_max": 1.0010005000145878
+      },
       "components": [
        {
         "conventional": 0.0,
@@ -313,6 +341,10 @@
       "ctx_h1_rms": 0.691396308329401,
       "ctx_out_rms": 0.277775233802012,
       "ctx_out_absmax": 0.804809496892608,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -341,6 +373,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "alpha_x_sigma_max": 1.0010005000145878
+      },
       "components": [
        {
         "conventional": 0.020920641562218747,
@@ -373,6 +420,10 @@
       "ctx_h1_rms": 0.7099473332440441,
       "ctx_out_rms": 0.2893523452322987,
       "ctx_out_absmax": 0.8012172220586704,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -401,6 +452,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "alpha_x_sigma_max": 1.0010005000145878
+      },
       "components": [
        {
         "conventional": 0.02319059371675704,
@@ -433,6 +499,10 @@
       "ctx_h1_rms": 0.6827590438895722,
       "ctx_out_rms": 0.2803319004789464,
       "ctx_out_absmax": 0.8050766110708869,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -461,6 +531,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "alpha_x_sigma_max": 1.0010005000145878
+      },
       "components": [
        {
         "conventional": 0.02430039083815587,
@@ -493,6 +578,10 @@
       "ctx_h1_rms": 0.6780421607138626,
       "ctx_out_rms": 0.2785229061226755,
       "ctx_out_absmax": 0.7668415997165994,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -521,6 +610,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "alpha_x_sigma_max": 1.0010005000145878
+      },
       "components": [
        {
         "conventional": 0.025041537608846993,
@@ -553,6 +657,10 @@
       "ctx_h1_rms": 0.6857064020872354,
       "ctx_out_rms": 0.2849648326018593,
       "ctx_out_absmax": 0.8125734750312003,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -581,6 +689,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "alpha_x_sigma_max": 1.0010005000145878
+      },
       "components": [
        {
         "conventional": 0.025603191954434813,
@@ -613,6 +736,10 @@
       "ctx_h1_rms": 0.6691914804183395,
       "ctx_out_rms": 0.27845552023579523,
       "ctx_out_absmax": 0.7957330384168069,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -641,6 +768,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "alpha_x_sigma_max": 1.0010005000145878
+      },
       "components": [
        {
         "conventional": 0.02600813055167846,
@@ -673,6 +815,10 @@
       "ctx_h1_rms": 0.6784850740750542,
       "ctx_out_rms": 0.28439559000868575,
       "ctx_out_absmax": 0.7903182130199148,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -701,6 +847,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0010004999353013,
+        1.0010005000145878
+       ],
+       "alpha_x_sigma_max": 1.0010005000145878
+      },
       "components": [
        {
         "conventional": 0.0261582617963149,
@@ -717,7 +878,7 @@
     ]
    }
   ],
-  "monitor_s": 0.007290840148925781
+  "monitor_s": 0.007388114929199219
  },
  "n_params": 22054,
  "health": {

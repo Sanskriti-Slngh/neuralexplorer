@@ -155,7 +155,7 @@
   "meta_steps": 6,
   "adapt_fwd": 48,
   "adapt_bwd": 48,
-  "wall_s": 0.039524078369140625,
+  "wall_s": 0.03951287269592285,
   "mode": "first",
   "K": 8,
   "monitor": [
@@ -184,7 +184,12 @@
      "sigma": [
       1.0,
       1.0
-     ]
+     ],
+     "alpha_x_sigma": [
+      1.0100501647491766,
+      1.0100501655492111
+     ],
+     "alpha_x_sigma_max": 1.0100501655492111
     },
     "weight_norms": {
      "log_alpha": 0.014142132914492482,
@@ -222,6 +227,10 @@
     "ctx_raw_residual_summary_absmax_max_over_inner_steps": 0.6267732879305931,
     "ctx_raw_prev_absmax_max_over_inner_steps": 27.631021115928547,
     "features_absmax_max_over_inner_steps": 9.999958729666371,
+    "film_raw_gain_absmax_max_over_inner_steps": 0.0,
+    "film_raw_bias_absmax_max_over_inner_steps": 0.0,
+    "film_gain_bound_saturated_share_max_over_inner_steps": 0.0,
+    "film_bias_bound_saturated_share_max_over_inner_steps": 0.0,
     "learned_component_norm_mean": 0.000625306763020128,
     "conventional_component_norm_mean": 0.024748994821029317,
     "learned_component_norm_cv": 0.32560063106693515,
@@ -253,6 +262,10 @@
       "ctx_h1_rms": 1.2991300362662863,
       "ctx_out_rms": 0.5244473075826308,
       "ctx_out_absmax": 1.7789158929458706,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -281,6 +294,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "alpha_x_sigma_max": 1.0100501655492111
+      },
       "components": [
        {
         "conventional": 0.0,
@@ -313,6 +341,10 @@
       "ctx_h1_rms": 0.6899493704938847,
       "ctx_out_rms": 0.2771376198452642,
       "ctx_out_absmax": 0.8047442405982348,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -341,6 +373,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "alpha_x_sigma_max": 1.0100501655492111
+      },
       "components": [
        {
         "conventional": 0.022126772844647535,
@@ -373,6 +420,10 @@
       "ctx_h1_rms": 0.7087190127641184,
       "ctx_out_rms": 0.2888957745897543,
       "ctx_out_absmax": 0.8011731990892396,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -401,6 +452,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "alpha_x_sigma_max": 1.0100501655492111
+      },
       "components": [
        {
         "conventional": 0.02436035383410108,
@@ -433,6 +499,10 @@
       "ctx_h1_rms": 0.6815863056681389,
       "ctx_out_rms": 0.279892206363867,
       "ctx_out_absmax": 0.8050671409144929,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -461,6 +531,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "alpha_x_sigma_max": 1.0100501655492111
+      },
       "components": [
        {
         "conventional": 0.025475895423126494,
@@ -493,6 +578,10 @@
       "ctx_h1_rms": 0.6769811306439695,
       "ctx_out_rms": 0.2781200236052096,
       "ctx_out_absmax": 0.7669014636874264,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -521,6 +610,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "alpha_x_sigma_max": 1.0100501655492111
+      },
       "components": [
        {
         "conventional": 0.026191408065567887,
@@ -553,6 +657,10 @@
       "ctx_h1_rms": 0.6846838618711697,
       "ctx_out_rms": 0.2846244945445735,
       "ctx_out_absmax": 0.8126335117005745,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -581,6 +689,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "alpha_x_sigma_max": 1.0100501655492111
+      },
       "components": [
        {
         "conventional": 0.026726034439688923,
@@ -613,6 +736,10 @@
       "ctx_h1_rms": 0.6682303963304126,
       "ctx_out_rms": 0.2781236836821794,
       "ctx_out_absmax": 0.7958867468646629,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -641,6 +768,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "alpha_x_sigma_max": 1.0100501655492111
+      },
       "components": [
        {
         "conventional": 0.027048535619066796,
@@ -673,6 +815,10 @@
       "ctx_h1_rms": 0.6776361693439878,
       "ctx_out_rms": 0.2841143836255938,
       "ctx_out_absmax": 0.790583613887124,
+      "film_raw_gain_absmax": 0.0,
+      "film_raw_bias_absmax": 0.0,
+      "film_gain_bound_saturated_share": 0.0,
+      "film_bias_bound_saturated_share": 0.0,
       "film_gain_min": 1.0,
       "film_gain_max": 1.0,
       "film_gain_absdev_mean": 0.0,
@@ -701,6 +847,21 @@
        1.0,
        1.0
       ],
+      "multipliers": {
+       "alpha": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        1.0100501647491766,
+        1.0100501655492111
+       ],
+       "alpha_x_sigma_max": 1.0100501655492111
+      },
       "components": [
        {
         "conventional": 0.026999452219734894,
@@ -717,7 +878,7 @@
     ]
    }
   ],
-  "monitor_s": 0.008015155792236328
+  "monitor_s": 0.008039236068725586
  },
  "n_params": 22054,
  "health": {

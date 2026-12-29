@@ -267,7 +267,8 @@ def health_summary(probe, gnorms, gen):
     if steps:
         for key in ("o1_saturated_share", "o2_saturated_share", "o1_abs_max", "o2_abs_max", "o1_abs_median", "o2_abs_median",
                     "film_gain_min", "film_gain_max", "film_bias_absmax", "coord_h2_rms", "coord_h2_absmax", "ctx_out_rms", "ctx_out_absmax",
-                    "ctx_raw_task_stats_absmax", "ctx_raw_residual_summary_absmax", "ctx_raw_prev_absmax", "features_absmax"):
+                    "ctx_raw_task_stats_absmax", "ctx_raw_residual_summary_absmax", "ctx_raw_prev_absmax", "features_absmax",
+                    "film_raw_gain_absmax", "film_raw_bias_absmax", "film_gain_bound_saturated_share", "film_bias_bound_saturated_share"):
             vals = [m[key] for m in steps if key in m]
             if vals:
                 out[key + "_max_over_inner_steps"] = float(np.max(vals))

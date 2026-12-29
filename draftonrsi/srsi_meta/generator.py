@@ -143,7 +143,15 @@ class UpdateGenerator(nn.Module):
         return ((1 + 0.5 * torch.tanh(g)), torch.tanh(b)) if self.stabilized else ((1 + g), b)
 
     def multipliers(self):
-        return {"alpha": self._mult(self.log_alpha).detach().tolist(), "sigma": self._mult(self.log_sigma).detach().tolist()}
+        """Step-size (alpha) and residual (sigma) multipliers, their product (the residual amplitude actually applied,
+        up to 100 when both are bounded) and - stabilised only - whether their tanh bound is saturated."""
+        a, sg = self._mult(self.log_alpha).detach(), self._mult(self.log_sigma).detach()
+        out = {"alpha": a.tolist(), "sigma": sg.tolist(), "alpha_x_sigma": (a * sg).tolist(), "alpha_x_sigma_max": float((a * sg).max())}
+        if self.stabilized:
+            d = lambda raw: 1.0 - torch.tanh(raw.detach() / LOG_MULT_MAX) ** 2
+            out["alpha_bound_saturated_share"] = float((d(self.log_alpha) < SAT_DERIV).double().mean())
+            out["sigma_bound_saturated_share"] = float((d(self.log_sigma) < SAT_DERIV).double().mean())
+        return out
 
     @staticmethod
     def _norm(x):
@@ -200,6 +208,11 @@ class UpdateGenerator(nn.Module):
             if self.monitor_on:
                 d = self._bound_deriv(o.detach())
                 G = torch.cat([G1_, G2_], -1).detach(); Bb = torch.cat([B1_, B2_], -1).detach()
+                rawg = torch.cat([g1, g2], -1).detach(); rawb = torch.cat([b1, b2], -1).detach()
+                self._mon.update({"film_raw_gain_absmax": float(rawg.abs().max()), "film_raw_bias_absmax": float(rawb.abs().max()),
+                                  # saturation of the FiLM bounding tanh (stabilised); the original FiLM is unbounded (share 0)
+                                  "film_gain_bound_saturated_share": float(((1 - torch.tanh(rawg) ** 2) < SAT_DERIV).double().mean()) if self.stabilized else 0.0,
+                                  "film_bias_bound_saturated_share": float(((1 - torch.tanh(rawb) ** 2) < SAT_DERIV).double().mean()) if self.stabilized else 0.0})
                 self._mon.update({"film_gain_min": float(G.min()), "film_gain_max": float(G.max()), "film_gain_absdev_mean": float((G - 1).abs().mean()),
                                   "film_bias_absmax": float(Bb.abs().max()), "film_bias_absmean": float(Bb.abs().mean()),
                                   "coord_h1_rms": float(h1.detach().pow(2).mean().sqrt()), "coord_h2_rms": float(h2.detach().pow(2).mean().sqrt()),
@@ -240,6 +253,6 @@ class UpdateGenerator(nn.Module):
             self.last_components = comps
         if self.monitor_on:
             self._mon.update({"alpha_mult": self._mult(self.log_alpha).detach().tolist(), "sigma_mult": self._mult(self.log_sigma).detach().tolist(),
-                              "components": comps})
+                              "multipliers": self.multipliers(), "components": comps})
             self.last_monitor = (self.last_monitor or []) + [self._mon]
         return out, new_state

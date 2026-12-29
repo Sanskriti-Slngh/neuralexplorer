@@ -12,7 +12,13 @@
    "cpu_s": 0.68,
    "status": "ok",
    "pid": 26603
+  },
+  {
+   "name": "task6cr:smoke",
+   "cpu_s": 0.65,
+   "status": "ok",
+   "pid": 26784
   }
  ],
- "used_s": 1.3
+ "used_s": 1.95
 }
