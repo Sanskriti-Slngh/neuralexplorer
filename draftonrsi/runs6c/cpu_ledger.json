@@ -6,7 +6,13 @@
    "cpu_s": 1.31,
    "status": "ok",
    "pid": 25924
+  },
+  {
+   "name": "task6ct:tune",
+   "cpu_s": 1.96,
+   "status": "ok",
+   "pid": 27781
   }
  ],
- "used_s": 1.31
+ "used_s": 3.27
 }
