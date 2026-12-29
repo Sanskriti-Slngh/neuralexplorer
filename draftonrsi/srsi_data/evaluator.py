@@ -52,7 +52,7 @@ def _serve(root, split, unseal, learner_conn, control_conn):
 
     def metrics(uid, preds):
         """Report-only detail, srsi_data.metrics definitions (target-dependent; evaluator only)."""
-        return [query_metrics(g, t, c) for (g, c), t in zip(map(unpack, preds), targets[uid])]
+        return [query_metrics(g, t, c, extended=True) for (g, c), t in zip(map(unpack, preds), targets[uid])]
 
     def query_info(uid):
         return [{"dim_preserving": dim_preserving(s, t), "target_shape": list(t.shape)}

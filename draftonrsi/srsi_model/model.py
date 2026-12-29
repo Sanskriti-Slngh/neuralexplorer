@@ -46,6 +46,7 @@ class ModelConfig:
     max_loops: int = 16
     dropout: float = 0.0
     checkpoint_loops: bool = False
+    dim_aware: bool = False   # opt-in extent encoding (Task 5B review); off = the unchanged 409k model
 
 
 def sinusoid(n: int, dim: int) -> torch.Tensor:
@@ -108,6 +109,10 @@ class LoopedReasoner(nn.Module):
         half = d // 2
         self.register_buffer("pe_row", sinusoid(MAX_POS, half), persistent=False)
         self.register_buffer("pe_col", sinusoid(MAX_POS, d - half), persistent=False)
+        if cfg.dim_aware:
+            # learned projection of the fixed sinusoids of (H-1-r, W-1-c) for visible grid tokens
+            self.extent = nn.Linear(d, d, bias=False)
+            nn.init.normal_(self.extent.weight, std=0.02)
         self.blocks = nn.ModuleList([Block(cfg) for _ in range(cfg.n_blocks)])
         self.ln_f = nn.LayerNorm(d)
         self.cell_head = nn.Linear(d, N_COLOURS)
@@ -126,7 +131,13 @@ class LoopedReasoner(nn.Module):
     def embed(self, batch):
         cell = (batch["role"] != ROLE_SIZE).float()[..., None]
         pos = torch.cat([self.pe_row[batch["row"]], self.pe_col[batch["col"]]], -1) * cell
-        return self.colour(batch["colour"]) + self.role(batch["role"]) + self.pair(batch["pair"]) + pos
+        x = self.colour(batch["colour"]) + self.role(batch["role"]) + self.pair(batch["pair"]) + pos
+        if self.cfg.dim_aware:
+            rr, rc = batch["rrow"], batch["rcol"]
+            known = ((rr >= 0) & (rc >= 0) & batch["valid"]).float()[..., None]
+            ext = torch.cat([self.pe_row[rr.clamp_min(0)], self.pe_col[rc.clamp_min(0)]], -1)
+            x = x + self.extent(ext) * known
+        return x
 
     def read(self, h, batch, canvas_side):
         """Shared prediction head: (cell logits [B, C, C, 10], h logits [B, 30], w logits [B, 30])."""

@@ -17,41 +17,60 @@ def episode_samples(ep, targets=None):
     return out
 
 
-def tokens_for(demos, query, canvas_side):
-    """Token arrays for one sample: colour, row, col, role, pair (int64, length L)."""
-    cols, rows, cs, roles, pairs = [], [], [], [], []
+UNKNOWN_EXTENT = -1
 
-    def add(g, role, pair):
+
+def tokens_for(demos, query, canvas_side, dim_aware=False):
+    """Token arrays for one sample: colour, row, col, role, pair (int64, length L).
+
+    dim_aware=True (opt-in, review of Task 5B; not used by any trained model) also returns
+    rrow, rcol: each VISIBLE grid token's distance to its own grid's bottom / right edge,
+    H-1-r and W-1-c, so (r + rrow + 1, c + rcol + 1) = that grid's (H, W). Canvas and size
+    tokens get UNKNOWN_EXTENT: the output canvas is a fixed C x C, so nothing about the target's
+    dimensions enters the input."""
+    cols, rows, cs, roles, pairs, rr, rc = [], [], [], [], [], [], []
+
+    def add(g, role, pair, visible=True):
         h, w = g.shape
         r, c = np.divmod(np.arange(h * w), w)
         cols.append(g.reshape(-1).astype(np.int64)); rows.append(r); cs.append(c)
         roles.append(np.full(h * w, role)); pairs.append(np.full(h * w, pair))
+        rr.append(h - 1 - r if visible else np.full(h * w, UNKNOWN_EXTENT))
+        rc.append(w - 1 - c if visible else np.full(h * w, UNKNOWN_EXTENT))
 
     for j, (a, b) in enumerate(demos):
         add(a, ROLE_DEMO_IN, j); add(b, ROLE_DEMO_OUT, j)
     add(query, ROLE_QUERY_IN, QUERY_PAIR)
-    add(np.full((canvas_side, canvas_side), CANVAS_TOKEN), ROLE_CANVAS, QUERY_PAIR)
+    add(np.full((canvas_side, canvas_side), CANVAS_TOKEN), ROLE_CANVAS, QUERY_PAIR, visible=False)
     cols.append(np.array([SIZE_TOKEN])); rows.append(np.array([0])); cs.append(np.array([0]))
     roles.append(np.array([ROLE_SIZE])); pairs.append(np.array([QUERY_PAIR]))
-    return [np.concatenate(x).astype(np.int64) for x in (cols, rows, cs, roles, pairs)]
+    rr.append(np.array([UNKNOWN_EXTENT])); rc.append(np.array([UNKNOWN_EXTENT]))
+    base = (cols, rows, cs, roles, pairs) + ((rr, rc) if dim_aware else ())
+    return [np.concatenate(x).astype(np.int64) for x in base]
 
 
-def collate(samples, canvas_side, device):
+def collate(samples, canvas_side, device, dim_aware=False):
     """Pad a list of samples into a batch. Padding tokens are masked out of attention."""
-    toks = [tokens_for(d, q, canvas_side) for _, _, d, q, _ in samples]
+    toks = [tokens_for(d, q, canvas_side, dim_aware) for _, _, d, q, _ in samples]
     L = max(len(t[0]) for t in toks)
     B = len(samples)
     colour = np.full((B, L), PAD_TOKEN, np.int64)
     row = np.zeros((B, L), np.int64); col = np.zeros((B, L), np.int64)
     role = np.full((B, L), ROLE_SIZE, np.int64); pair = np.zeros((B, L), np.int64)
     valid = np.zeros((B, L), bool)
-    for i, (c, r, k, ro, p) in enumerate(toks):
+    if dim_aware:
+        rrow = np.full((B, L), UNKNOWN_EXTENT, np.int64); rcol = np.full((B, L), UNKNOWN_EXTENT, np.int64)
+    for i, (c, r, k, ro, p, *rx) in enumerate(toks):
         n = len(c)
         colour[i, :n], row[i, :n], col[i, :n], role[i, :n], pair[i, :n] = c, r, k, ro, p
+        if dim_aware:
+            rrow[i, :n], rcol[i, :n] = rx
         valid[i, :n] = True
     role_pad = role.copy(); role_pad[~valid] = ROLE_DEMO_IN  # padded slots never count as canvas/size
     batch = {k: torch.from_numpy(v).to(device) for k, v in
              dict(colour=colour, row=row, col=col, role=role_pad, pair=pair, valid=valid).items()}
+    if dim_aware:
+        batch["rrow"] = torch.from_numpy(rrow).to(device); batch["rcol"] = torch.from_numpy(rcol).to(device)
     batch["canvas_mask"] = (batch["role"] == ROLE_CANVAS) & batch["valid"]
     batch["size_mask"] = (batch["role"] == ROLE_SIZE) & batch["valid"]
     batch["canvas_side"] = canvas_side

@@ -11,15 +11,50 @@ dimensions are used only here, at scoring time; they never enter a forward pass.
   cell_true_region fraction of target cells reproduced by canvas[:h, :w]  (needs canvas)
   exact_true_dims  canvas[:h, :w] == target, i.e. transformation correct when the true
                    dimensions are supplied at scoring time only        (needs canvas)
+
+Execution metrics (extended=True; all on the true-dimension region R = canvas[:h, :w], colour 0 =
+background; None when the denominator is empty; added after the Task 5B review):
+  bg_frac          fraction of target cells that are background: the cell accuracy of an
+                   all-background prediction with the true dimensions (a free baseline)
+  bg_acc           P(R == 0 | target == 0)
+  fg_precision     P(R == target | R != 0)       colour-correct, of predicted foreground cells
+  fg_recall        P(R == target | target != 0)  colour-correct, of true foreground cells
+  fg_detect_prec   P(target != 0 | R != 0)       location only (colour ignored)
+  fg_detect_rec    P(R != 0 | target != 0)       location only (colour ignored)
 """
 from __future__ import annotations
 
 import numpy as np
 
 METRICS = ("exact", "dims", "cell_pred", "cell_true_region", "exact_true_dims")
+EXEC_METRICS = ("bg_frac", "bg_acc", "fg_precision", "fg_recall", "fg_detect_prec", "fg_detect_rec")
+BACKGROUND = 0
 
 
-def query_metrics(grid, target, canvas=None) -> dict:
+def _ratio(num, den):
+    return float(num) / float(den) if den else None
+
+
+def execution_metrics(target, canvas) -> dict:
+    """Foreground / background metrics on the true-dimension region (see module docstring)."""
+    t = np.asarray(target)
+    h, w = t.shape
+    if canvas is None:
+        return {k: None for k in EXEC_METRICS}
+    c = np.asarray(canvas)
+    r = np.full((h, w), -1, np.int64)                       # cells outside the canvas count as wrong
+    oh, ow = min(c.shape[0], h), min(c.shape[1], w)
+    r[:oh, :ow] = c[:oh, :ow]
+    tf = t != BACKGROUND; pf = (r != BACKGROUND) & (r >= 0); ok = r == t
+    return {"bg_frac": float((~tf).mean()),
+            "bg_acc": _ratio((ok & ~tf).sum(), (~tf).sum()),
+            "fg_precision": _ratio((ok & pf).sum(), pf.sum()),
+            "fg_recall": _ratio((ok & tf).sum(), tf.sum()),
+            "fg_detect_prec": _ratio((pf & tf).sum(), pf.sum()),
+            "fg_detect_rec": _ratio((pf & tf).sum(), tf.sum())}
+
+
+def query_metrics(grid, target, canvas=None, extended=False) -> dict:
     g = np.asarray(grid); t = np.asarray(target)
     h, w = t.shape
     if g.ndim == 2:
@@ -39,6 +74,8 @@ def query_metrics(grid, target, canvas=None) -> dict:
             out["exact_true_dims"] = bool(reg.all())
         else:
             out["cell_true_region"], out["exact_true_dims"] = 0.0, False
+    if extended:
+        out.update(execution_metrics(t, canvas))
     return out
 
 
