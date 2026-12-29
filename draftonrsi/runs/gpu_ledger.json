@@ -1,9 +1,47 @@
-{"device": "Apple M5 GPU via PyTorch MPS (TITAN RTX hosts not reachable: password/keyboard-interactive SSH)",
- "budgets_min": {"smoke_and_profiling": 10, "initial_training": 60},
+{
+ "device": "Apple M5 GPU via PyTorch MPS (TITAN RTX hosts not reachable: password/keyboard-interactive SSH)",
+ "budgets_min": {
+  "smoke_and_profiling": 10,
+  "initial_training": 60
+ },
  "runs": [
-  {"stage": "smoke", "name": "profile_mps", "wall_s": 26.5},
-  {"stage": "smoke", "name": "overfit (32 samples, lr 1e-3)", "wall_s": 243.5},
-  {"stage": "smoke", "name": "overfit16 (16 samples, lr 3e-3)", "wall_s": 212.7},
-  {"stage": "smoke", "name": "overfit16_resume", "wall_s": 98.5}
+  {
+   "stage": "smoke",
+   "name": "profile_mps",
+   "wall_s": 26.5
+  },
+  {
+   "stage": "smoke",
+   "name": "overfit (32 samples, lr 1e-3)",
+   "wall_s": 243.5
+  },
+  {
+   "stage": "smoke",
+   "name": "overfit16 (16 samples, lr 3e-3)",
+   "wall_s": 212.7
+  },
+  {
+   "stage": "smoke",
+   "name": "overfit16_resume",
+   "wall_s": 98.5
+  },
+  {
+   "stage": "training",
+   "name": "pilot (16k-token batches, no checkpointing, lr 2e-3) - stalled by swap after step 75, killed by watchdog at step 85",
+   "wall_s": 3242.0
+  },
+  {
+   "stage": "training",
+   "name": "diag_lean (8k tokens, per-loop checkpointing, lr 1e-3, 3.4 min)",
+   "wall_s": 214.6
+  },
+  {
+   "stage": "training",
+   "name": "eval_backbone on diag_lean (instval + heldout + devval, loops 1-16)",
+   "wall_s": 76.8
+  }
  ],
- "smoke_total_s": 581.2}
+ "smoke_total_s": 581.2,
+ "training_total_s": 3533.4,
+ "notes": "pilot wall time from runs/pilot_start.txt (start 1798515614, end 1798518856); exit 3 = watchdog"
+}

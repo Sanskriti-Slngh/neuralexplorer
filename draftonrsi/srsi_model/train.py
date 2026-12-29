@@ -194,7 +194,9 @@ def main(argv=None):
                                      "grad_norm": float(gn), "lr": lr_at(step), "tokens": tokens_seen,
                                      "cell_loss": {k: v[0] for k, v in parts.items()},
                                      "size_loss": {k: v[1] for k, v in parts.items()},
-                                     "exact_final": m["exact"].mean().item(), "cell_final": m["cell"].mean().item()})
+                                     "exact_final": m["exact"].mean().item(), "cell_final": m["cell"].mean().item(),
+                                     "mps_alloc_MB": (torch.mps.current_allocated_memory() / 2 ** 20) if device.type == "mps" else None,
+                                     "mps_driver_MB": (torch.mps.driver_allocated_memory() / 2 ** 20) if device.type == "mps" else None})
                 print(json.dumps(log["train"][-1]), flush=True)
             step += 1
             if time.time() >= next_eval:
