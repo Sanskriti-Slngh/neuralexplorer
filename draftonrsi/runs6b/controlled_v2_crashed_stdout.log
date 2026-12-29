@@ -1,0 +1,9 @@
+G1 226 150.49 {'step': 225, 'grad_norm': 2.1107752323150635, 't': 149.8, 'eval': 9.71365487575531, 'eval_k1': 9.831033820286393, 'ret': 2.041701742310938, 'ret_hinge': 2.036698281764984, 'mag': 0.00039162285247584805, 'smooth': 0.00011174302926519886}
+metasgd 273 150.53 {'step': 250, 'grad_norm': 0.31472671031951904, 't': 137.8, 'eval': 7.762371100485325, 'eval_k1': 7.785365678369999, 'ret': 6.1736758367536595, 'ret_hinge': 6.168673515319824, 'mag': 7.649281724297907e-05, 'smooth': 1.9893027911166428e-05}
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task6b.py", line 199, in <module>
+    {"profile": stage_profile, "controlled": stage_controlled, "controlled_v2": stage_controlled, "overfit": stage_overfit}[stage]()
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task6b.py", line 157, in stage_controlled
+    cs.append(float(torch.nn.functional.cosine_similarity(dW, ts, dim=0)))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (16384) must match the size of tensor b (12288) at non-singleton dimension 0

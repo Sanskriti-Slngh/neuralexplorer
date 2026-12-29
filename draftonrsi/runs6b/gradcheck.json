@@ -1,0 +1,65 @@
+{
+ "K1|log_alpha1": {
+  "finite_difference": -0.005905207434153681,
+  "second_order": -0.005905206114374617,
+  "first_order": -0.005905206114374616,
+  "rel_err_second": 2.2349410728231838e-07,
+  "rel_err_first": 2.234941074291992e-07
+ },
+ "K1|coord_out.bias1": {
+  "finite_difference": 0.0014988343899347,
+  "second_order": 0.001498834510196081,
+  "first_order": 0.0014988345101960817,
+  "rel_err_second": 8.02366036831126e-08,
+  "rel_err_first": 8.023660411713073e-08
+ },
+ "K1|coord_out.weight(1, 3)": {
+  "finite_difference": -0.00026079316484128867,
+  "second_order": -0.0002607932071532846,
+  "first_order": -0.0002607932071532847,
+  "rel_err_second": 1.6224350031034273e-07,
+  "rel_err_first": 1.622435007260753e-07
+ },
+ "K2|log_alpha1": {
+  "finite_difference": -0.012373045699121121,
+  "second_order": -0.012373045353600962,
+  "first_order": -0.012295718954357094,
+  "rel_err_second": 2.792523100301734e-08,
+  "rel_err_first": 0.0062496127990151985
+ },
+ "K2|coord_out.bias1": {
+  "finite_difference": 0.003834443429440171,
+  "second_order": 0.0038344437758697308,
+  "first_order": 0.0033086604268705694,
+  "rel_err_second": 9.034676513729416e-08,
+  "rel_err_first": 0.13712107434751378
+ },
+ "K2|coord_out.weight(1, 3)": {
+  "finite_difference": -0.0005569416039463704,
+  "second_order": -0.000556942523706871,
+  "first_order": -0.00047073321550062904,
+  "rel_err_second": 1.6514487229906693e-06,
+  "rel_err_first": 0.1547889183262427
+ },
+ "K3|log_alpha1": {
+  "finite_difference": -0.0014029550854388617,
+  "second_order": -0.0014029554445233457,
+  "first_order": -0.0012465078786230393,
+  "rel_err_second": 2.559486669690994e-07,
+  "rel_err_first": 0.11151262676872065
+ },
+ "K3|coord_out.bias1": {
+  "finite_difference": 0.00860006021952131,
+  "second_order": 0.008600059800171818,
+  "first_order": 0.006051766495418111,
+  "rel_err_second": 4.876122747127977e-08,
+  "rel_err_first": 0.29631114888228544
+ },
+ "K3|coord_out.weight(1, 3)": {
+  "finite_difference": -0.000919503584384529,
+  "second_order": -0.000919504092520336,
+  "first_order": -0.0004913155264355743,
+  "rel_err_second": 5.526197131965974e-07,
+  "rel_err_first": 0.4656730710142506
+ }
+}

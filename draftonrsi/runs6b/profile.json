@@ -1,0 +1,191 @@
+{
+ "task_generation_s_per_task": 0.07341349124908447,
+ "mem_start_MB": 8.6875,
+ "methods": {
+  "SGD_dense|K1": {
+   "wall_s": 0.033211708068847656,
+   "fwd_bwd_s": 0.03181910514831543,
+   "rule_s": 0.0009930133819580078,
+   "fwd": 1,
+   "bwd": 1,
+   "support_episodes": 8,
+   "presentations": 8,
+   "mem_MB": 137.6875
+  },
+  "SGD_dense|K4": {
+   "wall_s": 0.046859025955200195,
+   "fwd_bwd_s": 0.04355955123901367,
+   "rule_s": 0.0023152828216552734,
+   "fwd": 4,
+   "bwd": 4,
+   "support_episodes": 8,
+   "presentations": 32,
+   "mem_MB": 185.6875
+  },
+  "Adam_dense|K1": {
+   "wall_s": 0.0128021240234375,
+   "fwd_bwd_s": 0.011620044708251953,
+   "rule_s": 0.0008158683776855469,
+   "fwd": 1,
+   "bwd": 1,
+   "support_episodes": 8,
+   "presentations": 8,
+   "mem_MB": 185.6875
+  },
+  "Adam_dense|K4": {
+   "wall_s": 0.04774808883666992,
+   "fwd_bwd_s": 0.04337263107299805,
+   "rule_s": 0.0032889842987060547,
+   "fwd": 4,
+   "bwd": 4,
+   "support_episodes": 8,
+   "presentations": 32,
+   "mem_MB": 193.6875
+  },
+  "LoRA_SGD|K1": {
+   "wall_s": 0.027276039123535156,
+   "fwd_bwd_s": 0.02543330192565918,
+   "rule_s": 0.0015208721160888672,
+   "fwd": 1,
+   "bwd": 1,
+   "support_episodes": 8,
+   "presentations": 8,
+   "mem_MB": 193.6875
+  },
+  "LoRA_SGD|K4": {
+   "wall_s": 0.046911001205444336,
+   "fwd_bwd_s": 0.04108762741088867,
+   "rule_s": 0.0055599212646484375,
+   "fwd": 4,
+   "bwd": 4,
+   "support_episodes": 8,
+   "presentations": 32,
+   "mem_MB": 193.6875
+  },
+  "LoRA_Adam|K1": {
+   "wall_s": 0.012655973434448242,
+   "fwd_bwd_s": 0.010309934616088867,
+   "rule_s": 0.0019352436065673828,
+   "fwd": 1,
+   "bwd": 1,
+   "support_episodes": 8,
+   "presentations": 8,
+   "mem_MB": 193.6875
+  },
+  "LoRA_Adam|K4": {
+   "wall_s": 0.050624847412109375,
+   "fwd_bwd_s": 0.042617082595825195,
+   "rule_s": 0.0075206756591796875,
+   "fwd": 4,
+   "bwd": 4,
+   "support_episodes": 8,
+   "presentations": 32,
+   "mem_MB": 193.6875
+  },
+  "metasgd|K1": {
+   "wall_s": 0.01790308952331543,
+   "fwd_bwd_s": 0.011946916580200195,
+   "rule_s": 0.0049169063568115234,
+   "fwd": 1,
+   "bwd": 1,
+   "support_episodes": 8,
+   "presentations": 8,
+   "mem_MB": 193.6875
+  },
+  "metasgd|K4": {
+   "wall_s": 0.06445813179016113,
+   "fwd_bwd_s": 0.044474124908447266,
+   "rule_s": 0.019088029861450195,
+   "fwd": 4,
+   "bwd": 4,
+   "support_episodes": 8,
+   "presentations": 32,
+   "mem_MB": 193.6875
+  },
+  "conv_blind|K1": {
+   "wall_s": 0.02722311019897461,
+   "fwd_bwd_s": 0.012894868850708008,
+   "rule_s": 0.013422966003417969,
+   "fwd": 1,
+   "bwd": 1,
+   "support_episodes": 8,
+   "presentations": 8,
+   "mem_MB": 225.6875
+  },
+  "conv_blind|K4": {
+   "wall_s": 0.10142993927001953,
+   "fwd_bwd_s": 0.043584585189819336,
+   "rule_s": 0.05641317367553711,
+   "fwd": 4,
+   "bwd": 4,
+   "support_episodes": 8,
+   "presentations": 32,
+   "mem_MB": 393.6875
+  },
+  "G0|K1": {
+   "wall_s": 0.025574922561645508,
+   "fwd_bwd_s": 0.010771989822387695,
+   "rule_s": 0.013818979263305664,
+   "fwd": 1,
+   "bwd": 1,
+   "support_episodes": 8,
+   "presentations": 8,
+   "mem_MB": 393.6875
+  },
+  "G0|K4": {
+   "wall_s": 0.10079813003540039,
+   "fwd_bwd_s": 0.043306589126586914,
+   "rule_s": 0.055655717849731445,
+   "fwd": 4,
+   "bwd": 4,
+   "support_episodes": 8,
+   "presentations": 32,
+   "mem_MB": 393.6875
+  },
+  "G1|K1": {
+   "wall_s": 0.025875091552734375,
+   "fwd_bwd_s": 0.010724782943725586,
+   "rule_s": 0.014198780059814453,
+   "fwd": 1,
+   "bwd": 1,
+   "support_episodes": 8,
+   "presentations": 8,
+   "mem_MB": 393.6875
+  },
+  "G1|K4": {
+   "wall_s": 0.10179495811462402,
+   "fwd_bwd_s": 0.04273796081542969,
+   "rule_s": 0.05695509910583496,
+   "fwd": 4,
+   "bwd": 4,
+   "support_episodes": 8,
+   "presentations": 32,
+   "mem_MB": 409.6875
+  }
+ },
+ "generator_overhead_vs_LoRA_Adam_K4": {
+  "metasgd": 1.2732508853891944,
+  "conv_blind": 2.0035603948459046,
+  "G0": 1.9910801748172708,
+  "G1": 2.010770665360561
+ },
+ "meta_step_first_K4": {
+  "s_per_meta_step": 0.8407012621561686,
+  "mem_before_MB": 1539.6875,
+  "mem_after_MB": 1539.6875,
+  "adapt_fwd": 48,
+  "adapt_bwd": 48,
+  "outer_fwd": 36,
+  "outer_bwd": 12
+ },
+ "meta_step_second_K2": {
+  "s_per_meta_step": 1.043143669764201,
+  "mem_before_MB": 1907.6875,
+  "mem_after_MB": 2851.6875,
+  "adapt_fwd": 24,
+  "adapt_bwd": 24,
+  "outer_fwd": 36,
+  "outer_bwd": 12
+ },
+ "mem_end_MB": 2851.6875
+}

@@ -1,0 +1,13 @@
+{
+ "cap_s": 60.0,
+ "runs": [
+  {
+   "name": "task6b:controlled_v3_smoke",
+   "start": 1798579195.998401,
+   "wall_s": 8.04,
+   "status": "ok",
+   "pid": 24817
+  }
+ ],
+ "used_s": 8.04
+}

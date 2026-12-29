@@ -1,0 +1,107 @@
+G1 3 2.79 {'step': 1, 'grad_norm': 8.317066192626953, 't': 1.1, 'eval': 7.672805488109589, 'eval_k1': 9.521785974502563, 'ret': 0.7491896928894448, 'ret_hinge': 0.7465987205505371, 'mag': 0.004214351763948798, 'smooth': 0.0013179881207179278}
+metasgd 4 2.35 {'step': 1, 'grad_norm': 1.4717459678649902, 't': 0.5, 'eval': 7.672805488109589, 'eval_k1': 9.521785974502563, 'ret': 0.7491896928894448, 'ret_hinge': 0.7465987205505371, 'mag': 0.004214351763948798, 'smooth': 0.0013179881207179278}
+{
+ "target_matrix": "encoder.blocks.0.qkv",
+ "teacher_rel_norm": 0.08,
+ "trust_region_tau": 0.1,
+ "known_solution_agreement": 1.0,
+ "known_solution_rel_norm": 0.07999999821186066,
+ "known_solution_unchanged_by_projection": true,
+ "frozen_agreement_val": 0.4375,
+ "lora_adam_val": {
+  "0.0001": 0.4375,
+  "0.001": 0.4375,
+  "0.003": 0.4375,
+  "0.01": 0.65625,
+  "0.03": 0.1875
+ },
+ "lr0": 0.01,
+ "test_exact_agreement": {
+  "frozen": {
+   "mean": 0.2708333333333333,
+   "lo": 0.25,
+   "hi": 0.3125,
+   "n_seeds": 1,
+   "n_tasks": [
+    3
+   ],
+   "seed_variance_measured": false
+  },
+  "LoRA_Adam": {
+   "mean": 0.5833333333333334,
+   "lo": 0.5,
+   "hi": 0.6875,
+   "n_seeds": 1,
+   "n_tasks": [
+    3
+   ],
+   "seed_variance_measured": false
+  },
+  "G1": {
+   "mean": 0.5833333333333334,
+   "lo": 0.5,
+   "hi": 0.6875,
+   "n_seeds": 1,
+   "n_tasks": [
+    3
+   ],
+   "seed_variance_measured": false
+  },
+  "metasgd": {
+   "mean": 0.5833333333333334,
+   "lo": 0.5,
+   "hi": 0.6875,
+   "n_seeds": 1,
+   "n_tasks": [
+    3
+   ],
+   "seed_variance_measured": false
+  }
+ },
+ "G1_minus_LoRA_Adam": {
+  "mean": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "n_seeds": 1,
+  "n_tasks": [
+   3
+  ],
+  "seed_variance_measured": false
+ },
+ "G1_minus_metasgd": {
+  "mean": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "n_seeds": 1,
+  "n_tasks": [
+   3
+  ],
+  "seed_variance_measured": false
+ },
+ "per_task_scores": {
+  "frozen": [
+   0.25,
+   0.25,
+   0.3125
+  ],
+  "LoRA_Adam": [
+   0.5,
+   0.5625,
+   0.6875
+  ],
+  "G1": [
+   0.5,
+   0.5625,
+   0.6875
+  ],
+  "metasgd": [
+   0.5,
+   0.5625,
+   0.6875
+  ]
+ },
+ "cos_edit_vs_true_delta": {
+  "LoRA_Adam": 0.00011056708171963692,
+  "G1": 0.00012206689765055974
+ }
+}

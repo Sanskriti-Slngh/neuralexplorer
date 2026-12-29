@@ -1,0 +1,64 @@
+{
+ "LoRA_Adam_1e-3|K2": {
+  "support_exact": 0.3958333333333333,
+  "eval_exact": 0.3229166666666667,
+  "cos_target": -0.001814645967291047
+ },
+ "LoRA_Adam_1e-3|K16": {
+  "support_exact": 0.5625,
+  "eval_exact": 0.5,
+  "cos_target": -0.0012615779026721914
+ },
+ "LoRA_Adam_1e-3|K64": {
+  "support_exact": 0.7916666666666666,
+  "eval_exact": 0.4791666666666667,
+  "cos_target": -0.0005063307471573353
+ },
+ "LoRA_Adam_1e-3|K256": {
+  "support_exact": 1.0,
+  "eval_exact": 0.4479166666666667,
+  "cos_target": 0.0007340332182745138
+ },
+ "LoRA_Adam_1e-2|K2": {
+  "support_exact": 0.5833333333333334,
+  "eval_exact": 0.5520833333333334,
+  "cos_target": 0.0009722282411530614
+ },
+ "LoRA_Adam_1e-2|K16": {
+  "support_exact": 0.5416666666666666,
+  "eval_exact": 0.3333333333333333,
+  "cos_target": 0.004172189626842737
+ },
+ "LoRA_Adam_1e-2|K64": {
+  "support_exact": 0.9791666666666666,
+  "eval_exact": 0.3854166666666667,
+  "cos_target": 0.004857619642280042
+ },
+ "LoRA_Adam_1e-2|K256": {
+  "support_exact": 1.0,
+  "eval_exact": 0.46875,
+  "cos_target": 0.005395531615552803
+ },
+ "Dense_Adam_1e-3|K2": {
+  "support_exact": 0.5208333333333334,
+  "eval_exact": 0.53125,
+  "cos_target": 0.0035799864563159645
+ },
+ "Dense_Adam_1e-3|K16": {
+  "support_exact": 0.3333333333333333,
+  "eval_exact": 0.16666666666666666,
+  "cos_target": -0.0012346174335107207
+ },
+ "Dense_Adam_1e-3|K64": {
+  "support_exact": 1.0,
+  "eval_exact": 0.11458333333333333,
+  "cos_target": -0.0014758142254625757
+ },
+ "Dense_Adam_1e-3|K256": {
+  "support_exact": 1.0,
+  "eval_exact": 0.14583333333333334,
+  "cos_target": -0.0011386787712884445
+ },
+ "frozen_eval": 0.3333333333333333,
+ "oracle_eval": 1.0
+}

@@ -1,0 +1,100 @@
+{
+ "family": [
+  "SHIFT_R1",
+  "SHIFT_R2",
+  "SHIFT_D1",
+  "SHIFT_D2"
+ ],
+ "lora_adam_val": {
+  "0.0001": 0.03125,
+  "0.001": 0.03125,
+  "0.01": 0.0,
+  "0.03": 0.125
+ },
+ "lr0": 0.03,
+ "train": {
+  "meta_steps": 2,
+  "wall_s": 3.23,
+  "adapt_fwd": 32,
+  "adapt_bwd": 32,
+  "outer_fwd": 24,
+  "outer_bwd": 8,
+  "curve": [
+   {
+    "step": 1,
+    "grad_norm": 43.84918212890625,
+    "t": 1.7,
+    "eval": 5.779980421066284,
+    "eval_k1": 47.487403869628906,
+    "ret": 14.210837364196777,
+    "ret_hinge": 14.200768232345581,
+    "mag": 0.14408069849014282,
+    "smooth": 0.017900649458169937
+   }
+  ]
+ },
+ "test_exact": {
+  "frozen": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n_seeds": 1,
+   "n_tasks": [
+    3
+   ],
+   "seed_variance_measured": false
+  },
+  "LoRA_Adam": {
+   "mean": 0.125,
+   "lo": 0.0,
+   "hi": 0.3125,
+   "n_seeds": 1,
+   "n_tasks": [
+    3
+   ],
+   "seed_variance_measured": false
+  },
+  "G1": {
+   "mean": 0.125,
+   "lo": 0.0,
+   "hi": 0.25,
+   "n_seeds": 1,
+   "n_tasks": [
+    3
+   ],
+   "seed_variance_measured": false
+  }
+ },
+ "per_task_scores": {
+  "frozen": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "LoRA_Adam": [
+   0.0,
+   0.3125,
+   0.0625
+  ],
+  "G1": [
+   0.0,
+   0.25,
+   0.125
+  ]
+ },
+ "G1_minus_LoRA_Adam": {
+  "mean": 0.0,
+  "lo": -0.0625,
+  "hi": 0.0625,
+  "n_seeds": 1,
+  "n_tasks": [
+   3
+  ],
+  "seed_variance_measured": false
+ },
+ "retention_exact_after_edit": {
+  "LoRA_Adam": 0.0,
+  "G1": 0.0
+ },
+ "retention_exact_unedited": 0.9375
+}

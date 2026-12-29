@@ -1,0 +1,86 @@
+G1 147 150.12 {'step': 125, 'grad_norm': 0.00046460842713713646, 't': 135.6, 'eval': 0.3388393400236964, 'eval_k1': 0.33880552602931857, 'ret': 0.3565768228269359, 'ret_hinge': 0.35407593846321106, 'mag': 4.2576569825314436e-07, 'smooth': 1.1003710831403168e-07}
+metasgd 251 150.11 {'step': 250, 'grad_norm': 0.002494123997166753, 't': 149.6, 'eval': 0.4365656255540671, 'eval_k1': 0.43614498126044055, 'ret': 0.38753642298851787, 'ret_hinge': 0.3824756294488907, 'mag': 6.971806243427636e-07, 'smooth': 1.7657557549455305e-07}
+{
+ "target_matrix": "backbone.blocks.1.proj",
+ "calibration_base_agreement": {
+  "2.0": 0.984375,
+  "4.0": 0.96875,
+  "8.0": 0.953125,
+  "16.0": 0.859375
+ },
+ "scale": 16.0,
+ "known_solution_agreement": 1.0,
+ "lora_adam_val": {
+  "0.0001": 0.6666666666666666,
+  "0.001": 0.6510416666666666,
+  "0.01": 0.4322916666666667,
+  "0.03": 0.13541666666666666
+ },
+ "lr0": 0.0001,
+ "test_exact_agreement": {
+  "frozen": {
+   "mean": 0.7,
+   "lo": 0.6265625,
+   "hi": 0.7703125,
+   "n_seeds": 1,
+   "n_tasks": [
+    40
+   ],
+   "seed_variance_measured": false
+  },
+  "LoRA_Adam": {
+   "mean": 0.7,
+   "lo": 0.6265625,
+   "hi": 0.7703125,
+   "n_seeds": 1,
+   "n_tasks": [
+    40
+   ],
+   "seed_variance_measured": false
+  },
+  "G1": {
+   "mean": 0.7,
+   "lo": 0.6265625,
+   "hi": 0.7703125,
+   "n_seeds": 1,
+   "n_tasks": [
+    40
+   ],
+   "seed_variance_measured": false
+  },
+  "metasgd": {
+   "mean": 0.6984375,
+   "lo": 0.625,
+   "hi": 0.76875,
+   "n_seeds": 1,
+   "n_tasks": [
+    40
+   ],
+   "seed_variance_measured": false
+  }
+ },
+ "G1_minus_LoRA_Adam": {
+  "mean": 0.0,
+  "lo": -0.00625,
+  "hi": 0.00625,
+  "n_seeds": 1,
+  "n_tasks": [
+   40
+  ],
+  "seed_variance_measured": false
+ },
+ "G1_minus_metasgd": {
+  "mean": 0.0015625,
+  "lo": -0.003125,
+  "hi": 0.00625,
+  "n_seeds": 1,
+  "n_tasks": [
+   40
+  ],
+  "seed_variance_measured": false
+ },
+ "cos_edit_vs_true_delta": {
+  "LoRA_Adam": 0.001655650426982902,
+  "G1": 0.0017191065271617845
+ }
+}

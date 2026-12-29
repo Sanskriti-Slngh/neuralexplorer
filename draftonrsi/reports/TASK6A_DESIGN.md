@@ -1,5 +1,7 @@
 # Task 6A: gradient-informed learned update generator (design)
 
+> **Amended by Task 6B** (`reports/TASK6B_REPORT.md`): (1) exact LoRA-Adam initialisation (bit-identical); (2) attribution controls `metasgd` and `conv_blind` added beside G0; (3) the penalty terms are update-magnitude and update-smoothness penalties, not compute penalties, and no inference acceleration at fixed loop depth is claimed; (4) a controlled positive-learning task and a single-family overfit check precede broad meta-training; (5) gradient-flow verification; (6) episodes are required to be ANSWER-determinate (not class-unique); (7) a floor (not a ceiling) for baseline steps under a wall-clock budget, unique support vs presentations, task- and seed-level uncertainty. Measured costs (section 7) replace the estimates.
+
 Status: **design only**. Nothing here has been implemented, trained or generated at scale. This document is for independent review before Task 6B.
 
 Base commit: `5db0bf9`. All earlier checkpoints are preserved and only read.
@@ -168,8 +170,8 @@ Each step's per-coordinate change is bounded by α(2 + σ).
 L_meta(φ; τ) = L_Q(θ ⊕ Δ_K)
              + 0.25 · L_Q(θ ⊕ Δ_1)                                   # anytime term: useful after 1 step
              + λ_ret · max(0, L_R(θ ⊕ Δ_K) − L_R(θ) − m)            # retention hinge (m = 0.01), λ_ret = 1
-             + λ_Δ · Σ_ℓ (‖ΔW_ℓ‖_F / ‖W_ℓ‖_F)²                       # edit-size penalty, λ_Δ = 0.1
-             + λ_c · Σ_k ‖Δ_k − Δ_{k−1}‖² / K                        # update-compute / smoothness penalty, λ_c = 0.01
+             + λ_Δ · Σ_ℓ (‖ΔW_ℓ‖_F / ‖W_ℓ‖_F)²                       # update-MAGNITUDE penalty, λ_Δ = 0.1
+             + λ_s · Σ_k Σ_ℓ ‖ΔW_ℓ,k − ΔW_ℓ,k−1‖²_F / ‖W_ℓ‖²_F / K   # update-SMOOTHNESS penalty, λ_s = 0.01 (neither term measures or reduces compute)
 ```
 
 - **Losses:** L_Q and L_R are the 5B per-example loss at loop 2. L_R(θ) is computed once per task, without gradient.
@@ -272,7 +274,7 @@ All methods start from the same θ and use the same support set S, the same K an
 | **G1** | **gradient-informed generator** | the same 22,528 coordinates | 1 forward-backward + U_φ |
 
 - **Learning-rate grids:** SGD {1e-3, 1e-2, 1e-1, 1}; AdamW / LoRA-AdamW {1e-5, 1e-4, 1e-3, 1e-2}; with τ-bounding available to every method.
-- **Matched compute:** report at equal K, **and** at equal measured wall-clock. Baselines get K' = ⌈K · t(G1) / t(B)⌉ steps.
+- **Matched compute:** report at equal K, **and** at equal measured wall-clock. Baselines get K' = ⌊K · t(G1) / t(B)⌋ (floor; amended in 6B) steps.
 - **Matched exposure:** every method sees exactly S (n_S episodes) K times.
 - **Long-run reference:** B4 at K = 64, and the 5H trajectories. This places the generator relative to conventional learning's eventual ceiling.
 - **Controls:**

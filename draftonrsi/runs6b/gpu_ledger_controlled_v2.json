@@ -1,0 +1,13 @@
+{
+ "cap_s": 420.0,
+ "runs": [
+  {
+   "name": "task6b:controlled_v2",
+   "start": 1798578839.586242,
+   "wall_s": 315.21,
+   "status": "error: RuntimeError",
+   "pid": 24306
+  }
+ ],
+ "used_s": 315.21
+}

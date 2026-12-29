@@ -1,0 +1,13 @@
+{
+ "cap_s": 420.0,
+ "runs": [
+  {
+   "name": "task6b:overfit",
+   "start": 1798579533.679486,
+   "wall_s": 195.69,
+   "status": "ok",
+   "pid": 24918
+  }
+ ],
+ "used_s": 195.69
+}

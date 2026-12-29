@@ -1,0 +1,13 @@
+{
+ "cap_s": 120.0,
+ "runs": [
+  {
+   "name": "task6b:controlled_learnability",
+   "start": 1798579767.176409,
+   "wall_s": 78.48,
+   "status": "ok",
+   "pid": 25010
+  }
+ ],
+ "used_s": 78.48
+}

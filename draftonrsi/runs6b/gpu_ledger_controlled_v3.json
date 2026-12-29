@@ -1,0 +1,13 @@
+{
+ "cap_s": 420.0,
+ "runs": [
+  {
+   "name": "task6b:controlled_v3",
+   "start": 1798579218.1596181,
+   "wall_s": 314.43,
+   "status": "ok",
+   "pid": 24840
+  }
+ ],
+ "used_s": 314.43
+}

@@ -1,0 +1,27 @@
+{
+ "cap_s": 150.0,
+ "runs": [
+  {
+   "name": "task6b:profile",
+   "start": 1798578326.4908779,
+   "wall_s": 3.99,
+   "status": "error: RuntimeError",
+   "pid": 23600
+  },
+  {
+   "name": "task6b:profile",
+   "start": 1798578346.9366632,
+   "wall_s": 27.36,
+   "status": "ok",
+   "pid": 23643
+  },
+  {
+   "name": "task6b:profile",
+   "start": 1798578414.012139,
+   "wall_s": 13.25,
+   "status": "ok",
+   "pid": 23711
+  }
+ ],
+ "used_s": 44.6
+}
