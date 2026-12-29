@@ -1,0 +1,11 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "task4a:setup (privileged, measured with /usr/bin/time)",
+   "cpu_s": 16.25,
+   "status": "ok"
+  }
+ ],
+ "used_s": 16.25
+}

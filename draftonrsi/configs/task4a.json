@@ -1,0 +1,7 @@
+{"device": "mps", "max_tokens": 8192, "steps": 16, "batch": 4, "rank": 4,
+ "lrs": [0.0001, 0.001, 0.01],
+ "sweep_families": {"setting1": ["taskQfFKb3t2kUaEQQBKerMhjt", "taskcLpAqHMFgGScEdjba3Qv84"],
+                    "setting2": ["task5PJUgdaxHdKx8X4YhscY9a", "taskP497R3Hy2fJSuajmfPL8oU", "taskYV6g77BS6pqWuEXS8MLqWE"]},
+ "halting_lambda": 0.4, "halting_taus": [0.02, 0.84],
+ "gpu_ledger": "runs4/gpu_ledger.json", "gpu_cap_s": 1800,
+ "cpu_ledger": "runs4/cpu_ledger.json", "cpu_cap_s": 900, "n_boot": 5000}

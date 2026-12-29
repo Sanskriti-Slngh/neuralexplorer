@@ -8,7 +8,7 @@ from __future__ import annotations
 import numpy as np
 
 UNSEAL_PHRASE = "final-transfer-evaluation"
-ALLOWED_PURPOSES = {"evaluator", "audit", "test"}
+ALLOWED_PURPOSES = {"evaluator", "audit", "test", "setup"}  # setup: experimenter-side episode selection; writes no targets
 
 
 def load_targets(d, split, unseal=None, purpose=None):

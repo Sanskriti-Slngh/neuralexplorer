@@ -131,13 +131,18 @@ class ARCData:
         z = self._public(split)
         return {str(u): str(p) for u, p in zip(z["uid"], z["partition"])}
 
-    def training_targets(self, split, partition):
+    def training_targets(self, split, partition, uids=None):
         """Query targets for supervised training. Allowed only for TRAINABLE partitions; only
         the rows of that partition are materialised. Everything else is scored by the
         out-of-process evaluator (srsi_data.evaluator)."""
         if (split, partition) not in self.C.TRAINABLE:
             raise PermissionError(f"targets of ({split}, {partition}) are evaluation-only; use srsi_data.evaluator")
         want = set(self.uids(split, partition))
+        if uids is not None:  # materialise only the requested rows (e.g. adaptation examples)
+            extra = set(uids) - want
+            if extra:
+                raise PermissionError(f"{len(extra)} requested uids are not in ({split}, {partition})")
+            want = set(uids)
         z = np.load(self.root / "targets" / f"{split}.npz", allow_pickle=False)
         shapes, offsets, qo, uids = z["shapes"], z["offsets"], z["query_out"], z["uid"]
         grids = z["grids"]
