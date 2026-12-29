@@ -41,6 +41,18 @@ def _serve(root, split, unseal, learner_conn, control_conn):
             raise ValueError(f"{uid}: expected {len(tg)} predictions, got {len(preds)}")
         return [bool(np.asarray(p).shape == t.shape and np.array_equal(np.asarray(p), t)) for p, t in zip(preds, tg)]
 
+    def metrics(uid, preds):
+        """Report-only detail: exact, dims match, and cell accuracy (fraction of target cells
+        reproduced at the same position; cells outside the predicted grid count as wrong)."""
+        out = []
+        for p, t in zip(preds, targets[uid]):
+            p = np.asarray(p)
+            h, w = (min(p.shape[0], t.shape[0]), min(p.shape[1], t.shape[1])) if p.ndim == 2 else (0, 0)
+            hit = int((p[:h, :w] == t[:h, :w]).sum()) if p.ndim == 2 else 0
+            out.append({"exact": bool(p.shape == t.shape and np.array_equal(p, t)), "dims": p.shape == t.shape,
+                        "cell": hit / t.size})
+        return out
+
     while True:
         conns = [control_conn] + ([] if closed else [learner_conn])
         for c in mp.connection.wait(conns):
@@ -62,7 +74,8 @@ def _serve(root, split, unseal, learner_conn, control_conn):
                         raise PermissionError(f"{uid} already scored; resubmission is not allowed")
                     variants = preds if isinstance(preds, dict) else {"_": preds}
                     sc = {k: score(uid, v) for k, v in variants.items()}
-                    results[uid] = {"partition": part[uid], "correct": sc}
+                    results[uid] = {"partition": part[uid], "correct": sc,
+                                    "metrics": {k: metrics(uid, v) for k, v in variants.items()}}
                     mode = fb.get(part[uid], default)
                     if mode == "none":
                         out = {"recorded": True}
