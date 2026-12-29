@@ -48,7 +48,19 @@
    "cpu_s": 1.4,
    "status": "ok",
    "pid": 25856
+  },
+  {
+   "name": "task6c:saturation_6b_diagnostic",
+   "cpu_s": 0.68,
+   "status": "ok",
+   "pid": 25952
+  },
+  {
+   "name": "task6c:overfit_diagnostic",
+   "cpu_s": 0.02,
+   "status": "ok",
+   "pid": 25965
   }
  ],
- "used_s": 11.16
+ "used_s": 11.86
 }

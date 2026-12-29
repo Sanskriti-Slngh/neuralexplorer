@@ -1,0 +1,16 @@
+{
+ "6b_overfit_G1": {
+  "median_abs_o1": 0.9233596324920654,
+  "median_abs_o2": 2.823878526687622,
+  "share_saturated_o1": 4.438920454545455e-05,
+  "share_saturated_o2": 0.39930308948863635,
+  "film_weight_norm": 1.2453956604003906
+ },
+ "6b_controlled_v3_G1": {
+  "median_abs_o1": 67.70606231689453,
+  "median_abs_o2": 55.15830993652344,
+  "share_saturated_o1": 1.0,
+  "share_saturated_o2": 0.9955610795454546,
+  "film_weight_norm": 2.111802101135254
+ }
+}
