@@ -1,0 +1,6 @@
+{
+ "fliph_var|dim_aware=False": 0.067,
+ "rot90_var|dim_aware=False": 0.07,
+ "fliph_var|dim_aware=True": 0.064,
+ "rot90_var|dim_aware=True": 0.07
+}

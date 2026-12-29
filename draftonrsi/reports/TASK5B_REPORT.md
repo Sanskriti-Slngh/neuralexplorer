@@ -1,5 +1,7 @@
 # Task 5B report: backbone rule-induction training pilot (dev only)
 
+> **Post-review note (see `reports/TASK5B_REVIEW.md`).** (1) `exact_on()` mis-ordered per-sample results; P1's group metrics were 0 before and after the fix, and no number in this report changes. (2) §5's leading hypothesis (the positional encoding prevents D4) is **not supported**: the unchanged backbone learns isolated FLIPH and ROT90, including variable sizes, without demonstrations. (3) The reported cell accuracy for D4 and SHIFT is mostly background (within 6 points of an all-background prediction).
+
 Date: 2026-12-29.
 - **Model:** the unchanged 409,030-parameter looped Transformer, trained from scratch (seed 0; no earlier checkpoint).
 - **Data:** fresh online episodes from the Task 5A generator.

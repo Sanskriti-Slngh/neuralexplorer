@@ -158,7 +158,7 @@ def run_one(task, dim_aware, steps, eval_every=50, cfg=None, batch=BATCH, eval_n
         if cpu_cap and cpu() - c0 > cpu_cap:
             stop = "cpu_cap"; break
     log.update({"stop": stop, "steps": step, "cpu_s": round(cpu() - c0, 1), "wall_s": round(time.time() - t0, 1),
-                "final_exact_all_depths": {t: float(np.mean(v)) for t, v in exact_on(model, ev, "cpu", depths=[1, 2, 4], max_tokens=8192).items()}})
+                "final_exact_all_depths": {t: float(np.mean(v)) for t, v in exact_on(model, ev, "cpu", depths=[1, 2, 4], max_tokens=8192, canvas_side=CANVAS).items()}})
     log["model"] = model
     return log
 

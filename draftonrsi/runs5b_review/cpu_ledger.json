@@ -36,7 +36,19 @@
    "cpu_s": 196.5,
    "status": "stopped: superseded by the controlled comparison (charged conservatively: last logged 136.5 s + 60 s)",
    "pid": 18961
+  },
+  {
+   "name": "review5b:controlled_time",
+   "cpu_s": 1.67,
+   "status": "ok",
+   "pid": 19134
+  },
+  {
+   "name": "review5b:controlled_run",
+   "cpu_s": 330.26,
+   "status": "ok",
+   "pid": 19141
   }
  ],
- "used_s": 411.56
+ "used_s": 743.49
 }

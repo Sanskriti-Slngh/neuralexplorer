@@ -169,3 +169,12 @@ def test_dim_aware_end_to_end_train_and_evaluate():
     assert r["n_params"] == count_parameters(build(False, cfg)) + 32 * 32
     assert r["curve"][-1]["grad_norm_mean"]["extent"] > 0 and r["curve"][-1]["exact"] is not None
     assert all(len(train_batch("fliph_var", 1, ex, 4)[i][2]) == 0 for i in range(4))   # no demonstrations
+
+
+def test_exact_on_canvas_side_matches_primary_evaluation():
+    from scripts.task5b_controlled import CANVAS, build, eval_set
+    m = build(True, TINY.__dict__ | {"max_loops": 4}).eval()
+    ev, _ = eval_set("fliph_var", 8)
+    ex = exact_on(m, ev, "cpu", depths=[2], max_tokens=600, canvas_side=CANVAS)[2]
+    ps = per_sample_metrics(m, ev, "cpu", [2], 600, canvas_side=CANVAS)[2]
+    assert ex == [float(r["exact"]) for r in ps]

@@ -227,8 +227,9 @@ def train_steps(model, opt, batches, dev, rng, sched, state, log, max_steps=None
 
 
 @torch.no_grad()
-def exact_on(model, samples, dev, depths=DEPTHS, max_tokens=None):
-    """Exact (0/1) per sample at each depth; res[t][i] belongs to samples[i].
+def exact_on(model, samples, dev, depths=DEPTHS, max_tokens=None, canvas_side=10):
+    """Exact (0/1) per sample at each depth; res[t][i] belongs to samples[i]. canvas_side must match
+    the canvas the model was trained with (10 in Task 5B; 6 in the controlled comparison).
 
     token_budget_batches forms batches in LENGTH order, so results are scattered back by sample
     index. (Fixed after the review of 0dd8120: the earlier version appended them in batch order,
@@ -237,8 +238,8 @@ def exact_on(model, samples, dev, depths=DEPTHS, max_tokens=None):
     from srsi_model.train import batch_metrics
     model.eval()
     res = {t: [None] * len(samples) for t in depths}
-    for b in token_budget_batches(samples, 10, max_tokens or CFG["max_tokens"]):
-        batch = collate([samples[i] for i in b], 10, dev, dim_aware=model.cfg.dim_aware)
+    for b in token_budget_batches(samples, canvas_side, max_tokens or CFG["max_tokens"]):
+        batch = collate([samples[i] for i in b], canvas_side, dev, dim_aware=model.cfg.dim_aware)
         outs = model(batch, max(depths), read_at=depths)
         for t in depths:
             ex = batch_metrics(outs[t], batch)["exact"].cpu().tolist()
