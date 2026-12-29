@@ -37,6 +37,12 @@ N_FEAT, H, C, E_SLOT, CTX_IN = 12, 32, 64, 16, 107
 GRAD_FEATS = slice(0, 7)                           # features 1-7 use gradients
 LOG_MULT_MAX = math.log(10.0)                      # stabilised: step-size / residual multipliers in [0.1, 10]
 SAT_DERIV = 0.01                                   # an output is "saturated" when its bound's derivative is below this
+def _sqrt0(x):
+    """sqrt with a zero (not NaN) derivative at exactly x = 0; the forward value is bit-identical to torch.sqrt for every x >= 0.
+    Needed for exact second-order meta-gradients: at initialisation several features are identically zero, and
+    d sqrt / dx = inf there made the double-backward NaN (Task 6C-T finding)."""
+    pos = x > 0
+    return torch.where(pos, torch.sqrt(torch.where(pos, x, torch.ones_like(x))), torch.zeros_like(x))
 FEAT_EMA = (0.5, 0.9, 0.99)
 MOD_TYPES = {"qkv": (0, 0), "proj": (0, 1), "ff1": (1, 0), "ff2": (1, 1)}
 
@@ -103,7 +109,7 @@ class UpdateGenerator(nn.Module):
         prevs = []
         rows = []
         for i, (slot, l, fac, _) in enumerate(layout):
-            prev = torch.stack([rel[l], state["du"][i].pow(2).mean().sqrt(),
+            prev = torch.stack([rel[l], _sqrt0(state["du"][i].pow(2).mean()),
                                 cos_prev[i] if self.cfg["grad_feats"] else torch.zeros((), device=enc.device, dtype=enc.dtype),
                                 ts_grads_rms[i] if self.cfg["grad_feats"] else torch.zeros((), device=enc.device, dtype=enc.dtype)]).to(enc.dtype)
             prevs.append(prev)
@@ -155,7 +161,7 @@ class UpdateGenerator(nn.Module):
 
     @staticmethod
     def _norm(x):
-        return x / (x.pow(2).mean().sqrt() + 1e-12)
+        return x / (_sqrt0(x.pow(2).mean()) + 1e-12)
 
     # ------------------------------------------------------------ one inner step
     def step(self, ts, grads, state, feats=None, k=1, K=1, space=None, st=None, layout=None, fo=True):
@@ -177,7 +183,7 @@ class UpdateGenerator(nn.Module):
         if use_net:
             sk = feats["sketch"]; act = feats["act"]
             rel = [sg(r) for r in space.rel_norms(st)]
-            rms_g = [torch.log(gi.pow(2).mean().sqrt() + 1e-12) for gi in g]
+            rms_g = [torch.log(_sqrt0(gi.pow(2).mean()) + 1e-12) for gi in g]
             cos_prev = [F.cosine_similarity(du.reshape(1, -1), m.reshape(1, -1) + 0.0, eps=1e-12)[0] for du, m in zip(state["du"], ms)]
             c = self._context(feats, state, layout, rms_g, cos_prev, rel, k, K)
             fm = self.film(c)                                                             # [n, 4H]
@@ -192,7 +198,7 @@ class UpdateGenerator(nn.Module):
                 a = a.expand(shape[0], -1) if fac == "A" else a[:, None].expand(-1, shape[1])
                 du_prev = sg(state["du"][i])
                 cols = [self._norm(gi), self._norm(ski), self._norm(ema[0]), self._norm(ema[1]), self._norm(ema[2]),
-                        ski / (s2.sqrt() + 1e-8), torch.sign(ski) * torch.sign(du_prev),
+                        ski / (_sqrt0(s2) + 1e-8), torch.sign(ski) * torch.sign(du_prev),
                         self._norm(sg(p)), self._norm(p0) if fac == "A" else p0, self._norm(du_prev), self._norm(a),
                         torch.full_like(p, 0.0 if fac == "A" else 1.0)]
                 fs.append(torch.stack([x.reshape(-1) for x in cols], -1)); sizes.append(p.numel())
@@ -247,6 +253,9 @@ class UpdateGenerator(nn.Module):
             if log_comp:                                                        # diagnostics only; no effect on q
                 comps.append({"conventional": float((q_base - p).detach().norm()), "learned": float((q - q_base).detach().norm()),
                               "cos": float(F.cosine_similarity((q_base - p).detach().reshape(1, -1), (q - q_base).detach().reshape(1, -1), eps=1e-30)[0])})
+                if getattr(self, "log_component_tensors", False):               # Task 6C-T task-dependence diagnostics
+                    comps[-1]["learned_vec"] = (q - q_base).detach().reshape(-1).cpu()
+                    comps[-1]["conventional_vec"] = (q_base - p).detach().reshape(-1).cpu()
             new_state["du"].append(sg(q - p))
             out.append(q)
         if self.log_components:

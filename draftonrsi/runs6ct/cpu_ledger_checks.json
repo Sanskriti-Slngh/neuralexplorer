@@ -1,0 +1,30 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task6ct:profile",
+   "cpu_s": 1.32,
+   "status": "ok",
+   "pid": 27457
+  },
+  {
+   "name": "task6ct:smoke",
+   "cpu_s": 3.08,
+   "status": "error: ZeroDivisionError",
+   "pid": 27459
+  },
+  {
+   "name": "task6ct:profile",
+   "cpu_s": 1.64,
+   "status": "ok",
+   "pid": 27537
+  },
+  {
+   "name": "task6ct:smoke",
+   "cpu_s": 3.49,
+   "status": "ok",
+   "pid": 27544
+  }
+ ],
+ "used_s": 9.53
+}

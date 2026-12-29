@@ -1,0 +1,1222 @@
+{
+ "variant": "metasgd",
+ "meta_lr": 0.001,
+ "lr0": 0.1,
+ "log": {
+  "curve": [
+   {
+    "step": 1,
+    "t": 0.0,
+    "grad_norm": 0.1908318668222153,
+    "group_grad_norms": {
+     "log_alpha": 0.1908318668222153,
+     "log_sigma": 0.0,
+     "enc_summary": 0.0,
+     "ctx1": 0.0,
+     "ctx2": 0.0,
+     "slot_emb": 0.0,
+     "coord1": 0.0,
+     "coord2": 0.0,
+     "coord_out": 0.0,
+     "film": 0.0,
+     "ln_enc": 0.0,
+     "ln_c1": 0.0,
+     "ln_c2": 0.0
+    },
+    "eval_norm_mse": 0.35367212319251734,
+    "eval_norm_mse_k1": 1.0327816231638667,
+    "mag": 0.07422069482731569,
+    "smooth": 0.002935568139861385
+   }
+  ],
+  "meta_steps": 4,
+  "adapt_fwd": 64,
+  "adapt_bwd": 64,
+  "wall_s": 0.019973039627075195,
+  "mode": "first",
+  "K": 8,
+  "monitor": [
+   {
+    "step": 1,
+    "group_grad_norms": {
+     "log_alpha": 0.1908318668222153,
+     "log_sigma": 0.0,
+     "enc_summary": 0.0,
+     "ctx1": 0.0,
+     "ctx2": 0.0,
+     "slot_emb": 0.0,
+     "coord1": 0.0,
+     "coord2": 0.0,
+     "coord_out": 0.0,
+     "film": 0.0,
+     "ln_enc": 0.0,
+     "ln_c1": 0.0,
+     "ln_c2": 0.0
+    },
+    "params_finite": true,
+    "network_grad_norm": 0.0,
+    "trust_region_saturation_rate": 0.0,
+    "multipliers": {
+     "alpha": [
+      0.9990005000113241,
+      0.9990004999549587
+     ],
+     "sigma": [
+      1.0,
+      1.0
+     ],
+     "alpha_x_sigma": [
+      0.9990005000113241,
+      0.9990004999549587
+     ],
+     "alpha_x_sigma_max": 0.9990005000113241,
+     "alpha_bound_saturated_share": 0.0,
+     "sigma_bound_saturated_share": 0.0
+    },
+    "weight_norms": {
+     "log_alpha": 0.0014142134392719358,
+     "log_sigma": 0.0,
+     "enc_summary.weight": 4.66995620017662,
+     "enc_summary.bias": 1.1798705686392124,
+     "ctx1.weight": 4.587423207406396,
+     "ctx1.bias": 0.4441834921727387,
+     "ctx2.weight": 4.6406821978715405,
+     "ctx2.bias": 0.578177599051,
+     "slot_emb.weight": 5.311339195260886,
+     "coord1.weight": 3.3567595096222975,
+     "coord1.bias": 0.991745419512218,
+     "coord2.weight": 3.3078621179657497,
+     "coord2.bias": 0.556476898654783,
+     "coord_out.weight": 0.0,
+     "coord_out.bias": 0.0,
+     "film.weight": 0.0,
+     "film.bias": 0.0,
+     "ln_enc.weight": 8.0,
+     "ln_enc.bias": 0.0,
+     "ln_c1.weight": 8.0,
+     "ln_c1.bias": 0.0,
+     "ln_c2.weight": 8.0,
+     "ln_c2.bias": 0.0
+    },
+    "eval_task_normalised_residual": 0.3644144204020479
+   },
+   {
+    "step": 2,
+    "group_grad_norms": {
+     "log_alpha": 0.3921769645193442,
+     "log_sigma": 0.0,
+     "enc_summary": 0.0,
+     "ctx1": 0.0,
+     "ctx2": 0.0,
+     "slot_emb": 0.0,
+     "coord1": 0.0,
+     "coord2": 0.0,
+     "coord_out": 0.0,
+     "film": 0.0,
+     "ln_enc": 0.0,
+     "ln_c1": 0.0,
+     "ln_c2": 0.0
+    },
+    "params_finite": true,
+    "network_grad_norm": 0.0,
+    "trust_region_saturation_rate": 0.0,
+    "multipliers": {
+     "alpha": [
+      0.9983007271665152,
+      0.9982634984377584
+     ],
+     "sigma": [
+      1.0,
+      1.0
+     ],
+     "alpha_x_sigma": [
+      0.9983007271665152,
+      0.9982634984377584
+     ],
+     "alpha_x_sigma_max": 0.9983007271665152,
+     "alpha_bound_saturated_share": 0.0,
+     "sigma_bound_saturated_share": 0.0
+    },
+    "weight_norms": {
+     "log_alpha": 0.002431692219653208,
+     "log_sigma": 0.0,
+     "enc_summary.weight": 4.66995620017662,
+     "enc_summary.bias": 1.1798705686392124,
+     "ctx1.weight": 4.587423207406396,
+     "ctx1.bias": 0.4441834921727387,
+     "ctx2.weight": 4.6406821978715405,
+     "ctx2.bias": 0.578177599051,
+     "slot_emb.weight": 5.311339195260886,
+     "coord1.weight": 3.3567595096222975,
+     "coord1.bias": 0.991745419512218,
+     "coord2.weight": 3.3078621179657497,
+     "coord2.bias": 0.556476898654783,
+     "coord_out.weight": 0.0,
+     "coord_out.bias": 0.0,
+     "film.weight": 0.0,
+     "film.bias": 0.0,
+     "ln_enc.weight": 8.0,
+     "ln_enc.bias": 0.0,
+     "ln_c1.weight": 8.0,
+     "ln_c1.bias": 0.0,
+     "ln_c2.weight": 8.0,
+     "ln_c2.bias": 0.0
+    },
+    "eval_task_normalised_residual": 0.36464015155000656
+   },
+   {
+    "step": 4,
+    "group_grad_norms": {
+     "log_alpha": 0.12508842804061565,
+     "log_sigma": 0.0,
+     "enc_summary": 0.0,
+     "ctx1": 0.0,
+     "ctx2": 0.0,
+     "slot_emb": 0.0,
+     "coord1": 0.0,
+     "coord2": 0.0,
+     "coord_out": 0.0,
+     "film": 0.0,
+     "ln_enc": 0.0,
+     "ln_c1": 0.0,
+     "ln_c2": 0.0
+    },
+    "params_finite": true,
+    "network_grad_norm": 0.0,
+    "trust_region_saturation_rate": 0.0,
+    "multipliers": {
+     "alpha": [
+      0.9980287641913815,
+      0.9979686771704507
+     ],
+     "sigma": [
+      1.0,
+      1.0
+     ],
+     "alpha_x_sigma": [
+      0.9980287641913815,
+      0.9979686771704507
+     ],
+     "alpha_x_sigma_max": 0.9980287641913815,
+     "alpha_bound_saturated_share": 0.0,
+     "sigma_bound_saturated_share": 0.0
+    },
+    "weight_norms": {
+     "log_alpha": 0.0028333934019590403,
+     "log_sigma": 0.0,
+     "enc_summary.weight": 4.66995620017662,
+     "enc_summary.bias": 1.1798705686392124,
+     "ctx1.weight": 4.587423207406396,
+     "ctx1.bias": 0.4441834921727387,
+     "ctx2.weight": 4.6406821978715405,
+     "ctx2.bias": 0.578177599051,
+     "slot_emb.weight": 5.311339195260886,
+     "coord1.weight": 3.3567595096222975,
+     "coord1.bias": 0.991745419512218,
+     "coord2.weight": 3.3078621179657497,
+     "coord2.bias": 0.556476898654783,
+     "coord_out.weight": 0.0,
+     "coord_out.bias": 0.0,
+     "film.weight": 0.0,
+     "film.bias": 0.0,
+     "ln_enc.weight": 8.0,
+     "ln_enc.bias": 0.0,
+     "ln_c1.weight": 8.0,
+     "ln_c1.bias": 0.0,
+     "ln_c2.weight": 8.0,
+     "ln_c2.bias": 0.0
+    },
+    "eval_task_normalised_residual": 0.36472862272405054
+   }
+  ],
+  "monitor_raw": [
+   {
+    "step": 1,
+    "probe": [
+     {
+      "step": 1,
+      "alpha_mult": [
+       0.9990005000113241,
+       0.9990004999549587
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "alpha_x_sigma_max": 0.9990005000113241,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.0,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.28255883845608853,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 2,
+      "alpha_mult": [
+       0.9990005000113241,
+       0.9990004999549587
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "alpha_x_sigma_max": 0.9990005000113241,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.20766972015369337,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.10271726200678026,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 3,
+      "alpha_mult": [
+       0.9990005000113241,
+       0.9990004999549587
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "alpha_x_sigma_max": 0.9990005000113241,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.21207547553414355,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.16988874115207822,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 4,
+      "alpha_mult": [
+       0.9990005000113241,
+       0.9990004999549587
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "alpha_x_sigma_max": 0.9990005000113241,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.2237626727655528,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.20631440663356504,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 5,
+      "alpha_mult": [
+       0.9990005000113241,
+       0.9990004999549587
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "alpha_x_sigma_max": 0.9990005000113241,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.23396380796076943,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.22129977923176256,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 6,
+      "alpha_mult": [
+       0.9990005000113241,
+       0.9990004999549587
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "alpha_x_sigma_max": 0.9990005000113241,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.19891144454603238,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.12081602083204755,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 7,
+      "alpha_mult": [
+       0.9990005000113241,
+       0.9990004999549587
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "alpha_x_sigma_max": 0.9990005000113241,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.14367884680626125,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.10083967154070622,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 8,
+      "alpha_mult": [
+       0.9990005000113241,
+       0.9990004999549587
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9990005000113241,
+        0.9990004999549587
+       ],
+       "alpha_x_sigma_max": 0.9990005000113241,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.14123195432422123,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.1182652358180071,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "step": 2,
+    "probe": [
+     {
+      "step": 1,
+      "alpha_mult": [
+       0.9983007271665152,
+       0.9982634984377584
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "alpha_x_sigma_max": 0.9983007271665152,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.0,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.2823503838130229,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 2,
+      "alpha_mult": [
+       0.9983007271665152,
+       0.9982634984377584
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "alpha_x_sigma_max": 0.9983007271665152,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.2075242519952233,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.10273718659212337,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 3,
+      "alpha_mult": [
+       0.9983007271665152,
+       0.9982634984377584
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "alpha_x_sigma_max": 0.9983007271665152,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.21193608905846137,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.16981253247202188,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 4,
+      "alpha_mult": [
+       0.9983007271665152,
+       0.9982634984377584
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "alpha_x_sigma_max": 0.9983007271665152,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.22359204343344913,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.20618424714212374,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 5,
+      "alpha_mult": [
+       0.9983007271665152,
+       0.9982634984377584
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "alpha_x_sigma_max": 0.9983007271665152,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.23381090783139274,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.2211870605186935,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 6,
+      "alpha_mult": [
+       0.9983007271665152,
+       0.9982634984377584
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "alpha_x_sigma_max": 0.9983007271665152,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.19893330568860057,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.12100806015259435,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 7,
+      "alpha_mult": [
+       0.9983007271665152,
+       0.9982634984377584
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "alpha_x_sigma_max": 0.9983007271665152,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.14365722646018653,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.10076552219232832,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 8,
+      "alpha_mult": [
+       0.9983007271665152,
+       0.9982634984377584
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9983007271665152,
+        0.9982634984377584
+       ],
+       "alpha_x_sigma_max": 0.9983007271665152,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.14114320713795314,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.11816916060358057,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "step": 4,
+    "probe": [
+     {
+      "step": 1,
+      "alpha_mult": [
+       0.9980287641913815,
+       0.9979686771704507
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "alpha_x_sigma_max": 0.9980287641913815,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.0,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.28226699611216954,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 2,
+      "alpha_mult": [
+       0.9980287641913815,
+       0.9979686771704507
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "alpha_x_sigma_max": 0.9980287641913815,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.2074677165588946,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.10274521416862313,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 3,
+      "alpha_mult": [
+       0.9980287641913815,
+       0.9979686771704507
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "alpha_x_sigma_max": 0.9980287641913815,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.21188180797899042,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.1697820644939391,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 4,
+      "alpha_mult": [
+       0.9980287641913815,
+       0.9979686771704507
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "alpha_x_sigma_max": 0.9980287641913815,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.22352565370394972,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.20613222574690987,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 5,
+      "alpha_mult": [
+       0.9980287641913815,
+       0.9979686771704507
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "alpha_x_sigma_max": 0.9980287641913815,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.23375151897806096,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.2211416414313333,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 6,
+      "alpha_mult": [
+       0.9980287641913815,
+       0.9979686771704507
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "alpha_x_sigma_max": 0.9980287641913815,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.1989423928958318,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.12108349698505211,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 7,
+      "alpha_mult": [
+       0.9980287641913815,
+       0.9979686771704507
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "alpha_x_sigma_max": 0.9980287641913815,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.1436491992591047,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.10073614081655445,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     },
+     {
+      "step": 8,
+      "alpha_mult": [
+       0.9980287641913815,
+       0.9979686771704507
+      ],
+      "sigma_mult": [
+       1.0,
+       1.0
+      ],
+      "multipliers": {
+       "alpha": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "sigma": [
+        1.0,
+        1.0
+       ],
+       "alpha_x_sigma": [
+        0.9980287641913815,
+        0.9979686771704507
+       ],
+       "alpha_x_sigma_max": 0.9980287641913815,
+       "alpha_bound_saturated_share": 0.0,
+       "sigma_bound_saturated_share": 0.0
+      },
+      "components": [
+       {
+        "conventional": 0.1411087672351455,
+        "learned": 0.0,
+        "cos": 0.0
+       },
+       {
+        "conventional": 0.11813089607053133,
+        "learned": 0.0,
+        "cos": 0.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "monitor_s": 0.00854802131652832
+ },
+ "health": {
+  "R1_finite": true,
+  "R2_no_persistent_internal_gradient_collapse": null,
+  "W_persistent_widespread_output_saturation": null,
+  "W_final_output_saturated_share": null,
+  "W_final_film_gain_bound_saturated_share": null,
+  "W_final_alpha_x_sigma_max": null,
+  "W_multiplier_bound_saturated": null,
+  "healthy": true
+ },
+ "val_in_residual_K8": 0.24811105438127584
+}
