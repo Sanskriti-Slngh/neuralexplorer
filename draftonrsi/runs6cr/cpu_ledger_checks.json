@@ -18,7 +18,13 @@
    "cpu_s": 0.65,
    "status": "ok",
    "pid": 26784
+  },
+  {
+   "name": "task6cr:ablation_forward_only",
+   "cpu_s": 0.09,
+   "status": "ok",
+   "pid": 26871
   }
  ],
- "used_s": 1.95
+ "used_s": 2.04
 }

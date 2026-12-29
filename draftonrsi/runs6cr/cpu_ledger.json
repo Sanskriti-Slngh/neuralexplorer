@@ -6,7 +6,43 @@
    "cpu_s": 3.04,
    "status": "ok",
    "pid": 26513
+  },
+  {
+   "name": "task6cr:overfit:A",
+   "cpu_s": 1.52,
+   "status": "ok",
+   "pid": 26821
+  },
+  {
+   "name": "task6cr:overfit:B",
+   "cpu_s": 1.53,
+   "status": "ok",
+   "pid": 26824
+  },
+  {
+   "name": "task6cr:overfit:C",
+   "cpu_s": 1.72,
+   "status": "ok",
+   "pid": 26833
+  },
+  {
+   "name": "task6cr:overfit:D",
+   "cpu_s": 1.73,
+   "status": "ok",
+   "pid": 26836
+  },
+  {
+   "name": "task6cr:overfit:E",
+   "cpu_s": 0.75,
+   "status": "ok",
+   "pid": 26841
+  },
+  {
+   "name": "task6cr:overfit:F",
+   "cpu_s": 0.74,
+   "status": "ok",
+   "pid": 26844
   }
  ],
- "used_s": 3.04
+ "used_s": 11.03
 }
