@@ -54,21 +54,28 @@ def loss_at(out, batch):
 
 @torch.no_grad()
 def batch_metrics(out, batch):
+    """Per-sample metrics with the srsi_data.metrics definitions (exact, dims, cell_pred,
+    cell_true_region, exact_true_dims). True dimensions are used here only, at scoring."""
     cells, hl, wl = out
     C = batch["canvas_side"]
-    H = hl[:, :C].argmax(-1); W = wl[:, :C].argmax(-1)
-    dim_ok = (H == batch["target_h"]) & (W == batch["target_w"])
+    H = hl[:, :C].argmax(-1); W = wl[:, :C].argmax(-1)          # predicted size - 1
+    th, tw = batch["target_h"], batch["target_w"]
+    dim_ok = (H == th) & (W == tw)
     t = batch["target_cells"]; m = t != -100
     eq = (cells.argmax(-1) == t) & m
-    cell_acc = eq.sum((1, 2)).float() / m.sum((1, 2)).float()
-    exact = dim_ok & (eq.sum((1, 2)) == m.sum((1, 2)))
-    return {"exact": exact.float(), "cell": cell_acc, "dims": dim_ok.float()}
+    n = m.sum((1, 2)).float()
+    r = torch.arange(C, device=t.device)
+    inside = (r[None, :, None] <= torch.minimum(H, th)[:, None, None]) & (r[None, None, :] <= torch.minimum(W, tw)[:, None, None])
+    region_exact = eq.sum((1, 2)) == m.sum((1, 2))
+    return {"exact": (dim_ok & region_exact).float(), "dims": dim_ok.float(),
+            "cell_pred": (eq & inside).sum((1, 2)).float() / n,
+            "cell_true_region": eq.sum((1, 2)).float() / n, "exact_true_dims": region_exact.float()}
 
 
 def evaluate(model, samples, depths, canvas, device, max_tokens):
     """Per-sample metrics at each depth on samples WITH training-side targets."""
     model.eval()
-    res = {d: {"exact": [], "cell": [], "dims": []} for d in depths}
+    res = {d: {k: [] for k in ("exact", "dims", "cell_pred", "cell_true_region", "exact_true_dims")} for d in depths}
     order = []
     for b in token_budget_batches(samples, canvas, max_tokens):
         batch = collate([samples[i] for i in b], canvas, device)
@@ -194,7 +201,7 @@ def main(argv=None):
                                      "grad_norm": float(gn), "lr": lr_at(step), "tokens": tokens_seen,
                                      "cell_loss": {k: v[0] for k, v in parts.items()},
                                      "size_loss": {k: v[1] for k, v in parts.items()},
-                                     "exact_final": m["exact"].mean().item(), "cell_final": m["cell"].mean().item(),
+                                     "exact_final": m["exact"].mean().item(), "cell_final": m["cell_true_region"].mean().item(),
                                      "mps_alloc_MB": (torch.mps.current_allocated_memory() / 2 ** 20) if device.type == "mps" else None,
                                      "mps_driver_MB": (torch.mps.driver_allocated_memory() / 2 ** 20) if device.type == "mps" else None})
                 print(json.dumps(log["train"][-1]), flush=True)

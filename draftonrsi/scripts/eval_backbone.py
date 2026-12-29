@@ -107,7 +107,7 @@ def aggregate(name, res, fam):
         for k in keys:
             ms = r[k]
             ep[k]["exact"].append(all(m["exact"] for m in ms)); ep[k]["dims"].append(all(m["dims"] for m in ms))
-            ep[k]["cell"].append(float(np.mean([m["cell"] for m in ms]))); ep[k]["fam"].append(fam[u])
+            ep[k]["cell"].append(float(np.mean([m["cell_pred"] for m in ms]))); ep[k]["fam"].append(fam[u])
     out = {"n_episodes": len(res), "overall": {}, "per_family": defaultdict(dict), "raw": {}}
     for k in keys:
         e = {m: np.array(v) for m, v in ep[k].items()}

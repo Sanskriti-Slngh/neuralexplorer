@@ -35,23 +35,28 @@ def _serve(root, split, unseal, learner_conn, control_conn):
     fb, default = d.C.FEEDBACK, d.C.DEFAULT_FEEDBACK
     results, closed = {}, False
 
+    from srsi_data.metrics import dim_preserving, query_metrics
+    qshape = {e.uid: [q.shape for q in e.queries] for e in d.episodes(split)}  # public data
+
+    def unpack(p):
+        """A prediction is a grid, or {'grid': grid, 'canvas': uncropped canvas}."""
+        if isinstance(p, dict):
+            return np.asarray(p["grid"]), (None if p.get("canvas") is None else np.asarray(p["canvas"]))
+        return np.asarray(p), None
+
     def score(uid, preds):
         tg = targets[uid]
         if len(preds) != len(tg):
             raise ValueError(f"{uid}: expected {len(tg)} predictions, got {len(preds)}")
-        return [bool(np.asarray(p).shape == t.shape and np.array_equal(np.asarray(p), t)) for p, t in zip(preds, tg)]
+        return [bool(g.shape == t.shape and np.array_equal(g, t)) for (g, _), t in zip(map(unpack, preds), tg)]
 
     def metrics(uid, preds):
-        """Report-only detail: exact, dims match, and cell accuracy (fraction of target cells
-        reproduced at the same position; cells outside the predicted grid count as wrong)."""
-        out = []
-        for p, t in zip(preds, targets[uid]):
-            p = np.asarray(p)
-            h, w = (min(p.shape[0], t.shape[0]), min(p.shape[1], t.shape[1])) if p.ndim == 2 else (0, 0)
-            hit = int((p[:h, :w] == t[:h, :w]).sum()) if p.ndim == 2 else 0
-            out.append({"exact": bool(p.shape == t.shape and np.array_equal(p, t)), "dims": p.shape == t.shape,
-                        "cell": hit / t.size})
-        return out
+        """Report-only detail, srsi_data.metrics definitions (target-dependent; evaluator only)."""
+        return [query_metrics(g, t, c) for (g, c), t in zip(map(unpack, preds), targets[uid])]
+
+    def query_info(uid):
+        return [{"dim_preserving": dim_preserving(s, t), "target_shape": list(t.shape)}
+                for s, t in zip(qshape[uid], targets[uid])]
 
     while True:
         conns = [control_conn] + ([] if closed else [learner_conn])
@@ -74,7 +79,7 @@ def _serve(root, split, unseal, learner_conn, control_conn):
                         raise PermissionError(f"{uid} already scored; resubmission is not allowed")
                     variants = preds if isinstance(preds, dict) else {"_": preds}
                     sc = {k: score(uid, v) for k, v in variants.items()}
-                    results[uid] = {"partition": part[uid], "correct": sc,
+                    results[uid] = {"partition": part[uid], "correct": sc, "queries": query_info(uid),
                                     "metrics": {k: metrics(uid, v) for k, v in variants.items()}}
                     mode = fb.get(part[uid], default)
                     if mode == "none":
@@ -106,9 +111,13 @@ class LearnerPort:
         self._conn = conn
 
     def submit(self, uid, predictions):
-        self._conn.send(("submit", uid, [np.asarray(p, np.int8) for p in predictions]
-                         if not isinstance(predictions, dict) else
-                         {k: [np.asarray(p, np.int8) for p in v] for k, v in predictions.items()}))
+        def enc(p):
+            if isinstance(p, dict):
+                return {"grid": np.asarray(p["grid"], np.int8),
+                        "canvas": None if p.get("canvas") is None else np.asarray(p["canvas"], np.int8)}
+            return np.asarray(p, np.int8)
+        self._conn.send(("submit", uid, [enc(p) for p in predictions] if not isinstance(predictions, dict)
+                         else {k: [enc(p) for p in v] for k, v in predictions.items()}))
         status, out = self._conn.recv()
         if status != "ok":
             raise PermissionError(out) if "already" in out or "may only" in out else RuntimeError(out)

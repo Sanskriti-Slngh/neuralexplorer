@@ -113,7 +113,7 @@ def test_evaluator_feedback_and_separation(d):
         assert {v["partition"] for v in rep.values()} == {"adapt", "update_val", "eval"}
         assert set(rep[d.uids("rsi", "eval")[1]]["correct"]) == {"loops=1", "loops=16"}
         m = rep[d.uids("rsi", "eval")[1]]["metrics"]["loops=1"][0]
-        assert set(m) == {"exact", "dims", "cell"} and 0 <= m["cell"] <= 1
+        assert set(m) == {"exact", "dims", "cell_pred", "cell_true_region", "exact_true_dims"} and 0 <= m["cell_pred"] <= 1
         with pytest.raises(Exception):
             learner.submit(d.uids("rsi", "eval")[2], [np.zeros((1, 1))])  # channel closed
     finally:
