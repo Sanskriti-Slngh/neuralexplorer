@@ -1,0 +1,28 @@
+{
+ "stream_steps": 9000,
+ "presentations": 288000,
+ "unique_episodes": 288000,
+ "unique_input_sets(demo inputs + query)": 180000,
+ "by_kind_presentations": {
+  "group": 144000,
+  "single": 108000,
+  "pairing": 36000
+ },
+ "frozen": {
+  "steps": 9000,
+  "presentations": 288000,
+  "stream_steps": "1-9000"
+ },
+ "joint": {
+  "steps": 5000,
+  "presentations": 160000,
+  "stream_steps": "1-5000 (restarted stream)",
+  "new_unique_episodes_vs_frozen": 0
+ },
+ "scratch": {
+  "steps": 9000,
+  "presentations": 288000,
+  "stream_steps": "1-9000 (identical episodes to frozen)"
+ },
+ "cpu_s": 22.1
+}

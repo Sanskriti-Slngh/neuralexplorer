@@ -1,0 +1,3330 @@
+{
+ "arm": "joint",
+ "steps": 5000,
+ "config": {
+  "enc_lr": 0.0003,
+  "bb_lr": 0.0001,
+  "init": "5d"
+ },
+ "n_params": {
+  "backbone": 409542,
+  "encoder": 76736,
+  "trainable": 486278
+ },
+ "backbone_hash_start": "c8496fb0dfb1c7814a3f82b7179544e709e838e6970c266ac3796dfa31113558",
+ "curve": [
+  {
+   "step": 0,
+   "train_s": 0.0,
+   "groups": {
+    "exact": 0.234375,
+    "COPY": {
+     "exact": 0.03125,
+     "fg_precision": 0.6147933918614066,
+     "fg_recall": 0.6684391290791252,
+     "exact_true_dims": 0.03125,
+     "dims": 0.90625
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.3689130018266048,
+     "fg_recall": 0.43257654019312297,
+     "exact_true_dims": 0.0,
+     "dims": 0.90625
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.414124842681828,
+     "fg_recall": 0.48699244780417383,
+     "exact_true_dims": 0.0,
+     "dims": 0.90625
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.9393028846153846,
+     "fg_recall": 0.9354166666666667,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.022222222222222223,
+    "changed_rule_output_changes_given_correct": 0.9777777777777777,
+    "n_pairs_given_correct": 90
+   },
+   "pairing": {
+    "exact": 0.1875,
+    "COPY": {
+     "exact": 0.0,
+     "fg_precision": 0.5164322395624915,
+     "fg_recall": 0.5796185919343814,
+     "exact_true_dims": 0.0,
+     "dims": 0.6666666666666666
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4331268731268731,
+     "fg_recall": 0.5071484071484073,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.4354256854256854,
+     "fg_recall": 0.4975479432001172,
+     "exact_true_dims": 0.0,
+     "dims": 0.7777777777777778
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.8049450549450549,
+     "fg_recall": 0.8048951048951049,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 500,
+   "train_s": 12.39,
+   "loss": 1.118605613708496,
+   "lr_factor": 0.9935216191162931,
+   "groups": {
+    "exact": 0.234375,
+    "COPY": {
+     "exact": 0.03125,
+     "fg_precision": 0.7286991301537337,
+     "fg_recall": 0.5887540647239757,
+     "exact_true_dims": 0.03125,
+     "dims": 0.9375
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4398467029323807,
+     "fg_recall": 0.3871662447030094,
+     "exact_true_dims": 0.0,
+     "dims": 0.9375
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.5359931746760392,
+     "fg_recall": 0.4737359518706268,
+     "exact_true_dims": 0.0,
+     "dims": 0.9375
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.9359375,
+     "fg_recall": 0.9243055555555555,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.022222222222222223,
+    "changed_rule_output_changes_given_correct": 0.9777777777777777,
+    "n_pairs_given_correct": 90
+   },
+   "pairing": {
+    "exact": 0.1875,
+    "COPY": {
+     "exact": 0.0,
+     "fg_precision": 0.7627629233511587,
+     "fg_recall": 0.5409356725146198,
+     "exact_true_dims": 0.0,
+     "dims": 0.9333333333333333
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.508186888868707,
+     "fg_recall": 0.5573038073038072,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.5375273672687466,
+     "fg_recall": 0.48640389401258965,
+     "exact_true_dims": 0.0,
+     "dims": 0.8888888888888888
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.8525641025641026,
+     "fg_recall": 0.8178321678321677,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 1000,
+   "train_s": 24.51,
+   "loss": 0.816096842288971,
+   "lr_factor": 0.9427500318230823,
+   "groups": {
+    "exact": 0.234375,
+    "COPY": {
+     "exact": 0.03125,
+     "fg_precision": 0.7983346502995333,
+     "fg_recall": 0.5723705675451999,
+     "exact_true_dims": 0.03125,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4326869479461453,
+     "fg_recall": 0.37901580783982103,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6744367162009302,
+     "fg_recall": 0.4882985357757997,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.9375,
+     "fg_recall": 0.9131944444444444,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.022222222222222223,
+    "changed_rule_output_changes_given_correct": 0.9777777777777777,
+    "n_pairs_given_correct": 90
+   },
+   "pairing": {
+    "exact": 0.14583333333333334,
+    "COPY": {
+     "exact": 0.0,
+     "fg_precision": 0.8479887955182072,
+     "fg_recall": 0.477234753550543,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.503658843371762,
+     "fg_recall": 0.5113053613053613,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.46676366843033507,
+     "fg_recall": 0.372767530376226,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.5384615384615384,
+     "fg_precision": 0.8353313353313353,
+     "fg_recall": 0.7884615384615384,
+     "exact_true_dims": 0.5384615384615384,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 1500,
+   "train_s": 36.71,
+   "loss": 0.9290003776550293,
+   "lr_factor": 0.846708746522227,
+   "groups": {
+    "exact": 0.2265625,
+    "COPY": {
+     "exact": 0.0,
+     "fg_precision": 0.7354865630927162,
+     "fg_recall": 0.6400876543799338,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4290712816202265,
+     "fg_recall": 0.41573265002541315,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6297215998398302,
+     "fg_recall": 0.5691060350575636,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.9484375,
+     "fg_recall": 0.9347222222222222,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.0,
+    "changed_rule_output_changes_given_correct": 1.0,
+    "n_pairs_given_correct": 87
+   },
+   "pairing": {
+    "exact": 0.20833333333333334,
+    "COPY": {
+     "exact": 0.06666666666666667,
+     "fg_precision": 0.8241951566951567,
+     "fg_recall": 0.5942355889724311,
+     "exact_true_dims": 0.06666666666666667,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4834163881084702,
+     "fg_recall": 0.5375291375291374,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.47085537918871256,
+     "fg_recall": 0.47251500512370076,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.9038461538461539,
+     "fg_recall": 0.8178321678321677,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 2000,
+   "train_s": 48.7,
+   "loss": 0.8866922855377197,
+   "lr_factor": 0.7158053267101606,
+   "groups": {
+    "exact": 0.234375,
+    "COPY": {
+     "exact": 0.03125,
+     "fg_precision": 0.8263297511667076,
+     "fg_recall": 0.6121362654910449,
+     "exact_true_dims": 0.03125,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4875441837320719,
+     "fg_recall": 0.3937954401334819,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6171389368050858,
+     "fg_recall": 0.50014195819875,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.9375,
+     "fg_recall": 0.9152777777777777,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.022222222222222223,
+    "changed_rule_output_changes_given_correct": 0.9777777777777777,
+    "n_pairs_given_correct": 90
+   },
+   "pairing": {
+    "exact": 0.1875,
+    "COPY": {
+     "exact": 0.0,
+     "fg_precision": 0.8025356567747872,
+     "fg_recall": 0.5661236424394319,
+     "exact_true_dims": 0.0,
+     "dims": 0.8
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.5186349206349206,
+     "fg_recall": 0.486946386946387,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.5553075396825398,
+     "fg_recall": 0.4304091641048163,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.8717948717948718,
+     "fg_recall": 0.8248251748251748,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 2500,
+   "train_s": 60.65,
+   "loss": 0.8404343724250793,
+   "lr_factor": 0.5642251890993579,
+   "groups": {
+    "exact": 0.2421875,
+    "COPY": {
+     "exact": 0.0625,
+     "fg_precision": 0.8307034382885776,
+     "fg_recall": 0.6400037666581784,
+     "exact_true_dims": 0.0625,
+     "dims": 0.96875
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4543667273681647,
+     "fg_recall": 0.4029168455276234,
+     "exact_true_dims": 0.0,
+     "dims": 0.96875
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6700220337797738,
+     "fg_recall": 0.5246753547450141,
+     "exact_true_dims": 0.0,
+     "dims": 0.96875
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.9359375,
+     "fg_recall": 0.9152777777777777,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.043010752688172046,
+    "changed_rule_output_changes_given_correct": 0.956989247311828,
+    "n_pairs_given_correct": 93
+   },
+   "pairing": {
+    "exact": 0.20833333333333334,
+    "COPY": {
+     "exact": 0.06666666666666667,
+     "fg_precision": 0.8374757439207566,
+     "fg_recall": 0.5812030075187969,
+     "exact_true_dims": 0.06666666666666667,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4876845376845376,
+     "fg_recall": 0.5041958041958042,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.481060606060606,
+     "fg_recall": 0.4308483384570341,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.9102564102564104,
+     "fg_recall": 0.8178321678321677,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 3000,
+   "train_s": 72.56,
+   "loss": 0.8154658675193787,
+   "lr_factor": 0.4083943936081204,
+   "groups": {
+    "exact": 0.234375,
+    "COPY": {
+     "exact": 0.03125,
+     "fg_precision": 0.7930202404975545,
+     "fg_recall": 0.6390365047534164,
+     "exact_true_dims": 0.03125,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4647310765459586,
+     "fg_recall": 0.4058940460232062,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6274075682333395,
+     "fg_recall": 0.537017062261354,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.934375,
+     "fg_recall": 0.9166666666666666,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.022222222222222223,
+    "changed_rule_output_changes_given_correct": 0.9777777777777777,
+    "n_pairs_given_correct": 90
+   },
+   "pairing": {
+    "exact": 0.20833333333333334,
+    "COPY": {
+     "exact": 0.06666666666666667,
+     "fg_precision": 0.836726402682285,
+     "fg_recall": 0.5859649122807018,
+     "exact_true_dims": 0.06666666666666667,
+     "dims": 0.9333333333333333
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4883399209486166,
+     "fg_recall": 0.5214452214452214,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.5065628815628815,
+     "fg_recall": 0.44578026643244034,
+     "exact_true_dims": 0.0,
+     "dims": 0.7777777777777778
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.9102564102564104,
+     "fg_recall": 0.8178321678321677,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 3500,
+   "train_s": 84.56,
+   "loss": 1.0678460597991943,
+   "lr_factor": 0.2651996248918473,
+   "groups": {
+    "exact": 0.2421875,
+    "COPY": {
+     "exact": 0.0625,
+     "fg_precision": 0.8251385778971986,
+     "fg_recall": 0.6631465654443596,
+     "exact_true_dims": 0.0625,
+     "dims": 0.96875
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.4627267917267917,
+     "fg_recall": 0.42219360312674936,
+     "exact_true_dims": 0.0,
+     "dims": 0.96875
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6169444444444444,
+     "fg_recall": 0.5446034301418397,
+     "exact_true_dims": 0.0,
+     "dims": 0.96875
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.934375,
+     "fg_recall": 0.9166666666666666,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.043010752688172046,
+    "changed_rule_output_changes_given_correct": 0.956989247311828,
+    "n_pairs_given_correct": 93
+   },
+   "pairing": {
+    "exact": 0.20833333333333334,
+    "COPY": {
+     "exact": 0.06666666666666667,
+     "fg_precision": 0.795817311773194,
+     "fg_recall": 0.5978696741854637,
+     "exact_true_dims": 0.06666666666666667,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.553030303030303,
+     "fg_recall": 0.5994949494949494,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.48470356803690134,
+     "fg_recall": 0.45966915532132924,
+     "exact_true_dims": 0.0,
+     "dims": 0.8888888888888888
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.9038461538461539,
+     "fg_recall": 0.8318181818181818,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 4000,
+   "train_s": 96.56,
+   "loss": 0.782054603099823,
+   "lr_factor": 0.15015825803671312,
+   "groups": {
+    "exact": 0.234375,
+    "COPY": {
+     "exact": 0.03125,
+     "fg_precision": 0.8196895083474032,
+     "fg_recall": 0.6692334473124915,
+     "exact_true_dims": 0.03125,
+     "dims": 0.96875
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.48005242515768826,
+     "fg_recall": 0.441797261476054,
+     "exact_true_dims": 0.0,
+     "dims": 0.96875
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6240344246396877,
+     "fg_recall": 0.5527660701978621,
+     "exact_true_dims": 0.0,
+     "dims": 0.96875
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.934375,
+     "fg_recall": 0.9166666666666666,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.022222222222222223,
+    "changed_rule_output_changes_given_correct": 0.9777777777777777,
+    "n_pairs_given_correct": 90
+   },
+   "pairing": {
+    "exact": 0.20833333333333334,
+    "COPY": {
+     "exact": 0.06666666666666667,
+     "fg_precision": 0.7805395339954164,
+     "fg_recall": 0.5978696741854637,
+     "exact_true_dims": 0.06666666666666667,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.5785171898808262,
+     "fg_recall": 0.5991064491064492,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.5537918871252204,
+     "fg_recall": 0.48744693309910697,
+     "exact_true_dims": 0.0,
+     "dims": 0.8888888888888888
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.902930402930403,
+     "fg_recall": 0.8318181818181818,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 4500,
+   "train_s": 108.73,
+   "loss": 0.9204764366149902,
+   "lr_factor": 0.07573681019219855,
+   "groups": {
+    "exact": 0.2421875,
+    "COPY": {
+     "exact": 0.0625,
+     "fg_precision": 0.8301000088840379,
+     "fg_recall": 0.6559789067142008,
+     "exact_true_dims": 0.0625,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.489726442271617,
+     "fg_recall": 0.42131115036494293,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6430251126167641,
+     "fg_recall": 0.5314987090867509,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.934375,
+     "fg_recall": 0.9166666666666666,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.043010752688172046,
+    "changed_rule_output_changes_given_correct": 0.956989247311828,
+    "n_pairs_given_correct": 93
+   },
+   "pairing": {
+    "exact": 0.20833333333333334,
+    "COPY": {
+     "exact": 0.06666666666666667,
+     "fg_precision": 0.8291506451065275,
+     "fg_recall": 0.5978696741854637,
+     "exact_true_dims": 0.06666666666666667,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.5889867927417334,
+     "fg_recall": 0.59001554001554,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.5339506172839505,
+     "fg_recall": 0.45966915532132924,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.9166666666666667,
+     "fg_recall": 0.8248251748251748,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  },
+  {
+   "step": 5000,
+   "train_s": 120.82,
+   "loss": 0.6156141757965088,
+   "lr_factor": 0.05,
+   "groups": {
+    "exact": 0.2421875,
+    "COPY": {
+     "exact": 0.0625,
+     "fg_precision": 0.8065688717412856,
+     "fg_recall": 0.6741365864527629,
+     "exact_true_dims": 0.0625,
+     "dims": 0.96875
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.5011446025239128,
+     "fg_recall": 0.45140787655541914,
+     "exact_true_dims": 0.0,
+     "dims": 0.96875
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.6138161838161839,
+     "fg_recall": 0.5405111682370777,
+     "exact_true_dims": 0.0,
+     "dims": 0.96875
+    },
+    "ROT90": {
+     "exact": 0.90625,
+     "fg_precision": 0.940625,
+     "fg_recall": 0.91875,
+     "exact_true_dims": 0.90625,
+     "dims": 0.90625
+    },
+    "n_groups": 32,
+    "complete_group": 0.0,
+    "changed_rule_follows_given_correct": 0.043010752688172046,
+    "changed_rule_output_changes_given_correct": 0.956989247311828,
+    "n_pairs_given_correct": 93
+   },
+   "pairing": {
+    "exact": 0.20833333333333334,
+    "COPY": {
+     "exact": 0.06666666666666667,
+     "fg_precision": 0.805321669071669,
+     "fg_recall": 0.5978696741854637,
+     "exact_true_dims": 0.06666666666666667,
+     "dims": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "fg_precision": 0.5928770463253221,
+     "fg_recall": 0.6165889665889666,
+     "exact_true_dims": 0.0,
+     "dims": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "fg_precision": 0.5260141093474426,
+     "fg_recall": 0.45966915532132924,
+     "exact_true_dims": 0.0,
+     "dims": 0.8888888888888888
+    },
+    "ROT90": {
+     "exact": 0.6923076923076923,
+     "fg_precision": 0.9038461538461539,
+     "fg_recall": 0.8318181818181818,
+     "exact_true_dims": 0.6923076923076923,
+     "dims": 0.6923076923076923
+    }
+   }
+  }
+ ],
+ "grad": [
+  {
+   "step": 20,
+   "rule_vec_grad": 0.09679705649614334,
+   "encoder_grad": 12.951018333435059,
+   "encoder_out_grad": 11.366911888122559,
+   "backbone_grad": 20.302122116088867,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.159503936767578,
+   "loss": 3.3309664726257324
+  },
+  {
+   "step": 40,
+   "rule_vec_grad": 0.11671534180641174,
+   "encoder_grad": 45.670196533203125,
+   "encoder_out_grad": 5.558195114135742,
+   "backbone_grad": 16.09742546081543,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.06955337524414,
+   "loss": 3.3661704063415527
+  },
+  {
+   "step": 60,
+   "rule_vec_grad": 0.08448342978954315,
+   "encoder_grad": 80.9052505493164,
+   "encoder_out_grad": 9.291783332824707,
+   "backbone_grad": 17.71174430847168,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.155181884765625,
+   "loss": 3.0310544967651367
+  },
+  {
+   "step": 80,
+   "rule_vec_grad": 0.09488286823034286,
+   "encoder_grad": 9.748748779296875,
+   "encoder_out_grad": 4.643548965454102,
+   "backbone_grad": 11.039663314819336,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.88341522216797,
+   "loss": 3.391328811645508
+  },
+  {
+   "step": 100,
+   "rule_vec_grad": 0.09183517843484879,
+   "encoder_grad": 14.540192604064941,
+   "encoder_out_grad": 7.149430751800537,
+   "backbone_grad": 16.19281005859375,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.809926986694336,
+   "loss": 2.3684892654418945
+  },
+  {
+   "step": 120,
+   "rule_vec_grad": 0.04321882501244545,
+   "encoder_grad": 64.45887756347656,
+   "encoder_out_grad": 3.0362541675567627,
+   "backbone_grad": 7.240957736968994,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.71290397644043,
+   "loss": 2.450655460357666
+  },
+  {
+   "step": 140,
+   "rule_vec_grad": 0.04262346029281616,
+   "encoder_grad": 88.07698059082031,
+   "encoder_out_grad": 2.7467668056488037,
+   "backbone_grad": 10.201143264770508,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.95062828063965,
+   "loss": 1.9836260080337524
+  },
+  {
+   "step": 160,
+   "rule_vec_grad": 0.03751689940690994,
+   "encoder_grad": 4.402378082275391,
+   "encoder_out_grad": 3.970529794692993,
+   "backbone_grad": 6.859079360961914,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.234771728515625,
+   "loss": 1.4512861967086792
+  },
+  {
+   "step": 180,
+   "rule_vec_grad": 0.0266893208026886,
+   "encoder_grad": 5.813777923583984,
+   "encoder_out_grad": 2.3474977016448975,
+   "backbone_grad": 8.354719161987305,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.498727798461914,
+   "loss": 1.2178056240081787
+  },
+  {
+   "step": 200,
+   "rule_vec_grad": 0.027732882648706436,
+   "encoder_grad": 3.562243700027466,
+   "encoder_out_grad": 1.6029868125915527,
+   "backbone_grad": 5.583086013793945,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.23150634765625,
+   "loss": 1.648446798324585
+  },
+  {
+   "step": 220,
+   "rule_vec_grad": 0.024869011715054512,
+   "encoder_grad": 5.1032938957214355,
+   "encoder_out_grad": 3.052076578140259,
+   "backbone_grad": 6.612269878387451,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.204326629638672,
+   "loss": 1.0335593223571777
+  },
+  {
+   "step": 240,
+   "rule_vec_grad": 0.051618531346321106,
+   "encoder_grad": 17.67095184326172,
+   "encoder_out_grad": 6.245364189147949,
+   "backbone_grad": 14.260154724121094,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.331682205200195,
+   "loss": 2.137143850326538
+  },
+  {
+   "step": 260,
+   "rule_vec_grad": 0.04580342769622803,
+   "encoder_grad": 755.9743041992188,
+   "encoder_out_grad": 7.201841354370117,
+   "backbone_grad": 21.39507484436035,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.19841766357422,
+   "loss": 3.506655693054199
+  },
+  {
+   "step": 280,
+   "rule_vec_grad": 0.01886967197060585,
+   "encoder_grad": 2.579115867614746,
+   "encoder_out_grad": 1.4709807634353638,
+   "backbone_grad": 4.165952205657959,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.102941513061523,
+   "loss": 1.1061209440231323
+  },
+  {
+   "step": 300,
+   "rule_vec_grad": 0.018579203635454178,
+   "encoder_grad": 11.120241165161133,
+   "encoder_out_grad": 2.4303712844848633,
+   "backbone_grad": 7.739583969116211,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.768482208251953,
+   "loss": 1.1357330083847046
+  },
+  {
+   "step": 320,
+   "rule_vec_grad": 0.04941435903310776,
+   "encoder_grad": 40.310829162597656,
+   "encoder_out_grad": 4.055359363555908,
+   "backbone_grad": 10.843846321105957,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.35232925415039,
+   "loss": 1.6390156745910645
+  },
+  {
+   "step": 340,
+   "rule_vec_grad": 0.022379746660590172,
+   "encoder_grad": 11.727336883544922,
+   "encoder_out_grad": 2.3814542293548584,
+   "backbone_grad": 7.655096054077148,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.439476013183594,
+   "loss": 1.0875494480133057
+  },
+  {
+   "step": 360,
+   "rule_vec_grad": 0.02080409973859787,
+   "encoder_grad": 7.31519889831543,
+   "encoder_out_grad": 2.6171748638153076,
+   "backbone_grad": 5.655129909515381,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.097599029541016,
+   "loss": 1.0526716709136963
+  },
+  {
+   "step": 380,
+   "rule_vec_grad": 0.01303259376436472,
+   "encoder_grad": 3.344526767730713,
+   "encoder_out_grad": 1.0947574377059937,
+   "backbone_grad": 3.5667378902435303,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.85120391845703,
+   "loss": 0.8233205080032349
+  },
+  {
+   "step": 400,
+   "rule_vec_grad": 0.010561362840235233,
+   "encoder_grad": 1.1338393688201904,
+   "encoder_out_grad": 0.8974027037620544,
+   "backbone_grad": 3.972100257873535,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.036340713500977,
+   "loss": 0.918704092502594
+  },
+  {
+   "step": 420,
+   "rule_vec_grad": 0.01977720856666565,
+   "encoder_grad": 3.821408271789551,
+   "encoder_out_grad": 2.7003769874572754,
+   "backbone_grad": 4.6377973556518555,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.91863250732422,
+   "loss": 1.0790512561798096
+  },
+  {
+   "step": 440,
+   "rule_vec_grad": 0.024054287001490593,
+   "encoder_grad": 11.887801170349121,
+   "encoder_out_grad": 3.555109977722168,
+   "backbone_grad": 7.118636131286621,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.63287353515625,
+   "loss": 1.1819347143173218
+  },
+  {
+   "step": 460,
+   "rule_vec_grad": 0.013592805713415146,
+   "encoder_grad": 3.2951691150665283,
+   "encoder_out_grad": 1.6854358911514282,
+   "backbone_grad": 4.333231449127197,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.34259796142578,
+   "loss": 0.9452036619186401
+  },
+  {
+   "step": 480,
+   "rule_vec_grad": 0.011777384206652641,
+   "encoder_grad": 1.6624811887741089,
+   "encoder_out_grad": 1.0397711992263794,
+   "backbone_grad": 3.4364404678344727,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.519460678100586,
+   "loss": 0.815359354019165
+  },
+  {
+   "step": 500,
+   "rule_vec_grad": 0.016986817121505737,
+   "encoder_grad": 5.448068141937256,
+   "encoder_out_grad": 1.4141405820846558,
+   "backbone_grad": 5.113498687744141,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.34528350830078,
+   "loss": 1.118605613708496
+  },
+  {
+   "step": 520,
+   "rule_vec_grad": 0.016222652047872543,
+   "encoder_grad": 9.348408699035645,
+   "encoder_out_grad": 1.4922860860824585,
+   "backbone_grad": 5.048764228820801,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.157814025878906,
+   "loss": 0.8739296793937683
+  },
+  {
+   "step": 540,
+   "rule_vec_grad": 0.014047033153474331,
+   "encoder_grad": 1.8889976739883423,
+   "encoder_out_grad": 0.8578953146934509,
+   "backbone_grad": 3.0672497749328613,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.03870391845703,
+   "loss": 0.9890809059143066
+  },
+  {
+   "step": 560,
+   "rule_vec_grad": 0.010161073878407478,
+   "encoder_grad": 2.1511189937591553,
+   "encoder_out_grad": 1.0435253381729126,
+   "backbone_grad": 3.2280611991882324,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.262496948242188,
+   "loss": 0.8520184755325317
+  },
+  {
+   "step": 580,
+   "rule_vec_grad": 0.017649296671152115,
+   "encoder_grad": 13.289938926696777,
+   "encoder_out_grad": 2.553957462310791,
+   "backbone_grad": 6.749530792236328,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.71469497680664,
+   "loss": 1.1133893728256226
+  },
+  {
+   "step": 600,
+   "rule_vec_grad": 0.012707683257758617,
+   "encoder_grad": 1.9770530462265015,
+   "encoder_out_grad": 1.3090507984161377,
+   "backbone_grad": 3.8498165607452393,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.58635711669922,
+   "loss": 0.9195569157600403
+  },
+  {
+   "step": 620,
+   "rule_vec_grad": 0.012290507555007935,
+   "encoder_grad": 3.5197088718414307,
+   "encoder_out_grad": 1.117613434791565,
+   "backbone_grad": 4.310830593109131,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.304723739624023,
+   "loss": 1.0178444385528564
+  },
+  {
+   "step": 640,
+   "rule_vec_grad": 0.018645664677023888,
+   "encoder_grad": 2.907557725906372,
+   "encoder_out_grad": 2.7151668071746826,
+   "backbone_grad": 5.859211444854736,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.631319046020508,
+   "loss": 1.209520936012268
+  },
+  {
+   "step": 660,
+   "rule_vec_grad": 0.019879814237356186,
+   "encoder_grad": 7.843100547790527,
+   "encoder_out_grad": 0.9803332090377808,
+   "backbone_grad": 4.063935279846191,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.120346069335938,
+   "loss": 1.180086374282837
+  },
+  {
+   "step": 680,
+   "rule_vec_grad": 0.020709510892629623,
+   "encoder_grad": 14.373346328735352,
+   "encoder_out_grad": 2.6242499351501465,
+   "backbone_grad": 6.564430236816406,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.324539184570312,
+   "loss": 1.1659742593765259
+  },
+  {
+   "step": 700,
+   "rule_vec_grad": 0.010923238471150398,
+   "encoder_grad": 1.499894618988037,
+   "encoder_out_grad": 0.984011173248291,
+   "backbone_grad": 5.628530025482178,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.229236602783203,
+   "loss": 0.866248607635498
+  },
+  {
+   "step": 720,
+   "rule_vec_grad": 0.010905083268880844,
+   "encoder_grad": 1.4786094427108765,
+   "encoder_out_grad": 1.1200339794158936,
+   "backbone_grad": 5.3506574630737305,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.059568405151367,
+   "loss": 0.9303165674209595
+  },
+  {
+   "step": 740,
+   "rule_vec_grad": 0.017487328499555588,
+   "encoder_grad": 19.882801055908203,
+   "encoder_out_grad": 1.2696762084960938,
+   "backbone_grad": 6.116132736206055,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.509090423583984,
+   "loss": 1.1461697816848755
+  },
+  {
+   "step": 760,
+   "rule_vec_grad": 0.008125054650008678,
+   "encoder_grad": 1.0200668573379517,
+   "encoder_out_grad": 0.7974454760551453,
+   "backbone_grad": 4.363765716552734,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.340320587158203,
+   "loss": 0.9010656476020813
+  },
+  {
+   "step": 780,
+   "rule_vec_grad": 0.012863222509622574,
+   "encoder_grad": 2.1525156497955322,
+   "encoder_out_grad": 1.0670300722122192,
+   "backbone_grad": 3.566579818725586,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.213716506958008,
+   "loss": 1.0549719333648682
+  },
+  {
+   "step": 800,
+   "rule_vec_grad": 0.012248246930539608,
+   "encoder_grad": 3.904672145843506,
+   "encoder_out_grad": 0.9513244032859802,
+   "backbone_grad": 3.963573694229126,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.78227996826172,
+   "loss": 0.8722938299179077
+  },
+  {
+   "step": 820,
+   "rule_vec_grad": 0.01748478040099144,
+   "encoder_grad": 3.7404232025146484,
+   "encoder_out_grad": 1.5556737184524536,
+   "backbone_grad": 4.515371799468994,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.17810821533203,
+   "loss": 0.9620884656906128
+  },
+  {
+   "step": 840,
+   "rule_vec_grad": 0.010082321241497993,
+   "encoder_grad": 1.59962797164917,
+   "encoder_out_grad": 0.6606769561767578,
+   "backbone_grad": 2.842846155166626,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.29725456237793,
+   "loss": 0.7709529995918274
+  },
+  {
+   "step": 860,
+   "rule_vec_grad": 0.013079450465738773,
+   "encoder_grad": 8.000432014465332,
+   "encoder_out_grad": 1.8497610092163086,
+   "backbone_grad": 6.483711242675781,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.243024826049805,
+   "loss": 1.012110710144043
+  },
+  {
+   "step": 880,
+   "rule_vec_grad": 0.017488941550254822,
+   "encoder_grad": 4.798340797424316,
+   "encoder_out_grad": 0.7217487096786499,
+   "backbone_grad": 5.711921691894531,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.293956756591797,
+   "loss": 1.085137128829956
+  },
+  {
+   "step": 900,
+   "rule_vec_grad": 0.01570156216621399,
+   "encoder_grad": 4.333073616027832,
+   "encoder_out_grad": 2.18452525138855,
+   "backbone_grad": 4.715065956115723,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.469402313232422,
+   "loss": 0.9045965671539307
+  },
+  {
+   "step": 920,
+   "rule_vec_grad": 0.006381459534168243,
+   "encoder_grad": 1.1194727420806885,
+   "encoder_out_grad": 0.4051423668861389,
+   "backbone_grad": 1.6375211477279663,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.661529541015625,
+   "loss": 0.7546184659004211
+  },
+  {
+   "step": 940,
+   "rule_vec_grad": 0.012814140878617764,
+   "encoder_grad": 1.5854439735412598,
+   "encoder_out_grad": 1.3307234048843384,
+   "backbone_grad": 3.635483741760254,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.529483795166016,
+   "loss": 0.9237650632858276
+  },
+  {
+   "step": 960,
+   "rule_vec_grad": 0.022215910255908966,
+   "encoder_grad": 6.423391819000244,
+   "encoder_out_grad": 1.7515357732772827,
+   "backbone_grad": 4.479764938354492,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.529926300048828,
+   "loss": 1.0087292194366455
+  },
+  {
+   "step": 980,
+   "rule_vec_grad": 0.00934190396219492,
+   "encoder_grad": 3.074866533279419,
+   "encoder_out_grad": 0.650232195854187,
+   "backbone_grad": 3.0789413452148438,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.232707977294922,
+   "loss": 0.8533611297607422
+  },
+  {
+   "step": 1000,
+   "rule_vec_grad": 0.007705263327807188,
+   "encoder_grad": 1.5946251153945923,
+   "encoder_out_grad": 0.3916991055011749,
+   "backbone_grad": 2.2291018962860107,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.646495819091797,
+   "loss": 0.816096842288971
+  },
+  {
+   "step": 1020,
+   "rule_vec_grad": 0.007759733125567436,
+   "encoder_grad": 1.7387033700942993,
+   "encoder_out_grad": 0.5627384185791016,
+   "backbone_grad": 4.2966179847717285,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.598939895629883,
+   "loss": 0.70130455493927
+  },
+  {
+   "step": 1040,
+   "rule_vec_grad": 0.017123602330684662,
+   "encoder_grad": 1.5945566892623901,
+   "encoder_out_grad": 0.8016621470451355,
+   "backbone_grad": 3.522630453109741,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.230985641479492,
+   "loss": 1.0301792621612549
+  },
+  {
+   "step": 1060,
+   "rule_vec_grad": 0.013550570234656334,
+   "encoder_grad": 1.1175373792648315,
+   "encoder_out_grad": 0.9792996048927307,
+   "backbone_grad": 4.922121524810791,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.597469329833984,
+   "loss": 0.9783267378807068
+  },
+  {
+   "step": 1080,
+   "rule_vec_grad": 0.020471300929784775,
+   "encoder_grad": 3.443343162536621,
+   "encoder_out_grad": 2.2429065704345703,
+   "backbone_grad": 6.699443340301514,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.569896697998047,
+   "loss": 1.0980100631713867
+  },
+  {
+   "step": 1100,
+   "rule_vec_grad": 0.017472043633461,
+   "encoder_grad": 3.9146275520324707,
+   "encoder_out_grad": 1.0288407802581787,
+   "backbone_grad": 3.489502191543579,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.22216796875,
+   "loss": 0.998286783695221
+  },
+  {
+   "step": 1120,
+   "rule_vec_grad": 0.012009742669761181,
+   "encoder_grad": 1.243438720703125,
+   "encoder_out_grad": 1.1112513542175293,
+   "backbone_grad": 3.995732069015503,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.811418533325195,
+   "loss": 0.9557673931121826
+  },
+  {
+   "step": 1140,
+   "rule_vec_grad": 0.009195111691951752,
+   "encoder_grad": 4.01127290725708,
+   "encoder_out_grad": 0.6041881442070007,
+   "backbone_grad": 2.9005284309387207,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.910303115844727,
+   "loss": 0.8843265771865845
+  },
+  {
+   "step": 1160,
+   "rule_vec_grad": 0.01571245677769184,
+   "encoder_grad": 9.350160598754883,
+   "encoder_out_grad": 0.8607617616653442,
+   "backbone_grad": 3.568171262741089,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.39440155029297,
+   "loss": 1.0389106273651123
+  },
+  {
+   "step": 1180,
+   "rule_vec_grad": 0.021687693893909454,
+   "encoder_grad": 2.3705086708068848,
+   "encoder_out_grad": 2.078000068664551,
+   "backbone_grad": 4.596889495849609,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.003711700439453,
+   "loss": 1.059356927871704
+  },
+  {
+   "step": 1200,
+   "rule_vec_grad": 0.01405281014740467,
+   "encoder_grad": 4.914604187011719,
+   "encoder_out_grad": 1.7827231884002686,
+   "backbone_grad": 3.366849422454834,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.523548126220703,
+   "loss": 0.843565046787262
+  },
+  {
+   "step": 1220,
+   "rule_vec_grad": 0.010812768712639809,
+   "encoder_grad": 0.9245718717575073,
+   "encoder_out_grad": 0.7153215408325195,
+   "backbone_grad": 4.064960479736328,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.877197265625,
+   "loss": 0.9544066190719604
+  },
+  {
+   "step": 1240,
+   "rule_vec_grad": 0.009917784482240677,
+   "encoder_grad": 1.8301775455474854,
+   "encoder_out_grad": 0.5834694504737854,
+   "backbone_grad": 3.35312819480896,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.794706344604492,
+   "loss": 0.9030945301055908
+  },
+  {
+   "step": 1260,
+   "rule_vec_grad": 0.012961139902472496,
+   "encoder_grad": 1.4461355209350586,
+   "encoder_out_grad": 0.8786435127258301,
+   "backbone_grad": 3.7795660495758057,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.630207061767578,
+   "loss": 0.8867247104644775
+  },
+  {
+   "step": 1280,
+   "rule_vec_grad": 0.017666859552264214,
+   "encoder_grad": 8.139415740966797,
+   "encoder_out_grad": 1.5571736097335815,
+   "backbone_grad": 5.290095806121826,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.532127380371094,
+   "loss": 1.0265964269638062
+  },
+  {
+   "step": 1300,
+   "rule_vec_grad": 0.009983932599425316,
+   "encoder_grad": 1.2702075242996216,
+   "encoder_out_grad": 0.6197535991668701,
+   "backbone_grad": 2.621382474899292,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.11959457397461,
+   "loss": 0.7941868305206299
+  },
+  {
+   "step": 1320,
+   "rule_vec_grad": 0.008146013133227825,
+   "encoder_grad": 1.596797227859497,
+   "encoder_out_grad": 0.6867081522941589,
+   "backbone_grad": 5.41767692565918,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.620323181152344,
+   "loss": 0.9117541313171387
+  },
+  {
+   "step": 1340,
+   "rule_vec_grad": 0.009238386526703835,
+   "encoder_grad": 0.9131681323051453,
+   "encoder_out_grad": 0.6926142573356628,
+   "backbone_grad": 2.9497146606445312,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.727006912231445,
+   "loss": 0.8007585406303406
+  },
+  {
+   "step": 1360,
+   "rule_vec_grad": 0.008171023800969124,
+   "encoder_grad": 1.0411746501922607,
+   "encoder_out_grad": 0.5707854628562927,
+   "backbone_grad": 2.641036033630371,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.578590393066406,
+   "loss": 0.7452192306518555
+  },
+  {
+   "step": 1380,
+   "rule_vec_grad": 0.006283408030867577,
+   "encoder_grad": 0.7273004651069641,
+   "encoder_out_grad": 0.5121289491653442,
+   "backbone_grad": 2.0180416107177734,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.42487907409668,
+   "loss": 0.6843379735946655
+  },
+  {
+   "step": 1400,
+   "rule_vec_grad": 0.012372415512800217,
+   "encoder_grad": 0.9262789487838745,
+   "encoder_out_grad": 0.818695068359375,
+   "backbone_grad": 3.3711936473846436,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.16754150390625,
+   "loss": 0.7095000743865967
+  },
+  {
+   "step": 1420,
+   "rule_vec_grad": 0.012592863291501999,
+   "encoder_grad": 5.405779838562012,
+   "encoder_out_grad": 0.7939860224723816,
+   "backbone_grad": 4.770650863647461,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.448402404785156,
+   "loss": 1.043213963508606
+  },
+  {
+   "step": 1440,
+   "rule_vec_grad": 0.015252124518156052,
+   "encoder_grad": 2.2794599533081055,
+   "encoder_out_grad": 2.149986982345581,
+   "backbone_grad": 5.562697887420654,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.975746154785156,
+   "loss": 1.1107640266418457
+  },
+  {
+   "step": 1460,
+   "rule_vec_grad": 0.011821882799267769,
+   "encoder_grad": 2.4588494300842285,
+   "encoder_out_grad": 1.2878272533416748,
+   "backbone_grad": 6.221815586090088,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.34882164001465,
+   "loss": 0.8402106761932373
+  },
+  {
+   "step": 1480,
+   "rule_vec_grad": 0.010846918448805809,
+   "encoder_grad": 1.2345836162567139,
+   "encoder_out_grad": 0.775181770324707,
+   "backbone_grad": 3.254228115081787,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.32796859741211,
+   "loss": 0.9369663000106812
+  },
+  {
+   "step": 1500,
+   "rule_vec_grad": 0.008812087588012218,
+   "encoder_grad": 1.385162591934204,
+   "encoder_out_grad": 0.6859415769577026,
+   "backbone_grad": 3.4145703315734863,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.912511825561523,
+   "loss": 0.9290003776550293
+  },
+  {
+   "step": 1520,
+   "rule_vec_grad": 0.011490118689835072,
+   "encoder_grad": 1.1110172271728516,
+   "encoder_out_grad": 1.064214825630188,
+   "backbone_grad": 3.0779645442962646,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.727378845214844,
+   "loss": 0.979011058807373
+  },
+  {
+   "step": 1540,
+   "rule_vec_grad": 0.04071229696273804,
+   "encoder_grad": 340.16717529296875,
+   "encoder_out_grad": 6.637743949890137,
+   "backbone_grad": 17.54361343383789,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.48493003845215,
+   "loss": 4.615811347961426
+  },
+  {
+   "step": 1560,
+   "rule_vec_grad": 0.015903526917099953,
+   "encoder_grad": 5.210700511932373,
+   "encoder_out_grad": 1.9404432773590088,
+   "backbone_grad": 5.509517192840576,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.065645217895508,
+   "loss": 1.024625539779663
+  },
+  {
+   "step": 1580,
+   "rule_vec_grad": 0.005877941846847534,
+   "encoder_grad": 0.37118634581565857,
+   "encoder_out_grad": 0.32644328474998474,
+   "backbone_grad": 1.715585470199585,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.936370849609375,
+   "loss": 0.6683842539787292
+  },
+  {
+   "step": 1600,
+   "rule_vec_grad": 0.0072457455098629,
+   "encoder_grad": 0.32717305421829224,
+   "encoder_out_grad": 0.3012675642967224,
+   "backbone_grad": 1.788535237312317,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.725610733032227,
+   "loss": 0.7452330589294434
+  },
+  {
+   "step": 1620,
+   "rule_vec_grad": 0.014256332069635391,
+   "encoder_grad": 0.8927379250526428,
+   "encoder_out_grad": 0.6901758909225464,
+   "backbone_grad": 3.70297908782959,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.200721740722656,
+   "loss": 0.9674269556999207
+  },
+  {
+   "step": 1640,
+   "rule_vec_grad": 0.008264945819973946,
+   "encoder_grad": 1.8083922863006592,
+   "encoder_out_grad": 0.6778286695480347,
+   "backbone_grad": 4.221582889556885,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.92363166809082,
+   "loss": 0.7632482051849365
+  },
+  {
+   "step": 1660,
+   "rule_vec_grad": 0.01764359325170517,
+   "encoder_grad": 4.4826459884643555,
+   "encoder_out_grad": 1.6125469207763672,
+   "backbone_grad": 5.824276924133301,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.385820388793945,
+   "loss": 1.2663308382034302
+  },
+  {
+   "step": 1680,
+   "rule_vec_grad": 0.007096716668456793,
+   "encoder_grad": 1.147531270980835,
+   "encoder_out_grad": 0.5260344743728638,
+   "backbone_grad": 2.5343642234802246,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.51914405822754,
+   "loss": 0.7318907976150513
+  },
+  {
+   "step": 1700,
+   "rule_vec_grad": 0.016251005232334137,
+   "encoder_grad": 4.0105109214782715,
+   "encoder_out_grad": 1.0758769512176514,
+   "backbone_grad": 5.132452011108398,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.26911163330078,
+   "loss": 1.1535167694091797
+  },
+  {
+   "step": 1720,
+   "rule_vec_grad": 0.01001119613647461,
+   "encoder_grad": 3.4688127040863037,
+   "encoder_out_grad": 0.7423601746559143,
+   "backbone_grad": 4.065580368041992,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.32956314086914,
+   "loss": 0.78946852684021
+  },
+  {
+   "step": 1740,
+   "rule_vec_grad": 0.010233787819743156,
+   "encoder_grad": 11.722513198852539,
+   "encoder_out_grad": 0.888366162776947,
+   "backbone_grad": 4.01241397857666,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.834747314453125,
+   "loss": 0.8590495586395264
+  },
+  {
+   "step": 1760,
+   "rule_vec_grad": 0.006647760979831219,
+   "encoder_grad": 0.9341996908187866,
+   "encoder_out_grad": 0.5607755780220032,
+   "backbone_grad": 2.1231250762939453,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.84703826904297,
+   "loss": 0.761768639087677
+  },
+  {
+   "step": 1780,
+   "rule_vec_grad": 0.005955550819635391,
+   "encoder_grad": 0.7111537456512451,
+   "encoder_out_grad": 0.5119770765304565,
+   "backbone_grad": 2.5113604068756104,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.343290328979492,
+   "loss": 0.6276891827583313
+  },
+  {
+   "step": 1800,
+   "rule_vec_grad": 0.007903036661446095,
+   "encoder_grad": 1.453147053718567,
+   "encoder_out_grad": 0.46387234330177307,
+   "backbone_grad": 3.3503551483154297,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.371990203857422,
+   "loss": 0.7211823463439941
+  },
+  {
+   "step": 1820,
+   "rule_vec_grad": 0.011918681673705578,
+   "encoder_grad": 2.60976505279541,
+   "encoder_out_grad": 0.9435235857963562,
+   "backbone_grad": 3.1709344387054443,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.703998565673828,
+   "loss": 0.9296565055847168
+  },
+  {
+   "step": 1840,
+   "rule_vec_grad": 0.007593835704028606,
+   "encoder_grad": 0.31311899423599243,
+   "encoder_out_grad": 0.29290682077407837,
+   "backbone_grad": 2.039989471435547,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.3466854095459,
+   "loss": 0.8398069143295288
+  },
+  {
+   "step": 1860,
+   "rule_vec_grad": 0.014760642312467098,
+   "encoder_grad": 22.426128387451172,
+   "encoder_out_grad": 1.312923789024353,
+   "backbone_grad": 5.156004905700684,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.469593048095703,
+   "loss": 1.2193820476531982
+  },
+  {
+   "step": 1880,
+   "rule_vec_grad": 0.008929004892706871,
+   "encoder_grad": 1.6321202516555786,
+   "encoder_out_grad": 0.768976628780365,
+   "backbone_grad": 3.2479426860809326,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.313087463378906,
+   "loss": 0.856220006942749
+  },
+  {
+   "step": 1900,
+   "rule_vec_grad": 0.0145194036886096,
+   "encoder_grad": 48.5472412109375,
+   "encoder_out_grad": 0.8205630779266357,
+   "backbone_grad": 3.6204333305358887,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.75415802001953,
+   "loss": 1.2054946422576904
+  },
+  {
+   "step": 1920,
+   "rule_vec_grad": 0.00824412889778614,
+   "encoder_grad": 2.8424744606018066,
+   "encoder_out_grad": 0.6652769446372986,
+   "backbone_grad": 3.7861924171447754,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.298442840576172,
+   "loss": 0.7478280663490295
+  },
+  {
+   "step": 1940,
+   "rule_vec_grad": 0.013888241723179817,
+   "encoder_grad": 5.999413013458252,
+   "encoder_out_grad": 0.8249518871307373,
+   "backbone_grad": 3.940126419067383,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.17668914794922,
+   "loss": 0.9485309720039368
+  },
+  {
+   "step": 1960,
+   "rule_vec_grad": 0.011135255917906761,
+   "encoder_grad": 2.421203136444092,
+   "encoder_out_grad": 0.9963325262069702,
+   "backbone_grad": 4.351800918579102,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.708290100097656,
+   "loss": 0.6286258697509766
+  },
+  {
+   "step": 1980,
+   "rule_vec_grad": 0.009668732061982155,
+   "encoder_grad": 8.516277313232422,
+   "encoder_out_grad": 0.4367130696773529,
+   "backbone_grad": 1.3770190477371216,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.5426025390625,
+   "loss": 0.9006479382514954
+  },
+  {
+   "step": 2000,
+   "rule_vec_grad": 0.009482196532189846,
+   "encoder_grad": 1.108842134475708,
+   "encoder_out_grad": 0.6526606678962708,
+   "backbone_grad": 3.304394245147705,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.185232162475586,
+   "loss": 0.8866922855377197
+  },
+  {
+   "step": 2020,
+   "rule_vec_grad": 0.006314379163086414,
+   "encoder_grad": 0.5005437135696411,
+   "encoder_out_grad": 0.46611496806144714,
+   "backbone_grad": 2.3456692695617676,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.06647300720215,
+   "loss": 0.6502242088317871
+  },
+  {
+   "step": 2040,
+   "rule_vec_grad": 0.011853890493512154,
+   "encoder_grad": 1.4481669664382935,
+   "encoder_out_grad": 0.8309237957000732,
+   "backbone_grad": 4.338226318359375,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.75499725341797,
+   "loss": 0.9488145112991333
+  },
+  {
+   "step": 2060,
+   "rule_vec_grad": 0.009142502211034298,
+   "encoder_grad": 0.9694948792457581,
+   "encoder_out_grad": 0.671731173992157,
+   "backbone_grad": 3.531538724899292,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.046602249145508,
+   "loss": 0.8331482410430908
+  },
+  {
+   "step": 2080,
+   "rule_vec_grad": 0.009241776540875435,
+   "encoder_grad": 1.3062567710876465,
+   "encoder_out_grad": 0.6962445974349976,
+   "backbone_grad": 2.8237693309783936,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.354557037353516,
+   "loss": 0.7770994901657104
+  },
+  {
+   "step": 2100,
+   "rule_vec_grad": 0.014866579324007034,
+   "encoder_grad": 18.733055114746094,
+   "encoder_out_grad": 1.924261450767517,
+   "backbone_grad": 6.969147205352783,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.585742950439453,
+   "loss": 1.2324378490447998
+  },
+  {
+   "step": 2120,
+   "rule_vec_grad": 0.007241859566420317,
+   "encoder_grad": 1.0199061632156372,
+   "encoder_out_grad": 0.4126248359680176,
+   "backbone_grad": 2.2991538047790527,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.143726348876953,
+   "loss": 0.7447100877761841
+  },
+  {
+   "step": 2140,
+   "rule_vec_grad": 0.010586751624941826,
+   "encoder_grad": 3.1043174266815186,
+   "encoder_out_grad": 1.0867305994033813,
+   "backbone_grad": 3.9867823123931885,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.050065994262695,
+   "loss": 0.8659130334854126
+  },
+  {
+   "step": 2160,
+   "rule_vec_grad": 0.011021393351256847,
+   "encoder_grad": 7.639040946960449,
+   "encoder_out_grad": 1.1048833131790161,
+   "backbone_grad": 3.944672107696533,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.766357421875,
+   "loss": 0.9430663585662842
+  },
+  {
+   "step": 2180,
+   "rule_vec_grad": 0.0096797039732337,
+   "encoder_grad": 1.6480119228363037,
+   "encoder_out_grad": 0.5711398124694824,
+   "backbone_grad": 3.126099109649658,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.592731475830078,
+   "loss": 0.8763346672058105
+  },
+  {
+   "step": 2200,
+   "rule_vec_grad": 0.00858238898217678,
+   "encoder_grad": 1.6665667295455933,
+   "encoder_out_grad": 0.6060900092124939,
+   "backbone_grad": 2.9682486057281494,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.054685592651367,
+   "loss": 0.8054779767990112
+  },
+  {
+   "step": 2220,
+   "rule_vec_grad": 0.011199265718460083,
+   "encoder_grad": 2.3992490768432617,
+   "encoder_out_grad": 0.6885238289833069,
+   "backbone_grad": 2.8480124473571777,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.130001068115234,
+   "loss": 0.8999853134155273
+  },
+  {
+   "step": 2240,
+   "rule_vec_grad": 0.011499887332320213,
+   "encoder_grad": 0.7669935822486877,
+   "encoder_out_grad": 0.5981634259223938,
+   "backbone_grad": 5.035458564758301,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.71819305419922,
+   "loss": 0.8819798231124878
+  },
+  {
+   "step": 2260,
+   "rule_vec_grad": 0.011402507312595844,
+   "encoder_grad": 0.6489795446395874,
+   "encoder_out_grad": 0.481645792722702,
+   "backbone_grad": 3.1585991382598877,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.22081756591797,
+   "loss": 0.9061607122421265
+  },
+  {
+   "step": 2280,
+   "rule_vec_grad": 0.01022286619991064,
+   "encoder_grad": 1.9063106775283813,
+   "encoder_out_grad": 0.6984400749206543,
+   "backbone_grad": 3.0326008796691895,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.123592376708984,
+   "loss": 0.884482741355896
+  },
+  {
+   "step": 2300,
+   "rule_vec_grad": 0.009741811081767082,
+   "encoder_grad": 1.7681241035461426,
+   "encoder_out_grad": 0.7101397514343262,
+   "backbone_grad": 2.7917046546936035,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.384132385253906,
+   "loss": 0.8403142690658569
+  },
+  {
+   "step": 2320,
+   "rule_vec_grad": 0.012649500742554665,
+   "encoder_grad": 1.1299858093261719,
+   "encoder_out_grad": 0.7470275163650513,
+   "backbone_grad": 3.717905282974243,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.823854446411133,
+   "loss": 1.016390323638916
+  },
+  {
+   "step": 2340,
+   "rule_vec_grad": 0.017295554280281067,
+   "encoder_grad": 2.34539532661438,
+   "encoder_out_grad": 1.1849725246429443,
+   "backbone_grad": 4.82394552230835,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.967559814453125,
+   "loss": 1.1913204193115234
+  },
+  {
+   "step": 2360,
+   "rule_vec_grad": 0.007103861775249243,
+   "encoder_grad": 0.6005927324295044,
+   "encoder_out_grad": 0.5257952809333801,
+   "backbone_grad": 3.06050443649292,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.97582244873047,
+   "loss": 0.765685498714447
+  },
+  {
+   "step": 2380,
+   "rule_vec_grad": 0.014093819074332714,
+   "encoder_grad": 5.219003677368164,
+   "encoder_out_grad": 0.789506733417511,
+   "backbone_grad": 4.3935699462890625,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.87106704711914,
+   "loss": 0.9479389190673828
+  },
+  {
+   "step": 2400,
+   "rule_vec_grad": 0.010629087686538696,
+   "encoder_grad": 1.3607975244522095,
+   "encoder_out_grad": 0.501930832862854,
+   "backbone_grad": 2.8689093589782715,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.95395278930664,
+   "loss": 0.829716145992279
+  },
+  {
+   "step": 2420,
+   "rule_vec_grad": 0.012711798772215843,
+   "encoder_grad": 2.55680251121521,
+   "encoder_out_grad": 0.6113871335983276,
+   "backbone_grad": 2.9052932262420654,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.515148162841797,
+   "loss": 0.9685136079788208
+  },
+  {
+   "step": 2440,
+   "rule_vec_grad": 0.011408473365008831,
+   "encoder_grad": 1.10271155834198,
+   "encoder_out_grad": 0.8606069684028625,
+   "backbone_grad": 3.6072893142700195,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.05695915222168,
+   "loss": 0.8484946489334106
+  },
+  {
+   "step": 2460,
+   "rule_vec_grad": 0.013433028943836689,
+   "encoder_grad": 6.181539535522461,
+   "encoder_out_grad": 0.9016790390014648,
+   "backbone_grad": 5.262887954711914,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.81890869140625,
+   "loss": 1.057013750076294
+  },
+  {
+   "step": 2480,
+   "rule_vec_grad": 0.011521591804921627,
+   "encoder_grad": 1.370230793952942,
+   "encoder_out_grad": 0.6928026676177979,
+   "backbone_grad": 4.910133361816406,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.179882049560547,
+   "loss": 0.9142353534698486
+  },
+  {
+   "step": 2500,
+   "rule_vec_grad": 0.00893883965909481,
+   "encoder_grad": 1.7308911085128784,
+   "encoder_out_grad": 0.3528837263584137,
+   "backbone_grad": 1.660104751586914,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.997825622558594,
+   "loss": 0.8404343724250793
+  },
+  {
+   "step": 2520,
+   "rule_vec_grad": 0.014886473305523396,
+   "encoder_grad": 6.347674369812012,
+   "encoder_out_grad": 1.1459964513778687,
+   "backbone_grad": 4.321805953979492,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.69597053527832,
+   "loss": 1.0141534805297852
+  },
+  {
+   "step": 2540,
+   "rule_vec_grad": 0.00952654704451561,
+   "encoder_grad": 1.3365097045898438,
+   "encoder_out_grad": 0.7339776754379272,
+   "backbone_grad": 2.6861321926116943,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.6806640625,
+   "loss": 0.8419666290283203
+  },
+  {
+   "step": 2560,
+   "rule_vec_grad": 0.00836380198597908,
+   "encoder_grad": 1.0551530122756958,
+   "encoder_out_grad": 0.4864196479320526,
+   "backbone_grad": 1.942142367362976,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.08865737915039,
+   "loss": 0.7919998168945312
+  },
+  {
+   "step": 2580,
+   "rule_vec_grad": 0.009465490467846394,
+   "encoder_grad": 1.0224303007125854,
+   "encoder_out_grad": 0.5003395080566406,
+   "backbone_grad": 2.98779559135437,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.857158660888672,
+   "loss": 0.8754194378852844
+  },
+  {
+   "step": 2600,
+   "rule_vec_grad": 0.007584056351333857,
+   "encoder_grad": 0.9530011415481567,
+   "encoder_out_grad": 0.5087890625,
+   "backbone_grad": 2.3044776916503906,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.98686408996582,
+   "loss": 0.7476742267608643
+  },
+  {
+   "step": 2620,
+   "rule_vec_grad": 0.013010287657380104,
+   "encoder_grad": 19.484268188476562,
+   "encoder_out_grad": 1.2499942779541016,
+   "backbone_grad": 4.413455009460449,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.349132537841797,
+   "loss": 1.004499912261963
+  },
+  {
+   "step": 2640,
+   "rule_vec_grad": 0.013007646426558495,
+   "encoder_grad": 11.960841178894043,
+   "encoder_out_grad": 0.8959413170814514,
+   "backbone_grad": 3.9674384593963623,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.594642639160156,
+   "loss": 0.9370940923690796
+  },
+  {
+   "step": 2660,
+   "rule_vec_grad": 0.007341956254094839,
+   "encoder_grad": 0.31655922532081604,
+   "encoder_out_grad": 0.24080485105514526,
+   "backbone_grad": 1.6413294076919556,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.319873809814453,
+   "loss": 0.8508243560791016
+  },
+  {
+   "step": 2680,
+   "rule_vec_grad": 0.006164364516735077,
+   "encoder_grad": 0.6169449090957642,
+   "encoder_out_grad": 0.3747502863407135,
+   "backbone_grad": 3.3761379718780518,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.177635192871094,
+   "loss": 0.5303018093109131
+  },
+  {
+   "step": 2700,
+   "rule_vec_grad": 0.0096796415746212,
+   "encoder_grad": 1.5574952363967896,
+   "encoder_out_grad": 0.6514186859130859,
+   "backbone_grad": 2.9623141288757324,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.15583610534668,
+   "loss": 0.7404404282569885
+  },
+  {
+   "step": 2720,
+   "rule_vec_grad": 0.008615449070930481,
+   "encoder_grad": 0.9280503392219543,
+   "encoder_out_grad": 0.5197201371192932,
+   "backbone_grad": 3.657902717590332,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.721982955932617,
+   "loss": 0.7520700097084045
+  },
+  {
+   "step": 2740,
+   "rule_vec_grad": 0.006281085312366486,
+   "encoder_grad": 0.989450991153717,
+   "encoder_out_grad": 0.37836748361587524,
+   "backbone_grad": 1.5893677473068237,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.49803352355957,
+   "loss": 0.6166794896125793
+  },
+  {
+   "step": 2760,
+   "rule_vec_grad": 0.011438990943133831,
+   "encoder_grad": 2.8471362590789795,
+   "encoder_out_grad": 0.5321835875511169,
+   "backbone_grad": 5.306962013244629,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.350303649902344,
+   "loss": 1.1024547815322876
+  },
+  {
+   "step": 2780,
+   "rule_vec_grad": 0.00918059516698122,
+   "encoder_grad": 1.2990480661392212,
+   "encoder_out_grad": 0.524330735206604,
+   "backbone_grad": 2.158768653869629,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.568387985229492,
+   "loss": 0.8862378597259521
+  },
+  {
+   "step": 2800,
+   "rule_vec_grad": 0.010491548106074333,
+   "encoder_grad": 3.772596597671509,
+   "encoder_out_grad": 0.43039366602897644,
+   "backbone_grad": 2.9292454719543457,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.343050003051758,
+   "loss": 0.7628196477890015
+  },
+  {
+   "step": 2820,
+   "rule_vec_grad": 0.010773304849863052,
+   "encoder_grad": 0.9476777911186218,
+   "encoder_out_grad": 0.7014363408088684,
+   "backbone_grad": 4.139012336730957,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.793987274169922,
+   "loss": 0.9156302213668823
+  },
+  {
+   "step": 2840,
+   "rule_vec_grad": 0.00809098407626152,
+   "encoder_grad": 8.4234037399292,
+   "encoder_out_grad": 0.44332948327064514,
+   "backbone_grad": 2.322272300720215,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.73436164855957,
+   "loss": 0.7555465698242188
+  },
+  {
+   "step": 2860,
+   "rule_vec_grad": 0.00683722784742713,
+   "encoder_grad": 1.0468605756759644,
+   "encoder_out_grad": 0.3335267901420593,
+   "backbone_grad": 1.9322024583816528,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.9748477935791,
+   "loss": 0.6836291551589966
+  },
+  {
+   "step": 2880,
+   "rule_vec_grad": 0.008287698030471802,
+   "encoder_grad": 0.4531790614128113,
+   "encoder_out_grad": 0.3957051932811737,
+   "backbone_grad": 1.8925830125808716,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.570842742919922,
+   "loss": 0.7992904186248779
+  },
+  {
+   "step": 2900,
+   "rule_vec_grad": 0.010339043103158474,
+   "encoder_grad": 2.3051259517669678,
+   "encoder_out_grad": 0.7496364116668701,
+   "backbone_grad": 3.0067200660705566,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.307344436645508,
+   "loss": 0.8662693500518799
+  },
+  {
+   "step": 2920,
+   "rule_vec_grad": 0.008325189352035522,
+   "encoder_grad": 6.522819519042969,
+   "encoder_out_grad": 0.6498376727104187,
+   "backbone_grad": 2.592719078063965,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.010488510131836,
+   "loss": 0.7412879467010498
+  },
+  {
+   "step": 2940,
+   "rule_vec_grad": 0.012019185349345207,
+   "encoder_grad": 1.1801360845565796,
+   "encoder_out_grad": 1.143527626991272,
+   "backbone_grad": 2.9938793182373047,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.365936279296875,
+   "loss": 0.8131564855575562
+  },
+  {
+   "step": 2960,
+   "rule_vec_grad": 0.007981868460774422,
+   "encoder_grad": 0.6388770341873169,
+   "encoder_out_grad": 0.44555971026420593,
+   "backbone_grad": 2.034775495529175,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.612735748291016,
+   "loss": 0.8070017695426941
+  },
+  {
+   "step": 2980,
+   "rule_vec_grad": 0.012242508120834827,
+   "encoder_grad": 5.669490337371826,
+   "encoder_out_grad": 0.5965465903282166,
+   "backbone_grad": 4.162281036376953,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.04833984375,
+   "loss": 0.955839991569519
+  },
+  {
+   "step": 3000,
+   "rule_vec_grad": 0.008090204559266567,
+   "encoder_grad": 0.60012286901474,
+   "encoder_out_grad": 0.3836787939071655,
+   "backbone_grad": 1.6602754592895508,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.207775115966797,
+   "loss": 0.8154658675193787
+  },
+  {
+   "step": 3020,
+   "rule_vec_grad": 0.007287670858204365,
+   "encoder_grad": 0.5596187114715576,
+   "encoder_out_grad": 0.2900654673576355,
+   "backbone_grad": 2.664550542831421,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.2778263092041,
+   "loss": 0.6390670537948608
+  },
+  {
+   "step": 3040,
+   "rule_vec_grad": 0.01306748017668724,
+   "encoder_grad": 2.217467784881592,
+   "encoder_out_grad": 0.9301750063896179,
+   "backbone_grad": 3.6156222820281982,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.295856475830078,
+   "loss": 0.919095516204834
+  },
+  {
+   "step": 3060,
+   "rule_vec_grad": 0.012624572031199932,
+   "encoder_grad": 16.596147537231445,
+   "encoder_out_grad": 0.7936685681343079,
+   "backbone_grad": 2.543286085128784,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.548664093017578,
+   "loss": 0.9226635694503784
+  },
+  {
+   "step": 3080,
+   "rule_vec_grad": 0.014092586934566498,
+   "encoder_grad": 38.70988845825195,
+   "encoder_out_grad": 1.395555853843689,
+   "backbone_grad": 4.157695770263672,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.799694061279297,
+   "loss": 1.0096756219863892
+  },
+  {
+   "step": 3100,
+   "rule_vec_grad": 0.006564518436789513,
+   "encoder_grad": 2.707576036453247,
+   "encoder_out_grad": 0.3541235029697418,
+   "backbone_grad": 1.9245691299438477,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.000988006591797,
+   "loss": 0.6938784718513489
+  },
+  {
+   "step": 3120,
+   "rule_vec_grad": 0.01025342009961605,
+   "encoder_grad": 1.2980278730392456,
+   "encoder_out_grad": 0.5005859732627869,
+   "backbone_grad": 4.860180377960205,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.966995239257812,
+   "loss": 0.8986736536026001
+  },
+  {
+   "step": 3140,
+   "rule_vec_grad": 0.014001117087900639,
+   "encoder_grad": 4.110540390014648,
+   "encoder_out_grad": 0.7762801051139832,
+   "backbone_grad": 3.6205458641052246,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 23.335067749023438,
+   "loss": 0.985545814037323
+  },
+  {
+   "step": 3160,
+   "rule_vec_grad": 0.006942157633602619,
+   "encoder_grad": 0.3060852885246277,
+   "encoder_out_grad": 0.26085546612739563,
+   "backbone_grad": 1.2523328065872192,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.130069732666016,
+   "loss": 0.5814135074615479
+  },
+  {
+   "step": 3180,
+   "rule_vec_grad": 0.009843393228948116,
+   "encoder_grad": 0.8252034187316895,
+   "encoder_out_grad": 0.6056586503982544,
+   "backbone_grad": 2.9247734546661377,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.750280380249023,
+   "loss": 0.7519691586494446
+  },
+  {
+   "step": 3200,
+   "rule_vec_grad": 0.01306205801665783,
+   "encoder_grad": 3.7408342361450195,
+   "encoder_out_grad": 0.800378680229187,
+   "backbone_grad": 3.7313051223754883,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.02645492553711,
+   "loss": 0.991908609867096
+  },
+  {
+   "step": 3220,
+   "rule_vec_grad": 0.008479202166199684,
+   "encoder_grad": 0.5051625967025757,
+   "encoder_out_grad": 0.46725302934646606,
+   "backbone_grad": 2.02179217338562,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.67706871032715,
+   "loss": 0.726593554019928
+  },
+  {
+   "step": 3240,
+   "rule_vec_grad": 0.016787610948085785,
+   "encoder_grad": 3.1821064949035645,
+   "encoder_out_grad": 0.47913238406181335,
+   "backbone_grad": 4.555821895599365,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.134124755859375,
+   "loss": 1.0583171844482422
+  },
+  {
+   "step": 3260,
+   "rule_vec_grad": 0.007271432783454657,
+   "encoder_grad": 0.9202051758766174,
+   "encoder_out_grad": 0.3719788193702698,
+   "backbone_grad": 3.724050521850586,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.963909149169922,
+   "loss": 0.6643518805503845
+  },
+  {
+   "step": 3280,
+   "rule_vec_grad": 0.01598656177520752,
+   "encoder_grad": 16.82966423034668,
+   "encoder_out_grad": 1.9585899114608765,
+   "backbone_grad": 7.0365986824035645,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.730247497558594,
+   "loss": 1.1085710525512695
+  },
+  {
+   "step": 3300,
+   "rule_vec_grad": 0.011603839695453644,
+   "encoder_grad": 7.496160507202148,
+   "encoder_out_grad": 0.5968390703201294,
+   "backbone_grad": 4.188958168029785,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.825401306152344,
+   "loss": 1.0480852127075195
+  },
+  {
+   "step": 3320,
+   "rule_vec_grad": 0.010881664231419563,
+   "encoder_grad": 1.1161946058273315,
+   "encoder_out_grad": 0.7230846285820007,
+   "backbone_grad": 3.459728240966797,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.890655517578125,
+   "loss": 0.9349535703659058
+  },
+  {
+   "step": 3340,
+   "rule_vec_grad": 0.010134181007742882,
+   "encoder_grad": 0.8159222602844238,
+   "encoder_out_grad": 0.7798363566398621,
+   "backbone_grad": 2.5000059604644775,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.36602020263672,
+   "loss": 0.7932009696960449
+  },
+  {
+   "step": 3360,
+   "rule_vec_grad": 0.009502854198217392,
+   "encoder_grad": 0.5141903162002563,
+   "encoder_out_grad": 0.4370477497577667,
+   "backbone_grad": 2.066208600997925,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.004432678222656,
+   "loss": 0.6835589408874512
+  },
+  {
+   "step": 3380,
+   "rule_vec_grad": 0.014562565833330154,
+   "encoder_grad": 2.150190591812134,
+   "encoder_out_grad": 0.6815406084060669,
+   "backbone_grad": 3.2410435676574707,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.47223663330078,
+   "loss": 0.9941637516021729
+  },
+  {
+   "step": 3400,
+   "rule_vec_grad": 0.009834539145231247,
+   "encoder_grad": 1.2698193788528442,
+   "encoder_out_grad": 0.9976091384887695,
+   "backbone_grad": 3.440511703491211,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.063875198364258,
+   "loss": 0.7915627956390381
+  },
+  {
+   "step": 3420,
+   "rule_vec_grad": 0.010258447378873825,
+   "encoder_grad": 2.9415647983551025,
+   "encoder_out_grad": 0.42961105704307556,
+   "backbone_grad": 2.1000852584838867,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.031673431396484,
+   "loss": 0.7644661664962769
+  },
+  {
+   "step": 3440,
+   "rule_vec_grad": 0.011382967233657837,
+   "encoder_grad": 16.84394645690918,
+   "encoder_out_grad": 0.3579845428466797,
+   "backbone_grad": 2.517740488052368,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.798992156982422,
+   "loss": 0.8846695423126221
+  },
+  {
+   "step": 3460,
+   "rule_vec_grad": 0.009135750122368336,
+   "encoder_grad": 0.694423258304596,
+   "encoder_out_grad": 0.5755487680435181,
+   "backbone_grad": 3.288483142852783,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.731678009033203,
+   "loss": 0.7439247369766235
+  },
+  {
+   "step": 3480,
+   "rule_vec_grad": 0.012362823821604252,
+   "encoder_grad": 2.12541127204895,
+   "encoder_out_grad": 0.6209999322891235,
+   "backbone_grad": 3.6138360500335693,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.384849548339844,
+   "loss": 0.8702374696731567
+  },
+  {
+   "step": 3500,
+   "rule_vec_grad": 0.01580132730305195,
+   "encoder_grad": 8.33087158203125,
+   "encoder_out_grad": 0.8686202764511108,
+   "backbone_grad": 3.4861857891082764,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.48921775817871,
+   "loss": 1.0678460597991943
+  },
+  {
+   "step": 3520,
+   "rule_vec_grad": 0.010512936860322952,
+   "encoder_grad": 1.3620920181274414,
+   "encoder_out_grad": 0.5420023202896118,
+   "backbone_grad": 3.509955406188965,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.496179580688477,
+   "loss": 0.8497632741928101
+  },
+  {
+   "step": 3540,
+   "rule_vec_grad": 0.010203544050455093,
+   "encoder_grad": 0.9520471692085266,
+   "encoder_out_grad": 0.4330948293209076,
+   "backbone_grad": 2.514998197555542,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.866992950439453,
+   "loss": 0.7762229442596436
+  },
+  {
+   "step": 3560,
+   "rule_vec_grad": 0.009352125227451324,
+   "encoder_grad": 1.1718595027923584,
+   "encoder_out_grad": 0.5250071287155151,
+   "backbone_grad": 3.0017244815826416,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.546504974365234,
+   "loss": 0.8627160787582397
+  },
+  {
+   "step": 3580,
+   "rule_vec_grad": 0.008435826748609543,
+   "encoder_grad": 0.463250070810318,
+   "encoder_out_grad": 0.29403769969940186,
+   "backbone_grad": 1.5384235382080078,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.272706985473633,
+   "loss": 0.7600803971290588
+  },
+  {
+   "step": 3600,
+   "rule_vec_grad": 0.00856910739094019,
+   "encoder_grad": 4.725920677185059,
+   "encoder_out_grad": 0.4475279152393341,
+   "backbone_grad": 2.501195192337036,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.95766830444336,
+   "loss": 0.7244122624397278
+  },
+  {
+   "step": 3620,
+   "rule_vec_grad": 0.010305101051926613,
+   "encoder_grad": 3.563164710998535,
+   "encoder_out_grad": 0.5318622589111328,
+   "backbone_grad": 3.1965339183807373,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.218975067138672,
+   "loss": 0.8187518119812012
+  },
+  {
+   "step": 3640,
+   "rule_vec_grad": 0.019424861297011375,
+   "encoder_grad": 98.04578399658203,
+   "encoder_out_grad": 1.5037193298339844,
+   "backbone_grad": 4.384911060333252,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.399124145507812,
+   "loss": 1.2756023406982422
+  },
+  {
+   "step": 3660,
+   "rule_vec_grad": 0.015898723155260086,
+   "encoder_grad": 0.679205060005188,
+   "encoder_out_grad": 0.6134403944015503,
+   "backbone_grad": 3.626782178878784,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.419675827026367,
+   "loss": 0.9912968873977661
+  },
+  {
+   "step": 3680,
+   "rule_vec_grad": 0.007252229377627373,
+   "encoder_grad": 1.536024570465088,
+   "encoder_out_grad": 0.32913586497306824,
+   "backbone_grad": 3.150594472885132,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.678417205810547,
+   "loss": 0.7637081146240234
+  },
+  {
+   "step": 3700,
+   "rule_vec_grad": 0.010013332590460777,
+   "encoder_grad": 0.8480090498924255,
+   "encoder_out_grad": 0.3424783945083618,
+   "backbone_grad": 1.6654328107833862,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.641725540161133,
+   "loss": 0.7367532253265381
+  },
+  {
+   "step": 3720,
+   "rule_vec_grad": 0.008157974109053612,
+   "encoder_grad": 0.6333863735198975,
+   "encoder_out_grad": 0.2555050253868103,
+   "backbone_grad": 1.6493011713027954,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.007869720458984,
+   "loss": 0.7294292449951172
+  },
+  {
+   "step": 3740,
+   "rule_vec_grad": 0.013045400381088257,
+   "encoder_grad": 2.008854627609253,
+   "encoder_out_grad": 0.46660465002059937,
+   "backbone_grad": 2.257333755493164,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.26245880126953,
+   "loss": 0.7946150302886963
+  },
+  {
+   "step": 3760,
+   "rule_vec_grad": 0.00825764425098896,
+   "encoder_grad": 0.6599776744842529,
+   "encoder_out_grad": 0.5447985529899597,
+   "backbone_grad": 3.0936074256896973,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.87984275817871,
+   "loss": 0.6401012539863586
+  },
+  {
+   "step": 3780,
+   "rule_vec_grad": 0.014888441190123558,
+   "encoder_grad": 24.349727630615234,
+   "encoder_out_grad": 1.3737819194793701,
+   "backbone_grad": 4.67850923538208,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.159334182739258,
+   "loss": 1.1812461614608765
+  },
+  {
+   "step": 3800,
+   "rule_vec_grad": 0.009479228407144547,
+   "encoder_grad": 0.8919882774353027,
+   "encoder_out_grad": 0.6380888819694519,
+   "backbone_grad": 2.456041097640991,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.911827087402344,
+   "loss": 0.6810863018035889
+  },
+  {
+   "step": 3820,
+   "rule_vec_grad": 0.010361555963754654,
+   "encoder_grad": 1.0008771419525146,
+   "encoder_out_grad": 0.44181808829307556,
+   "backbone_grad": 1.9727685451507568,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.580493927001953,
+   "loss": 0.7227336168289185
+  },
+  {
+   "step": 3840,
+   "rule_vec_grad": 0.009576300159096718,
+   "encoder_grad": 0.5526536107063293,
+   "encoder_out_grad": 0.36670422554016113,
+   "backbone_grad": 1.716086983680725,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.232276916503906,
+   "loss": 0.7246878743171692
+  },
+  {
+   "step": 3860,
+   "rule_vec_grad": 0.010919571854174137,
+   "encoder_grad": 3.8792922496795654,
+   "encoder_out_grad": 0.4126051664352417,
+   "backbone_grad": 2.446173906326294,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.984371185302734,
+   "loss": 0.8185458183288574
+  },
+  {
+   "step": 3880,
+   "rule_vec_grad": 0.0082213394343853,
+   "encoder_grad": 0.4254816770553589,
+   "encoder_out_grad": 0.3522352874279022,
+   "backbone_grad": 1.527382493019104,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.23164176940918,
+   "loss": 0.7733622789382935
+  },
+  {
+   "step": 3900,
+   "rule_vec_grad": 0.00876942090690136,
+   "encoder_grad": 0.7646194100379944,
+   "encoder_out_grad": 0.38962000608444214,
+   "backbone_grad": 2.0946269035339355,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.780811309814453,
+   "loss": 0.8606510162353516
+  },
+  {
+   "step": 3920,
+   "rule_vec_grad": 0.014251340180635452,
+   "encoder_grad": 2.842108964920044,
+   "encoder_out_grad": 0.5842636227607727,
+   "backbone_grad": 2.5255825519561768,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.338035583496094,
+   "loss": 0.931267261505127
+  },
+  {
+   "step": 3940,
+   "rule_vec_grad": 0.01789141446352005,
+   "encoder_grad": 7.363255023956299,
+   "encoder_out_grad": 1.275395393371582,
+   "backbone_grad": 3.853271961212158,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.80819320678711,
+   "loss": 1.0513086318969727
+  },
+  {
+   "step": 3960,
+   "rule_vec_grad": 0.009038129821419716,
+   "encoder_grad": 2.7846033573150635,
+   "encoder_out_grad": 0.4916574954986572,
+   "backbone_grad": 2.123427152633667,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.640544891357422,
+   "loss": 0.7621248960494995
+  },
+  {
+   "step": 3980,
+   "rule_vec_grad": 0.011159452609717846,
+   "encoder_grad": 19.25269889831543,
+   "encoder_out_grad": 1.2228820323944092,
+   "backbone_grad": 4.261580467224121,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.23001480102539,
+   "loss": 0.8666325807571411
+  },
+  {
+   "step": 4000,
+   "rule_vec_grad": 0.009712381288409233,
+   "encoder_grad": 3.4141321182250977,
+   "encoder_out_grad": 0.5926145911216736,
+   "backbone_grad": 2.600010633468628,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.22658920288086,
+   "loss": 0.782054603099823
+  },
+  {
+   "step": 4020,
+   "rule_vec_grad": 0.010682111606001854,
+   "encoder_grad": 0.7982908487319946,
+   "encoder_out_grad": 0.6041408777236938,
+   "backbone_grad": 2.54264497756958,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.97074317932129,
+   "loss": 0.7033098936080933
+  },
+  {
+   "step": 4040,
+   "rule_vec_grad": 0.013001156039536,
+   "encoder_grad": 6.986435890197754,
+   "encoder_out_grad": 0.7633905410766602,
+   "backbone_grad": 3.6466996669769287,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.375524520874023,
+   "loss": 0.9602780938148499
+  },
+  {
+   "step": 4060,
+   "rule_vec_grad": 0.01691446453332901,
+   "encoder_grad": 83.32687377929688,
+   "encoder_out_grad": 1.6956372261047363,
+   "backbone_grad": 4.535519599914551,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.953956604003906,
+   "loss": 1.2412872314453125
+  },
+  {
+   "step": 4080,
+   "rule_vec_grad": 0.020741432905197144,
+   "encoder_grad": 2.2619974613189697,
+   "encoder_out_grad": 1.104439616203308,
+   "backbone_grad": 4.1816301345825195,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 23.003620147705078,
+   "loss": 1.2957252264022827
+  },
+  {
+   "step": 4100,
+   "rule_vec_grad": 0.01060531660914421,
+   "encoder_grad": 1.102944016456604,
+   "encoder_out_grad": 0.37095537781715393,
+   "backbone_grad": 2.038999557495117,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.164806365966797,
+   "loss": 0.8237444162368774
+  },
+  {
+   "step": 4120,
+   "rule_vec_grad": 0.01640118844807148,
+   "encoder_grad": 8.159479141235352,
+   "encoder_out_grad": 1.0251328945159912,
+   "backbone_grad": 5.110986709594727,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.319496154785156,
+   "loss": 1.0356440544128418
+  },
+  {
+   "step": 4140,
+   "rule_vec_grad": 0.014191318303346634,
+   "encoder_grad": 1.5424954891204834,
+   "encoder_out_grad": 0.7595155239105225,
+   "backbone_grad": 4.097703456878662,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.376197814941406,
+   "loss": 1.0149261951446533
+  },
+  {
+   "step": 4160,
+   "rule_vec_grad": 0.009976323693990707,
+   "encoder_grad": 1.077744960784912,
+   "encoder_out_grad": 0.5289229154586792,
+   "backbone_grad": 2.593320846557617,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.094303131103516,
+   "loss": 0.8299546241760254
+  },
+  {
+   "step": 4180,
+   "rule_vec_grad": 0.008298177272081375,
+   "encoder_grad": 0.8073782324790955,
+   "encoder_out_grad": 0.3173416554927826,
+   "backbone_grad": 3.2174811363220215,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.260902404785156,
+   "loss": 0.7324389815330505
+  },
+  {
+   "step": 4200,
+   "rule_vec_grad": 0.011008946225047112,
+   "encoder_grad": 1.1391617059707642,
+   "encoder_out_grad": 0.5191237926483154,
+   "backbone_grad": 1.9229016304016113,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.28789710998535,
+   "loss": 0.7302076816558838
+  },
+  {
+   "step": 4220,
+   "rule_vec_grad": 0.0072557358071208,
+   "encoder_grad": 0.3238581418991089,
+   "encoder_out_grad": 0.30336323380470276,
+   "backbone_grad": 0.935785174369812,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.62624168395996,
+   "loss": 0.6555900573730469
+  },
+  {
+   "step": 4240,
+   "rule_vec_grad": 0.01223980076611042,
+   "encoder_grad": 0.8578131198883057,
+   "encoder_out_grad": 0.4753202795982361,
+   "backbone_grad": 3.1671435832977295,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.781837463378906,
+   "loss": 0.8016103506088257
+  },
+  {
+   "step": 4260,
+   "rule_vec_grad": 0.012927941977977753,
+   "encoder_grad": 0.9936814904212952,
+   "encoder_out_grad": 0.7885446548461914,
+   "backbone_grad": 3.0795838832855225,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.883100509643555,
+   "loss": 0.7765818238258362
+  },
+  {
+   "step": 4280,
+   "rule_vec_grad": 0.007074099034070969,
+   "encoder_grad": 0.4938267767429352,
+   "encoder_out_grad": 0.3363179862499237,
+   "backbone_grad": 1.802900791168213,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.413991928100586,
+   "loss": 0.6014847755432129
+  },
+  {
+   "step": 4300,
+   "rule_vec_grad": 0.009431837126612663,
+   "encoder_grad": 0.45806705951690674,
+   "encoder_out_grad": 0.42867863178253174,
+   "backbone_grad": 1.766915202140808,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.848373413085938,
+   "loss": 0.7241878509521484
+  },
+  {
+   "step": 4320,
+   "rule_vec_grad": 0.0147926677018404,
+   "encoder_grad": 41.21682357788086,
+   "encoder_out_grad": 1.5092412233352661,
+   "backbone_grad": 5.283243179321289,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.879018783569336,
+   "loss": 1.6124757528305054
+  },
+  {
+   "step": 4340,
+   "rule_vec_grad": 0.009032891131937504,
+   "encoder_grad": 1.242319941520691,
+   "encoder_out_grad": 0.5783536434173584,
+   "backbone_grad": 3.4148619174957275,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.92056655883789,
+   "loss": 0.7050315141677856
+  },
+  {
+   "step": 4360,
+   "rule_vec_grad": 0.008968207985162735,
+   "encoder_grad": 0.3623161017894745,
+   "encoder_out_grad": 0.3425213396549225,
+   "backbone_grad": 1.4842863082885742,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.355121612548828,
+   "loss": 0.6311095952987671
+  },
+  {
+   "step": 4380,
+   "rule_vec_grad": 0.009235048666596413,
+   "encoder_grad": 1.1107149124145508,
+   "encoder_out_grad": 0.423679918050766,
+   "backbone_grad": 2.0134220123291016,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.510072708129883,
+   "loss": 0.759594738483429
+  },
+  {
+   "step": 4400,
+   "rule_vec_grad": 0.008355347439646721,
+   "encoder_grad": 18.28281021118164,
+   "encoder_out_grad": 0.2684904634952545,
+   "backbone_grad": 1.7924888134002686,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.179161071777344,
+   "loss": 0.6182593703269958
+  },
+  {
+   "step": 4420,
+   "rule_vec_grad": 0.00912167876958847,
+   "encoder_grad": 1.6659107208251953,
+   "encoder_out_grad": 0.3815000653266907,
+   "backbone_grad": 1.8526313304901123,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.665016174316406,
+   "loss": 0.6575417518615723
+  },
+  {
+   "step": 4440,
+   "rule_vec_grad": 0.010632071644067764,
+   "encoder_grad": 0.5423509478569031,
+   "encoder_out_grad": 0.3311850428581238,
+   "backbone_grad": 3.1498453617095947,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.995548248291016,
+   "loss": 0.802657961845398
+  },
+  {
+   "step": 4460,
+   "rule_vec_grad": 0.010592141188681126,
+   "encoder_grad": 0.63805091381073,
+   "encoder_out_grad": 0.4932366609573364,
+   "backbone_grad": 3.637819290161133,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.514774322509766,
+   "loss": 0.7213162183761597
+  },
+  {
+   "step": 4480,
+   "rule_vec_grad": 0.010314836166799068,
+   "encoder_grad": 8.661384582519531,
+   "encoder_out_grad": 0.40917202830314636,
+   "backbone_grad": 3.0403964519500732,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.6766357421875,
+   "loss": 0.8149433732032776
+  },
+  {
+   "step": 4500,
+   "rule_vec_grad": 0.014260292053222656,
+   "encoder_grad": 1.7168443202972412,
+   "encoder_out_grad": 0.48005425930023193,
+   "backbone_grad": 2.647343873977661,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.934188842773438,
+   "loss": 0.9204764366149902
+  },
+  {
+   "step": 4520,
+   "rule_vec_grad": 0.012563204392790794,
+   "encoder_grad": 16.861799240112305,
+   "encoder_out_grad": 0.9310173392295837,
+   "backbone_grad": 3.2486093044281006,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.012189865112305,
+   "loss": 0.9552544355392456
+  },
+  {
+   "step": 4540,
+   "rule_vec_grad": 0.008982371538877487,
+   "encoder_grad": 0.7070820331573486,
+   "encoder_out_grad": 0.327018678188324,
+   "backbone_grad": 2.5055387020111084,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.698606491088867,
+   "loss": 0.6995216608047485
+  },
+  {
+   "step": 4560,
+   "rule_vec_grad": 0.015939421951770782,
+   "encoder_grad": 6.332719326019287,
+   "encoder_out_grad": 0.8255372643470764,
+   "backbone_grad": 3.2165915966033936,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.380149841308594,
+   "loss": 1.069885492324829
+  },
+  {
+   "step": 4580,
+   "rule_vec_grad": 0.010195695795118809,
+   "encoder_grad": 9.312102317810059,
+   "encoder_out_grad": 0.5511090159416199,
+   "backbone_grad": 2.387066125869751,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.181922912597656,
+   "loss": 0.7651963233947754
+  },
+  {
+   "step": 4600,
+   "rule_vec_grad": 0.012592888437211514,
+   "encoder_grad": 1.0349112749099731,
+   "encoder_out_grad": 0.901053786277771,
+   "backbone_grad": 3.989102602005005,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.5794677734375,
+   "loss": 0.8072375059127808
+  },
+  {
+   "step": 4620,
+   "rule_vec_grad": 0.008188735693693161,
+   "encoder_grad": 0.4816054701805115,
+   "encoder_out_grad": 0.20827046036720276,
+   "backbone_grad": 1.232866883277893,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.887332916259766,
+   "loss": 0.6617357730865479
+  },
+  {
+   "step": 4640,
+   "rule_vec_grad": 0.012953181751072407,
+   "encoder_grad": 0.7693389654159546,
+   "encoder_out_grad": 0.5312827825546265,
+   "backbone_grad": 2.8258306980133057,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.33417510986328,
+   "loss": 0.9186968803405762
+  },
+  {
+   "step": 4660,
+   "rule_vec_grad": 0.009488357231020927,
+   "encoder_grad": 0.41894984245300293,
+   "encoder_out_grad": 0.40532082319259644,
+   "backbone_grad": 1.45320463180542,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.440059661865234,
+   "loss": 0.6700774431228638
+  },
+  {
+   "step": 4680,
+   "rule_vec_grad": 0.016293033957481384,
+   "encoder_grad": 10.039875030517578,
+   "encoder_out_grad": 1.3270107507705688,
+   "backbone_grad": 4.1602783203125,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 22.09941864013672,
+   "loss": 1.0580193996429443
+  },
+  {
+   "step": 4700,
+   "rule_vec_grad": 0.01673457771539688,
+   "encoder_grad": 0.8856980204582214,
+   "encoder_out_grad": 0.8337454795837402,
+   "backbone_grad": 3.8549442291259766,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.541831970214844,
+   "loss": 0.9532179236412048
+  },
+  {
+   "step": 4720,
+   "rule_vec_grad": 0.015005746856331825,
+   "encoder_grad": 2.685272693634033,
+   "encoder_out_grad": 0.8202226758003235,
+   "backbone_grad": 4.998828411102295,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.359600067138672,
+   "loss": 0.899058997631073
+  },
+  {
+   "step": 4740,
+   "rule_vec_grad": 0.011216860264539719,
+   "encoder_grad": 1.826899528503418,
+   "encoder_out_grad": 0.6726698875427246,
+   "backbone_grad": 2.653343677520752,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.986064910888672,
+   "loss": 0.7754979133605957
+  },
+  {
+   "step": 4760,
+   "rule_vec_grad": 0.010494573973119259,
+   "encoder_grad": 6.603389263153076,
+   "encoder_out_grad": 0.6745314598083496,
+   "backbone_grad": 3.2468650341033936,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.353485107421875,
+   "loss": 0.8842201232910156
+  },
+  {
+   "step": 4780,
+   "rule_vec_grad": 0.007726521231234074,
+   "encoder_grad": 0.3742128908634186,
+   "encoder_out_grad": 0.27731314301490784,
+   "backbone_grad": 1.28754460811615,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.265766143798828,
+   "loss": 0.58278489112854
+  },
+  {
+   "step": 4800,
+   "rule_vec_grad": 0.01036296971142292,
+   "encoder_grad": 0.7857932448387146,
+   "encoder_out_grad": 0.530143678188324,
+   "backbone_grad": 2.5984623432159424,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.861083984375,
+   "loss": 0.7919484376907349
+  },
+  {
+   "step": 4820,
+   "rule_vec_grad": 0.007876729592680931,
+   "encoder_grad": 1.0674068927764893,
+   "encoder_out_grad": 0.4188880920410156,
+   "backbone_grad": 2.4074134826660156,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.444503784179688,
+   "loss": 0.6157174110412598
+  },
+  {
+   "step": 4840,
+   "rule_vec_grad": 0.008994530886411667,
+   "encoder_grad": 0.508276641368866,
+   "encoder_out_grad": 0.4600715935230255,
+   "backbone_grad": 2.3998453617095947,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.862598419189453,
+   "loss": 0.721015989780426
+  },
+  {
+   "step": 4860,
+   "rule_vec_grad": 0.01277885027229786,
+   "encoder_grad": 1.1783583164215088,
+   "encoder_out_grad": 0.6568002104759216,
+   "backbone_grad": 3.200451374053955,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.541595458984375,
+   "loss": 0.8053885698318481
+  },
+  {
+   "step": 4880,
+   "rule_vec_grad": 0.01280016079545021,
+   "encoder_grad": 3.0512828826904297,
+   "encoder_out_grad": 0.9425694346427917,
+   "backbone_grad": 3.291354179382324,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.178508758544922,
+   "loss": 0.8546338081359863
+  },
+  {
+   "step": 4900,
+   "rule_vec_grad": 0.006913258694112301,
+   "encoder_grad": 0.3613012433052063,
+   "encoder_out_grad": 0.2688412666320801,
+   "backbone_grad": 1.7260613441467285,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.65536117553711,
+   "loss": 0.6688927412033081
+  },
+  {
+   "step": 4920,
+   "rule_vec_grad": 0.008243124932050705,
+   "encoder_grad": 1.2599822282791138,
+   "encoder_out_grad": 0.3592343330383301,
+   "backbone_grad": 2.15675950050354,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.17577362060547,
+   "loss": 0.8534017205238342
+  },
+  {
+   "step": 4940,
+   "rule_vec_grad": 0.01317267119884491,
+   "encoder_grad": 4.34506368637085,
+   "encoder_out_grad": 0.8546805381774902,
+   "backbone_grad": 3.5488595962524414,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 21.099414825439453,
+   "loss": 0.9243460297584534
+  },
+  {
+   "step": 4960,
+   "rule_vec_grad": 0.012730436399579048,
+   "encoder_grad": 1.60853111743927,
+   "encoder_out_grad": 0.42603451013565063,
+   "backbone_grad": 2.5501625537872314,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.591777801513672,
+   "loss": 0.808723509311676
+  },
+  {
+   "step": 4980,
+   "rule_vec_grad": 0.011026889085769653,
+   "encoder_grad": 7.365097999572754,
+   "encoder_out_grad": 0.9814653396606445,
+   "backbone_grad": 3.8780558109283447,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 20.623794555664062,
+   "loss": 0.8403980135917664
+  },
+  {
+   "step": 5000,
+   "rule_vec_grad": 0.0074045308865606785,
+   "encoder_grad": 2.7837557792663574,
+   "encoder_out_grad": 0.551660418510437,
+   "backbone_grad": 2.1725876331329346,
+   "backbone_params_with_grad": 35,
+   "rule_vec_norm": 19.64943504333496,
+   "loss": 0.6156141757965088
+  }
+ ],
+ "train_s": 120.82,
+ "backbone_hash_end": "153c18d04b548ad22b76407c3228b4665bc62886af3edf6ffcc937f1c1b9439f",
+ "backbone_unchanged": false,
+ "monitor_criteria": {
+  "overall_exact>=0.90": false,
+  "every_op>=0.80": false,
+  "complete_group>=0.75": false,
+  "changed_rule_given_correct>=0.85": false,
+  "no_demo_matched_groups<=0.25": true
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task5e:evaluate",
+   "start": 1798573281.260436,
+   "wall_s": 11.17,
+   "status": "ok",
+   "pid": 21190
+  }
+ ],
+ "used_s": 11.17
+}

@@ -1,0 +1,11 @@
+{
+ "frozen": {
+  "gpu_step_s_median": 0.027886033058166504,
+  "batch_gen_s_median": 0.0020023584365844727
+ },
+ "scratch": {
+  "gpu_step_s_median": 0.02261483669281006,
+  "batch_gen_s_median": 0.0019521713256835938
+ },
+ "monitor_eval_s_16groups": 0.04446005821228027
+}

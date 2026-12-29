@@ -1,0 +1,27 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "task5e:train:frozen",
+   "start": 1798572679.474775,
+   "wall_s": 199.5,
+   "status": "ok",
+   "pid": 20919
+  },
+  {
+   "name": "task5e:train:joint",
+   "start": 1798572915.4070332,
+   "wall_s": 123.4,
+   "status": "ok",
+   "pid": 21005
+  },
+  {
+   "name": "task5e:train:scratch",
+   "start": 1798573049.802197,
+   "wall_s": 219.84,
+   "status": "ok",
+   "pid": 21126
+  }
+ ],
+ "used_s": 542.74
+}

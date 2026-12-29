@@ -402,13 +402,41 @@ def evaluate_inducer(ind, fin, dev):
     other = [e["pair"][0] if e["op"] == e["pair"][1] else e["pair"][1] for e in p]
     rep = [tuple((x, FN[o](x)) for x in e["xs"]) for e, o in zip(p, other)]      # same inputs, outputs re-paired
     prp = predict_inducer(ind, p, dev, demos=rep)[DEPTH]
+    base = [1.0 / len(e["unordered_consistent"]) for e in p]          # best unordered-demonstration policy
+    orig_ok = [bool(r["exact"]) for r in rp]
+    changed = [not _same(a[0], b[0]) for a, b in zip(pp[DEPTH], prp)]
+    rep_ok = [bool(r["exact"]) for r in score(p, prp, other)]
     res["pairing"] = {"original": agg(rp), "by_loop": {str(t): agg(score(p, pp[t]))["exact"] for t in (1, 2, 4)},
+                      "unordered_baseline_expected_exact": float(np.mean(base)),
+                      "n_consistent_unordered": dict(Counter(len(e["unordered_consistent"]) for e in p)),
+                      "advantage_over_unordered_baseline": agg(rp)["exact"] - float(np.mean(base)),
+                      "repaired_prediction_changed": float(np.mean(changed)),
+                      "repaired_follows_other_given_original_correct": (float(np.mean([r for r, o in zip(rep_ok, orig_ok) if o])) if any(orig_ok) else None),
+                      "n_original_correct": int(sum(orig_ok)),
                       "by_pair": {f"{OPS[a]}/{OPS[b]}": float(np.mean([r["exact"] for r, e in zip(rp, p) if e["pair"] == (a, b)])) for a, b in PAIRS},
                       "repaired_follows_other_op": agg(score(p, prp, other))["exact"],
                       "repaired_answers_original_op": agg(score(p, prp))["exact"],
                       "shuffled": agg(score(p, predict_inducer(ind, p, dev, demos=derange_demos(p, 1))[DEPTH]))["exact"]}
+    res["rule_vectors"] = rule_vector_diagnostics(ind, g, dev)
     res["criteria"] = criteria(res); res["success"] = all(res["criteria"].values())
     return res
+
+
+@torch.no_grad()
+def rule_vector_diagnostics(ind, g, dev):
+    """Diagnostic only (the representation is NOT constrained): rule-vector norms and distances to the
+    pretrained operation embeddings, by the episode's true operation."""
+    ind.eval()
+    r = ind.encoder([e["demos"] for e in g], dev).cpu()
+    E = load_5d().op_embed.weight.detach()                              # the pretrained (5D) embeddings
+    d = torch.cdist(r, E).numpy(); ops = np.array([e["op"] for e in g])
+    means = torch.stack([r[torch.from_numpy(ops == a)].mean(0) for a in range(4)])
+    return {"rule_norm_mean": float(r.norm(dim=-1).mean()), "op_embed_norms": [float(x) for x in E.norm(dim=-1)],
+            "op_embed_mean_pairwise_distance": float(torch.pdist(E).mean()),
+            "mean_distance_to_op_embeds_by_true_op": {OPS[a]: {OPS[c]: float(d[ops == a, c].mean()) for c in range(4)} for a in range(4)},
+            "nearest_embedding_is_true_op": float(np.mean(d.argmin(1) == ops)),
+            "between_op_mean_distance": float(torch.pdist(means).mean()),
+            "within_op_std_norm": float(np.mean([float(r[torch.from_numpy(ops == a)].std(0).norm()) for a in range(4)]))}
 
 
 def stage_evaluate():

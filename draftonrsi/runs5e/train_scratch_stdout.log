@@ -1,0 +1,10 @@
+{"arm": "scratch", "step": 900, "t": 22.1, "loss": 1.4264, "exact": 0.0, "ops": {"COPY": 0.0, "FLIPH": 0.0, "FLIPV": 0.0, "ROT90": 0.0}, "group": 0.0, "pairing": 0.0}
+{"arm": "scratch", "step": 1800, "t": 43.9, "loss": 1.2896, "exact": 0.0, "ops": {"COPY": 0.0, "FLIPH": 0.0, "FLIPV": 0.0, "ROT90": 0.0}, "group": 0.0, "pairing": 0.042}
+{"arm": "scratch", "step": 2700, "t": 65.5, "loss": 1.054, "exact": 0.016, "ops": {"COPY": 0.0, "FLIPH": 0.03, "FLIPV": 0.03, "ROT90": 0.0}, "group": 0.0, "pairing": 0.042}
+{"arm": "scratch", "step": 3600, "t": 87.0, "loss": 1.121, "exact": 0.016, "ops": {"COPY": 0.0, "FLIPH": 0.0, "FLIPV": 0.06, "ROT90": 0.0}, "group": 0.0, "pairing": 0.021}
+{"arm": "scratch", "step": 4500, "t": 108.8, "loss": 1.1505, "exact": 0.016, "ops": {"COPY": 0.0, "FLIPH": 0.03, "FLIPV": 0.03, "ROT90": 0.0}, "group": 0.0, "pairing": 0.042}
+{"arm": "scratch", "step": 5400, "t": 130.5, "loss": 1.0911, "exact": 0.0, "ops": {"COPY": 0.0, "FLIPH": 0.0, "FLIPV": 0.0, "ROT90": 0.0}, "group": 0.0, "pairing": 0.0}
+{"arm": "scratch", "step": 6300, "t": 152.4, "loss": 0.9773, "exact": 0.008, "ops": {"COPY": 0.03, "FLIPH": 0.0, "FLIPV": 0.0, "ROT90": 0.0}, "group": 0.0, "pairing": 0.042}
+{"arm": "scratch", "step": 7200, "t": 174.1, "loss": 1.001, "exact": 0.023, "ops": {"COPY": 0.03, "FLIPH": 0.03, "FLIPV": 0.0, "ROT90": 0.03}, "group": 0.0, "pairing": 0.042}
+{"arm": "scratch", "step": 8100, "t": 195.6, "loss": 1.0163, "exact": 0.016, "ops": {"COPY": 0.0, "FLIPH": 0.0, "FLIPV": 0.03, "ROT90": 0.03}, "group": 0.0, "pairing": 0.062}
+{"arm": "scratch", "step": 9000, "t": 217.2, "loss": 0.9516, "exact": 0.008, "ops": {"COPY": 0.0, "FLIPH": 0.0, "FLIPV": 0.0, "ROT90": 0.03}, "group": 0.0, "pairing": 0.042}
