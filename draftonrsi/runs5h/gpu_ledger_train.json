@@ -1,0 +1,62 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "task5h:sweep",
+   "start": 1798575527.127627,
+   "wall_s": 73.12,
+   "status": "ok",
+   "pid": 22414
+  },
+  {
+   "name": "task5h:main:enc balanced",
+   "start": 1798575613.39936,
+   "wall_s": 0.0,
+   "status": "error: IndexError",
+   "pid": 22450
+  },
+  {
+   "name": "task5h:main:enc:balanced",
+   "start": 1798575637.8069189,
+   "wall_s": 98.85,
+   "status": "ok",
+   "pid": 22477
+  },
+  {
+   "name": "task5h:main:lora:balanced",
+   "start": 1798575737.624325,
+   "wall_s": 114.42,
+   "status": "ok",
+   "pid": 22496
+  },
+  {
+   "name": "task5h:main:full:balanced",
+   "start": 1798575852.974565,
+   "wall_s": 108.53,
+   "status": "ok",
+   "pid": 22516
+  },
+  {
+   "name": "task5h:main:lora:r25",
+   "start": 1798575962.462116,
+   "wall_s": 114.25,
+   "status": "ok",
+   "pid": 22552
+  },
+  {
+   "name": "task5h:control",
+   "start": 1798576096.807534,
+   "wall_s": 28.13,
+   "status": "ok",
+   "pid": 22594
+  },
+  {
+   "name": "task5h:extend:full",
+   "start": 1798576137.770251,
+   "wall_s": 104.22,
+   "status": "ok",
+   "pid": 22609
+  }
+ ],
+ "used_s": 641.52
+}

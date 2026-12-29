@@ -1,0 +1,8 @@
+{"tag": "lora_r25", "k": 0, "unf": 0.0, "unf_cell": 0.47, "fam": 0.974, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": null}
+{"tag": "lora_r25", "k": 64, "unf": 0.0, "unf_cell": 0.471, "fam": 0.969, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "lora_r25", "k": 128, "unf": 0.0, "unf_cell": 0.471, "fam": 0.974, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "lora_r25", "k": 256, "unf": 0.0, "unf_cell": 0.472, "fam": 0.93, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "lora_r25", "k": 512, "unf": 0.0, "unf_cell": 0.471, "fam": 0.965, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "lora_r25", "k": 1024, "unf": 0.0, "unf_cell": 0.472, "fam": 0.899, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "lora_r25", "k": 2048, "unf": 0.0, "unf_cell": 0.469, "fam": 0.68, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "lora_r25", "k": 4096, "unf": 0.0, "unf_cell": 0.479, "fam": 0.509, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}

@@ -1,0 +1,8 @@
+{"tag": "full_balanced", "k": 0, "unf": 0.0, "unf_cell": 0.47, "fam": 0.974, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": null}
+{"tag": "full_balanced", "k": 64, "unf": 0.0, "unf_cell": 0.47, "fam": 0.969, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "full_balanced", "k": 128, "unf": 0.0, "unf_cell": 0.471, "fam": 0.969, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "full_balanced", "k": 256, "unf": 0.0, "unf_cell": 0.472, "fam": 0.895, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "full_balanced", "k": 512, "unf": 0.0, "unf_cell": 0.471, "fam": 0.592, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "full_balanced", "k": 1024, "unf": 0.0, "unf_cell": 0.487, "fam": 0.632, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "full_balanced", "k": 2048, "unf": 0.0, "unf_cell": 0.491, "fam": 0.596, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}
+{"tag": "full_balanced", "k": 4096, "unf": 0.0, "unf_cell": 0.52, "fam": 0.658, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}

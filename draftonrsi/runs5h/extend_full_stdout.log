@@ -1,0 +1,1 @@
+{"tag": "full_balanced", "k": 8192, "unf": 0.0, "unf_cell": 0.531, "fam": 0.675, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}, "train_acc": 0.0}

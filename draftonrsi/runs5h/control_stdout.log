@@ -1,0 +1,6 @@
+{"control": 64, "unf": 0.0, "fam": 0.605, "per_rule": {"ROT180": 0.0, "ROT270": 0.0, "TRANSPOSE": 0.0, "ANTITRANSPOSE": 0.0}}
+{"control": 128, "unf": 0.203, "fam": 1.0, "per_rule": {"ROT180": 0.7261904761904762, "ROT270": 0.0, "TRANSPOSE": 0.038461538461538464, "ANTITRANSPOSE": 0.0}}
+{"control": 256, "unf": 0.706, "fam": 0.969, "per_rule": {"ROT180": 0.8928571428571429, "ROT270": 0.4166666666666667, "TRANSPOSE": 1.0, "ANTITRANSPOSE": 0.5}}
+{"control": 512, "unf": 0.987, "fam": 0.991, "per_rule": {"ROT180": 1.0, "ROT270": 0.9761904761904762, "TRANSPOSE": 0.9871794871794872, "ANTITRANSPOSE": 0.9857142857142858}}
+{"control": 1024, "unf": 0.991, "fam": 1.0, "per_rule": {"ROT180": 1.0, "ROT270": 1.0, "TRANSPOSE": 1.0, "ANTITRANSPOSE": 0.9571428571428572}}
+{"control": 2048, "unf": 1.0, "fam": 1.0, "per_rule": {"ROT180": 1.0, "ROT270": 1.0, "TRANSPOSE": 1.0, "ANTITRANSPOSE": 1.0}}
