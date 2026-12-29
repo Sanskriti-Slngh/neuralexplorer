@@ -1,0 +1,13 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "task5d:train",
+   "start": 1798571638.325623,
+   "wall_s": 512.51,
+   "status": "ok",
+   "pid": 20571
+  }
+ ],
+ "used_s": 512.51
+}

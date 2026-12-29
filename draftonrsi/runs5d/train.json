@@ -1,0 +1,3965 @@
+{
+ "steps": 40000,
+ "n_params": 409542,
+ "n_params_original": 409030,
+ "depth": 2,
+ "canvas": 6,
+ "batch": 32,
+ "lr": 0.001,
+ "n_eval_grids": 128,
+ "eval_every": 2000,
+ "curve": [
+  {
+   "step": 0,
+   "train_s": 0.0,
+   "per_op": {
+    "COPY": {
+     "exact": 0.0,
+     "exact_true_dims": 0.0,
+     "dims": 0.0546875,
+     "cell_true_region": 0.03878255208333334,
+     "fg_precision": 0.03878255208333334,
+     "fg_recall": 0.08563770214160839
+    },
+    "FLIPH": {
+     "exact": 0.0,
+     "exact_true_dims": 0.0,
+     "dims": 0.0546875,
+     "cell_true_region": 0.03878255208333334,
+     "fg_precision": 0.03878255208333334,
+     "fg_recall": 0.08563770214160839
+    },
+    "FLIPV": {
+     "exact": 0.0,
+     "exact_true_dims": 0.0,
+     "dims": 0.0546875,
+     "cell_true_region": 0.03878255208333334,
+     "fg_precision": 0.03878255208333334,
+     "fg_recall": 0.08563770214160839
+    },
+    "ROT90": {
+     "exact": 0.0,
+     "exact_true_dims": 0.0,
+     "dims": 0.0234375,
+     "cell_true_region": 0.03878255208333334,
+     "fg_precision": 0.03878255208333334,
+     "fg_recall": 0.08563770214160839
+    }
+   },
+   "complete_group": 0.0,
+   "mean_exact": 0.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 1.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 1.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 1.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 1.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 0,
+     "follows_new_token_given_original_correct": null,
+     "output_changed_given_original_correct": null,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": null,
+    "min_follows_given_correct": null,
+    "mean_output_changed_given_correct": null
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 1.0
+    },
+    "exact_vs_assigned_op_mean": 0.0
+   }
+  },
+  {
+   "step": 2000,
+   "train_s": 25.07,
+   "loss": 0.022805005311965942,
+   "cell_ce": 0.022605519741773605,
+   "size_ce": 0.0003989684919361025,
+   "grad_norm_mean": {
+    "embeddings": 0.3952567192032961,
+    "block0_ln": 0.2782661889474646,
+    "block0_attn": 1.9370400879302871,
+    "block0_ffn": 1.061819157165958,
+    "block1_ln": 0.16157579851383022,
+    "block1_attn": 1.0996046341654027,
+    "block1_ffn": 0.591198575271139,
+    "ln_f": 0.04661837236241022,
+    "cell_head": 0.3030201933697011,
+    "h_head": 0.21160127789106725,
+    "w_head": 0.2197241402441391,
+    "op_embed": 0.0532842497547432
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 0.96875,
+     "exact_true_dims": 0.96875,
+     "dims": 1.0,
+     "cell_true_region": 0.9989366319444445,
+     "fg_precision": 0.9980391935367264,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.9296875,
+     "exact_true_dims": 0.9296875,
+     "dims": 1.0,
+     "cell_true_region": 0.9948741319444445,
+     "fg_precision": 0.9936209338450293,
+     "fg_recall": 0.9918263959176787
+    },
+    "FLIPV": {
+     "exact": 0.8125,
+     "exact_true_dims": 0.8203125,
+     "dims": 0.9921875,
+     "cell_true_region": 0.9857703993055555,
+     "fg_precision": 0.9798210818168974,
+     "fg_recall": 0.9850313616525159
+    },
+    "ROT90": {
+     "exact": 0.8984375,
+     "exact_true_dims": 0.8984375,
+     "dims": 1.0,
+     "cell_true_region": 0.9948697916666667,
+     "fg_precision": 0.9927359532828283,
+     "fg_recall": 0.9953677398989899
+    }
+   },
+   "complete_group": 0.7109375,
+   "mean_exact": 0.90234375,
+   "confusion": {
+    "COPY": {
+     "COPY": 0.96875,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.03125
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 0.9296875,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0703125
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.8125,
+     "ROT90": 0.0,
+     "none": 0.1875
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.8984375,
+     "none": 0.1015625
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 124,
+     "follows_new_token_given_original_correct": 0.9435483870967742,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9296875
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 124,
+     "follows_new_token_given_original_correct": 0.8225806451612904,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8125
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 124,
+     "follows_new_token_given_original_correct": 0.9032258064516129,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8984375
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 119,
+     "follows_new_token_given_original_correct": 0.9831932773109243,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.96875
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 119,
+     "follows_new_token_given_original_correct": 0.8235294117647058,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8125
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 119,
+     "follows_new_token_given_original_correct": 0.8991596638655462,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8984375
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 104,
+     "follows_new_token_given_original_correct": 0.9807692307692307,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.96875
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 104,
+     "follows_new_token_given_original_correct": 0.9423076923076923,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9296875
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 104,
+     "follows_new_token_given_original_correct": 0.9423076923076923,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8984375
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 115,
+     "follows_new_token_given_original_correct": 0.9739130434782609,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.96875
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 115,
+     "follows_new_token_given_original_correct": 0.9304347826086956,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9296875
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 115,
+     "follows_new_token_given_original_correct": 0.8521739130434782,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8125
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.9164286288471586,
+    "min_follows_given_correct": 0.8225806451612904,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 1.0
+    },
+    "exact_vs_assigned_op_mean": 0.0
+   }
+  },
+  {
+   "step": 4000,
+   "train_s": 50.07,
+   "loss": 0.001288635190576315,
+   "cell_ce": 0.0012833664659410715,
+   "size_ce": 1.053766936820466e-05,
+   "grad_norm_mean": {
+    "embeddings": 0.3164990815940174,
+    "block0_ln": 0.23858063004745822,
+    "block0_attn": 1.1044229644234271,
+    "block0_ffn": 0.7582035508498427,
+    "block1_ln": 0.12622121419239898,
+    "block1_attn": 0.6931777360866012,
+    "block1_ffn": 0.4284965597765089,
+    "ln_f": 0.015414728717884787,
+    "cell_head": 0.044999531268602684,
+    "h_head": 0.032819643624745674,
+    "w_head": 0.028841149259489055,
+    "op_embed": 0.0367234219261446
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.9921875,
+     "exact_true_dims": 0.9921875,
+     "dims": 1.0,
+     "cell_true_region": 0.9986979166666667,
+     "fg_precision": 1.0,
+     "fg_recall": 0.9977678571428572
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 0.8828125,
+     "exact_true_dims": 0.890625,
+     "dims": 0.9921875,
+     "cell_true_region": 0.992361111111111,
+     "fg_precision": 0.992522212009804,
+     "fg_recall": 0.9911677591709761
+    }
+   },
+   "complete_group": 0.875,
+   "mean_exact": 0.96875,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 0.9921875,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0078125
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.8828125,
+     "none": 0.1171875
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.8828125,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8828125
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 0.8818897637795275,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8828125
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.8828125,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8828125
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 113,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 113,
+     "follows_new_token_given_original_correct": 0.9911504424778761,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 113,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.9685866838547836,
+    "min_follows_given_correct": 0.8818897637795275,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.0078125,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.9921875
+    },
+    "exact_vs_assigned_op_mean": 0.001953125
+   }
+  },
+  {
+   "step": 6000,
+   "train_s": 75.03,
+   "loss": 0.00882254634052515,
+   "cell_ce": 0.008816261775791645,
+   "size_ce": 1.2568684724101331e-05,
+   "grad_norm_mean": {
+    "embeddings": 0.24030900805978633,
+    "block0_ln": 0.19071382733027167,
+    "block0_attn": 0.7180789582763732,
+    "block0_ffn": 0.5314299812729467,
+    "block1_ln": 0.09086463337670014,
+    "block1_attn": 0.4373655583314332,
+    "block1_ffn": 0.27420542949837257,
+    "ln_f": 0.012775282385206602,
+    "cell_head": 0.02823510241735271,
+    "h_head": 0.02181196968247322,
+    "w_head": 0.021200960963353176,
+    "op_embed": 0.028991942094772235
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0078125,
+     "FLIPH": 0.7890625,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.203125
+    },
+    "exact_vs_assigned_op_mean": 0.19921875
+   }
+  },
+  {
+   "step": 8000,
+   "train_s": 100.01,
+   "loss": 0.0005031126202084124,
+   "cell_ce": 0.0003709163283929229,
+   "size_ce": 0.00026439252542331815,
+   "grad_norm_mean": {
+    "embeddings": 0.15889857880760053,
+    "block0_ln": 0.12828787550063486,
+    "block0_attn": 0.4226101646634674,
+    "block0_ffn": 0.31575565212653456,
+    "block1_ln": 0.06289731355387809,
+    "block1_attn": 0.2496940216470723,
+    "block1_ffn": 0.19270683543388123,
+    "ln_f": 0.009807318413097219,
+    "cell_head": 0.019328158136264696,
+    "h_head": 0.017430263244674928,
+    "w_head": 0.010542669267142315,
+    "op_embed": 0.013905408893797155
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 0.984375,
+     "exact_true_dims": 1.0,
+     "dims": 0.984375,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.921875,
+     "exact_true_dims": 0.921875,
+     "dims": 1.0,
+     "cell_true_region": 0.9901041666666668,
+     "fg_precision": 0.9990079365079365,
+     "fg_recall": 0.9673084077380952
+    },
+    "ROT90": {
+     "exact": 0.8359375,
+     "exact_true_dims": 0.984375,
+     "dims": 0.8515625,
+     "cell_true_region": 0.9994574652777778,
+     "fg_precision": 1.0,
+     "fg_recall": 0.9988839285714286
+    }
+   },
+   "complete_group": 0.7734375,
+   "mean_exact": 0.935546875,
+   "confusion": {
+    "COPY": {
+     "COPY": 0.984375,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.015625
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.921875,
+     "ROT90": 0.0,
+     "none": 0.078125
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.8359375,
+     "none": 0.1640625
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 126,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 126,
+     "follows_new_token_given_original_correct": 0.9206349206349206,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.921875
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 126,
+     "follows_new_token_given_original_correct": 0.8492063492063492,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8359375
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.984375,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.984375
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.921875
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.8359375,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8359375
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 118,
+     "follows_new_token_given_original_correct": 0.9830508474576272,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.984375
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 118,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 118,
+     "follows_new_token_given_original_correct": 0.8389830508474576,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8359375
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 107,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.984375
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 107,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 107,
+     "follows_new_token_given_original_correct": 0.9252336448598131,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.921875
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.938274692750514,
+    "min_follows_given_correct": 0.8359375,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.9609375,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0390625
+    },
+    "exact_vs_assigned_op_mean": 0.240234375
+   }
+  },
+  {
+   "step": 10000,
+   "train_s": 124.99,
+   "loss": 6.001855124004862e-10,
+   "cell_ce": 6.001855124004862e-10,
+   "size_ce": 0.0,
+   "grad_norm_mean": {
+    "embeddings": 0.08475904925925666,
+    "block0_ln": 0.07196108939400477,
+    "block0_attn": 0.21172173260160268,
+    "block0_ffn": 0.16967938662270204,
+    "block1_ln": 0.03688950796813466,
+    "block1_attn": 0.13596164752268183,
+    "block1_ffn": 0.08917551044159792,
+    "ln_f": 0.003957951333176055,
+    "cell_head": 0.011713981521497828,
+    "h_head": 0.002332632239623663,
+    "w_head": 0.004726530224125986,
+    "op_embed": 0.00954745630911193
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 12000,
+   "train_s": 150.1,
+   "loss": 0.0005783546366728842,
+   "cell_ce": 0.00018254510359838605,
+   "size_ce": 0.0007916190079413354,
+   "grad_norm_mean": {
+    "embeddings": 0.05777749863285453,
+    "block0_ln": 0.05102449233931854,
+    "block0_attn": 0.14528286648664435,
+    "block0_ffn": 0.10665863101025427,
+    "block1_ln": 0.02113994958395528,
+    "block1_attn": 0.07977864362888987,
+    "block1_ffn": 0.04915066122122847,
+    "ln_f": 0.0028152756947983117,
+    "cell_head": 0.006277129311311893,
+    "h_head": 0.003177381252582396,
+    "w_head": 0.002244985371119108,
+    "op_embed": 0.006172211475919937
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 0.8671875,
+     "exact_true_dims": 0.8671875,
+     "dims": 1.0,
+     "cell_true_region": 0.9898697916666667,
+     "fg_precision": 0.9864277882339754,
+     "fg_recall": 0.9882235477424622
+    },
+    "FLIPV": {
+     "exact": 0.9296875,
+     "exact_true_dims": 0.9296875,
+     "dims": 1.0,
+     "cell_true_region": 0.9969835069444445,
+     "fg_precision": 0.9954533755556878,
+     "fg_recall": 0.9989824054621849
+    },
+    "ROT90": {
+     "exact": 0.859375,
+     "exact_true_dims": 0.859375,
+     "dims": 1.0,
+     "cell_true_region": 0.9925564236111111,
+     "fg_precision": 0.9887532537820367,
+     "fg_recall": 0.9953370197510822
+    }
+   },
+   "complete_group": 0.7578125,
+   "mean_exact": 0.9140625,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 0.8671875,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.1328125
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.9296875,
+     "ROT90": 0.0,
+     "none": 0.0703125
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.859375,
+     "none": 0.140625
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.8671875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8671875
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9296875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9296875
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.859375,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.859375
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 111,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 111,
+     "follows_new_token_given_original_correct": 0.963963963963964,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9296875
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 111,
+     "follows_new_token_given_original_correct": 0.9009009009009009,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.859375
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 119,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 119,
+     "follows_new_token_given_original_correct": 0.8991596638655462,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8671875
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 119,
+     "follows_new_token_given_original_correct": 0.8739495798319328,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.859375
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 110,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 110,
+     "follows_new_token_given_original_correct": 0.9090909090909091,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.8671875
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 110,
+     "follows_new_token_given_original_correct": 0.9454545454545454,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9296875
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.9290641302589832,
+    "min_follows_given_correct": 0.859375,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.8984375,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.1015625
+    },
+    "exact_vs_assigned_op_mean": 0.224609375
+   }
+  },
+  {
+   "step": 14000,
+   "train_s": 175.37,
+   "loss": 8.456518844468519e-05,
+   "cell_ce": 8.454469934804365e-05,
+   "size_ce": 4.097817907222634e-08,
+   "grad_norm_mean": {
+    "embeddings": 0.08908425766237774,
+    "block0_ln": 0.078276214748818,
+    "block0_attn": 0.2408649476386484,
+    "block0_ffn": 0.16510799814015276,
+    "block1_ln": 0.03473332689894676,
+    "block1_attn": 0.12777887829921497,
+    "block1_ffn": 0.07117340906372163,
+    "ln_f": 0.005038573967006802,
+    "cell_head": 0.007555152054275701,
+    "h_head": 0.007494351507099936,
+    "w_head": 0.0067171206905153515,
+    "op_embed": 0.010209442399388504
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.9921875,
+     "exact_true_dims": 0.9921875,
+     "dims": 1.0,
+     "cell_true_region": 0.9993489583333333,
+     "fg_precision": 0.9990234375,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 0.859375,
+     "exact_true_dims": 0.859375,
+     "dims": 1.0,
+     "cell_true_region": 0.9862109375000001,
+     "fg_precision": 0.9834538331505848,
+     "fg_recall": 0.9826471163385226
+    }
+   },
+   "complete_group": 0.859375,
+   "mean_exact": 0.962890625,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.9921875,
+     "ROT90": 0.0,
+     "none": 0.0078125
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.859375,
+     "none": 0.140625
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.859375,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.859375
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.859375,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.859375
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 0.8661417322834646,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.859375
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 110,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 110,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 110,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.9641055610236221,
+    "min_follows_given_correct": 0.859375,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.8046875,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.1953125
+    },
+    "exact_vs_assigned_op_mean": 0.201171875
+   }
+  },
+  {
+   "step": 16000,
+   "train_s": 200.36,
+   "loss": 0.00017594661039765924,
+   "cell_ce": 0.00017501902766525745,
+   "size_ce": 1.8551708080849494e-06,
+   "grad_norm_mean": {
+    "embeddings": 0.06403024260196641,
+    "block0_ln": 0.055789564500403746,
+    "block0_attn": 0.14776844767301328,
+    "block0_ffn": 0.10341046197815933,
+    "block1_ln": 0.025249855561948115,
+    "block1_attn": 0.07245230173815498,
+    "block1_ffn": 0.06607031084320894,
+    "ln_f": 0.003349102323046832,
+    "cell_head": 0.010189549911775444,
+    "h_head": 0.0029742310656016794,
+    "w_head": 0.00019398062293553186,
+    "op_embed": 0.005506899931280665
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.9921875,
+     "exact_true_dims": 0.9921875,
+     "dims": 1.0,
+     "cell_true_region": 0.9996744791666667,
+     "fg_precision": 0.9995659722222222,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 0.9921875,
+   "mean_exact": 0.998046875,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.9921875,
+     "ROT90": 0.0,
+     "none": 0.0078125
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.998046875,
+    "min_follows_given_correct": 0.9921875,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.8046875,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.1953125
+    },
+    "exact_vs_assigned_op_mean": 0.201171875
+   }
+  },
+  {
+   "step": 18000,
+   "train_s": 225.35,
+   "loss": 0.0,
+   "cell_ce": 0.0,
+   "size_ce": 0.0,
+   "grad_norm_mean": {
+    "embeddings": 0.048145846724701825,
+    "block0_ln": 0.04876413254258411,
+    "block0_attn": 0.10897163639295343,
+    "block0_ffn": 0.08699537592460475,
+    "block1_ln": 0.02464296614463574,
+    "block1_attn": 0.07203267426512917,
+    "block1_ffn": 0.05582745882045754,
+    "ln_f": 0.003474664751453192,
+    "cell_head": 0.003517981282737991,
+    "h_head": 0.007430531140367695,
+    "w_head": 0.001990968163579016,
+    "op_embed": 0.0037405101945399673
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 20000,
+   "train_s": 250.37,
+   "loss": 3.8963567931205034e-05,
+   "cell_ce": 3.865064718411304e-05,
+   "size_ce": 6.258439384509984e-07,
+   "grad_norm_mean": {
+    "embeddings": 0.08691022551881666,
+    "block0_ln": 0.08873754932174299,
+    "block0_attn": 0.22690195285277087,
+    "block0_ffn": 0.15615239478433046,
+    "block1_ln": 0.03929433566124646,
+    "block1_attn": 0.1240343559915052,
+    "block1_ffn": 0.09465504913099367,
+    "ln_f": 0.0046284722543488655,
+    "cell_head": 0.004708767919741211,
+    "h_head": 0.009566007551843614,
+    "w_head": 0.00179073864979141,
+    "op_embed": 0.012862123094903305
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.9453125,
+     "exact_true_dims": 0.9453125,
+     "dims": 1.0,
+     "cell_true_region": 0.9975694444444445,
+     "fg_precision": 0.9986607142857142,
+     "fg_recall": 0.9954884818510737
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 0.9453125,
+   "mean_exact": 0.986328125,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.9453125,
+     "ROT90": 0.0,
+     "none": 0.0546875
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9453125,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9453125
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9453125,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9453125
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 121,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 121,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 121,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9453125,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9453125
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.986328125,
+    "min_follows_given_correct": 0.9453125,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 22000,
+   "train_s": 275.5,
+   "loss": 9.550954928272404e-06,
+   "cell_ce": 9.509976734989323e-06,
+   "size_ce": 8.195632972274325e-08,
+   "grad_norm_mean": {
+    "embeddings": 0.08229026913621988,
+    "block0_ln": 0.06896449909256615,
+    "block0_attn": 0.13665934392400708,
+    "block0_ffn": 0.1291109739848413,
+    "block1_ln": 0.031580259890918706,
+    "block1_attn": 0.09549485562583752,
+    "block1_ffn": 0.05792715848452189,
+    "ln_f": 0.004051402085837546,
+    "cell_head": 0.0059129788317710775,
+    "h_head": 0.0020671909311492914,
+    "w_head": 0.005940259156265418,
+    "op_embed": 0.00507494393209921
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 24000,
+   "train_s": 300.61,
+   "loss": 4.98567942486261e-09,
+   "cell_ce": 4.98567942486261e-09,
+   "size_ce": 0.0,
+   "grad_norm_mean": {
+    "embeddings": 0.030544709308734586,
+    "block0_ln": 0.030226090815733048,
+    "block0_attn": 0.06240800374334979,
+    "block0_ffn": 0.04726923873906406,
+    "block1_ln": 0.013452289771367879,
+    "block1_attn": 0.038086915063894666,
+    "block1_ffn": 0.027397006381863008,
+    "ln_f": 0.002093701223629134,
+    "cell_head": 0.002698935553468475,
+    "h_head": 0.0020202816111838727,
+    "w_head": 0.0022872009671552705,
+    "op_embed": 0.002438451487873981
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.96875,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.03125
+    },
+    "exact_vs_assigned_op_mean": 0.2421875
+   }
+  },
+  {
+   "step": 26000,
+   "train_s": 325.61,
+   "loss": 7.486027016057051e-07,
+   "cell_ce": 6.014540190335538e-07,
+   "size_ce": 2.9429739356601203e-07,
+   "grad_norm_mean": {
+    "embeddings": 0.040655735799879494,
+    "block0_ln": 0.039358049691537327,
+    "block0_attn": 0.08104548079048592,
+    "block0_ffn": 0.05579033345194488,
+    "block1_ln": 0.01695862817219167,
+    "block1_attn": 0.03906716677352204,
+    "block1_ffn": 0.034364863611753144,
+    "ln_f": 0.0023083721548813672,
+    "cell_head": 0.0035570370468204367,
+    "h_head": 0.004291808955379864,
+    "w_head": 2.603563893109146e-05,
+    "op_embed": 0.0035062599911666343
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.9921875,
+     "exact_true_dims": 0.9921875,
+     "dims": 1.0,
+     "cell_true_region": 0.999609375,
+     "fg_precision": 0.9995404411764706,
+     "fg_recall": 0.9995404411764706
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 0.9921875,
+   "mean_exact": 0.998046875,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.9921875,
+     "ROT90": 0.0,
+     "none": 0.0078125
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.998046875,
+    "min_follows_given_correct": 0.9921875,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 28000,
+   "train_s": 350.58,
+   "loss": 1.1904381608474068e-05,
+   "cell_ce": 1.188761780213099e-05,
+   "size_ce": 3.352759492258883e-08,
+   "grad_norm_mean": {
+    "embeddings": 0.04172342359567624,
+    "block0_ln": 0.038093070005587676,
+    "block0_attn": 0.07873243190602397,
+    "block0_ffn": 0.05835860383390935,
+    "block1_ln": 0.017122932161956556,
+    "block1_attn": 0.040461428568765945,
+    "block1_ffn": 0.0403631539648422,
+    "ln_f": 0.0024177494427201577,
+    "cell_head": 0.005402287479359571,
+    "h_head": 0.002283293003381431,
+    "w_head": 0.00015645110598027756,
+    "op_embed": 0.0036423025107933348
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 30000,
+   "train_s": 375.56,
+   "loss": 1.2417633588057697e-10,
+   "cell_ce": 1.2417633588057697e-10,
+   "size_ce": 0.0,
+   "grad_norm_mean": {
+    "embeddings": 0.046992801491288726,
+    "block0_ln": 0.042380091566189916,
+    "block0_attn": 0.08710422971191051,
+    "block0_ffn": 0.06506049267039878,
+    "block1_ln": 0.02138135164596628,
+    "block1_attn": 0.05018523530195699,
+    "block1_ffn": 0.040325255730123556,
+    "ln_f": 0.002573409259705089,
+    "cell_head": 0.0030602356574460287,
+    "h_head": 0.0015729830283047362,
+    "w_head": 0.00337805312940975,
+    "op_embed": 0.004168709821189947
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 32000,
+   "train_s": 400.53,
+   "loss": 2.691596591830603e-06,
+   "cell_ce": 2.691596591830603e-06,
+   "size_ce": 0.0,
+   "grad_norm_mean": {
+    "embeddings": 0.001873538792703256,
+    "block0_ln": 0.0017248673407336574,
+    "block0_attn": 0.003164478597578898,
+    "block0_ffn": 0.0024320794566015072,
+    "block1_ln": 0.0007275483244453647,
+    "block1_attn": 0.0016260700144360787,
+    "block1_ffn": 0.001879422205437645,
+    "ln_f": 0.00015367542348177236,
+    "cell_head": 0.0005352941112210151,
+    "h_head": 0.0001338602855337724,
+    "w_head": 9.687297818782279e-09,
+    "op_embed": 7.94769380923147e-05
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 34000,
+   "train_s": 425.52,
+   "loss": 2.7568131599764456e-07,
+   "cell_ce": 2.7568131599764456e-07,
+   "size_ce": 0.0,
+   "grad_norm_mean": {
+    "embeddings": 0.052723695127416904,
+    "block0_ln": 0.04955026770928929,
+    "block0_attn": 0.09658910110962556,
+    "block0_ffn": 0.06961540674487371,
+    "block1_ln": 0.023970529353414448,
+    "block1_attn": 0.05407093398913774,
+    "block1_ffn": 0.045133121804557134,
+    "ln_f": 0.0020726198228532607,
+    "cell_head": 0.00702180963083519,
+    "h_head": 0.0010178406141984424,
+    "w_head": 4.4740238289389924e-05,
+    "op_embed": 0.004714472395317775
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.9921875,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0078125
+    },
+    "exact_vs_assigned_op_mean": 0.248046875
+   }
+  },
+  {
+   "step": 36000,
+   "train_s": 450.48,
+   "loss": 2.72344465201968e-07,
+   "cell_ce": 2.593059491573513e-07,
+   "size_ce": 2.6077021431092362e-08,
+   "grad_norm_mean": {
+    "embeddings": 0.02069868967718577,
+    "block0_ln": 0.021461870379983164,
+    "block0_attn": 0.04201682491274648,
+    "block0_ffn": 0.027308557553523155,
+    "block1_ln": 0.009566095972741098,
+    "block1_attn": 0.019966736069661928,
+    "block1_ffn": 0.01799425414423065,
+    "ln_f": 0.0014578732027233062,
+    "cell_head": 0.003898772205916724,
+    "h_head": 0.00027114838013205,
+    "w_head": 0.0011988284220524523,
+    "op_embed": 0.001744362446242801
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 1.0,
+   "mean_exact": 1.0,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 1.0,
+    "min_follows_given_correct": 1.0,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  },
+  {
+   "step": 38000,
+   "train_s": 475.51,
+   "loss": 2.3673999294260284e-06,
+   "cell_ce": 2.3636746391275665e-06,
+   "size_ce": 7.450580152834618e-09,
+   "grad_norm_mean": {
+    "embeddings": 0.02898312610311563,
+    "block0_ln": 0.029781975912916408,
+    "block0_attn": 0.06530723791009149,
+    "block0_ffn": 0.038647989951632176,
+    "block1_ln": 0.014684156712281442,
+    "block1_attn": 0.03235281062157799,
+    "block1_ffn": 0.03145068404183704,
+    "ln_f": 0.0026031579859516086,
+    "cell_head": 0.003424484191360133,
+    "h_head": 0.004917789530243649,
+    "w_head": 0.0018005524107722313,
+    "op_embed": 0.003285185689538193
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 0.9921875,
+     "exact_true_dims": 0.9921875,
+     "dims": 1.0,
+     "cell_true_region": 0.9997395833333333,
+     "fg_precision": 0.9995888157894737,
+     "fg_recall": 0.9995888157894737
+    },
+    "ROT90": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    }
+   },
+   "complete_group": 0.9921875,
+   "mean_exact": 0.998046875,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.9921875,
+     "ROT90": 0.0,
+     "none": 0.0078125
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 1.0,
+     "none": 0.0
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 127,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.9921875,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.9921875
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.998046875,
+    "min_follows_given_correct": 0.9921875,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 0.984375,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.015625
+    },
+    "exact_vs_assigned_op_mean": 0.24609375
+   }
+  },
+  {
+   "step": 40000,
+   "train_s": 500.49,
+   "loss": 4.692852144216886e-06,
+   "cell_ce": 4.692852144216886e-06,
+   "size_ce": 0.0,
+   "grad_norm_mean": {
+    "embeddings": 0.004726209374596473,
+    "block0_ln": 0.004502293572159567,
+    "block0_attn": 0.008694775152227852,
+    "block0_ffn": 0.005695975000128497,
+    "block1_ln": 0.0016531925619978707,
+    "block1_attn": 0.003125287640386903,
+    "block1_ffn": 0.004307727678020597,
+    "ln_f": 0.00028087970508390846,
+    "cell_head": 0.001505333531965439,
+    "h_head": 7.665879559549796e-08,
+    "w_head": 4.697959701749147e-07,
+    "op_embed": 0.00031704265616436873
+   },
+   "per_op": {
+    "COPY": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPH": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "FLIPV": {
+     "exact": 1.0,
+     "exact_true_dims": 1.0,
+     "dims": 1.0,
+     "cell_true_region": 1.0,
+     "fg_precision": 1.0,
+     "fg_recall": 1.0
+    },
+    "ROT90": {
+     "exact": 0.953125,
+     "exact_true_dims": 0.953125,
+     "dims": 1.0,
+     "cell_true_region": 0.9976128472222223,
+     "fg_precision": 0.9988014914772727,
+     "fg_recall": 0.9945638020833334
+    }
+   },
+   "complete_group": 0.953125,
+   "mean_exact": 0.98828125,
+   "confusion": {
+    "COPY": {
+     "COPY": 1.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPH": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "FLIPV": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 1.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "ROT90": {
+     "COPY": 0.0,
+     "FLIPH": 0.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.953125,
+     "none": 0.046875
+    }
+   },
+   "token_changed": {
+    "COPY->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "COPY->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.953125,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.953125
+    },
+    "FLIPH->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->FLIPV": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPH->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.953125,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.953125
+    },
+    "FLIPV->COPY": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->FLIPH": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "FLIPV->ROT90": {
+     "n_original_correct": 128,
+     "follows_new_token_given_original_correct": 0.953125,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 0.953125
+    },
+    "ROT90->COPY": {
+     "n_original_correct": 122,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPH": {
+     "n_original_correct": 122,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    },
+    "ROT90->FLIPV": {
+     "n_original_correct": 122,
+     "follows_new_token_given_original_correct": 1.0,
+     "output_changed_given_original_correct": 1.0,
+     "still_old_op_output": 0.0,
+     "follows_new_token_unconditional": 1.0
+    }
+   },
+   "token_changed_summary": {
+    "mean_follows_given_correct": 0.98828125,
+    "min_follows_given_correct": 0.953125,
+    "mean_output_changed_given_correct": 1.0
+   },
+   "token_removed": {
+    "output_matches_op": {
+     "COPY": 0.0,
+     "FLIPH": 1.0,
+     "FLIPV": 0.0,
+     "ROT90": 0.0,
+     "none": 0.0
+    },
+    "exact_vs_assigned_op_mean": 0.25
+   }
+  }
+ ],
+ "train_s": 500.49,
+ "final_by_depth": {
+  "1": {
+   "COPY": 0.0,
+   "FLIPH": 0.0,
+   "FLIPV": 0.0,
+   "ROT90": 0.0
+  },
+  "2": {
+   "COPY": 1.0,
+   "FLIPH": 1.0,
+   "FLIPV": 1.0,
+   "ROT90": 0.953125
+  },
+  "4": {
+   "COPY": 0.6953125,
+   "FLIPH": 0.53125,
+   "FLIPV": 0.6171875,
+   "ROT90": 0.46875
+  }
+ }
+}
