@@ -1,0 +1,18 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task6cr:smoke",
+   "cpu_s": 0.62,
+   "status": "ok",
+   "pid": 26601
+  },
+  {
+   "name": "task6cr:profile",
+   "cpu_s": 0.68,
+   "status": "ok",
+   "pid": 26603
+  }
+ ],
+ "used_s": 1.3
+}

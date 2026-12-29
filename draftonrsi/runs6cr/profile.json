@@ -1,0 +1,10 @@
+{
+ "original_adapt_K8_cpu_ms": 2.9609499999999955,
+ "original_meta_step_cpu_ms": 20.748950000000004,
+ "original_monitor_probe_cpu_ms": 4.40700000000005,
+ "original_params": 22054,
+ "stabilized_adapt_K8_cpu_ms": 3.378700000000001,
+ "stabilized_meta_step_cpu_ms": 5.614150000000007,
+ "stabilized_monitor_probe_cpu_ms": 4.649999999999821,
+ "stabilized_params": 22438
+}

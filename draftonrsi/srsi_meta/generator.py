@@ -35,6 +35,8 @@ VARIANTS = {
 }
 N_FEAT, H, C, E_SLOT, CTX_IN = 12, 32, 64, 16, 107
 GRAD_FEATS = slice(0, 7)                           # features 1-7 use gradients
+LOG_MULT_MAX = math.log(10.0)                      # stabilised: step-size / residual multipliers in [0.1, 10]
+SAT_DERIV = 0.01                                   # an output is "saturated" when its bound's derivative is below this
 FEAT_EMA = (0.5, 0.9, 0.99)
 MOD_TYPES = {"qkv": (0, 0), "proj": (0, 1), "ff1": (1, 0), "ff2": (1, 1)}
 
@@ -42,8 +44,13 @@ MOD_TYPES = {"qkv": (0, 0), "proj": (0, 1), "ff1": (1, 0), "ff2": (1, 1)}
 class UpdateGenerator(nn.Module):
     dense = False
 
-    def __init__(self, space, lr0, variant="G1", sigma0=1.0, n_slots=None, rule_dim=128, log_components=False):
+    def __init__(self, space, lr0, variant="G1", sigma0=1.0, n_slots=None, rule_dim=128, log_components=False, stabilized=False):
+        """stabilized=False reproduces the Task 6B / 6C generator exactly. stabilized=True (Task 6C-R): symlog
+        of raw context statistics and LayerNorm on learned context representations; FiLM gain 1 + 0.5 tanh,
+        bias tanh; softsign instead of tanh for the update modulation and residual bounds; step-size and
+        residual multipliers exp(L tanh(raw / L)) with L = ln 10. Every change is the identity at initialisation."""
         super().__init__()
+        self.stabilized, self.monitor_on, self.last_monitor = bool(stabilized), False, None
         n_slots = 2 * space.n if n_slots is None else n_slots           # one slot per (matrix, factor); 32 for the grid model
         self.log_components = log_components
         assert variant in VARIANTS
@@ -57,6 +64,8 @@ class UpdateGenerator(nn.Module):
         self.film = nn.Linear(C, 4 * H)
         for m in (self.coord_out, self.film):
             nn.init.zeros_(m.weight); nn.init.zeros_(m.bias)
+        if self.stabilized:                                                  # deterministic init: no RNG consumed
+            self.ln_enc, self.ln_c1, self.ln_c2 = nn.LayerNorm(C), nn.LayerNorm(C), nn.LayerNorm(C)
         # static slot descriptors (6 dims): log in, log out, network, block, module-type bits
         desc = []
         for l, (name, (o, i)) in enumerate(zip(space.names, space.shapes)):
@@ -79,18 +88,62 @@ class UpdateGenerator(nn.Module):
 
     def _context(self, feats, state, layout, ts_grads_rms, cos_prev, rel, k, K):
         rv = feats["rule_vecs"]
-        enc = self.enc_summary(torch.cat([rv.mean(0), rv.std(0, unbiased=False)]))          # 64
+        summ = torch.cat([rv.mean(0), rv.std(0, unbiased=False)])
+        if self.stabilized:
+            summ = self.symlog(summ)
+        enc = self.enc_summary(summ)                                                      # 64
+        if self.stabilized:
+            enc = self.ln_enc(enc)
         stats = feats["task_stats"]                                                       # 8
         step = torch.zeros(9, device=enc.device, dtype=enc.dtype); step[0] = k / K; step[min(k, 8)] = 1.0
         stats = stats.to(enc.dtype)
+        raw_stats = stats
+        if self.stabilized:
+            stats = self.symlog(stats)
+        prevs = []
         rows = []
         for i, (slot, l, fac, _) in enumerate(layout):
             prev = torch.stack([rel[l], state["du"][i].pow(2).mean().sqrt(),
                                 cos_prev[i] if self.cfg["grad_feats"] else torch.zeros((), device=enc.device, dtype=enc.dtype),
                                 ts_grads_rms[i] if self.cfg["grad_feats"] else torch.zeros((), device=enc.device, dtype=enc.dtype)]).to(enc.dtype)
+            prevs.append(prev)
+            if self.stabilized:
+                prev = self.symlog(prev)
             rows.append(torch.cat([enc, stats, self.slot_emb.weight[slot], self.slot_desc[slot], step, prev]))
-        c = self.ctx2(F.gelu(self.ctx1(torch.stack(rows))))
+        h = self.ctx1(torch.stack(rows))
+        if self.stabilized:
+            h = self.ln_c1(h)
+        c = self.ctx2(F.gelu(h))
+        if self.stabilized:
+            c = self.ln_c2(c)
+        if self.monitor_on:
+            P = torch.stack(prevs).detach()
+            self._mon.update({"ctx_raw_residual_summary_absmax": float(torch.cat([rv.mean(0), rv.std(0, unbiased=False)]).detach().abs().max()),
+                              "ctx_raw_task_stats_absmax": float(raw_stats.detach().abs().max()), "ctx_raw_task_stats": raw_stats.detach().tolist(),
+                              "ctx_raw_prev_absmax": float(P.abs().max()),
+                              "ctx_enc_norm": float(enc.detach().norm()), "ctx_h1_rms": float(h.detach().pow(2).mean().sqrt()),
+                              "ctx_out_rms": float(c.detach().pow(2).mean().sqrt()), "ctx_out_absmax": float(c.detach().abs().max())})
         return c                                                                          # [n_tensors, 64]
+
+    # ------------------------------------------------------------ bounded maps (original vs stabilised)
+    @staticmethod
+    def symlog(x):
+        return torch.sign(x) * torch.log1p(x.abs())
+
+    def _mult(self, raw):
+        return torch.exp(LOG_MULT_MAX * torch.tanh(raw / LOG_MULT_MAX)) if self.stabilized else torch.exp(raw)
+
+    def _bound(self, o):
+        return F.softsign(o) if self.stabilized else torch.tanh(o)
+
+    def _bound_deriv(self, o):
+        return 1.0 / (1.0 + o.abs()) ** 2 if self.stabilized else 1.0 - torch.tanh(o) ** 2
+
+    def _film(self, g, b):
+        return ((1 + 0.5 * torch.tanh(g)), torch.tanh(b)) if self.stabilized else ((1 + g), b)
+
+    def multipliers(self):
+        return {"alpha": self._mult(self.log_alpha).detach().tolist(), "sigma": self._mult(self.log_sigma).detach().tolist()}
 
     @staticmethod
     def _norm(x):
@@ -111,6 +164,8 @@ class UpdateGenerator(nn.Module):
             new_state["m"].append(m); new_state["v"].append(v); ms.append(m); ds.append(denom); bcs.append(bc1)
         use_net = self.cfg["residual"] or self.cfg["modulate"]
         o1 = o2 = None
+        if self.monitor_on:
+            self._mon = {"step": k}
         if use_net:
             sk = feats["sketch"]; act = feats["act"]
             rel = [sg(r) for r in space.rel_norms(st)]
@@ -138,9 +193,22 @@ class UpdateGenerator(nn.Module):
                 f = torch.cat([torch.zeros_like(f[:, GRAD_FEATS]), f[:, 7:]], -1)
             idx = torch.repeat_interleave(torch.arange(len(sizes), device=f.device), torch.tensor(sizes, device=f.device))
             g1, b1, g2, b2 = fm[idx].split(H, dim=-1)                                     # per-coordinate FiLM (gathered by tensor)
-            h = F.gelu((1 + g1) * self.coord1(f) + b1)
-            h = F.gelu((1 + g2) * self.coord2(h) + b2)
-            o = self.coord_out(h)                                                         # one batched call per step
+            G1_, B1_ = self._film(g1, b1); G2_, B2_ = self._film(g2, b2)
+            h1 = F.gelu(G1_ * self.coord1(f) + B1_)
+            h2 = F.gelu(G2_ * self.coord2(h1) + B2_)
+            o = self.coord_out(h2)                                                        # one batched call per step
+            if self.monitor_on:
+                d = self._bound_deriv(o.detach())
+                G = torch.cat([G1_, G2_], -1).detach(); Bb = torch.cat([B1_, B2_], -1).detach()
+                self._mon.update({"film_gain_min": float(G.min()), "film_gain_max": float(G.max()), "film_gain_absdev_mean": float((G - 1).abs().mean()),
+                                  "film_bias_absmax": float(Bb.abs().max()), "film_bias_absmean": float(Bb.abs().mean()),
+                                  "coord_h1_rms": float(h1.detach().pow(2).mean().sqrt()), "coord_h2_rms": float(h2.detach().pow(2).mean().sqrt()),
+                                  "coord_h2_absmax": float(h2.detach().abs().max()),
+                                  **{f"{n}_abs_{q}": float(o.detach()[:, j].abs().quantile(qq)) for j, n in ((0, "o1"), (1, "o2")) for q, qq in (("median", 0.5), ("p99", 0.99))},
+                                  **{f"{n}_abs_max": float(o.detach()[:, j].abs().max()) for j, n in ((0, "o1"), (1, "o2"))},
+                                  **{f"{n}_deriv_mean": float(d[:, j].mean()) for j, n in ((0, "o1"), (1, "o2"))},
+                                  **{f"{n}_saturated_share": float((d[:, j] < SAT_DERIV).double().mean()) for j, n in ((0, "o1"), (1, "o2"))},
+                                  "features_absmax": float(f.detach().abs().max()), "features_rms": float(f.detach().pow(2).mean().sqrt())})
             o1 = [x.reshape(sh[3]) for x, sh in zip(o[:, 0].split(sizes), layout)]
             o2 = [x.reshape(sh[3]) for x, sh in zip(o[:, 1].split(sizes), layout)]
         else:
@@ -149,24 +217,29 @@ class UpdateGenerator(nn.Module):
                     new_state["e"][j].append(state["e"][j][i])
                 new_state["s2"].append(state["s2"][i])
         out, comps = [], []
+        log_comp = self.log_components or self.monitor_on
         for i, ((slot, l, fac, shape), p, m, denom, bc1) in enumerate(zip(layout, ts, ms, ds, bcs)):
-            alpha_scale = torch.exp(self.log_alpha[slot])
+            alpha_scale = self._mult(self.log_alpha[slot])
             if self.cfg["base"] is not None:
                 scale = alpha_scale if self.cfg["base"] == "learned" else torch.ones((), device=p.device, dtype=p.dtype)
                 if self.cfg["modulate"]:
-                    scale = scale * (1 + torch.tanh(o1[i]))
+                    scale = scale * (1 + self._bound(o1[i]))
                 q = torch.addcdiv(p, m * scale, denom, value=-(self.lr0 / bc1))
             else:
                 q = p
             q_base = q
             if self.cfg["residual"]:
-                amp = (alpha_scale if self.cfg["base"] != "fixed" else 1.0) * self.sigma0 * torch.exp(self.log_sigma[slot])
-                q = q + self.lr0 * amp * torch.tanh(o2[i])
-            if self.log_components:                                             # diagnostics only; no effect on q
+                amp = (alpha_scale if self.cfg["base"] != "fixed" else 1.0) * self.sigma0 * self._mult(self.log_sigma[slot])
+                q = q + self.lr0 * amp * self._bound(o2[i])
+            if log_comp:                                                        # diagnostics only; no effect on q
                 comps.append({"conventional": float((q_base - p).detach().norm()), "learned": float((q - q_base).detach().norm()),
                               "cos": float(F.cosine_similarity((q_base - p).detach().reshape(1, -1), (q - q_base).detach().reshape(1, -1), eps=1e-30)[0])})
             new_state["du"].append(sg(q - p))
             out.append(q)
         if self.log_components:
             self.last_components = comps
+        if self.monitor_on:
+            self._mon.update({"alpha_mult": self._mult(self.log_alpha).detach().tolist(), "sigma_mult": self._mult(self.log_sigma).detach().tolist(),
+                              "components": comps})
+            self.last_monitor = (self.last_monitor or []) + [self._mon]
         return out, new_state

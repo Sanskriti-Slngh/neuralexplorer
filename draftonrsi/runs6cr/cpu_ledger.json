@@ -1,0 +1,12 @@
+{
+ "cap_s": 120.0,
+ "runs": [
+  {
+   "name": "task6cr:reproduce",
+   "cpu_s": 3.04,
+   "status": "ok",
+   "pid": 26513
+  }
+ ],
+ "used_s": 3.04
+}

@@ -242,8 +242,48 @@ def param_groups(gen):
     return g
 
 
+def probe_generator(model, space, gen, task, K, dev, tau=0.5):
+    """Saturation monitor: one adaptation on a fixed probe task with the generator's monitor on (support only).
+    Returns the per-inner-step summaries (activations, FiLM, outputs, derivatives, multipliers, components)."""
+    gen.monitor_on, gen.last_monitor = True, None
+    try:
+        with torch.enable_grad():
+            st, lg = adapt_linear(model, space, gen, task["support"], K, dev, tau=tau)
+    finally:
+        gen.monitor_on = False
+    mon = gen.last_monitor or []
+    gen.last_monitor = None
+    return {"inner_steps": mon, "saturated_steps": [any(x) for x in lg["saturated"]]}
+
+
+def health_summary(probe, gnorms, gen):
+    """Condensed saturation / health record of one monitor check (definitions in TASK6CR_PREREG.md)."""
+    steps = [m for m in probe["inner_steps"] if "o1_saturated_share" in m]
+    net = {k: v for k, v in gnorms.items() if k not in ("log_alpha", "log_sigma")}
+    finite = all(bool(torch.isfinite(p).all()) for p in gen.parameters())
+    out = {"params_finite": finite, "network_grad_norm": float(sum(v for v in net.values())),
+           "trust_region_saturation_rate": float(np.mean(probe["saturated_steps"])) if probe["saturated_steps"] else 0.0,
+           "multipliers": gen.multipliers(), "weight_norms": {n.split(".")[0] + ("." + n.split(".")[1] if "." in n else ""): float(p.detach().norm()) for n, p in gen.named_parameters()}}
+    if steps:
+        for key in ("o1_saturated_share", "o2_saturated_share", "o1_abs_max", "o2_abs_max", "o1_abs_median", "o2_abs_median",
+                    "film_gain_min", "film_gain_max", "film_bias_absmax", "coord_h2_rms", "coord_h2_absmax", "ctx_out_rms", "ctx_out_absmax",
+                    "ctx_raw_task_stats_absmax", "ctx_raw_residual_summary_absmax", "ctx_raw_prev_absmax", "features_absmax"):
+            vals = [m[key] for m in steps if key in m]
+            if vals:
+                out[key + "_max_over_inner_steps"] = float(np.max(vals))
+        comps = [c for m in steps for c in m.get("components", [])]
+        learned = [c["learned"] for c in comps]; conv = [c["conventional"] for c in comps]
+        out["learned_component_norm_mean"] = float(np.mean(learned)) if learned else 0.0
+        out["conventional_component_norm_mean"] = float(np.mean(conv)) if conv else 0.0
+        out["learned_component_norm_cv"] = float(np.std(learned) / (np.mean(learned) + 1e-30)) if learned else 0.0
+        out["learned_conventional_cos_mean"] = float(np.mean([c["cos"] for c in comps])) if comps else 0.0
+        out["all_finite"] = finite and all(np.isfinite(v) for m in steps for k, v in m.items() if isinstance(v, float))
+    return out
+
+
 def meta_train_linear(env, model, space, gen, task_fn, n_steps, K, dev, lr=1e-3, meta_batch=8, mode="first", tau=0.5,
-                      log_every=25, ckpt=None, ckpt_every=None, resume=None, time_cap=None, warm=0.05, floor=0.05, stop_at=None):
+                      log_every=25, ckpt=None, ckpt_every=None, resume=None, time_cap=None, warm=0.05, floor=0.05, stop_at=None,
+                      monitor_task=None, monitor_every=None, eval_task=None):
     opt = torch.optim.AdamW(gen.parameters(), lr=lr, weight_decay=0.0, betas=(0.9, 0.95))
     log = {"curve": [], "meta_steps": 0, "adapt_fwd": 0, "adapt_bwd": 0, "wall_s": 0.0, "mode": mode, "K": K}
     start = 0
@@ -266,10 +306,24 @@ def meta_train_linear(env, model, space, gen, task_fn, n_steps, K, dev, lr=1e-3,
                 acc[k] = acc.get(k, 0.0) + v / meta_batch
         gnorms = {k: float(torch.sqrt(sum(p.grad.pow(2).sum() for p in ps if p.grad is not None))) if any(p.grad is not None for p in ps) else 0.0
                   for k, ps in param_groups(gen).items()}
+        if not np.isfinite(sum(acc.values())) or not all(np.isfinite(v) for v in gnorms.values()):
+            log["nonfinite_at_step"] = step                                   # numerical failure: stop and record
+            break
         gn = float(torch.nn.utils.clip_grad_norm_(gen.parameters(), 1.0))
         opt.step(); log["meta_steps"] = step; log["wall_s"] = time.time() - t0
         if step % log_every == 0 or step == 1:
             log["curve"].append({"step": step, "t": round(log["wall_s"], 2), "grad_norm": gn, "group_grad_norms": gnorms, **acc})
+        if monitor_task is not None and monitor_every and (step % monitor_every == 0 or step == 1 or step == n_steps):
+            t1 = time.time()
+            pr = probe_generator(model, space, gen, monitor_task, K, dev, tau)
+            row = {"step": step, "group_grad_norms": gnorms, **health_summary(pr, gnorms, gen)}
+            if eval_task is not None:
+                with torch.enable_grad():
+                    stq, _ = adapt_linear(model, space, gen, eval_task["support"], K, dev, tau=tau)
+                row["eval_task_normalised_residual"] = edit_metrics(env, eval_task, dense_of(space, stq))["normalised_residual"]
+            log.setdefault("monitor", []).append(row)
+            log.setdefault("monitor_raw", []).append({"step": step, "probe": pr["inner_steps"]})
+            log["monitor_s"] = log.get("monitor_s", 0.0) + time.time() - t1
         stop = (time_cap is not None and log["wall_s"] > time_cap) or (stop_at is not None and step >= stop_at)
         if ckpt and ((ckpt_every and step % ckpt_every == 0) or step == n_steps or stop):
             torch.save({"gen": gen.state_dict(), "opt": opt.state_dict(), "step": step, "log": log}, ckpt)
