@@ -260,24 +260,24 @@ def main():
         fam = {u: g.split("/")[-1] for u, g in fam.items()}
         split = json.loads((ROOT / cfg["split_file"]).read_text())
         out = {"selected": info, "device": "Apple M5 GPU (PyTorch MPS)"}
+        ev = ROOT / "runs2b/eval"; ev.mkdir(parents=True, exist_ok=True)
+
+        def checkpoint_out():
+            (ev / "final_eval.json").write_text(json.dumps(out, indent=1, default=float))
+        # held-out sets first: they are the primary results (partial results are saved after each)
+        rep_h, samples_h = run_set(model, d, "base", d.uids("base", "heldout_instances"), dev, fam)
+        out["heldout"] = analyse(rep_h); out["criteria_heldout"] = criteria(out["heldout"]); checkpoint_out(); budget.heartbeat()
+        rep_d, _ = run_set(model, d, "devval", d.uids("devval", "eval"), dev, fam)
+        out["devval"] = analyse(rep_d); checkpoint_out(); budget.heartbeat()
         tg = d.training_targets("base", "train")
         rep_iv, _ = run_set(model, d, "base", split["instval"], dev, fam, local_targets=tg)
-        budget.heartbeat()
-        rep_h, samples_h = run_set(model, d, "base", d.uids("base", "heldout_instances"), dev, fam)
-        budget.heartbeat()
-        rep_d, samples_d = run_set(model, d, "devval", d.uids("devval", "eval"), dev, fam)
-        budget.heartbeat()
-        out["instval_selection_set"] = analyse(rep_iv)
-        out["heldout"] = analyse(rep_h)
-        out["devval"] = analyse(rep_d)
-        out["criteria_heldout"] = criteria(out["heldout"])
+        out["instval_selection_set"] = analyse(rep_iv); checkpoint_out(); budget.heartbeat()
         rng = np.random.default_rng(0)
-        tsel = sorted(rng.choice(len(samples_h), 256, replace=False).tolist())
-        out["timing_ms_per_episode"] = timed_depths(model, [samples_h[i] for i in tsel], dev)
-        out["timing_note"] = "fixed-depth forward passes (final read-out only), 256 held-out query inputs, best of 2, batch 8192 tokens"
+        tsel = sorted(rng.choice(len(samples_h), 160, replace=False).tolist())
+        out["timing_ms_per_episode"] = timed_depths(model, [samples_h[i] for i in tsel], dev, reps=1)
+        out["timing_note"] = "fixed-depth forward passes (final read-out only), 160 held-out query inputs, one timed pass after warm-up, 8192-token batches"
         out["wall_s"] = round(time.time() - t0, 1)
-        ev = ROOT / "runs2b/eval"; ev.mkdir(parents=True, exist_ok=True)
-        (ev / "final_eval.json").write_text(json.dumps(out, indent=1, default=float))
+        checkpoint_out()
         print(json.dumps(out["criteria_heldout"], indent=1, default=float))
         print("wall", out["wall_s"])
 

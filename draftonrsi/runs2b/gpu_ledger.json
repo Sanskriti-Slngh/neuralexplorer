@@ -15,7 +15,14 @@
    "status": "interrupted_power_loss",
    "pid": 73804,
    "note": "battery died ~22:02; wall_s = last heartbeat (2243.3 s) + 30 s heartbeat interval (conservative upper bound)"
+  },
+  {
+   "name": "train2b:train",
+   "start": 1798528595.505727,
+   "wall_s": 997.95,
+   "status": "ok",
+   "pid": 4179
   }
  ],
- "used_s": 2315.1
+ "used_s": 3313.05
 }
