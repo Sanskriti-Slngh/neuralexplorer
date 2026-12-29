@@ -30,7 +30,13 @@
    "cpu_s": 1.96,
    "status": "ok",
    "pid": 29197
+  },
+  {
+   "name": "task6ct:posthoc",
+   "cpu_s": 4.32,
+   "status": "ok",
+   "pid": 29637
   }
  ],
- "used_s": 11.49
+ "used_s": 15.81
 }

@@ -84,7 +84,67 @@
    "cpu_s": 79.58,
    "status": "ok",
    "pid": 28693
+  },
+  {
+   "name": "task6ct:rank4:validate",
+   "cpu_s": 0.28,
+   "status": "ok",
+   "pid": 29311
+  },
+  {
+   "name": "task6ct:rank4:tune",
+   "cpu_s": 1.98,
+   "status": "ok",
+   "pid": 29340
+  },
+  {
+   "name": "task6ct:rank4:pilot:G1",
+   "cpu_s": 57.35,
+   "status": "ok",
+   "pid": 29349
+  },
+  {
+   "name": "task6ct:rank4:pilot:metasgd",
+   "cpu_s": 13.63,
+   "status": "ok",
+   "pid": 29371
+  },
+  {
+   "name": "task6ct:rank4:select",
+   "cpu_s": 0.0,
+   "status": "ok",
+   "pid": 29386
+  },
+  {
+   "name": "task6ct:rank4:train:G1",
+   "cpu_s": 96.5,
+   "status": "ok",
+   "pid": 29412
+  },
+  {
+   "name": "task6ct:rank4:train:metasgd",
+   "cpu_s": 21.97,
+   "status": "ok",
+   "pid": 29446
+  },
+  {
+   "name": "task6ct:rank4:eval",
+   "cpu_s": 15.97,
+   "status": "ok",
+   "pid": 29462
+  },
+  {
+   "name": "task6ct:rank4:diag",
+   "cpu_s": 13.42,
+   "status": "ok",
+   "pid": 29497
+  },
+  {
+   "name": "task6ct:rank4:fo_so",
+   "cpu_s": 98.17,
+   "status": "ok",
+   "pid": 29520
   }
  ],
- "used_s": 501.74
+ "used_s": 821.01
 }

@@ -1,0 +1,122 @@
+{
+ "runs6ct|test_in|SGD_dense_minus_G1_K8": {
+  "mean": 0.1187,
+  "lo": 0.0984,
+  "hi": 0.1396
+ },
+ "runs6ct|test_in|LoRA_Adam_minus_G1_K8": {
+  "mean": 0.2318,
+  "lo": 0.2063,
+  "hi": 0.2587
+ },
+ "runs6ct|test_in|SGD_dense_minus_G1_K16": {
+  "mean": 0.0497,
+  "lo": 0.0355,
+  "hi": 0.0648
+ },
+ "runs6ct|test_in|SGD_dense_minus_G1_K2": {
+  "mean": -0.4039,
+  "lo": -0.4693,
+  "hi": -0.3291
+ },
+ "runs6ct|test_out|SGD_dense_minus_G1_K8": {
+  "mean": 0.0847,
+  "lo": 0.0661,
+  "hi": 0.1038
+ },
+ "runs6ct|test_out|LoRA_Adam_minus_G1_K8": {
+  "mean": 0.2232,
+  "lo": 0.2012,
+  "hi": 0.2463
+ },
+ "runs6ct|test_out|SGD_dense_minus_G1_K16": {
+  "mean": 0.0361,
+  "lo": 0.0241,
+  "hi": 0.0494
+ },
+ "runs6ct|test_out|SGD_dense_minus_G1_K2": {
+  "mean": -0.4012,
+  "lo": -0.4651,
+  "hi": -0.3392
+ },
+ "runs6ct|test_unstr|SGD_dense_minus_G1_K8": {
+  "mean": 0.1099,
+  "lo": 0.093,
+  "hi": 0.1273
+ },
+ "runs6ct|test_unstr|LoRA_Adam_minus_G1_K8": {
+  "mean": 0.2364,
+  "lo": 0.2064,
+  "hi": 0.2684
+ },
+ "runs6ct|test_unstr|SGD_dense_minus_G1_K16": {
+  "mean": 0.0544,
+  "lo": 0.0422,
+  "hi": 0.0676
+ },
+ "runs6ct|test_unstr|SGD_dense_minus_G1_K2": {
+  "mean": -0.3741,
+  "lo": -0.4428,
+  "hi": -0.2956
+ },
+ "runs6ct/rank4|test_in|SGD_dense_minus_G1_K8": {
+  "mean": 0.0243,
+  "lo": 0.0133,
+  "hi": 0.035
+ },
+ "runs6ct/rank4|test_in|LoRA_Adam_minus_G1_K8": {
+  "mean": 0.132,
+  "lo": 0.122,
+  "hi": 0.1422
+ },
+ "runs6ct/rank4|test_in|SGD_dense_minus_G1_K16": {
+  "mean": 0.0023,
+  "lo": -0.0025,
+  "hi": 0.0073
+ },
+ "runs6ct/rank4|test_in|SGD_dense_minus_G1_K2": {
+  "mean": -0.4,
+  "lo": -0.4223,
+  "hi": -0.3778
+ },
+ "runs6ct/rank4|test_out|SGD_dense_minus_G1_K8": {
+  "mean": 0.0207,
+  "lo": 0.0125,
+  "hi": 0.0288
+ },
+ "runs6ct/rank4|test_out|LoRA_Adam_minus_G1_K8": {
+  "mean": 0.1276,
+  "lo": 0.1172,
+  "hi": 0.1385
+ },
+ "runs6ct/rank4|test_out|SGD_dense_minus_G1_K16": {
+  "mean": -0.003,
+  "lo": -0.0074,
+  "hi": 0.0014
+ },
+ "runs6ct/rank4|test_out|SGD_dense_minus_G1_K2": {
+  "mean": -0.3789,
+  "lo": -0.4033,
+  "hi": -0.355
+ },
+ "runs6ct/rank4|test_unstr|SGD_dense_minus_G1_K8": {
+  "mean": -0.0914,
+  "lo": -0.1048,
+  "hi": -0.0785
+ },
+ "runs6ct/rank4|test_unstr|LoRA_Adam_minus_G1_K8": {
+  "mean": 0.099,
+  "lo": 0.0823,
+  "hi": 0.1166
+ },
+ "runs6ct/rank4|test_unstr|SGD_dense_minus_G1_K16": {
+  "mean": -0.0059,
+  "lo": -0.0118,
+  "hi": -0.0004
+ },
+ "runs6ct/rank4|test_unstr|SGD_dense_minus_G1_K2": {
+  "mean": -0.4892,
+  "lo": -0.507,
+  "hi": -0.4696
+ }
+}
