@@ -1,0 +1,21 @@
+{
+ "task": "5E: demonstration-conditioned rule induction",
+ "written": "2026-12-29, before any 5E training",
+ "init": "runs5d/ckpt/step040000.pt (sha256 852a0e42...f7f3), verified unchanged before and after every stage",
+ "primary_arm": "frozen: 5D backbone frozen; DemoEncoder (demonstrations only) -> continuous rule vector in the conditioning-token slot; trained by the query loss at loop 2",
+ "joint_arm_rule": "run ONLY if the frozen arm fails any success criterion on the MONITOR set at the end of its training; starts from the 5D backbone + the frozen arm's final encoder; backbone lr 1e-4, encoder lr 3e-4; same schedule",
+ "scratch_arm_rule": "run if the remaining training budget covers it (estimated cost x 1.15): seed-0 backbone + fresh encoder, all trainable, the SAME episodes and steps as the frozen arm",
+ "budget_allocation": "frozen <= 40% and joint <= 25% of the 900 GPU-s training cap; step counts set from the measured profile",
+ "evaluation": "fresh FINAL set (128 counterfactual groups = 512 episodes, 120 pairing-dependent episodes; never used for monitoring or decisions), scored ONCE after all training; loop 2 primary, loops 1 and 4 diagnostic",
+ "success_criteria_on_final_set": {
+  "overall_exact": ">= 0.90 (group episodes, balanced over the 4 ops)",
+  "every_op_exact": ">= 0.80",
+  "complete_counterfactual_group": ">= 0.75",
+  "changed_rule_given_original_correct": ">= 0.85 (within-group ordered pairs: member j exact given member i exact)",
+  "no_demonstrations_matched_groups": "<= 0.25 average exact"
+ },
+ "success": "an arm succeeds if it meets all five; the primary question is the frozen arm",
+ "reported_separately": ["pairing-dependent episodes: exact, per operation pair, re-paired demonstrations (should follow the other op), shuffled", "shuffled and mismatched demonstrations", "fg precision / recall per op", "references: explicit op token, no token / no demonstrations"],
+ "schedule": "AdamW (0.9, 0.95), no weight decay, clip 1.0, 5% linear warm-up then cosine to 5% of peak",
+ "budget": {"training_gpu_s_cap": 900, "profile_gpu_s_cap": 120, "evaluation_gpu_s_cap": 300, "tests": "CPU, reported separately"}
+}

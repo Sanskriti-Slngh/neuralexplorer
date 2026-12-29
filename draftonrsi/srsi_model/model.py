@@ -175,9 +175,17 @@ class LoopedReasoner(nn.Module):
             ext = torch.cat([self.pe_row[rr.clamp_min(0)], self.pe_col[rc.clamp_min(0)]], -1)
             x = x + self.extent(ext) * known
         if "op_mask" in batch:
-            if not self.cfg.n_ops:
-                raise KeyError("batch has an operation token but the model has n_ops = 0")
-            x = torch.where(batch["op_mask"][..., None], self.op_embed(batch["op"]), x)
+            if "rule_vec" in batch:
+                # Task 5E: a continuous rule vector [B, d] (from a demonstration encoder) fills the
+                # conditioning-token slot instead of op_embed[op]; no operation id is used.
+                if "op" in batch:
+                    raise KeyError("a batch carries either rule_vec or op, never both")
+                v = batch["rule_vec"][:, None, :].expand_as(x)
+            else:
+                if not self.cfg.n_ops:
+                    raise KeyError("batch has an operation token but the model has n_ops = 0")
+                v = self.op_embed(batch["op"])
+            x = torch.where(batch["op_mask"][..., None], v, x)
         return x
 
     def read(self, h, batch, canvas_side):
