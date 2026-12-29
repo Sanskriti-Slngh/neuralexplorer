@@ -355,8 +355,9 @@ def stage_p2():
             shard = get_shard()
             tb = time.time()
             seg = min(next_eval, CFG["train_s"]) - trained_s
-            why = train_steps(model, opt, pack_units(shard, CFG["max_tokens"], prng), dev, rng, sched, state, log,
-                              deadline=tb + seg, cpu_limit=cpu_limit)
+            batches = [bt for _ in range(CFG["passes_per_shard"]) for bt in pack_units(shard, CFG["max_tokens"], prng)]
+            state["unique_episodes"] = state.get("unique_episodes", 0) + sum(len(u) for u in shard)
+            why = train_steps(model, opt, batches, dev, rng, sched, state, log, deadline=tb + seg, cpu_limit=cpu_limit)
             trained_s += time.time() - tb
             if why in ("nonfinite", "cpu_budget"):
                 break
@@ -380,7 +381,8 @@ def stage_p2():
                    "train_s": round(trained_s, 1), "wall_s": round(time.time() - t0, 1), "depth_counts": state["depth_counts"],
                    "median_step_s": float(np.median(state["step_times"])), "producer_wait_s": round(state["wait_s"], 1),
                    "shards": state["shards"], "stream": state.get("stream"), "cpu_s_process_and_children": round(cpu_now() - c0, 1),
-                   "planned_steps": planned, "final_lr": sched(state["step"]), "n_params": count_parameters(model)}
+                   "planned_steps": planned, "final_lr": sched(state["step"]), "n_params": count_parameters(model),
+                   "unique_episodes_fetched": state.get("unique_episodes"), "passes_per_shard": CFG["passes_per_shard"]}
         torch.save({"model": model.state_dict(), "model_config": mcfg.__dict__, "step": state["step"],
                     "provenance": {"dataset": "srsi-env-p0-v1", "created_by": "scripts/task5b_train.py", "init": "scratch"}}, OUT / "final.pt")
         (OUT / "p2.json").write_text(json.dumps({"summary": summary, "profile": prof, "train_log": log, "evals": evals}, indent=1, default=float))
