@@ -1,0 +1,4718 @@
+{
+ "generators": [
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskbNToUif2Y2QempJv3jPMba",
+   "tags": [
+    "geom",
+    "recolour_map"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 5x5.",
+    "The input grids contain a single object, 4-way connected cells of the same color, which is always touching the top edge.",
+    "The object can only be either of cyan or blue color.",
+    "All other cells are empty(0)."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by rotating the input grid 90 degrees clockwise.",
+    "After the rotation, the color of the object changes.",
+    "If the object in the input grid is cyan, the rotated object becomes maroon.",
+    "If the object in the input grid is blue, the rotated object becomes yellow."
+   ],
+   "transform_taskvars_used": [
+    "object_color1",
+    "object_color2",
+    "object_color3",
+    "object_color4"
+   ],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "9",
+      "10",
+      "8",
+      "6"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "object_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "5",
+      "3",
+      "9"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "9",
+      "7",
+      "4",
+      "1"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color3": {
+     "n_distinct": 9,
+     "examples": [
+      "3",
+      "6",
+      "4",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color4": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "1",
+      "3",
+      "9"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "object_color1",
+    "object_color2",
+    "object_color3",
+    "object_color4"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.01388888888888889,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "object_color1": {
+     "query_input": 34,
+     "demo_inputs": 26
+    },
+    "object_color2": {
+     "demo_inputs": 34,
+     "query_input": 26
+    },
+    "object_color3": {
+     "demo_outputs_only": 60
+    },
+    "object_color4": {
+     "demo_outputs_only": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     250.0,
+     640.0,
+     1000.0,
+     250.0,
+     1000.0
+    ],
+    "n_objects_query": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     3.0
+    ],
+    "n_colors_visible": [
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0
+    ],
+    "demo_change_frac": [
+     0.3,
+     0.453125,
+     0.8200000000000001,
+     0.295,
+     0.86
+    ],
+    "n_demo_hist": {
+     "4": 875
+    },
+    "corr_visible_cells_vs_objects": -0.34504288687492596
+   },
+   "transform_source_lines": 19
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskTKboHv7Euxfcxf3HzF8JPB",
+   "tags": [
+    "scale"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 10x10.",
+    "Each input grid contains several 2x2 blocks of different colors (0-9)."
+   ],
+   "rule_transformation_text": [
+    "Output grids are of size 5x5.",
+    "The output grid condenses each 2x2 block in the input grid into a single cell, preserving the color and relative position of the color."
+   ],
+   "transform_taskvars_used": [
+    "grid_size",
+    "grid_size2"
+   ],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 3,
+     "examples": [
+      "10",
+      "6",
+      "8"
+     ],
+     "range": [
+      6,
+      10
+     ],
+     "used_by_transform": true
+    },
+    "grid_size2": {
+     "n_distinct": 3,
+     "examples": [
+      "5",
+      "3",
+      "4"
+     ],
+     "range": [
+      3,
+      5
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "grid_size",
+    "grid_size2"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.3555555555555555,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 0.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     8.0,
+     10.0,
+     6.0,
+     10.0
+    ],
+    "visible_cells": [
+     171.0,
+     304.0,
+     475.0,
+     171.0,
+     475.0
+    ],
+    "n_objects_query": [
+     5.0,
+     10.0,
+     17.0,
+     3.0,
+     20.0
+    ],
+    "n_colors_visible": [
+     10.0,
+     10.0,
+     10.0,
+     8.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_demo_hist": {
+     "3": 875
+    },
+    "corr_visible_cells_vs_objects": 0.9443952904258438
+   },
+   "transform_source_lines": 15
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskQBfDBScsibpM2ASDDAHZE",
+   "tags": [
+    "recolour_map"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids can have different sizes.",
+    "They contain only a single 4-way connected object, which is a 2x2 block, with all remaining cells being empty (0).",
+    "The color of this block can only be either green or pink.",
+    "The position of the block may vary between examples."
+   ],
+   "rule_transformation_text": [
+    "To construct the output grid, copy the input grid.",
+    "Change the color of the object according to the color of the object in the input grid.",
+    "If the object in the input matrix is green, change it to cyan.",
+    "If the object in the input matrix is pink, change it to blue."
+   ],
+   "transform_taskvars_used": [
+    "new_color1",
+    "new_color2",
+    "object_color1",
+    "object_color2"
+   ],
+   "taskvars": {
+    "n": {
+     "n_distinct": 6,
+     "examples": [
+      "10",
+      "9",
+      "7",
+      "8"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "new_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "3",
+      "9",
+      "5",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "new_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "9",
+      "7",
+      "8",
+      "1"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "6",
+      "4",
+      "7",
+      "8"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "1",
+      "8",
+      "5",
+      "9"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "new_color1",
+    "new_color2",
+    "object_color1",
+    "object_color2"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.01944444444444444,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "new_color1": {
+     "demo_outputs_only": 60
+    },
+    "new_color2": {
+     "demo_outputs_only": 60
+    },
+    "object_color1": {
+     "query_input": 60
+    },
+    "object_color2": {
+     "demo_inputs": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 1.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     288.0,
+     640.0,
+     1000.0,
+     200.0,
+     1200.0
+    ],
+    "n_objects_query": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_colors_visible": [
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0
+    ],
+    "demo_change_frac": [
+     0.04,
+     0.0625,
+     0.16,
+     0.04,
+     0.16
+    ],
+    "n_demo_hist": {
+     "5": 260,
+     "4": 296,
+     "3": 319
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 14
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/task4odGuajvdxnCdJktv8MqgL",
+   "tags": [
+    "stamp"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "The input grids are of size 6 \u00d7 7.",
+    "Each input grid contains some single multi-colored (1\u20139) cells, which are completely separated from each other by empty (0) cells."
+   ],
+   "rule_transformation_text": [
+    "The output grids are constructed by expanding each colored cell into a plus-shaped object of the same color.",
+    "The plus shape is formed by adding one colored cell above, below, left, and right of the original cell.",
+    "If there is no space to add a cell because of the grid boundary, the shape is left as is.",
+    "If another colored cell is already present, overlaps are resolved based on priority.",
+    "The priority rule is that: Left overrides right and top overrides bottom."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "cols": {
+     "n_distinct": 6,
+     "examples": [
+      "7",
+      "9",
+      "6",
+      "8"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "8",
+      "5",
+      "6",
+      "7"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     280.0,
+     486.0,
+     770.0,
+     175.0,
+     1100.0
+    ],
+    "n_objects_query": [
+     2.0,
+     5.0,
+     8.0,
+     2.0,
+     8.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     10.0,
+     10.0,
+     7.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.18571428571428572,
+     0.29375,
+     0.4438095238095238,
+     0.08333333333333333,
+     0.5916666666666667
+    ],
+    "n_demo_hist": {
+     "4": 291,
+     "3": 303,
+     "5": 281
+    },
+    "corr_visible_cells_vs_objects": -0.003935545237056634
+   },
+   "transform_source_lines": 70
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskfGQvY4ECGiqPNkpCgwjFqj",
+   "tags": [
+    "ray",
+    "diag"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 7x7.",
+    "They contain one green, one yellow, and one orange cell, with all cells separated by empty (0) cells."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and extending each colored cell diagonally from all four corners until it reaches another colored cell or the grid boundary.",
+    "The extension starts with green cell, followed by yellow cell, and ends with orange cell."
+   ],
+   "transform_taskvars_used": [
+    "cell_color1",
+    "cell_color2",
+    "cell_color3"
+   ],
+   "taskvars": {
+    "cell_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "5",
+      "3",
+      "7",
+      "8"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "cell_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "6",
+      "9",
+      "2",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "cell_color3": {
+     "n_distinct": 9,
+     "examples": [
+      "4",
+      "9",
+      "6",
+      "3"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "8",
+      "7",
+      "9",
+      "5"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [
+    "cell_color1",
+    "cell_color2",
+    "cell_color3"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.018055555555555554,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "cell_color1": {
+     "query_input": 58,
+     "demo_inputs": 2
+    },
+    "cell_color2": {
+     "query_input": 57,
+     "demo_inputs": 3
+    },
+    "cell_color3": {
+     "query_input": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     225.0,
+     448.0,
+     729.0,
+     175.0,
+     900.0
+    ],
+    "n_objects_query": [
+     3.0,
+     3.0,
+     3.0,
+     2.0,
+     3.0
+    ],
+    "n_colors_visible": [
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0
+    ],
+    "demo_change_frac": [
+     0.25637037037037036,
+     0.3125,
+     0.4,
+     0.2,
+     0.52
+    ],
+    "n_demo_hist": {
+     "4": 407,
+     "3": 468
+    },
+    "corr_visible_cells_vs_objects": 0.14479748127838202
+   },
+   "transform_source_lines": 16
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskefuWq63Q4GHkkWrXtaWurn",
+   "tags": [
+    "frame",
+    "fill_region"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "All input grids are squares.",
+    "Let n be the height and width of an input grid, where n can only be (3,5,7,9).",
+    "They contain a pink border with an empty (0) interior."
+   ],
+   "rule_transformation_text": [
+    "The output grid is constructed by copying the input grid and filling in the empty (0) interior cells by concentric squares.",
+    "Each output grid retains the same border color as the input grid, while the inner concentric squares are colored according to the following pattern.",
+    "cyan \u2192 blue \u2192 green \u2192 red",
+    "Each concentric square 1 cell wide."
+   ],
+   "transform_taskvars_used": [
+    "object_color1",
+    "object_color2",
+    "object_color3",
+    "object_color4"
+   ],
+   "taskvars": {
+    "object_color": {
+     "n_distinct": 9,
+     "examples": [
+      "3",
+      "9",
+      "6",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "object_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "3",
+      "6",
+      "1",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "7",
+      "6",
+      "3",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color3": {
+     "n_distinct": 9,
+     "examples": [
+      "1",
+      "7",
+      "9",
+      "4"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color4": {
+     "n_distinct": 9,
+     "examples": [
+      "1",
+      "9",
+      "5",
+      "4"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "object_color1",
+    "object_color2",
+    "object_color3",
+    "object_color4"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.013888888888888888,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "object_color1": {
+     "demo_outputs_only": 60
+    },
+    "object_color2": {
+     "demo_outputs_only": 60
+    },
+    "object_color3": {
+     "demo_outputs_only": 60
+    },
+    "object_color4": {
+     "demo_outputs_only": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 0.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "visible_cells": [
+     261.0,
+     261.0,
+     261.0,
+     221.0,
+     261.0
+    ],
+    "n_objects_query": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_colors_visible": [
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0
+    ],
+    "demo_change_frac": [
+     0.48246913580246914,
+     0.48246913580246914,
+     0.48246913580246914,
+     0.48246913580246914,
+     0.48246913580246914
+    ],
+    "n_demo_hist": {
+     "2": 875
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 17
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ",
+   "tags": [
+    "count",
+    "crop"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 6x9.",
+    "They are completely filled with multi-colored (1-9) cells.",
+    "Each row must use only three distinct colors."
+   ],
+   "rule_transformation_text": [
+    "Output grids are of size 6x1.",
+    "They are constructed by identifying the most frequent color in each row and pasting it into the first column of the same row."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "cols": {
+     "n_distinct": 6,
+     "examples": [
+      "9",
+      "7",
+      "5",
+      "6"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "10",
+      "9",
+      "5",
+      "7"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 0.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     170.0,
+     270.0,
+     430.0,
+     115.0,
+     540.0
+    ],
+    "n_objects_query": [
+     15.0,
+     24.0,
+     34.0,
+     9.0,
+     48.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "demo_change_frac": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_demo_hist": {
+     "3": 420,
+     "4": 455
+    },
+    "corr_visible_cells_vs_objects": 0.8276702015394898
+   },
+   "transform_source_lines": 20
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskQyGcGH5Y2igBpVBj6GXZ99",
+   "tags": [
+    "count",
+    "recolour_prop"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input matrices are of size 8x6.",
+    "Each input matrix contains rows with same-colored cells, where the color can vary between rows. The remaining cells are empty (0).",
+    "The number of cells in a row can only be two, three or four."
+   ],
+   "rule_transformation_text": [
+    "The output matrix is constructed by copying the input matrix.",
+    "For each row, change the color of its cells based on the number of filled cells:2 cells \u2192 Yellow (4), 3 cells \u2192 Grey (5) and 4 cells \u2192 Pink (6)."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "cell_color": {
+     "n_distinct": 9,
+     "examples": [
+      "7",
+      "9",
+      "3",
+      "1"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "columns": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "8",
+      "7",
+      "5"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "10",
+      "9",
+      "8",
+      "6"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     294.0,
+     520.0,
+     819.0,
+     175.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     9.0,
+     14.0,
+     20.0,
+     3.0,
+     27.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     10.0,
+     10.0,
+     7.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.2688055555555555,
+     0.363265306122449,
+     0.5275238095238097,
+     0.20833333333333334,
+     0.65
+    ],
+    "n_demo_hist": {
+     "3": 248,
+     "4": 231,
+     "6": 181,
+     "5": 215
+    },
+    "corr_visible_cells_vs_objects": 0.665696708777474
+   },
+   "transform_source_lines": 14
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ_1",
+   "tags": [
+    "diag",
+    "crop"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 9x9.",
+    "They are completely filled with multi-colored (1-9) cells."
+   ],
+   "rule_transformation_text": [
+    "Output grids are of size 9x1.",
+    "They are constructed by copying the main diagonal (top-left to bottom-right) cells and pasting it into the first column of the same row."
+   ],
+   "transform_taskvars_used": [
+    "grid_size"
+   ],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "8",
+      "10",
+      "5"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "grid_size"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.1611111111111111,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 0.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     7.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     162.0,
+     329.0,
+     621.0,
+     115.0,
+     760.0
+    ],
+    "n_objects_query": [
+     15.0,
+     32.0,
+     57.0,
+     11.0,
+     68.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "demo_change_frac": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_demo_hist": {
+     "5": 206,
+     "3": 215,
+     "6": 238,
+     "4": 216
+    },
+    "corr_visible_cells_vs_objects": 0.8599256697611379
+   },
+   "transform_source_lines": 12
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskXzUjuEvzsofWzjW3Jy2vY2",
+   "tags": [
+    "count"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 8x8.",
+    "Each grid is filled with multi-colored cells, with one color being more significant than the others.",
+    "There are no empty (0) cells."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and analyzing each row to determine the most frequent cell color.",
+    "Each row is then filled entirely with its most frequent color."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 3,
+     "examples": [
+      "8",
+      "10",
+      "6"
+     ],
+     "range": [
+      6,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     8.0,
+     10.0,
+     6.0,
+     10.0
+    ],
+    "visible_cells": [
+     324.0,
+     700.0,
+     1100.0,
+     252.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     14.0,
+     27.0,
+     44.0,
+     7.0,
+     57.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "demo_change_frac": [
+     0.3333333333333333,
+     0.375,
+     0.4,
+     0.3333333333333333,
+     0.4000000000000001
+    ],
+    "n_demo_hist": {
+     "6": 210,
+     "5": 242,
+     "4": 218,
+     "3": 205
+    },
+    "corr_visible_cells_vs_objects": 0.8077327996835707
+   },
+   "transform_source_lines": 20
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskA9KQWNurWPPwxye5H3bq5v",
+   "tags": [
+    "ray"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 9x5.",
+    "Each input grid has a completely filled first row with grey and cyan cells, while all other cells remain empty."
+   ],
+   "rule_transformation_text": [
+    "The output grids are created by copying the input grid and completely filling the columns that contain a grey cell with grey color."
+   ],
+   "transform_taskvars_used": [
+    "cell_color1"
+   ],
+   "taskvars": {
+    "cell_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "2",
+      "8",
+      "9",
+      "1"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "cell_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "7",
+      "5",
+      "4",
+      "9"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "cols": {
+     "n_distinct": 6,
+     "examples": [
+      "9",
+      "7",
+      "8",
+      "6"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "10",
+      "7",
+      "6",
+      "8"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [
+    "cell_color1"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.10416666666666666,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "cell_color1": {
+     "query_input": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     270.0,
+     441.0,
+     700.0,
+     175.0,
+     900.0
+    ],
+    "n_objects_query": [
+     3.0,
+     4.0,
+     6.0,
+     2.0,
+     9.0
+    ],
+    "n_colors_visible": [
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "demo_change_frac": [
+     0.3379497354497355,
+     0.42857142857142855,
+     0.5322448979591837,
+     0.21428571428571427,
+     0.6814814814814816
+    ],
+    "n_demo_hist": {
+     "4": 433,
+     "3": 442
+    },
+    "corr_visible_cells_vs_objects": 0.346856251876501
+   },
+   "transform_source_lines": 24
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskEtNkMm8QHrBXgZSy343Tpz",
+   "tags": [
+    "stamp"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "All input grids are of size 7x9.",
+    "Each input grid contains exactly three cyan cells, positioned in such a way that they are completely separated from one another by empty (0) cells."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid, and for each cyan cell, all adjacent 8-way connected empty (0) cells are filled with yellow color, forming a yellow frame around each cyan cell.",
+    "The frames can overlap each other in cases where two or more cyan cells are close to each other."
+   ],
+   "transform_taskvars_used": [
+    "cell_color",
+    "cols",
+    "fill_color",
+    "rows"
+   ],
+   "taskvars": {
+    "cell_color": {
+     "n_distinct": 9,
+     "examples": [
+      "4",
+      "7",
+      "6",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "cols": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "10",
+      "9",
+      "8"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    },
+    "fill_color": {
+     "n_distinct": 9,
+     "examples": [
+      "9",
+      "6",
+      "1",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "8",
+      "10",
+      "6",
+      "7"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "cell_color",
+    "cols",
+    "fill_color",
+    "rows"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.0013888888888888887,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "cell_color": {
+     "query_input": 60
+    },
+    "cols": {
+     "not_shown": 35,
+     "query_input": 10,
+     "demo_outputs_only": 7
+    },
+    "fill_color": {
+     "demo_outputs_only": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     285.6000000000001,
+     486.0,
+     783.2000000000005,
+     175.0,
+     1100.0
+    ],
+    "n_objects_query": [
+     3.0,
+     3.0,
+     3.0,
+     1.0,
+     3.0
+    ],
+    "n_colors_visible": [
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "demo_change_frac": [
+     0.2694814814814815,
+     0.3935185185185185,
+     0.5571428571428572,
+     0.21200000000000002,
+     0.7200000000000001
+    ],
+    "n_demo_hist": {
+     "4": 313,
+     "3": 295,
+     "5": 267
+    },
+    "corr_visible_cells_vs_objects": 0.136632116869795
+   },
+   "transform_source_lines": 29
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskNhQ2VK7K9bmD9sQ6LsBe7W",
+   "tags": [
+    "ray"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 6x9.",
+    "They contain one cyan, one grey, and empty (0) cells.",
+    "Each colored cell is completely separated by empty (0) cells."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and expanding each colored cell vertically (up and down) and horizontally (left and right) until it meets another colored cell or the grid edge.",
+    "The expansion begins with the cyan cell, followed by grey cell."
+   ],
+   "transform_taskvars_used": [
+    "cell_color1",
+    "cell_color2"
+   ],
+   "taskvars": {
+    "cell_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "1",
+      "6",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "cell_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "2",
+      "8",
+      "9",
+      "3"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "cols": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "8",
+      "9",
+      "10"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "5",
+      "9",
+      "10"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [
+    "cell_color1",
+    "cell_color2"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.00972222222222222,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "cell_color1": {
+     "query_input": 60
+    },
+    "cell_color2": {
+     "query_input": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     252.0,
+     420.0,
+     648.0,
+     175.0,
+     900.0
+    ],
+    "n_objects_query": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "n_colors_visible": [
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "demo_change_frac": [
+     0.30507936507936506,
+     0.36979166666666663,
+     0.4405555555555556,
+     0.25,
+     0.5111111111111111
+    ],
+    "n_demo_hist": {
+     "4": 428,
+     "3": 447
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 65
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskNAcaAjFvaFB5bNtmqdCgR4",
+   "tags": [
+    "diag"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 8x8.",
+    "Each input grid contains two colored (1-9) cells, with one on the main diagonal (top-left to bottom-right) and the other on the diagonal directly above it, with the remaining cells being empty (0).",
+    "The two cells must always have different colors, and their positions can change within their respective diagonals."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and completely filling the main diagonal and the diagonal above it with their respective cell colors."
+   ],
+   "transform_taskvars_used": [
+    "grid_size"
+   ],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "10",
+      "9",
+      "8",
+      "6"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "grid_size"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.1666666666666666,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     225.0,
+     448.0,
+     729.0,
+     175.0,
+     900.0
+    ],
+    "n_objects_query": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "n_colors_visible": [
+     6.0,
+     7.0,
+     8.0,
+     5.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.17,
+     0.203125,
+     0.28,
+     0.17,
+     0.28
+    ],
+    "n_demo_hist": {
+     "4": 442,
+     "3": 433
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 37
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskdaCbhyzckiZtpwEXJPCUa5",
+   "tags": [
+    "diag"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "All input grids are squares.",
+    "Let n be the height and width of an input grid.",
+    "Each input grid is entirely empty (0), and its size varies across examples."
+   ],
+   "rule_transformation_text": [
+    "The output grids are created by copying the input grid and filling n number of diagonals, starting from the main diagonal (top-left to bottom-right) and extending towards the top-right until reaching the end.",
+    "Each diagonal is filled with a single color. The main diagonal is always orange, followed by red, blue, cyan, green, maroon, pink, and yellow.",
+    "The number of colors used is determined by the grid size, with diagonals extending towards the top-right until they reach the edge of the grid."
+   ],
+   "transform_taskvars_used": [
+    "object_color1",
+    "object_color2",
+    "object_color3",
+    "object_color4",
+    "object_color5",
+    "object_color6",
+    "object_color7",
+    "object_color8"
+   ],
+   "taskvars": {
+    "object_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "2",
+      "4",
+      "6",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "3",
+      "2",
+      "6",
+      "1"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color3": {
+     "n_distinct": 9,
+     "examples": [
+      "5",
+      "6",
+      "2",
+      "1"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color4": {
+     "n_distinct": 9,
+     "examples": [
+      "7",
+      "3",
+      "1",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color5": {
+     "n_distinct": 9,
+     "examples": [
+      "1",
+      "8",
+      "7",
+      "6"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color6": {
+     "n_distinct": 9,
+     "examples": [
+      "5",
+      "8",
+      "9",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color7": {
+     "n_distinct": 9,
+     "examples": [
+      "4",
+      "6",
+      "3",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color8": {
+     "n_distinct": 9,
+     "examples": [
+      "9",
+      "1",
+      "2",
+      "8"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "object_color1",
+    "object_color2",
+    "object_color3",
+    "object_color4",
+    "object_color5",
+    "object_color6",
+    "object_color7",
+    "object_color8"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.0,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "object_color1": {
+     "demo_outputs_only": 60
+    },
+    "object_color2": {
+     "demo_outputs_only": 60
+    },
+    "object_color3": {
+     "demo_outputs_only": 60
+    },
+    "object_color4": {
+     "demo_outputs_only": 60
+    },
+    "object_color5": {
+     "demo_outputs_only": 59,
+     "not_shown": 1
+    },
+    "object_color6": {
+     "demo_outputs_only": 53,
+     "not_shown": 7
+    },
+    "object_color7": {
+     "not_shown": 14,
+     "demo_outputs_only": 46
+    },
+    "object_color8": {
+     "not_shown": 39,
+     "demo_outputs_only": 21
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 0.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     8.0,
+     8.0,
+     5.0,
+     8.0
+    ],
+    "visible_cells": [
+     131.0,
+     203.0,
+     283.0,
+     75.0,
+     323.0
+    ],
+    "n_objects_query": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_colors_visible": [
+     6.0,
+     8.0,
+     9.0,
+     5.0,
+     9.0
+    ],
+    "demo_change_frac": [
+     0.5729166666666667,
+     0.5988095238095238,
+     0.625,
+     0.5669642857142857,
+     0.6458333333333333
+    ],
+    "n_demo_hist": {
+     "2": 434,
+     "3": 441
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 30
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF",
+   "tags": [
+    "diag",
+    "ray"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 5x5.",
+    "They contain a completely filled main diagonal (top-left to bottom-right) with multi-colored (1-9) cells, while the remaining cells are empty (0)."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and filling each row completely with the color of its corresponding main diagonal cell."
+   ],
+   "transform_taskvars_used": [
+    "grid_size"
+   ],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "8",
+      "7",
+      "9",
+      "5"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "grid_size"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.16944444444444445,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     252.0,
+     567.0,
+     1053.0,
+     175.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     10.0,
+     10.0,
+     7.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.8,
+     0.875,
+     0.9,
+     0.7999999999999999,
+     0.9
+    ],
+    "n_demo_hist": {
+     "3": 218,
+     "5": 213,
+     "4": 208,
+     "6": 236
+    },
+    "corr_visible_cells_vs_objects": 0.8637434817633077
+   },
+   "transform_source_lines": 14
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taske5vP8V72jk8pw3xU7zUfMm",
+   "tags": [
+    "ray"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size nxn.",
+    "Each input grid contains multi-colored (1-9) cells."
+   ],
+   "rule_transformation_text": [
+    "To construct the output grid, copy the input grid and replace the color of each column in the output grid with the color of its corresponding cell in the first row of the input grid."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "10",
+      "8",
+      "9",
+      "5"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     252.0,
+     567.0,
+     1100.0,
+     175.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     15.0,
+     35.0,
+     56.0,
+     10.0,
+     70.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "demo_change_frac": [
+     0.7104444444444444,
+     0.7728395061728394,
+     0.8063995968757873,
+     0.6200000000000001,
+     0.845
+    ],
+    "n_demo_hist": {
+     "4": 208,
+     "6": 227,
+     "5": 212,
+     "3": 228
+    },
+    "corr_visible_cells_vs_objects": 0.8570290354515053
+   },
+   "transform_source_lines": 8
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskWXFqRz6U2kgzcaugRKMaKn",
+   "tags": [
+    "ray"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 9x10.",
+    "Each input grid contains one or two multi-colored (1-9) cells in each row, except in the last column, while all other cells remain empty (0).",
+    "If there are two colored cells in a single row, they must have different colors and be separated by empty (0) cells."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and extending each colored cell to the right until it reaches another colored cell or the edge of the grid."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "cols": {
+     "n_distinct": 6,
+     "examples": [
+      "9",
+      "7",
+      "10",
+      "8"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "8",
+      "9",
+      "5"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     288.0,
+     480.0,
+     720.0,
+     200.0,
+     1000.0
+    ],
+    "n_objects_query": [
+     7.0,
+     10.0,
+     14.0,
+     4.0,
+     17.0
+    ],
+    "n_colors_visible": [
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.4821428571428571,
+     0.5333333333333333,
+     0.5888888888888889,
+     0.38095238095238093,
+     0.6944444444444445
+    ],
+    "n_demo_hist": {
+     "3": 439,
+     "4": 436
+    },
+    "corr_visible_cells_vs_objects": 0.6094912716654721
+   },
+   "transform_source_lines": 39
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskdTdkTfHesy2RQ8ixmnsjQf",
+   "tags": [
+    "ray"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 6x9.",
+    "Each input grid contains one or two multi-colored (1-9) cells in each row, with the remaining cells being empty (0)."
+   ],
+   "rule_transformation_text": [
+    "To create the output grid, copy the input grid.",
+    "Iterate through each row to find the first filled cell, and fill all empty (0) cells to the right of it until another filled cell is encountered or the row ends.",
+    "Fill the empty (0) cells with cyan color if it is an odd-numbered row and with yellow color if it is an even-numbered row."
+   ],
+   "transform_taskvars_used": [
+    "fill_color1",
+    "fill_color2"
+   ],
+   "taskvars": {
+    "columns": {
+     "n_distinct": 6,
+     "examples": [
+      "9",
+      "5",
+      "6",
+      "10"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "fill_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "1",
+      "2",
+      "5",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "fill_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "4",
+      "7",
+      "6",
+      "8"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "5",
+      "9",
+      "10",
+      "6"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [
+    "fill_color1",
+    "fill_color2"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.0125,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "fill_color1": {
+     "query_input": 44,
+     "demo_inputs": 16
+    },
+    "fill_color2": {
+     "demo_inputs": 7,
+     "query_input": 53
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     315.0,
+     486.0,
+     729.0,
+     225.0,
+     900.0
+    ],
+    "n_objects_query": [
+     8.0,
+     12.0,
+     17.0,
+     5.0,
+     19.0
+    ],
+    "n_colors_visible": [
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.21541666666666667,
+     0.2785714285714286,
+     0.34514285714285714,
+     0.14500000000000002,
+     0.4398148148148148
+    ],
+    "n_demo_hist": {
+     "4": 875
+    },
+    "corr_visible_cells_vs_objects": 0.6983019466838137
+   },
+   "transform_source_lines": 36
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskcLpAqHMFgGScEdjba3Qv84",
+   "tags": [
+    "fill_region"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 5x9.",
+    "In each row of the input grid, there are several same-colored (1-9) cells, along with some empty cells.",
+    "The cell colors are consistent within each row and vary across rows."
+   ],
+   "rule_transformation_text": [
+    "To construct the output grid, copy the input grid.",
+    "For each row, fill all the empty (0) cells which are between the first and last colored cells with the same color."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "cols": {
+     "n_distinct": 4,
+     "examples": [
+      "7",
+      "9",
+      "8",
+      "10"
+     ],
+     "range": [
+      7,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 5,
+     "examples": [
+      "9",
+      "5",
+      "8",
+      "7"
+     ],
+     "range": [
+      5,
+      9
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     7.0,
+     10.0
+    ],
+    "visible_cells": [
+     350.0,
+     567.0,
+     832.0,
+     245.0,
+     1170.0
+    ],
+    "n_objects_query": [
+     12.0,
+     16.0,
+     21.0,
+     10.0,
+     27.0
+    ],
+    "n_colors_visible": [
+     10.0,
+     10.0,
+     10.0,
+     7.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.36296296296296293,
+     0.39814814814814814,
+     0.4393650793650793,
+     0.3142857142857143,
+     0.5
+    ],
+    "n_demo_hist": {
+     "6": 228,
+     "5": 217,
+     "3": 227,
+     "4": 203
+    },
+    "corr_visible_cells_vs_objects": 0.6760925005769799
+   },
+   "transform_source_lines": 28
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/task46doKrgAAegbVUKxffJdEx",
+   "tags": [
+    "count",
+    "recolour_prop"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "The input grids are of size 8 \u00d7 8.",
+    "Each input grid is completely filled with horizontal strips.",
+    "Some strips consist of a single color (which may vary across examples), while others consist of multiple colors.",
+    "No cells are empty."
+   ],
+   "rule_transformation_text": [
+    "The output grids are constructed by copying the input grid and identifying which horizontal rows are single-colored and which are multi-colored.",
+    "All single-colored rows remain unchanged, while rows with multiple colors are replaced entirely with red colored cells."
+   ],
+   "transform_taskvars_used": [
+    "strip"
+   ],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "10",
+      "8",
+      "7",
+      "5"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "strip": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "5",
+      "2",
+      "1"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "strip"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.1236111111111111,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "strip": {
+     "demo_outputs_only": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     225.0,
+     539.0,
+     900.0,
+     175.0,
+     1100.0
+    ],
+    "n_objects_query": [
+     7.0,
+     15.0,
+     26.0,
+     3.0,
+     45.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     9.0,
+     9.0,
+     8.0,
+     9.0
+    ],
+    "demo_change_frac": [
+     0.425,
+     0.5,
+     0.5714285714285714,
+     0.27777777777777773,
+     0.7037037037037037
+    ],
+    "n_demo_hist": {
+     "5": 267,
+     "3": 311,
+     "4": 297
+    },
+    "corr_visible_cells_vs_objects": 0.736826051155162
+   },
+   "transform_source_lines": 14
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskcenVXPA4aNeA34ece59fra",
+   "tags": [
+    "diag",
+    "stamp"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size (7x7).",
+    "They contain a single-colored (1-9) main diagonal (from top-left to bottom-right), along with other colored (1-9) and empty cells."
+   ],
+   "rule_transformation_text": [
+    "To construct the output grid, copy the input grid and duplicate each main diagonal cell by placing a copy directly to its right, even if the cell to the right is already filled."
+   ],
+   "transform_taskvars_used": [
+    "grid_size"
+   ],
+   "taskvars": {
+    "diagonal_color": {
+     "n_distinct": 9,
+     "examples": [
+      "5",
+      "1",
+      "3",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "8",
+      "6",
+      "7",
+      "10"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "grid_size"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.15833333333333333,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     252.0,
+     539.0,
+     1053.0,
+     175.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     5.0,
+     6.0,
+     7.0,
+     5.0,
+     7.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     10.0,
+     10.0,
+     6.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.09,
+     0.109375,
+     0.16,
+     0.08999999999999998,
+     0.16
+    ],
+    "n_demo_hist": {
+     "3": 234,
+     "6": 201,
+     "4": 212,
+     "5": 228
+    },
+    "corr_visible_cells_vs_objects": 0.006208170014377927
+   },
+   "transform_source_lines": 14
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt",
+   "tags": [
+    "diag"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "The input grids are of size 9 \u00d7 9.",
+    "Each input grid is completely filled with multi-colored (1-9) cells.",
+    "The arrangement of these multi-colored cells varies across examples."
+   ],
+   "rule_transformation_text": [
+    "The output grids are constructed by copying the input grids and emptying all colored cells that lie below the main diagonal (from top-left to bottom-right).",
+    "All cells on or above the main diagonal remain unchanged."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "9",
+      "8",
+      "6",
+      "5"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     225.0,
+     448.0,
+     891.0,
+     175.0,
+     1100.0
+    ],
+    "n_objects_query": [
+     16.0,
+     34.0,
+     56.0,
+     10.0,
+     70.0
+    ],
+    "n_colors_visible": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.4,
+     0.4375,
+     0.45,
+     0.4,
+     0.45
+    ],
+    "n_demo_hist": {
+     "4": 260,
+     "3": 331,
+     "5": 284
+    },
+    "corr_visible_cells_vs_objects": 0.8810536770768288
+   },
+   "transform_source_lines": 11
+  },
+  {
+   "role": "base",
+   "gen_id": "ARC-Mini/taskgVmQ7zacFDL7HzJtWpbPLH",
+   "tags": [
+    "diag"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 9x5.",
+    "They contain completely filled rows, with each row having a consistent color, and the color varies across rows."
+   ],
+   "rule_transformation_text": [
+    "Output grids are of size 9x9.",
+    "Each row from the input is transformed into a single-colored cell in the output, forming a diagonal line from top-left to bottom-right.",
+    "The order of colors is preserved from the input to the output."
+   ],
+   "transform_taskvars_used": [
+    "rows"
+   ],
+   "taskvars": {
+    "cols": {
+     "n_distinct": 6,
+     "examples": [
+      "7",
+      "8",
+      "10",
+      "6"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "9",
+      "10",
+      "8"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "rows"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.15555555555555553,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 0.15,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     296.40000000000003,
+     536.0,
+     950.0,
+     175.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     4.0,
+     5.0,
+     7.0,
+     2.0,
+     8.0
+    ],
+    "n_colors_visible": [
+     9.0,
+     10.0,
+     10.0,
+     7.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.8888888888888888,
+     1.0,
+     1.0,
+     0.7999999999999999,
+     1.0
+    ],
+    "n_demo_hist": {
+     "3": 217,
+     "5": 195,
+     "4": 234,
+     "6": 229
+    },
+    "corr_visible_cells_vs_objects": 0.7222360709018051
+   },
+   "transform_source_lines": 16
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/task5PJUgdaxHdKx8X4YhscY9a",
+   "tags": [
+    "copy_rows"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 3x9.",
+    "Each input grid has the top row filled with cells of pink color and the bottom row filled with cells of a different color (1-9).",
+    "The middle row contains one grey cell."
+   ],
+   "rule_transformation_text": [
+    "To create the output grid, copy the input grid.",
+    "Append two additional rows, the fourth row is identical to the first row of the input grid and the fifth row is identical to the third row of the input grid."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "columns": {
+     "n_distinct": 3,
+     "examples": [
+      "7",
+      "9",
+      "5"
+     ],
+     "range": [
+      5,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "fill_color": {
+     "n_distinct": 9,
+     "examples": [
+      "3",
+      "2",
+      "7",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "row_color": {
+     "n_distinct": 9,
+     "examples": [
+      "1",
+      "5",
+      "3",
+      "6"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 0.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     7.0,
+     9.0,
+     5.0,
+     9.0
+    ],
+    "visible_cells": [
+     135.0,
+     189.0,
+     243.0,
+     135.0,
+     243.0
+    ],
+    "n_objects_query": [
+     3.0,
+     4.0,
+     4.0,
+     2.0,
+     4.0
+    ],
+    "n_colors_visible": [
+     5.0,
+     6.0,
+     7.0,
+     5.0,
+     7.0
+    ],
+    "demo_change_frac": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_demo_hist": {
+     "3": 875
+    },
+    "corr_visible_cells_vs_objects": 0.12771412457416514
+   },
+   "transform_source_lines": 22
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskW8tGS5zKCegimNhtyiabHD",
+   "tags": [
+    "copy_rows",
+    "tile"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 1x6.",
+    "Each input grid contains colored (1-9) cells in the entire row."
+   ],
+   "rule_transformation_text": [
+    "The output grids are of size 10x6.",
+    "The transformation seems to be simply repeating the single input row, 10 times to create the output grid."
+   ],
+   "transform_taskvars_used": [
+    "col",
+    "row"
+   ],
+   "taskvars": {
+    "col": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "7",
+      "10",
+      "8"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    },
+    "row": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "5",
+      "9",
+      "10"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "col",
+    "row"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.14305555555555555,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "col": {
+     "demo_inputs": 19,
+     "query_input": 29,
+     "not_shown": 1
+    }
+   },
+   "output_shape_equals_query": 0.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     125.0,
+     190.0,
+     280.0,
+     95.0,
+     340.0
+    ],
+    "n_objects_query": [
+     3.0,
+     5.0,
+     7.0,
+     1.0,
+     8.0
+    ],
+    "n_colors_visible": [
+     8.0,
+     9.0,
+     9.0,
+     6.0,
+     9.0
+    ],
+    "demo_change_frac": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_demo_hist": {
+     "3": 875
+    },
+    "corr_visible_cells_vs_objects": 0.6180015307587317
+   },
+   "transform_source_lines": 11
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskEpt4U7XM7kW2qULwGBFcaN",
+   "tags": [
+    "recolour_map"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 4x4.",
+    "Each input grid contains four 2x2 objects, 4-way connected cells of the same color, which are placed in the four corners of the grid.",
+    "Each 2x2 object is of a different color. The colors are red, yellow, orange and cyan."
+   ],
+   "rule_transformation_text": [
+    "To construct the output grid, copy the input grid and modify the colors of the objects according to the following rule.",
+    "If the 2x2 object is of red or yellow color, change its color to green.",
+    "Otherwise keep the object as it is."
+   ],
+   "transform_taskvars_used": [
+    "object_color1",
+    "object_color2",
+    "object_color5"
+   ],
+   "taskvars": {
+    "object_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "4",
+      "9",
+      "2",
+      "3"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "2",
+      "5",
+      "1",
+      "3"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color3": {
+     "n_distinct": 9,
+     "examples": [
+      "9",
+      "6",
+      "1",
+      "4"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "object_color4": {
+     "n_distinct": 9,
+     "examples": [
+      "6",
+      "1",
+      "7",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "object_color5": {
+     "n_distinct": 9,
+     "examples": [
+      "9",
+      "3",
+      "5",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "object_color1",
+    "object_color2",
+    "object_color5"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.008333333333333333,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "object_color1": {
+     "query_input": 60
+    },
+    "object_color2": {
+     "query_input": 60
+    },
+    "object_color5": {
+     "demo_outputs_only": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 1.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0
+    ],
+    "visible_cells": [
+     80.0,
+     80.0,
+     80.0,
+     80.0,
+     80.0
+    ],
+    "n_objects_query": [
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "n_colors_visible": [
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0
+    ],
+    "demo_change_frac": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "n_demo_hist": {
+     "2": 875
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 19
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskRCdwdHBGotnBYezKj6t6am",
+   "tags": [
+    "recolour_prop"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "All input grids are of size 8x8.",
+    "Each input grid contains a 4-way connected object of size 6x6.",
+    "The first and the last, rows and columns are empty (0).",
+    "The object is either orange or green."
+   ],
+   "rule_transformation_text": [
+    "To construct the output grid, copy the input grid and apply the following transformation.",
+    "The left half of the object retains its original color.",
+    "The right half of the object is transformed to a new color, based on the color of the input grid: orange becomes red and green becomes maroon."
+   ],
+   "transform_taskvars_used": [
+    "object_color1",
+    "object_color2",
+    "object_color3",
+    "object_color4"
+   ],
+   "taskvars": {
+    "n": {
+     "n_distinct": 2,
+     "examples": [
+      "8",
+      "10"
+     ],
+     "range": [
+      8,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "object_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "5",
+      "1",
+      "2",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "4",
+      "2",
+      "9",
+      "8"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color3": {
+     "n_distinct": 9,
+     "examples": [
+      "7",
+      "4",
+      "3",
+      "1"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color4": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "7",
+      "1",
+      "5"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "object_color1",
+    "object_color2",
+    "object_color3",
+    "object_color4"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.03888888888888888,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "object_color1": {
+     "query_input": 34,
+     "demo_inputs": 26
+    },
+    "object_color2": {
+     "demo_inputs": 34,
+     "query_input": 26
+    },
+    "object_color3": {
+     "demo_outputs_only": 60
+    },
+    "object_color4": {
+     "demo_outputs_only": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     8.0,
+     8.0,
+     10.0,
+     8.0,
+     10.0
+    ],
+    "visible_cells": [
+     448.0,
+     700.0,
+     1100.0,
+     448.0,
+     1100.0
+    ],
+    "n_objects_query": [
+     1.0,
+     1.0,
+     2.0,
+     1.0,
+     2.0
+    ],
+    "n_colors_visible": [
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0
+    ],
+    "demo_change_frac": [
+     0.06666666666666667,
+     0.09375,
+     0.125,
+     0.036458333333333336,
+     0.18229166666666666
+    ],
+    "n_demo_hist": {
+     "5": 290,
+     "3": 323,
+     "4": 262
+    },
+    "corr_visible_cells_vs_objects": 0.016186662035912566
+   },
+   "transform_source_lines": 15
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskVUoN2Euv3vJadQ35Fb3ery",
+   "tags": [
+    "recolour_map",
+    "fill_region"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are square of size 10 x 10.",
+    "In each input grid there is exactly one object, 4-way connected cells of the same color, with the remaining cells being empty (0).",
+    "The color of the object is blue."
+   ],
+   "rule_transformation_text": [
+    "The output grid is constructed by copying the input grid and changing the color of the object from blue to pink.",
+    "All empty (0) cells are filled according to the number of rows/columns in the grid.",
+    "If the number is even, empty cells are filled with red.",
+    "If the number is odd, empty cells are filled with green."
+   ],
+   "transform_taskvars_used": [
+    "even_fill_color",
+    "grid_size",
+    "object_color_1",
+    "object_color_2",
+    "odd_fill_color"
+   ],
+   "taskvars": {
+    "even_fill_color": {
+     "n_distinct": 9,
+     "examples": [
+      "9",
+      "5",
+      "6",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "6",
+      "10",
+      "7",
+      "9"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    },
+    "object_color_1": {
+     "n_distinct": 9,
+     "examples": [
+      "5",
+      "3",
+      "6",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "object_color_2": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "3",
+      "6",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "odd_fill_color": {
+     "n_distinct": 9,
+     "examples": [
+      "4",
+      "5",
+      "8",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "even_fill_color",
+    "grid_size",
+    "object_color_1",
+    "object_color_2",
+    "odd_fill_color"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.0027777777777777775,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "even_fill_color": {
+     "demo_outputs_only": 31,
+     "not_shown": 29
+    },
+    "object_color_1": {
+     "query_input": 60
+    },
+    "object_color_2": {
+     "demo_outputs_only": 60
+    },
+    "odd_fill_color": {
+     "not_shown": 31,
+     "demo_outputs_only": 29
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 1.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     8.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     252.0,
+     567.0,
+     1053.0,
+     175.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     4.0
+    ],
+    "n_colors_visible": [
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0
+    ],
+    "demo_change_frac": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_demo_hist": {
+     "6": 212,
+     "4": 228,
+     "3": 210,
+     "5": 225
+    },
+    "corr_visible_cells_vs_objects": -0.025732508997810037
+   },
+   "transform_source_lines": 25
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE",
+   "tags": [
+    "recolour_prop"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 9x9.",
+    "They contain a completely filled cyan middle row, along with several multi-colored (1-9) cells in the top and bottom halves of the grid.",
+    "The multi-colored cells are positioned so that those in the top half are mirrored in the bottom half, using the middle row as the line of reflection, but with different colors."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and changing the multi-colored cells to red if they are in the top half, and to pink if they are in the bottom half."
+   ],
+   "transform_taskvars_used": [
+    "cell_color1",
+    "cell_color2",
+    "cols",
+    "object_color",
+    "rows"
+   ],
+   "taskvars": {
+    "cell_color1": {
+     "n_distinct": 9,
+     "examples": [
+      "9",
+      "8",
+      "2",
+      "3"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "cell_color2": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "2",
+      "1",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "cols": {
+     "n_distinct": 4,
+     "examples": [
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "range": [
+      7,
+      10
+     ],
+     "used_by_transform": true
+    },
+    "object_color": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "3",
+      "6",
+      "4"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": true
+    },
+    "rows": {
+     "n_distinct": 4,
+     "examples": [
+      "5",
+      "3",
+      "9",
+      "7"
+     ],
+     "range": [
+      3,
+      9
+     ],
+     "used_by_transform": true
+    }
+   },
+   "varying_rule_parameters": [
+    "cell_color1",
+    "cell_color2",
+    "cols",
+    "object_color",
+    "rows"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.0,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {
+    "cell_color1": {
+     "query_input": 37,
+     "demo_inputs": 22,
+     "demo_outputs_only": 1
+    },
+    "cell_color2": {
+     "query_input": 39,
+     "demo_inputs": 20,
+     "demo_outputs_only": 1
+    },
+    "cols": {
+     "demo_inputs": 14,
+     "query_input": 32
+    },
+    "object_color": {
+     "query_input": 60
+    }
+   },
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     7.0,
+     10.0
+    ],
+    "visible_cells": [
+     189.0,
+     392.0,
+     630.0,
+     147.0,
+     810.0
+    ],
+    "n_objects_query": [
+     7.0,
+     7.0,
+     11.0,
+     5.0,
+     17.0
+    ],
+    "n_colors_visible": [
+     10.0,
+     10.0,
+     10.0,
+     8.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.09821428571428571,
+     0.12654320987654322,
+     0.22222222222222224,
+     0.07291666666666667,
+     0.2857142857142857
+    ],
+    "n_demo_hist": {
+     "3": 425,
+     "4": 450
+    },
+    "corr_visible_cells_vs_objects": 0.6646411047980576
+   },
+   "transform_source_lines": 28
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskP497R3Hy2fJSuajmfPL8oU",
+   "tags": [
+    "move"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "The input grids are of size 5 \u00d7 6.",
+    "Each input grid contains exactly two differently colored rectangles; the first occupies the first x columns and the second occupies columns x+1 to 6.",
+    "No cells are empty.",
+    "The sizes and colors of both rectangles vary across examples."
+   ],
+   "rule_transformation_text": [
+    "The output grids are constructed by copying the input grids and identifying the two differently colored rectangles; the first occupies the first x columns and the second occupies columns x+1 to 6.",
+    "The two rectangles are then swapped so that the second becomes the first and the first becomes the second."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "cols": {
+     "n_distinct": 6,
+     "examples": [
+      "10",
+      "9",
+      "7",
+      "8"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 6,
+     "examples": [
+      "5",
+      "9",
+      "7",
+      "10"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     280.0,
+     495.0,
+     810.0,
+     175.0,
+     1100.0
+    ],
+    "n_objects_query": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_colors_visible": [
+     5.0,
+     6.0,
+     8.0,
+     3.0,
+     9.0
+    ],
+    "demo_change_frac": [
+     0.4166666666666667,
+     0.5714285714285714,
+     0.75,
+     0.2222222222222222,
+     0.9375
+    ],
+    "n_demo_hist": {
+     "5": 304,
+     "4": 292,
+     "3": 279
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 30
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskQ27925pdC3wgd2ggZfQiXh",
+   "tags": [
+    "move"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 10x8.",
+    "Each row of the input grid contains two differently colored (1-9) cells, while the remaining cells are empty (0).",
+    "The first colored cell always appears in the first column, with the second colored cell placed at least two empty (0) cells apart."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and shifting the first colored cell from the first column to the second column.",
+    "The second colored cell is moved to the third column, connecting both colored cells."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "cols": {
+     "n_distinct": 5,
+     "examples": [
+      "6",
+      "9",
+      "10",
+      "7"
+     ],
+     "range": [
+      6,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 5,
+     "examples": [
+      "6",
+      "7",
+      "8",
+      "10"
+     ],
+     "range": [
+      6,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     10.0,
+     6.0,
+     10.0
+    ],
+    "visible_cells": [
+     378.0,
+     616.0,
+     990.0,
+     252.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     11.0,
+     14.0,
+     19.0,
+     7.0,
+     20.0
+    ],
+    "n_colors_visible": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.4,
+     0.5,
+     0.6666666666666666,
+     0.39999999999999997,
+     0.6666666666666666
+    ],
+    "n_demo_hist": {
+     "6": 227,
+     "4": 201,
+     "5": 230,
+     "3": 217
+    },
+    "corr_visible_cells_vs_objects": 0.5127792411116113
+   },
+   "transform_source_lines": 31
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/task6gaAGVbchx3Ub78pE7Y8RJ",
+   "tags": [
+    "geom",
+    "move"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "The input grids are of size 8 \u00d7 8.",
+    "Each input grid contains exactly two vertical strips of different sizes, placed in two different columns.",
+    "One strip is of pink color and the other is of red color.",
+    "The remaining cells are empty (0)."
+   ],
+   "rule_transformation_text": [
+    "The output grids are constructed by changing the positions of the two vertical strips.",
+    "In this process, each vertical strip is transformed into a horizontal strip: the strip originally placed in the i-th column is shifted to the i-th row.",
+    "Each strip is then moved horizontally to the left so that it is aligned to the left boundary of the grid."
+   ],
+   "transform_taskvars_used": [
+    "grid_size"
+   ],
+   "taskvars": {
+    "grid_size": {
+     "n_distinct": 6,
+     "examples": [
+      "7",
+      "5",
+      "6",
+      "9"
+     ],
+     "range": [
+      5,
+      10
+     ],
+     "used_by_transform": true
+    },
+    "strip1": {
+     "n_distinct": 9,
+     "examples": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "strip2": {
+     "n_distinct": 9,
+     "examples": [
+      "5",
+      "7",
+      "4",
+      "2"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [
+    "grid_size"
+   ],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 0.16666666666666669,
+   "parameter_free_episodes": 0.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     5.0,
+     7.0,
+     10.0,
+     5.0,
+     10.0
+    ],
+    "visible_cells": [
+     225.0,
+     448.0,
+     900.0,
+     175.0,
+     1100.0
+    ],
+    "n_objects_query": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "n_colors_visible": [
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "demo_change_frac": [
+     0.2098765432098765,
+     0.2962962962962963,
+     0.4368000000000002,
+     0.13580246913580246,
+     0.56
+    ],
+    "n_demo_hist": {
+     "3": 264,
+     "5": 317,
+     "4": 294
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 24
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskf6gsVEQtdb9ujWw6JS4ud2",
+   "tags": [
+    "scale"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 5x4.",
+    "Input grids contain cells of different colors from (0-9)."
+   ],
+   "rule_transformation_text": [
+    "To construct the output grid; add an empty (0) column between each column of the input grid and add an empty (0) row between each row of the input grid.",
+    "Keep the color of the original cells preserved."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "m": {
+     "n_distinct": 2,
+     "examples": [
+      "4",
+      "5"
+     ],
+     "range": [
+      4,
+      5
+     ],
+     "used_by_transform": false
+    },
+    "n": {
+     "n_distinct": 2,
+     "examples": [
+      "5",
+      "4"
+     ],
+     "range": [
+      4,
+      5
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 0.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     7.0,
+     9.0,
+     9.0,
+     7.0,
+     9.0
+    ],
+    "visible_cells": [
+     269.0,
+     352.0,
+     555.0,
+     211.0,
+     661.0
+    ],
+    "n_objects_query": [
+     9.0,
+     13.0,
+     16.0,
+     7.0,
+     20.0
+    ],
+    "n_colors_visible": [
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_demo_hist": {
+     "3": 235,
+     "6": 189,
+     "4": 220,
+     "5": 231
+    },
+    "corr_visible_cells_vs_objects": 0.4257518062145386
+   },
+   "transform_source_lines": 21
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskYP3iGGttPxFFL2qWyBArRr",
+   "tags": [
+    "tile"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 8x10.",
+    "They contain only four multi-colored (1-9) cells and empty (0) cells.",
+    "The four colored cells are positioned in the top-left corner of the grid at (0,0), (0,1), (1,0), and (1,1), forming a multi-colored 2x2 block."
+   ],
+   "rule_transformation_text": [
+    "The output grid is created by copying the input grid and duplicating the multi-colored 2x2 block from the top-left corner, repeating it horizontally and vertically until the entire grid is filled."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "cols": {
+     "n_distinct": 3,
+     "examples": [
+      "6",
+      "10",
+      "8"
+     ],
+     "range": [
+      6,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "rows": {
+     "n_distinct": 3,
+     "examples": [
+      "10",
+      "6",
+      "8"
+     ],
+     "range": [
+      6,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     10.0,
+     10.0,
+     6.0,
+     10.0
+    ],
+    "visible_cells": [
+     324.0,
+     540.0,
+     720.0,
+     252.0,
+     900.0
+    ],
+    "n_objects_query": [
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0
+    ],
+    "n_colors_visible": [
+     8.0,
+     9.0,
+     10.0,
+     7.0,
+     10.0
+    ],
+    "demo_change_frac": [
+     0.8888888888888888,
+     0.9333333333333333,
+     0.96,
+     0.8888888888888888,
+     0.96
+    ],
+    "n_demo_hist": {
+     "3": 447,
+     "4": 428
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 18
+  },
+  {
+   "role": "metatrain",
+   "gen_id": "ARC-Mini/taskMCvs8GJdqaKcrG3QMPSdDp",
+   "tags": [
+    "stamp"
+   ],
+   "n_episodes_partition": 875,
+   "rule_input_text": [
+    "Input grids are of size 9 x 9.",
+    "Each input grid contains exactly two colored cells: cyan and green, seperated by empty (0) cells."
+   ],
+   "rule_transformation_text": [
+    "The output grid is constructed by copying the input grid and transforming the single-colored cells to 2x2 blocks, given that it is possible.",
+    "For each colored cell in the input grid; if the adjacent cells to the right, below, and diagonally downwards are empty (0), fill them with the same color as the corresponding colored cell."
+   ],
+   "transform_taskvars_used": [],
+   "taskvars": {
+    "color_1": {
+     "n_distinct": 9,
+     "examples": [
+      "2",
+      "4",
+      "9",
+      "7"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "color_2": {
+     "n_distinct": 9,
+     "examples": [
+      "8",
+      "1",
+      "5",
+      "6"
+     ],
+     "range": [
+      1,
+      9
+     ],
+     "used_by_transform": false
+    },
+    "grid_cols": {
+     "n_distinct": 7,
+     "examples": [
+      "7",
+      "10",
+      "8",
+      "4"
+     ],
+     "range": [
+      4,
+      10
+     ],
+     "used_by_transform": false
+    },
+    "grid_rows": {
+     "n_distinct": 7,
+     "examples": [
+      "10",
+      "9",
+      "6",
+      "7"
+     ],
+     "range": [
+      4,
+      10
+     ],
+     "used_by_transform": false
+    }
+   },
+   "varying_rule_parameters": [],
+   "fixed_rule_parameters": [],
+   "regeneration_verified": 1.0,
+   "family_only_solvable_rate": 1.0,
+   "parameter_free_episodes": 1.0,
+   "colour_parameter_visibility": {},
+   "output_shape_equals_query": 1.0,
+   "all_shapes_identical_in_episode": 1.0,
+   "colour_map_solves": 0.0,
+   "difficulty": {
+    "max_side_p10_p50_p90_min_max": [
+     6.0,
+     9.0,
+     10.0,
+     4.0,
+     10.0
+    ],
+    "visible_cells": [
+     224.0,
+     450.0,
+     880.0,
+     112.0,
+     1300.0
+    ],
+    "n_objects_query": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "n_colors_visible": [
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "demo_change_frac": [
+     0.05555555555555555,
+     0.09375,
+     0.1607142857142857,
+     0.0375,
+     0.3125
+    ],
+    "n_demo_hist": {
+     "3": 225,
+     "5": 201,
+     "4": 229,
+     "6": 220
+    },
+    "corr_visible_cells_vs_objects": null
+   },
+   "transform_source_lines": 20
+  }
+ ],
+ "training": {
+  "config": {
+   "seed": 0,
+   "device": "mps",
+   "split_file": "configs/backbone_splits_v2.json",
+   "canvas": 10,
+   "depths": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "model": {
+    "d_model": 128,
+    "n_heads": 4,
+    "d_ffn": 512,
+    "n_blocks": 2,
+    "max_loops": 16,
+    "checkpoint_loops": true
+   },
+   "lr": 0.001,
+   "final_lr": 0.0001,
+   "warmup_frac": 0.05,
+   "planned_steps": 4243,
+   "weight_decay": 0.05,
+   "clip": 1.0,
+   "max_tokens": 8192,
+   "ledger": "runs2b/gpu_ledger.json",
+   "budget_cap_s": 3600,
+   "train_seconds": 3000,
+   "reserve_s": 300,
+   "val_every_min": 5,
+   "snapshot_minutes": [
+    15,
+    30,
+    45
+   ],
+   "log_every": 25,
+   "profiled_step_s": 0.668,
+   "stall_factor": 3.0,
+   "learning_check_min": 30,
+   "learning_rule": {
+    "min_exact_episode": 0.01,
+    "min_exact_true_dims": 0.02,
+    "min_dims_gain": 0.1,
+    "max_loss_ratio": 0.85
+   }
+  },
+  "summary": {
+   "stop_reason": "deadline",
+   "steps": 3749,
+   "examples": 49705,
+   "epochs_completed": 2.20470170769572,
+   "tokens": 29396076,
+   "train_wall_s": 3238.0,
+   "best": {
+    "key": [
+     0.2520833333333333,
+     -0.4965118744100134
+    ],
+    "step": 3749,
+    "t": 3238.0
+   },
+   "median_step_s": 0.7389495372772217,
+   "best_sha256": "0e75f47ed2a9c01992a8ab806d4ad51beaffce72deb981182d97e5011f7c211a"
+  },
+  "meta": {
+   "n_params": 409030,
+   "n_train_samples": 22545,
+   "n_val_samples": 1080,
+   "n_val_episodes": 960,
+   "device": "mps"
+  },
+  "per_family_share": {
+   "task46doKrgAAegbVUKxffJdEx": {
+    "samples": 835,
+    "tokens": 0.039612646108418026,
+    "target_cells": 0.04185429303730748,
+    "episodes": 835
+   },
+   "task4odGuajvdxnCdJktv8MqgL": {
+    "samples": 835,
+    "tokens": 0.03766256872040121,
+    "target_cells": 0.03939901182509237,
+    "episodes": 835
+   },
+   "task9NqP9sGUmXHdA69KKT9gGF": {
+    "samples": 835,
+    "tokens": 0.043494025588025384,
+    "target_cells": 0.04159495606427515,
+    "episodes": 835
+   },
+   "taskA9KQWNurWPPwxye5H3bq5v": {
+    "samples": 835,
+    "tokens": 0.03511528670365801,
+    "target_cells": 0.04037910350239634,
+    "episodes": 835
+   },
+   "taskBmszN4FfYKKSiswJRzvBeQ": {
+    "samples": 835,
+    "tokens": 0.024125730199440962,
+    "target_cells": 0.005333248010346535,
+    "episodes": 835
+   },
+   "taskBmszN4FfYKKSiswJRzvBeQ_1": {
+    "samples": 835,
+    "tokens": 0.028709155563018944,
+    "target_cells": 0.005233891637561424,
+    "episodes": 835
+   },
+   "taskEtNkMm8QHrBXgZSy343Tpz": {
+    "samples": 835,
+    "tokens": 0.038327739922190664,
+    "target_cells": 0.04007177234928985,
+    "episodes": 835
+   },
+   "taskNAcaAjFvaFB5bNtmqdCgR4": {
+    "samples": 835,
+    "tokens": 0.037425774681873254,
+    "target_cells": 0.04344820501766523,
+    "episodes": 835
+   },
+   "taskNhQ2VK7K9bmD9sQ6LsBe7W": {
+    "samples": 835,
+    "tokens": 0.03412620408792276,
+    "target_cells": 0.03907063059300599,
+    "episodes": 835
+   },
+   "taskQBfDBScsibpM2ASDDAHZE": {
+    "samples": 1670,
+    "tokens": 0.08568249216375454,
+    "target_cells": 0.0927550680170152,
+    "episodes": 835
+   },
+   "taskQfFKb3t2kUaEQQBKerMhjt": {
+    "samples": 835,
+    "tokens": 0.03958320644362165,
+    "target_cells": 0.04200248559332594,
+    "episodes": 835
+   },
+   "taskQyGcGH5Y2igBpVBj6GXZ99": {
+    "samples": 835,
+    "tokens": 0.04047540852979741,
+    "target_cells": 0.039496684191559085,
+    "episodes": 835
+   },
+   "taskTKboHv7Euxfcxf3HzF8JPB": {
+    "samples": 835,
+    "tokens": 0.02638620078797666,
+    "target_cells": 0.011832670396179327,
+    "episodes": 835
+   },
+   "taskWXFqRz6U2kgzcaugRKMaKn": {
+    "samples": 1670,
+    "tokens": 0.06883609459114501,
+    "target_cells": 0.07860941494252487,
+    "episodes": 835
+   },
+   "taskXzUjuEvzsofWzjW3Jy2vY2": {
+    "samples": 835,
+    "tokens": 0.04923265739011814,
+    "target_cells": 0.0476371707346646,
+    "episodes": 835
+   },
+   "taskbNToUif2Y2QempJv3jPMba": {
+    "samples": 1670,
+    "tokens": 0.08217256314864425,
+    "target_cells": 0.08658486886642798,
+    "episodes": 835
+   },
+   "taskcLpAqHMFgGScEdjba3Qv84": {
+    "samples": 835,
+    "tokens": 0.04350731849789518,
+    "target_cells": 0.04160927011798148,
+    "episodes": 835
+   },
+   "taskcenVXPA4aNeA34ece59fra": {
+    "samples": 835,
+    "tokens": 0.042975301698360745,
+    "target_cells": 0.04142402942295839,
+    "episodes": 835
+   },
+   "taskdTdkTfHesy2RQ8ixmnsjQf": {
+    "samples": 835,
+    "tokens": 0.037953435612636796,
+    "target_cells": 0.03938974979034121,
+    "episodes": 835
+   },
+   "taskdaCbhyzckiZtpwEXJPCUa5": {
+    "samples": 835,
+    "tokens": 0.01906436089003617,
+    "target_cells": 0.024131810542553155,
+    "episodes": 835
+   },
+   "taske5vP8V72jk8pw3xU7zUfMm": {
+    "samples": 835,
+    "tokens": 0.044488365286759986,
+    "target_cells": 0.042524527552027375,
+    "episodes": 835
+   },
+   "taskefuWq63Q4GHkkWrXtaWurn": {
+    "samples": 835,
+    "tokens": 0.022493556130513546,
+    "target_cells": 0.03212663053911778,
+    "episodes": 835
+   },
+   "taskfGQvY4ECGiqPNkpCgwjFqj": {
+    "samples": 835,
+    "tokens": 0.03576003038293569,
+    "target_cells": 0.04152338579574351,
+    "episodes": 835
+   },
+   "taskgVmQ7zacFDL7HzJtWpbPLH": {
+    "samples": 835,
+    "tokens": 0.042789876870855025,
+    "target_cells": 0.04196712146063972,
+    "episodes": 835
+   }
+  },
+  "totals": {
+   "samples": 22545,
+   "tokens": 13315369,
+   "target_cells": 1187644
+  },
+  "batching": {
+   "n_batches_per_epoch": 1698,
+   "samples_per_batch_mean": 13.277385159010601,
+   "samples_per_batch_min_max": [
+    3,
+    39
+   ],
+   "distinct_families_per_batch_mean": 5.542402826855124,
+   "single_family_batches": 0.0535924617196702,
+   "within_batch_length_spread_tokens_mean": 0.565959952885748
+  }
+ },
+ "wall_s": 14.2
+}

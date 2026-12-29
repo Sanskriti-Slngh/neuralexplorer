@@ -1,0 +1,18 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "training_audit",
+   "cpu_s": 13.87,
+   "status": "ok",
+   "pid": 7373
+  },
+  {
+   "name": "audit_contact_sheets",
+   "cpu_s": 7.07,
+   "status": "ok",
+   "pid": 7452
+  }
+ ],
+ "used_s": 20.94
+}
