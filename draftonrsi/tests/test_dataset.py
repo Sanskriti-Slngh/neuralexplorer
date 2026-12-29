@@ -7,6 +7,8 @@ import pytest
 
 from srsi_data import selection as S
 from srsi_data import tgi
+from srsi_data import privileged
+from srsi_data.evaluator import start_evaluator
 from srsi_data.loader import ARCData, Episode, PAD, UNSEAL_PHRASE, V1_ROOT
 from srsi_data.prepare import build_generator, pair_hash
 
@@ -45,7 +47,7 @@ def test_upstream_pin():
 def test_grid_validity_and_size_policy(d, meta):
     for split in d.splits:
         cat = d.manifest["splits"][split]["category"]
-        t = d.oracle(split, unseal=UNSEAL_PHRASE)._t
+        t = privileged.load_targets(d, split, unseal=UNSEAL_PHRASE, purpose="test")
         for e in d.episodes(split):
             grids = [g for p in e.demos for g in p] + list(e.queries) + list(t[e.uid])
             assert all(g.ndim == 2 and g.size > 0 and g.min() >= 0 and g.max() <= 9 for g in grids)
@@ -100,22 +102,25 @@ def test_target_guards(d):
         with pytest.raises(PermissionError):
             d.training_targets(split, part)
     with pytest.raises(PermissionError):
-        d.oracle("transfer")
+        start_evaluator(d.root, "transfer")
     with pytest.raises(PermissionError):
-        d.oracle("transfer", unseal="please")
+        start_evaluator(d.root, "transfer", unseal="please")
 
 
-def test_oracle_predict_then_reveal(d):
-    o = d.oracle("lifetime")
-    ad = d.uids("lifetime", "adapt")[0]
-    ev = d.uids("lifetime", "eval")[0]
-    e = d.episodes("lifetime", uids=[ad])[0]
-    r = o.submit(ad, [q for q in e.queries])          # copy-input prediction
-    assert r["correct"] == [False] and "targets" in r  # adaptation: feedback after scoring
-    r2 = o.submit(ev, [np.zeros((1, 1), np.int8)])
-    assert "targets" not in r2                         # evaluation: score only
-    with pytest.raises(PermissionError):
-        o.submit(ev, [np.zeros((1, 1), np.int8)])      # no resubmission
+def test_evaluator_predict_then_reveal(d):
+    learner, control = start_evaluator(d.root, "lifetime")
+    try:
+        ad = d.uids("lifetime", "adapt")[0]
+        ev = d.uids("lifetime", "eval")[0]
+        e = d.episodes("lifetime", uids=[ad])[0]
+        r = learner.submit(ad, list(e.queries))            # copy-input prediction
+        assert r["correct"] == [False] and "targets" in r  # adaptation: feedback after scoring
+        r2 = learner.submit(ev, [np.zeros((1, 1), np.int8)])
+        assert "targets" not in r2                         # v1 evaluation: score only
+        with pytest.raises(PermissionError):
+            learner.submit(ev, [np.zeros((1, 1), np.int8)])  # no resubmission
+    finally:
+        control.shutdown()
 
 
 def test_streams_matched_and_disjoint(d, meta):
@@ -143,7 +148,7 @@ def test_streams_matched_and_disjoint(d, meta):
 
 def test_regenerate_from_seed(d, meta):
     for split in d.splits:
-        t = d.oracle(split, unseal=UNSEAL_PHRASE)._t
+        t = privileged.load_targets(d, split, unseal=UNSEAL_PHRASE, purpose="test")
         for u in sorted(meta[split])[:5]:
             m = meta[split][u]
             _, tr, te = tgi.generate_raw(m["gen_id"], m["seed"])
@@ -160,7 +165,7 @@ def test_build_generator_deterministic():
 
 def test_no_instance_memorisation_within_generator(d, meta):
     for split in d.splits:
-        t = d.oracle(split, unseal=UNSEAL_PHRASE)._t
+        t = privileged.load_targets(d, split, unseal=UNSEAL_PHRASE, purpose="test")
         pairs_by_gen = defaultdict(lambda: defaultdict(set))
         q_by_gen = defaultdict(list)
         for e in d.episodes(split):

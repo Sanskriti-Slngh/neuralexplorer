@@ -25,6 +25,8 @@ import numpy as np
 from srsi_data import config
 from srsi_data import selection as S  # rebound to the requested version in main()
 from srsi_data import tgi
+from srsi_data import privileged
+from srsi_data.evaluator import start_evaluator
 from srsi_data.loader import ARCData, UNSEAL_PHRASE
 from srsi_data.prepare import grid_hash, pair_hash
 
@@ -45,13 +47,15 @@ def reproducibility(d: ARCData, rebuild: bool):
 import sys, json, numpy as np
 sys.path.insert(0, %r)
 from srsi_data import tgi
+from srsi_data import privileged
+from srsi_data.evaluator import start_evaluator
 from srsi_data.loader import ARCData, UNSEAL_PHRASE
 d = ARCData(%r, verify=False)
 bad = 0; n = 0
 for split in d.splits:
     meta = d.research_metadata(split)
     eps = {e.uid: e for e in d.episodes(split)}
-    tg = d.oracle(split, unseal=UNSEAL_PHRASE)._t
+    tg = privileged.load_targets(d, split, unseal=UNSEAL_PHRASE, purpose="audit")
     byg = {}
     for u, m in meta.items(): byg.setdefault(m['gen_id'], []).append(u)
     for g, us in byg.items():
@@ -346,7 +350,7 @@ def separation(d: ARCData):
     except PermissionError:
         checks["heldout_targets_blocked"] = True
     try:
-        d.oracle(sorted(S.SEALED_SPLITS)[0]); checks["transfer_sealed"] = False
+        start_evaluator(d.root, sorted(S.SEALED_SPLITS)[0]); checks["transfer_sealed"] = False
     except PermissionError:
         checks["transfer_sealed"] = True
     out["guards"] = checks
@@ -372,21 +376,24 @@ def separation(d: ARCData):
             used |= cur
             sc["prefix_from_trainable_families_only"] &= set(L["prefix"]) <= allowed_prefix
     out["streams"] = sc
-    # oracle feedback modes (v2: eval returns a receipt only; scores only after close())
+    # evaluator feedback modes (out-of-process; scores only via the control port after close())
     lt = S.LIFETIME_SPLITS[1]
-    o = d.oracle(lt)
+    learner, control = start_evaluator(d.root, lt)
     modes = {}
-    for part in ("adapt", "update_val", "eval"):
-        us = d.uids(lt, part)
-        if not us:
-            continue
-        e = d.episodes(lt, uids=[us[0]])[0]
-        r = o.submit(us[0], list(e.queries))
-        modes[part] = sorted(r)
     try:
-        o.accuracy(); modes["scores_before_close_blocked"] = False
-    except PermissionError:
-        modes["scores_before_close_blocked"] = True
+        for part in ("adapt", "update_val", "eval"):
+            us = d.uids(lt, part)
+            if not us:
+                continue
+            e = d.episodes(lt, uids=[us[0]])[0]
+            modes[part] = sorted(learner.submit(us[0], list(e.queries)))
+        modes["learner_port_methods"] = sorted(m for m in dir(learner) if not m.startswith("_"))
+        try:
+            control.report(); modes["scores_before_close_blocked"] = False
+        except PermissionError:
+            modes["scores_before_close_blocked"] = True
+    finally:
+        control.shutdown()
     out["oracle_feedback"] = modes
     return out
 
@@ -413,7 +420,7 @@ def figures(d: ARCData, stats):
     # one representative episode per generator (from evaluation-free partitions only for training splits)
     for split in d.splits:
         meta = d.research_metadata(split)
-        tg = d.oracle(split, unseal=UNSEAL_PHRASE)._t  # rendering only
+        tg = privileged.load_targets(d, split, unseal=UNSEAL_PHRASE, purpose="audit")  # rendering only
         byg = defaultdict(list)
         for u, m in meta.items():
             byg[m["gen_id"]].append(u)
@@ -460,7 +467,7 @@ def main():
     REP.mkdir(parents=True, exist_ok=True)
     from srsi_data.loader import V1_ROOT, V2_ROOT
     d = ARCData(V1_ROOT if S.DATASET_VERSION == "srsi-arctgi-v1" else V2_ROOT)
-    allt = {s: d.oracle(s, unseal=UNSEAL_PHRASE)._t for s in d.splits}  # audit only
+    allt = {s: privileged.load_targets(d, s, unseal=UNSEAL_PHRASE, purpose="audit") for s in d.splits}  # audit only
     report = {"reproducibility": reproducibility(d, args.rebuild)}
     report["duplicates"] = duplicates(d, allt)
     report["semantic_overlap"] = semantic_overlap()

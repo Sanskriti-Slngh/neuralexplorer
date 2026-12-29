@@ -7,6 +7,8 @@ import pytest
 
 from srsi_data import selection_v2 as C
 from srsi_data import tgi
+from srsi_data import privileged
+from srsi_data.evaluator import start_evaluator
 from srsi_data.loader import ARCData, Episode, PAD, UNSEAL_PHRASE, V1_ROOT, V2_ROOT
 from srsi_data.prepare import build_generator, pair_hash
 
@@ -42,7 +44,7 @@ def test_counts_partitions_and_categories(d, meta):
 def test_grid_policy(d):
     for split in d.splits:
         cat = d.manifest["splits"][split]["category"]
-        t = d.oracle(split, unseal=UNSEAL_PHRASE)._t
+        t = privileged.load_targets(d, split, unseal=UNSEAL_PHRASE, purpose="test")
         for e in d.episodes(split):
             grids = [g for p in e.demos for g in p] + list(e.queries) + list(t[e.uid])
             assert all(g.ndim == 2 and g.size and g.min() >= 0 and g.max() <= 9 for g in grids)
@@ -81,31 +83,45 @@ def test_target_guards(d):
         with pytest.raises(PermissionError):
             d.training_targets(split, part)
     with pytest.raises(PermissionError):
-        d.oracle("final_transfer")
+        start_evaluator(d.root, "final_transfer")
+    with pytest.raises(PermissionError):
+        privileged.load_targets(d, "rsi")                  # no purpose -> refused
+    with pytest.raises(PermissionError):
+        privileged.load_targets(d, "final_transfer", purpose="test")  # sealed without phrase
 
 
-def test_oracle_feedback_modes(d):
-    o = d.oracle("rsi")
-    ad, uv, ev = (d.uids("rsi", p)[0] for p in ("adapt", "update_val", "eval"))
-    e = {x.uid: x for x in d.episodes("rsi", uids=[ad, uv, ev])}
-    r = o.submit(ad, list(e[ad].queries)); assert "targets" in r and "correct" in r
-    r = o.submit(uv, list(e[uv].queries)); assert set(r) == {"correct"}
-    r = o.submit(ev, list(e[ev].queries)); assert r == {"recorded": True}
-    with pytest.raises(PermissionError):
-        o.report()
-    with pytest.raises(PermissionError):
-        o.accuracy()
-    with pytest.raises(PermissionError):
-        o.submit(ev, list(e[ev].queries))
-    o.close()
-    rep = o.report()
-    assert set(rep) == {"adapt", "update_val", "eval"}
-    with pytest.raises(PermissionError):
-        o.submit(d.uids("rsi", "eval")[1], [np.zeros((1, 1), np.int8)])
-    # held-out instances of training families are evaluation-only as well
-    o2 = d.oracle("base")
-    u = d.uids("base", "heldout_instances")[0]
-    assert o2.submit(u, list(d.episodes("base", uids=[u])[0].queries)) == {"recorded": True}
+def test_evaluator_feedback_and_separation(d):
+    import srsi_data.loader as L
+    assert not hasattr(L, "Oracle") and not hasattr(d, "oracle") and not hasattr(d, "_targets")
+    learner, control = start_evaluator(d.root, "rsi")
+    try:
+        assert [m for m in dir(learner) if not m.startswith("_")] == ["submit"]
+        assert not hasattr(learner, "log") and not hasattr(learner, "__dict__")
+        ad, uv, ev = (d.uids("rsi", p)[0] for p in ("adapt", "update_val", "eval"))
+        e = {x.uid: x for x in d.episodes("rsi", uids=[ad, uv, ev])}
+        r = learner.submit(ad, list(e[ad].queries)); assert set(r) == {"correct", "targets"}
+        r = learner.submit(uv, list(e[uv].queries)); assert set(r) == {"correct"}
+        r = learner.submit(ev, list(e[ev].queries)); assert r == {"recorded": True}
+        r = learner.submit(d.uids("rsi", "eval")[1], {"loops=1": [np.zeros((1, 1))], "loops=16": [np.zeros((1, 1))]})
+        assert r == {"recorded": True}
+        with pytest.raises(PermissionError):
+            learner.submit(ev, list(e[ev].queries))       # no resubmission
+        with pytest.raises(PermissionError):
+            control.report()                              # no scores before close
+        control.close()
+        rep = control.report()
+        assert {v["partition"] for v in rep.values()} == {"adapt", "update_val", "eval"}
+        assert set(rep[d.uids("rsi", "eval")[1]]["correct"]) == {"loops=1", "loops=16"}
+        with pytest.raises(Exception):
+            learner.submit(d.uids("rsi", "eval")[2], [np.zeros((1, 1))])  # channel closed
+    finally:
+        control.shutdown()
+    learner, control = start_evaluator(d.root, "base")
+    try:
+        u = d.uids("base", "heldout_instances")[0]
+        assert learner.submit(u, list(d.episodes("base", uids=[u])[0].queries)) == {"recorded": True}
+    finally:
+        control.shutdown()
 
 
 def test_streams(d, meta):
@@ -167,10 +183,10 @@ def test_transfer_classes(d):
 
 def test_regenerate_from_seed_and_v1_provenance(d, meta):
     v1 = ARCData(V1_ROOT)
-    v1t = {s: v1.oracle(s, unseal=UNSEAL_PHRASE)._t for s in v1.splits}
+    v1t = {s: privileged.load_targets(v1, s, unseal=UNSEAL_PHRASE, purpose="test") for s in v1.splits}
     v1meta = {u: (s, r) for s in v1.splits for u, r in v1.research_metadata(s).items()}
     for split in d.splits:
-        t = d.oracle(split, unseal=UNSEAL_PHRASE)._t
+        t = privileged.load_targets(d, split, unseal=UNSEAL_PHRASE, purpose="test")
         for u in sorted(meta[split])[:4]:
             m = meta[split][u]
             _, tr, te = tgi.generate_raw(m["gen_id"], m["seed"])
@@ -187,7 +203,7 @@ def test_regenerate_from_seed_and_v1_provenance(d, meta):
 
 def test_no_instance_memorisation_within_generator(d, meta):
     for split in d.splits:
-        t = d.oracle(split, unseal=UNSEAL_PHRASE)._t
+        t = privileged.load_targets(d, split, unseal=UNSEAL_PHRASE, purpose="test")
         owners = defaultdict(lambda: defaultdict(set)); qs = defaultdict(list)
         for e in d.episodes(split):
             g = meta[split][e.uid]["gen_id"]

@@ -58,9 +58,9 @@ uv pip install --python .venv/bin/python numpy==2.6.0 scipy==1.18.1 matplotlib==
 
 - `ARCData.episodes()` returns `Episode(uid, demos, queries)` only. No targets, no target shapes, no generator or seed.
 - `training_targets()` works only for the trainable partitions: v2 `(base, train)` and `(metatrain, train)`; v1 `(foundational, train)` and `(advanced, train)`.
-- All other targets go through `Oracle.submit(uid, predictions)`, which allows one submission per episode. In v2:
-  - `adapt` and `lifetime_prefix` return correctness and the target.
-  - `update_val` returns correctness only.
-  - `eval` and `heldout_instances` return a receipt; scores come from `report()` after `close()`.
-- `oracle("final_transfer")` (v2) or `oracle("transfer")` (v1) needs `unseal="final-transfer-evaluation"`. Use it only for the final run.
+- All other targets are held by an **out-of-process evaluator** (`srsi_data/evaluator.py`). `start_evaluator(root, split)` returns two ports:
+  - The **learner port** has only `submit(uid, predictions)` (one submission per episode; named variants allowed). It returns targets for `adapt`/`lifetime_prefix`, correctness for `update_val`, and a receipt only for `eval`/`heldout_instances`. It holds no log and no targets.
+  - The **control port** stays with the experimenter: `close()`, then `report()`, then `shutdown()`.
+- Sealed splits (`final_transfer` in v2, `transfer` in v1) need `unseal="final-transfer-evaluation"`. Use it only for the final run.
+- `srsi_data/privileged.py` reads targets for the evaluator process and the audit only. `tests/test_separation.py` checks that learning code (`srsi_model/`) never imports it or touches target, sealed or privileged files.
 - `research_metadata()` is for analysis. Never feed it to a model.

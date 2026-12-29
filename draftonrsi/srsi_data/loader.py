@@ -5,12 +5,10 @@
     eps = d.episodes("base", "train")               # model-visible Episode objects
     batch = d.padded(eps, canvas=10)                # arrays + padding masks
     y = d.training_targets("base", "train")         # only for TRAINABLE partitions
-    oracle = d.oracle("rsi")                        # predict-then-reveal for everything else
-    res = oracle.submit(uid, [pred_grid, ...])      # feedback depends on the partition:
-        # v2: adapt/lifetime_prefix -> correctness + targets; update_val -> correctness only;
-        #     eval/heldout_instances -> receipt only (scores via oracle.close(); oracle.report())
-        # v1: adapt/lifetime_prefix -> correctness + targets; everything else -> correctness
-    sealed = d.oracle("final_transfer", unseal="final-transfer-evaluation")
+    # everything else is scored out of process (srsi_data.evaluator.start_evaluator):
+    #   v2: adapt/lifetime_prefix -> correctness + targets; update_val -> correctness only;
+    #       eval/heldout_instances -> receipt only; results only via the experimenter's
+    #       control port after close(). The learner never holds evaluation targets.
 
 Model-visible: demonstration input/output grids, query input grids, grid shapes and masks.
 Never in Episode: query targets or their shapes, generator id, family, seed, taskvars,
@@ -129,31 +127,34 @@ class ARCData:
                 "demo_slot": dslot, "query_slot": qslot}
 
     # ------------------------------------------------------------- targets
-    def _targets(self, split):
-        sealed = split in self.C.SEALED_SPLITS
-        p = self.root / ("sealed" if sealed else "targets") / (f"{split}_targets.npz" if sealed else f"{split}.npz")
-        z = np.load(p, allow_pickle=False)
-        rg = _Ragged(z)
-        out = {}
-        for i, u in enumerate(z["uid"]):
-            out[str(u)] = tuple(rg.get(j) for j in z["query_out"][i] if j >= 0)
-        return out
+    def partitions(self, split):
+        z = self._public(split)
+        return {str(u): str(p) for u, p in zip(z["uid"], z["partition"])}
 
     def training_targets(self, split, partition):
-        """Query targets for supervised training. Allowed only for TRAINABLE partitions."""
+        """Query targets for supervised training. Allowed only for TRAINABLE partitions; only
+        the rows of that partition are materialised. Everything else is scored by the
+        out-of-process evaluator (srsi_data.evaluator)."""
         if (split, partition) not in self.C.TRAINABLE:
-            raise PermissionError(f"targets of ({split}, {partition}) are evaluation-only; use oracle()")
-        t = self._targets(split)
-        return {u: t[u] for u in self.uids(split, partition)}
+            raise PermissionError(f"targets of ({split}, {partition}) are evaluation-only; use srsi_data.evaluator")
+        want = set(self.uids(split, partition))
+        z = np.load(self.root / "targets" / f"{split}.npz", allow_pickle=False)
+        shapes, offsets, qo, uids = z["shapes"], z["offsets"], z["query_out"], z["uid"]
+        grids = z["grids"]
+        out = {}
+        for i, u in enumerate(uids):
+            u = str(u)
+            if u not in want:
+                continue
+            ts = []
+            for j in qo[i]:
+                if j >= 0:
+                    h, w = shapes[j]; o = offsets[j]
+                    ts.append(grids[o:o + h * w].reshape(h, w).copy())
+            out[u] = tuple(ts)
+        del grids, z
+        return out
 
-    def oracle(self, split, unseal: str | None = None):
-        if split in self.C.SEALED_SPLITS and unseal != UNSEAL_PHRASE:
-            raise PermissionError(f"'{split}' is sealed; pass unseal='{UNSEAL_PHRASE}' only for the final run")
-        z = self._public(split)
-        part = {str(u): str(p) for u, p in zip(z["uid"], z["partition"])}
-        return Oracle(split, self._targets(split), part, self.C.FEEDBACK, self.C.DEFAULT_FEEDBACK)
-
-    # ------------------------------------------------------------- privileged
     def research_metadata(self, split):
         """Research-only metadata (generator, family, seed, taskvars, difficulty). Never feed to a model."""
         rows = [json.loads(line) for line in open(self.root / "privileged" / f"{split}.jsonl")]
@@ -161,57 +162,3 @@ class ARCData:
 
     def streams(self):
         return json.loads((self.root / "streams.json").read_text())
-
-
-class Oracle:
-    """Predict-then-reveal scorer. Each episode may be submitted once.
-
-    Feedback per partition comes from the dataset config: 'targets' (correctness + targets),
-    'score' (correctness only) or 'none' (receipt only; per-partition accuracy is released by
-    report() once close() has been called, i.e. after the learning mechanism is done)."""
-
-    def __init__(self, split, targets, partitions, feedback=None, default="score"):
-        self.split, self._t, self._part = split, targets, partitions
-        self.feedback = dict(feedback or {"adapt": "targets", "lifetime_prefix": "targets"})
-        self.default = default
-        self.log, self._seen, self.closed = [], set(), False
-
-    def mode(self, uid):
-        return self.feedback.get(self._part[uid], self.default)
-
-    def close(self):
-        self.closed = True
-
-    def report(self):
-        if not self.closed:
-            raise PermissionError("close() the oracle before reading evaluation scores")
-        by = {}
-        for r in self.log:
-            by.setdefault(r["partition"], []).extend(r["correct"])
-        return {k: {"n": len(v), "accuracy": float(np.mean(v))} for k, v in by.items()}
-
-    def submit(self, uid, predictions):
-        if self.closed:
-            raise PermissionError("oracle closed")
-        if uid in self._seen:
-            raise PermissionError(f"{uid} already scored; resubmission is not allowed")
-        tg = self._t[uid]
-        if len(predictions) != len(tg):
-            raise ValueError(f"{uid}: expected {len(tg)} predictions")
-        correct = [bool(np.asarray(p).shape == t.shape and np.array_equal(np.asarray(p), t))
-                   for p, t in zip(predictions, tg)]
-        rec = {"uid": uid, "correct": correct, "partition": self._part[uid]}
-        self.log.append(rec); self._seen.add(uid)
-        m = self.mode(uid)
-        if m == "none":
-            return {"recorded": True}
-        out = {"correct": correct}
-        if m == "targets":
-            out["targets"] = tuple(t.copy() for t in tg)
-        return out
-
-    def accuracy(self):
-        if any(self.mode(r["uid"]) == "none" for r in self.log) and not self.closed:
-            raise PermissionError("close() the oracle before reading evaluation scores")
-        c = [x for r in self.log for x in r["correct"]]
-        return float(np.mean(c)) if c else float("nan")
