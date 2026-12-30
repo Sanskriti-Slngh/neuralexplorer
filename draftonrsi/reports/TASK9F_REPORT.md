@@ -1,5 +1,7 @@
 # Task 9F report: expanding the recursive self-modification interface (I0 against I1)
 
+**Status: accepted by the reviewer as a completed exploratory experiment, and closed (2026-12-30). I2 was not run; the remaining approved CPU budget (about 620 CPU-s) was not used.**
+
 **Branch and rules.** Branch `impl/task9f`. The run follows `TASK9F_DESIGN_PREREG.md` (`43a9c26`), with the approval recorded in `50a421c` before substantive execution: I0 + I1, 3 seeds, 6 generations, about 2,000 CPU-s; **I2 deferred**.
 - **Not done:** no ARC, no new verifier, no change to FiLM, the conventional update, the generator objective or the verifier.
 - **Budget:** CPU only, **1,379.9 of 2,000 CPU-s** (`runs9f/exp_ledger.json`), plus 15.3 s of implementation and tests (`runs9f/cpu_ledger.json`).
