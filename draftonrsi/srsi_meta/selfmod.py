@@ -36,6 +36,7 @@ from srsi_persist.evidence import EvidenceRecord, EvidenceRegistry
 from srsi_persist.psv import Component, LifetimeAlpha, PSVWindow
 
 SELF_TENSORS = (("log_alpha", (2, 1)), ("log_sigma", (2, 1)), ("coord_out.weight", (2, 32)), ("coord_out.bias", (2, 1)))
+IFACES = {"I0": SELF_TENSORS}   # Task 9F: interface registry; entries are (name, 2-D shape[, reference-norm parameter name])
 SELF_SLOT = 1            # every self tensor uses G1's B-factor slot: a self-edit Delta starts at 0, exactly as a B factor does
 SELF_FAC = "B"
 
@@ -45,28 +46,35 @@ def params_by_name(gen):
     return dict(gen.named_parameters())
 
 
-def get_editable(gen):
-    """Current editable values as the adapter's 2-D tensors (detached float64 copies), in SELF_TENSORS order."""
+def get_editable(gen, iface=SELF_TENSORS):
+    """Current editable values as the adapter's 2-D tensors (detached float64 copies), in interface order."""
     P = params_by_name(gen)
-    return [P[n].detach().clone().reshape(shape) for n, shape in SELF_TENSORS]
+    return [P[e[0]].detach().clone().reshape(e[1]) for e in iface]
 
 
-def set_editable(gen, vals):
+def set_editable(gen, vals, iface=SELF_TENSORS):
     P = params_by_name(gen)
     with torch.no_grad():
-        for (n, _), v in zip(SELF_TENSORS, vals):
-            P[n].copy_(v.reshape(P[n].shape))
+        for e, v in zip(iface, vals):
+            P[e[0]].copy_(v.reshape(P[e[0]].shape))
 
 
 def flat(vals):
     return torch.cat([v.reshape(-1) for v in vals])
 
 
-def unflat(vec):
+def unflat(vec, iface=SELF_TENSORS):
     out, i = [], 0
-    for _, shape in SELF_TENSORS:
-        n = int(np.prod(shape)); out.append(vec[i:i + n].reshape(shape).clone()); i += n
+    for e in iface:
+        n = int(np.prod(e[1])); out.append(vec[i:i + n].reshape(e[1]).clone()); i += n
     return out
+
+
+def iface_ref_norms(gen, iface=SELF_TENSORS):
+    """Reference norm per interface tensor for the 'rel' context feature: the tensor's own norm in `gen`, or, for
+    entries naming a reference parameter (LoRA B factors start at 0), that parameter's norm."""
+    P = params_by_name(gen)
+    return [max(float(P[e[2] if len(e) > 2 and e[2] else e[0]].detach().norm()), 1e-8) for e in iface]
 
 
 def editable_hash(vals):
@@ -84,30 +92,31 @@ class SelfSpace:
     rel_norms(st): relative self-edit size per tensor, ||Delta_l|| / ||theta_l(G1)||, the analogue of the solver's
     relative edit norm (context feature 'rel'). A0 is never read for 'B' factors."""
 
-    def __init__(self, theta_ref):
-        self.ref_norm = [max(float(t.norm()), 1e-8) for t in theta_ref]
+    def __init__(self, theta_ref, iface=SELF_TENSORS, ref_norms=None):
+        self.iface = iface
+        self.ref_norm = list(ref_norms) if ref_norms is not None else [max(float(t.norm()), 1e-8) for t in theta_ref]
         self.A0 = None
-        self.n = len(SELF_TENSORS)
+        self.n = len(iface)
 
     def layout(self):
-        return [(SELF_SLOT, l, SELF_FAC, shape) for l, (_, shape) in enumerate(SELF_TENSORS)]
+        return [(SELF_SLOT, l, SELF_FAC, e[1]) for l, e in enumerate(self.iface)]
 
     def rel_norms(self, st):
         return [d.norm() / w for d, w in zip(st, self.ref_norm)]
 
 
-def neutral_act():
+def neutral_act(iface=SELF_TENSORS):
     """Activation statistics are not defined for generator parameters: a fixed neutral constant (normalised to ones)."""
-    return [(torch.ones(shape[1], dtype=torch.float64), torch.ones(shape[0], dtype=torch.float64)) for _, shape in SELF_TENSORS]
+    return [(torch.ones(e[1][1], dtype=torch.float64), torch.ones(e[1][0], dtype=torch.float64)) for e in iface]
 
 
 # ---------------------------------------------------------------- performance gradient of the object generator
-def performance_gradient(env, model, space, obj, theta, tasks, K=8):
+def performance_gradient(env, model, space, obj, theta, tasks, K=8, iface=SELF_TENSORS):
     """First-order meta-gradient of the mean 6C-T objective over `tasks` w.r.t. the object's editable parameters, at
     editable values `theta`. Returns (grads [adapter shapes], context dict, mean objective). Only editable parameters
     receive gradient; every other generator parameter keeps requires_grad False during the call."""
-    set_editable(obj, theta)
-    P = params_by_name(obj); names = {n for n, _ in SELF_TENSORS}
+    set_editable(obj, theta, iface)
+    P = params_by_name(obj); names = {e[0] for e in iface}
     for n, p in P.items():
         p.requires_grad_(n in names); p.grad = None
     tot, R, X, Y = 0.0, [], [], []
@@ -117,7 +126,7 @@ def performance_gradient(env, model, space, obj, theta, tasks, K=8):
         (o / len(tasks)).backward(); tot += parts["eval_norm_mse"] / len(tasks)
         Q = t["eval"].get(); dW = space.dense(st)[0].detach()
         R.append(Q["X"] @ (env.W0 + dW).T - Q["Y"]); X.append(Q["X"]); Y.append(Q["Y"])
-    grads = [P[n].grad.detach().clone().reshape(shape) for n, shape in SELF_TENSORS]
+    grads = [(P[e[0]].grad.detach().clone() if P[e[0]].grad is not None else torch.zeros_like(P[e[0]])).reshape(e[1]) for e in iface]
     for p in P.values():
         p.requires_grad_(True); p.grad = None
     ctx = {"r": torch.cat(R).detach(), "X": torch.cat(X).detach(), "Y": torch.cat(Y).detach()}
@@ -143,11 +152,11 @@ def propose_learned(env, model, space, updater, obj, theta_t, tasks, K_self, sel
         if k == 1 and first is not None:                                   # Task 9E: identical, cached starting gradient
             g, ctx, j = [x.clone() for x in first[0]], first[1], first[2]
         else:
-            g, ctx, j = performance_gradient(env, model, space, obj, cur, tasks)
+            g, ctx, j = performance_gradient(env, model, space, obj, cur, tasks, iface=selfspace.iface)
         if g_first is None:
             g_first = flat(g)
         stats, prev = L.regression_stats(ctx, prev, keep_graph=False)
-        feats = {"sketch": [x.clone() for x in g], "act": neutral_act(), "rule_vecs": ctx["r"], "task_stats": stats.detach()}
+        feats = {"sketch": [x.clone() for x in g], "act": neutral_act(selfspace.iface), "rule_vecs": ctx["r"], "task_stats": stats.detach()}
         with torch.no_grad():
             new, state = updater.step(delta, g, state, feats=feats, k=k, K=K_self, space=selfspace, st=delta, layout=layout, fo=True)
         new = [n.detach().clone() for n in new]
@@ -162,19 +171,19 @@ def propose_learned(env, model, space, updater, obj, theta_t, tasks, K_self, sel
                    "cos_with_first_neg_grad": _cos(flat(delta), -g_first), "proposal_vec": flat(delta).tolist()}
 
 
-def propose_gd(env, model, space, obj, theta_t, tasks, K_self, lr, first=None):
+def propose_gd(env, model, space, obj, theta_t, tasks, K_self, lr, first=None, iface=SELF_TENSORS):
     """CONTROL (Task 9E): plain gradient descent on the performance gradient, K_self steps."""
     delta = [torch.zeros_like(t) for t in theta_t]; g_first = None
     for k in range(1, K_self + 1):
         cur = [a + b for a, b in zip(theta_t, delta)]
-        g = [x.clone() for x in first[0]] if (k == 1 and first is not None) else performance_gradient(env, model, space, obj, cur, tasks)[0]
+        g = [x.clone() for x in first[0]] if (k == 1 and first is not None) else performance_gradient(env, model, space, obj, cur, tasks, iface=iface)[0]
         if g_first is None:
             g_first = flat(g)
         delta = [d - lr * gi for d, gi in zip(delta, g)]
     return delta, {"grad_task_evals": K_self * len(tasks), "cos_with_first_neg_grad": _cos(flat(delta), -g_first), "proposal_vec": flat(delta).tolist()}
 
 
-def propose_adamw(env, model, space, obj, theta_t, tasks, K_self, lr, first=None):
+def propose_adamw(env, model, space, obj, theta_t, tasks, K_self, lr, first=None, iface=SELF_TENSORS):
     """EXTERNAL baseline (arm B only, explicitly labelled): K_self AdamW steps on the same gradients and tasks."""
     delta = [torch.zeros_like(t).requires_grad_(True) for t in theta_t]
     opt = torch.optim.AdamW(delta, lr=lr, betas=(0.9, 0.95), weight_decay=0.0); steps = []; g_first = None
@@ -183,7 +192,7 @@ def propose_adamw(env, model, space, obj, theta_t, tasks, K_self, lr, first=None
         if k == 1 and first is not None:
             g, j = [x.clone() for x in first[0]], first[2]
         else:
-            g, _, j = performance_gradient(env, model, space, obj, cur, tasks)
+            g, _, j = performance_gradient(env, model, space, obj, cur, tasks, iface=iface)
         if g_first is None:
             g_first = flat(g)
         for d, gi in zip(delta, g):
@@ -339,33 +348,42 @@ class GenConfig:
     n_report_ret: int = 24
     adamw_lr: float = 3e-3             # used by profiling only
     adamw_lrs: tuple = (1e-3, 3e-3, 1e-2)   # arm B candidates: one AdamW proposal per (batch, lr), unscaled (same candidate count as C/D)
+    iface: str = "I0"                  # Task 9F: editable interface (srsi_meta.selfmod.IFACES)
+    gd_lrs: tuple = ()                 # Task 9F: arm G (calibrated gradient descent) learning rates, set from calibration
 
 
-def generation_tasks(env, seed, gen, cfg, mixed_task, orig_task):
-    """Disjoint, arm-independent data roles for generation `gen` (identical for arms B, C, D)."""
-    return {"construct": [[mixed_task(env, ("9d_construct", seed, gen, b), i) for i in range(cfg.n_construct)] for b in range(cfg.n_batches)],
-            "select": [mixed_task(env, ("9d_select", seed, gen), i) for i in range(cfg.n_select)],
-            "accept": [mixed_task(env, ("9d_accept", seed, gen), i) for i in range(cfg.n_accept)],
-            "retain": [orig_task(env, ("9d_retain", seed, gen), i) for i in range(cfg.n_retain)]}
+def generation_tasks(env, seed, gen, cfg, mixed_task, orig_task, prefix="9d"):
+    """Disjoint, arm-independent data roles for generation `gen` (identical for arms B, C, D). prefix: task namespace."""
+    return {"construct": [[mixed_task(env, (f"{prefix}_construct", seed, gen, b), i) for i in range(cfg.n_construct)] for b in range(cfg.n_batches)],
+            "select": [mixed_task(env, (f"{prefix}_select", seed, gen), i) for i in range(cfg.n_select)],
+            "accept": [mixed_task(env, (f"{prefix}_accept", seed, gen), i) for i in range(cfg.n_accept)],
+            "retain": [orig_task(env, (f"{prefix}_retain", seed, gen), i) for i in range(cfg.n_retain)]}
 
 
 def unit_id(t):
     return f"{t['split']}#{t['i']}"
 
 
-def run_generation(arm, gen, env, model, space, store, updater_of, obj, verifier, cfg, data, registry, alpha_seq, theta_g1):
+def run_generation(arm, gen, env, model, space, store, updater_of, obj, verifier, cfg, data, registry, alpha_seq, theta_g1, ref_norms=None):
     """Build candidates from the head, select on 'select', verify on 'accept'/'retain', commit or reject."""
     import time
     t0 = time.process_time()
-    theta_t = store.theta(store.head); selfspace = SelfSpace(theta_g1)
+    iface = IFACES[getattr(cfg, "iface", "I0")]
+    theta_t = store.theta(store.head); selfspace = SelfSpace(theta_g1, iface, ref_norms)
     radius = cfg.radius_rel * float(flat(theta_g1).norm())
     cands = {"no_change": [torch.zeros_like(t) for t in theta_t]}; plog = {}
     for b, tasks in enumerate(data["construct"]):
         if arm == "B":                                                   # explicitly labelled external baseline
             for lr in cfg.adamw_lrs:
-                prop, lg = propose_adamw(env, model, space, obj, theta_t, tasks, cfg.K_self, lr)
+                prop, lg = propose_adamw(env, model, space, obj, theta_t, tasks, cfg.K_self, lr, iface=iface)
                 plog[f"b{b}_lr{lr}"] = {"log": lg, "proposal_norm": float(flat(prop).norm())}
                 cands[f"b{b}_lr{lr}"] = project_ball(prop, radius)
+            continue
+        if arm == "G":                                                   # Task 9F: calibrated gradient-descent control
+            for lr in cfg.gd_lrs:
+                prop, lg = propose_gd(env, model, space, obj, theta_t, tasks, cfg.K_self, lr, iface=iface)
+                plog[f"b{b}_gd{lr}"] = {"log": lg, "proposal_norm": float(flat(prop).norm())}
+                cands[f"b{b}_gd{lr}"] = project_ball(prop, radius)
             continue
         if cfg.scale_mode == "post":
             prop, lg = propose_learned(env, model, space, updater_of(store), obj, theta_t, tasks, cfg.K_self, selfspace)
@@ -384,7 +402,7 @@ def run_generation(arm, gen, env, model, space, store, updater_of, obj, verifier
     assert not construction_units & {unit_id(t) for t in data["select"] + data["accept"] + data["retain"]}
     sel = {}
     for name, d in cands.items():
-        set_editable(obj, [a + b for a, b in zip(theta_t, d)])
+        set_editable(obj, [a + b for a, b in zip(theta_t, d)], iface)
         sel[name] = float(np.mean([m["aulc"] for m in verifier.metrics(env, model, space, obj, data["select"])]))
     best = min(sel, key=lambda n: (sel[n], n != "no_change"))           # ties keep no-change
     t_sel = time.process_time() - t0 - t_prop
@@ -393,15 +411,15 @@ def run_generation(arm, gen, env, model, space, store, updater_of, obj, verifier
            "curve_task_evals_selection": len(cands) * len(data["select"]), "curve_task_evals_acceptance": 0, "retention_task_evals": 0,
            "selected_vec": flat(cands[best]).tolist()}
     if best == "no_change":
-        set_editable(obj, theta_t)                                         # restore the object to the head (selection moved it)
+        set_editable(obj, theta_t, iface)                                  # restore the object to the head (selection moved it)
         out.update(decision="no_change_selected", head_after=store.head); out["cpu_s"] = time.process_time() - t0
         return out
     cand_theta = [a + b for a, b in zip(theta_t, cands[best])]
     vid = store.propose(cand_theta, gen, {"arm": arm, "candidate": best})
     wid = f"{arm}_g{gen}"
     registry.open(wid, store.head, [vid], f"selfmod-{arm}", frozen_step=gen, construction_units=construction_units)
-    set_editable(obj, theta_t); m_inc = verifier.metrics(env, model, space, obj, data["accept"]); r_inc = verifier.retention(env, model, space, obj, data["retain"])
-    set_editable(obj, cand_theta); m_c = verifier.metrics(env, model, space, obj, data["accept"]); r_c = verifier.retention(env, model, space, obj, data["retain"])
+    set_editable(obj, theta_t, iface); m_inc = verifier.metrics(env, model, space, obj, data["accept"]); r_inc = verifier.retention(env, model, space, obj, data["retain"])
+    set_editable(obj, cand_theta, iface); m_c = verifier.metrics(env, model, space, obj, data["accept"]); r_c = verifier.retention(env, model, space, obj, data["retain"])
     for t, a, b in zip(data["accept"], m_inc, m_c):
         registry.add(EvidenceRecord(wid, store.head, (vid,), f"selfmod-{arm}", "decision", unit_id(t), gen, gen, {vid: {"aulc": a["aulc"] - b["aulc"]}}))
     for t, a, b in zip(data["retain"], r_inc, r_c):
@@ -417,6 +435,6 @@ def run_generation(arm, gen, env, model, space, store, updater_of, obj, verifier
         out["decision"] = "accepted_provisional" + ("_and_certified" if cert["certified"] else "_not_certified")
     else:
         store.reject(vid, "provisional verification failed"); out["decision"] = "rejected"
-    set_editable(obj, store.theta(store.head))
+    set_editable(obj, store.theta(store.head), iface)
     out["head_after"] = store.head; out["cpu_s"] = time.process_time() - t0
     return out

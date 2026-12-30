@@ -1,0 +1,16 @@
+== tests
+real 2.81
+user 1.94
+sys 0.24
+== profile
+real 3.25
+user 2.98
+sys 0.16
+== smoke
+real 9.76
+user 9.47
+sys 0.21
+== tests (2)
+real 2.87
+user 2.04
+sys 0.23

@@ -1,0 +1,36 @@
+{
+ "cap_s": 180.0,
+ "runs": [
+  {
+   "name": "task9f:tests",
+   "cpu_s": 1.4,
+   "status": "ok",
+   "pid": 57614
+  },
+  {
+   "name": "task9f:regression_tests_9d",
+   "cpu_s": 1.08,
+   "status": "ok",
+   "pid": 57626
+  },
+  {
+   "name": "task9f:profile",
+   "cpu_s": 2.41,
+   "status": "ok",
+   "pid": 57632
+  },
+  {
+   "name": "task9f:smoke",
+   "cpu_s": 8.94,
+   "status": "ok",
+   "pid": 57637
+  },
+  {
+   "name": "task9f:tests",
+   "cpu_s": 1.5,
+   "status": "ok",
+   "pid": 57677
+  }
+ ],
+ "used_s": 15.33
+}

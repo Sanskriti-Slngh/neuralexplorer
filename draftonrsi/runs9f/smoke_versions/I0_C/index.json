@@ -1,0 +1,29 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7b6b8d57654680ff785c6a34c4e6acb2c412fcab80c32bd293af600057192f7c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_dcfd0c2f3f4e": {
+   "parent": "G1",
+   "status": "committed",
+   "hash": "dcfd0c2f3f4e4f99226c3fd1b2c6ba99b28bc7b03f4626d88b928d0af32c9316",
+   "gen": 0,
+   "meta": {
+    "arm": "C",
+    "candidate": "b0_x0.1"
+   },
+   "decision": {
+    "accepted": "v0_dcfd0c2f3f4e",
+    "incumbent": "G1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  }
+ },
+ "head": "v0_dcfd0c2f3f4e"
+}

@@ -1,0 +1,23 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "37ba733d5265c8afef2249da6b2ca386e05e2ace92fac55dc7d0e30aa1c60c8e",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_16214c1b1403": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "16214c1b1403bcbfa8778a2f6e9df5015f31639eeaa5b8178c3d147fe451a3db",
+   "gen": 0,
+   "meta": {
+    "arm": "B",
+    "candidate": "b0_lr0.01"
+   },
+   "reason": "provisional verification failed"
+  }
+ },
+ "head": "G1"
+}

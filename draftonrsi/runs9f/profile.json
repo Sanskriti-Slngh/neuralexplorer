@@ -1,0 +1,23 @@
+{
+ "I0": {
+  "perf_grad_16_s": 0.10317900000000002,
+  "proposal_K2_s": 0.20590399999999998,
+  "eval_curve_per_task_s": 0.020874249999999997,
+  "external_meta_step_s": 0.16802133333333327,
+  "n_params": 70
+ },
+ "I1": {
+  "perf_grad_16_s": 0.10899999999999999,
+  "proposal_K2_s": 0.21890900000000002,
+  "eval_curve_per_task_s": 0.020653875000000016,
+  "external_meta_step_s": 0.05529099999999998,
+  "n_params": 198
+ },
+ "I2": {
+  "perf_grad_16_s": 0.10837900000000023,
+  "proposal_K2_s": 0.2201439999999999,
+  "eval_curve_per_task_s": 0.020841125000000016,
+  "external_meta_step_s": 0.05500400000000013,
+  "n_params": 326
+ }
+}

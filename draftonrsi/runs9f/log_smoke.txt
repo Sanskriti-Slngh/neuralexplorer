@@ -1,0 +1,80 @@
+{
+ "I0": {
+  "B": {
+   "selected": "b0_lr0.01",
+   "decision": "accepted_provisional_not_certified",
+   "n_candidates": 4,
+   "grad_task_evals": 18
+  },
+  "C": {
+   "selected": "b0_x0.1",
+   "decision": "accepted_provisional_not_certified",
+   "n_candidates": 4,
+   "grad_task_evals": 6
+  },
+  "D": {
+   "selected": "b0_x0.1",
+   "decision": "accepted_provisional_not_certified",
+   "n_candidates": 4,
+   "grad_task_evals": 6
+  },
+  "G": {
+   "selected": "b0_gd0.001",
+   "decision": "rejected",
+   "n_candidates": 2,
+   "grad_task_evals": 6
+  }
+ },
+ "I1": {
+  "B": {
+   "selected": "b0_lr0.01",
+   "decision": "rejected",
+   "n_candidates": 4,
+   "grad_task_evals": 18
+  },
+  "C": {
+   "selected": "b0_x0.1",
+   "decision": "accepted_provisional_not_certified",
+   "n_candidates": 4,
+   "grad_task_evals": 6
+  },
+  "D": {
+   "selected": "b0_x0.1",
+   "decision": "accepted_provisional_not_certified",
+   "n_candidates": 4,
+   "grad_task_evals": 6
+  },
+  "G": {
+   "selected": "b0_gd0.001",
+   "decision": "rejected",
+   "n_candidates": 2,
+   "grad_task_evals": 6
+  }
+ },
+ "I2": {
+  "B": {
+   "selected": "b0_lr0.01",
+   "decision": "accepted_provisional_not_certified",
+   "n_candidates": 4,
+   "grad_task_evals": 18
+  },
+  "C": {
+   "selected": "b0_x0.1",
+   "decision": "accepted_provisional_not_certified",
+   "n_candidates": 4,
+   "grad_task_evals": 6
+  },
+  "D": {
+   "selected": "b0_x0.1",
+   "decision": "accepted_provisional_not_certified",
+   "n_candidates": 4,
+   "grad_task_evals": 6
+  },
+  "G": {
+   "selected": "b0_gd0.001",
+   "decision": "rejected",
+   "n_candidates": 2,
+   "grad_task_evals": 6
+  }
+ }
+}
