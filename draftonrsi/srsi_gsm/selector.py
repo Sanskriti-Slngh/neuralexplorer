@@ -26,6 +26,32 @@ class FixedSelector:
         return None
 
 
+class RoundRobinSelector:
+    """Fixed schedule: weights, learning, execution, tools, workspace, weights, ..."""
+
+    def __init__(self, allowed=STRATS):
+        self.allowed, self.i = tuple(allowed), 0
+
+    def choose(self, f, rng=None):
+        s = self.allowed[self.i % len(self.allowed)]; self.i += 1; return s
+
+    def update(self, *a, **k):
+        return None
+
+
+class ShuffledReportSelector:
+    """Control: the inner selector receives ANOTHER episode's diagnosis vector (drawn from a fixed bank), not this one's."""
+
+    def __init__(self, inner, bank, seed=0):
+        self.inner, self.bank, self.rng = inner, [b for b in bank], np.random.default_rng(seed)
+
+    def choose(self, f, rng=None):
+        return self.inner.choose(self.bank[int(self.rng.integers(len(self.bank)))], rng)
+
+    def update(self, f, s, y):
+        return self.inner.update(f, s, y)
+
+
 class RandomSelector:
     def __init__(self, include_none=False):
         self.opts = CHOICES if include_none else STRATS
@@ -59,6 +85,23 @@ class LearnedSelector:
     def choose(self, f, rng=None):
         z = self._z(f); scores = {}
         for s in STRATS:
+            m = np.linalg.solve(self.A[s], self.b[s])
+            if self.hyper["thompson"] and rng is not None:
+                m = rng.multivariate_normal(m, self.hyper["nu"] ** 2 * np.linalg.inv(self.A[s]))
+            scores[s] = float(m @ z)
+        best = max(scores, key=scores.get)
+        return best if scores[best] > 0 else "none"
+
+    def set_lam(self, lam):
+        """Exact change of the ridge prior: A_s = lam I + sum z z^T."""
+        d = float(lam) - self.hyper["lam"]
+        for s in STRATS:
+            self.A[s] = self.A[s] + d * np.eye(self.A[s].shape[0])
+        self.hyper["lam"] = float(lam)
+
+    def choose_among(self, f, allowed, rng=None):
+        z = self._z(f); scores = {}
+        for s in allowed:
             m = np.linalg.solve(self.A[s], self.b[s])
             if self.hyper["thompson"] and rng is not None:
                 m = rng.multivariate_normal(m, self.hyper["nu"] ** 2 * np.linalg.inv(self.A[s]))

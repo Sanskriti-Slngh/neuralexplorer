@@ -22,9 +22,11 @@ from srsi_meta import selfmod as S
 
 
 class ConfigEditor:
-    def __init__(self, component, n_feat, sigma=0.35, n_change=(1, 2)):
+    def __init__(self, component, n_feat, sigma=0.35, n_change=(1, 2), schema=None, frozen=False):
         self.component, self.name = component, f"{component}_editor"
-        self.params = sorted(p for p in SY.SCHEMA if p.startswith(component + "."))
+        self.schema = SY.SCHEMA if schema is None else schema
+        self.frozen = frozen                                           # frozen-editor control: policy never learns
+        self.params = sorted(p for p in self.schema if p.startswith(component + "."))
         self.policy = {"pref": np.zeros(len(self.params)),            # parameter-choice logits
                        "W": np.zeros((len(self.params), n_feat)),     # feature-conditioned mean step (unit scale)
                        "b": np.zeros(len(self.params)),
@@ -37,7 +39,7 @@ class ConfigEditor:
         return list(rng.choice(len(self.params), size=min(k, len(self.params)), replace=False, p=p))
 
     def _new_value(self, j, cur, f, rng):
-        path = self.params[j]; kind, dom = SY.SCHEMA[path]
+        path = self.params[j]; kind, dom = self.schema[path]
         if kind == "cat":
             others = [v for v in dom if v != cur]
             return others[int(rng.integers(len(others)))]
@@ -77,14 +79,14 @@ class ConfigEditor:
     def learn(self, records):
         """records: [(f, mod, reward)]. Parameter preferences: reward-centred update for the parameters a proposal changed.
         Mean step: reward-weighted ridge regression of the unit-scale change on the features (positive rewards only)."""
-        if not records:
+        if not records or self.frozen:
             return
         base = float(np.mean([r for _, _, r in records]))
         for f, mod, r in records:
             for p in mod.paths():
                 self.policy["pref"][self.params.index(p)] += self.policy["lr"] * (r - base) / (abs(base) + 1e-3)
         for j, path in enumerate(self.params):
-            kind, dom = SY.SCHEMA[path]
+            kind, dom = self.schema[path]
             if kind == "cat":
                 continue
             rows = [(f, (float(new) - float(old)) / (dom[1] - dom[0]), r) for f, mod, r in records for (p, old, new) in mod.changes if p == path and r > 0]
@@ -116,15 +118,21 @@ class WeightEditor:
     def propose(self, view, system, f, rng, n):
         ctx = self.ctx; th = [t.clone() for t in system.theta]
         S.set_editable(self.upd, th if self.recursive else list(ctx.theta_root), ctx.iface)
-        tasks = view["construct"]
-        d, lg = S.propose_learned(ctx.env, ctx.model, ctx.space, self.upd, self.obj, th, tasks, self.k_self, self.ss)
+        tasks = view["construct"]; sc = list(self.policy["scales"])
+        n_b = max(1, -(-n // len(sc)))                                # 9D rule: batches x scales (6 proposals = 2 x 3)
+        n_b = min(n_b, len(tasks))
+        batches = [tasks[i::n_b] for i in range(n_b)]
         out = []
-        for s in self.policy["scales"][:n] if n < len(self.policy["scales"]) else self.policy["scales"]:
-            dd = S.project_ball([s * x for x in d], self.radius)
-            out.append(M.weight_mod(system, self.name, [a + b for a, b in zip(th, dd)],
-                                    rationale=f"learned self-modification step x{s} ({'recursive' if self.recursive else 'frozen root'} updater)",
-                                    evidence={"cos_neg_grad": lg["cos_with_first_neg_grad"], "scale": s}))
-        return out
+        for bi, bt in enumerate(batches):
+            S.set_editable(self.upd, th if self.recursive else list(ctx.theta_root), ctx.iface)
+            d, lg = S.propose_learned(ctx.env, ctx.model, ctx.space, self.upd, self.obj, th, bt, self.k_self, self.ss)
+            chosen = sc if n >= len(sc) else [sc[i] for i in sorted(rng.choice(len(sc), size=n, replace=False))]
+            for s in chosen:
+                dd = S.project_ball([s * x for x in d], self.radius)
+                out.append(M.weight_mod(system, self.name, [a + b for a, b in zip(th, dd)],
+                                        rationale=f"learned self-modification step x{s}, batch {bi} ({'recursive' if self.recursive else 'frozen root'} updater)",
+                                        evidence={"cos_neg_grad": lg["cos_with_first_neg_grad"], "scale": s, "batch": bi}))
+        return out[:max(n, 1)] if n < len(out) else out
 
     def learn(self, records):
         return None                                                # its policy IS the generator: changed only by weight edits
@@ -133,7 +141,7 @@ class WeightEditor:
         return dict(self.policy)
 
 
-def make_editors(ctx, n_feat, recursive_weights=True):
-    eds = {c: ConfigEditor(c, n_feat) for c in ("learning", "execution", "tools", "workspace")}
+def make_editors(ctx, n_feat, recursive_weights=True, frozen=False):
+    eds = {c: ConfigEditor(c, n_feat, frozen=frozen) for c in ("learning", "execution", "tools", "workspace")}
     eds["weights"] = WeightEditor(ctx, recursive=recursive_weights)
     return eds

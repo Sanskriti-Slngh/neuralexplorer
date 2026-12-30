@@ -1,0 +1,81 @@
+{
+ "version": "Task 10 Amendment 3 (final)",
+ "experiment_cap": 8600,
+ "implementation_cap": 100,
+ "certification_block_separate": 2700,
+ "subcaps": {
+  "gate2": 1140,
+  "O_primary": 1170,
+  "O_controls": 520,
+  "ols": 500,
+  "ablations": 520,
+  "xsearch": 450,
+  "F": 2720,
+  "Fmeasure": 520,
+  "final": 840,
+  "analyze": 60
+ },
+ "reserve": 160,
+ "gate2": {
+  "pool_per_cell": 6,
+  "held_per_cell": 6,
+  "fixed_top": 8,
+  "fixed_rank_eps": 12,
+  "n_props": 6
+ },
+ "regime_O": {
+  "generations": 12,
+  "n_props": 6,
+  "seeds_primary": 5,
+  "seeds_controls": 3,
+  "sizes": {
+   "construct": 4,
+   "diag": 4,
+   "experience": 8,
+   "select": 8,
+   "accept": 24,
+   "retain": 12
+  }
+ },
+ "F": {
+  "meta_generations": 8,
+  "training_episodes_per_generation": 4,
+  "meta_selection_starts": 6,
+  "meta_acceptance_starts": 16,
+  "replication_episodes": 8,
+  "c1c2_episodes_per_seed": 16,
+  "decisions_at_generations": [
+   2,
+   4,
+   6,
+   8
+  ],
+  "candidates_per_decision": 2
+ },
+ "xsearch": {
+  "n_random": 300,
+  "n_local": 20,
+  "seeds": 2
+ },
+ "final": {
+  "in_family": 36,
+  "held": 16,
+  "R3": 16,
+  "R1": 16,
+  "retention": 16,
+  "experience": 8,
+  "psv_units": 96,
+  "psv_retention": 24
+ },
+ "certification": {
+  "alpha_per_window": 0.016666666666666666,
+  "max_windows": 3,
+  "delta_min": 0.01,
+  "eps": 0.02,
+  "gain_clip_symmetric": 0.75,
+  "residual_clip": 0.5,
+  "n_max": 300,
+  "futility_at": 150,
+  "futility_rule": "superiority log-wealth <= 0"
+ }
+}

@@ -15,7 +15,9 @@ from srsi_gsm.system import System
 # component -> authorised path prefixes. 'weights' may change theta only; no editor may touch the verifier, data roles,
 # trust region tau, or another component.
 SCOPES = {"weights": ("theta",), "learning": ("learning.",), "execution": ("execution.",), "tools": ("tools.",),
-          "workspace": ("workspace.",)}
+          "workspace": ("workspace.",),
+          # mechanism level (Amendment 1 section 4.3): the selector's and editors' LEARNING MECHANISM only
+          "meta.selector": ("meta.selector.",), "meta.editor": ("meta.editor.",)}
 
 
 class UnauthorisedModification(PermissionError):
@@ -71,12 +73,15 @@ def _same(a, b):
     return a == b and type(a) is type(b)
 
 
-def apply(system: System, mod: Modification) -> System:
+def apply(system, mod: Modification):
+    """system: a System, or a mechanism.MetaConfig (same interface: cfg, theta, hash, with_changes)."""
     if mod.parent != system.hash():
         raise StaleModification("modification parent does not match the system it is applied to")
     authorised(mod)
     cfg = system.cfg; changes = {}; theta = None
     for p, old, new in mod.changes:
+        if p != "theta" and p not in cfg:
+            raise UnauthorisedModification(f"{p} is not a setting of this object")
         cur = tuple(system.theta) if p == "theta" else cfg[p]
         if not _same(cur, old):
             raise StaleModification(f"{p}: recorded old value does not match the current system")

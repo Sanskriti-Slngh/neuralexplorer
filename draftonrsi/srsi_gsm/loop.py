@@ -30,34 +30,54 @@ class ExperienceLog:
 
 
 def run_generation(ctx, store, selector, editors, verifier, data, gen, rng, log, n_props=3, feature_kind="behaviour",
-                   certify_window=None):
+                   certify_window=None, view="Q", allowed=None, compose=False):
     t0 = time.process_time()
-    view = V.generator_view(data)
+    gv = V.generator_view(data); vw = view
     head = store.system(store.head)
-    rep = DG.diagnose(ctx, head, view["diag"], view["experience"])
+    rep = DG.diagnose(ctx, head, gv["diag"], gv["experience"])
     f = DG.vector(rep, feature_kind, head)
-    s = selector.choose(f, rng)
+    s = selector.choose(f, rng) if allowed is None else selector.choose_among(f, allowed, rng)
     row = {"gen": gen, "head": store.head, "diagnosis": rep, "strategy": s, "proposals": [], "decision": None}
     if s == "none":
         row["outcome"] = "no_change"; log.add(row); return row
-    mods = editors[s].propose(view, head, f, rng, n_props)
-    mem_h = SY.build_memory(ctx, head, view["experience"])
-    m_head = verifier.metrics_sys(ctx, head, view["select"], mem_h)
+    mods = editors[s].propose(gv, head, f, rng, n_props)
+    mem_h = SY.build_memory(ctx, head, gv["experience"])
+    m_head = verifier.metrics_view(vw, ctx, head, gv["select"], mem_h)
     best, best_gain, recs = None, 0.0, []
     for mod in mods:
         cand = M.apply(head, mod)
-        mc = verifier.metrics_sys(ctx, cand, view["select"], SY.build_memory(ctx, cand, view["experience"]))
+        mc = verifier.metrics_view(vw, ctx, cand, gv["select"], SY.build_memory(ctx, cand, gv["experience"]))
         g = V.mean_gain(m_head, mc)
         recs.append((f, mod, g)); row["proposals"].append({"describe": mod.describe(), "rationale": mod.rationale, "select_gain": g})
         if g > best_gain:
             best, best_gain = (mod, cand), g
     editors[s].learn(recs)
     selector.update(f, s, best_gain if best else max([r for _, _, r in recs], default=0.0))
+    if compose and best is not None and s != "weights":                 # E+comp: best single of a second strategy, composed
+        rest = tuple(x for x in (allowed or ("weights", "learning", "execution", "tools", "workspace")) if x not in (s, "weights"))
+        s2 = selector.choose_among(f, rest, rng) if hasattr(selector, "choose_among") else "none"
+        if s2 != "none":
+            recs2, b2 = [], None
+            for mod2 in editors[s2].propose(gv, head, f, rng, n_props):
+                c2 = M.apply(head, mod2); g2 = V.mean_gain(m_head, verifier.metrics_view(vw, ctx, c2, gv["select"], SY.build_memory(ctx, c2, gv["experience"])))
+                recs2.append((f, mod2, g2))
+                if g2 > 0 and (b2 is None or g2 > b2[1]):
+                    b2 = (mod2, g2)
+            editors[s2].learn(recs2)
+            if b2 is not None and set(best[0].paths()).isdisjoint(b2[0].paths()):
+                comp, cc = M.compose(head, [(best[0].component, best[0].editor, {p: n for p, _, n in best[0].changes}),
+                                            (b2[0].component, b2[0].editor, {p: n for p, _, n in b2[0].changes})])
+                gc = V.mean_gain(m_head, verifier.metrics_view(vw, ctx, cc, gv["select"], SY.build_memory(ctx, cc, gv["experience"])))
+                row["composite"] = {"members": [best[0].describe(), b2[0].describe()], "select_gain": gc, "singles": [best_gain, b2[1]]}
+                if gc > best_gain:
+                    best, best_gain = (comp, cc), gc
     if best is None:
         row["outcome"] = "no_candidate_improved_on_selection"; log.add(row); return row
     mod, cand = best
-    vid = store.propose(cand, gen, meta={"component": mod.component, "editor": mod.editor, "describe": mod.describe(), "rationale": mod.rationale})
-    dec = verifier.decide(ctx, head, cand, data["accept"], data["retain"], view["experience"], certify_window)
+    desc = mod.describe() if hasattr(mod, "describe") else " + ".join(m_.describe() for m_ in mod.mods)
+    vid = store.propose(cand, gen, meta={"component": mod.component, "editor": getattr(mod, "editor", "composite"), "describe": desc,
+                                         "rationale": getattr(mod, "rationale", "composite of two editors' best single proposals")})
+    dec = verifier.decide(ctx, head, cand, data["accept"], data["retain"], gv["experience"], certify_window, view=vw)
     if dec["accept"]:
         store.commit(vid, {"accepted": vid, **{k: v for k, v in dec.items() if k != "certification"}})
     else:

@@ -1,0 +1,115 @@
+{
+ "B1": {
+  "B1_pass": false,
+  "comparisons": {
+   "E_rand": {
+    "mean": -0.02928610690923573,
+    "lower95_one_sided": -0.08878901283172691,
+    "n": 3
+   },
+   "D_best_execution": {
+    "mean": -0.20056056563443106,
+    "lower95_one_sided": -0.4246685347440948,
+    "n": 3
+   },
+   "E_score": {
+    "mean": -0.2123342673720474,
+    "lower95_one_sided": -0.4246685347440948,
+    "n": 3
+   },
+   "E_shuf": {
+    "mean": -0.20056056563443106,
+    "lower95_one_sided": -0.4246685347440948,
+    "n": 3
+   },
+   "always_line_search": {
+    "mean": -0.19445758812151112,
+    "lower95_one_sided": -0.3691371901597549,
+    "n": 3
+   },
+   "best_fixed_modification": {
+    "mean": -0.06867378992756953,
+    "lower95_one_sided": -0.12467824056713121,
+    "n": 3
+   }
+  },
+  "learned_mean_realised": 0.021256098598507422,
+  "controls_mean_realised": {
+   "E_rand": 0.05054220550774315,
+   "D_best_execution": 0.22181666423293847,
+   "E_score": 0.23359036597055483,
+   "E_shuf": 0.22181666423293847,
+   "always_line_search": 0.21571368672001853,
+   "best_fixed_modification": 0.08992988852607696
+  },
+  "oracle_mean_realised": 0.23359036597055483,
+  "lambda_cv": {
+   "behaviour": 0.1,
+   "behaviour_scores": {
+    "0.1": 0.00569135285873094,
+    "1.0": 0.00569135285873094,
+    "10.0": 0.00569135285873094,
+    "100.0": 0.00569135285873094
+   },
+   "scores_only": 0.1,
+   "scores_only_scores": {
+    "0.1": 0.0,
+    "1.0": 0.0,
+    "10.0": 0.0,
+    "100.0": 0.0
+   }
+  },
+  "accuracy_vs_oracle": 0.3333333333333333,
+  "binomial_p_vs_1_6": 0.4212962962962963,
+  "choices": [
+   "tools",
+   "workspace",
+   "execution"
+  ],
+  "oracle": [
+   "tools",
+   "execution",
+   "none"
+  ],
+  "confusion_fault_to_choice": {
+   "workspace": {
+    "tools": 1
+   },
+   "learning_high": {
+    "workspace": 1
+   },
+   "minibatch_small": {
+    "execution": 1
+   }
+  },
+  "best_fixed_modification": {
+   "component": "workspace",
+   "changes": {
+    "workspace.enabled": true,
+    "workspace.init_mix": 0.8606363196777366
+   },
+   "pool_score": 0.0038827334303191685
+  },
+  "n_pool": 3,
+  "n_heldout": 3
+ },
+ "fixed_rank": [
+  {
+   "score": -0.06039645187922829,
+   "component": "execution",
+   "changes": {
+    "execution.backtrack_retries": 1,
+    "execution.early_stop_tol": 0.5
+   }
+  },
+  {
+   "score": 0.0038827334303191685,
+   "component": "workspace",
+   "changes": {
+    "workspace.enabled": true,
+    "workspace.init_mix": 0.8606363196777366
+   }
+  }
+ ],
+ "cpu_s": 4.232481
+}

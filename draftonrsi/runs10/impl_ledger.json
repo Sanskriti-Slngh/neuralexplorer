@@ -12,7 +12,43 @@
    "cpu_s": 2.62,
    "status": "ok",
    "pid": 67647
+  },
+  {
+   "name": "task10_impl:tests_full_1",
+   "cpu_s": 1.02,
+   "status": "ok",
+   "pid": 69624
+  },
+  {
+   "name": "task10_impl:tests_full_2",
+   "cpu_s": 2.17,
+   "status": "ok",
+   "pid": 69654
+  },
+  {
+   "name": "task10_impl:tests_full_3",
+   "cpu_s": 4.23,
+   "status": "ok",
+   "pid": 69698
+  },
+  {
+   "name": "task10_impl:smoke",
+   "cpu_s": 35.68,
+   "status": "ok",
+   "pid": 69721
+  },
+  {
+   "name": "task10_impl:tests_and_targeted_smoke",
+   "cpu_s": 6.55,
+   "status": "ok",
+   "pid": 69902
+  },
+  {
+   "name": "task10_impl:tests_final",
+   "cpu_s": 4.78,
+   "status": "ok",
+   "pid": 69925
   }
  ],
- "used_s": 10.31
+ "used_s": 64.74
 }

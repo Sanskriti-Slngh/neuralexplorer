@@ -59,10 +59,11 @@ DEFAULTS = {
 assert set(SCHEMA) == set(DEFAULTS)
 
 
-def validate_value(path, v):
-    if path not in SCHEMA:
+def validate_value(path, v, schema=None):
+    schema = SCHEMA if schema is None else schema
+    if path not in schema:
         raise KeyError(f"unknown setting {path}")
-    kind, dom = SCHEMA[path]
+    kind, dom = schema[path]
     if kind == "float":
         if not (isinstance(v, (int, float)) and not isinstance(v, bool) and dom[0] <= float(v) <= dom[1] and math.isfinite(v)):
             raise ValueError(f"{path}={v!r} outside {dom}")
@@ -178,8 +179,9 @@ def workspace_A_init(space, basis, beta):
 class SystemRule:
     dense = False
 
-    def __init__(self, gen, cfg, sup_loss, basis, acct):
-        self.gen, self.cfg_s, self.sup_loss, self.basis, self.acct = gen, cfg, sup_loss, basis, acct
+    def __init__(self, gen, cfg, sup_loss, basis, acct, n_support):
+        self.gen, self.cfg_s, self.sup_loss, self.basis, self.acct, self.n = gen, cfg, sup_loss, basis, acct, n_support
+        self.reusable = cfg["learning.example_power"] == 0.0 and cfg["learning.minibatch_frac"] >= 1.0
         self.cfg = gen.cfg                                    # adapt_core computes features iff the rule has .cfg
         self.stopped = False
         c = cfg
@@ -216,10 +218,12 @@ class SystemRule:
             if self.ls:
                 grid = LS_GRIDS[c["tools.ls_grid"]]; sub = c["tools.ls_subset"]
                 vals = [at([a * d for d in delta], sub) for a in grid]; self.acct["extra_fwd"] += len(grid)
+                self.acct["ls_fwd_fe"] += len(grid) * ((min(sub, self.n) / self.n) if sub else 1.0)
                 a = grid[min(range(len(grid)), key=lambda i: vals[i])]; self.acct.setdefault("ls_alpha", []).append(a)
                 delta = [a * d for d in delta]
             if self.bt or self.es:
                 L0, L1 = at([torch.zeros_like(d) for d in delta]), at(delta); self.acct["extra_fwd"] += 2
+                self.acct["l0_fwd"] += 1; self.acct["cmp_fwd"] += 1; self.acct["pre_fwd"] += 0 if self.reusable else 1
                 r = 0
                 while self.bt and L1 > L0 and r < c["execution.backtrack_retries"]:
                     delta = [c["execution.backtrack_shrink"] * d for d in delta]; L1 = at(delta); r += 1; self.acct["extra_fwd"] += 1
@@ -234,7 +238,12 @@ class SystemRule:
 
 
 def new_acct():
-    return {"gen_steps": 0, "extra_fwd": 0, "retries": 0, "increases": 0, "early_stops": 0, "stopped_steps": 0}
+    """Operation counts. Raw (what executed): gen_steps, extra_fwd, l0_fwd (pre-step losses always computed here),
+    cmp_fwd (post-step losses), retries, ls_fwd_fe. Charged FE additionally uses pre_fwd (pre-step losses an efficient
+    implementation cannot take from the step's own forward) and stopped_steps (steps after an early stop cost nothing in
+    an implementation that halts). See srsi_gsm.compute.realised_fe."""
+    return {"gen_steps": 0, "extra_fwd": 0, "retries": 0, "increases": 0, "early_stops": 0, "stopped_steps": 0,
+            "ls_fwd_fe": 0.0, "l0_fwd": 0, "cmp_fwd": 0, "pre_fwd": 0}
 
 
 def system_adapt(ctx, system, support, K, memory=None, acct=None):
@@ -272,7 +281,7 @@ def system_adapt(ctx, system, support, K, memory=None, acct=None):
         v = float((ctx.model(Xs) - Ys).pow(2).mean())
         return v
 
-    rule = SystemRule(ctx.gen, c, sup_loss, basis, acct); rule.tau = ctx.tau
+    rule = SystemRule(ctx.gen, c, sup_loss, basis, acct, n); rule.tau = ctx.tau
     with torch.enable_grad():
         st, lg = adapt_core(space, rule, K, DEV, forward, L.regression_stats, tau=ctx.tau, n_support=n)
     return L.dense_of(space, st), lg, acct

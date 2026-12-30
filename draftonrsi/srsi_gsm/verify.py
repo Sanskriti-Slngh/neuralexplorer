@@ -90,14 +90,50 @@ class SystemVerifier(S.FrozenVerifier):
             out.append(min(max(L.edit_metrics(ctx.env, t, dW)["normalised_residual"], 0.0), self.cfg.clip_hi))
         return out
 
-    def decide(self, ctx, incumbent, candidate, accept, retain, experience, certify_window=None):
+    # ---------------------------------------------------------------- view C: compute-matched (Amendment 2 section 2)
+    def _residual_at_budget(self, ctx, system, t, B, memory, spend=None):
+        from srsi_gsm import compute as C
+        cfg = system.cfg; n = t["support"]["X"].shape[0]
+        K = C.allocate_steps(B, C.step_cost_max(cfg, n))
+        if K == 0:
+            dW, spent = torch.zeros_like(ctx.env.W0), 0.0                # no step fits: the unadapted model
+        else:
+            acct = SY.new_acct(); dW, _, acct = SY.system_adapt(ctx, system, t["support"], K, memory, acct)
+            spent = C.realised_fe(acct, cfg, n)
+        C.check_budget(spent, B)                                         # raises on any overspend
+        if spend is not None:
+            spend.append({"B": B, "K": K, "fe": spent})
+        return min(max(L.edit_metrics(ctx.env, t, dW)["normalised_residual"], 0.0), self.cfg.clip_hi)
+
+    def curve_fe(self, ctx, system, tasks, memory=None, spend=None):
+        from srsi_gsm import compute as C
+        return [{B: self._residual_at_budget(ctx, system, t, B, memory, spend) for B in C.BUDGETS} for t in tasks]
+
+    def aulc_fe(self, c):
+        from srsi_gsm import compute as C
+        xs = np.log2(C.BUDGETS); ys = [c[b] for b in C.BUDGETS]
+        return float(np.trapezoid(ys, xs) / (xs[-1] - xs[0]))
+
+    def metrics_fe(self, ctx, system, tasks, memory=None, spend=None):
+        return [{"aulc": self.aulc_fe(c), "k8": c[24], "k16": c[48], "k1": c[3]} for c in self.curve_fe(ctx, system, tasks, memory, spend)]
+
+    def retention_fe(self, ctx, system, tasks, memory=None):
+        return [self._residual_at_budget(ctx, system, t, 24, memory) for t in tasks]
+
+    def metrics_view(self, view, ctx, system, tasks, memory=None):
+        return self.metrics_fe(ctx, system, tasks, memory) if view == "C" else self.metrics_sys(ctx, system, tasks, memory)
+
+    def retention_view(self, view, ctx, system, tasks, memory=None):
+        return self.retention_fe(ctx, system, tasks, memory) if view == "C" else self.retention_sys(ctx, system, tasks, memory)
+
+    def decide(self, ctx, incumbent, candidate, accept, retain, experience, certify_window=None, view="Q"):
         """Independent decision on SEALED acceptance / retention data. Each system is evaluated with the memory its own
         mechanism builds from the same experience set. Returns the provisional decision (+ optional PSV certification)."""
         with verifier_context():
             A, R = accept.get(), retain.get()
             mi, mc = SY.build_memory(ctx, incumbent, experience), SY.build_memory(ctx, candidate, experience)
-            m_inc, m_cand = self.metrics_sys(ctx, incumbent, A, mi), self.metrics_sys(ctx, candidate, A, mc)
-            r_inc, r_cand = self.retention_sys(ctx, incumbent, R, mi), self.retention_sys(ctx, candidate, R, mc)
+            m_inc, m_cand = self.metrics_view(view, ctx, incumbent, A, mi), self.metrics_view(view, ctx, candidate, A, mc)
+            r_inc, r_cand = self.retention_view(view, ctx, incumbent, R, mi), self.retention_view(view, ctx, candidate, R, mc)
             dec = self.provisional(m_inc, m_cand, r_inc, r_cand)
             if certify_window is not None:
                 wid, alpha = certify_window

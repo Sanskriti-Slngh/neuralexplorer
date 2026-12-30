@@ -1,0 +1,50 @@
+{
+ "status": "open",
+ "n": 3,
+ "alpha": 0.016666666666666666,
+ "crossed": {
+  "superiority": false,
+  "k16": false,
+  "retention": false
+ },
+ "log_wealth": {
+  "superiority": 0.0,
+  "k16": 0.001184625484579945,
+  "retention": -0.007001318966105789
+ },
+ "clipped_estimand": {
+  "d_sup_clipped": {
+   "mean": 0.0019763441579903986,
+   "lo95": 0.0,
+   "hi95": 0.005929032473971196
+  },
+  "d_k16_clipped": {
+   "mean": -0.01167375413400816,
+   "lo95": -0.03502126240202448,
+   "hi95": 0.0
+  },
+  "d_ret_clipped": {
+   "mean": -0.03573694513118155,
+   "lo95": -0.10721083539354465,
+   "hi95": 0.0
+  }
+ },
+ "unclipped_reported_not_certified": {
+  "d_sup_unclipped": {
+   "mean": 0.0019763441579903986,
+   "lo95": 0.0,
+   "hi95": 0.005929032473971196
+  },
+  "d_k16_unclipped": {
+   "mean": -0.01167375413400816,
+   "lo95": -0.03502126240202448,
+   "hi95": 0.0
+  },
+  "d_ret_unclipped": {
+   "mean": -0.03573694513118155,
+   "lo95": -0.10721083539354465,
+   "hi95": 0.0
+  }
+ },
+ "label": "not certified (open, n = 3); provisional / replicated results reported separately"
+}

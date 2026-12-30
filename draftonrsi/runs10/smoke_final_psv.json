@@ -1,0 +1,394 @@
+{
+ "smoke_O_A_prime_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_A_prime_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_A_prime_s0|aulc": 1.0,
+    "smoke_O_A_prime_s0|k16": 1.000033333580247,
+    "smoke_O_A_prime_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_A_prime_s0|aulc": 0.0,
+    "smoke_O_A_prime_s0|k16": 0.0,
+    "smoke_O_A_prime_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_A_prime_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_A_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_A_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_A_s0|aulc": 1.0,
+    "smoke_O_A_s0|k16": 1.000033333580247,
+    "smoke_O_A_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_A_s0|aulc": 0.0,
+    "smoke_O_A_s0|k16": 0.0,
+    "smoke_O_A_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_A_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_B_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_B_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_B_s0|aulc": 1.0,
+    "smoke_O_B_s0|k16": 1.000033333580247,
+    "smoke_O_B_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_B_s0|aulc": 0.0,
+    "smoke_O_B_s0|k16": 0.0,
+    "smoke_O_B_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_B_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_C_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_C_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_C_s0|aulc": 1.0,
+    "smoke_O_C_s0|k16": 1.000033333580247,
+    "smoke_O_C_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_C_s0|aulc": 0.0,
+    "smoke_O_C_s0|k16": 0.0,
+    "smoke_O_C_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_C_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_D_best_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_D_best_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_D_best_s0|aulc": 1.0000014271811832,
+    "smoke_O_D_best_s0|k16": 1.000231379901226,
+    "smoke_O_D_best_s0|retention": 1.0002633991298546
+   },
+   "means": {
+    "smoke_O_D_best_s0|aulc": 0.0018889135395735862,
+    "smoke_O_D_best_s0|k16": 0.013583461372239166,
+    "smoke_O_D_best_s0|retention": 0.00635723288801571
+   },
+   "alive": [
+    "smoke_O_D_best_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_D_rr_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_D_rr_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_D_rr_s0|aulc": 1.0,
+    "smoke_O_D_rr_s0|k16": 1.000033333580247,
+    "smoke_O_D_rr_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_D_rr_s0|aulc": 0.0,
+    "smoke_O_D_rr_s0|k16": 0.0,
+    "smoke_O_D_rr_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_D_rr_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_E_cm_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_E_cm_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_E_cm_s0|aulc": 1.0,
+    "smoke_O_E_cm_s0|k16": 1.000033333580247,
+    "smoke_O_E_cm_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_E_cm_s0|aulc": 0.0,
+    "smoke_O_E_cm_s0|k16": 0.0,
+    "smoke_O_E_cm_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_E_cm_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_E_comp_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_E_comp_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_E_comp_s0|aulc": 1.000001152160751,
+    "smoke_O_E_comp_s0|k16": 1.0001965051410013,
+    "smoke_O_E_comp_s0|retention": 1.0001902032942223
+   },
+   "means": {
+    "smoke_O_E_comp_s0|aulc": 0.001636692213661528,
+    "smoke_O_E_comp_s0|k16": 0.01163160667125792,
+    "smoke_O_E_comp_s0|retention": 0.00304786115084181
+   },
+   "alive": [
+    "smoke_O_E_comp_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_E_fe_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_E_fe_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_E_fe_s0|aulc": 1.0,
+    "smoke_O_E_fe_s0|k16": 1.000033333580247,
+    "smoke_O_E_fe_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_E_fe_s0|aulc": 0.0,
+    "smoke_O_E_fe_s0|k16": 0.0,
+    "smoke_O_E_fe_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_E_fe_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_E_minus_tools_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_E_minus_tools_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_E_minus_tools_s0|aulc": 1.000000446746633,
+    "smoke_O_E_minus_tools_s0|k16": 1.0000616947013388,
+    "smoke_O_E_minus_tools_s0|retention": 1.0001450544408825
+   },
+   "means": {
+    "smoke_O_E_minus_tools_s0|aulc": 0.0011794063288813605,
+    "smoke_O_E_minus_tools_s0|k16": 0.002877803936651666,
+    "smoke_O_E_minus_tools_s0|retention": 0.0006526625729334004
+   },
+   "alive": [
+    "smoke_O_E_minus_tools_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_E_rand_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_E_rand_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_E_rand_s0|aulc": 1.0,
+    "smoke_O_E_rand_s0|k16": 1.000033333580247,
+    "smoke_O_E_rand_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_E_rand_s0|aulc": 0.0,
+    "smoke_O_E_rand_s0|k16": 0.0,
+    "smoke_O_E_rand_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_E_rand_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_E_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_E_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_E_s0|aulc": 1.0,
+    "smoke_O_E_s0|k16": 1.000033333580247,
+    "smoke_O_E_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_E_s0|aulc": 0.0,
+    "smoke_O_E_s0|k16": 0.0,
+    "smoke_O_E_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_E_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_E_score_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_E_score_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_E_score_s0|aulc": 1.0,
+    "smoke_O_E_score_s0|k16": 1.000033333580247,
+    "smoke_O_E_score_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_E_score_s0|aulc": 0.0,
+    "smoke_O_E_score_s0|k16": 0.0,
+    "smoke_O_E_score_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_E_score_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ },
+ "smoke_O_E_shuf_s0": {
+  "status": "open",
+  "certified": false,
+  "summary": {
+   "window": "t10_head_smoke_O_E_shuf_s0",
+   "incumbent": "G1",
+   "alpha": 0.05,
+   "n": {
+    "retention": 2,
+    "decision": 2
+   },
+   "e_values": {
+    "smoke_O_E_shuf_s0|aulc": 1.0,
+    "smoke_O_E_shuf_s0|k16": 1.000033333580247,
+    "smoke_O_E_shuf_s0|retention": 1.0001333372839507
+   },
+   "means": {
+    "smoke_O_E_shuf_s0|aulc": 0.0,
+    "smoke_O_E_shuf_s0|k16": 0.0,
+    "smoke_O_E_shuf_s0|retention": 0.0
+   },
+   "alive": [
+    "smoke_O_E_shuf_s0"
+   ],
+   "threshold": 20.0
+  },
+  "label": "per-lifetime PSV at the PROVISIONAL margins (0.005 / 0.01, clip 1.5); not the Task-10 recursion certification"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "best": {
+  "Q": {
+   "config": {
+    "learning.log_lr_scale": 0.0,
+    "learning.lr_decay": 0.0,
+    "learning.example_power": 0.0,
+    "learning.minibatch_frac": 1.0,
+    "learning.write_policy": "all",
+    "execution.backtrack_retries": 0,
+    "execution.backtrack_shrink": 0.5,
+    "execution.early_stop_tol": 0.0,
+    "tools.linesearch": false,
+    "tools.ls_grid": "narrow",
+    "tools.ls_subset": 0,
+    "tools.grad_project": 0.0,
+    "workspace.enabled": false,
+    "workspace.organization": "svd",
+    "workspace.capacity": 16,
+    "workspace.rank": 4,
+    "workspace.retrieval": "nearest",
+    "workspace.init_mix": 0.0
+   },
+   "search_score": {
+    "aulc_gain": 0.0,
+    "feasible": true
+   }
+  },
+  "C": {
+   "config": {
+    "learning.log_lr_scale": 0.0,
+    "learning.lr_decay": 0.0,
+    "learning.example_power": 0.0,
+    "learning.minibatch_frac": 1.0,
+    "learning.write_policy": "all",
+    "execution.backtrack_retries": 0,
+    "execution.backtrack_shrink": 0.5,
+    "execution.early_stop_tol": 0.0,
+    "tools.linesearch": false,
+    "tools.ls_grid": "narrow",
+    "tools.ls_subset": 0,
+    "tools.grad_project": 0.0,
+    "workspace.enabled": false,
+    "workspace.organization": "svd",
+    "workspace.capacity": 16,
+    "workspace.rank": 4,
+    "workspace.retrieval": "nearest",
+    "workspace.init_mix": 0.0
+   },
+   "search_score": {
+    "aulc_gain": 0.0,
+    "feasible": true
+   }
+  }
+ },
+ "n_evaluated": 4,
+ "history": [
+  {
+   "cfg": {
+    "learning.log_lr_scale": -1.4465530053433344,
+    "learning.lr_decay": 0.035470107046601584,
+    "learning.example_power": 1.9948879963038997,
+    "learning.minibatch_frac": 0.6314621881220537,
+    "learning.write_policy": "improved",
+    "execution.backtrack_retries": 3,
+    "execution.backtrack_shrink": 0.5483297087147528,
+    "execution.early_stop_tol": 0.4497538057324077,
+    "tools.linesearch": true,
+    "tools.ls_grid": "wide",
+    "tools.ls_subset": 16,
+    "tools.grad_project": 0.4069154035176963,
+    "workspace.enabled": true,
+    "workspace.organization": "raw",
+    "workspace.capacity": 8,
+    "workspace.rank": 1,
+    "workspace.retrieval": "global",
+    "workspace.init_mix": 0.12015623005790577
+   },
+   "Q": {
+    "aulc_gain": -0.4549087623332486,
+    "k16_gain": -0.9365680100436214,
+    "ret_gain": -0.8393800544064023,
+    "feasible": false
+   },
+   "C": {
+    "aulc_gain": -0.4725251338770612,
+    "k16_gain": -0.9365680099599041,
+    "ret_gain": -0.8393800542993196,
+    "feasible": false
+   }
+  },
+  {
+   "cfg": {
+    "learning.log_lr_scale": 1.2714731173352423,
+    "learning.lr_decay": 0.273286396977635,
+    "learning.example_power": 1.197313272835278,
+    "learning.minibatch_frac": 0.9117384035103087,
+    "learning.write_policy": "all",
+    "execution.backtrack_retries": 0,
+    "execution.backtrack_shrink": 0.19759088626296714,
+    "execution.early_stop_tol": 0.07183068121761149,
+    "tools.linesearch": true,
+    "tools.ls_grid": "extreme",
+    "tools.ls_subset": 2,
+    "tools.grad_project": 0.7382231846511229,
+    "workspace.enabled": false,
+    "workspace.organization": "raw",
+    "workspace.capacity": 19,
+    "workspace.rank": 4,
+    "workspace.retrieval": "nearest",
+    "workspace.init_mix": 0.5253218194790861
+   },
+   "Q": {
+    "aulc_gain": -0.253220249808743,
+    "k16_gain": -0.5303881596050729,
+    "ret_gain": -0.7100703659054042,
+    "feasible": false
+   },
+   "C": {
+    "aulc_gain": -0.3533763956602457,
+    "k16_gain": -0.5618677473426732,
+    "ret_gain": -0.7371504821470888,
+    "feasible": false
+   }
+  },
+  {
+   "cfg": {
+    "learning.log_lr_scale": 0.0,
+    "learning.lr_decay": 0.0,
+    "learning.example_power": 0.0,
+    "learning.minibatch_frac": 1.0,
+    "learning.write_policy": "all",
+    "execution.backtrack_retries": 0,
+    "execution.backtrack_shrink": 0.5145263829143584,
+    "execution.early_stop_tol": 0.0,
+    "tools.linesearch": false,
+    "tools.ls_grid": "narrow",
+    "tools.ls_subset": 0,
+    "tools.grad_project": 0.0,
+    "workspace.enabled": false,
+    "workspace.organization": "svd",
+    "workspace.capacity": 16,
+    "workspace.rank": 4,
+    "workspace.retrieval": "nearest",
+    "workspace.init_mix": 0.0
+   },
+   "Q": {
+    "aulc_gain": 0.0,
+    "k16_gain": 0.0,
+    "ret_gain": 0.0,
+    "feasible": true
+   },
+   "local": "Q"
+  },
+  {
+   "cfg": {
+    "learning.log_lr_scale": 0.0,
+    "learning.lr_decay": 0.0,
+    "learning.example_power": 0.0,
+    "learning.minibatch_frac": 1.0,
+    "learning.write_policy": "all",
+    "execution.backtrack_retries": 0,
+    "execution.backtrack_shrink": 0.5,
+    "execution.early_stop_tol": 0.0,
+    "tools.linesearch": false,
+    "tools.ls_grid": "narrow",
+    "tools.ls_subset": 0,
+    "tools.grad_project": 0.0,
+    "workspace.enabled": false,
+    "workspace.organization": "svd",
+    "workspace.capacity": 22,
+    "workspace.rank": 4,
+    "workspace.retrieval": "nearest",
+    "workspace.init_mix": 0.0
+   },
+   "C": {
+    "aulc_gain": 0.0,
+    "k16_gain": 0.0,
+    "ret_gain": 0.0,
+    "feasible": true
+   },
+   "local": "C"
+  }
+ ]
+}

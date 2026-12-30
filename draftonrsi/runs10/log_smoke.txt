@@ -1,0 +1,70 @@
+pool pool:learning_low:0:0 {'weights': 0.0009, 'learning': 0.0, 'execution': 0.0, 'tools': 0.0, 'workspace': 0.0}
+pool pool:execution:2:0 {'weights': -0.0004, 'learning': 0.0, 'execution': 0.0, 'tools': 0.0592, 'workspace': 0.0}
+pool pool:weights:1:0 {'weights': 0.0171, 'learning': 0.0, 'execution': 0.1708, 'tools': 0.0, 'workspace': -0.0034}
+held b1:workspace:0:100 {'weights': 0.0, 'learning': 0.0, 'execution': 0.0284, 'tools': 0.0638, 'workspace': 0.0}
+held b1:learning_high:0:100 {'weights': 0.0289, 'learning': 0.0, 'execution': 0.637, 'tools': 0.0, 'workspace': 0.0}
+held b1:minibatch_small:0:100 {'weights': 0.0, 'learning': 0.0, 'execution': 0.0, 'tools': 0.0, 'workspace': 0.0}
+B1_pass False {"E_rand": [-0.0293, -0.0888], "D_best_execution": [-0.2006, -0.4247], "E_score": [-0.2123, -0.4247], "E_shuf": [-0.2006, -0.4247], "always_line_search": [-0.1945, -0.3691], "best_fixed_modification": [-0.0687, -0.1247]}
+smoke gate2_tiny 4.24
+smoke_O_B_s0 1 weights rejected 0.0038
+smoke O_B_tiny 0.4
+smoke_O_C_s0 1 learning no_candidate_improved_on_selection 0
+smoke O_C_tiny 0.25
+smoke_O_D_rr_s0 1 weights no_candidate_improved_on_selection 0
+smoke O_D_rr_tiny 0.3
+smoke_O_D_best_s0 1 execution committed 0.0009
+smoke O_D_best_tiny 0.41
+smoke_O_E_s0 1 workspace no_candidate_improved_on_selection 0
+smoke O_E_tiny 0.26
+smoke_O_E_rand_s0 1 tools no_candidate_improved_on_selection 0
+smoke O_E_rand_tiny 0.25
+smoke_O_E_score_s0 1 execution no_candidate_improved_on_selection 0
+smoke O_E_score_tiny 0.25
+smoke_O_E_shuf_s0 1 workspace no_candidate_improved_on_selection 0
+smoke O_E_shuf_tiny 0.28
+smoke_O_E_fe_s0 1 learning no_candidate_improved_on_selection 0
+smoke O_E_fe_tiny 0.26
+smoke_O_E_cm_s0 1 none no_change 0
+smoke O_E_cm_tiny 0.17
+smoke_O_E_minus_tools_s0 1 weights committed 0.0013
+smoke O_E_minus_tools_tiny 0.4
+smoke_OLS_E_s0 1 tools no_candidate_improved_on_selection 0
+smoke OLS_E_tiny 0.27
+A 0 0 b0_x0.1
+smoke A_tiny 0.47
+smoke Aprime_tiny 0.38
+xsearch 0 {"Q": {"config": {"learning.log_lr_scale": 0.0, "learning.lr_decay": 0.0, "learning.example_power": 0.0, "learning.minibatch_frac": 1.0, "learning.write_policy": "all", "execution.backtrack_retries": 0, "execution.backtrack_shrink": 0.5, "execution.early_stop_tol": 0.0, "tools.linesearch": false, "tools.ls_grid": "narrow", "tools.ls_subset": 0, "tools.grad_project": 0.0, "workspace.enabled": false
+smoke xsearch_tiny 1.28
+smoke F0_tiny 0.79
+F1 0 meta-decision 2 {"gen": 2, "candidates": [{"describe": "meta.selector.thompson: True -> False", "sel_mean": 0.0}, {"describe": "meta.editor.lr: 0.5 -> 2.0; meta.editor.sigma: 0.35 -> 0.6", "sel_mean": 0.25696313211897165}], "inc_sel_mean": 0.25696313211897165, "decision": {"accept": false, "reason": "no candidate b
+smoke F1_tiny 1.23
+Fmeasure 0 init 0.0772
+Fmeasure 0 F0@1 0.0772
+Fmeasure 0 F0@2 0.2261
+Fmeasure 0 F1@1 0.002
+Fmeasure 0 F1@2 0.002
+smoke Fmeasure_tiny 2.78
+certify 0 not certified (open, n = 3); provisional / replicated results reported separately
+smoke certify_tiny 2.44
+final G1
+final G1_LS
+final G1_XQ_s0
+final G1_XC_s0
+final smoke_OLS_E_s0
+final smoke_O_A_prime_s0
+final smoke_O_A_s0
+final smoke_O_B_s0
+final smoke_O_C_s0
+final smoke_O_D_best_s0
+final smoke_O_D_rr_s0
+final smoke_O_E_cm_s0
+final smoke_O_E_fe_s0
+final smoke_O_E_minus_tools_s0
+final smoke_O_E_rand_s0
+final smoke_O_E_s0
+final smoke_O_E_score_s0
+final smoke_O_E_shuf_s0
+smoke final_tiny 7.08
+smoke unit_full_info 6.47
+smoke unit_imp3 2.1
+smoke unit_O_generation 2.87
