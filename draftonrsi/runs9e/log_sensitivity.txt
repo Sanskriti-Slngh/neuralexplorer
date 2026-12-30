@@ -1,0 +1,60 @@
+{
+ "perturbation_rel": 0.05,
+ "G1": {
+  "log_alpha[0] (slot 0)": {
+   "rel_change_of_proposal": 0.0
+  },
+  "log_alpha[1] (slot 1)": {
+   "rel_change_of_proposal": 0.02636553352432418
+  },
+  "log_sigma[0] (slot 0)": {
+   "rel_change_of_proposal": 0.0
+  },
+  "log_sigma[1] (slot 1)": {
+   "rel_change_of_proposal": 0.03520154600522533
+  },
+  "coord_out.weight": {
+   "rel_change_of_proposal": 0.02153063246845106
+  },
+  "coord_out.bias": {
+   "rel_change_of_proposal": 0.03132971187842125
+  },
+  "film (non-editable)": {
+   "rel_change_of_proposal": 2.979931770505118e-07
+  },
+  "coord2 (non-editable)": {
+   "rel_change_of_proposal": 0.09196001102006186
+  }
+ },
+ "9c_s0_t0_C_full": {
+  "log_alpha[0] (slot 0)": {
+   "rel_change_of_proposal": 0.0
+  },
+  "log_alpha[1] (slot 1)": {
+   "rel_change_of_proposal": 0.022776727821730135
+  },
+  "log_sigma[0] (slot 0)": {
+   "rel_change_of_proposal": 0.0
+  },
+  "log_sigma[1] (slot 1)": {
+   "rel_change_of_proposal": 0.013650873490838497
+  },
+  "coord_out.weight": {
+   "rel_change_of_proposal": 0.029355784307675985
+  },
+  "coord_out.bias": {
+   "rel_change_of_proposal": 0.01920263673708019
+  },
+  "film (non-editable)": {
+   "rel_change_of_proposal": 2.281128912918066e-06
+  },
+  "coord2 (non-editable)": {
+   "rel_change_of_proposal": 0.11576403261472006
+  }
+ },
+ "trust_region_9d": {
+  "max_scaled_candidate_norm": 0.05776156984614376,
+  "radius": 0.2868602704961786,
+  "ever_binds": false
+ }
+}

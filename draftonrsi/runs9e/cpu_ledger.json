@@ -12,7 +12,49 @@
    "cpu_s": 0.44,
    "status": "ok",
    "pid": 56816
+  },
+  {
+   "name": "task9e:matrix",
+   "cpu_s": 258.21,
+   "status": "ok",
+   "pid": 56866
+  },
+  {
+   "name": "task9e:headroom",
+   "cpu_s": 38.38,
+   "status": "ok",
+   "pid": 57148
+  },
+  {
+   "name": "task9e:solver",
+   "cpu_s": 24.66,
+   "status": "ok",
+   "pid": 57202
+  },
+  {
+   "name": "task9e:recur",
+   "cpu_s": 65.41,
+   "status": "ok",
+   "pid": 57211
+  },
+  {
+   "name": "task9e:sensitivity",
+   "cpu_s": 2.24,
+   "status": "ok",
+   "pid": 57229
+  },
+  {
+   "name": "task9e:lookahead",
+   "cpu_s": 22.18,
+   "status": "ok",
+   "pid": 57235
+  },
+  {
+   "name": "task9e:analyze",
+   "cpu_s": 0.53,
+   "status": "ok",
+   "pid": 57248
   }
  ],
- "used_s": 0.75
+ "used_s": 412.36
 }

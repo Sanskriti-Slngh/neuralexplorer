@@ -1,0 +1,142 @@
+{
+ "Q1_improved_vs_G1_updater_matched": {
+  "mean": 1.7611122436686835e-05,
+  "ci95": [
+   -2.4507621169841406e-06,
+   3.7247060422216856e-05
+  ],
+  "n_clusters": 21
+ },
+ "Q2_learned_vs_controls_matched": {
+  "CTRL_GD": {
+   "mean": 0.0029446331395223545,
+   "ci95": [
+    0.0029251197426369566,
+    0.0029639869926486886
+   ],
+   "n_clusters": 22
+  },
+  "CTRL_AdamW": {
+   "mean": 0.0002803212757903162,
+   "ci95": [
+    0.0002608078789049183,
+    0.00029967512891664977
+   ],
+   "n_clusters": 22
+  },
+  "CTRL_random": {
+   "mean": 0.0005191732107151154,
+   "ci95": [
+    0.0004996598138297175,
+    0.000538527063841449
+   ],
+   "n_clusters": 22
+  }
+ },
+ "Q3": {
+  "A_vs_B": {
+   "spearman": -0.09443046285151549,
+   "cluster_boot_95": [
+    -0.3305842314237096,
+    0.19649355639511693
+   ],
+   "spearman_of_cluster_means": 0.06267645398080182,
+   "n_checkpoints": 38,
+   "n_clusters": 22
+  },
+  "A_vs_C": {
+   "spearman": -0.24652587810482549,
+   "cluster_boot_95": [
+    -0.5930558709970475,
+    0.10088598199038289
+   ],
+   "spearman_of_cluster_means": 0.04912478825522304,
+   "n_checkpoints": 38,
+   "n_clusters": 22
+  },
+  "B_vs_C": {
+   "spearman": -0.15067294014662436,
+   "cluster_boot_95": [
+    -0.4893772901960352,
+    0.16251413859110034
+   ],
+   "spearman_of_cluster_means": -0.09881422924901187,
+   "n_checkpoints": 38,
+   "n_clusters": 22
+  }
+ },
+ "Q4_C_all": {
+  "mean": -2.5264720351591217e-05,
+  "ci95": [
+   -5.0952247477544015e-05,
+   2.6103844795636335e-07
+  ],
+  "n_clusters": 22
+ },
+ "Q7_lookahead": {
+  "kendall_tau_immediate_vs_lookahead": 0.0,
+  "top1_immediate": "9c_s0_t0_C_small",
+  "top1_lookahead": "9d_s2_D",
+  "top1_immediate_rep": {
+   "rep_immediate": 0.00026164442202055924,
+   "rep_after_self_update": 0.0021466349943349214,
+   "rep_subsequent_improvement": 0.0018849905723143622
+  },
+  "top1_lookahead_rep": {
+   "rep_immediate": 0.0003081238250077327,
+   "rep_after_self_update": 0.002342369505019558,
+   "rep_subsequent_improvement": 0.002034245680011825
+  },
+  "subsequent_improvement_vs_immediate_spearman": 0.11904761904761905,
+  "candidates": {
+   "G1": {
+    "immediate_sel": -8.370573918206267e-05,
+    "lookahead_sel": 0.001699199370725488,
+    "rep_immediate": 0.00021870738861671547,
+    "rep_after_self_update": 0.002342604853647689,
+    "rep_subsequent_improvement": 0.0021238974650309734
+   },
+   "9c_s0_t0_C_small": {
+    "immediate_sel": 0.0002880225122288682,
+    "lookahead_sel": 0.0013881689726980978,
+    "rep_immediate": 0.00026164442202055924,
+    "rep_after_self_update": 0.0021466349943349214,
+    "rep_subsequent_improvement": 0.0018849905723143622
+   },
+   "9c_s0_t0_C_full": {
+    "immediate_sel": 4.918145922878115e-05,
+    "lookahead_sel": 0.0014633258236902101,
+    "rep_immediate": 0.0002764548215050452,
+    "rep_after_self_update": 0.0021319508942291843,
+    "rep_subsequent_improvement": 0.001855496072724139
+   },
+   "9c_s0_t0_D_small_stage3": {
+    "immediate_sel": 0.00021948290919660113,
+    "lookahead_sel": 0.0013854723932768404,
+    "rep_immediate": 0.00030606911293318967,
+    "rep_after_self_update": 0.002150691117127084,
+    "rep_subsequent_improvement": 0.0018446220041938941
+   },
+   "9c_s0_t0_D_full_stage3": {
+    "immediate_sel": 7.157647202556013e-05,
+    "lookahead_sel": 0.0012174879158767665,
+    "rep_immediate": 0.00025232949170969805,
+    "rep_after_self_update": 0.0020701161214731582,
+    "rep_subsequent_improvement": 0.0018177866297634602
+   },
+   "9d_s2_D": {
+    "immediate_sel": 0.0001356360342724255,
+    "lookahead_sel": 0.0017468335190835606,
+    "rep_immediate": 0.0003081238250077327,
+    "rep_after_self_update": 0.002342369505019558,
+    "rep_subsequent_improvement": 0.002034245680011825
+   },
+   "9d_s2_B": {
+    "immediate_sel": 0.00017150872825468766,
+    "lookahead_sel": 0.0014191902711669948,
+    "rep_immediate": 0.00043134221485986203,
+    "rep_after_self_update": 0.0018703920260177039,
+    "rep_subsequent_improvement": 0.0014390498111578418
+   },
+   "CTRL_AdamW": {
+    "immedi

@@ -1,0 +1,14 @@
+headroom G1
+headroom 9c_s0_t0_C_small
+headroom 9c_s1_t0_C_small
+headroom 9c_s2_t0_C_small
+headroom 9c_s0_t0_C_full
+headroom 9c_s1_t0_C_full
+headroom 9c_s2_t0_C_full
+headroom 9d_s0_C
+headroom 9d_s0_B
+headroom 9d_s1_C
+headroom 9d_s1_B
+headroom 9d_s2_C
+headroom 9d_s2_B
+headroom 9d_s2_D

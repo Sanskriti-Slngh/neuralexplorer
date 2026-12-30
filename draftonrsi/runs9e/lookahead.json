@@ -1,0 +1,60 @@
+{
+ "candidates": {
+  "G1": {
+   "immediate_sel": -8.370573918206267e-05,
+   "lookahead_sel": 0.001699199370725488,
+   "rep_immediate": 0.00021870738861671547,
+   "rep_after_self_update": 0.002342604853647689,
+   "rep_subsequent_improvement": 0.0021238974650309734
+  },
+  "9c_s0_t0_C_small": {
+   "immediate_sel": 0.0002880225122288682,
+   "lookahead_sel": 0.0013881689726980978,
+   "rep_immediate": 0.00026164442202055924,
+   "rep_after_self_update": 0.0021466349943349214,
+   "rep_subsequent_improvement": 0.0018849905723143622
+  },
+  "9c_s0_t0_C_full": {
+   "immediate_sel": 4.918145922878115e-05,
+   "lookahead_sel": 0.0014633258236902101,
+   "rep_immediate": 0.0002764548215050452,
+   "rep_after_self_update": 0.0021319508942291843,
+   "rep_subsequent_improvement": 0.001855496072724139
+  },
+  "9c_s0_t0_D_small_stage3": {
+   "immediate_sel": 0.00021948290919660113,
+   "lookahead_sel": 0.0013854723932768404,
+   "rep_immediate": 0.00030606911293318967,
+   "rep_after_self_update": 0.002150691117127084,
+   "rep_subsequent_improvement": 0.0018446220041938941
+  },
+  "9c_s0_t0_D_full_stage3": {
+   "immediate_sel": 7.157647202556013e-05,
+   "lookahead_sel": 0.0012174879158767665,
+   "rep_immediate": 0.00025232949170969805,
+   "rep_after_self_update": 0.0020701161214731582,
+   "rep_subsequent_improvement": 0.0018177866297634602
+  },
+  "9d_s2_D": {
+   "immediate_sel": 0.0001356360342724255,
+   "lookahead_sel": 0.0017468335190835606,
+   "rep_immediate": 0.0003081238250077327,
+   "rep_after_self_update": 0.002342369505019558,
+   "rep_subsequent_improvement": 0.002034245680011825
+  },
+  "9d_s2_B": {
+   "immediate_sel": 0.00017150872825468766,
+   "lookahead_sel": 0.0014191902711669948,
+   "rep_immediate": 0.00043134221485986203,
+   "rep_after_self_update": 0.0018703920260177039,
+   "rep_subsequent_improvement": 0.0014390498111578418
+  },
+  "CTRL_AdamW": {
+   "immediate_sel": -0.0016926002221337468,
+   "lookahead_sel": -0.0007954509689167428,
+   "rep_immediate": -0.0018622788581853043,
+   "rep_after_self_update": -0.0005408610248492079,
+   "rep_subsequent_improvement": 0.0013214178333360964
+  }
+ }
+}

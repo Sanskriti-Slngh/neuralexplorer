@@ -1,0 +1,210 @@
+{
+ "perturbation_rel": 0.05,
+ "G1": {
+  "log_alpha[0] (slot 0)": {
+   "rel_change_of_proposal": 0.0
+  },
+  "log_alpha[1] (slot 1)": {
+   "rel_change_of_proposal": 0.02636553352432418
+  },
+  "log_sigma[0] (slot 0)": {
+   "rel_change_of_proposal": 0.0
+  },
+  "log_sigma[1] (slot 1)": {
+   "rel_change_of_proposal": 0.03520154600522533
+  },
+  "coord_out.weight": {
+   "rel_change_of_proposal": 0.02153063246845106
+  },
+  "coord_out.bias": {
+   "rel_change_of_proposal": 0.03132971187842125
+  },
+  "film (non-editable)": {
+   "rel_change_of_proposal": 2.979931770505118e-07
+  },
+  "coord2 (non-editable)": {
+   "rel_change_of_proposal": 0.09196001102006186
+  }
+ },
+ "9c_s0_t0_C_full": {
+  "log_alpha[0] (slot 0)": {
+   "rel_change_of_proposal": 0.0
+  },
+  "log_alpha[1] (slot 1)": {
+   "rel_change_of_proposal": 0.022776727821730135
+  },
+  "log_sigma[0] (slot 0)": {
+   "rel_change_of_proposal": 0.0
+  },
+  "log_sigma[1] (slot 1)": {
+   "rel_change_of_proposal": 0.013650873490838497
+  },
+  "coord_out.weight": {
+   "rel_change_of_proposal": 0.029355784307675985
+  },
+  "coord_out.bias": {
+   "rel_change_of_proposal": 0.01920263673708019
+  },
+  "film (non-editable)": {
+   "rel_change_of_proposal": 2.281128912918066e-06
+  },
+  "coord2 (non-editable)": {
+   "rel_change_of_proposal": 0.11576403261472006
+  }
+ },
+ "slot0_share": {
+  "9c_s0_t0_C_small": {
+   "editable_change_norm": 0.296956357875574,
+   "slot0_share_of_sq_change": 0.011898818769280868
+  },
+  "9c_s0_t0_C_full": {
+   "editable_change_norm": 0.06831695103661803,
+   "slot0_share_of_sq_change": 0.03259818929049707
+  },
+  "9c_s0_t0_D_small_stage1": {
+   "editable_change_norm": 0.14714521021283822,
+   "slot0_share_of_sq_change": 0.01265051111207915
+  },
+  "9c_s0_t0_D_full_stage1": {
+   "editable_change_norm": 0.04495547023506748,
+   "slot0_share_of_sq_change": 0.035287094964013055
+  },
+  "9c_s0_t0_D_small_stage2": {
+   "editable_change_norm": 0.24128105948433146,
+   "slot0_share_of_sq_change": 0.0419047267848648
+  },
+  "9c_s0_t0_D_full_stage2": {
+   "editable_change_norm": 0.06876099885930366,
+   "slot0_share_of_sq_change": 0.10148379757554624
+  },
+  "9c_s0_t0_D_small_stage3": {
+   "editable_change_norm": 0.3159938462152345,
+   "slot0_share_of_sq_change": 0.009720269241916837
+  },
+  "9c_s0_t0_D_full_stage3": {
+   "editable_change_norm": 0.10876370065437024,
+   "slot0_share_of_sq_change": 0.015481519089222335
+  },
+  "9c_s1_t0_C_small": {
+   "editable_change_norm": 0.3097069839315779,
+   "slot0_share_of_sq_change": 0.00016035511869751546
+  },
+  "9c_s1_t0_C_full": {
+   "editable_change_norm": 0.08694291995757059,
+   "slot0_share_of_sq_change": 0.00011857981290332368
+  },
+  "9c_s1_t0_D_small_stage1": {
+   "editable_change_norm": 0.20947997293966233,
+   "slot0_share_of_sq_change": 0.04998116891035669
+  },
+  "9c_s1_t0_D_full_stage1": {
+   "editable_change_norm": 0.059422887744442585,
+   "slot0_share_of_sq_change": 0.13395997504705973
+  },
+  "9c_s1_t0_D_small_stage2": {
+   "editable_change_norm": 0.37556354121183366,
+   "slot0_share_of_sq_change": 0.04230800150487929
+  },
+  "9c_s1_t0_D_full_stage2": {
+   "editable_change_norm": 0.10598560547948306,
+   "slot0_share_of_sq_change": 0.11240816266658335
+  },
+  "9c_s1_t0_D_small_stage3": {
+   "editable_change_norm": 0.378934493058682,
+   "slot0_share_of_sq_change": 0.0006976069534809005
+  },
+  "9c_s1_t0_D_full_stage3": {
+   "editable_change_norm": 0.10241196222654815,
+   "slot0_share_of_sq_change": 0.004921433995577741
+  },
+  "9c_s2_t0_C_small": {
+   "editable_change_norm": 0.29141361532892396,
+   "slot0_share_of_sq_change": 0.0011772078262723747
+  },
+  "9c_s2_t0_C_full": {
+   "editable_change_norm": 0.08841154445865726,
+   "slot0_share_of_sq_change": 0.007201420876132583
+  },
+  "9c_s2_t0_D_small_stage1": {
+   "editable_change_norm": 0.17928126712100184,
+   "slot0_share_of_sq_change": 0.05408814466892269
+  },
+  "9c_s2_t0_D_full_stage1": {
+   "editable_change_norm": 0.05559043616006612,
+   "slot0_share_of_sq_change": 0.09649894584695759
+  },
+  "9c_s2_t0_D_small_stage2": {
+   "editable_change_norm": 0.22953778870404973,
+   "slot0_share_of_sq_change": 0.06755011563605143
+  },
+  "9c_s2_t0_D_full_stage2": {
+   "editable_change_norm": 0.08520588934291737,
+   "slot0_share_of_sq_change": 0.12019309842003868
+  },
+  "9c_s2_t0_D_small_stage3": {
+   "editable_change_norm": 0.3704368158088219,
+   "slot0_share_of_sq_change": 0.009835284669374597
+  },
+  "9c_s2_t0_D_full_stage3": {
+   "editable_change_norm": 0.09149793163960723,
+   "slot0_share_of_sq_change": 0.012534208932080222
+  },
+  "9c_s0_t1_D_small_stage1": {
+   "editable_change_norm": 0.15662079809579912,
+   "slot0_share_of_sq_change": 0.018082678233616464
+  },
+  "9c_s0_t1_D_small_stage2": {
+   "editable_change_norm": 0.2772541734751741,
+   "slot0_share_of_sq_change": 0.01870750872083883
+  },
+  "9c_s0_t1_D_small_stage3": {
+   "editable_change_norm": 0.32810681846645845,
+   "slot0_share_of_sq_change": 0.015884715379172402
+  },
+  "9c_s0_t2_D_small_stage1": {
+   "editable_change_norm": 0.13664949535156362,
+   "slot0_share_of_sq_change": 0.044613039470343716
+  },
+  "9c_s0_t2_D_small_stage2": {
+   "editable_change_norm": 0.21406455532938817,
+   "slot0_share_of_sq_change": 0.03853341081585156
+  },
+  "9c_s0_t2_D_small_stage3": {
+   "editable_change_norm": 0.3244200206742593,
+   "slot0_share_of_sq_change": 0.017394479368746878
+  },
+  "9d_s0_B": {
+   "editable_change_norm": 0.15132684030155447,
+   "slot0_share_of_sq_change": 0.03461977988657195
+  },
+  "9d_s0_C": {
+   "editable_change_norm": 0.010753248991216583,
+   "slot0_share_of_sq_change": 0.3318755846569613
+  },
+  "9d_s1_B": {
+   "editable_change_norm": 0.10278158060055041,
+   "slot0_share_of_sq_change": 0.01260335418918265
+  },
+  "9d_s1_C": {
+   "editable_change_norm": 0.012236316757046006,
+   "slot0_share_of_sq_change": 0.05314466164942293
+  },
+  "9d_s2_B": {
+   "editable_change_norm": 0.4007482665577092,
+   "slot0_share_of_sq_change": 0.028141703384766875
+  },
+  "9d_s2_C": {
+   "editable_change_norm": 0.07208396529073088,
+   "slot0_share_of_sq_change": 0.02401543111191859
+  },
+  "9d_s2_D": {
+   "editable_change_norm": 0.07282976946985809,
+   "slot0_share_of_sq_change": 0.02274772567564442
+  }
+ },
+ "trust_region_9d": {
+  "max_scaled_candidate_norm": 0.05776156984614376,
+  "radius": 0.2868602704961786,
+  "ever_binds": false
+ }
+}

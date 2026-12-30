@@ -1,0 +1,4 @@
+matrix object G1 done
+matrix object 9c_s0_t0_C_small done
+matrix object 9c_s0_t0_C_full done
+matrix object 9c_s0_t0_D_full_stage3 done
