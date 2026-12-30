@@ -7,7 +7,28 @@
    "wall_s": 20.69,
    "status": "ok",
    "pid": 32377
+  },
+  {
+   "name": "task7b:mps_check",
+   "start": 1798594473.812798,
+   "wall_s": 6.59,
+   "status": "ok",
+   "pid": 32884
+  },
+  {
+   "name": "task7b:s1",
+   "start": 1798594491.09693,
+   "wall_s": 248.18,
+   "status": "ok",
+   "pid": 32911
+  },
+  {
+   "name": "task7b:generic",
+   "start": 1798594750.8815181,
+   "wall_s": 20.38,
+   "status": "ok",
+   "pid": 33025
   }
  ],
- "used_s": 20.69
+ "used_s": 295.84
 }

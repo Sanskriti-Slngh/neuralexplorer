@@ -1,1 +1,4 @@
 {"time": "2026-12-29T17:17:47", "stage": "profile", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T17:34:33", "stage": "mps_check", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T17:34:51", "stage": "s1", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T17:39:10", "stage": "generic", "power": "Now drawing from 'AC Power'"}

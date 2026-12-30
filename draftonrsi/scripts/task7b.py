@@ -791,10 +791,14 @@ if __name__ == "__main__":
         ac, line = power_ok()
         if not ac:
             raise SystemExit(f"AC power required for GPU stages: {line}")
+        with open(OUT / "power_log.jsonl", "a") as f:
+            f.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "stage": stage, "power": line}) + "\n")
+        if stage == "mps_check":          # additional check: its own ledger (Addendum P1). The first mps_check run (2026-12-29)
+            with GPUBudget(OUT / "gpu_ledger_checks.json", 120, f"task7b:{stage}"):   # was charged to gpu_ledger.json because this
+                fns[stage]()                                                         # branch was missing (reported in TASK7B_REPORT)
+            sys.exit(0)
         ok, info = budget_ok(stage)
         if not ok:
             raise SystemExit(f"stage {stage} refused: estimated {info['estimate_s']} s exceeds the remaining GPU budget {info['remaining_s']:.0f} s")
-        with open(OUT / "power_log.jsonl", "a") as f:
-            f.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "stage": stage, "power": line}) + "\n")
         with GPUBudget(OUT / "gpu_ledger.json", GPU_CAP, f"task7b:{stage}"):
             fns[stage]()

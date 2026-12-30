@@ -1,0 +1,69 @@
+{
+ "S0": {
+  "n": 149,
+  "dims_correct": 1.0,
+  "cells_correct_within_target": 1.0,
+  "wrong_dims_examples(Ht,Wt,Hp,Wp)": []
+ },
+ "S1": {
+  "n": 149,
+  "dims_correct": 0.3959731459617615,
+  "cells_correct_within_target": 0.9932885766029358,
+  "wrong_dims_examples(Ht,Wt,Hp,Wp)": [
+   [
+    [
+     6,
+     3,
+     6,
+     4
+    ],
+    30
+   ],
+   [
+    [
+     5,
+     3,
+     5,
+     4
+    ],
+    14
+   ],
+   [
+    [
+     3,
+     4,
+     4,
+     4
+    ],
+    12
+   ],
+   [
+    [
+     4,
+     3,
+     4,
+     4
+    ],
+    12
+   ],
+   [
+    [
+     3,
+     5,
+     4,
+     5
+    ],
+    9
+   ],
+   [
+    [
+     3,
+     6,
+     4,
+     6
+    ],
+    9
+   ]
+  ]
+ }
+}
