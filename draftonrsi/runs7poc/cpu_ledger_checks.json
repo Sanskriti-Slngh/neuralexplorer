@@ -1,0 +1,12 @@
+{
+ "cap_s": 60.0,
+ "runs": [
+  {
+   "name": "task7poc:check_edit_norms",
+   "cpu_s": 19.01,
+   "status": "ok",
+   "pid": 34892
+  }
+ ],
+ "used_s": 19.01
+}

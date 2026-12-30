@@ -14,7 +14,49 @@
    "wall_s": 2.53,
    "status": "error: TypeError",
    "pid": 33639
+  },
+  {
+   "name": "task7poc:overfit",
+   "start": 1798596280.9997199,
+   "wall_s": 262.2,
+   "status": "ok",
+   "pid": 33758
+  },
+  {
+   "name": "task7poc:pilot",
+   "start": 1798596543.218488,
+   "wall_s": 642.58,
+   "status": "ok",
+   "pid": 33758
+  },
+  {
+   "name": "task7poc:train_g1",
+   "start": 1798597185.8181472,
+   "wall_s": 1136.02,
+   "status": "ok",
+   "pid": 33758
+  },
+  {
+   "name": "task7poc:train_constant",
+   "start": 1798598321.881074,
+   "wall_s": 542.36,
+   "status": "ok",
+   "pid": 33758
+  },
+  {
+   "name": "task7poc:select",
+   "start": 1798598864.28162,
+   "wall_s": 236.14,
+   "status": "ok",
+   "pid": 33758
+  },
+  {
+   "name": "task7poc:final",
+   "start": 1798599100.435628,
+   "wall_s": 595.76,
+   "status": "ok",
+   "pid": 33758
   }
  ],
- "used_s": 102.43
+ "used_s": 3517.49
 }

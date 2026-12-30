@@ -1,0 +1,14 @@
+{
+ "meta_steps": 6,
+ "episodes": 30,
+ "family_share": {
+  "R": 0.2,
+  "SH": 0.2,
+  "RM": 0.2,
+  "DN": 0.2,
+  "B": 0.2
+ },
+ "three_sided_share_in_B": 0.3958333333333333,
+ "s": 0.0,
+ "sha256": "3ce91f94c28e3ae619da85e9ca0ee1de71bfff5dfb3e16114cf1b5a1d7ca88ee"
+}

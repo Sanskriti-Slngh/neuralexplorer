@@ -1,0 +1,4 @@
+{"time": "2026-12-29T17:58:33", "split": "test_in", "granted": true, "reason": "Task 7-PoC final evaluation; selection.json sha256 660e15920c7d7cd654a32eeaf936c454b25dda0901a25efce1bb9a0576abeebd"}
+{"time": "2026-12-29T17:58:33", "split": "test_out", "granted": true, "reason": "Task 7-PoC final evaluation; selection.json sha256 660e15920c7d7cd654a32eeaf936c454b25dda0901a25efce1bb9a0576abeebd"}
+{"time": "2026-12-29T17:58:33", "split": "test_hard", "granted": true, "reason": "Task 7-PoC final evaluation; selection.json sha256 660e15920c7d7cd654a32eeaf936c454b25dda0901a25efce1bb9a0576abeebd"}
+{"time": "2026-12-29T17:58:33", "split": "test_ret", "granted": true, "reason": "Task 7-PoC final evaluation; selection.json sha256 660e15920c7d7cd654a32eeaf936c454b25dda0901a25efce1bb9a0576abeebd"}

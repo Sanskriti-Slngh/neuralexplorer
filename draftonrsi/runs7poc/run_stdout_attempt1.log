@@ -1,0 +1,40 @@
+SGD_dense 0.1 3.889
+Adam_dense 0.001 3.488
+LoRA_SGD 1.0 4.147
+LoRA_Adam 0.01 3.903
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task7poc.py", line 560, in <module>
+    run_all()
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task7poc.py", line 509, in run_all
+    step("tune"); step("overfit")
+                  ^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task7poc.py", line 508, in step
+    gpu_stage(n, STAGES[n])
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task7poc.py", line 496, in gpu_stage
+    fn()
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task7poc.py", line 179, in stage_overfit
+    log = meta_train(g, lambda s, j: fixed[j], T.run_fn(m, sp, d, T.ret_base(m, d)), P["overfit_steps"], P["overfit_lr"], len(fixed),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/srsi_meta/meta_train.py", line 60, in meta_train
+    log.setdefault("monitor", []).append({"step": step, "group_grad_norms": gnorms, **monitor_fn(gen, gnorms)})
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task7b.py", line 570, in <lambda>
+    return lambda gen, gn: monitor_row(model, space, gen, gn, probe[0], GEN["K"], dev, GEN["tau"], FA.adapt_flood, score)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/srsi_meta/meta_train.py", line 125, in monitor_row
+    pr, st = probe_flood(model, space, gen, probe_support, K, dev, tau, adapt_fn)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/srsi_meta/meta_train.py", line 114, in probe_flood
+    st, lg = adapt_fn(model, space, gen, support, K, dev, tau=tau)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/srsi_meta/flood_adapt.py", line 124, in adapt_flood
+    return adapt_core(space, rule, K, dev, forward, stats, mode=mode, tau=tau, n_support=len(support))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/srsi_meta/adapt.py", line 172, in adapt_core
+    new_ts, state = rule.step(ts, list(grads), state, feats=feats, k=k, K=K, space=space, st=st, layout=layout,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/srsi_meta/generator.py", line 223, in step
+    "film_gain_bound_saturated_share": float(((1 - torch.tanh(rawg) ** 2) < SAT_DERIV).double().mean()) if self.stabilized else 0.0,
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.
+exit 1
