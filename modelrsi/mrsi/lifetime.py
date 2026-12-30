@@ -2,6 +2,8 @@
 import time
 from dataclasses import asdict, dataclass
 
+from .record import NullRecorder
+
 from .tasks import make_concept, make_data
 
 
@@ -21,7 +23,7 @@ def aulc(points):
     return a / (points[-1][0] - points[0][0])
 
 
-def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=True, log=print):
+def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=True, log=print, recorder=NullRecorder()):
     """concepts: list of (family, split, concept_seed, kind). Every arm given the same
     (concepts, seed) sees identical examples and evaluation instances."""
     t0, start = time.perf_counter(), dict(reasoner.counters)
@@ -32,11 +34,14 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
         train, iid, ood = make_data(c, seed, budget.chunks * budget.chunk, budget.n_iid, budget.n_ood)
         both = iid + ood
 
-        def score():
-            _, ok, _ = reasoner.accuracy(c, both)
+        recorder.concept(ci, c, train, iid, ood)
+
+        def score(when):
+            _, ok, outs = reasoner.accuracy(c, both)
+            recorder.evaluation(ci, when, ok, outs)
             return sum(ok[:len(iid)]) / len(iid), sum(ok[len(iid):]) / len(ood), ok
 
-        a, b, _ = score()
+        a, b, _ = score(0)
         curve, losses, norms, step = [(0, a, b)], [], [], 0
         learner.begin_concept()
         history = [[] for _ in train]
@@ -51,14 +56,16 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
                 lr = learner.adapt_learning_rate(step, losses)
                 new, norm = learner.update_weights(reasoner.adapter(), g, lr)
                 reasoner.set_adapter(new)
+                recorder.update(ci, step, idx, [e.prompt for e in mem], w, per, lr, norm)
                 for i, l in zip(idx, per):
                     history[i].append((step, l))
                 losses.append(sum(per) / len(per))
                 norms.append(norm)
                 step += 1
-            a, b, ok = score()
+            a, b, ok = score(step)
             curve.append((step, a, b))
         learner.update_memory(train, history)
+        recorder.adapter(ci, reasoner)
         done.append((c, both, ok))
         r = {"family": fam, "kind": c.kind, "split": split, "concept_seed": cs, "rule": c.fingerprint(),
              "curve": curve, "losses": [round(x, 4) for x in losses], "norms": [round(x, 3) for x in norms],
@@ -67,9 +74,10 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
         log(f"[s{seed} c{ci} {fam}/{c.kind}] iid {[round(p[1], 2) for p in curve]} ood {[round(p[2], 2) for p in curve]} "
             f"loss {losses[0]:.2f}->{losses[-1]:.3f}")
     if retention and len(done) > 1:
-        for r, (c, both, ok) in zip(rec["concepts"][:-1], done[:-1]):
+        for ci, (r, (c, both, ok)) in enumerate(zip(rec["concepts"][:-1], done[:-1])):
             r["acc_when_learned"] = sum(ok) / len(ok)
-            r["acc_at_end"] = reasoner.accuracy(c, both)[0]
+            r["acc_at_end"], ok_end, outs = reasoner.accuracy(c, both)
+            recorder.evaluation(ci, "end", ok_end, outs)
     rec["compute"] = {k: round(v - start[k], 2) for k, v in reasoner.counters.items()}
     rec["wall_s"] = round(time.perf_counter() - t0, 1)
     return rec

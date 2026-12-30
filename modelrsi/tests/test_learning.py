@@ -92,3 +92,22 @@ def test_learner_uses_only_arrived_examples():
 
 def test_aulc():
     assert aulc([(0, 0.0), (10, 1.0)]) == 0.5
+
+
+def test_recording_changes_nothing_and_is_complete(tiny, tmp_path):
+    from mrsi.record import Recorder, read
+    b = Budget(chunks=2, chunk=8, updates=2, batch=4, n_iid=3, n_ood=3)
+    cs = [("algo", "train", 0, "pipe"), ("math", "train", 1, "ops")]
+    kw = dict(budget=b, log=lambda *_: None)
+    plain = run_lifetime(tiny, Learner(BASELINE, 0), cs, 0, **kw)
+    end = {k: mx.array(v) for k, v in tree_flatten(tiny.adapter())}
+    rec = Recorder(str(tmp_path / "t" / "x.jsonl.gz"), str(tmp_path / "a"))
+    traced = run_lifetime(tiny, Learner(BASELINE, 0), cs, 0, recorder=rec, **kw)
+    assert plain["concepts"] == traced["concepts"]
+    assert all(mx.array_equal(v, end[k]) for k, v in tree_flatten(tiny.adapter()))
+    rows = read(rec.path)
+    n = lambda t: sum(r["type"] == t for r in rows)
+    assert (n("concept"), n("update"), n("eval")) == (2, 8, 2 * 3 + 1)
+    assert all(len(r["outputs"]) == 6 for r in rows if r["type"] == "eval")
+    saved = mx.load(str(tmp_path / "a" / "c1.safetensors"))
+    assert all(mx.array_equal(v, saved[k]) for k, v in end.items())

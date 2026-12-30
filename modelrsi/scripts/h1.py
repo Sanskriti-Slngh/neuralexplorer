@@ -18,6 +18,7 @@ from mrsi.learner import BASELINE, Learner
 from mrsi.ledger import Ledger, append, rows
 from mrsi.lifetime import Budget, run_lifetime
 from mrsi.model import Reasoner
+from mrsi.record import Recorder
 
 OUT = os.path.join(os.path.dirname(__file__), "../../results/modelrsi/h1")
 KINDS = [(f, c.kind) for f in T.FAMILIES for c in T.KINDS[f]]
@@ -44,6 +45,12 @@ def spec(lr):
     return s
 
 
+def rec(key):
+    """Full traces (committed) and end-of-concept adapters (local only) for one row."""
+    name = f"{a.stage}_{key.replace('/', '_')}"
+    return Recorder(f"{OUT}/traces/{name}.jsonl.gz", f"{OUT}/adapters/{name}")
+
+
 def go(key, fn):
     if key in seen:
         return
@@ -60,7 +67,8 @@ if a.stage == "profile":
     b = Budget(chunks=1, chunk=16, updates=6)
     for f, k in (("math", "ops"), ("algo", "graph"), ("code", "kit")):
         mx.reset_peak_memory()
-        go(f"{f}/{k}", lambda: {**run_lifetime(R, Learner(BASELINE, 0), [(f, "train", 100, k)], 0, b),
+        go(f"{f}/{k}", lambda: {**run_lifetime(R, Learner(BASELINE, 0), [(f, "train", 100, k)], 0, b,
+                                               recorder=rec(f"{f}/{k}")),
                                 "peak_gb": mx.get_peak_memory() / 1e9})
         r = [x for x in rows(path) if x["key"] == f"{f}/{k}"][-1]
         print(json.dumps({k: r[k] for k in ("compute", "wall_s", "peak_gb")}))
@@ -70,7 +78,8 @@ elif a.stage == "lr":
             for lr in a.lrs:
                 print("lr", lr, end=" ")
                 go(f"{f}/{k}/s{s}/lr{lr:g}", lambda: {"lr": lr, **run_lifetime(
-                    R, Learner(spec(lr), s), [(f, "train", 200 + s, k)], s)})
+                    R, Learner(spec(lr), s), [(f, "train", 200 + s, k)], s,
+                    recorder=rec(f"{f}/{k}/s{s}/lr{lr:g}"))})
 elif a.stage == "icl":
     for s in a.seeds:
         for f, k in KINDS:
@@ -80,6 +89,9 @@ elif a.stage == "icl":
                 R.reset(s)
                 pre = "\n\n".join(e.prompt + e.target for e in tr[:a.shots]) + "\n\n"
                 _, ok, outs = R.accuracy(c, iid + ood, prefix=pre)
+                rc = rec(f"{f}/{k}/s{s}/k{a.shots}")
+                rc.concept(0, c, tr[:a.shots], iid, ood)
+                rc.evaluation(0, "icl", ok, outs)
                 r = {"kind": f"{f}/{k}", "seed": s, "shots": a.shots, "iid": sum(ok[:24]) / 24, "ood": sum(ok[24:]) / 24,
                      "sample": outs[0][:200]}
                 print(r)
@@ -90,5 +102,6 @@ else:
         ks = KINDS[:]
         random.Random(f"order/{s}").shuffle(ks)
         go(f"s{s}/lr{a.lr:g}", lambda: run_lifetime(
-            R, Learner(spec(a.lr), s), [(f, "train", 300 + 10 * s + i, k) for i, (f, k) in enumerate(ks)], s))
+            R, Learner(spec(a.lr), s), [(f, "train", 300 + 10 * s + i, k) for i, (f, k) in enumerate(ks)], s,
+            recorder=rec(f"s{s}/lr{a.lr:g}")))
 print(f"H1 GPU spent {led.spent():.0f}/{a.cap:.0f}s")
