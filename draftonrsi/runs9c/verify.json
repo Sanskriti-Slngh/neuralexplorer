@@ -1,0 +1,24 @@
+{
+ "sha256": "341f827ab97cd3096e0b374a76f07f284f6595fa6572da3533a80a12c5abce9e",
+ "sha256_matches_recorded": true,
+ "val_in_K8_recomputed": 0.06045708190467382,
+ "val_in_K8_stored": 0.06045708190467382,
+ "val_reproduced_exactly": true,
+ "repro_K8": {
+  "familiar_structured": {
+   "mean": 0.0597966231470229,
+   "sem": 0.0040076669466195215,
+   "published": 0.057
+  },
+  "unfamiliar_structured": {
+   "mean": 0.05035831082380684,
+   "sem": 0.0026284397935743995,
+   "published": 0.05
+  },
+  "unstructured_rank4": {
+   "mean": 0.1717599672905746,
+   "sem": 0.0071716159479279385,
+   "published": 0.165
+  }
+ }
+}

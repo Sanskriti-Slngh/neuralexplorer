@@ -1,0 +1,36 @@
+{
+ "cap_s": 1200.0,
+ "runs": [
+  {
+   "name": "task9c:tests",
+   "cpu_s": 0.65,
+   "status": "ok",
+   "pid": 54180
+  },
+  {
+   "name": "task9c:verify",
+   "cpu_s": 1.75,
+   "status": "ok",
+   "pid": 54193
+  },
+  {
+   "name": "task9c:envcheck",
+   "cpu_s": 0.08,
+   "status": "ok",
+   "pid": 54196
+  },
+  {
+   "name": "task9c:profile",
+   "cpu_s": 2.45,
+   "status": "ok",
+   "pid": 54198
+  },
+  {
+   "name": "task9c:profile",
+   "cpu_s": 2.57,
+   "status": "ok",
+   "pid": 54215
+  }
+ ],
+ "used_s": 7.5
+}

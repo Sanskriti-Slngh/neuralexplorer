@@ -1,0 +1,11 @@
+{
+ "G1_per_update_ms": 0.6376437499999998,
+ "SGD_dense_per_update_ms": 0.06094375000000041,
+ "Adam_dense_per_update_ms": 0.06568124999999994,
+ "LoRA_SGD_per_update_ms": 0.06974375000000019,
+ "LoRA_Adam_per_update_ms": 0.07790625000000037,
+ "meta_step_small_ms": 49.23579999999998,
+ "meta_step_full_ms": 62.754999999999974,
+ "eval_curve_per_task_ms": 19.710625000000004,
+ "eval_K8_per_task_ms": 5.067982142857142
+}
