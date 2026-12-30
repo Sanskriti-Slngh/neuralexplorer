@@ -26,3 +26,15 @@ sys 0.15
 real 5.60
 user 5.31
 sys 0.15
+== exp_tests
+real 2.19
+user 1.47
+sys 0.19
+== exp_tests (2)
+real 1.76
+user 1.47
+sys 0.11
+== calibrate
+real 29.69
+user 29.40
+sys 0.13

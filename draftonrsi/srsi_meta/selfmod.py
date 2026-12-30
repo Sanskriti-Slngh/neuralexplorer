@@ -125,35 +125,56 @@ def performance_gradient(env, model, space, obj, theta, tasks, K=8):
 
 
 # ---------------------------------------------------------------- proposal operators
-def propose_learned(env, model, space, updater, obj, theta_t, tasks, K_self, selfspace):
-    """Self-modification proposal by the learned rule of `updater` (arms C and D). Everything inside U.step is detached."""
+def _cos(a, b):
+    return float(torch.nn.functional.cosine_similarity(a.reshape(1, -1), b.reshape(1, -1), eps=1e-30)[0])
+
+
+def propose_learned(env, model, space, updater, obj, theta_t, tasks, K_self, selfspace, inner_scale=None):
+    """Self-modification proposal by the learned rule of `updater` (arms C and D). Everything inside U.step is detached.
+    inner_scale None: POST-trajectory scaling (the caller scales the final Delta). inner_scale c: IN-trajectory scaling,
+    Delta_k = Delta_{k-1} + c (U.step(...) - Delta_{k-1}), so the next gradient is taken at the scaled position; the
+    previous-update state 'du' is overwritten with the increment actually applied; Adam moments and sketch EMAs depend on
+    the gradients only and are unaffected (Amendment 1, section 1)."""
     delta = [torch.zeros_like(t) for t in theta_t]
-    state = updater.init(delta); prev = None; log = []
+    state = updater.init(delta); prev = None; steps = []; g_first = None
     layout = selfspace.layout()
     for k in range(1, K_self + 1):
         cur = [a + b for a, b in zip(theta_t, delta)]
         g, ctx, j = performance_gradient(env, model, space, obj, cur, tasks)
+        if g_first is None:
+            g_first = flat(g)
         stats, prev = L.regression_stats(ctx, prev, keep_graph=False)
         feats = {"sketch": [x.clone() for x in g], "act": neutral_act(), "rule_vecs": ctx["r"], "task_stats": stats.detach()}
         with torch.no_grad():
             new, state = updater.step(delta, g, state, feats=feats, k=k, K=K_self, space=selfspace, st=delta, layout=layout, fo=True)
-        delta = [n.detach().clone() for n in new]
-        log.append({"k": k, "objective": j, "grad_norm": float(flat(g).norm()), "delta_norm": float(flat(delta).norm())})
-    return delta, log
+        new = [n.detach().clone() for n in new]
+        if inner_scale is None:
+            delta = new
+        else:
+            inc = [inner_scale * (n - d) for n, d in zip(new, delta)]
+            delta = [d + i for d, i in zip(delta, inc)]
+            state["du"] = [i.clone() for i in inc]
+        steps.append({"k": k, "objective": j, "grad_norm": float(flat(g).norm()), "delta_norm": float(flat(delta).norm())})
+    return delta, {"steps": steps, "grad_task_evals": K_self * len(tasks), "inner_scale": inner_scale,
+                   "cos_with_first_neg_grad": _cos(flat(delta), -g_first), "proposal_vec": flat(delta).tolist()}
 
 
 def propose_adamw(env, model, space, obj, theta_t, tasks, K_self, lr):
     """EXTERNAL baseline (arm B only, explicitly labelled): K_self AdamW steps on the same gradients and tasks."""
     delta = [torch.zeros_like(t).requires_grad_(True) for t in theta_t]
-    opt = torch.optim.AdamW(delta, lr=lr, betas=(0.9, 0.95), weight_decay=0.0); log = []
+    opt = torch.optim.AdamW(delta, lr=lr, betas=(0.9, 0.95), weight_decay=0.0); steps = []; g_first = None
     for k in range(1, K_self + 1):
         cur = [(a + b).detach() for a, b in zip(theta_t, delta)]
         g, _, j = performance_gradient(env, model, space, obj, cur, tasks)
+        if g_first is None:
+            g_first = flat(g)
         for d, gi in zip(delta, g):
             d.grad = gi.clone()
         opt.step()
-        log.append({"k": k, "objective": j, "grad_norm": float(flat(g).norm()), "delta_norm": float(flat([d.detach() for d in delta]).norm())})
-    return [d.detach().clone() for d in delta], log
+        steps.append({"k": k, "objective": j, "grad_norm": float(flat(g).norm()), "delta_norm": float(flat([d.detach() for d in delta]).norm())})
+    out = [d.detach().clone() for d in delta]
+    return out, {"steps": steps, "grad_task_evals": K_self * len(tasks), "lr": lr, "cos_with_first_neg_grad": _cos(flat(out), -g_first),
+                 "proposal_vec": flat(out).tolist()}
 
 
 def project_ball(delta, radius):
@@ -292,9 +313,12 @@ class GenConfig:
     n_construct: int = 16              # tasks per construction batch
     scales: tuple = (0.01, 0.03, 0.1)  # predetermined multipliers of each proposal (then projected)
     radius_rel: float = 0.10           # ball radius around the current editable values, x ||theta_E(G1)||
-    n_select: int = 32
+    scale_mode: str = "post"           # "post" or "in" (Amendment 1: frozen from calibration before substantive runs)
+    n_select: int = 24
     n_accept: int = 64
     n_retain: int = 32
+    n_report: int = 48                 # per-generation reporting tasks (fixed per seed; never used for selection/acceptance)
+    n_report_ret: int = 24
     adamw_lr: float = 3e-3             # used by profiling only
     adamw_lrs: tuple = (1e-3, 3e-3, 1e-2)   # arm B candidates: one AdamW proposal per (batch, lr), unscaled (same candidate count as C/D)
 
@@ -325,11 +349,18 @@ def run_generation(arm, gen, env, model, space, store, updater_of, obj, verifier
                 plog[f"b{b}_lr{lr}"] = {"log": lg, "proposal_norm": float(flat(prop).norm())}
                 cands[f"b{b}_lr{lr}"] = project_ball(prop, radius)
             continue
-        prop, lg = propose_learned(env, model, space, updater_of(store), obj, theta_t, tasks, cfg.K_self, selfspace)
-        plog[f"b{b}"] = {"log": lg, "proposal_norm": float(flat(prop).norm())}
-        for c in cfg.scales:
-            cands[f"b{b}_x{c}"] = project_ball([c * p for p in prop], radius)
+        if cfg.scale_mode == "post":
+            prop, lg = propose_learned(env, model, space, updater_of(store), obj, theta_t, tasks, cfg.K_self, selfspace)
+            plog[f"b{b}"] = {"log": lg, "proposal_norm": float(flat(prop).norm())}
+            for c in cfg.scales:
+                cands[f"b{b}_x{c}"] = project_ball([c * p for p in prop], radius)
+        else:
+            for c in cfg.scales:
+                prop, lg = propose_learned(env, model, space, updater_of(store), obj, theta_t, tasks, cfg.K_self, selfspace, inner_scale=c)
+                plog[f"b{b}_in{c}"] = {"log": lg, "proposal_norm": float(flat(prop).norm())}
+                cands[f"b{b}_in{c}"] = project_ball(prop, radius)
     t_prop = time.process_time() - t0
+    grad_evals = sum(v["log"]["grad_task_evals"] for v in plog.values())
     # selection on fresh 'select' tasks (never used to construct)
     construction_units = {unit_id(t) for ts in data["construct"] for t in ts}
     assert not construction_units & {unit_id(t) for t in data["select"] + data["accept"] + data["retain"]}
@@ -338,8 +369,11 @@ def run_generation(arm, gen, env, model, space, store, updater_of, obj, verifier
         set_editable(obj, [a + b for a, b in zip(theta_t, d)])
         sel[name] = float(np.mean([m["aulc"] for m in verifier.metrics(env, model, space, obj, data["select"])]))
     best = min(sel, key=lambda n: (sel[n], n != "no_change"))           # ties keep no-change
+    t_sel = time.process_time() - t0 - t_prop
     out = {"arm": arm, "gen": gen, "head_before": store.head, "selection_aulc": sel, "selected": best, "proposals": plog,
-           "cpu_s_proposals": t_prop}
+           "cpu_s_proposals": t_prop, "cpu_s_selection": t_sel, "n_candidates": len(cands), "grad_task_evals": grad_evals,
+           "curve_task_evals_selection": len(cands) * len(data["select"]), "curve_task_evals_acceptance": 0, "retention_task_evals": 0,
+           "selected_vec": flat(cands[best]).tolist()}
     if best == "no_change":
         set_editable(obj, theta_t)                                         # restore the object to the head (selection moved it)
         out.update(decision="no_change_selected", head_after=store.head); out["cpu_s"] = time.process_time() - t0
@@ -354,6 +388,8 @@ def run_generation(arm, gen, env, model, space, store, updater_of, obj, verifier
         registry.add(EvidenceRecord(wid, store.head, (vid,), f"selfmod-{arm}", "decision", unit_id(t), gen, gen, {vid: {"aulc": a["aulc"] - b["aulc"]}}))
     for t, a, b in zip(data["retain"], r_inc, r_c):
         registry.add(EvidenceRecord(wid, store.head, (vid,), f"selfmod-{arm}", "retention", unit_id(t), gen, gen, {vid: {"retention": a - b}}))
+    out["curve_task_evals_acceptance"] = 2 * len(data["accept"]); out["retention_task_evals"] = 2 * len(data["retain"])
+    out["acceptance_metrics"] = {"incumbent": m_inc, "candidate": m_c, "ret_incumbent": r_inc, "ret_candidate": r_c}
     prov = verifier.provisional(m_inc, m_c, r_inc, r_c)
     cert = verifier.certify(wid, store.head, vid, alpha_seq.next_level(), m_inc, m_c, r_inc, r_c)
     out.update(provisional=prov, certification=cert, candidate_vid=vid)

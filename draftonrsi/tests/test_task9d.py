@@ -125,6 +125,7 @@ def test_C_and_D_identical_at_gen0_diverge_only_through_updater():
     a_c = D.run_arm("C", 0, 1, CFG, ENV, MODEL, SPACE, v); a_d = D.run_arm("D", 0, 1, CFG, ENV, MODEL, SPACE, v)
     hc, hd = a_c.history[0], a_d.history[0]
     assert hc["selection_aulc"] == hd["selection_aulc"] and hc["selected"] == hd["selected"]
+    assert hc["decision"] == hd["decision"] and S.editable_hash(a_c.store.theta(a_c.store.head)) == S.editable_hash(a_d.store.theta(a_d.store.head))
     assert hc["proposals"]["b0"]["proposal_norm"] == hd["proposals"]["b0"]["proposal_norm"]
     # force an accepted modification of D's head, then: D's updater differs, C's does not
     th = a_d.store.theta(a_d.store.head); mod = [t.clone() for t in th]; mod[0] = mod[0] + 0.2; mod[2] = mod[2] * 1.1
@@ -149,3 +150,26 @@ def test_generation_rejection_keeps_head_and_registry_blocks_reuse():
     if "candidate_vid" in out:                                                          # acceptance units cannot be reused
         with pytest.raises(EvidenceError):
             a.registry.open("again", a.store.head, ["x"], "m", 0); a.registry.add(EvidenceRecord("again", a.store.head, ("x",), "m", "decision", S.unit_id(data["accept"][0]), 0, 0, {"x": {}}))
+
+
+def test_iid_sampling_covers_all_families_and_ranks_across_generations_and_seeds():
+    fams, ranks = set(), set()
+    for seed in (0, 1, 2):
+        for gen in range(6):
+            for b in range(2):
+                for i in range(16):
+                    t = D.mixed_task(ENV, ("9d_construct", seed, gen, b), i)
+                    ranks.add((t["kind"], t["rank"]))
+                    if t["kind"] == "structured":
+                        fams.add(t["family"])
+    assert fams == set(__import__("srsi_meta.env9c", fromlist=["x"]).NEW_FAMILIES["construct"]) and len(ranks) == 8
+
+
+def test_in_trajectory_scaling_semantics():
+    g = T9.load_g1(SPACE); obj = T9.load_g1(SPACE); th = S.get_editable(g); ss = S.SelfSpace(th); ts = tasks(("t9d_inscale",), 2)
+    post, _ = S.propose_learned(ENV, MODEL, SPACE, g, obj, th, ts, 2, ss)
+    same, _ = S.propose_learned(ENV, MODEL, SPACE, g, obj, th, ts, 2, ss, inner_scale=1.0)
+    assert torch.allclose(S.flat(post), S.flat(same), rtol=0, atol=1e-12)               # c = 1 reproduces the unscaled trajectory (up to rounding of d + (n - d))
+    sc, lg = S.propose_learned(ENV, MODEL, SPACE, g, obj, th, ts, 2, ss, inner_scale=0.1)
+    assert not torch.allclose(S.flat(sc), 0.1 * S.flat(post))                           # 2nd gradient taken at the scaled position
+    assert lg["grad_task_evals"] == 4 and np.isfinite(lg["cos_with_first_neg_grad"])

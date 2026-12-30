@@ -1,0 +1,24 @@
+{
+ "cap_s": 800.0,
+ "runs": [
+  {
+   "name": "task9d-exp:exp_tests",
+   "cpu_s": 0.95,
+   "status": "error: SystemExit",
+   "pid": 56103
+  },
+  {
+   "name": "task9d-exp:exp_tests",
+   "cpu_s": 0.94,
+   "status": "ok",
+   "pid": 56129
+  },
+  {
+   "name": "task9d-exp:calibrate",
+   "cpu_s": 28.9,
+   "status": "ok",
+   "pid": 56136
+  }
+ ],
+ "used_s": 30.79
+}
