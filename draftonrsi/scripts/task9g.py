@@ -318,6 +318,20 @@ def stage_testC(dist):
     print("testC done")
 
 
+def stage_choose():
+    """Preregistered rule (Amendment 1): the distribution with the largest I1 external in-family AULC gain (mean of 2 seeds)."""
+    out = {}
+    for d in DISTS:
+        R = jload(OUT / f"testA_{d}.json")
+        if not R:
+            continue
+        keys = [k for k in R["G1"] if k not in ("orig_in", "S_held_r4")]
+        out[d] = {I: float(np.mean([gain(R["G1"], R["external"][f"{I}_s{s}"], keys) for s in (0, 1) if f"{I}_s{s}" in R["external"]])) for I in ("I0", "I1", "full")}
+    choice = max(out, key=lambda d: out[d]["I1"])
+    jdump(OUT / "chosen_dist.json", {"gains": out, "chosen": choice, "rule": "largest I1 external in-family AULC gain"})
+    print("CHOSEN", choice, json.dumps(out))
+
+
 if __name__ == "__main__":
     torch.set_num_threads(1)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -327,4 +341,5 @@ if __name__ == "__main__":
             from scripts import task9g_analyze as AN
             AN.main()
         else:
-            {"testA": lambda: stage_testA(a[1]), "testB": lambda: stage_testB(int(a[1]), a[2]), "testC": lambda: stage_testC(a[1])}[a[0]]()
+            {"testA": lambda: stage_testA(a[1]), "testB": lambda: stage_testB(int(a[1]), a[2]), "testC": lambda: stage_testC(a[1]),
+             "choose": stage_choose}[a[0]]()
