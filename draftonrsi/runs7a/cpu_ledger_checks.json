@@ -1,0 +1,18 @@
+{
+ "cap_s": 120.0,
+ "runs": [
+  {
+   "name": "task7a:inspect",
+   "cpu_s": 2.23,
+   "status": "error: ValueError",
+   "pid": 30652
+  },
+  {
+   "name": "task7a:inspect",
+   "cpu_s": 10.74,
+   "status": "ok",
+   "pid": 30670
+  }
+ ],
+ "used_s": 12.97
+}
