@@ -190,3 +190,23 @@ No query or retention data and no reasoning loss enter it.
 - **Construction, not optimum:** the 4-step budgets and clipped approximations in §1.4 are constructions with elementwise clipping of one factorisation family. They bound what is reachable in that construction, not the optimum.
 - **Fixed scale factor:** "×4" is the only relaxed scale, using an existing argument (σ₀). No other parameter changes.
 - **Seeds and data:** one seed per arm; validation data only.
+
+## 5. Amendment before execution (reviewer approval of `a5185dc`)
+
+**Unchanged:** the arms, training budgets (150 steps, meta-batch 2, AdamW 1e-2) and thresholds. Caps: GPU 10 min, CPU 5 min. No sealed data.
+
+**Corrected interpretation rules (these replace the strong readings in §1.4, §2 and §3):**
+
+1. **Not reproducing C1 within 150 supervised steps is not proof** of representational impossibility or mathematical unreachability. It is evidence *under this optimiser and budget*. The verdict wording is "did not reproduce within the diagnostic budget".
+2. **The free-coordinate table (D-T) is a higher-capacity optimisation control,** not a guaranteed upper bound on what 4 steps can reach. Its optimisation can fail too. An N arm outperforming its T arm is reported as such, not ruled out.
+3. **The factor-rescaling and clipping analysis (§1.4)** is a **constructive approximation** (it shows that certain approximations exist and what they achieve). It is not an exhaustive reachability proof: other factorisations or step sequences may do better, and the 4-step budgets are bounds under idealised step directions.
+4. **The linear feature probe (P2) is not an upper bound** on nonlinear feature expressiveness. The small-MLP fit is a practical estimate, not a bound either.
+
+**The interpretation table in §3 becomes indicative:** a pattern there *suggests* the named limitation and does not establish it.
+
+**Reported alongside the categorical verdicts:**
+- continuous dense edit error and cosine (pooled and per matrix);
+- reasoning accuracy at every loop 1–16, W and T_dep;
+- retention;
+- gradient norms per parameter group;
+- the full training trajectories (loss, dense error and cosine per step).
