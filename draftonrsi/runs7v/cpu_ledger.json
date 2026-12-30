@@ -1,0 +1,30 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task7v:shrinkage",
+   "cpu_s": 3.3,
+   "status": "ok",
+   "pid": 43337
+  },
+  {
+   "name": "task7v:analyze",
+   "cpu_s": 2.4,
+   "status": "ok",
+   "pid": 43429
+  },
+  {
+   "name": "task7v:decompose",
+   "cpu_s": 0.65,
+   "status": "ok",
+   "pid": 43454
+  },
+  {
+   "name": "task7v:decompose",
+   "cpu_s": 1.78,
+   "status": "ok",
+   "pid": 43468
+  }
+ ],
+ "used_s": 8.13
+}

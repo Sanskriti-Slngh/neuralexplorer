@@ -1,0 +1,183 @@
+{
+ "A vs H1": {
+  "W (exact)": {
+   "1": 0.11739562884913339,
+   "2": 0.16797956027930971,
+   "4": 0.28169470685664705,
+   "8": 0.3465603363371108,
+   "16": 0.4485329483468773,
+   "36": 0.5758762667433104
+  },
+  "CW (cell)": {
+   "1": 0.157511940851501,
+   "2": 0.18214557159965405,
+   "4": 0.24789194077628976,
+   "8": 0.3006121496721415,
+   "16": 0.3660595419809997,
+   "36": 0.4291412876721181
+  },
+  "LW (loss)": {
+   "1": 0.11110878767556014,
+   "2": 0.11773260511754757,
+   "4": 0.1204008660275651,
+   "8": 0.19110032864759197,
+   "16": 0.21082724650570817,
+   "36": 0.2786578799428334
+  },
+  "UW (label-free conf)": {
+   "1": 0.2950260627450959,
+   "2": 0.33693650942044406,
+   "4": 0.3699542334034322,
+   "8": 0.38643639981456424,
+   "16": 0.39699258139749705,
+   "36": 0.4043775599623839
+  },
+  "SW (label-free stability)": {
+   "1": 0.05324846173748351,
+   "2": 0.07004292866869835,
+   "4": 0.10649376571892506,
+   "8": 0.16957078011709417,
+   "16": 0.21638143971568038,
+   "36": 0.29546412750518897
+  },
+  "REF split-half corr (16 vs 16)": 0.29367838554840137
+ },
+ "B vs C1": {
+  "W (exact)": {
+   "1": 0.2308210361762079,
+   "2": 0.3378011989392274,
+   "4": 0.42943252112836267,
+   "8": 0.5479492767625365,
+   "16": 0.6519182533460642,
+   "36": 0.7483329912546723
+  },
+  "CW (cell)": {
+   "1": 0.242733977172452,
+   "2": 0.31958824848196954,
+   "4": 0.40008503621486946,
+   "8": 0.4986699005890237,
+   "16": 0.5702276110811196,
+   "36": 0.6377719032096595
+  },
+  "LW (loss)": {
+   "1": 0.21595257108763805,
+   "2": 0.2650872718744341,
+   "4": 0.2729676304726867,
+   "8": 0.4119732605098889,
+   "16": 0.47760587337472254,
+   "36": 0.5559886790756524
+  },
+  "UW (label-free conf)": {
+   "1": 0.4206529194068696,
+   "2": 0.4779935878426123,
+   "4": 0.5189633193941856,
+   "8": 0.5383130109508995,
+   "16": 0.5464324893380932,
+   "36": 0.553093129023608
+  },
+  "SW (label-free stability)": {
+   "1": 0.12717284101346485,
+   "2": 0.16271461701152562,
+   "4": 0.22810499754820096,
+   "8": 0.301836427982234,
+   "16": 0.38171800447716786,
+   "36": 0.47002199832191194
+  },
+  "REF split-half corr (16 vs 16)": 0.6028055366645798
+ }
+}
+{
+ "A vs H1 | R_bet": {
+  "accept_rate": 0.0,
+  "mean_instances_used": 36.0,
+  "realised_REF_gain_over_incumbent": 0.0,
+  "erroneous_accepts_vs_REF (REF noisy)": 0,
+  "picks": {}
+ },
+ "A vs H1 | R_t": {
+  "accept_rate": 0.171875,
+  "mean_instances_used": 34.75,
+  "realised_REF_gain_over_incumbent": 0.05126953125,
+  "erroneous_accepts_vs_REF (REF noisy)": 0,
+  "picks": {
+   "h6": 3,
+   "h1": 5,
+   "h5": 3
+  }
+ },
+ "A vs C1 | R_bet": {
+  "accept_rate": 0.0,
+  "mean_instances_used": 36.0,
+  "realised_REF_gain_over_incumbent": 0.0,
+  "erroneous_accepts_vs_REF (REF noisy)": 0,
+  "picks": {}
+ },
+ "A vs C1 | R_t": {
+  "accept_rate": 0.0,
+  "mean_instances_used": 36.0,
+  "realised_REF_gain_over_incumbent": 0.0,
+  "erroneous_accepts_vs_REF (REF noisy)": 0,
+  "picks": {}
+ },
+ "B vs C1 | R_bet": {
+  "accept_rate": 0.0,
+  "mean_instances_used": 36.0,
+  "realised_REF_gain_over_incumbent": 0.0,
+  "erroneous_accepts_vs_REF (REF noisy)": 0,
+  "picks": {}
+ },
+ "B vs C1 | R_t": {
+  "accept_rate": 0.09375,
+  "mean_instances_used": 34.5625,
+  "realised_REF_gain_over_incumbent": 0.03125,
+  "erroneous_accepts_vs_REF (REF noisy)": 0,
+  "picks": {
+   "E_SH": 2,
+   "E_RM": 4
+  }
+ },
+ "A vs no-update | R_bet": {
+  "accept_rate": 0.0,
+  "mean_instances_used": 36.0,
+  "realised_REF_gain_over_incumbent": 0.0,
+  "erroneous_accepts_vs_REF (REF noisy)": 0,
+  "picks": {}
+ },
+ "A vs no-update | R_t": {
+  "accept_rate": 0.265625,
+  "mean_instances_used": 29.3125,
+  "realised_REF_gain_over_incumbent": 0.64453125,
+  "erroneous_accepts_vs_REF (REF noisy)": 0,
+  "picks": {
+   "h4": 2,
+   "h1": 4,
+   "h3": 2,
+   "h5": 3,
+   "h2": 1,
+   "H1": 2,
+   "h6": 3
+  }
+ }
+}
+{
+ "W (exact)": {
+  "per_instance_sd_of_paired_diff (set A vs H1)": 0.7828807862386459,
+  "instance_level_corr_with_W_diff": 1.0
+ },
+ "CW (cell)": {
+  "per_instance_sd_of_paired_diff (set A vs H1)": 0.14351077052773378,
+  "instance_level_corr_with_W_diff": 0.5697528549328708
+ },
+ "LW (loss)": {
+  "per_instance_sd_of_paired_diff (set A vs H1)": 0.3692327199478684,
+  "instance_level_corr_with_W_diff": 0.44780387973282215
+ },
+ "UW (label-free conf)": {
+  "per_instance_sd_of_paired_diff (set A vs H1)": 0.03207769251841511,
+  "instance_level_corr_with_W_diff": 0.31273812546627056
+ },
+ "SW (label-free stability)": {
+  "per_instance_sd_of_paired_diff (set A vs H1)": 0.9676115069630029,
+  "instance_level_corr_with_W_diff": 0.30841230657758634
+ }
+}

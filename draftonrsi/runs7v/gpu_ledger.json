@@ -1,0 +1,13 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task7v:measure",
+   "start": 1798621751.676223,
+   "wall_s": 86.1,
+   "status": "ok",
+   "pid": 43357
+  }
+ ],
+ "used_s": 86.1
+}

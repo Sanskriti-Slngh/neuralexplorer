@@ -1,0 +1,549 @@
+{
+ "val": [
+  {
+   "key": "val/112",
+   "family": "DN"
+  },
+  {
+   "key": "val/113",
+   "family": "DN"
+  },
+  {
+   "key": "val/114",
+   "family": "DN"
+  },
+  {
+   "key": "val/115",
+   "family": "DN"
+  },
+  {
+   "key": "val/116",
+   "family": "DN"
+  },
+  {
+   "key": "val/117",
+   "family": "DN"
+  },
+  {
+   "key": "val/118",
+   "family": "DN"
+  },
+  {
+   "key": "val/119",
+   "family": "DN"
+  },
+  {
+   "key": "val/120",
+   "family": "DN"
+  },
+  {
+   "key": "val/121",
+   "family": "DN"
+  },
+  {
+   "key": "val/122",
+   "family": "DN"
+  },
+  {
+   "key": "val/123",
+   "family": "DN"
+  },
+  {
+   "key": "val/124",
+   "family": "DN"
+  },
+  {
+   "key": "val/125",
+   "family": "DN"
+  },
+  {
+   "key": "val/126",
+   "family": "DN"
+  },
+  {
+   "key": "val/127",
+   "family": "DN"
+  },
+  {
+   "key": "val/16",
+   "family": "R"
+  },
+  {
+   "key": "val/17",
+   "family": "R"
+  },
+  {
+   "key": "val/18",
+   "family": "R"
+  },
+  {
+   "key": "val/19",
+   "family": "R"
+  },
+  {
+   "key": "val/20",
+   "family": "R"
+  },
+  {
+   "key": "val/21",
+   "family": "R"
+  },
+  {
+   "key": "val/22",
+   "family": "R"
+  },
+  {
+   "key": "val/23",
+   "family": "R"
+  },
+  {
+   "key": "val/24",
+   "family": "R"
+  },
+  {
+   "key": "val/25",
+   "family": "R"
+  },
+  {
+   "key": "val/26",
+   "family": "R"
+  },
+  {
+   "key": "val/27",
+   "family": "R"
+  },
+  {
+   "key": "val/28",
+   "family": "R"
+  },
+  {
+   "key": "val/29",
+   "family": "R"
+  },
+  {
+   "key": "val/30",
+   "family": "R"
+  },
+  {
+   "key": "val/31",
+   "family": "R"
+  },
+  {
+   "key": "val/80",
+   "family": "RM"
+  },
+  {
+   "key": "val/81",
+   "family": "RM"
+  },
+  {
+   "key": "val/82",
+   "family": "RM"
+  },
+  {
+   "key": "val/83",
+   "family": "RM"
+  },
+  {
+   "key": "val/84",
+   "family": "RM"
+  },
+  {
+   "key": "val/85",
+   "family": "RM"
+  },
+  {
+   "key": "val/86",
+   "family": "RM"
+  },
+  {
+   "key": "val/87",
+   "family": "RM"
+  },
+  {
+   "key": "val/88",
+   "family": "RM"
+  },
+  {
+   "key": "val/89",
+   "family": "RM"
+  },
+  {
+   "key": "val/90",
+   "family": "RM"
+  },
+  {
+   "key": "val/91",
+   "family": "RM"
+  },
+  {
+   "key": "val/92",
+   "family": "RM"
+  },
+  {
+   "key": "val/93",
+   "family": "RM"
+  },
+  {
+   "key": "val/94",
+   "family": "RM"
+  },
+  {
+   "key": "val/95",
+   "family": "RM"
+  },
+  {
+   "key": "val/48",
+   "family": "SH"
+  },
+  {
+   "key": "val/49",
+   "family": "SH"
+  },
+  {
+   "key": "val/50",
+   "family": "SH"
+  },
+  {
+   "key": "val/51",
+   "family": "SH"
+  },
+  {
+   "key": "val/52",
+   "family": "SH"
+  },
+  {
+   "key": "val/53",
+   "family": "SH"
+  },
+  {
+   "key": "val/54",
+   "family": "SH"
+  },
+  {
+   "key": "val/55",
+   "family": "SH"
+  },
+  {
+   "key": "val/56",
+   "family": "SH"
+  },
+  {
+   "key": "val/57",
+   "family": "SH"
+  },
+  {
+   "key": "val/58",
+   "family": "SH"
+  },
+  {
+   "key": "val/59",
+   "family": "SH"
+  },
+  {
+   "key": "val/60",
+   "family": "SH"
+  },
+  {
+   "key": "val/61",
+   "family": "SH"
+  },
+  {
+   "key": "val/62",
+   "family": "SH"
+  },
+  {
+   "key": "val/63",
+   "family": "SH"
+  }
+ ],
+ "cal": [
+  {
+   "key": "cal/0",
+   "family": "R"
+  },
+  {
+   "key": "cal/1",
+   "family": "SH"
+  },
+  {
+   "key": "cal/2",
+   "family": "RM"
+  },
+  {
+   "key": "cal/3",
+   "family": "DN"
+  },
+  {
+   "key": "cal/4",
+   "family": "R"
+  },
+  {
+   "key": "cal/5",
+   "family": "SH"
+  },
+  {
+   "key": "cal/6",
+   "family": "RM"
+  },
+  {
+   "key": "cal/7",
+   "family": "DN"
+  },
+  {
+   "key": "cal/8",
+   "family": "R"
+  },
+  {
+   "key": "cal/9",
+   "family": "SH"
+  },
+  {
+   "key": "cal/10",
+   "family": "RM"
+  },
+  {
+   "key": "cal/11",
+   "family": "DN"
+  },
+  {
+   "key": "cal/12",
+   "family": "R"
+  },
+  {
+   "key": "cal/13",
+   "family": "SH"
+  },
+  {
+   "key": "cal/14",
+   "family": "RM"
+  },
+  {
+   "key": "cal/15",
+   "family": "DN"
+  },
+  {
+   "key": "cal/16",
+   "family": "R"
+  },
+  {
+   "key": "cal/17",
+   "family": "SH"
+  },
+  {
+   "key": "cal/18",
+   "family": "RM"
+  },
+  {
+   "key": "cal/19",
+   "family": "DN"
+  },
+  {
+   "key": "cal/20",
+   "family": "R"
+  },
+  {
+   "key": "cal/21",
+   "family": "SH"
+  },
+  {
+   "key": "cal/22",
+   "family": "RM"
+  },
+  {
+   "key": "cal/23",
+   "family": "DN"
+  },
+  {
+   "key": "cal/24",
+   "family": "R"
+  },
+  {
+   "key": "cal/25",
+   "family": "SH"
+  },
+  {
+   "key": "cal/26",
+   "family": "RM"
+  },
+  {
+   "key": "cal/27",
+   "family": "DN"
+  },
+  {
+   "key": "cal/28",
+   "family": "R"
+  },
+  {
+   "key": "cal/29",
+   "family": "SH"
+  },
+  {
+   "key": "cal/30",
+   "family": "RM"
+  },
+  {
+   "key": "cal/31",
+   "family": "DN"
+  },
+  {
+   "key": "cal/32",
+   "family": "R"
+  },
+  {
+   "key": "cal/33",
+   "family": "SH"
+  },
+  {
+   "key": "cal/34",
+   "family": "RM"
+  },
+  {
+   "key": "cal/35",
+   "family": "DN"
+  },
+  {
+   "key": "cal/36",
+   "family": "R"
+  },
+  {
+   "key": "cal/37",
+   "family": "SH"
+  },
+  {
+   "key": "cal/38",
+   "family": "RM"
+  },
+  {
+   "key": "cal/39",
+   "family": "DN"
+  },
+  {
+   "key": "cal/40",
+   "family": "R"
+  },
+  {
+   "key": "cal/41",
+   "family": "SH"
+  },
+  {
+   "key": "cal/42",
+   "family": "RM"
+  },
+  {
+   "key": "cal/43",
+   "family": "DN"
+  },
+  {
+   "key": "cal/44",
+   "family": "R"
+  },
+  {
+   "key": "cal/45",
+   "family": "SH"
+  },
+  {
+   "key": "cal/46",
+   "family": "RM"
+  },
+  {
+   "key": "cal/47",
+   "family": "DN"
+  },
+  {
+   "key": "cal/48",
+   "family": "R"
+  },
+  {
+   "key": "cal/49",
+   "family": "SH"
+  },
+  {
+   "key": "cal/50",
+   "family": "RM"
+  },
+  {
+   "key": "cal/51",
+   "family": "DN"
+  },
+  {
+   "key": "cal/52",
+   "family": "R"
+  },
+  {
+   "key": "cal/53",
+   "family": "SH"
+  },
+  {
+   "key": "cal/54",
+   "family": "RM"
+  },
+  {
+   "key": "cal/55",
+   "family": "DN"
+  },
+  {
+   "key": "cal/56",
+   "family": "R"
+  },
+  {
+   "key": "cal/57",
+   "family": "SH"
+  },
+  {
+   "key": "cal/58",
+   "family": "RM"
+  },
+  {
+   "key": "cal/59",
+   "family": "DN"
+  },
+  {
+   "key": "cal/60",
+   "family": "R"
+  },
+  {
+   "key": "cal/61",
+   "family": "SH"
+  },
+  {
+   "key": "cal/62",
+   "family": "RM"
+  },
+  {
+   "key": "cal/63",
+   "family": "DN"
+  }
+ ],
+ "layout": {
+  "edits": [
+   "no_update",
+   "H1",
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "C1",
+   "C1mix",
+   "E_R",
+   "E_SH",
+   "E_RM",
+   "E_DN"
+  ],
+  "pool": [
+   0,
+   36
+  ],
+  "ref": [
+   36,
+   68
+  ],
+  "ret": [
+   68,
+   100
+  ]
+ },
+ "wall_s": 80.73518419265747
+}

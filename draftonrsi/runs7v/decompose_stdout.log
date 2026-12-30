@@ -1,0 +1,187 @@
+{
+ "A vs no-update": {
+  "component_pass_rate (betting, n=36 / 32)": {
+   "W gain > 0": 0.9933035714285714,
+   "acc8 non-inferior (-0.02)": 0.04017857142857143,
+   "retention non-inferior (-0.02)": 0.0
+  },
+  "approx_n_needed_median (log(K/alpha)/optimal empirical growth)": {
+   "W gain > 0": 19.82359549557843,
+   "acc8 non-inferior (-0.02)": 70.70232762902017,
+   "retention non-inferior (-0.02)": 119.04702197647468
+  },
+  "share_with_no_positive_effect (n_needed = inf)": {
+   "W gain > 0": 0.0,
+   "acc8 non-inferior (-0.02)": 0.033482142857142856,
+   "retention non-inferior (-0.02)": 0.05133928571428571
+  }
+ },
+ "A vs H1": {
+  "component_pass_rate (betting, n=36 / 32)": {
+   "W gain > 0": 0.0,
+   "acc8 non-inferior (-0.02)": 0.0,
+   "retention non-inferior (-0.02)": 0.0
+  },
+  "approx_n_needed_median (log(K/alpha)/optimal empirical growth)": {
+   "W gain > 0": 620.8984422292341,
+   "acc8 non-inferior (-0.02)": 239.3424277160617,
+   "retention non-inferior (-0.02)": 239.34242771606176
+  },
+  "share_with_no_positive_effect (n_needed = inf)": {
+   "W gain > 0": 0.3229166666666667,
+   "acc8 non-inferior (-0.02)": 0.16666666666666666,
+   "retention non-inferior (-0.02)": 0.1640625
+  }
+ },
+ "B vs C1": {
+  "component_pass_rate (betting, n=36 / 32)": {
+   "W gain > 0": 0.0,
+   "acc8 non-inferior (-0.02)": 0.0,
+   "retention non-inferior (-0.02)": 0.0
+  },
+  "approx_n_needed_median (log(K/alpha)/optimal empirical growth)": {
+   "W gain > 0": Infinity,
+   "acc8 non-inferior (-0.02)": 239.3424277160617,
+   "retention non-inferior (-0.02)": 239.34242771606176
+  },
+  "share_with_no_positive_effect (n_needed = inf)": {
+   "W gain > 0": 0.5572916666666666,
+   "acc8 non-inferior (-0.02)": 0.16927083333333334,
+   "retention non-inferior (-0.02)": 0.07552083333333333
+  }
+ },
+ "selection_gain_difference_vs_exact (REF W; positive = better than exact)": {
+  "A vs H1, n=4": {
+   "LW (loss) minus W (exact)": {
+    "mean": 0.03662109375,
+    "lo": -0.00244140625,
+    "hi": 0.07666015625,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   },
+   "CW (cell) minus W (exact)": {
+    "mean": 0.0146484375,
+    "lo": -0.02099609375,
+    "hi": 0.05126953125,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   }
+  },
+  "A vs H1, n=8": {
+   "LW (loss) minus W (exact)": {
+    "mean": 0.05224609375,
+    "lo": 0.009265136718750011,
+    "hi": 0.09571533203124982,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   },
+   "CW (cell) minus W (exact)": {
+    "mean": 0.0302734375,
+    "lo": -0.01318359375,
+    "hi": 0.0751953125,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   }
+  },
+  "A vs H1, n=16": {
+   "LW (loss) minus W (exact)": {
+    "mean": 0.04150390625,
+    "lo": 0.00927734375,
+    "hi": 0.07666015625,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   },
+   "CW (cell) minus W (exact)": {
+    "mean": 0.02294921875,
+    "lo": -0.01123046875,
+    "hi": 0.05859375,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   }
+  },
+  "B vs C1, n=4": {
+   "LW (loss) minus W (exact)": {
+    "mean": 0.0751953125,
+    "lo": 0.021484375,
+    "hi": 0.13427734375,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   },
+   "CW (cell) minus W (exact)": {
+    "mean": 0.0126953125,
+    "lo": -0.0439453125,
+    "hi": 0.0712890625,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   }
+  },
+  "B vs C1, n=8": {
+   "LW (loss) minus W (exact)": {
+    "mean": 0.03271484375,
+    "lo": -0.00830078125,
+    "hi": 0.0732421875,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   },
+   "CW (cell) minus W (exact)": {
+    "mean": -0.0048828125,
+    "lo": -0.05908203125,
+    "hi": 0.04296875,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   }
+  },
+  "B vs C1, n=16": {
+   "LW (loss) minus W (exact)": {
+    "mean": 0.02978515625,
+    "lo": 0.0009643554687500111,
+    "hi": 0.06103515625,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   },
+   "CW (cell) minus W (exact)": {
+    "mean": 0.0205078125,
+    "lo": -0.0068359375,
+    "hi": 0.05078125,
+    "n_seeds": 1,
+    "n_tasks": [
+     64
+    ],
+    "seed_variance_measured": false
+   }
+  }
+ }
+}
