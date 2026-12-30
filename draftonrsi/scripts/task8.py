@@ -507,6 +507,29 @@ if __name__ == "__main__":
             print(r.stdout[-4000:], r.stderr[-2000:]); (OUT / "tests.txt").write_text(r.stdout)
             if r.returncode != 0:
                 raise SystemExit("STOP: critical correctness tests failed")
+    elif a.stage == "latency":
+        def lat():
+            from srsi_meta import flood_adapt as FA
+            res = {}
+            for dev_name in ("mps", "cpu"):
+                d = torch.device(dev_name); m, sp = new_model(d); ex = PC.excl()
+                pairs = FF.train_episode("R", 990_000, 1, 16, ex).query
+                for bs in (1, 16):
+                    b = FA.batch_of([g for g, _ in pairs[:bs]], [y for _, y in pairs[:bs]], d)
+                    for T_ in range(1, 9):
+                        ts = []
+                        for k in range(12):
+                            if d.type == "mps":
+                                torch.mps.synchronize()
+                            t1 = time.time()
+                            with torch.no_grad():
+                                FA.run_loops(m, b, T_, [T_])
+                            if d.type == "mps":
+                                torch.mps.synchronize()
+                            ts.append(time.time() - t1)
+                        res[f"{dev_name}_batch{bs}_T{T_}_ms_per_query"] = float(np.median(ts[2:])) * 1e3 / bs
+            (OUT / "latency.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
+        stage_gpu(lat, "latency")
     elif a.stage == "lifetime":
         d = SF.dev(); tag = a.tag or f"{a.order}_s{a.seed}_L{a.L}"
         s = stage_gpu(lambda: run_lifetime(a.seed, a.order, a.L, d, OUT / "lifetimes" / tag, elapsed_stop=a.elapsed_stop), f"lifetime:{tag}")
