@@ -1,2 +1,9 @@
 {"time": "2026-12-30T01:36:25", "stage": "lifetime:pilot_interleaved_s0_L100", "power": "Now drawing from 'AC Power'", "mem_free_pct": 66}
 {"time": "2026-12-30T01:36:37", "stage": "lifetime:pilot_interleaved_s0_L100", "power": "Now drawing from 'AC Power'", "mem_free_pct": 66}
+{"time": "2026-12-30T01:39:51", "stage": "lifetime:interleaved_s0_L800", "power": "Now drawing from 'AC Power'", "mem_free_pct": 68}
+{"time": "2026-12-30T01:51:01", "stage": "lifetime:blocked_s0_L800", "power": "Now drawing from 'AC Power'", "mem_free_pct": 67}
+{"time": "2026-12-30T02:02:15", "stage": "lifetime:interleaved_s1_L800", "power": "Now drawing from 'AC Power'", "mem_free_pct": 67}
+{"time": "2026-12-30T02:13:23", "stage": "lifetime:blocked_s1_L800", "power": "Now drawing from 'AC Power'", "mem_free_pct": 68}
+{"time": "2026-12-30T02:24:31", "stage": "lifetime:interleaved_s2_L800", "power": "Now drawing from 'AC Power'", "mem_free_pct": 67}
+{"time": "2026-12-30T02:35:50", "stage": "lifetime:blocked_s2_L800", "power": "Now drawing from 'AC Power'", "mem_free_pct": 65}
+{"time": "2026-12-30T02:47:17", "stage": "latency", "power": "Now drawing from 'AC Power'", "mem_free_pct": 67}

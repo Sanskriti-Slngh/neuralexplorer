@@ -14,7 +14,56 @@
    "wall_s": 102.79,
    "status": "ok",
    "pid": 44229
+  },
+  {
+   "name": "task8:lifetime:interleaved_s0_L800",
+   "start": 1798623591.409767,
+   "wall_s": 669.66,
+   "status": "ok",
+   "pid": 44331
+  },
+  {
+   "name": "task8:lifetime:blocked_s0_L800",
+   "start": 1798624261.959085,
+   "wall_s": 672.47,
+   "status": "ok",
+   "pid": 44574
+  },
+  {
+   "name": "task8:lifetime:interleaved_s1_L800",
+   "start": 1798624935.377117,
+   "wall_s": 666.84,
+   "status": "ok",
+   "pid": 44760
+  },
+  {
+   "name": "task8:lifetime:blocked_s1_L800",
+   "start": 1798625603.184521,
+   "wall_s": 667.04,
+   "status": "ok",
+   "pid": 44965
+  },
+  {
+   "name": "task8:lifetime:interleaved_s2_L800",
+   "start": 1798626271.182304,
+   "wall_s": 678.48,
+   "status": "ok",
+   "pid": 45356
+  },
+  {
+   "name": "task8:lifetime:blocked_s2_L800",
+   "start": 1798626950.607451,
+   "wall_s": 678.28,
+   "status": "ok",
+   "pid": 45534
+  },
+  {
+   "name": "task8:latency",
+   "start": 1798627637.289973,
+   "wall_s": 1.61,
+   "status": "ok",
+   "pid": 45787
   }
  ],
- "used_s": 103.45
+ "used_s": 4137.83
 }

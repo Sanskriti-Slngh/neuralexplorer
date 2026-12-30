@@ -12,7 +12,25 @@
    "cpu_s": 45.62,
    "status": "ok",
    "pid": 44286
+  },
+  {
+   "name": "task8:analyze",
+   "cpu_s": 2.85,
+   "status": "ok",
+   "pid": 44362
+  },
+  {
+   "name": "task8:analyze",
+   "cpu_s": 2.81,
+   "status": "ok",
+   "pid": 45791
+  },
+  {
+   "name": "task8:analyze",
+   "cpu_s": 5.05,
+   "status": "ok",
+   "pid": 45910
   }
  ],
- "used_s": 91.65
+ "used_s": 102.36
 }

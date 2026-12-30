@@ -68,16 +68,102 @@ def analyze(include_pilot=False):
     # paired comparisons across lifetimes (unit = lifetime)
     names = list(res["lifetimes"])
 
+    seeds = sorted({res["lifetimes"][n]["seed"] for n in names})
+
     def diff(a, b, key):
-        v = [res["lifetimes"][n][a][key] - res["lifetimes"][n][b][key] for n in names if a in res["lifetimes"][n] and b in res["lifetimes"][n]]
-        return hier_bootstrap([v]) if v else None
+        # cluster = seed (blocked and interleaved lifetimes of a seed share the same experience multiset); within-seed = order
+        g = [[res["lifetimes"][n][a][key] - res["lifetimes"][n][b][key] for n in names
+              if res["lifetimes"][n]["seed"] == s and a in res["lifetimes"][n] and b in res["lifetimes"][n]] for s in seeds]
+        g = [x for x in g if x]
+        return hier_bootstrap(g) if g else None
     for a, b in (("PSV", "EPI"), ("PSV", "C1"), ("PSV", "S0"), ("EPI", "C1"), ("CONV", "EPI"), ("GENU", "EPI"), ("GENU", "C1"), ("CONV", "S0")):
         res["comparisons"][f"{a} - {b}"] = {k: diff(a, b, k) for k in ("preq_correct_all", "preq_correct_last_quarter", "preq_exit_all", "preq_exit_last_quarter",
                                                                      "retention_final", "total_GFLOPs")}
     res["n_lifetimes"] = len(names)
+    res["diagnostics"] = diagnostics(runs, res)
     (OUT / "analysis.json").write_text(json.dumps(res, indent=1, default=float))
     plots(runs, res)
     return res
+
+
+def diagnostics(runs, res):
+    """From existing records only: (i) generator functionality = fraction of experiences whose task-local edit passes the
+    T1 gate, by time and by the drift of the weights it is proposed at; (ii) T1 gain over the committed head on the
+    incoming queries while a window is open; (iii) depth / latency at matched correctness; (iv) verification break-even."""
+    out = {"t1_rate_bins": {}, "t1_rate_by_head_drift": {}, "t1_gain_over_head": [], "depth": {}, "breakeven": {}}
+    bins = [(0, 50), (50, 100), (100, 200), (200, 400), (400, 600), (600, 800)]
+    lat = json.loads((OUT / "latency.json").read_text()) if (OUT / "latency.json").exists() else None
+    by_drift = {}
+    for name, R in runs.items():
+        rec = R["rec"]; ver = None
+        store = OUT / "lifetimes" / name / "psv_store" / "index.json"
+        if store.exists():
+            ver = json.loads(store.read_text()).get("versions", {})
+        for a, key in (("EPI", "t1_index"), ("PSV", "t1_index"), ("GENU", "edit_index")):
+            out["t1_rate_bins"].setdefault(a, []).append([float(np.mean([x[key] != 0 for x in rec[a][lo:hi]])) for lo, hi in bins])
+        for x in rec["PSV"]:
+            h = x["head"]; d = 0.0 if h == "S0" or ver is None else round(float(ver[h]["drift"]), 3)
+            by_drift.setdefault(d, []).append(x["t1_index"] != 0)
+            if "incumbent_alone_on_queries" in x:
+                ia = x["incumbent_alone_on_queries"]
+                out["t1_gain_over_head"].append({"lifetime": name, "head_drift": d, "loops": ia["exit"] - x["exit"], "correct": x["correct"] - ia["correct"]})
+    out["t1_rate_bins"] = {a: {"bins": bins, "mean": np.mean(v, 0).tolist(), "per_lifetime": v} for a, v in out["t1_rate_bins"].items()}
+    out["t1_rate_by_head_drift"] = {str(d): {"rate": float(np.mean(v)), "n_experiences": len(v)} for d, v in sorted(by_drift.items())}
+    g = {}
+    for r in out["t1_gain_over_head"]:
+        g.setdefault(str(r["head_drift"]), []).append(r)
+    out["t1_gain_over_head"] = {d: {"n": len(v), "loops": float(np.mean([z["loops"] for z in v])), "correct": float(np.mean([z["correct"] for z in v]))} for d, v in g.items()}
+    # depth at matched correctness: prequential accuracy-by-loop averaged over all experiences and lifetimes
+    for a in ARMS:
+        abl = np.mean([np.mean([x["acc_by_loop"] for x in R["rec"][a]], 0) for R in runs.values() if a in R["rec"]], 0)
+        ex = float(np.mean([res["lifetimes"][n][a]["preq_exit_all"] for n in res["lifetimes"]]))
+        cor = float(np.mean([res["lifetimes"][n][a]["preq_correct_all"] for n in res["lifetimes"]]))
+        row = {"acc_by_loop": abl.tolist(), "Tdep_alpha0": tdep(abl.tolist()), "exit_loops": ex, "correct_at_exit": cor}
+        if lat:
+            Ts = np.arange(1, 9)
+            for k in ("mps_batch1", "mps_batch16", "cpu_batch1"):
+                ms = np.array([lat[f"{k}_T{t}_ms_per_query"] for t in Ts]); row[f"latency_ms_{k}_at_exit"] = float(np.interp(ex, Ts, ms))
+                if row["Tdep_alpha0"] is not None:
+                    row[f"latency_ms_{k}_at_Tdep"] = float(ms[row["Tdep_alpha0"] - 1])
+        out["depth"][a] = row
+    # break-even of PSV verification for the committed head deployed ALONE (eval set: persistent state, no T1)
+    ver_f = np.mean([res["lifetimes"][n]["PSV"]["flops"].get("verification", 0.0) for n in res["lifetimes"]])
+    gain = np.mean([res["lifetimes"][n]["S0"]["eval_final"]["exit"] - res["lifetimes"][n]["PSV"]["eval_final"]["exit"] for n in res["lifetimes"]])
+    adapt = np.mean([res["lifetimes"][n]["PSV"]["flops"].get("adaptation", 0.0) for n in res["lifetimes"]])
+    out["breakeven"] = {"verification_GFLOPs_per_lifetime": ver_f / 1e9, "head_alone_loop_gain_vs_S0_eval": float(gain),
+                        "queries_to_repay_verification": float(ver_f / (gain * F_LOOP)) if gain > 0 else None,
+                        "queries_to_repay_verification_plus_T1_adaptation": float((ver_f + adapt) / (gain * F_LOOP)) if gain > 0 else None,
+                        "queries_per_lifetime": 800 * 16}
+    out["alignment"] = alignment(runs)
+    return out
+
+
+def alignment(runs):
+    """Cosine (per matrix, then averaged) between PSV version entries and C1, and between successive committed entries:
+    tests whether committed edits re-use the generator's dominant, largely task-independent direction."""
+    import torch
+    c1 = torch.load(ROOT / "runs7poc/ckpt/C1.pt", map_location="cpu", weights_only=False)["edit"]
+    C = [(b.double() @ a.double()) for a, b in zip(c1["A"], c1["B"])]
+
+    def cos(X, Y):
+        return float(np.mean([float((x * y).sum() / (x.norm() * y.norm() + 1e-30)) for x, y in zip(X, Y)]))
+    out = {}
+    for name in runs:
+        root = OUT / "lifetimes" / name / "psv_store"
+        if not (root / "index.json").exists():
+            continue
+        V = json.loads((root / "index.json").read_text())["versions"]; rows = {}; dense = {}
+        for vid, v in V.items():
+            if vid == "S0" or v.get("entry") is None:
+                continue
+            e = torch.load(root / "entries" / f"{v['entry']}.pt", map_location="cpu", weights_only=False)
+            dense[vid] = [b.double() @ a.double() for a, b in zip(e["A"], e["B"])]
+            rows[vid] = {"status": v["status"], "parent": v["parent"], "drift": v.get("drift"), "cos_C1": cos(dense[vid], C)}
+        for vid, r in rows.items():
+            if r["parent"] in dense:
+                r["cos_parent_entry"] = cos(dense[vid], dense[r["parent"]])
+        out[name] = rows
+    return out
 
 
 def plots(runs, res):
@@ -119,6 +205,13 @@ def plots(runs, res):
         ax.bar(x, v, bottom=bottom, color=shades[c], label=c, edgecolor="white", linewidth=1); bottom += v
     ax.set_xticks(x, [LABEL[a] for a in ARMS], rotation=20, ha="right", fontsize=8); ax.set_ylabel("cumulative learner compute per lifetime (TFLOPs)")
     ax.legend(frameon=False, fontsize=8); ax.grid(axis="y", alpha=0.25); fig.tight_layout(); fig.savefig(OUT / "fig_compute.png", dpi=130); plt.close(fig)
+    # generator functionality: fraction of experiences whose task-local edit passes the T1 gate
+    D = res["diagnostics"]["t1_rate_bins"]; fig, ax = plt.subplots(figsize=(8.6, 4.0))
+    mids = [(lo + hi) / 2 for lo, hi in D["EPI"]["bins"]]
+    for a, lab in (("EPI", "episodic (edits proposed at S0)"), ("PSV", "PSV (edits proposed at committed head)"), ("GENU", "ungated persistent (at live weights)")):
+        ax.plot(mids, D[a]["mean"], color=COL[a], lw=2.6 if a == "EPI" else 1.8, ls="--" if a == "EPI" else "-", marker="o", ms=4, label=lab)
+    ax.set_xlabel("experience (bin midpoint)"); ax.set_ylabel("fraction of task-local edits passing T1 gate"); ax.set_ylim(-0.03, 1.05); ax.grid(alpha=0.25)
+    ax.legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1.0)); fig.tight_layout(); fig.savefig(OUT / "fig_generator_function.png", dpi=130); plt.close(fig)
 
 
 if __name__ == "__main__":
