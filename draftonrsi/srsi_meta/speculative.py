@@ -183,3 +183,87 @@ def policies(meas, pred=None, rng=None, m=2, delta=0.25, beta=1.0):
         best = top[0]
         out["verifier_only"] = (best if (lcb[best] >= delta and pred["dA_mu"][best] >= -0.01 and pred["dR_mu"][best] >= -0.02) else 0, 0, 0)
     return out
+
+
+# ---------------------------------------------------------------- Task 7S full run: trainable per-hypothesis decoders
+def _decode_with(dec, Z):
+    """h1_decode with a hypothesis's own (trainable) pre-heads, heads and scalers."""
+    A, B = [], []
+    for l in range(Z.shape[0]):
+        i = dec.bias_A[l].shape[1]
+        hz = dec.pre[l](Z[l]); hz = hz / hz.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+        ab = hz @ dec.heads[l].T
+        A.append(dec.s_A[l] * ab[:, :i] + dec.bias_A[l])
+        B.append((dec.s_B[l] * ab[:, i:]).T)
+    return {"A": A, "B": B}
+
+
+class HypDecoders(nn.Module):
+    """Six hypotheses c2..c7. Each has its OWN decoder (pre-heads, heads, s_A, s_B, bias_A), initialised as a copy of
+    H1's, plus a lightweight conditioning path on features the support pass already produced (no extra support pass):
+      x = [symlog support context (2 REP_DIM + 8); per matrix l: fixed random 8x8 sketch of G_l/||G_l|| and log||G_l||]
+      FiLM on H1's latents:  Z_k[l] = Z[l] (1 + gamma_kl) + beta_kl rms(Z[l])     (gamma, beta = MLP_k(x); init small)
+      gradient path:          B_kl <- B_kl - eta_kl (G_l A_kl^T) ||W_l|| / ||G_l A_kl^T A_kl||   (eta init 0)
+    H1 (trunk and its own decoder) stays frozen and is not part of this module. With the FiLM output layer zeroed and
+    eta = 0 every hypothesis equals H1 exactly (tested)."""
+
+    def __init__(self, H, space, n_hyp=N_CAND - 2, d_c=128, sketch=8, film_init=0.02, seed=1):
+        super().__init__()
+        import copy
+        self._H = [H]
+        for p in H.parameters():
+            p.requires_grad_(False)
+        self.n_hyp, self.n, self.wnorm = n_hyp, space.n, list(space.wnorm)
+        self.dec = nn.ModuleList()
+        for k in range(n_hyp):
+            m = nn.Module()
+            m.pre, m.heads, m.bias_A = copy.deepcopy(H.pre), copy.deepcopy(H.heads), copy.deepcopy(H.bias_A)
+            m.s_A, m.s_B = nn.Parameter(H.s_A.detach().clone()), nn.Parameter(H.s_B.detach().clone())
+            for p in m.parameters():
+                p.requires_grad_(True)
+            self.dec.append(m)
+        g = torch.Generator().manual_seed(seed)
+        for l, (o, i) in enumerate(space.shapes):
+            self.register_buffer(f"Ro{l}", torch.randn(o, sketch, generator=g) / math.sqrt(o))
+            self.register_buffer(f"Ri{l}", torch.randn(i, sketch, generator=g) / math.sqrt(i))
+        d_h = H.latents[0].shape[-1]; self.d_h = d_h
+        d_in = 2 * FA.REP_DIM + 8 + space.n * (sketch * sketch + 1)
+        self.cond = nn.ModuleList([nn.Sequential(nn.Linear(d_in, d_c), nn.GELU(), nn.Linear(d_c, space.n * 2 * d_h)) for _ in range(n_hyp)])
+        with torch.no_grad():
+            for c in self.cond:
+                c[2].weight.copy_(torch.randn(c[2].weight.shape, generator=g) * film_init); c[2].bias.zero_()
+        self.eta = nn.Parameter(torch.zeros(n_hyp, space.n))
+        p0 = next(H.parameters()); self.to(device=p0.device, dtype=p0.dtype)
+
+    def cond_input(self, feats):
+        c = feats["context"]; parts = [torch.sign(c) * torch.log1p(c.abs())]
+        for l, G in enumerate(feats["G"]):
+            nG = G.norm().clamp_min(1e-30)
+            parts += [(getattr(self, f"Ro{l}").T @ (G / nG) @ getattr(self, f"Ri{l}")).reshape(-1) * 8, (torch.log(nG) / 10).reshape(1)]
+        return torch.cat(parts).detach()
+
+    def forward(self, Z, feats, which=None):
+        x = self.cond_input(feats); out = []
+        rms = Z.pow(2).mean((1, 2), keepdim=True).sqrt().detach()                 # [n, 1, 1]
+        for k in (range(self.n_hyp) if which is None else which):
+            gb = self.cond[k](x).reshape(self.n, 2, 1, self.d_h)
+            Zk = Z * (1 + gb[:, 0]) + gb[:, 1] * rms
+            st = _decode_with(self.dec[k], Zk)
+            B = []
+            for l, (A_, B_) in enumerate(zip(st["A"], st["B"])):
+                dB = feats["G"][l] @ A_.T                                          # dL/dB at the unedited network
+                s = self.wnorm[l] / (dB @ A_).norm().clamp_min(1e-30)
+                B.append(B_ - self.eta[k, l] * s * dB)
+            out.append({"A": st["A"], "B": B})
+        return out
+
+
+def candidate_set_dec(H, hyp, feats, space, tau=0.1, which=None):
+    """[c0 None, c1 H1 (frozen), c2..c7 trainable hypotheses] (projected); also returns the trunk latents."""
+    with torch.no_grad():
+        Z = h1_trunk(H, feats); h1 = space.project(h1_decode(H, Z), tau)
+    return [None, h1] + [space.project(s, tau) for s in hyp(Z, feats, which)], Z
+
+
+def slot_onehot(n=N_CAND, dtype=torch.float32):
+    return torch.eye(n, dtype=dtype)

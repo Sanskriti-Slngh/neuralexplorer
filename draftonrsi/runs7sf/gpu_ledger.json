@@ -1,0 +1,41 @@
+{
+ "cap_s": 1920.0,
+ "runs": [
+  {
+   "name": "task7sf:profile",
+   "start": 1798618191.5143309,
+   "wall_s": 22.34,
+   "status": "error: RuntimeError",
+   "pid": 41666
+  },
+  {
+   "name": "task7sf:profile",
+   "start": 1798618226.54893,
+   "wall_s": 23.43,
+   "status": "ok",
+   "pid": 41718
+  },
+  {
+   "name": "task7sf:train",
+   "start": 1798618263.9841971,
+   "wall_s": 1189.83,
+   "status": "ok",
+   "pid": 41753
+  },
+  {
+   "name": "task7sf:eval",
+   "start": 1798619467.035702,
+   "wall_s": 100.86,
+   "status": "ok",
+   "pid": 42458
+  },
+  {
+   "name": "task7sf:outcomes",
+   "start": 1798619573.203298,
+   "wall_s": 396.89,
+   "status": "ok",
+   "pid": 42500
+  }
+ ],
+ "used_s": 1733.35
+}

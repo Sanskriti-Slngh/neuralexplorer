@@ -1,0 +1,178 @@
+{
+"no_update": [
+0.0,
+-2.236,
+8,
+0.0,
+{
+"no_update": 64
+}
+],
+"H1_alone": [
+2.236,
+0.0,
+5,
+0.0,
+{
+"H1": 64
+}
+],
+"C1_alone": [
+2.6,
+0.364,
+5,
+0.0,
+{
+"C1": 64
+}
+],
+"exhaustive": [
+2.409,
+0.173,
+5,
+8.0,
+{
+"H1": 9,
+"h1": 14,
+"h2": 9,
+"h3": 2,
+"h4": 3,
+"h5": 14,
+"h6": 13
+}
+],
+"random_2": [
+2.372,
+0.136,
+5,
+3.0,
+{
+"H1": 7,
+"h1": 6,
+"h2": 14,
+"h3": 5,
+"h4": 6,
+"h5": 13,
+"h6": 13
+}
+],
+"taylor_2": [
+2.345,
+0.109,
+5,
+3.0,
+{
+"H1": 26,
+"h1": 4,
+"h2": 3,
+"h3": 20,
+"h4": 3,
+"h6": 8
+}
+],
+"one_instance_2": [
+2.378,
+0.142,
+5,
+3.0,
+{
+"H1": 17,
+"h1": 21,
+"h2": 6,
+"h3": 2,
+"h4": 2,
+"h5": 11,
+"h6": 5
+}
+],
+"verifier_2": [
+2.464,
+0.228,
+5,
+3.0,
+{
+"h1": 21,
+"h3": 1,
+"h4": 1,
+"h5": 30,
+"h6": 11
+}
+],
+"verifier_only": [
+2.329,
+0.093,
+5,
+0.0,
+{
+"no_update": 4,
+"h1": 20,
+"h5": 28,
+"h6": 12
+}
+],
+"oracle": [
+2.529,
+0.293,
+5,
+0.0,
+{
+"H1": 1,
+"h1": 18,
+"h2": 2,
+"h3": 3,
+"h4": 2,
+"h5": 20,
+"h6": 18
+}
+]
+}
+{
+ "G1": {
+  "oracle_best_of_N_gain_over_H1": {
+   "mean": 0.292724609375,
+   "lo": 0.263916015625,
+   "hi": 0.322509765625,
+   "n_seeds": 1,
+   "n_tasks": [
+    64
+   ],
+   "seed_variance_measured": false
+  },
+  "hyp_win_shares": [
+   0.28125,
+   0.03125,
+   0.046875,
+   0.03125,
+   0.3125,
+   0.28125
+  ],
+  "n_hyp_win_ge_5pct": 3,
+  "pass": true
+ },
+ "G2": {
+  "median_spearman (original: all 8 candidates incl. no-update)": 0.8333333333333335,
+  "regret_ratio_verifier2_over_random2": 0.4127725856697819,
+  "pass": true
+ },
+ "G3": {
+  "share_of_exhaustive_gain (over no-update)": 1.02300831137239,
+  "share_of_exhaustive_incremental_gain (over H1; added)": 1.3210749646393212,
+  "verifier2_minus_random2": {
+   "mean": 0.092041015625,
+   "lo": 0.053955078125,
+   "hi": 0.130615234375,
+   "n_seeds": 1,
+   "n_tasks": [
+    64
+   ],
+   "seed_variance_measured": false
+  },
+  "pass": true
+ },
+ "G4": {
+  "dacc8_lower_bound_verifier2": 0.069091796875,
+  "retention_lower_bound_verifier2": 0.016720581054687503,
+  "fallback_rate_verifier2": 0.0,
+  "pass": true
+ }
+}

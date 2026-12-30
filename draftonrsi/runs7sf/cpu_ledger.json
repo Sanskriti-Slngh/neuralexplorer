@@ -1,0 +1,42 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task7sf:tests",
+   "cpu_s": 6.42,
+   "status": "ok",
+   "pid": 41654
+  },
+  {
+   "name": "task7sf:verifier",
+   "cpu_s": 6.05,
+   "status": "ok",
+   "pid": 42606
+  },
+  {
+   "name": "task7sf:analyze",
+   "cpu_s": 0.11,
+   "status": "error: IndexError",
+   "pid": 42613
+  },
+  {
+   "name": "task7sf:analyze",
+   "cpu_s": 3.44,
+   "status": "ok",
+   "pid": 42621
+  },
+  {
+   "name": "task7sf:analyze",
+   "cpu_s": 3.41,
+   "status": "ok",
+   "pid": 42656
+  },
+  {
+   "name": "task7sf:controls",
+   "cpu_s": 6.55,
+   "status": "ok",
+   "pid": 42661
+  }
+ ],
+ "used_s": 25.98
+}

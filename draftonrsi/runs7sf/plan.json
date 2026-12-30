@@ -1,0 +1,11 @@
+{
+ "eval_estimate_s": 121.00333404541016,
+ "eval_reserve_s": 157.3043342590332,
+ "outcomes_min_cost_s": 96.69391632080078,
+ "margin_s": 120,
+ "per_step_s": 2.373120234012604,
+ "profile_stage_elapsed_note": "GPU used before this stage's end is read from the ledger at train start",
+ "gpu_used_at_train_start": 45.77,
+ "n_steps": 500,
+ "train_allotment_s": 1325.2161287069325
+}
