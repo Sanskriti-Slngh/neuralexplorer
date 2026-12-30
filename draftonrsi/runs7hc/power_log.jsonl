@@ -1,0 +1,7 @@
+{"time": "2026-12-29T23:06:00", "stage": "E_R", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:08:12", "stage": "E_SH", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:10:29", "stage": "E_RM", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:12:45", "stage": "E_DN", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:15:01", "stage": "C1mix", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:17:21", "stage": "core_eval", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:18:04", "stage": "extra_eval", "power": "Now drawing from 'AC Power'"}

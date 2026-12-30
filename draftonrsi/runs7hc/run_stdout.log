@@ -1,0 +1,224 @@
+E_R 250 loss 0.1116 -> 0.1035 [1.68, 1.576, 1.547, 1.514, 1.504]
+E_SH 250 loss 0.1968 -> 0.1375 [2.691, 2.492, 2.436, 2.406, 2.352]
+E_RM 250 loss 0.2114 -> 0.1409 [1.834, 1.766, 1.744, 1.676, 1.703]
+E_DN 250 loss 0.0934 -> 0.0857 [1.381, 1.33, 1.305, 1.275, 1.287]
+C1mix 250 loss 0.1446 -> 0.2039 [1.58, 2.875, 1.973, 1.385, 1.768, 2.891, 2.043, 1.447, 1.678, 2.777, 1.92, 1.391, 1.656, 2.754, 1.918, 1.348, 1.641, 2.758, 1.916, 1.375]
+eval C1 {'R': 1.729, 'SH': 2.688, 'RM': 1.983, 'DN': 1.473} ret 0.9941
+eval E_R {'R': 1.501, 'SH': 2.595, 'RM': 1.953, 'DN': 1.354} ret 0.9941
+eval E_SH {'R': 1.899, 'SH': 2.332, 'RM': 2.644, 'DN': 1.726} ret 0.9902
+eval E_RM {'R': 1.897, 'SH': 2.9, 'RM': 1.715, 'DN': 1.502} ret 0.9922
+eval E_DN {'R': 1.833, 'SH': 2.763, 'RM': 2.084, 'DN': 1.364} ret 0.9961
+eval C1mix {'R': 1.644, 'SH': 2.657, 'RM': 1.939, 'DN': 1.422} ret 0.9941
+{
+ "P1": {
+  "R": {
+   "W_C1mix_minus_E": {
+    "mean": 0.14306640625,
+    "lo": 0.11279296875,
+    "hi": 0.17236328125,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "acc8_E_minus_C1mix": -0.00048828125,
+   "retention_E_minus_C1mix": 0.0,
+   "retention_diff_ci": {
+    "mean": 0.0,
+    "lo": -0.005859375,
+    "hi": 0.005859375,
+    "n_seeds": 1,
+    "n_tasks": [
+     512
+    ],
+    "seed_variance_measured": false
+   },
+   "W_C1_minus_E": {
+    "mean": 0.228515625,
+    "lo": 0.1982421875,
+    "hi": 0.25732421875,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false
+  },
+  "SH": {
+   "W_C1mix_minus_E": {
+    "mean": 0.32470703125,
+    "lo": 0.26708984375,
+    "hi": 0.38623046875,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "acc8_E_minus_C1mix": 0.001953125,
+   "retention_E_minus_C1mix": -0.00390625,
+   "retention_diff_ci": {
+    "mean": -0.00390625,
+    "lo": -0.013671875,
+    "hi": 0.005859375,
+    "n_seeds": 1,
+    "n_tasks": [
+     512
+    ],
+    "seed_variance_measured": false
+   },
+   "W_C1_minus_E": {
+    "mean": 0.3564453125,
+    "lo": 0.2939453125,
+    "hi": 0.42138671875,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": true
+  },
+  "RM": {
+   "W_C1mix_minus_E": {
+    "mean": 0.22412109375,
+    "lo": 0.162109375,
+    "hi": 0.28857421875,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "acc8_E_minus_C1mix": 0.0029296875,
+   "retention_E_minus_C1mix": -0.001953125,
+   "retention_diff_ci": {
+    "mean": -0.001953125,
+    "lo": -0.009765625,
+    "hi": 0.00390625,
+    "n_seeds": 1,
+    "n_tasks": [
+     512
+    ],
+    "seed_variance_measured": false
+   },
+   "W_C1_minus_E": {
+    "mean": 0.2685546875,
+    "lo": 0.2158203125,
+    "hi": 0.32275390625,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false
+  },
+  "DN": {
+   "W_C1mix_minus_E": {
+    "mean": 0.05810546875,
+    "lo": 0.03564453125,
+    "hi": 0.0810546875,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "acc8_E_minus_C1mix": 0.0,
+   "retention_E_minus_C1mix": 0.001953125,
+   "retention_diff_ci": {
+    "mean": 0.001953125,
+    "lo": 0.0,
+    "hi": 0.005859375,
+    "n_seeds": 1,
+    "n_tasks": [
+     512
+    ],
+    "seed_variance_measured": false
+   },
+   "W_C1_minus_E": {
+    "mean": 0.1083984375,
+    "lo": 0.08203125,
+    "hi": 0.13671875,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false
+  }
+ },
+ "P2": {
+  "R": {
+   "best_mismatched": "DN",
+   "W_best_mismatched_minus_matched": {
+    "mean": 0.33154296875,
+    "lo": 0.2802734375,
+    "hi": 0.38037109375,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "matched_beats_all": true,
+   "family_passes_P1": false
+  },
+  "SH": {
+   "best_mismatched": "R",
+   "W_best_mismatched_minus_matched": {
+    "mean": 0.26318359375,
+    "lo": 0.22021484375,
+    "hi": 0.30712890625,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "matched_beats_all": true,
+   "family_passes_P1": true
+  },
+  "RM": {
+   "best_mismatched": "R",
+   "W_best_mismatched_minus_matched": {
+    "mean": 0.23779296875,
+    "lo": 0.16990966796875,
+    "hi": 0.3095703125,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "matched_beats_all": true,
+   "family_passes_P1": false
+  },
+  "DN": {
+   "best_mismatched": "R",
+   "W_best_mismatched_minus_matched": {
+    "mean": -0.01025390625,
+    "lo": -0.0419921875,
+    "hi": 0.02197265625,
+    "n_seeds": 1,
+    "n_tasks": [
+     32
+    ],
+    "seed_variance_measured": false
+   },
+   "matched_beats_all": false,
+   "family_passes_P1": false
+  }
+ },
+ "P1_n_families": 1,
+ "headroom_demonstrated": false,
+ "P2_n_families": 1,
+ "specificity_demonstrated": false,
+ "reading": "meaningful family-specific headroom beyond C1 was not demonstrated under the tested conditions (250 steps from C1, tau = 0.1, lr 3e-4, one seed); this does not establish that C1 is near-optimal or that specialisation is impossible"
+}
+{"C1|val_out": [2.034, 0.9771], "E_R|val_out": [1.883, 0.9873], "E_SH|val_out": [2.298, 0.9551], "E_RM|val_out": [2.245, 0.9697], "E_DN|val_out": [2.059, 0.9941], "C1mix|val_out": [1.989, 0.9805], "C1|val_hard": [5.576, 0.9478], "E_R|val_hard": [5.67, 0.8525], "E_SH|val_hard": [4.54, 0.9863], "E_RM|val_hard": [6.488, 0.7974], "E_DN|val_hard": [6.238, 0.8657], "C1mix|val_hard": [5.489, 0.9546]}
+exit 0

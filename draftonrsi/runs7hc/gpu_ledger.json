@@ -1,0 +1,55 @@
+{
+ "cap_s": 900.0,
+ "runs": [
+  {
+   "name": "task7hc:E_R",
+   "start": 1798614360.81352,
+   "wall_s": 131.57,
+   "status": "ok",
+   "pid": 39632
+  },
+  {
+   "name": "task7hc:E_SH",
+   "start": 1798614492.411778,
+   "wall_s": 136.88,
+   "status": "ok",
+   "pid": 39632
+  },
+  {
+   "name": "task7hc:E_RM",
+   "start": 1798614629.337557,
+   "wall_s": 136.59,
+   "status": "ok",
+   "pid": 39632
+  },
+  {
+   "name": "task7hc:E_DN",
+   "start": 1798614765.965893,
+   "wall_s": 135.92,
+   "status": "ok",
+   "pid": 39632
+  },
+  {
+   "name": "task7hc:C1mix",
+   "start": 1798614901.946146,
+   "wall_s": 139.66,
+   "status": "ok",
+   "pid": 39632
+  },
+  {
+   "name": "task7hc:core_eval",
+   "start": 1798615041.6213288,
+   "wall_s": 43.19,
+   "status": "ok",
+   "pid": 39632
+  },
+  {
+   "name": "task7hc:extra_eval",
+   "start": 1798615084.828568,
+   "wall_s": 19.82,
+   "status": "ok",
+   "pid": 39632
+  }
+ ],
+ "used_s": 743.63
+}
