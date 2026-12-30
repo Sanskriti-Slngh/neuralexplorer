@@ -1,0 +1,130 @@
+{
+ "dataset_version": "srsi-arcmini-v3",
+ "exclusions": {
+  "geom": [
+   "('dmirror', '9dfd6313')"
+  ],
+  "objwise": [
+   "(('recolor', 1), 'd2abd087')"
+  ]
+ },
+ "files": {
+  "visible/base.jsonl.gz": "4e4bb43d52c638381e62e7935085c07efbc2c7530d3620609958eac0fd31e23c",
+  "privileged/base.jsonl.gz": "b6e6df6f5115d28c7ed43fdde688f3e91383bf4affc0d928811ce263f1889d08",
+  "visible/base_val.jsonl.gz": "0b5b7f390336e6dbd7a9d4a8df210048731e07a095befbc65f2177f05d4be7ba",
+  "privileged/base_val.jsonl.gz": "bcb6409195993d2f8fca06fab2d9b7239f3e174da6233c0f8f0d85fc121fbbcb",
+  "visible/metatrain.jsonl.gz": "fa6849fdf95b5d0e0aabb48d9f94e3b016d2d0ca49b6463edaa0a4626947ca65",
+  "privileged/metatrain.jsonl.gz": "63783f9e1dbeaa6c70afb6c3ad30d616d206d9c8720c9ee2c04e77a6fec23557",
+  "visible/devval.jsonl.gz": "c9109f8618b475bff2ebdee32d805b8646d631480b21b0732e43449762705d33",
+  "privileged/devval.jsonl.gz": "95b2ed20c9d0fdf3f9c98813474d92acaf69853060935cf326fb4771fb69d3ff",
+  "visible/lifetime.jsonl.gz": "83036d7c5277363e2653ebca1ff0597c33ed5719c5bf512c6fd9db00c52f4302",
+  "privileged/lifetime.jsonl.gz": "17d81d01297634d8794ea3d6b0225ea2d2d36ee37e94d38c6b096fe3860d9f26",
+  "sealed/test.jsonl.gz": "948d8f9e7d0831e8eb42f66ff2299017242c53330122adbeeea807ae2dce423c",
+  "privileged/test.jsonl.gz": "eaaad52aafdff970e7c1769802ba38d8b03b3285f70d5efbbcfedc405d1c74f7"
+ },
+ "counts": {
+  "base": {
+   "episodes": 23000,
+   "by_family_struct": {
+    "geom|base": 1000,
+    "colmap|base": 1000,
+    "translate|base": 1000,
+    "select_crop|base": 1000,
+    "count_bar|base": 1000,
+    "scale|base": 1000,
+    "ray_border|base": 1000,
+    "fill_enclosed|base": 1000,
+    "boolean|base": 1000,
+    "outline|base": 1000,
+    "seq2|base": 1000,
+    "objwise|base": 1000,
+    "panel_mirror|base": 1000,
+    "objwise2|base": 1000,
+    "repeat_k|base": 1000,
+    "gravity|base": 1000,
+    "propagate_short|base": 1000,
+    "periodic|base": 1000,
+    "sym_complete|base": 1000,
+    "cond_recolor|base": 1000,
+    "select_pred|base": 1000,
+    "legend|base": 1000,
+    "exemplar|base": 1000
+   }
+  },
+  "base_val": {
+   "episodes": 1380,
+   "by_family_struct": {
+    "geom|base": 60,
+    "colmap|base": 60,
+    "translate|base": 60,
+    "select_crop|base": 60,
+    "count_bar|base": 60,
+    "scale|base": 60,
+    "ray_border|base": 60,
+    "fill_enclosed|base": 60,
+    "boolean|base": 60,
+    "outline|base": 60,
+    "seq2|base": 60,
+    "objwise|base": 60,
+    "panel_mirror|base": 60,
+    "objwise2|base": 60,
+    "repeat_k|base": 60,
+    "gravity|base": 60,
+    "propagate_short|base": 60,
+    "periodic|base": 60,
+    "sym_complete|base": 60,
+    "cond_recolor|base": 60,
+    "select_pred|base": 60,
+    "legend|base": 60,
+    "exemplar|base": 60
+   }
+  },
+  "metatrain": {
+   "episodes": 3000,
+   "by_family_struct": {
+    "dilate_k|base": 1000,
+    "cond_global|base": 1000,
+    "odd_one_out|base": 1000
+   }
+  },
+  "devval": {
+   "episodes": 400,
+   "by_family_struct": {
+    "marker_order|base": 400
+   }
+  },
+  "lifetime": {
+   "episodes": 4400,
+   "by_family_struct": {
+    "seq2|heldout": 400,
+    "objwise2|heldout": 400,
+    "repeat_k|heldout": 400,
+    "gravity|heldout": 400,
+    "propagate|heldout": 400,
+    "periodic|heldout": 400,
+    "sym_complete|heldout": 400,
+    "cond_recolor|heldout": 400,
+    "select_pred|heldout": 400,
+    "exemplar|heldout": 400,
+    "param_panel|base": 400
+   }
+  },
+  "test": {
+   "episodes": 1950,
+   "by_family_struct": {
+    "seq2|heldout": 150,
+    "objwise2|heldout": 150,
+    "repeat_k|heldout": 150,
+    "gravity|heldout": 150,
+    "propagate|heldout": 150,
+    "periodic|heldout": 150,
+    "sym_complete|heldout": 150,
+    "cond_recolor|heldout": 150,
+    "select_pred|heldout": 150,
+    "exemplar|heldout": 150,
+    "param_panel|base": 150,
+    "rule_of_rules|base": 300
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"base": 23000, "base_val": 1380, "metatrain": 3000, "devval": 400, "lifetime": 4400, "test": 1950} exclusions {'geom': ["('dmirror', '9dfd6313')"], 'objwise': ["(('recolor', 1), 'd2abd087')"]}

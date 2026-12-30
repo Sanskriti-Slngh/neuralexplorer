@@ -1,0 +1,21 @@
+== leak
+== build
+== integrity
+== leak (rerun after objwise2/exemplar fix)
+== build (rerun after objwise2/exemplar fix)
+== integrity (rerun after objwise2/exemplar fix)
+== tests (rerun after objwise2/exemplar fix)
+== leak (rerun 3: base fall/ray cap)
+== build (rerun 3: base fall/ray cap)
+== integrity (rerun 3: base fall/ray cap)
+== tests (rerun 3: base fall/ray cap)
+== leak (rerun 4: periodic true-period check, postleak)
+== build (rerun 4: periodic true-period check, postleak)
+== integrity (rerun 4: periodic true-period check, postleak)
+== postleak (rerun 4: periodic true-period check, postleak)
+== tests (rerun 4: periodic true-period check, postleak)
+== build (rerun 5.1: byte-reproducible gzip)
+== build (rerun 5.2: byte-reproducible gzip)
+== integrity (rerun 5)
+== postleak (rerun 5)
+== tests (rerun 5)

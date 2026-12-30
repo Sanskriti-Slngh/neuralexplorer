@@ -1,0 +1,466 @@
+{
+ "checks": {
+  "visible_schema_only_grids": true,
+  "deterministic_regeneration": true,
+  "no_duplicate_episodes": true,
+  "heldout_rules_behaviourally_separated": true,
+  "heldout_arguments_disjoint_from_base": true,
+  "demos_needed_ge_0.9_every_family": true,
+  "trivial_heuristics_le_0.2": true,
+  "sealed_partition_separate": true
+ },
+ "duplicate_count": 0,
+ "heldout_solvable_by_base_rule_rate": {
+  "seq2|lifetime": 0.0,
+  "objwise2|lifetime": 0.0075,
+  "sym_complete|lifetime": 0.0,
+  "cond_recolor|lifetime": 0.0,
+  "select_pred|lifetime": 0.0,
+  "seq2|test": 0.0,
+  "objwise2|test": 0.0,
+  "sym_complete|test": 0.0,
+  "cond_recolor|test": 0.0,
+  "select_pred|test": 0.0
+ },
+ "extrapolation_parameter_ranges": {
+  "repeat_k|base|base": [
+   1,
+   3,
+   2.034
+  ],
+  "gravity|base|base": [
+   1,
+   4,
+   2.622
+  ],
+  "repeat_k|heldout|lifetime": [
+   4,
+   9,
+   6.5125
+  ],
+  "gravity|heldout|lifetime": [
+   5,
+   9,
+   6.4275
+  ],
+  "propagate|heldout|lifetime": [
+   5,
+   9,
+   6.1075
+  ],
+  "repeat_k|heldout|test": [
+   4,
+   9,
+   6.426666666666667
+  ],
+  "gravity|heldout|test": [
+   5,
+   9,
+   6.293333333333333
+  ],
+  "propagate|heldout|test": [
+   5,
+   9,
+   6.1866666666666665
+  ]
+ },
+ "heldout_argument_values": {
+  "repeat_k": {
+   "base_values": [
+    "1",
+    "2",
+    "3"
+   ],
+   "heldout_values": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "overlap": []
+  },
+  "gravity": {
+   "base_values": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "heldout_values": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "overlap": []
+  },
+  "propagate": {
+   "base_values": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "heldout_values": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "overlap": []
+  },
+  "exemplar": {
+   "base_values": [
+    "hmirror",
+    "recolor",
+    "vmirror"
+   ],
+   "heldout_values": [
+    "rot180"
+   ],
+   "overlap": []
+  },
+  "periodic": {
+   "base_values": [
+    "2",
+    "3"
+   ],
+   "heldout_values": [
+    "4"
+   ],
+   "overlap": []
+  }
+ },
+ "demos_needed_rate": {
+  "geom|base": 1.0,
+  "colmap|base": 1.0,
+  "translate|base": 1.0,
+  "select_crop|base": 1.0,
+  "count_bar|base": 1.0,
+  "scale|base": 1.0,
+  "ray_border|base": 1.0,
+  "fill_enclosed|base": 1.0,
+  "boolean|base": 1.0,
+  "outline|base": 1.0,
+  "seq2|base": 1.0,
+  "objwise|base": 1.0,
+  "panel_mirror|base": 1.0,
+  "objwise2|base": 1.0,
+  "repeat_k|base": 1.0,
+  "gravity|base": 1.0,
+  "propagate_short|base": 1.0,
+  "periodic|base": 1.0,
+  "sym_complete|base": 0.9528301886792453,
+  "cond_recolor|base": 1.0,
+  "select_pred|base": 0.9971698113207547,
+  "legend|base": 1.0,
+  "exemplar|base": 1.0,
+  "dilate_k|base": 1.0,
+  "cond_global|base": 0.999,
+  "odd_one_out|base": 1.0,
+  "marker_order|base": 1.0,
+  "seq2|heldout": 1.0,
+  "objwise2|heldout": 1.0,
+  "repeat_k|heldout": 0.9290909090909091,
+  "gravity|heldout": 1.0,
+  "propagate|heldout": 1.0,
+  "periodic|heldout": 1.0,
+  "sym_complete|heldout": 0.9672727272727273,
+  "cond_recolor|heldout": 1.0,
+  "select_pred|heldout": 0.9981818181818182,
+  "exemplar|heldout": 1.0,
+  "param_panel|base": 1.0,
+  "rule_of_rules|base": 1.0
+ },
+ "heuristics_exact_rate": {
+  "seq2|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "objwise2|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0025,
+   "most_common_demo_output": 0.0
+  },
+  "repeat_k|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "gravity|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "propagate|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "periodic|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "sym_complete|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "cond_recolor|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "select_pred|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "exemplar|heldout|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "param_panel|base|lifetime": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "seq2|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "objwise2|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "repeat_k|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "gravity|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "propagate|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "periodic|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "sym_complete|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "cond_recolor|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "select_pred|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.006666666666666667,
+   "most_common_demo_output": 0.0
+  },
+  "exemplar|heldout|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.006666666666666667,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "param_panel|base|test": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "rule_of_rules|base|test": {
+   "copy_input": 0.04,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.006666666666666667,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  },
+  "marker_order|base|devval": {
+   "copy_input": 0.0,
+   "mode_colour_fill_query_shape": 0.0,
+   "last_demo_output": 0.0,
+   "colour_map_heuristic": 0.0,
+   "most_common_demo_output": 0.0
+  }
+ },
+ "coverage_base_family_by_size_band": {
+  "geom": {
+   "8-10": 282,
+   "5-7": 561,
+   "1-4": 157
+  },
+  "colmap": {
+   "8-10": 296,
+   "1-4": 130,
+   "5-7": 574
+  },
+  "translate": {
+   "8-10": 900,
+   "5-7": 100
+  },
+  "select_crop": {
+   "5-7": 158,
+   "8-10": 842
+  },
+  "count_bar": {
+   "8-10": 693,
+   "5-7": 307
+  },
+  "scale": {
+   "5-7": 307,
+   "1-4": 693
+  },
+  "ray_border": {
+   "8-10": 762,
+   "5-7": 238
+  },
+  "fill_enclosed": {
+   "8-10": 867,
+   "5-7": 133
+  },
+  "boolean": {
+   "5-7": 484,
+   "8-10": 516
+  },
+  "outline": {
+   "8-10": 887,
+   "5-7": 113
+  },
+  "seq2": {
+   "5-7": 430,
+   "1-4": 233,
+   "8-10": 337
+  },
+  "objwise": {
+   "8-10": 901,
+   "5-7": 99
+  },
+  "panel_mirror": {
+   "1-4": 551,
+   "5-7": 449
+  },
+  "objwise2": {
+   "8-10": 880,
+   "5-7": 120
+  },
+  "repeat_k": {
+   "8-10": 256,
+   "5-7": 744
+  },
+  "gravity": {
+   "5-7": 629,
+   "1-4": 371
+  },
+  "propagate_short": {
+   "1-4": 326,
+   "5-7": 674
+  },
+  "periodic": {
+   "8-10": 671,
+   "5-7": 329
+  },
+  "sym_complete": {
+   "5-7": 610,
+   "8-10": 350,
+   "1-4": 40
+  },
+  "cond_recolor": {
+   "8-10": 906,
+   "5-7": 94
+  },
+  "select_pred": {
+   "8-10": 906,
+   "5-7": 94
+  },
+  "legend": {
+   "8-10": 528,
+   "5-7": 472
+  },
+  "exemplar": {
+   "5-7": 1000
+  }
+ },
+ "counts": {
+  "base": 23000,
+  "base_val": 1380,
+  "metatrain": 3000,
+  "devval": 400,
+  "lifetime": 4400,
+  "test": 1950
+ },
+ "arc_agi_2_tag_overlap": {
+  "shared_tags": [
+   "compose",
+   "crop",
+   "fill_region",
+   "frame",
+   "move",
+   "periodic",
+   "ray"
+  ],
+  "note": "tag level only; no ARC-AGI-2 generator code or data was read"
+ }
+}

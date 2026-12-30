@@ -1,0 +1,15 @@
+{
+ "a": {
+  "geom|base|9dfd6313": 0.2
+ },
+ "b": {
+  "geom|9dfd6313": 0.25
+ },
+ "c": {},
+ "c_slot": {
+  "geom|9dfd6313|{'e': 'dmirror'}": 1.0,
+  "boolean|0520fde7|{'op': 'and', 'oc': 2, 'axis': 'h'}": 0.3,
+  "objwise|d2abd087|{'op': 'recolor', 'c': 1}": 0.8
+ }
+}
+probe counts {'0520fde7': 40, 'ce4f8723': 40, '08ed6ac7': 40, '7fe24cdd': 40, 'd13f3404': 40, '4093f84a': 40, 'f25fbde4': 40, 'f9012d9b': 40, '9dfd6313': 40, 'd2abd087': 40, 'e3497940': 40, 'a61ba2ce': 40}

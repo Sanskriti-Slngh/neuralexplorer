@@ -1,0 +1,11 @@
+{
+ "visible_schema_only_grids": true,
+ "deterministic_regeneration": true,
+ "no_duplicate_episodes": true,
+ "heldout_rules_behaviourally_separated": true,
+ "heldout_arguments_disjoint_from_base": true,
+ "demos_needed_ge_0.9_every_family": true,
+ "trivial_heuristics_le_0.2": true,
+ "sealed_partition_separate": true
+}
+counts {'base': 23000, 'base_val': 1380, 'metatrain': 3000, 'devval': 400, 'lifetime': 4400, 'test': 1950}

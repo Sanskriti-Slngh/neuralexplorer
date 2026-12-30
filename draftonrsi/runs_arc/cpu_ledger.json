@@ -1,0 +1,132 @@
+{
+ "cap_s": 1200.0,
+ "runs": [
+  {
+   "name": "arc_gate1:leak",
+   "cpu_s": 3.97,
+   "status": "ok",
+   "pid": 61313
+  },
+  {
+   "name": "arc_gate1:build",
+   "cpu_s": 29.42,
+   "status": "ok",
+   "pid": 61418
+  },
+  {
+   "name": "arc_gate1:integrity",
+   "cpu_s": 2.9,
+   "status": "ok",
+   "pid": 61453
+  },
+  {
+   "name": "arc_gate1:leak",
+   "cpu_s": 3.98,
+   "status": "ok",
+   "pid": 61547
+  },
+  {
+   "name": "arc_gate1:build",
+   "cpu_s": 29.7,
+   "status": "ok",
+   "pid": 61550
+  },
+  {
+   "name": "arc_gate1:integrity",
+   "cpu_s": 2.8,
+   "status": "ok",
+   "pid": 61556
+  },
+  {
+   "name": "arc_gate1:tests",
+   "cpu_s": 0.11,
+   "status": "error: SystemExit",
+   "pid": 61560
+  },
+  {
+   "name": "arc_gate1:leak",
+   "cpu_s": 3.79,
+   "status": "ok",
+   "pid": 61612
+  },
+  {
+   "name": "arc_gate1:build",
+   "cpu_s": 27.93,
+   "status": "ok",
+   "pid": 61614
+  },
+  {
+   "name": "arc_gate1:integrity",
+   "cpu_s": 2.86,
+   "status": "ok",
+   "pid": 61642
+  },
+  {
+   "name": "arc_gate1:tests",
+   "cpu_s": 0.11,
+   "status": "ok",
+   "pid": 61644
+  },
+  {
+   "name": "arc_gate1:leak",
+   "cpu_s": 3.69,
+   "status": "ok",
+   "pid": 61739
+  },
+  {
+   "name": "arc_gate1:build",
+   "cpu_s": 27.54,
+   "status": "ok",
+   "pid": 61741
+  },
+  {
+   "name": "arc_gate1:integrity",
+   "cpu_s": 2.93,
+   "status": "ok",
+   "pid": 61750
+  },
+  {
+   "name": "arc_gate1:postleak",
+   "cpu_s": 2.99,
+   "status": "ok",
+   "pid": 61753
+  },
+  {
+   "name": "arc_gate1:tests",
+   "cpu_s": 0.11,
+   "status": "ok",
+   "pid": 61755
+  },
+  {
+   "name": "arc_gate1:build",
+   "cpu_s": 27.8,
+   "status": "ok",
+   "pid": 61823
+  },
+  {
+   "name": "arc_gate1:build",
+   "cpu_s": 27.91,
+   "status": "ok",
+   "pid": 61837
+  },
+  {
+   "name": "arc_gate1:integrity",
+   "cpu_s": 2.85,
+   "status": "ok",
+   "pid": 61846
+  },
+  {
+   "name": "arc_gate1:postleak",
+   "cpu_s": 2.93,
+   "status": "ok",
+   "pid": 61852
+  },
+  {
+   "name": "arc_gate1:tests",
+   "cpu_s": 0.11,
+   "status": "ok",
+   "pid": 61854
+  }
+ ],
+ "used_s": 206.43
+}
