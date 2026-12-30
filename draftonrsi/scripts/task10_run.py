@@ -172,15 +172,16 @@ def stage_O(arm, seed, ols=False, smoke=False, n_gen=None):
     if arm == "A_prime":
         return stage_Aprime(ctx, v, seed, d, smoke)
     sel, eds, kw = arm_objects(ctx, arm, seed, "smoke_" if smoke else "")
-    store = V.SystemVersionStore(start, d / "versions"); log = LP.ExperienceLog(d / "experience.jsonl")
+    store = V.SystemVersionStore(start, d / "versions"); log = LP.ExperienceLog(d / "experience.jsonl"); ran = 0
     for g in range(1, n_gen + 1):
         if not smoke and not within(block, t0):
-            break
+            print(tag, "block sub-cap reached after", ran, "generations", flush=True); break
+        ran = g
         data = V.roles(ctx, seed, g, sizes, prefix=f"t10{regime}_{arm}")
         row = LP.run_generation(ctx, store, sel, eds, v, data, g, np.random.default_rng([seed, g, 7, MC._key_int(arm) % 2 ** 31]), log, n_props=1 if smoke else N_PROPS, **kw)
         print(tag, g, row["strategy"], row.get("outcome"), round(row.get("select_gain", 0) or 0, 4), flush=True)
     store.save(); head = store.system(store.head)
-    jdump(d / "head.json", {"arm": arm, "seed": seed, "regime": regime, "head": store.head, "config": list(head.config),
+    jdump(d / "head.json", {"arm": arm, "seed": seed, "regime": regime, "head": store.head, "config": list(head.config), "generations_run": ran,
                             "commits": [k for k, x in store.versions.items() if x["status"] == "committed"], "cpu_s": time.process_time() - t0})
     torch.save({"config": list(head.config), "theta": [t.cpu() for t in head.theta]}, d / "head.pt")
 
@@ -449,7 +450,8 @@ if __name__ == "__main__":
         block = "ols" if ols else ("O_primary" if arm in PRIMARY else "O_controls")
     name = f"task10:{block}:{':'.join(a)}"
     with CPUBudget(FULL, FULL_CAP, name):
-        {"gate2": lambda: stage_gate2(), "O": lambda: stage_O(a[1], int(a[2]), ols=len(a) > 3 and a[3] == "ols"),
-         "ablate": lambda: stage_O(f"E_minus_{a[1]}", int(a[2])), "xsearch": lambda: stage_xsearch(int(a[1])),
-         "F": lambda: stage_F(a[1], int(a[2])), "Fmeasure": lambda: stage_Fmeasure(int(a[1])), "final": lambda: stage_final(),
+        seeds = lambda x: [int(z) for z in x.split(",")]                         # one process may run several seeds (less overhead)
+        {"gate2": lambda: stage_gate2(), "O": lambda: [stage_O(a[1], sd, ols=len(a) > 3 and a[3] == "ols") for sd in seeds(a[2])],
+         "ablate": lambda: [stage_O(f"E_minus_{a[1]}", sd) for sd in seeds(a[2])], "xsearch": lambda: [stage_xsearch(sd) for sd in seeds(a[1])],
+         "F": lambda: [stage_F(a[1], sd) for sd in seeds(a[2])], "Fmeasure": lambda: [stage_Fmeasure(sd) for sd in seeds(a[1])], "final": lambda: stage_final(),
          "analyze": lambda: AN.main(OUT, P), "certify": lambda: stage_certify(int(a[1]))}[a[0]]()
