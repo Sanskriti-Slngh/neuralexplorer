@@ -1,0 +1,598 @@
+{
+ "repair_table": {
+  "learning": {
+   "intended": "learning",
+   "mean_best_gain": {
+    "weights": 0.005174309957312072,
+    "learning": 0.12835014267294098,
+    "execution": 0.0,
+    "tools": 0.17810105227725812,
+    "workspace": 0.0
+   },
+   "best_strategy": "tools",
+   "intended_is_best": false,
+   "restore_gain_mean": 0.4242842533031941,
+   "oracle_choices": [
+    "tools",
+    "tools",
+    "tools",
+    "tools",
+    "learning",
+    "learning"
+   ]
+  },
+  "execution": {
+   "intended": "execution",
+   "mean_best_gain": {
+    "weights": 0.010423756044237198,
+    "learning": 0.002076812023851033,
+    "execution": 0.43190750197597455,
+    "tools": 0.047124740366802066,
+    "workspace": 0.0
+   },
+   "best_strategy": "execution",
+   "intended_is_best": true,
+   "restore_gain_mean": 0.4527900241475927,
+   "oracle_choices": [
+    "execution",
+    "execution",
+    "execution",
+    "execution",
+    "execution",
+    "execution"
+   ]
+  },
+  "tools": {
+   "intended": "tools",
+   "mean_best_gain": {
+    "weights": 0.015205210988632733,
+    "learning": 0.18910098372279818,
+    "execution": 0.14051099988424243,
+    "tools": 0.40403606376338147,
+    "workspace": 0.0
+   },
+   "best_strategy": "tools",
+   "intended_is_best": true,
+   "restore_gain_mean": 0.393279501519382,
+   "oracle_choices": [
+    "tools",
+    "tools",
+    "tools",
+    "tools",
+    "tools",
+    "tools"
+   ]
+  },
+  "workspace": {
+   "intended": "workspace",
+   "mean_best_gain": {
+    "weights": 0.006552813532294685,
+    "learning": 0.04604336822340488,
+    "execution": 0.0059895419073571175,
+    "tools": 0.04274398744822023,
+    "workspace": 0.1008684937641988
+   },
+   "best_strategy": "workspace",
+   "intended_is_best": true,
+   "restore_gain_mean": 0.09840880453561529,
+   "oracle_choices": [
+    "workspace",
+    "learning",
+    "workspace",
+    "learning",
+    "workspace",
+    "workspace"
+   ]
+  },
+  "weights": {
+   "intended": "weights",
+   "mean_best_gain": {
+    "weights": 0.03312340529879126,
+    "learning": 0.19134783796973065,
+    "execution": 0.23842863504229062,
+    "tools": 0.11113392206602639,
+    "workspace": 0.0
+   },
+   "best_strategy": "execution",
+   "intended_is_best": false,
+   "restore_gain_mean": 0.6611217827984267,
+   "oracle_choices": [
+    "execution",
+    "learning",
+    "learning",
+    "learning",
+    "execution",
+    "execution"
+   ]
+  },
+  "none": {
+   "intended": "none",
+   "mean_best_gain": {
+    "weights": 0.006336213468900489,
+    "learning": 0.0014569025611671262,
+    "execution": 0.0013263312659247545,
+    "tools": 0.042974360143081536,
+    "workspace": 0.0
+   },
+   "best_strategy": "tools",
+   "intended_is_best": false,
+   "restore_gain_mean": 0.0,
+   "oracle_choices": [
+    "tools",
+    "tools",
+    "tools",
+    "tools",
+    "tools",
+    "tools"
+   ]
+  },
+  "learning_high": {
+   "intended": "learning",
+   "mean_best_gain": {
+    "weights": 0.006984274617783129,
+    "learning": 0.09484772921972498,
+    "execution": 0.5046351847213353,
+    "tools": 0.30316745213364205,
+    "workspace": 0.0
+   },
+   "best_strategy": "execution",
+   "intended_is_best": false,
+   "restore_gain_mean": 0.7513392575603939,
+   "oracle_choices": [
+    "execution",
+    "tools"
+   ]
+  }
+ },
+ "selectors": {
+  "test": {
+   "learned_behaviour": {
+    "accuracy_vs_oracle": 0.25,
+    "accuracy_vs_intended": 0.16666666666666666,
+    "mean_realised_gain": 0.12017179014631019,
+    "mean_regret": 0.13457358360844887,
+    "choices": [
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "learning",
+     "learning",
+     "tools",
+     "tools",
+     "learning",
+     "learning",
+     "workspace",
+     "tools"
+    ]
+   },
+   "learned_scores_only": {
+    "accuracy_vs_oracle": 0.5,
+    "accuracy_vs_intended": 0.16666666666666666,
+    "mean_realised_gain": 0.15963917229130206,
+    "mean_regret": 0.09510620146345698,
+    "choices": [
+     "execution",
+     "execution",
+     "execution",
+     "execution",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "tools",
+     "tools"
+    ]
+   },
+   "learned_with_config": {
+    "accuracy_vs_oracle": 0.6666666666666666,
+    "accuracy_vs_intended": 0.5,
+    "mean_realised_gain": 0.19378947554833267,
+    "mean_regret": 0.060955898206426384,
+    "choices": [
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "workspace",
+     "workspace",
+     "learning",
+     "learning",
+     "tools",
+     "tools"
+    ]
+   },
+   "learned_shuffled_report": {
+    "accuracy_vs_oracle": 0.3333333333333333,
+    "accuracy_vs_intended": 0.16666666666666666,
+    "mean_realised_gain": 0.11290267395213044,
+    "mean_regret": 0.14184269980262862,
+    "choices": [
+     "tools",
+     "execution",
+     "execution",
+     "learning",
+     "learning",
+     "tools",
+     "tools",
+     "learning",
+     "learning",
+     "workspace",
+     "tools",
+     "tools"
+    ]
+   },
+   "fixed_tools": {
+    "accuracy_vs_oracle": 0.3333333333333333,
+    "accuracy_vs_intended": 0.16666666666666666,
+    "mean_realised_gain": 0.12161683578474454,
+    "mean_regret": 0.13312853797001448,
+    "choices": [
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools"
+    ]
+   },
+   "oracle": {
+    "accuracy_vs_oracle": 1.0,
+    "accuracy_vs_intended": 0.6666666666666666,
+    "mean_realised_gain": 0.254745373754759,
+    "mean_regret": 0.0,
+    "choices": [
+     "learning",
+     "learning",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "workspace",
+     "workspace",
+     "execution",
+     "execution",
+     "tools",
+     "tools"
+    ]
+   },
+   "random_5": {
+    "accuracy_vs_oracle": 0.20000000000000004,
+    "accuracy_vs_intended": 0.16666666666666666,
+    "mean_realised_gain": 0.07486521737815975,
+    "mean_regret": 0.1798801563765993
+   },
+   "random_6_incl_none": {
+    "accuracy_vs_oracle": 0.16666666666666666,
+    "mean_realised_gain": 0.06238768114846647
+   }
+  },
+  "test_variant": {
+   "learned_behaviour": {
+    "accuracy_vs_oracle": 0.0,
+    "accuracy_vs_intended": 0.5,
+    "mean_realised_gain": -0.03782878300020745,
+    "mean_regret": 0.5882336076282342,
+    "choices": [
+     "weights",
+     "learning"
+    ]
+   },
+   "learned_scores_only": {
+    "accuracy_vs_oracle": 0.5,
+    "accuracy_vs_intended": 0.0,
+    "mean_realised_gain": 0.5046351847213353,
+    "mean_regret": 0.04576963990669147,
+    "choices": [
+     "execution",
+     "execution"
+    ]
+   },
+   "learned_with_config": {
+    "accuracy_vs_oracle": 0.0,
+    "accuracy_vs_intended": 0.0,
+    "mean_realised_gain": 0.006984274617783129,
+    "mean_regret": 0.5434205500102436,
+    "choices": [
+     "weights",
+     "weights"
+    ]
+   },
+   "learned_shuffled_report": {
+    "accuracy_vs_oracle": 0.0,
+    "accuracy_vs_intended": 0.5,
+    "mean_realised_gain": 0.13966078683771554,
+    "mean_regret": 0.4107440377903112,
+    "choices": [
+     "learning",
+     "weights"
+    ]
+   },
+   "fixed_tools": {
+    "accuracy_vs_oracle": 0.5,
+    "accuracy_vs_intended": 0.0,
+    "mean_realised_gain": 0.30316745213364205,
+    "mean_regret": 0.24723737249438468,
+    "choices": [
+     "tools",
+     "tools"
+    ]
+   },
+   "oracle": {
+    "accuracy_vs_oracle": 1.0,
+    "accuracy_vs_intended": 0.0,
+    "mean_realised_gain": 0.5504048246280268,
+    "mean_regret": 0.0,
+    "choices": [
+     "execution",
+     "tools"
+    ]
+   },
+   "random_5": {
+    "accuracy_vs_oracle": 0.2,
+    "accuracy_vs_intended": 0.2,
+    "mean_realised_gain": 0.1819269281384971,
+    "mean_regret": 0.36847789648952967
+   },
+   "random_6_incl_none": {
+    "accuracy_vs_oracle": 0.16666666666666666,
+    "mean_realised_gain": 0.1516057734487476
+   }
+  },
+  "train": {
+   "learned_behaviour": {
+    "accuracy_vs_oracle": 0.75,
+    "accuracy_vs_intended": 0.4583333333333333,
+    "mean_realised_gain": 0.23531196957038517,
+    "mean_regret": 0.005960751491242235,
+    "choices": [
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "workspace",
+     "workspace",
+     "workspace",
+     "tools",
+     "learning",
+     "learning",
+     "learning",
+     "execution",
+     "tools",
+     "workspace",
+     "tools",
+     "execution"
+    ]
+   },
+   "learned_scores_only": {
+    "accuracy_vs_oracle": 0.5416666666666666,
+    "accuracy_vs_intended": 0.25,
+    "mean_realised_gain": 0.18215176824420146,
+    "mean_regret": 0.05912095281742593,
+    "choices": [
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "tools",
+     "tools"
+    ]
+   },
+   "learned_with_config": {
+    "accuracy_vs_oracle": 0.9166666666666666,
+    "accuracy_vs_intended": 0.5,
+    "mean_realised_gain": 0.24127272106162737,
+    "mean_regret": 0.0,
+    "choices": [
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "workspace",
+     "workspace",
+     "workspace",
+     "workspace",
+     "execution",
+     "learning",
+     "learning",
+     "learning",
+     "tools",
+     "tools",
+     "tools",
+     "tools"
+    ]
+   },
+   "learned_shuffled_report": {
+    "accuracy_vs_oracle": 0.5833333333333334,
+    "accuracy_vs_intended": 0.3333333333333333,
+    "mean_realised_gain": 0.1930919791678046,
+    "mean_regret": 0.048180741893822814,
+    "choices": [
+     "tools",
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "workspace",
+     "workspace",
+     "workspace",
+     "tools",
+     "learning",
+     "learning",
+     "learning",
+     "execution",
+     "tools",
+     "workspace",
+     "tools",
+     "execution",
+     "tools"
+    ]
+   },
+   "fixed_tools": {
+    "accuracy_vs_oracle": 0.5,
+    "accuracy_vs_intended": 0.16666666666666666,
+    "mean_realised_gain": 0.14572011362382017,
+    "mean_regret": 0.09555260743780723,
+    "choices": [
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "tools"
+    ]
+   },
+   "oracle": {
+    "accuracy_vs_oracle": 1.0,
+    "accuracy_vs_intended": 0.4166666666666667,
+    "mean_realised_gain": 0.24127272106162737,
+    "mean_regret": 0.0,
+    "choices": [
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "execution",
+     "execution",
+     "execution",
+     "execution",
+     "tools",
+     "tools",
+     "tools",
+     "tools",
+     "workspace",
+     "learning",
+     "workspace",
+     "learning",
+     "execution",
+     "learning",
+     "learning",
+     "learning",
+     "tools",
+     "tools",
+     "tools",
+     "tools"
+    ]
+   },
+   "random_5": {
+    "accuracy_vs_oracle": 0.20000000000000004,
+    "accuracy_vs_intended": 0.16666666666666666,
+    "mean_realised_gain": 0.08158426062936108,
+    "mean_regret": 0.15968846043226628
+   },
+   "random_6_incl_none": {
+    "accuracy_vs_oracle": 0.16666666666666666,
+    "mean_realised_gain": 0.0679868838578009
+   }
+  }
+ },
+ "n": {
+  "train": 24,
+  "test": 12,
+  "test_variant": 2
+ },
+ "S_binomial_p_vs_1_6": 0.32257380510092504,
+ "S_pass": false,
+ "S_controls": [
+  "learned_scores_only",
+  "learned_shuffled_report",
+  "fixed_tools",
+  "random_5",
+  "random_6_incl_none"
+ ],
+ "R_intended_best": {
+  "learning": false,
+  "execution": true,
+  "tools": true,
+  "workspace": true,
+  "weights": false,
+  "none": false,
+  "learning_high": false
+ },
+ "M_pass": {
+  "learning_lr_up_step_norm_ratio": 1.0,
+  "learning_lr_down_step_norm_ratio": 1.0,
+  "learning_example_power_residual_spread_ratio": 1.0,
+  "learning_minibatch_first_step_cos": 1.0,
+  "execution_backtrack_increase_fraction": 1.0,
+  "execution_early_stop_steps_saved": 1.0,
+  "tools_linesearch_rescaled_step_fraction": 1.0,
+  "tools_grad_project_A_update_in_workspace_subspace": 1.0,
+  "workspace_init_overlap_with_true_rowspace_structured": 1.0,
+  "workspace_support_loss_ratio_k4": 1.0,
+  "weights_editor_changes_solver_edit_rel": 1.0
+ },
+ "C_pass": [
+  true,
+  true
+ ],
+ "cpu_episodes_s": 197.47309800000002
+}

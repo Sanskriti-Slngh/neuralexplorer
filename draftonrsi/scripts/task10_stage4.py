@@ -290,7 +290,9 @@ def stage_analyze():
         s = SEL.LearnedSelector(len(fx(tr[0])), lam=1.0); s.fit(np.array([fx(e) for e in tr]), np.array([ys(e) for e in tr]))
         sels[f"learned_{kind}"] = (lambda e, s=s, fx=fx: s.choose(fx(e)))
     sb = SEL.LearnedSelector(len(feats["behaviour"](tr[0])), lam=1.0); sb.fit(np.array([feats["behaviour"](e) for e in tr]), np.array([ys(e) for e in tr]))
-    perm = {e["id"]: te[(i + 1) % len(te)] for i, e in enumerate(te)}; perm.update({e["id"]: tv[(i + 1) % len(tv)] for i, e in enumerate(tv)})
+    perm = {}
+    for grp in (te, tv, tr):                                                  # another episode's report, within the same split
+        perm.update({e["id"]: grp[(i + 1) % len(grp)] for i, e in enumerate(grp)})
     sels["learned_shuffled_report"] = lambda e: sb.choose(feats["behaviour"](perm[e["id"]]))
     fixed = max(SEL.STRATS, key=lambda s: np.mean([e["outcomes"][s]["best"] for e in tr]))
     sels[f"fixed_{fixed}"] = lambda e: fixed
@@ -325,9 +327,43 @@ def stage_analyze():
             print(f"  {split:12s} {k_:26s} acc_oracle {x['accuracy_vs_oracle']:.2f} acc_intended {x.get('accuracy_vs_intended', float('nan')):.2f} gain {x['mean_realised_gain']:+.4f}", x.get("choices", ""))
 
 
+# ---------------------------------------------------------------- EXPLORATORY (added after the preregistered analysis; not a criterion)
+def stage_explore():
+    """(1) Fresh-data check of the one modification that improved the UNBROKEN G1 on selection data (tools.linesearch on):
+    48 fresh verifier-only tasks + 24 retention, provisional decision and one PSV certification window (alpha 0.05).
+    (2) Selector with ridge lambda chosen by leave-one-episode-out CV on TRAIN episodes only (sample-size diagnosis)."""
+    from scipy.stats import binomtest
+    ctx = SY.Ctx("R2"); v = V.SystemVerifier(); root = ctx.root_system(); out = {}
+    from scripts import task9d as T9D
+    A = [ctx.sampler(ctx.env, ("t10s4_explore_acc",), i) for i in range(48)]; R = [T9D.orig_task(ctx.env, ("t10s4_explore_ret",), i) for i in range(24)]
+    ls = root.with_changes({"tools.linesearch": True})
+    acct = SY.new_acct(); m0 = v.metrics_sys(ctx, root, A); acct1 = SY.new_acct(); m1 = v.metrics_sys(ctx, ls, A, None, acct1)
+    r0, r1 = v.retention_sys(ctx, root, R), v.retention_sys(ctx, ls, R)
+    dec = v.provisional(m0, m1, r0, r1); dec["certification"] = v.certify("t10s4_ls", "G1", "G1+ls", 0.05, m0, m1, r0, r1)["status"]
+    dec["extra_support_forwards_per_generator_step"] = acct1["extra_fwd"] / max(1, acct1["gen_steps"])
+    out["G1_plus_linesearch_fresh"] = dec; print("G1 + linesearch on fresh data", json.dumps(dec, default=float))
+    E = json.loads((OUT / "stage4_episodes.json").read_text())
+    tr = [e for e in E.values() if e["split"] == "train"]; te = [e for e in E.values() if e["split"] == "test"]
+    ys = lambda e: np.array([e["outcomes"][s]["best"] for s in SEL.STRATS])
+    oracle = lambda e: SEL.STRATS[int(np.argmax(ys(e)))] if ys(e).max() > 0 else "none"
+    real = lambda e, s: 0.0 if s == "none" else e["outcomes"][s]["best"]
+    fx = lambda e: DG.vector(e["diagnosis"])
+    def fit(eps, lam):
+        s = SEL.LearnedSelector(len(fx(eps[0])), lam=lam); s.fit(np.array([fx(e) for e in eps]), np.array([ys(e) for e in eps])); return s
+    cv = {}
+    for lam in (0.1, 1.0, 10.0, 100.0):
+        cv[lam] = float(np.mean([real(e, fit([x for x in tr if x is not e], lam).choose(fx(e))) for e in tr]))
+    lam = max(cv, key=cv.get); s = fit(tr, lam); ch = [s.choose(fx(e)) for e in te]
+    acc = float(np.mean([c == oracle(e) for c, e in zip(ch, te)]))
+    out["selector_cv_lambda"] = {"cv_realised_gain": cv, "lambda": lam, "test_accuracy_vs_oracle": acc, "test_mean_realised_gain": float(np.mean([real(e, c) for c, e in zip(ch, te)])),
+                                 "binomial_p_vs_1_6": float(binomtest(int(round(acc * len(te))), len(te), 1 / 6, alternative="greater").pvalue), "choices": ch}
+    print("selector cv", json.dumps(out["selector_cv_lambda"], default=float))
+    jdump(OUT / "stage4_explore.json", out)
+
+
 if __name__ == "__main__":
     torch.set_num_threads(1)
     OUT.mkdir(parents=True, exist_ok=True)
     st = sys.argv[1]
     with CPUBudget(LEDGER, CAP, f"task10_stage4:{st}"):
-        {"manip": stage_manip, "episodes": stage_episodes, "compose": stage_compose, "analyze": stage_analyze}[st]()
+        {"manip": stage_manip, "episodes": stage_episodes, "compose": stage_compose, "analyze": stage_analyze, "explore": stage_explore}[st]()

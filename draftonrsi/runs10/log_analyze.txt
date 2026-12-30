@@ -1,0 +1,58 @@
+{
+ "n": {
+  "train": 24,
+  "test": 12,
+  "test_variant": 2
+ },
+ "M_pass": {
+  "learning_lr_up_step_norm_ratio": 1.0,
+  "learning_lr_down_step_norm_ratio": 1.0,
+  "learning_example_power_residual_spread_ratio": 1.0,
+  "learning_minibatch_first_step_cos": 1.0,
+  "execution_backtrack_increase_fraction": 1.0,
+  "execution_early_stop_steps_saved": 1.0,
+  "tools_linesearch_rescaled_step_fraction": 1.0,
+  "tools_grad_project_A_update_in_workspace_subspace": 1.0,
+  "workspace_init_overlap_with_true_rowspace_structured": 1.0,
+  "workspace_support_loss_ratio_k4": 1.0,
+  "weights_editor_changes_solver_edit_rel": 1.0
+ },
+ "R_intended_best": {
+  "learning": false,
+  "execution": true,
+  "tools": true,
+  "workspace": true,
+  "weights": false,
+  "none": false,
+  "learning_high": false
+ },
+ "S_pass": false,
+ "S_binomial_p_vs_1_6": 0.32257380510092504,
+ "C_pass": [
+  true,
+  true
+ ]
+}
+learning       intended learning   best tools      restore +0.4243 {'weights': 0.0052, 'learning': 0.1284, 'execution': 0.0, 'tools': 0.1781, 'workspace': 0.0}
+execution      intended execution  best execution  restore +0.4528 {'weights': 0.0104, 'learning': 0.0021, 'execution': 0.4319, 'tools': 0.0471, 'workspace': 0.0}
+tools          intended tools      best tools      restore +0.3933 {'weights': 0.0152, 'learning': 0.1891, 'execution': 0.1405, 'tools': 0.404, 'workspace': 0.0}
+workspace      intended workspace  best workspace  restore +0.0984 {'weights': 0.0066, 'learning': 0.046, 'execution': 0.006, 'tools': 0.0427, 'workspace': 0.1009}
+weights        intended weights    best execution  restore +0.6611 {'weights': 0.0331, 'learning': 0.1913, 'execution': 0.2384, 'tools': 0.1111, 'workspace': 0.0}
+none           intended none       best tools      restore +0.0000 {'weights': 0.0063, 'learning': 0.0015, 'execution': 0.0013, 'tools': 0.043, 'workspace': 0.0}
+learning_high  intended learning   best execution  restore +0.7513 {'weights': 0.007, 'learning': 0.0948, 'execution': 0.5046, 'tools': 0.3032, 'workspace': 0.0}
+  test         learned_behaviour          acc_oracle 0.25 acc_intended 0.17 gain +0.1202 ['tools', 'tools', 'execution', 'execution', 'learning', 'learning', 'tools', 'tools', 'learning', 'learning', 'workspace', 'tools']
+  test         learned_scores_only        acc_oracle 0.50 acc_intended 0.17 gain +0.1596 ['execution', 'execution', 'execution', 'execution', 'execution', 'execution', 'tools', 'tools', 'execution', 'execution', 'tools', 'tools']
+  test         learned_with_config        acc_oracle 0.67 acc_intended 0.50 gain +0.1938 ['tools', 'tools', 'execution', 'execution', 'tools', 'tools', 'workspace', 'workspace', 'learning', 'learning', 'tools', 'tools']
+  test         learned_shuffled_report    acc_oracle 0.33 acc_intended 0.17 gain +0.1129 ['tools', 'execution', 'execution', 'learning', 'learning', 'tools', 'tools', 'learning', 'learning', 'workspace', 'tools', 'tools']
+  test         fixed_tools                acc_oracle 0.33 acc_intended 0.17 gain +0.1216 ['tools', 'tools', 'tools', 'tools', 'tools', 'tools', 'tools', 'tools', 'tools', 'tools', 'tools', 'tools']
+  test         oracle                     acc_oracle 1.00 acc_intended 0.67 gain +0.2547 ['learning', 'learning', 'execution', 'execution', 'tools', 'tools', 'workspace', 'workspace', 'execution', 'execution', 'tools', 'tools']
+  test         random_5                   acc_oracle 0.20 acc_intended 0.17 gain +0.0749 
+  test         random_6_incl_none         acc_oracle 0.17 acc_intended nan gain +0.0624 
+  test_variant learned_behaviour          acc_oracle 0.00 acc_intended 0.50 gain -0.0378 ['weights', 'learning']
+  test_variant learned_scores_only        acc_oracle 0.50 acc_intended 0.00 gain +0.5046 ['execution', 'execution']
+  test_variant learned_with_config        acc_oracle 0.00 acc_intended 0.00 gain +0.0070 ['weights', 'weights']
+  test_variant learned_shuffled_report    acc_oracle 0.00 acc_intended 0.50 gain +0.1397 ['learning', 'weights']
+  test_variant fixed_tools                acc_oracle 0.50 acc_intended 0.00 gain +0.3032 ['tools', 'tools']
+  test_variant oracle                     acc_oracle 1.00 acc_intended 0.00 gain +0.5504 ['execution', 'tools']
+  test_variant random_5                   acc_oracle 0.20 acc_intended 0.20 gain +0.1819 
+  test_variant random_6_incl_none         acc_oracle 0.17 acc_intended nan gain +0.1516 
