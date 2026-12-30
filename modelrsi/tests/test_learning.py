@@ -1,0 +1,94 @@
+"""Mechanics on a tiny random Qwen3 (needs only the cached tokenizer, not the weights)."""
+import random
+
+import mlx.core as mx
+import pytest
+from huggingface_hub import snapshot_download
+from mlx.utils import tree_flatten, tree_map, tree_unflatten
+from mlx_lm.models import qwen3
+from mlx_lm.utils import load_tokenizer
+
+from mrsi import tasks as T
+from mrsi.learner import BASELINE, Learner
+from mrsi.lifetime import Budget, aulc, run_lifetime
+from mrsi.model import BASE, BASE_REV, Reasoner
+
+
+@pytest.fixture(scope="module")
+def tiny():
+    from pathlib import Path
+    tok = load_tokenizer(Path(snapshot_download(BASE, revision=BASE_REV, allow_patterns=["*.json", "*.txt"],
+                                                ignore_patterns=["*.safetensors*"], local_files_only=True)))
+    mx.random.seed(0)
+    m = qwen3.Model(qwen3.ModelArgs(model_type="qwen3", hidden_size=64, num_hidden_layers=2, intermediate_size=128,
+                                    num_attention_heads=4, num_key_value_heads=2, head_dim=16, rms_norm_eps=1e-6,
+                                    vocab_size=151936, max_position_embeddings=2048, rope_theta=1e6,
+                                    tie_word_embeddings=True))
+    mx.eval(m.parameters())
+    return Reasoner(loaded=(m, tok), layers=2)
+
+
+def _exs(n=4):
+    return T.make_data(T.make_concept("algo", "train", 0), 0, n, 2, 2)[0]
+
+
+def test_reset_is_base_and_reproducible(tiny):
+    x = mx.array([tiny.tok.encode("hello there")])
+    tiny.reset(1); a = tiny.model(x)
+    tiny.reset(2); b = tiny.model(x)
+    assert mx.array_equal(a, b)  # B = 0: the adapter seed cannot matter yet
+    tiny.reset(1); p = dict(tree_flatten(tiny.adapter())); p = {k: mx.array(v) for k, v in p.items()}
+    tiny.reset(1)
+    assert all(mx.array_equal(v, p[k]) for k, v in tree_flatten(tiny.adapter()))
+
+
+def test_loss_ignores_padding_and_batching(tiny):
+    tiny.reset(0)
+    ex = _exs(4)
+    together, _ = tiny.grads(ex, [1.0] * 4)
+    alone = [tiny.grads([e], [1.0])[0][0] for e in ex]
+    assert together == pytest.approx(alone, rel=2e-3)
+
+
+def test_gradient_matches_finite_difference(tiny):
+    tiny.reset(0)
+    ex, w = _exs(3), [1.0, 2.0, 0.5]
+    _, g = tiny.grads(ex, w)
+    base = tiny.adapter()
+    n = sum((v ** 2).sum() for _, v in tree_flatten(g)) ** 0.5
+    d = tree_map(lambda v: v / n, g)
+
+    def loss(eps):
+        tiny.set_adapter(tree_map(lambda p, q: p + eps * q, base, d))
+        per, _ = tiny.grads(ex, w)
+        return sum(a * b for a, b in zip(per, w)) / sum(w)
+    fd = (loss(0.05) - loss(-0.05)) / 0.1
+    tiny.set_adapter(base)
+    assert fd == pytest.approx(n.item(), rel=0.03)
+
+
+def test_batched_generation_equals_single(tiny):
+    tiny.reset(0)
+    ps = [e.prompt for e in _exs(5)]
+    assert tiny.generate(ps, 12) == [tiny.generate([p], 12)[0] for p in ps]
+
+
+def test_lifetime_reproducible_and_within_budget(tiny):
+    b = Budget(chunks=2, chunk=8, updates=2, batch=4, n_iid=3, n_ood=3)
+    cs = [("algo", "train", 0, "pipe"), ("code", "train", 1, None)]
+    recs = [run_lifetime(tiny, Learner(BASELINE, 0), cs, 0, b, log=lambda *_: None) for _ in range(2)]
+    assert [c["losses"] for c in recs[0]["concepts"]] == [c["losses"] for c in recs[1]["concepts"]]
+    assert recs[0]["compute"]["updates"] == 2 * 2 * 2
+    assert recs[0]["concepts"][0]["losses"][-1] < recs[0]["concepts"][0]["losses"][0]
+    assert "acc_at_end" in recs[0]["concepts"][0]
+
+
+def test_learner_uses_only_arrived_examples():
+    L = Learner(BASELINE, 0)
+    L.begin_concept()
+    idx, mem = L.select_examples(list(range(16)), [[] for _ in range(96)], 8)
+    assert len(set(idx)) == 8 and max(idx) < 16 and mem == []
+
+
+def test_aulc():
+    assert aulc([(0, 0.0), (10, 1.0)]) == 0.5

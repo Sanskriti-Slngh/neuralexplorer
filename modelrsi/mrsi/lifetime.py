@@ -1,0 +1,75 @@
+"""One learning lifetime: a sequence of concepts, learned online by one adapter."""
+import time
+from dataclasses import asdict, dataclass
+
+from .tasks import make_concept, make_data
+
+
+@dataclass(frozen=True)
+class Budget:
+    chunks: int = 4          # examples of a concept arrive in chunks
+    chunk: int = 16          # examples per chunk
+    updates: int = 6         # updates after each chunk
+    batch: int = 8
+    n_iid: int = 24
+    n_ood: int = 24
+
+
+def aulc(points):
+    """Mean of the learning curve over updates (trapezoid), including the zero-shot point."""
+    a = sum((x1 - x0) * (y0 + y1) / 2 for (x0, y0), (x1, y1) in zip(points, points[1:]))
+    return a / (points[-1][0] - points[0][0])
+
+
+def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=True, log=print):
+    """concepts: list of (family, split, concept_seed, kind). Every arm given the same
+    (concepts, seed) sees identical examples and evaluation instances."""
+    t0, start = time.perf_counter(), dict(reasoner.counters)
+    reasoner.reset(seed)
+    rec, done = {"seed": seed, "spec": learner.spec, "budget": asdict(budget), "concepts": []}, []
+    for ci, (fam, split, cs, kind) in enumerate(concepts):
+        c = make_concept(fam, split, cs, kind)
+        train, iid, ood = make_data(c, seed, budget.chunks * budget.chunk, budget.n_iid, budget.n_ood)
+        both = iid + ood
+
+        def score():
+            _, ok, _ = reasoner.accuracy(c, both)
+            return sum(ok[:len(iid)]) / len(iid), sum(ok[len(iid):]) / len(ood), ok
+
+        a, b, _ = score()
+        curve, losses, norms, step = [(0, a, b)], [], [], 0
+        learner.begin_concept()
+        history = [[] for _ in train]
+        for k in range(budget.chunks):
+            pool = train[:(k + 1) * budget.chunk]
+            for _ in range(budget.updates):
+                idx, mem = learner.select_examples(pool, history, budget.batch)
+                exs = [pool[i] for i in idx] + mem
+                assert len(exs) <= budget.batch and max(idx, default=0) < len(pool)
+                w = learner.compute_loss_weights(exs, [history[i] for i in idx] + [[]] * len(mem))
+                per, g = reasoner.grads(exs, w)
+                lr = learner.adapt_learning_rate(step, losses)
+                new, norm = learner.update_weights(reasoner.adapter(), g, lr)
+                reasoner.set_adapter(new)
+                for i, l in zip(idx, per):
+                    history[i].append((step, l))
+                losses.append(sum(per) / len(per))
+                norms.append(norm)
+                step += 1
+            a, b, ok = score()
+            curve.append((step, a, b))
+        learner.update_memory(train, history)
+        done.append((c, both, ok))
+        r = {"family": fam, "kind": c.kind, "split": split, "concept_seed": cs, "rule": c.fingerprint(),
+             "curve": curve, "losses": [round(x, 4) for x in losses], "norms": [round(x, 3) for x in norms],
+             "aulc_iid": aulc([(s, i) for s, i, _ in curve]), "aulc_ood": aulc([(s, o) for s, _, o in curve])}
+        rec["concepts"].append(r)
+        log(f"[s{seed} c{ci} {fam}/{c.kind}] iid {[round(p[1], 2) for p in curve]} ood {[round(p[2], 2) for p in curve]} "
+            f"loss {losses[0]:.2f}->{losses[-1]:.3f}")
+    if retention and len(done) > 1:
+        for r, (c, both, ok) in zip(rec["concepts"][:-1], done[:-1]):
+            r["acc_when_learned"] = sum(ok) / len(ok)
+            r["acc_at_end"] = reasoner.accuracy(c, both)[0]
+    rec["compute"] = {k: round(v - start[k], 2) for k, v in reasoner.counters.items()}
+    rec["wall_s"] = round(time.perf_counter() - t0, 1)
+    return rec
