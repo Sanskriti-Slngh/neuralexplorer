@@ -44,7 +44,7 @@ P = {"sup_steps": 150, "sup_mb": 2, "sup_lr": 1e-3, "sup_cont": 600, "e2e_steps"
 SUP_ARMS = {"sup_H1": ("full", True), "sup_const": ("const", True), "sup_ud": ("ud", True), "sup_u": ("u", True),
             "sup_gonly": ("gonly", True), "sup_noSA": ("full", False)}
 E2E_ARMS = {"e2e_H1": ("full", True), "e2e_const": ("const", True), "e2e_ud": ("ud", True)}
-EST = {"check": 90, "sup": 90, "sup_H1_cont600": 200, "pilot": 600, "e2e_H1": 800, "e2e_const": 500, "e2e_ud": 900, "eval": 420}
+EST = {"check": 90, "sup": 90, "sup_H1_cont600": 200, "pilot": 600, "e2e_H1": 800, "e2e_const": 300, "e2e_ud": 900, "eval": 420}
 SMOKE = False
 
 
@@ -330,9 +330,63 @@ def stage_eval():
     wj("eval.json", res); print(json.dumps(res["criteria"], indent=1))
 
 
-def controls(M, eps, fams, d, a0):
+_T0 = {"t": None, "used_before": 0.0}
+
+
+def left():
+    """Seconds left in the GPU budget for the current stage (the aggregate watchdog would kill the process at 0)."""
+    return GPU_CAP - _T0["used_before"] - (time.time() - _T0["t"]) if _T0["t"] else 1e9
+
+
+def stage_eval_priority():
+    """Priority-ordered validation evaluation within the remaining budget (added after profiling showed the full
+    evaluation would not fit). Components, in order, each skipped if its estimate exceeds the time left; eval.json and
+    the criteria are rewritten after every component: (1) H1, H1-const, G1, S0 on both val_in halves + retention;
+    (2) H1 controls (shuffled family support, cross-family matrix); (3) Adam_dense; (4) C1; (5) latency; (6) LoRA_Adam;
+    (7) the remaining methods (SGD_dense, LoRA_SGD, C2, S1) and val_out / val_hard for every evaluated method."""
+    _T0["t"], _T0["used_before"] = time.time(), (0.0 if SMOKE else used())
+    d = dev(); D = PC.data(); a0 = PC.alpha0(); eps, fams, sel, hold = val_halves(D); ret = D.episodes("val_ret")[0][1]
+    M, _ = PC.build_methods(d); m0, sp0, _ = M["S0"]
+    for arm in E2E_ARMS:
+        if (OUT / f"{arm}.json").exists():
+            H = load_h(sp0, arm); M[arm.replace("e2e_", "H1-" if arm != "e2e_H1" else "")] = (m0, sp0, edit_fn(H, m0, sp0, d))
+    res = {"alpha0": a0, "split_note": "T_dep chosen on val_in episodes 0-15 per family (sel); results reported on episodes 16-31 (hold)",
+           "methods": {}, "skipped": [], "components_done": []}
+
+    def save():
+        res["criteria"] = criteria(res); wj("eval.json", res)
+
+    def one(name, with_ret):
+        r_sel, _, _ = PC.eval_method(M, name, [eps[i] for i in sel], d)
+        r_hold, rr, at = PC.eval_method(M, name, [eps[i] for i in hold], d, ret=ret if with_ret else None, n_ret=P["ret_eps"])
+        (OUT / "eval_arrays").mkdir(exist_ok=True)
+        np.savez_compressed(OUT / "eval_arrays" / f"val_in_hold_{name}.npz", E=np.stack([x[0] for x in r_hold]), S=np.stack([x[1] for x in r_hold]))
+        Td = T.summarise(r_sel, None, a0)["common_target"]["depth"]; s = T.summarise(r_hold, [fams[i] for i in hold], a0)
+        Eh = np.concatenate([x[0] for x in r_hold])
+        res["methods"][name] = {"T_dep_from_sel_half": Td, "hold": {"W": s["pooled"]["W"], "acc_by_loop": s["pooled"]["acc_by_loop"], "W_per_episode": s["W_per_episode"],
+                                "acc_at_T_dep": float(Eh[:, Td - 1].mean()) if Td else None, "per_episode_acc_at_T_dep": [float(x[0][:, Td - 1].mean()) for x in r_hold] if Td else None,
+                                "per_episode_acc8": [float(x[0][:, 7].mean()) for x in r_hold], "acc_at_matched_depth": {str(t): s["pooled"]["acc_by_loop"][str(t)] for t in (3, 4, 5, 6, 7, 8)},
+                                "W_by_family": {f: float(np.mean(v["W_per_episode"])) for f, v in s["by_family"].items()}, "stability_halt": s["stability_halt"]},
+                                "retention_acc8": float(np.mean([x[0][:, 7].mean() for x in rr])) if rr else None,
+                                "retention_per_episode_acc8": [float(x[0][:, 7].mean()) for x in rr], "adapt_s_per_episode": at}
+        print("eval", name, Td, round(s["pooled"]["W"], 3), round(s["pooled"]["acc_by_loop"]["8"], 4), res["methods"][name]["retention_acc8"], "left %.0f" % left(), flush=True)
+
+    plan = [("core", 110, lambda: [one(n, True) for n in ("H1", "H1-const", "G1", "S0") if n in M]),
+            ("controls_H1", 40, lambda: res.__setitem__("controls", controls({k: M[k] for k in M}, [eps[i] for i in hold], [fams[i] for i in hold], d, a0, names=("H1",)))),
+            ("Adam_dense", 40, lambda: one("Adam_dense", True)), ("C1", 15, lambda: one("C1", True)),
+            ("latency", 30, lambda: res.__setitem__("latency", PC.latency(M, M["H1"][2](eps[hold[0]][0]), sorted({v["T_dep_from_sel_half"] for v in res["methods"].values() if v["T_dep_from_sel_half"]} | {8}), d))),
+            ("LoRA_Adam", 30, lambda: one("LoRA_Adam", True)),
+            ("rest", 120, lambda: [one(n, False) for n in ("SGD_dense", "LoRA_SGD", "C2", "S1", "H1-ud") if n in M])]
+    for name, est, fn in plan:
+        if left() < est + 10:
+            res["skipped"].append({"component": name, "estimate_s": est, "left_s": left()}); print("skip (budget)", name, flush=True); continue
+        fn(); res["components_done"].append(name); save()
+    save(); print(json.dumps(res["criteria"], indent=1))
+
+
+def controls(M, eps, fams, d, a0, names=("H1", "H1-ud", "LoRA_Adam")):
     out = {}; fam_order = sorted(set(fams)); idx = {f: [i for i, x in enumerate(fams) if x == f] for f in fam_order}
-    for name in [n for n in ("H1", "H1-ud", "LoRA_Adam") if n in M]:
+    for name in [n for n in names if n in M]:
         m, sp, ef = M[name]
         nxt = {f: fam_order[(k + 1) % len(fam_order)] for k, f in enumerate(fam_order)}
         shuffled = [(eps[idx[nxt[f]][idx[f].index(i)]][0], eps[i][1]) for f in fam_order for i in idx[f]]
@@ -363,6 +417,8 @@ def criteria(res):
     c["S1_supervised_reaches_C1"] = bool((sup and sup["verdict"] == "reaches") or (cont and cont["verdict"] == "reaches"))
     if "H1" not in M:
         return c
+    if "G1" not in M:
+        return c
     c["W_G1_minus_H1"] = paired_difference([W("G1")], [W("H1")])
     TH, TG = M["H1"]["T_dep_from_sel_half"], M["G1"]["T_dep_from_sel_half"]
     c["T_dep"] = {k: v["T_dep_from_sel_half"] for k, v in M.items()}
@@ -372,12 +428,15 @@ def criteria(res):
     c["E2_correctness_retention"] = bool(c["acc8_H1_minus_S0"]["lo"] >= -0.02 and c["retention_H1_minus_S0"]["lo"] >= -0.02)
     if TH and M["S0"]["T_dep_from_sel_half"]:
         c["acc_H1_at_Tdep_minus_S0_at_Tdep"] = paired_difference([M["H1"]["hold"]["per_episode_acc_at_T_dep"]], [M["S0"]["hold"]["per_episode_acc_at_T_dep"]])
-    c["W_AdamDense_minus_H1"] = paired_difference([W("Adam_dense")], [W("H1")]); c["E3_beyond_conventional"] = bool(c["W_AdamDense_minus_H1"]["lo"] > 0)
-    sh = res["controls"].get("H1_shuffled_family_support")
+    if "Adam_dense" in M:
+        c["W_AdamDense_minus_H1"] = paired_difference([W("Adam_dense")], [W("H1")]); c["E3_beyond_conventional"] = bool(c["W_AdamDense_minus_H1"]["lo"] > 0)
+    else:
+        c["E3_beyond_conventional"] = "not evaluated (budget)"
+    sh = res.get("controls", {}).get("H1_shuffled_family_support")
     c["W_shuffled_minus_own"] = paired_difference([sh["W_per_episode"]], [sh["W_own_per_episode"]]) if sh else None
     c["W_const_minus_H1"] = paired_difference([W("H1-const")], [W("H1")]) if "H1-const" in M else None
     c["E4_uses_support"] = bool(sh and c["W_shuffled_minus_own"]["mean"] >= 0.25 and c["W_shuffled_minus_own"]["lo"] > 0 and c["W_const_minus_H1"] and c["W_const_minus_H1"]["lo"] > 0)
-    c["W_C1_minus_H1"] = paired_difference([W("C1")], [W("H1")])
+    c["W_C1_minus_H1"] = paired_difference([W("C1")], [W("H1")]) if "C1" in M else "not evaluated (budget)"
     c["stronger_generator_than_G1"] = bool(c["E1_beyond_G1"] and c["E2_correctness_retention"])
     c["task_conditioned"] = bool(c["stronger_generator_than_G1"] and c["E4_uses_support"])
     return c
@@ -440,7 +499,8 @@ def run_all():
         if not rj(f"{arm}.json")["health"]["R1_finite"] and not SMOKE:
             raise SystemExit(f"STOP: {arm} non-finite")
     if not done("eval.json"):
-        gpu("eval", stage_eval, EST["eval"])
+        gpu("eval", stage_eval_priority, 60)
+    return
     opt = [("sup_H1_cont600", EST["sup_H1_cont600"]), ("sup_gonly", EST["sup"]), ("sup_ud", EST["sup"]), ("sup_u", EST["sup"]), ("sup_noSA", EST["sup"])]
     for arm, est in opt:
         if not done(f"{arm}.json"):
