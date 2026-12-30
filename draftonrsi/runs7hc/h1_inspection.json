@@ -1,0 +1,242 @@
+{
+ "n_episodes": 64,
+ "families": [
+  "DN",
+  "R",
+  "RM",
+  "SH"
+ ],
+ "tau": 0.1,
+ "per_matrix": {
+  "blocks.0.qkv": {
+   "raw_rel_norm": {
+    "mean": 0.5476130424067378,
+    "cv_across_episodes": 0.042567090969374784,
+    "min": 0.5180771946907043,
+    "max": 0.572112500667572,
+    "ratio_to_tau_mean": 5.476130424067378
+   },
+   "projected_rel_norm": {
+    "mean": 0.10000000277068466,
+    "cv_across_episodes": 6.52652974337398e-08
+   },
+   "projection_binding_share": 1.0,
+   "direction_pairwise_cos": {
+    "mean": 0.9989222757340896,
+    "min": 0.9975941181182861,
+    "within_family_mean": 0.999407671019435,
+    "across_family_mean": 0.9987705897074193
+   },
+   "constant_direction_index": 0.9994693994522095,
+   "projected_edit_relative_deviation_from_mean": {
+    "mean": 0.031528802603133954,
+    "max": 0.038414228707551956
+   },
+   "latent_relative_deviation_from_mean": 6.266190528869629
+  },
+  "blocks.0.proj": {
+   "raw_rel_norm": {
+    "mean": 0.2929558102041483,
+    "cv_across_episodes": 0.0009945524938682188,
+    "min": 0.29212358593940735,
+    "max": 0.29351314902305603,
+    "ratio_to_tau_mean": 2.929558102041483
+   },
+   "projected_rel_norm": {
+    "mean": 0.09999999857973307,
+    "cv_across_episodes": 7.749274129511547e-08
+   },
+   "projection_binding_share": 1.0,
+   "direction_pairwise_cos": {
+    "mean": 0.9999983020954661,
+    "min": 0.9999893307685852,
+    "within_family_mean": 0.9999995705982049,
+    "across_family_mean": 0.9999979056883603
+   },
+   "constant_direction_index": 0.9999991059303284,
+   "projected_edit_relative_deviation_from_mean": {
+    "mean": 0.0011098597942691413,
+    "max": 0.0023844698444008827
+   },
+   "latent_relative_deviation_from_mean": 0.012632772337383358
+  },
+  "blocks.0.ff1": {
+   "raw_rel_norm": {
+    "mean": 0.31700938614085317,
+    "cv_across_episodes": 0.001426831312647034,
+    "min": 0.31609246134757996,
+    "max": 0.31801095604896545,
+    "ratio_to_tau_mean": 3.1700938614085317
+   },
+   "projected_rel_norm": {
+    "mean": 0.10000000020954758,
+    "cv_across_episodes": 6.526529910527354e-08
+   },
+   "projection_binding_share": 1.0,
+   "direction_pairwise_cos": {
+    "mean": 0.9999993302164569,
+    "min": 0.9999951124191284,
+    "within_family_mean": 0.999999504784743,
+    "across_family_mean": 0.9999992756638676
+   },
+   "constant_direction_index": 0.9999996423721313,
+   "projected_edit_relative_deviation_from_mean": {
+    "mean": 0.0007376093051334465,
+    "max": 0.001759833307005465
+   },
+   "latent_relative_deviation_from_mean": 0.014044079889572458
+  },
+  "blocks.0.ff2": {
+   "raw_rel_norm": {
+    "mean": 0.47270846413448453,
+    "cv_across_episodes": 0.0012806396137310565,
+    "min": 0.47118401527404785,
+    "max": 0.47438913583755493,
+    "ratio_to_tau_mean": 4.727084641344845
+   },
+   "projected_rel_norm": {
+    "mean": 0.1000000024214387,
+    "cv_across_episodes": 7.1536242606811e-08
+   },
+   "projection_binding_share": 1.0,
+   "direction_pairwise_cos": {
+    "mean": 0.9999806697642992,
+    "min": 0.9998931288719177,
+    "within_family_mean": 0.9999930622677008,
+    "across_family_mean": 0.9999767971069863
+   },
+   "constant_direction_index": 0.9999904632568359,
+   "projected_edit_relative_deviation_from_mean": {
+    "mean": 0.0038443700545940374,
+    "max": 0.009011785499751568
+   },
+   "latent_relative_deviation_from_mean": 0.036430081956496
+  },
+  "blocks.1.qkv": {
+   "raw_rel_norm": {
+    "mean": 0.40285795368254185,
+    "cv_across_episodes": 0.0014311884290922191,
+    "min": 0.40189728140830994,
+    "max": 0.40519171953201294,
+    "ratio_to_tau_mean": 4.0285795368254185
+   },
+   "projected_rel_norm": {
+    "mean": 0.09999999939464033,
+    "cv_across_episodes": 5.811445438255311e-08
+   },
+   "projection_binding_share": 1.0,
+   "direction_pairwise_cos": {
+    "mean": 0.9999994733740413,
+    "min": 0.999993085861206,
+    "within_family_mean": 0.9999994983275732,
+    "across_family_mean": 0.9999994655760626
+   },
+   "constant_direction_index": 0.9999997019767761,
+   "projected_edit_relative_deviation_from_mean": {
+    "mean": 0.0006585090834505536,
+    "max": 0.0023854004684835672
+   },
+   "latent_relative_deviation_from_mean": 0.021375521399022546
+  },
+  "blocks.1.proj": {
+   "raw_rel_norm": {
+    "mean": 0.7846653973683715,
+    "cv_across_episodes": 0.00044141678699274384,
+    "min": 0.7839482426643372,
+    "max": 0.78612220287323,
+    "ratio_to_tau_mean": 7.846653973683715
+   },
+   "projected_rel_norm": {
+    "mean": 0.10000000172294676,
+    "cv_across_episodes": 5.425503476051342e-08
+   },
+   "projection_binding_share": 1.0,
+   "direction_pairwise_cos": {
+    "mean": 0.9999998313862652,
+    "min": 0.9999985694885254,
+    "within_family_mean": 0.9999999016523361,
+    "across_family_mean": 0.9999998094281182
+   },
+   "constant_direction_index": 0.9999998807907104,
+   "projected_edit_relative_deviation_from_mean": {
+    "mean": 0.00042490767668823537,
+    "max": 0.0009873169474303722
+   },
+   "latent_relative_deviation_from_mean": 0.006462412176915677
+  },
+  "blocks.1.ff1": {
+   "raw_rel_norm": {
+    "mean": 0.26109335757791996,
+    "cv_across_episodes": 0.03992094636221396,
+    "min": 0.25436705350875854,
+    "max": 0.2979995608329773,
+    "ratio_to_tau_mean": 2.6109335757791996
+   },
+   "projected_rel_norm": {
+    "mean": 0.09999999951105565,
+    "cv_across_episodes": 7.593813509231189e-08
+   },
+   "projection_binding_share": 1.0,
+   "direction_pairwise_cos": {
+    "mean": 0.9997270603974661,
+    "min": 0.9977286458015442,
+    "within_family_mean": 0.9997458157440027,
+    "across_family_mean": 0.9997211993516734
+   },
+   "constant_direction_index": 0.9998656511306763,
+   "projected_edit_relative_deviation_from_mean": {
+    "mean": 0.013514774749637581,
+    "max": 0.05807521194219589
+   },
+   "latent_relative_deviation_from_mean": 0.38904011622071266
+  },
+  "blocks.1.ff2": {
+   "raw_rel_norm": {
+    "mean": 0.2500059586018324,
+    "cv_across_episodes": 0.0015045437974099693,
+    "min": 0.24891094863414764,
+    "max": 0.2506856620311737,
+    "ratio_to_tau_mean": 2.500059586018324
+   },
+   "projected_rel_norm": {
+    "mean": 0.09999999729916453,
+    "cv_across_episodes": 5.2477363375729655e-08
+   },
+   "projection_binding_share": 1.0,
+   "direction_pairwise_cos": {
+    "mean": 0.9999979922754897,
+    "min": 0.999986469745636,
+    "within_family_mean": 0.9999988455325365,
+    "across_family_mean": 0.9999977256326625
+   },
+   "constant_direction_index": 0.9999989867210388,
+   "projected_edit_relative_deviation_from_mean": {
+    "mean": 0.001301411610256764,
+    "max": 0.003198780119419098
+   },
+   "latent_relative_deviation_from_mean": 0.009955747096682899
+  }
+ },
+ "whole_edit": {
+  "raw_pairwise_cos_mean": 0.999053418636322,
+  "projected_pairwise_cos_mean": 0.9994800686836243,
+  "raw_constant_direction_index": 0.999721109867096,
+  "projected_constant_direction_index": 0.999915361404419,
+  "projected_relative_deviation_from_mean_edit": 0.012567364610731602,
+  "family_centroid_cos": {
+   "DN|R": 0.9998413324356079,
+   "DN|RM": 0.999858558177948,
+   "DN|SH": 0.9997766017913818,
+   "R|RM": 0.999994158744812,
+   "R|SH": 0.9999882578849792,
+   "RM|SH": 0.9999899864196777
+  },
+  "family_centroid_distance_over_within_spread": {
+   "DN": 2.220489740371704,
+   "R": 0.39797472953796387,
+   "RM": 0.2736106514930725,
+   "SH": 1.1103094816207886
+  },
+  "cos_mean_H1_edit_vs_C1": 0.49399533867836
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "cap_s": 120.0,
+ "runs": [
+  {
+   "name": "task7hc:h1_inspection",
+   "cpu_s": 15.09,
+   "status": "ok",
+   "pid": 39215
+  }
+ ],
+ "used_s": 15.09
+}
