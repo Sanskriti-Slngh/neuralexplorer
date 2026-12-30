@@ -1,0 +1,1 @@
+[{"family": "SH", "theta": {"gaps": "random", "p_closed": 0.1, "p_block": 0.1}, "key": ["test_hard", "SH", "0"], "hard": true, "theta_attempts": 1, "d_support": [14, 16, 14, 14], "d_query": [14, 14, 14, 15], "unreachable_support": [true, false, true, true], "unreachable_query": [true, true, true, false], "rejected_by_exclusion_or_duplicate": 0}]

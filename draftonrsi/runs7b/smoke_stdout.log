@@ -1,0 +1,135 @@
+{"external": {"episodes_per_family": 3, "s": 0.0}, "generator": {"meta_steps": 2, "s": 0.0}, "sha256": {"external": "2e794f5faf0638c6ed3a949e249761cb11de2a9eaca173462a6fe4c5b6183c41", "generator": "6271480c6f1c8ad6528b43826b9e78f9358dd9a3706bb9406a574a18da5cf5c0"}}
+{
+ "device": "cpu",
+ "infer_mps_batch256_T1_ms_per_example": 0.15828944742679596,
+ "infer_mps_batch256_T2_ms_per_example": 0.2585146576166153,
+ "infer_mps_batch256_T4_ms_per_example": 0.4894416779279709,
+ "infer_mps_batch256_T6_ms_per_example": 0.7018279284238815,
+ "infer_mps_batch256_T8_ms_per_example": 0.9277258068323135,
+ "infer_mps_batch256_T16_ms_per_example": 1.8442505970597267,
+ "external_full_step_s": 0.11288785934448242,
+ "external_edit_step_s": 0.12677216529846191,
+ "adapt_K4_LoRA_Adam_s": 0.28089118003845215,
+ "adapt_K4_Adam_dense_s": 0.39359307289123535,
+ "adapt_K4_G1_s": 0.382479190826416,
+ "meta_step_G1_K4_mb4_s": 0.4483530521392822,
+ "episode_generation_s_per_meta_step_cpu": 0.0018067359924316406,
+ "eval_episode_frozen_s": 0.01022791862487793,
+ "eval_episode_G1_adapt_s": 0.13330411911010742,
+ "infer_cpu1thread_batch1_T1_ms": 0.3631114959716797,
+ "infer_cpu1thread_batch1_T2_ms": 0.6620883941650391,
+ "infer_cpu1thread_batch1_T4_ms": 1.2652873992919922,
+ "infer_cpu1thread_batch1_T6_ms": 1.8641948699951172,
+ "infer_cpu1thread_batch1_T8_ms": 2.4640560150146484,
+ "infer_cpu1thread_batch1_T16_ms": 4.883289337158203,
+ "adapt_K4_LoRA_Adam_cpu1thread_s": 0.5568408966064453,
+ "adapt_K4_G1_cpu1thread_s": 0.6809248924255371,
+ "flops": {
+  "per_loop_6x6": 62866432,
+  "adapt_K4_support16_mean": 87931650048.0,
+  "inference_T8_mean": 458986496.0
+ }
+}
+smoke ok stage_profile 23.3
+smoke ok stage_s1 0.5
+smoke ok stage_specialists 1.1
+{
+ "alpha": 0.83375,
+ "headroom": {
+  "R": {
+   "H": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "W_ref": 4.0,
+   "W_spec": 4.0,
+   "passes": false
+  },
+  "SH": {
+   "H": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "W_ref": 5.375,
+   "W_spec": 5.375,
+   "passes": false
+  },
+  "RM": {
+   "H": -0.125,
+   "lo": -0.25,
+   "hi": 0.0,
+   "W_ref": 4.5,
+   "W_spec": 4.625,
+   "passes": false
+  },
+  "DN": {
+   "H": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "W_ref": 4.125,
+   "W_spec": 4.125,
+   "passes": false
+  },
+  "n_families_passing": 0,
+  "gate_passes": false
+ },
+ "generic": {
+  "mean": 0.03125,
+  "lo": 0.0,
+  "hi": 0.09375,
+  "n_seeds": 1,
+  "n_tasks": [
+   8
+  ],
+  "seed_variance_measured": false
+ }
+}
+smoke ok stage_gate_full 0.8
+smoke ok stage_rank4 1.2
+{
+ "rank4_headroom": {
+  "R": {
+   "H": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "W_ref": 4.0,
+   "W_spec": 4.0,
+   "passes": false
+  },
+  "SH": {
+   "H": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "W_ref": 5.375,
+   "W_spec": 5.375,
+   "passes": false
+  },
+  "RM": {
+   "H": -0.125,
+   "lo": -0.25,
+   "hi": 0.0,
+   "W_ref": 4.375,
+   "W_spec": 4.5,
+   "passes": false
+  },
+  "DN": {
+   "H": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "W_ref": 4.125,
+   "W_spec": 4.125,
+   "passes": false
+  },
+  "n_families_passing": 0,
+  "gate_passes": false
+ }
+}
+smoke ok stage_gate_rank 0.7
+SGD_dense 0.09486832980505139 3.562
+Adam_dense 0.0003 3.562
+LoRA_SGD 0.01 4.125
+LoRA_Adam 0.0001 4.125
+smoke ok stage_tune 13.6
+0.01 0.0 0.0 True
+smoke ok stage_overfit 4.7
+0.01 4.125 True
+smoke ok stage_pilot 2.5
+smoke complete; sealed accesses: 0

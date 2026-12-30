@@ -1,0 +1,220 @@
+{
+ "distribution": {
+  "val_in": {
+   "R": {
+    "episodes": 32,
+    "d_mean": 6.09716796875,
+    "d_max": 15,
+    "d_p90": 9.0,
+    "unreachable_share": 0.73583984375
+   },
+   "SH": {
+    "episodes": 32,
+    "d_mean": 6.9384765625,
+    "d_max": 20,
+    "d_p90": 12.0,
+    "unreachable_share": 0.80126953125
+   },
+   "RM": {
+    "episodes": 32,
+    "d_mean": 5.55029296875,
+    "d_max": 18,
+    "d_p90": 9.0,
+    "unreachable_share": 0.85107421875
+   },
+   "DN": {
+    "episodes": 32,
+    "d_mean": 3.8896484375,
+    "d_max": 13,
+    "d_p90": 6.0,
+    "unreachable_share": 0.9580078125
+   }
+  },
+  "val_out": {
+   "DG": {
+    "episodes": 32,
+    "d_mean": 6.2392578125,
+    "d_max": 18,
+    "d_p90": 9.0,
+    "unreachable_share": 0.81689453125
+   }
+  },
+  "val_hard": {
+   "SH": {
+    "episodes": 32,
+    "d_mean": 14.705078125,
+    "d_max": 20,
+    "d_p90": 16.0,
+    "unreachable_share": 0.607421875
+   }
+  },
+  "val_ret": {
+   "base_5dr": {
+    "episodes": 1,
+    "d_mean": 5.583984375,
+    "d_max": 16,
+    "d_p90": 10.0,
+    "unreachable_share": null
+   }
+  },
+  "test_in": {
+   "R": {
+    "episodes": 25,
+    "d_mean": 5.64375,
+    "d_max": 15,
+    "d_p90": 9.0,
+    "unreachable_share": 0.783125
+   },
+   "SH": {
+    "episodes": 25,
+    "d_mean": 6.56,
+    "d_max": 16,
+    "d_p90": 11.0,
+    "unreachable_share": 0.775625
+   },
+   "RM": {
+    "episodes": 25,
+    "d_mean": 5.333125,
+    "d_max": 16,
+    "d_p90": 9.0,
+    "unreachable_share": 0.885625
+   },
+   "DN": {
+    "episodes": 25,
+    "d_mean": 4.05875,
+    "d_max": 12,
+    "d_p90": 7.0,
+    "unreachable_share": 0.944375
+   }
+  },
+  "test_out": {
+   "SV": {
+    "episodes": 50,
+    "d_mean": 6.568125,
+    "d_max": 19,
+    "d_p90": 11.0,
+    "unreachable_share": 0.8478125
+   },
+   "SP": {
+    "episodes": 50,
+    "d_mean": 10.7321875,
+    "d_max": 22,
+    "d_p90": 15.0,
+    "unreachable_share": 0.6178125
+   }
+  },
+  "test_hard": {
+   "SH": {
+    "episodes": 50,
+    "d_mean": 14.6578125,
+    "d_max": 19,
+    "d_p90": 16.0,
+    "unreachable_share": 0.6165625
+   }
+  },
+  "test_ret": {
+   "base_5dr": {
+    "episodes": 1,
+    "d_mean": 5.564453125,
+    "d_max": 15,
+    "d_p90": 9.0,
+    "unreachable_share": null
+   }
+  }
+ },
+ "exclusion": {
+  "prior_union": 146696,
+  "per_split": {
+   "val_in": {
+    "overlap_with_exclusion_before_write": 0,
+    "rejected_by_exclusion_or_duplicate": 195
+   },
+   "val_out": {
+    "overlap_with_exclusion_before_write": 0,
+    "rejected_by_exclusion_or_duplicate": 150
+   },
+   "val_hard": {
+    "overlap_with_exclusion_before_write": 0,
+    "rejected_by_exclusion_or_duplicate": 539
+   },
+   "val_ret": {
+    "overlap_with_exclusion_before_write": 0,
+    "rejected_by_exclusion_or_duplicate": 0
+   },
+   "test_in": {
+    "overlap_with_exclusion_before_write": 0,
+    "rejected_by_exclusion_or_duplicate": 2454
+   },
+   "test_out": {
+    "overlap_with_exclusion_before_write": 0,
+    "rejected_by_exclusion_or_duplicate": 946
+   },
+   "test_hard": {
+    "overlap_with_exclusion_before_write": 0,
+    "rejected_by_exclusion_or_duplicate": 8302
+   },
+   "test_ret": {
+    "overlap_with_exclusion_before_write": 0,
+    "rejected_by_exclusion_or_duplicate": 0
+   }
+  },
+  "prior_sources": {
+   "5dr_dev": 320,
+   "5dr_train": 145303,
+   "5dr_profile": 384,
+   "7a_probes": 760
+  },
+  "prior_overlaps": {
+   "5dr_dev&5dr_train": 0,
+   "5dr_dev&5dr_profile": 0,
+   "5dr_dev&7a_probes": 0,
+   "5dr_train&7a_probes": 14,
+   "5dr_profile&5dr_train": 57,
+   "5dr_profile&7a_probes": 0
+  }
+ },
+ "heuristic_exact_validation_only": {
+  "val_in": {
+   "R": {
+    "copy": 0.0,
+    "fill_all_empty": 0.26416015625,
+    "geodesic_le4": 0.22265625,
+    "geodesic_le8": 0.875
+   },
+   "SH": {
+    "copy": 0.0,
+    "fill_all_empty": 0.19873046875,
+    "geodesic_le4": 0.29443359375,
+    "geodesic_le8": 0.69970703125
+   },
+   "RM": {
+    "copy": 0.0,
+    "fill_all_empty": 0.14892578125,
+    "geodesic_le4": 0.38671875,
+    "geodesic_le8": 0.85546875
+   },
+   "DN": {
+    "copy": 0.0,
+    "fill_all_empty": 0.0419921875,
+    "geodesic_le4": 0.693359375,
+    "geodesic_le8": 0.97314453125
+   }
+  },
+  "val_out": {
+   "DG": {
+    "copy": 0.0,
+    "fill_all_empty": 0.18310546875,
+    "geodesic_le4": 0.23876953125,
+    "geodesic_le8": 0.85546875
+   }
+  },
+  "val_hard": {
+   "SH": {
+    "copy": 0.0,
+    "fill_all_empty": 0.392578125,
+    "geodesic_le4": 0.0,
+    "geodesic_le8": 0.0
+   }
+  }
+ }
+}

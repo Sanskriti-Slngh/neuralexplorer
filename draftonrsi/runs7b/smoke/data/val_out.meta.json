@@ -1,0 +1,1 @@
+[{"family": "DG", "theta": {"period": 3, "offset": 0, "orient": "main", "gap_rate": 0.3}, "key": ["val_out", "DG", "0"], "hard": false, "theta_attempts": 1, "d_support": [2, 8, 8, 9], "d_query": [9, 8, 6, 6], "unreachable_support": [true, true, true, false], "unreachable_query": [true, false, true, true], "rejected_by_exclusion_or_duplicate": 0}]

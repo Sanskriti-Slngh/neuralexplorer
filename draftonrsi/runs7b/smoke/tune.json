@@ -1,0 +1,410 @@
+{
+ "selection": "mean val_in W (1 episodes per family), K = 4; ties -> smaller lr",
+ "by_method": {
+  "SGD_dense": {
+   "scores_K4": {
+    "0.01": 4.0,
+    "0.03": 3.6875,
+    "0.09486832980505139": 3.5625
+   },
+   "extension_points": [
+    0.09486832980505139
+   ],
+   "selected": 0.09486832980505139,
+   "still_at_edge": true,
+   "K8_diagnostic_at_selected_lr": {
+    "n": 16,
+    "acc_by_loop": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.3125,
+     "4": 0.6875,
+     "5": 0.875,
+     "6": 0.875,
+     "7": 0.9375,
+     "8": 0.9375,
+     "9": 0.9375,
+     "10": 0.9375,
+     "11": 0.9375,
+     "12": 0.9375,
+     "13": 0.9375,
+     "14": 0.9375,
+     "15": 0.9375,
+     "16": 0.9375
+    },
+    "W": 3.375,
+    "first_correct_mean_if_any": 3.8666666666666667,
+    "never_correct_share": 0.0625,
+    "sustained_to_16_mean_if_any": 4.2,
+    "sustained_to_tmax_mean_if_any": 4.2,
+    "correct_at_tmax_then_wrong_later": 0.0,
+    "transitions": {
+     "1->2": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "2->3": {
+      "wrong_to_correct": 0.3125,
+      "correct_to_wrong": 0.0
+     },
+     "3->4": {
+      "wrong_to_correct": 0.4375,
+      "correct_to_wrong": 0.0625
+     },
+     "4->5": {
+      "wrong_to_correct": 0.25,
+      "correct_to_wrong": 0.0625
+     },
+     "5->6": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "6->7": {
+      "wrong_to_correct": 0.0625,
+      "correct_to_wrong": 0.0
+     },
+     "7->8": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "8->9": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "9->10": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "10->11": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "11->12": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "12->13": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "13->14": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "14->15": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "15->16": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     }
+    }
+   }
+  },
+  "Adam_dense": {
+   "scores_K4": {
+    "0.0001": 3.875,
+    "0.0003": 3.5625,
+    "0.0009486832980505138": 3.875
+   },
+   "extension_points": [
+    0.0009486832980505138
+   ],
+   "selected": 0.0003,
+   "still_at_edge": false,
+   "K8_diagnostic_at_selected_lr": {
+    "n": 16,
+    "acc_by_loop": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0625,
+     "4": 0.6875,
+     "5": 0.9375,
+     "6": 0.9375,
+     "7": 1.0,
+     "8": 1.0,
+     "9": 1.0,
+     "10": 1.0,
+     "11": 1.0,
+     "12": 1.0,
+     "13": 1.0,
+     "14": 1.0,
+     "15": 1.0,
+     "16": 1.0
+    },
+    "W": 3.375,
+    "first_correct_mean_if_any": 4.25,
+    "never_correct_share": 0.0,
+    "sustained_to_16_mean_if_any": 4.4375,
+    "sustained_to_tmax_mean_if_any": 4.4375,
+    "correct_at_tmax_then_wrong_later": 0.0,
+    "transitions": {
+     "1->2": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "2->3": {
+      "wrong_to_correct": 0.0625,
+      "correct_to_wrong": 0.0
+     },
+     "3->4": {
+      "wrong_to_correct": 0.625,
+      "correct_to_wrong": 0.0
+     },
+     "4->5": {
+      "wrong_to_correct": 0.3125,
+      "correct_to_wrong": 0.0625
+     },
+     "5->6": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "6->7": {
+      "wrong_to_correct": 0.0625,
+      "correct_to_wrong": 0.0
+     },
+     "7->8": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "8->9": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "9->10": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "10->11": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "11->12": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "12->13": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "13->14": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "14->15": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "15->16": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     }
+    }
+   }
+  },
+  "LoRA_SGD": {
+   "scores_K4": {
+    "0.01": 4.125,
+    "0.03": 4.125,
+    "0.0031622776601683794": 4.1875
+   },
+   "extension_points": [
+    0.0031622776601683794
+   ],
+   "selected": 0.01,
+   "still_at_edge": false,
+   "K8_diagnostic_at_selected_lr": {
+    "n": 16,
+    "acc_by_loop": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0625,
+     "4": 0.3125,
+     "5": 0.75,
+     "6": 0.9375,
+     "7": 0.9375,
+     "8": 0.875,
+     "9": 0.875,
+     "10": 0.875,
+     "11": 0.875,
+     "12": 0.875,
+     "13": 0.875,
+     "14": 0.875,
+     "15": 0.875,
+     "16": 0.875
+    },
+    "W": 4.125,
+    "first_correct_mean_if_any": 4.9375,
+    "never_correct_share": 0.0,
+    "sustained_to_16_mean_if_any": 4.714285714285714,
+    "sustained_to_tmax_mean_if_any": 4.714285714285714,
+    "correct_at_tmax_then_wrong_later": 0.0,
+    "transitions": {
+     "1->2": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "2->3": {
+      "wrong_to_correct": 0.0625,
+      "correct_to_wrong": 0.0
+     },
+     "3->4": {
+      "wrong_to_correct": 0.25,
+      "correct_to_wrong": 0.0
+     },
+     "4->5": {
+      "wrong_to_correct": 0.4375,
+      "correct_to_wrong": 0.0
+     },
+     "5->6": {
+      "wrong_to_correct": 0.1875,
+      "correct_to_wrong": 0.0
+     },
+     "6->7": {
+      "wrong_to_correct": 0.0625,
+      "correct_to_wrong": 0.0625
+     },
+     "7->8": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0625
+     },
+     "8->9": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "9->10": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "10->11": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "11->12": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "12->13": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "13->14": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "14->15": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "15->16": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     }
+    }
+   }
+  },
+  "LoRA_Adam": {
+   "scores_K4": {
+    "0.0001": 4.125,
+    "0.0003": 4.125,
+    "3.1622776601683795e-05": 4.1875
+   },
+   "extension_points": [
+    3.1622776601683795e-05
+   ],
+   "selected": 0.0001,
+   "still_at_edge": false,
+   "K8_diagnostic_at_selected_lr": {
+    "n": 16,
+    "acc_by_loop": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0625,
+     "4": 0.3125,
+     "5": 0.75,
+     "6": 0.9375,
+     "7": 0.9375,
+     "8": 0.875,
+     "9": 0.875,
+     "10": 0.875,
+     "11": 0.875,
+     "12": 0.875,
+     "13": 0.875,
+     "14": 0.875,
+     "15": 0.875,
+     "16": 0.875
+    },
+    "W": 4.125,
+    "first_correct_mean_if_any": 4.9375,
+    "never_correct_share": 0.0,
+    "sustained_to_16_mean_if_any": 4.714285714285714,
+    "sustained_to_tmax_mean_if_any": 4.714285714285714,
+    "correct_at_tmax_then_wrong_later": 0.0,
+    "transitions": {
+     "1->2": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "2->3": {
+      "wrong_to_correct": 0.0625,
+      "correct_to_wrong": 0.0
+     },
+     "3->4": {
+      "wrong_to_correct": 0.25,
+      "correct_to_wrong": 0.0
+     },
+     "4->5": {
+      "wrong_to_correct": 0.4375,
+      "correct_to_wrong": 0.0
+     },
+     "5->6": {
+      "wrong_to_correct": 0.1875,
+      "correct_to_wrong": 0.0
+     },
+     "6->7": {
+      "wrong_to_correct": 0.0625,
+      "correct_to_wrong": 0.0625
+     },
+     "7->8": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0625
+     },
+     "8->9": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "9->10": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "10->11": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "11->12": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "12->13": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "13->14": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "14->15": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     },
+     "15->16": {
+      "wrong_to_correct": 0.0,
+      "correct_to_wrong": 0.0
+     }
+    }
+   }
+  }
+ },
+ "lr0_for_generator": 0.0001
+}

@@ -1,0 +1,32 @@
+{
+ "device": "mps",
+ "infer_mps_batch256_T1_ms_per_example": 0.04438962787389755,
+ "infer_mps_batch256_T2_ms_per_example": 0.08182786405086517,
+ "infer_mps_batch256_T4_ms_per_example": 0.14938227832317352,
+ "infer_mps_batch256_T6_ms_per_example": 0.20415987819433212,
+ "infer_mps_batch256_T8_ms_per_example": 0.27308985590934753,
+ "infer_mps_batch256_T16_ms_per_example": 0.5263602361083031,
+ "external_full_step_s": 0.044695138931274414,
+ "external_edit_step_s": 0.05815410614013672,
+ "adapt_K4_LoRA_Adam_s": 0.13194537162780762,
+ "adapt_K4_Adam_dense_s": 0.18235206604003906,
+ "adapt_K4_G1_s": 0.26764798164367676,
+ "meta_step_G1_K4_mb4_s": 1.3516340255737305,
+ "episode_generation_s_per_meta_step_cpu": 0.3334541320800781,
+ "eval_episode_frozen_s": 0.04591822624206543,
+ "eval_episode_G1_adapt_s": 0.2301487922668457,
+ "mps_driver_allocated_GB": 1.387986944,
+ "infer_cpu1thread_batch1_T1_ms": 0.3609657287597656,
+ "infer_cpu1thread_batch1_T2_ms": 0.6668567657470703,
+ "infer_cpu1thread_batch1_T4_ms": 1.2650489807128906,
+ "infer_cpu1thread_batch1_T6_ms": 1.9178390502929688,
+ "infer_cpu1thread_batch1_T8_ms": 2.5289058685302734,
+ "infer_cpu1thread_batch1_T16_ms": 5.001068115234375,
+ "adapt_K4_LoRA_Adam_cpu1thread_s": 0.5617778301239014,
+ "adapt_K4_G1_cpu1thread_s": 0.6919829845428467,
+ "flops": {
+  "per_loop_6x6": 62866432,
+  "adapt_K4_support16_mean": 88277876736.0,
+  "inference_T8_mean": 462430976.0
+ }
+}

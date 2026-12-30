@@ -1,0 +1,13 @@
+{
+ "cap_s": 2400.0,
+ "runs": [
+  {
+   "name": "task7b:profile",
+   "start": 1798593467.965386,
+   "wall_s": 20.69,
+   "status": "ok",
+   "pid": 32377
+  }
+ ],
+ "used_s": 20.69
+}

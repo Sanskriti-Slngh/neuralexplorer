@@ -1,0 +1,14 @@
+{
+ "external": {
+  "episodes_per_family": 1200,
+  "s": 32.5
+ },
+ "generator": {
+  "meta_steps": 150,
+  "s": 9.0
+ },
+ "sha256": {
+  "external": "199deffae5b8a877c51c9c77e61d4d9af2ce519ee2e4f010572a14cff4412f35",
+  "generator": "a0d66d5ed010939cc902fb10e2f217934024f1d59781269e5313dbc9b32bf69e"
+ }
+}

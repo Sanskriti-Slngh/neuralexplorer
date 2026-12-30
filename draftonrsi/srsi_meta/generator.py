@@ -77,7 +77,10 @@ class UpdateGenerator(nn.Module):
         for l, (name, (o, i)) in enumerate(zip(space.names, space.shapes)):
             parts = name.split(".")
             mt = MOD_TYPES.get(parts[-1], (0, 0))                               # neutral for non-grid models (Task 6C)
-            blk = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 0
+            # block index = the integer after a "blocks" segment (Task 7B fix: the flood model's names are blocks.i.*;
+            # identical to the former parts[2] for the grid inducer's backbone/encoder.blocks.i.* and 0 for the linear model)
+            bi = [k + 1 for k, s in enumerate(parts[:-1]) if s == "blocks"]
+            blk = int(parts[bi[0]]) if bi and parts[bi[0]].isdigit() else 0
             net = 1.0 if name.startswith("encoder") else 0.0
             d = [math.log(i) / math.log(512), math.log(o) / math.log(512), net, float(blk), float(mt[0]), float(mt[1])]
             desc.append(d)
