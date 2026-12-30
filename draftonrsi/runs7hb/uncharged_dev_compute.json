@@ -1,0 +1,6 @@
+{"note": "Task 7H-B development CPU work not charged to runs7hb/cpu_ledger.json (cap 300 s); measured with /usr/bin/time (user+sys) unless estimated. No GPU work used so far.",
+ "entries": [
+  {"what": "tests/test_task7hb.py, 2 runs", "cpu_s": 15.0, "kind": "estimated", "detail": "about 5 s wall each"},
+  {"what": "development smoke run (every stage at toy size on CPU, 4 threads)", "cpu_s": 419.6, "kind": "measured"}],
+ "total_cpu_s": 434.6,
+ "decision": "the recorded charged smoke run was NOT repeated: at about 420 CPU-s it alone would exceed the 300 CPU-s cap"}
