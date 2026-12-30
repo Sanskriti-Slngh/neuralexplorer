@@ -94,7 +94,7 @@ def test_gd_calibration_rule_and_gating():
     r = TF.calibrate_gd(ENV, MODEL, SPACE, "I0", S.FrozenVerifier(), lrs=(1e-3, 10.0), n_batches=1, n_con=2, n_ho=2)
     ok = [lr for lr in (1e-3, 10.0) if r["per_lr"][str(lr)]["no_reversal"]]
     assert (r["selected_lr"] in ok) if ok else r["selected_lr"] is None
-    assert TF.EXP_CAP == 0.0                                                             # substantive stages gated until approval
+    assert TF.EXP_CAP == 2000.0                                                          # approved cap (I0 + I1)
 
 
 def test_functional_norm_matching():

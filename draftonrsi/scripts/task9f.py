@@ -107,20 +107,19 @@ def external_meta_train(env, model, space, gen, iface, task_fn, steps, lr, meta_
 def calibrate_gd(env, model, space, iface_name, v, lrs=(1e-3, 3e-3, 1e-2, 3e-2), n_batches=3, n_con=16, n_ho=64, K_self=2):
     """Plain 2-step GD on the performance gradient, per lr: held-out AULC gain and the reversal diagnostic
     cos(step2, step1). Rule: among lrs with cos(step2, step1) > 0 on every batch, pick the largest mean gain."""
-    iface = S.IFACES[iface_name]; g = gen_for(space, iface_name); th = S.get_editable(g, iface); res = {}
-    for lr in lrs:
-        rows = []
-        for b in range(n_batches):
-            cons = mixed(env, (f"{NS}_calgd_con", iface_name, b), n_con); ho = mixed(env, (f"{NS}_calgd_ho", iface_name, b), n_ho)
-            g1s, _, _ = S.performance_gradient(env, model, space, g, th, cons, iface=iface)
+    iface = S.IFACES[iface_name]; g = gen_for(space, iface_name); th = S.get_editable(g, iface); rows = {str(lr): [] for lr in lrs}
+    for b in range(n_batches):
+        cons = mixed(env, (f"{NS}_calgd_con", iface_name, b), n_con); ho = mixed(env, (f"{NS}_calgd_ho", iface_name, b), n_ho)
+        g1s, _, _ = S.performance_gradient(env, model, space, g, th, cons, iface=iface)
+        S.set_editable(g, th, iface); base = np.mean([m["aulc"] for m in v.metrics(env, model, space, g, ho)])   # once per batch
+        for lr in lrs:
             st1 = [-lr * x for x in g1s]
             g2s, _, _ = S.performance_gradient(env, model, space, g, [a + d for a, d in zip(th, st1)], cons, iface=iface)
             st2 = [-lr * x for x in g2s]; delta = [a + c for a, c in zip(st1, st2)]
-            S.set_editable(g, th, iface); base = np.mean([m["aulc"] for m in v.metrics(env, model, space, g, ho)])
             S.set_editable(g, [a + d for a, d in zip(th, delta)], iface); cand = np.mean([m["aulc"] for m in v.metrics(env, model, space, g, ho)])
             S.set_editable(g, th, iface)
-            rows.append({"gain": float(base - cand), "cos_step2_step1": S._cos(S.flat(st2), S.flat(st1)), "norm": float(S.flat(delta).norm())})
-        res[str(lr)] = {"rows": rows, "mean_gain": float(np.mean([r["gain"] for r in rows])), "no_reversal": all(r["cos_step2_step1"] > 0 for r in rows)}
+            rows[str(lr)].append({"gain": float(base - cand), "cos_step2_step1": S._cos(S.flat(st2), S.flat(st1)), "norm": float(S.flat(delta).norm())})
+    res = {k: {"rows": r, "mean_gain": float(np.mean([x["gain"] for x in r])), "no_reversal": all(x["cos_step2_step1"] > 0 for x in r)} for k, r in rows.items()}
     ok = [lr for lr in lrs if res[str(lr)]["no_reversal"]]
     best = max(ok, key=lambda lr: res[str(lr)]["mean_gain"]) if ok else None
     return {"per_lr": res, "selected_lr": best, "arm_G_lrs": [best / 3, best, best * 3] if best else []}
@@ -182,7 +181,9 @@ def proposal_sensitivity(env, model, space, iface_name, rel=0.05, n_con=16, K_se
 
 
 # ---------------------------------------------------------------- substantive stages (implemented for review; NOT run in this task)
-EXP_LEDGER, EXP_CAP = OUT / "exp_ledger.json", 0.0           # cap set only after approval: any substantive call fails until then
+EXP_LEDGER, EXP_CAP = OUT / "exp_ledger.json", 2000.0        # APPROVED 2026-12-30: I0 + I1, 3 seeds, 6 generations, ~2,000 CPU-s; I2 deferred
+FINAL_N = 32                                                 # final-set size per set (the preregistered "smaller final sets" option)
+RESERVE_S = 340.0                                            # final evaluation (~31 versions) + analysis
 HELD9F = [f"H9F{i}" for i in range(4)]
 
 
@@ -211,11 +212,16 @@ def stage_headroom(iface_name, seed, steps=240, pilot_steps=100, lrs=(1e-3, 3e-3
     """External AdamW meta-training of interface parameters on FRESH mixed tasks (9C C-arm budget: 240 x 8); meta-lr by a
     100-step pilot scored on validation; final model evaluated later on the 9F final sets."""
     env, model, space = setup(); v = S.FrozenVerifier(); iface = S.IFACES[iface_name]
-    val = mixed(env, (f"{NS}_head_val",), 32); scores = {}
-    for lr in lrs:
-        g = gen_for(space, iface_name)
-        external_meta_train(env, model, space, g, iface, lambda s_, j: T9D.mixed_task(env, (f"{NS}_head_pilot", iface_name, lr), s_ * 8 + j), pilot_steps, lr)
-        scores[lr] = float(np.mean([m["aulc"] for m in v.metrics(env, model, space, g, val)]))
+    val = mixed(env, (f"{NS}_head_val",), 32); pf = OUT / "headroom" / f"pilot_{iface_name}.json"; (OUT / "headroom").mkdir(parents=True, exist_ok=True)
+    if pf.exists():                                                         # the pilot does not depend on the seed: run once per interface
+        scores = {float(k): x for k, x in json.loads(pf.read_text()).items()}
+    else:
+        scores = {}
+        for lr in lrs:
+            g = gen_for(space, iface_name)
+            external_meta_train(env, model, space, g, iface, lambda s_, j: T9D.mixed_task(env, (f"{NS}_head_pilot", iface_name, lr), s_ * 8 + j), pilot_steps, lr)
+            scores[lr] = float(np.mean([m["aulc"] for m in v.metrics(env, model, space, g, val)]))
+        pf.write_text(json.dumps({str(k): x for k, x in scores.items()}))
     lr = min(scores, key=lambda x: (scores[x], x))
     g = gen_for(space, iface_name)
     external_meta_train(env, model, space, g, iface, lambda s_, j: T9D.mixed_task(env, (f"{NS}_head_train", iface_name, seed), s_ * 8 + j), steps, lr)
@@ -231,7 +237,16 @@ def stage_run(iface_name, seed, n_gens=6, arms=("C", "D", "B", "G")):
     cal = json.loads((OUT / f"calibrate_gd_{iface_name}.json").read_text())
     cfg = S.GenConfig(**{**{k: (tuple(x) if isinstance(x, list) else x) for k, x in cfgd.items()}, "iface": iface_name, "gd_lrs": tuple(cal["arm_G_lrs"])})
     rep, rep_ret = mixed(env, (f"{NS}_report", iface_name, seed), cfg.n_report), orig(env, (f"{NS}_report_ret", iface_name, seed), cfg.n_report_ret)
-    R = {"iface": iface_name, "seed": seed, "arms": {}}
+    est = len(arms) * n_gens * 8.5
+    if EXP_CAP - exp_used_live() - RESERVE_S < est:
+        (OUT / f"run_{iface_name}_s{seed}.json").write_text(json.dumps({"skipped": True, "reason": "budget", "est_s": est, "used": exp_used_live()})); return
+    R = {"iface": iface_name, "seed": seed, "arms": {}}; cache = {}
+
+    def rep_of(a):                                                          # reporting only when the head changes
+        key = (a.name, a.store.head)
+        if key not in cache:
+            S.set_editable(a.obj, a.store.theta(a.store.head), a.iface); cache[key] = report(env, model, space, a.obj, v, rep, rep_ret)
+        return cache[key]
     C, D = Arm("C", iface_name, space, seed), Arm("D", iface_name, space, seed)
     hist = {"C": [], "D": []}
     for gen in range(n_gens):
@@ -246,16 +261,105 @@ def stage_run(iface_name, seed, n_gens=6, arms=("C", "D", "B", "G")):
         else:
             od = generation(D, gen, env, model, space, v, cfg, seed); od["shared_with_C"] = False
         for a, o in ((C, oc), (D, od)):
-            S.set_editable(a.obj, a.store.theta(a.store.head), a.iface); hist[a.name].append({"gen": gen, "out": o, "head": a.store.head, "report": report(env, model, space, a.obj, v, rep, rep_ret)})
+            hist[a.name].append({"gen": gen, "out": o, "head": a.store.head, "report": rep_of(a)})
     for a in (C, D):
-        R["arms"][a.name] = {"history": hist[a.name], "head": a.store.head, "head_theta": S.flat(a.store.theta(a.store.head)).tolist()}
+        R["arms"][a.name] = {"history": hist[a.name], "head": a.store.head, "head_theta": S.flat(a.store.theta(a.store.head)).tolist(),
+                             "initial_report": rep_of(Arm(a.name, iface_name, space, seed, root=OUT / "tmp_init"))}
     for name in [x for x in arms if x in ("B", "G")]:
         a = Arm(name, iface_name, space, seed); h = []
         for gen in range(n_gens):
-            o = generation(a, gen, env, model, space, v, cfg, seed); S.set_editable(a.obj, a.store.theta(a.store.head), a.iface)
-            h.append({"gen": gen, "out": o, "head": a.store.head, "report": report(env, model, space, a.obj, v, rep, rep_ret)})
+            o = generation(a, gen, env, model, space, v, cfg, seed)
+            h.append({"gen": gen, "out": o, "head": a.store.head, "report": rep_of(a)})
         R["arms"][name] = {"history": h, "head": a.store.head, "head_theta": S.flat(a.store.theta(a.store.head)).tolist()}
     (OUT / f"run_{iface_name}_s{seed}.json").write_text(json.dumps(R, indent=1, default=float))
+
+
+_LIVE = {"c0": None, "base": 0.0}
+
+
+def exp_used_live():
+    return _LIVE["base"] + (time.process_time() - _LIVE["c0"] if _LIVE["c0"] is not None else 0.0)
+
+
+def stage_calibrate_gd_cli(iface_name):
+    env, model, space = setup(); r = calibrate_gd(env, model, space, iface_name, S.FrozenVerifier())
+    (OUT / f"calibrate_gd_{iface_name}.json").write_text(json.dumps(r, indent=1, default=float)); print(iface_name, r["selected_lr"], {k: (round(x["mean_gain"], 5), x["no_reversal"]) for k, x in r["per_lr"].items()})
+
+
+def load_headroom(space, iface_name, seed):
+    d = torch.load(OUT / "headroom" / f"{iface_name}_s{seed}.pt", weights_only=False); g = gen_for(space, iface_name)
+    S.set_editable(g, S.unflat(d["theta"], S.IFACES[iface_name]), S.IFACES[iface_name]); return g
+
+
+def stage_sensitivity():
+    """S3: (a) perturbation sensitivity of self-proposals; (b) updater x object matrix per interface at matched FUNCTIONAL
+    edit norm (immediate gains) and subsequent proposal ability (9E C measure). Identical cached starting gradients."""
+    env, model, space = setup(); v = S.FrozenVerifier(); res = {"a": {}, "b": {}}
+    for I in ("I0", "I1"):
+        res["a"][I] = {"G1": proposal_sensitivity(env, model, space, I)}
+        hv = load_headroom(space, I, 0)
+        res["a"][I]["external_s0"] = _sens_for_gen(env, model, space, I, hv)
+    target_fn = 0.01                                                        # matched functional norm: 1% relative change of induced solver edits
+    for I in ("I0", "I1"):
+        iface = S.IFACES[I]; updaters = {"G1": gen_for(space, I), **{f"ext_{I}_s{s}": load_headroom(space, I, s) for s in (0, 1, 2)}}
+        objects = {"G1": gen_for(space, I), f"ext_{I}_s0": load_headroom(space, I, 0)}
+        probe = mixed(env, (f"{NS}_fnprobe", I), 4); M = {}
+        for oname, obj in objects.items():
+            th = S.get_editable(obj, iface); ss = S.SelfSpace(th, iface, S.iface_ref_norms(obj, iface))
+            cons = mixed(env, (f"{NS}_mx_con", I, oname), 16); ev = mixed(env, (f"{NS}_mx_ev", I, oname), 32); rt = orig(env, (f"{NS}_mx_rt", I, oname), 12)
+            first = S.performance_gradient(env, model, space, obj, th, cons, iface=iface)
+            base = {"m": v.metrics(env, model, space, obj, ev), "r": v.retention(env, model, space, obj, rt)}
+            M[oname] = {}
+            for uname, U in updaters.items():
+                d, lg = S.propose_learned(env, model, space, U, obj, th, cons, 2, ss, first=first)
+                dm, info = match_functional(env, model, space, obj, th, d, iface, probe, target_fn)
+                S.set_editable(obj, [a + x for a, x in zip(th, dm)], iface)
+                m = v.metrics(env, model, space, obj, ev); r = v.retention(env, model, space, obj, rt); S.set_editable(obj, th, iface)
+                M[oname][uname] = {"raw_norm": float(S.flat(d).norm()), "cos_first_neg_grad": lg["cos_with_first_neg_grad"], "proposal_vec": lg["proposal_vec"],
+                                   "functional_match": info, **{k: float(np.mean([a[k] - b[k] for a, b in zip(base["m"], m)])) for k in ("aulc", "k8", "k16")},
+                                   "ret": float(np.mean(np.array(base["r"]) - np.array(r)))}
+        res["b"][I] = M
+        (OUT / "sensitivity.json").write_text(json.dumps(res, indent=1, default=float)); print("matrix", I, flush=True)
+    (OUT / "sensitivity.json").write_text(json.dumps(res, indent=1, default=float))
+
+
+def _sens_for_gen(env, model, space, I, U):
+    """proposal_sensitivity with an arbitrary updater module (the externally trained interface version)."""
+    out = {}
+    iface = S.IFACES[I]; obj = gen_for(space, I); th = S.get_editable(obj, iface); ss = S.SelfSpace(th, iface, S.iface_ref_norms(obj, iface))
+    cons = mixed(env, (f"{NS}_sens", I), 16); first = S.performance_gradient(env, model, space, obj, th, cons, iface=iface)
+    d0, _ = S.propose_learned(env, model, space, U, obj, th, cons, 2, ss, first=first); base = S.flat(d0); rng = np.random.default_rng(7)
+    for pname in [e[0] for e in iface]:
+        Up = gen_for(space, I); Up.load_state_dict(U.state_dict()); p = dict(Up.named_parameters())[pname]
+        with torch.no_grad():
+            z = torch.tensor(rng.standard_normal(p.numel()), dtype=p.dtype).reshape(p.shape)
+            ref = float(Up.coord2.base.weight.norm()) if pname == "coord2.lora_B" else max(float(p.norm()), 1e-3)
+            if pname == "coord2.lora_B":
+                p.copy_(p + z * (0.05 * ref / float((z @ Up.coord2.lora_A).norm())))
+            else:
+                p.add_(z * (0.05 * ref / float(z.norm())))
+        d1, _ = S.propose_learned(env, model, space, Up, obj, th, cons, 2, ss, first=first)
+        out[pname] = {"rel_change": float((S.flat(d1) - base).norm() / base.norm()), "cos_to_unperturbed": S._cos(S.flat(d1), base)}
+    return out
+
+
+def stage_final():
+    env, model, space = setup(); v = S.FrozenVerifier(); sets = final_sets_9f(env, FINAL_N); res = {}
+    def ev(g):
+        return {k: v.metrics(env, model, space, g, ts) for k, ts in sets.items()}
+    res["A"] = ev(T9.load_g1(space))
+    for I in ("I0", "I1"):
+        for s_ in (0, 1, 2):
+            if (OUT / "headroom" / f"{I}_s{s_}.pt").exists():
+                res[f"ext_{I}_s{s_}"] = ev(load_headroom(space, I, s_))
+            rf = OUT / f"run_{I}_s{s_}.json"
+            if rf.exists():
+                R = json.loads(rf.read_text())
+                for arm, a in R.get("arms", {}).items():
+                    g = gen_for(space, I); S.set_editable(g, S.unflat(torch.tensor(a["head_theta"], dtype=torch.float64), S.IFACES[I]), S.IFACES[I])
+                    res[f"{arm}_{I}_s{s_}"] = ev(g)
+            (OUT / "final_eval.json").write_text(json.dumps(res, indent=1, default=float))
+    (OUT / "final_eval.json").write_text(json.dumps(res, indent=1, default=float)); print("final done", len(res))
 
 
 # ---------------------------------------------------------------- stages run in THIS task
@@ -309,5 +413,11 @@ if __name__ == "__main__":
         with CPUBudget(LEDGER, CAP, f"task9f:{st}"):
             {"tests": stage_tests, "profile": stage_profile, "smoke": stage_smoke}[st]()
         sys.exit(0)
-    with CPUBudget(EXP_LEDGER, EXP_CAP, "task9f-exp:" + ":".join(sys.argv[1:])):      # EXP_CAP = 0 until approval
-        {"headroom": lambda: stage_headroom(sys.argv[2], int(sys.argv[3])), "run": lambda: stage_run(sys.argv[2], int(sys.argv[3]))}[st]()
+    with CPUBudget(EXP_LEDGER, EXP_CAP, "task9f-exp:" + ":".join(sys.argv[1:])):
+        _LIVE["base"] = sum(r["cpu_s"] for r in json.loads(EXP_LEDGER.read_text())["runs"]); _LIVE["c0"] = time.process_time()
+        if st == "analyze":
+            from scripts import task9f_analyze as AN
+            AN.main()
+        else:
+            {"calibrate_gd": lambda: stage_calibrate_gd_cli(sys.argv[2]), "headroom": lambda: stage_headroom(sys.argv[2], int(sys.argv[3])),
+             "sensitivity": stage_sensitivity, "run": lambda: stage_run(sys.argv[2], int(sys.argv[3])), "final": stage_final}[st]()

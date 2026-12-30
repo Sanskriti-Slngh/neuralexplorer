@@ -1,0 +1,39 @@
+{
+ "config": {
+  "K_self": 2,
+  "n_batches": 2,
+  "n_construct": 16,
+  "scales": [
+   0.01,
+   0.03,
+   0.1
+  ],
+  "radius_rel": 0.1,
+  "scale_mode": "post",
+  "n_select": 24,
+  "n_accept": 64,
+  "n_retain": 32,
+  "n_report": 48,
+  "n_report_ret": 24,
+  "adamw_lr": 0.003,
+  "adamw_lrs": [
+   0.001,
+   0.003,
+   0.01
+  ]
+ },
+ "verifier": {
+  "Ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "clip_hi": 1.5,
+  "eps_k16": 0.005,
+  "eps_ret": 0.01,
+  "alpha_total": 0.05
+ },
+ "frozen_from": "runs9d/frozen_config.json (Task 9D frozen rule, unchanged); 9F varies only iface and gd_lrs"
+}
