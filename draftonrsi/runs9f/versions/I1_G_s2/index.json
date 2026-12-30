@@ -1,0 +1,85 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "37ba733d5265c8afef2249da6b2ca386e05e2ace92fac55dc7d0e30aa1c60c8e",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_8b294f201f4f": {
+   "parent": "G1",
+   "status": "committed",
+   "hash": "8b294f201f4ffaeefb46ad3ce26f53dd9e47518d4946255f0645003dca8fa93a",
+   "gen": 0,
+   "meta": {
+    "arm": "G",
+    "candidate": "b1_gd0.01"
+   },
+   "decision": {
+    "accepted": "v0_8b294f201f4f",
+    "incumbent": "G1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v2_f29549823f23": {
+   "parent": "v0_8b294f201f4f",
+   "status": "rejected",
+   "hash": "f29549823f234130ccb7b50e021196df678680e230c9c0a1074117f28a72d5fa",
+   "gen": 2,
+   "meta": {
+    "arm": "G",
+    "candidate": "b1_gd0.01"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v3_a5878895addb": {
+   "parent": "v0_8b294f201f4f",
+   "status": "committed",
+   "hash": "a5878895addb63713f0bc5f9a9e35a42e266771e1912b38a270fa45bf29c3164",
+   "gen": 3,
+   "meta": {
+    "arm": "G",
+    "candidate": "b0_gd0.03"
+   },
+   "decision": {
+    "accepted": "v3_a5878895addb",
+    "incumbent": "v0_8b294f201f4f",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v4_3a91d42fad58": {
+   "parent": "v3_a5878895addb",
+   "status": "committed",
+   "hash": "3a91d42fad5805d8ebb08658d3047b03b9df5384bef9000f58d585d4333b04ac",
+   "gen": 4,
+   "meta": {
+    "arm": "G",
+    "candidate": "b1_gd0.0033333333333333335"
+   },
+   "decision": {
+    "accepted": "v4_3a91d42fad58",
+    "incumbent": "v3_a5878895addb",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v5_61e8b64b7d00": {
+   "parent": "v4_3a91d42fad58",
+   "status": "rejected",
+   "hash": "61e8b64b7d007bf20df567a44aaacfa10a6cdfa4c7fcbd158414a5e768248082",
+   "gen": 5,
+   "meta": {
+    "arm": "G",
+    "candidate": "b1_gd0.03"
+   },
+   "reason": "provisional verification failed"
+  }
+ },
+ "head": "v4_3a91d42fad58"
+}

@@ -1,0 +1,90 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "37ba733d5265c8afef2249da6b2ca386e05e2ace92fac55dc7d0e30aa1c60c8e",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_8fc032c7f7a2": {
+   "parent": "G1",
+   "status": "committed",
+   "hash": "8fc032c7f7a2b3618a09fc7c8b0fe6a6ed9cf6445c53d0c5e6acb6cf4b73b36b",
+   "gen": 0,
+   "meta": {
+    "arm": "B",
+    "candidate": "b1_lr0.01"
+   },
+   "decision": {
+    "accepted": "v0_8fc032c7f7a2",
+    "incumbent": "G1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v1_5973d000267d": {
+   "parent": "v0_8fc032c7f7a2",
+   "status": "rejected",
+   "hash": "5973d000267d527db6aa382c9967b2cb00b057fb178b2dc2ab54048211817a6c",
+   "gen": 1,
+   "meta": {
+    "arm": "B",
+    "candidate": "b1_lr0.001"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v2_88646150d198": {
+   "parent": "v0_8fc032c7f7a2",
+   "status": "committed",
+   "hash": "88646150d1985f32e40d962a33a1d83a9e33795058374f8d61e8d27f79ee4b5c",
+   "gen": 2,
+   "meta": {
+    "arm": "B",
+    "candidate": "b0_lr0.01"
+   },
+   "decision": {
+    "accepted": "v2_88646150d198",
+    "incumbent": "v0_8fc032c7f7a2",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v3_4f772a708ca6": {
+   "parent": "v2_88646150d198",
+   "status": "rejected",
+   "hash": "4f772a708ca642d143bc1a01bf2193edfc43f6102815d8f96d80da8ee5ab9263",
+   "gen": 3,
+   "meta": {
+    "arm": "B",
+    "candidate": "b1_lr0.001"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v4_744a5914ff0a": {
+   "parent": "v2_88646150d198",
+   "status": "rejected",
+   "hash": "744a5914ff0a6c37351f3cf72a82ddf00693a44cdc196654a1dfe23257214f7e",
+   "gen": 4,
+   "meta": {
+    "arm": "B",
+    "candidate": "b1_lr0.01"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v5_f56e0fb22f0e": {
+   "parent": "v2_88646150d198",
+   "status": "rejected",
+   "hash": "f56e0fb22f0eba96c9127419b20b886d81c3bd664df231eaa421ae7a2278871f",
+   "gen": 5,
+   "meta": {
+    "arm": "B",
+    "candidate": "b0_lr0.01"
+   },
+   "reason": "provisional verification failed"
+  }
+ },
+ "head": "v2_88646150d198"
+}

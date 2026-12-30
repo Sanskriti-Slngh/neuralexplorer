@@ -6,4 +6,4 @@ tests/test_task9f.py::test_reference_norm_for_lora_B
     assert abs(r[5] - float(g.coord2.base.weight.norm())) < 1e-12 and abs(r[4] - float(g.coord2.lora_A.norm())) < 1e-12
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-9 passed, 1 warning in 1.61s
+9 passed, 1 warning in 1.58s

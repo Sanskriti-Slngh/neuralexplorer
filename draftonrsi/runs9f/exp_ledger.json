@@ -1,0 +1,114 @@
+{
+ "cap_s": 2000.0,
+ "runs": [
+  {
+   "name": "task9f-exp:calibrate_gd:I0",
+   "cpu_s": 20.5,
+   "status": "ok",
+   "pid": 58164
+  },
+  {
+   "name": "task9f-exp:calibrate_gd:I1",
+   "cpu_s": 21.37,
+   "status": "ok",
+   "pid": 58175
+  },
+  {
+   "name": "task9f-exp:headroom:I0:0",
+   "cpu_s": 23.45,
+   "status": "ok",
+   "pid": 58199
+  },
+  {
+   "name": "task9f-exp:headroom:I0:1",
+   "cpu_s": 12.69,
+   "status": "ok",
+   "pid": 58232
+  },
+  {
+   "name": "task9f-exp:headroom:I0:2",
+   "cpu_s": 12.64,
+   "status": "ok",
+   "pid": 58249
+  },
+  {
+   "name": "task9f-exp:headroom:I1:0",
+   "cpu_s": 25.44,
+   "status": "ok",
+   "pid": 58275
+  },
+  {
+   "name": "task9f-exp:headroom:I1:1",
+   "cpu_s": 13.66,
+   "status": "ok",
+   "pid": 58287
+  },
+  {
+   "name": "task9f-exp:headroom:I1:2",
+   "cpu_s": 13.46,
+   "status": "ok",
+   "pid": 58294
+  },
+  {
+   "name": "task9f-exp:sensitivity",
+   "cpu_s": 22.23,
+   "status": "ok",
+   "pid": 58305
+  },
+  {
+   "name": "task9f-exp:run:I0:0",
+   "cpu_s": 133.18,
+   "status": "ok",
+   "pid": 58315
+  },
+  {
+   "name": "task9f-exp:run:I1:0",
+   "cpu_s": 135.44,
+   "status": "ok",
+   "pid": 58354
+  },
+  {
+   "name": "task9f-exp:run:I0:1",
+   "cpu_s": 140.73,
+   "status": "ok",
+   "pid": 58392
+  },
+  {
+   "name": "task9f-exp:run:I1:1",
+   "cpu_s": 151.15,
+   "status": "ok",
+   "pid": 58424
+  },
+  {
+   "name": "task9f-exp:run:I0:2",
+   "cpu_s": 158.97,
+   "status": "ok",
+   "pid": 58695
+  },
+  {
+   "name": "task9f-exp:run:I1:2",
+   "cpu_s": 155.58,
+   "status": "ok",
+   "pid": 58763
+  },
+  {
+   "name": "task9f-exp:final",
+   "cpu_s": 297.49,
+   "status": "ok",
+   "pid": 58938
+  },
+  {
+   "name": "task9f-exp:recur9f",
+   "cpu_s": 41.87,
+   "status": "ok",
+   "pid": 59183
+  },
+  {
+   "name": "task9f-exp:analyze",
+   "cpu_s": 6.93,
+   "status": "ok",
+   "pid": 59194
+  }
+ ],
+ "used_s": 1386.78
+}

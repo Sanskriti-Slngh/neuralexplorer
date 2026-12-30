@@ -1,0 +1,46 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "37ba733d5265c8afef2249da6b2ca386e05e2ace92fac55dc7d0e30aa1c60c8e",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_7cf11ea48ec1": {
+   "parent": "G1",
+   "status": "committed",
+   "hash": "7cf11ea48ec1bf1384542847efd5fed7609b384d7113907b4dcf637d256bb994",
+   "gen": 0,
+   "meta": {
+    "arm": "D",
+    "shared_with_C": true
+   },
+   "decision": {
+    "accepted": "v0_7cf11ea48ec1",
+    "incumbent": "G1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v2_3450c0cb0653": {
+   "parent": "v0_7cf11ea48ec1",
+   "status": "committed",
+   "hash": "3450c0cb0653dc23b90f1f65f0d208bfd5e16ad67e3ff90412e2f320445bc773",
+   "gen": 2,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.1"
+   },
+   "decision": {
+    "accepted": "v2_3450c0cb0653",
+    "incumbent": "v0_7cf11ea48ec1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  }
+ },
+ "head": "v2_3450c0cb0653"
+}

@@ -1,0 +1,85 @@
+{
+ "counts": {
+  "I0_B": {
+   "accepted": 10,
+   "replicated": 10,
+   "certified": 0,
+   "grad_task_evals": 3456,
+   "cpu_s": 118.77480800000001
+  },
+  "I0_C": {
+   "accepted": 3,
+   "replicated": 3,
+   "certified": 0,
+   "grad_task_evals": 1152,
+   "cpu_s": 103.78499599999999
+  },
+  "I0_D": {
+   "accepted": 3,
+   "replicated": 3,
+   "certified": 0,
+   "grad_task_evals": 1152,
+   "cpu_s": 107.21897600000001
+  },
+  "I0_G": {
+   "accepted": 7,
+   "replicated": 5,
+   "certified": 0,
+   "grad_task_evals": 3456,
+   "cpu_s": 130.50234899999998
+  },
+  "I1_B": {
+   "accepted": 9,
+   "replicated": 7,
+   "certified": 0,
+   "grad_task_evals": 3456,
+   "cpu_s": 129.634613
+  },
+  "I1_C": {
+   "accepted": 3,
+   "replicated": 3,
+   "certified": 0,
+   "grad_task_evals": 1152,
+   "cpu_s": 103.488671
+  },
+  "I1_D": {
+   "accepted": 3,
+   "replicated": 3,
+   "certified": 0,
+   "grad_task_evals": 1152,
+   "cpu_s": 103.730887
+  },
+  "I1_G": {
+   "accepted": 7,
+   "replicated": 6,
+   "certified": 0,
+   "grad_task_evals": 3456,
+   "cpu_s": 134.14410000000004
+  }
+ },
+ "hyp": {
+  "mean": 4.985210712938122e-06,
+  "lo": -2.677430439985147e-05,
+  "hi": 4.5554903910027704e-05,
+  "n_seeds": 3,
+  "n_tasks": [
+   256,
+   256,
+   256
+  ],
+  "seed_variance_measured": true
+ },
+ "capacity": {
+  "mean": 0.00040161464562732857,
+  "lo": -0.00013944494587736652,
+  "hi": 0.0012965291030151746,
+  "n_seeds": 3,
+  "n_tasks": [
+   256,
+   256,
+   256
+  ],
+  "seed_variance_measured": true
+ },
+ "cpu": 1379.85
+}

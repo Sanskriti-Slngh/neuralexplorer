@@ -1,0 +1,90 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7b6b8d57654680ff785c6a34c4e6acb2c412fcab80c32bd293af600057192f7c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_ddfdad60f6a9": {
+   "parent": "G1",
+   "status": "committed",
+   "hash": "ddfdad60f6a96cab5a8a383c0c84b99bafdfc088a143de3bb5dbc4feed2d7dcf",
+   "gen": 0,
+   "meta": {
+    "arm": "G",
+    "candidate": "b0_gd0.03"
+   },
+   "decision": {
+    "accepted": "v0_ddfdad60f6a9",
+    "incumbent": "G1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v1_94ee2ca1de20": {
+   "parent": "v0_ddfdad60f6a9",
+   "status": "rejected",
+   "hash": "94ee2ca1de203dbc479f3372fabbcef7dd6774f5d52ffccf2fd0b47254b20a9b",
+   "gen": 1,
+   "meta": {
+    "arm": "G",
+    "candidate": "b0_gd0.03"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v2_ea3eb9f527f8": {
+   "parent": "v0_ddfdad60f6a9",
+   "status": "committed",
+   "hash": "ea3eb9f527f84461008df095ec5f163a77f4f08e509644ad223655de26b4e9a3",
+   "gen": 2,
+   "meta": {
+    "arm": "G",
+    "candidate": "b1_gd0.01"
+   },
+   "decision": {
+    "accepted": "v2_ea3eb9f527f8",
+    "incumbent": "v0_ddfdad60f6a9",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v3_3cab1f8e6084": {
+   "parent": "v2_ea3eb9f527f8",
+   "status": "rejected",
+   "hash": "3cab1f8e608405a371ce7266833e8ac597afba4ff59d166ae98a54a60d4df7b7",
+   "gen": 3,
+   "meta": {
+    "arm": "G",
+    "candidate": "b1_gd0.01"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v4_630f21248365": {
+   "parent": "v2_ea3eb9f527f8",
+   "status": "rejected",
+   "hash": "630f21248365da0508ef2ddd16e277f424d3e018c1a0959364d42834bf7cb32f",
+   "gen": 4,
+   "meta": {
+    "arm": "G",
+    "candidate": "b1_gd0.01"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v5_36134ec00869": {
+   "parent": "v2_ea3eb9f527f8",
+   "status": "rejected",
+   "hash": "36134ec008696ab05a45c611a8d0fe092e892cb0c39d6b605fcd9213ee84570e",
+   "gen": 5,
+   "meta": {
+    "arm": "G",
+    "candidate": "b1_gd0.01"
+   },
+   "reason": "provisional verification failed"
+  }
+ },
+ "head": "v2_ea3eb9f527f8"
+}

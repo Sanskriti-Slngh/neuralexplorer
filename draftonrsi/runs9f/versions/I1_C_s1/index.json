@@ -1,0 +1,51 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "37ba733d5265c8afef2249da6b2ca386e05e2ace92fac55dc7d0e30aa1c60c8e",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_c91d0428bde7": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "c91d0428bde70c9b9d4435c8d485b7f2256aa9b7a7c0472d6a44a083ef92c04b",
+   "gen": 0,
+   "meta": {
+    "arm": "C",
+    "candidate": "b1_x0.1"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v1_cd14a95eaab3": {
+   "parent": "G1",
+   "status": "committed",
+   "hash": "cd14a95eaab3b48ab3603ad0632ba5802dc6f56c25ae9bacc56797a9f44ed186",
+   "gen": 1,
+   "meta": {
+    "arm": "C",
+    "candidate": "b0_x0.03"
+   },
+   "decision": {
+    "accepted": "v1_cd14a95eaab3",
+    "incumbent": "G1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v5_a0dabf693396": {
+   "parent": "v1_cd14a95eaab3",
+   "status": "rejected",
+   "hash": "a0dabf6933966964a81591646dbae5b39cac0047043e1f4d2acf9f00b57a4be1",
+   "gen": 5,
+   "meta": {
+    "arm": "C",
+    "candidate": "b1_x0.01"
+   },
+   "reason": "provisional verification failed"
+  }
+ },
+ "head": "v1_cd14a95eaab3"
+}

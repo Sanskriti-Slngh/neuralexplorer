@@ -1,0 +1,78 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "37ba733d5265c8afef2249da6b2ca386e05e2ace92fac55dc7d0e30aa1c60c8e",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_df35ee23eb86": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "df35ee23eb86074d92f5c8bc6af996a961e3feb858ce69b69bb5e0fd62bedfbd",
+   "gen": 0,
+   "meta": {
+    "arm": "D",
+    "shared_with_C": true
+   },
+   "reason": "shared with C"
+  },
+  "v1_d516311868ab": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "d516311868ab154b23351c8493f79230888e9f35f3822204fea36dd5da5bb32e",
+   "gen": 1,
+   "meta": {
+    "arm": "D",
+    "shared_with_C": true
+   },
+   "reason": "shared with C"
+  },
+  "v2_9ccb079a061e": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "9ccb079a061e565359328c67f80eddce141e55f8a64129afa968753b0a1e190e",
+   "gen": 2,
+   "meta": {
+    "arm": "D",
+    "shared_with_C": true
+   },
+   "reason": "shared with C"
+  },
+  "v3_bba670af2d7a": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "bba670af2d7aefd50c1fac5b284707e500eea8a6ff5d6fbe4a8d2cdd40b0cc6c",
+   "gen": 3,
+   "meta": {
+    "arm": "D",
+    "shared_with_C": true
+   },
+   "reason": "shared with C"
+  },
+  "v4_ee5842bf3023": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "ee5842bf3023f2dcd5f89ba80145944b6b3155a5e06d8889c97ad4a58edebede",
+   "gen": 4,
+   "meta": {
+    "arm": "D",
+    "shared_with_C": true
+   },
+   "reason": "shared with C"
+  },
+  "v5_a04970bd4fae": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "a04970bd4faeb3a16c0f2b6417049a604461548a1a4b3243d3fed06fdf159031",
+   "gen": 5,
+   "meta": {
+    "arm": "D",
+    "shared_with_C": true
+   },
+   "reason": "shared with C"
+  }
+ },
+ "head": "G1"
+}

@@ -343,6 +343,48 @@ def _sens_for_gen(env, model, space, I, U):
     return out
 
 
+def stage_recur9f():
+    """S3 (subsequent proposal ability, the 9E C measure; run after the final evaluation if budget remains): for each updater U
+    (G1, external interface versions, final C and D heads): U' = U + 0.03 x (U's self-proposal for itself, interface I); then U and
+    U' propose for G1 on independent fresh tasks; gains at matched functional norm on 32 fresh tasks; C = gain(U') - gain(U).
+    Also records cos(U's proposal, G1's proposal) on identical inputs: the measurable effect of U's modifications on proposals."""
+    env, model, space = setup(); v = S.FrozenVerifier(); res = json.loads((OUT / "recur9f.json").read_text()) if (OUT / "recur9f.json").exists() else {}
+    for I in ("I0", "I1"):
+        iface = S.IFACES[I]; g1 = gen_for(space, I); th = S.get_editable(g1, iface); ss = S.SelfSpace(th, iface, S.iface_ref_norms(g1, iface))
+        cons_self = mixed(env, (f"{NS}_rc_self", I), 16); cons_ref = mixed(env, (f"{NS}_rc_con", I), 16); ev = mixed(env, (f"{NS}_rc_ev", I), 32)
+        probe = mixed(env, (f"{NS}_rc_probe", I), 4); first = S.performance_gradient(env, model, space, g1, th, cons_ref, iface=iface)
+        S.set_editable(g1, th, iface); base = v.metrics(env, model, space, g1, ev)
+        d_g1, _ = S.propose_learned(env, model, space, gen_for(space, I), g1, th, cons_ref, 2, ss, first=first)
+        ups = {"G1": gen_for(space, I)}
+        for s_ in (0, 1, 2):
+            if (OUT / "headroom" / f"{I}_s{s_}.pt").exists():
+                ups[f"ext_{I}_s{s_}"] = load_headroom(space, I, s_)
+            rf = OUT / f"run_{I}_s{s_}.json"
+            if rf.exists() and "arms" in json.loads(rf.read_text()):
+                for arm in ("C", "D"):
+                    u = gen_for(space, I); S.set_editable(u, S.unflat(torch.tensor(json.loads(rf.read_text())["arms"][arm]["head_theta"], dtype=torch.float64), iface), iface)
+                    ups[f"{arm}_{I}_s{s_}"] = u
+        def ref_gain(U):
+            d, lg = S.propose_learned(env, model, space, U, g1, th, cons_ref, 2, ss, first=first)
+            dm, info = match_functional(env, model, space, g1, th, d, iface, probe, 0.01)
+            S.set_editable(g1, [a + x for a, x in zip(th, dm)], iface); m = v.metrics(env, model, space, g1, ev); S.set_editable(g1, th, iface)
+            return float(np.mean([a["aulc"] - b["aulc"] for a, b in zip(base, m)])), d
+        for uname, U in ups.items():
+            key = f"{I}|{uname}"
+            if key in res:
+                continue
+            if EXP_CAP - exp_used_live() < 15:
+                res["_stopped_for_budget"] = True; break
+            obj = gen_for(space, I); obj.load_state_dict(U.state_dict()); thu = S.get_editable(U, iface)
+            d_self, _ = S.propose_learned(env, model, space, U, obj, thu, cons_self, 2, ss)
+            Up = gen_for(space, I); Up.load_state_dict(U.state_dict()); S.set_editable(Up, [a + 0.03 * x for a, x in zip(thu, d_self)], iface)
+            gU, dU = ref_gain(U); gUp, _ = ref_gain(Up)
+            res[key] = {"gain_U": gU, "gain_Uprime": gUp, "C": gUp - gU, "cos_proposal_vs_G1": S._cos(S.flat(dU), S.flat(d_g1)),
+                        "rel_diff_proposal_vs_G1": float((S.flat(dU) - S.flat(d_g1)).norm() / S.flat(d_g1).norm())}
+            (OUT / "recur9f.json").write_text(json.dumps(res, indent=1, default=float))
+    (OUT / "recur9f.json").write_text(json.dumps(res, indent=1, default=float)); print("recur9f done", len(res))
+
+
 def stage_final():
     env, model, space = setup(); v = S.FrozenVerifier(); sets = final_sets_9f(env, FINAL_N); res = {}
     def ev(g):
@@ -420,4 +462,5 @@ if __name__ == "__main__":
             AN.main()
         else:
             {"calibrate_gd": lambda: stage_calibrate_gd_cli(sys.argv[2]), "headroom": lambda: stage_headroom(sys.argv[2], int(sys.argv[3])),
-             "sensitivity": stage_sensitivity, "run": lambda: stage_run(sys.argv[2], int(sys.argv[3])), "final": stage_final}[st]()
+             "sensitivity": stage_sensitivity, "run": lambda: stage_run(sys.argv[2], int(sys.argv[3])), "final": stage_final,
+             "recur9f": stage_recur9f}[st]()
