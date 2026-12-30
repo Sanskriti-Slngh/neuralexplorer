@@ -71,3 +71,21 @@ def test_leave_no_arc_or_sealed_imports():
     src = (Path(T.__file__)).read_text() + Path(E9.__file__).read_text()
     for bad in ("arc_tgi", "final_transfer", "srsi_data", "arc_dsl"):
         assert bad not in src
+
+
+def test_mixed_stream_covers_all_families_for_every_rank():
+    env = E9.Env9C(); fn = T.mixed_stream(env, 0, "t"); seen = {}
+    for idx in range(8 * 12):
+        task = fn(idx // 8, idx % 8)
+        if task["kind"] == "structured":
+            seen.setdefault(task["rank"], set()).add(task["family"])
+    assert all(seen[r] == set(E9.NEW_FAMILIES["construct"]) for r in (1, 2, 3, 4)), seen
+
+
+def test_e_anchor_is_g1_across_cycles():
+    env, model, space = T.setup(); g = T.load_g1(space); a0 = [p.detach().clone() for n, p in g.named_parameters() if T.editable(n, "small")]
+    fn = lambda s, j: env.task9("t", "unstructured", None, 3, s * 2 + j)
+    for _ in range(2):
+        T.meta_train(env, model, space, g, fn, 2, 0.5, "small", bound_rel=0.01, meta_batch=2, anchor=a0)
+    d = float((T.flat(g, "small") - torch.cat([a.reshape(-1) for a in a0])).norm())
+    assert d <= 0.01 * T.g1_edit_norm(space, "small") * (1 + 1e-9)

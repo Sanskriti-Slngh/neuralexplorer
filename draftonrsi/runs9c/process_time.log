@@ -14,3 +14,19 @@ sys 0.11
 real 3.26
 user 3.12
 sys 0.11
+== pilot
+== tune
+== tune_ext
+(pilot)
+real 25.41
+user 24.96
+sys 0.18
+(tune grid; overwritten log, from earlier console: user 27.12 sys 0.14)
+user 27.12
+sys 0.14
+(tune extension)
+real 3.29
+user 2.78
+sys 0.15
+== run 0
+== run 0 (stopped for amendment 1; conservative 56 s charged in ledger)

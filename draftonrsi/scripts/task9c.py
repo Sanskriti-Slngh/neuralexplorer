@@ -100,7 +100,7 @@ def jload(path, default=None):
 
 
 # ---------------------------------------------------------------- bounded, subset-restricted meta-training
-def meta_train(env, model, space, gen, task_fn, steps, lr, subset, bound_rel=None, meta_batch=8, warm=0.05, floor=0.05):
+def meta_train(env, model, space, gen, task_fn, steps, lr, subset, bound_rel=None, meta_batch=8, warm=0.05, floor=0.05, anchor=None):
     """First-order meta-training of the editable generator subset (AdamW, warm-up + cosine, grad clip 1.0, as 6C-T).
     bound_rel: L2 ball around the stage-start editable vector, radius bound_rel * ||editable(G1)|| (projection after
     every step). Non-editable parameters keep requires_grad False and are verified unchanged."""
@@ -108,7 +108,7 @@ def meta_train(env, model, space, gen, task_fn, steps, lr, subset, bound_rel=Non
     for n, p in gen.named_parameters():
         p.requires_grad_(editable(n, subset))
     params = [p for n, p in gen.named_parameters() if editable(n, subset)]
-    anchor = [p.detach().clone() for p in params]
+    anchor = [p.detach().clone() for p in params] if anchor is None else [a.detach().clone() for a in anchor]
     frozen0 = {n: p.detach().clone() for n, p in gen.named_parameters() if not editable(n, subset)}
     radius = None if bound_rel is None else bound_rel * g1_edit_norm(space, subset)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0, betas=(0.9, 0.95))
@@ -272,23 +272,48 @@ LR_GRID = T6.LR_GRID
 def stage_tune():
     env, model, space = setup(); prof = jload(OUT / "profile.json"); vs = E9.val_sets(env, P["n_val"])
     ratio = {n: prof["G1_per_update_ms"] / prof[f"{n}_per_update_ms"] for n in T6.CONV}
-    res = {"per_update_cost_ratio_G1_over": ratio, "by_method": {}}
+    prev = jload(OUT / "tune.json", {"by_method": {}})["by_method"]          # reuse already-computed validation scores
+    res = {"per_update_cost_ratio_G1_over": ratio, "by_method": {},
+           "rule": "6C grid plus the 6C bounded half-decade extension (at most 2 points) when the best rate is at a grid edge"}
     for name, cls in T6.CONV.items():
         Ks = sorted(set(KS + [min(256, int(k * ratio[name])) for k in (8, 16)]))
         res["by_method"][name] = {}
         for k in Ks:
-            sc = {}
-            for lr in LR_GRID[name]:
-                e = eval_rule(env, model, space, (lambda lr=lr, cls=cls: cls(lr)), vs, [k])
-                sc[lr] = float(np.mean([np.mean(v[str(k)]) for v in e.values()]))
-            best = min(sc, key=lambda lr: (sc[lr], lr))
-            res["by_method"][name][str(k)] = {"scores": sc, "selected": best, "at_edge": best in (min(sc), max(sc))}
+            sc = {float(a): b for a, b in prev.get(name, {}).get(str(k), {}).get("scores", {}).items()}
+
+            def score(lr):
+                if lr not in sc:
+                    e = eval_rule(env, model, space, (lambda lr=lr, cls=cls: cls(lr)), vs, [k])
+                    sc[lr] = float(np.mean([np.mean(v[str(k)]) for v in e.values()]))
+                return sc[lr]
+            orig = {lr: score(lr) for lr in LR_GRID[name]}
+            added = []
+            for _ in range(T6.MAX_EXTENSIONS):
+                cur = {lr: sc[lr] for lr in list(orig) + added}
+                best = min(cur, key=lambda lr: (cur[lr], lr))
+                if best == min(cur):
+                    new = best / 10 ** 0.5
+                elif best == max(cur):
+                    new = best * 10 ** 0.5
+                else:
+                    break
+                score(new); added.append(new)
+            cur = {lr: sc[lr] for lr in list(orig) + added}
+            best = min(cur, key=lambda lr: (cur[lr], lr))
+            res["by_method"][name][str(k)] = {"scores": cur, "extension_points": added, "selected": best, "at_edge": best in (min(cur), max(cur))}
     jdump(OUT / "tune.json", res); print(json.dumps({m: {k: v["selected"] for k, v in d.items()} for m, d in res["by_method"].items()}))
 
 
 def mixed_stream(env, seed, ns="cstream"):
+    """Amendment 1: the family index advances once per pass over the 8 cells, so every structured RANK cycles through
+    ALL 6 construction families (the original indexing tied family parity to rank: each rank saw only 3 families)."""
     fams = E9.NEW_FAMILIES["construct"]
-    return lambda s, j: E9.cell_task(env, ns, E9.MIXED[(s * 8 + j) % 8], s * 8 + j, seed, fams)
+
+    def fn(s, j):
+        idx = s * 8 + j
+        kind, r = E9.MIXED[idx % 8]
+        return env.task9(ns, kind, fams[(idx // 8) % len(fams)] if kind == "structured" else None, r, idx, seed)
+    return fn
 
 
 def val_score(env, model, space, gen):
@@ -338,8 +363,17 @@ def run_arm(env, model, space, arm, seed, tseed, evals, sets_full, lr):
         return {f"{arm}": (g, meta_train(env, model, space, g, mixed_stream(env, seed), steps, lr, subset))}
     groups = stage_groups(env, seed)
     if kind == "E":
+        # Amendment 1: E matches D's optimisation pattern (3 cycles x steps/3, AdamW reset and warm-up + cosine per cycle)
+        # on the shuffled UNION of D's groups, with one global ball of radius 0.30 around G1 (anchor fixed at G1).
         g = load_g1(space); union = sum(groups.values(), [])
-        return {f"{arm}": (g, meta_train(env, model, space, g, finite_group_fn(union, tseed, mb), steps, lr, subset, P["bound_global"]))}
+        a0 = [p.detach().clone() for n, p in g.named_parameters() if editable(n, subset)]
+        logs = []
+        for cyc in range(1, P["stages"] + 1):
+            logs.append(meta_train(env, model, space, g, finite_group_fn(union, tseed * 10 + cyc, mb), steps // P["stages"], lr, subset,
+                                   P["bound_global"], anchor=a0))
+        lg = {"curve": [c for l_ in logs for c in l_["curve"]], "cycles": [{k: v for k, v in l_.items() if k != "names"} for l_ in logs],
+              "projections": sum(l_["projections"] for l_ in logs), "cpu_s": sum(l_["cpu_s"] for l_ in logs), "radius": logs[0]["radius"]}
+        return {f"{arm}": (g, lg)}
     out = {}; g = load_g1(space)
     for stage in sorted(groups):
         lg = meta_train(env, model, space, g, finite_group_fn(groups[stage], tseed * 10 + stage, mb), steps // P["stages"], lr, subset, P["bound_stage"])

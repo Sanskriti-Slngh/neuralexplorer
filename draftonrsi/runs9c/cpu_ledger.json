@@ -30,7 +30,37 @@
    "cpu_s": 2.57,
    "status": "ok",
    "pid": 54215
+  },
+  {
+   "name": "task9c:pilot",
+   "cpu_s": 24.44,
+   "status": "ok",
+   "pid": 54269
+  },
+  {
+   "name": "task9c:tune",
+   "cpu_s": 26.65,
+   "status": "ok",
+   "pid": 54286
+  },
+  {
+   "name": "task9c:tune",
+   "cpu_s": 2.26,
+   "status": "ok",
+   "pid": 54318
+  },
+  {
+   "name": "task9c:run:0",
+   "cpu_s": 56.0,
+   "status": "stopped_for_amendment_1 (conservative: wall-clock 09:48:31-09:49:27 charged as CPU; results superseded, not used)",
+   "pid": 54340
+  },
+  {
+   "name": "task9c:tests_amendment1",
+   "cpu_s": 0.7,
+   "status": "ok",
+   "pid": 54390
   }
  ],
- "used_s": 7.5
+ "used_s": 117.55
 }
