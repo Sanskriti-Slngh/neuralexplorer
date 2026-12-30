@@ -1,0 +1,10 @@
+{
+ "perf_grad_16_tasks_s": 0.09772100000000006,
+ "proposal_learned_s": 0.38606299999999993,
+ "proposal_adamw_s": 0.722904,
+ "verifier_curve_per_task_s": 0.019919500000000007,
+ "verifier_retention_per_task_s": 0.005032375000000006,
+ "est_generation_s": 8.105862000000002,
+ "est_final_report_per_version_s": 11.154920000000004,
+ "est_s3_control_per_seed_s": 15.074920000000004
+}

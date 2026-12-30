@@ -1,0 +1,72 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task9d:tests",
+   "cpu_s": 0.78,
+   "status": "error: SystemExit",
+   "pid": 54965
+  },
+  {
+   "name": "task9d:tests",
+   "cpu_s": 0.82,
+   "status": "ok",
+   "pid": 54992
+  },
+  {
+   "name": "task9d:profile",
+   "cpu_s": 1.44,
+   "status": "ok",
+   "pid": 55004
+  },
+  {
+   "name": "task9d:smoke",
+   "cpu_s": 3.04,
+   "status": "ok",
+   "pid": 55007
+  },
+  {
+   "name": "task9d:proposal_diagnostic",
+   "cpu_s": 1.84,
+   "status": "ok",
+   "pid": 55035
+  },
+  {
+   "name": "task9d:proposal_components",
+   "cpu_s": 0.42,
+   "status": "ok",
+   "pid": 55050
+  },
+  {
+   "name": "task9d:scale_calibration",
+   "cpu_s": 1.78,
+   "status": "ok",
+   "pid": 55102
+  },
+  {
+   "name": "task9d:kself_calibration",
+   "cpu_s": 2.43,
+   "status": "ok",
+   "pid": 55114
+  },
+  {
+   "name": "task9d:tests",
+   "cpu_s": 0.81,
+   "status": "ok",
+   "pid": 55134
+  },
+  {
+   "name": "task9d:tests",
+   "cpu_s": 0.82,
+   "status": "ok",
+   "pid": 55158
+  },
+  {
+   "name": "task9d:smoke",
+   "cpu_s": 4.77,
+   "status": "ok",
+   "pid": 55166
+  }
+ ],
+ "used_s": 18.95
+}

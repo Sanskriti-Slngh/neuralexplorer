@@ -1,0 +1,267 @@
+{
+ "note": "MECHANICAL DIAGNOSTIC on construction tasks only (not held-out; not a finding)",
+ "radius": 0.2868602704961786,
+ "theta_norm": 2.868602704961786,
+ "J0": 0.06820086627595859,
+ "learned_G1_updater": {
+  "norm": 0.445381155724393,
+  "per_tensor": [
+   0.2247029611185298,
+   0.15455608706049498,
+   0.34526178153342685,
+   0.06913516691144567
+  ],
+  "cos_with_neg_grad": -0.1245359901129167,
+  "log": [
+   {
+    "k": 1,
+    "objective": 0.06820086627595859,
+    "grad_norm": 0.2188903782682468,
+    "delta_norm": 0.34269820781236454
+   },
+   {
+    "k": 2,
+    "objective": 3.4475545778410743,
+    "grad_norm": 3.9847444170195527,
+    "delta_norm": 0.35617172804567887
+   },
+   {
+    "k": 3,
+    "objective": 0.6823403995697213,
+    "grad_norm": 14.60072690867569,
+    "delta_norm": 0.4297289039628151
+   },
+   {
+    "k": 4,
+    "objective": 0.7006766923966112,
+    "grad_norm": 12.284124904953512,
+    "delta_norm": 0.445381155724393
+   }
+  ],
+  "J_same_tasks_scale0.25": 0.08627995039613517,
+  "J_same_tasks_scale0.5": 0.16016273502833678,
+  "J_same_tasks_scale1.0": 0.2402809269178886,
+  "components_per_step": [
+   {
+    "k": 1,
+    "per_tensor": [
+     {
+      "conventional": 0.0517,
+      "learned": 0.0227,
+      "cos": 1.0
+     },
+     {
+      "conventional": 0.057,
+      "learned": 0.0228,
+      "cos": 0.934
+     },
+     {
+      "conventional": 0.2508,
+      "learned": 0.0926,
+      "cos": 0.588
+     },
+     {
+      "conventional": 0.0611,
+      "learned": 0.0256,
+      "cos": 0.81
+     }
+    ]
+   },
+   {
+    "k": 2,
+    "per_tensor": [
+     {
+      "conventional": 0.0738,
+      "learned": 0.0141,
+      "cos": 0.988
+     },
+     {
+      "conventional": 0.0382,
+      "learned": 0.0145,
+      "cos": 0.947
+     },
+     {
+      "conventional": 0.1879,
+      "learned": 0.1103,
+      "cos": 0.517
+     },
+     {
+      "conventional": 0.0234,
+      "learned": 0.021,
+      "cos": 0.982
+     }
+    ]
+   },
+   {
+    "k": 3,
+    "per_tensor": [
+     {
+      "conventional": 0.0452,
+      "learned": 0.0109,
+      "cos": 0.918
+     },
+     {
+      "conventional": 0.03,
+      "learned": 0.0123,
+      "cos": -0.709
+     },
+     {
+      "conventional": 0.2001,
+      "learned": 0.1177,
+      "cos": 0.547
+     },
+     {
+      "conventional": 0.0865,
+      "learned": 0.026,
+      "cos": 1.0
+     }
+    ]
+   },
+   {
+    "k": 4,
+    "per_tensor": [
+     {
+      "conventional": 0.0255,
+      "learned": 0.0172,
+      "cos": -0.977
+     },
+     {
+      "conventional": 0.023,
+      "learned": 0.0164,
+      "cos": -0.998
+     },
+     {
+      "conventional": 0.0259,
+      "learned": 0.065,
+      "cos": -0.474
+     },
+     {
+      "conventional": 0.0045,
+      "learned": 0.0068,
+      "cos": -0.23
+     }
+    ]
+   }
+  ]
+ },
+ "adamw_lr3e-3": {
+  "norm": 0.07550537387733357,
+  "per_tensor": [
+   0.016829071306625948,
+   0.0169147618083666,
+   0.07065502870700614,
+   0.01181531187446123
+  ],
+  "cos_with_neg_grad": 0.12964068094193126,
+  "log": [
+   {
+    "k": 1,
+    "objective": 0.06820086627595859,
+    "grad_norm": 0.2188903782682468,
+    "delta_norm": 0.02509797149798886
+   },
+   {
+    "k": 2,
+    "objective": 0.06896901787949798,
+    "grad_norm": 0.33657886838855366,
+    "delta_norm": 0.040174648425887895
+   },
+   {
+    "k": 3,
+    "objective": 0.06842655936304302,
+    "grad_norm": 0.21847141350032234,
+    "delta_norm": 0.057591287465307575
+   },
+   {
+    "k": 4,
+    "objective": 0.0692430056818086,
+    "grad_norm": 0.13094443582564927,
+    "delta_norm": 0.07550537387733357
+   }
+  ],
+  "J_same_tasks_scale0.25": 0.06784187593742058,
+  "J_same_tasks_scale0.5": 0.06873187687645363,
+  "J_same_tasks_scale1.0": 0.06971951686885167
+ },
+ "multipliers": {
+  "alpha": [
+   0.8248317971650774,
+   0.7188744258587993
+  ],
+  "sigma": [
+   1.325538916002014,
+   0.48303035753418244
+  ],
+  "alpha_x_sigma": [
+   1.0933466462981896,
+   0.34723817094475595
+  ],
+  "alpha_x_sigma_max": 1.0933466462981896,
+  "alpha_bound_saturated_share": 0.0,
+  "sigma_bound_saturated_share": 0.0
+ },
+ "scale_calibration": {
+  "proposal_norm": 0.445381155724393,
+  "heldout_J0": 0.07006054300378843,
+  "scale0.003": {
+   "step_norm": 0.0013361434671731792,
+   "J_construction": 0.06803074478418783,
+   "J_heldout_diag": 0.07031605760776408
+  },
+  "scale0.01": {
+   "step_norm": 0.00445381155724393,
+   "J_construction": 0.06818644602417831,
+   "J_heldout_diag": 0.07081493360260478
+  },
+  "scale0.03": {
+   "step_norm": 0.01336143467173179,
+   "J_construction": 0.06838540209531199,
+   "J_heldout_diag": 0.07269844714112683
+  },
+  "scale0.1": {
+   "step_norm": 0.04453811557243931,
+   "J_construction": 0.07392152211544822,
+   "J_heldout_diag": 0.08038587135687841
+  }
+ },
+ "kself_calibration": {
+  "K_self=1": {
+   "proposal_norm": 0.34269820770618264,
+   "cos_with_neg_grad": 0.8922161716463354,
+   "scale0.03": {
+    "step_norm": 0.01028094623118548,
+    "J_construction": 0.06893330456361127,
+    "J_heldout_diag": 0.06821838994050756
+   },
+   "scale0.1": {
+    "step_norm": 0.03426982077061826,
+    "J_construction": 0.08989571293341138,
+    "J_heldout_diag": 0.0845664180891047
+   },
+   "scale0.3": {
+    "step_norm": 0.1028094623118548,
+    "J_construction": 0.4937775774298931,
+    "J_heldout_diag": 0.4642719263269305
+   }
+  },
+  "K_self=2": {
+   "proposal_norm": 0.35617172720744594,
+   "cos_with_neg_grad": 0.4774387599657857,
+   "scale0.03": {
+    "step_norm": 0.010685151816223377,
+    "J_construction": 0.06751362661428613,
+    "J_heldout_diag": 0.0685963849775139
+   },
+   "scale0.1": {
+    "step_norm": 0.0356171727207446,
+    "J_construction": 0.07157641167717063,
+    "J_heldout_diag": 0.0701088516379044
+   },
+   "scale0.3": {
+    "step_norm": 0.10685151816223377,
+    "J_construction": 0.12339501703004221,
+    "J_heldout_diag": 0.1166561019100797
+   }
+  }
+ }
+}
