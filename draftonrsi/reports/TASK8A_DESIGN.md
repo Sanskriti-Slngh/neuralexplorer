@@ -1,5 +1,7 @@
 # Task 8A design: a computational-abstraction environment
 
+> **ARCHIVED (2026-12-29).** The reviewer decided not to proceed with Task 8B. This design is kept as a potential future computational-abstraction environment; nothing from it has been implemented, generated or trained. Current priority: Task 7H-A (`reports/TASK7HA_DESIGN.md`).
+
 **Scope:** design and literature inspection only. No training, no dataset generation, no implementation.
 
 **Task 7B is closed at `3399aa5`.**
