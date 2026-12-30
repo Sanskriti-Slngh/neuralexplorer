@@ -1,6 +1,6 @@
 # Task 9G design: self-modification dynamics and updater sensitivity (mechanism investigation)
 
-**Status:** design and preregistration only, for review. Branch `design/task9g`, from `e7a2cb3`.
+**Status:** design and preregistration only, for review (**revision 2**: the reviewer's Tests A–C added, §4A). Branch `design/task9g`, from `e7a2cb3`.
 - **Not done:** no new architecture, objective or training.
 - **Budget:** a CPU budget is requested in §6. Nothing beyond the read in §1 has run.
 
@@ -149,6 +149,75 @@ This answers whether **a learning signal can distinguish immediate improvement f
 
 Each would be useful only if the diagnostic shows ∂P/∂θ is non-negligible somewhere reachable.
 
+## 4A. Additional required tests (reviewer, revision 2)
+
+The investigation now has **two linked questions:**
+- Is there more to discover? (Test A)
+- Can the recursive mechanism reach it, and does it learn to improve its own proposals? (Tests B and C)
+
+**Environment.** Everything stays in the existing linear environment (d = 16, solver rank-4 edit space, frozen W₀) for controlled causal comparisons. G1 is **never weakened**: headroom comes only from the task distribution.
+
+### Test A: is there actually more to discover?
+
+**Candidate richer distributions.** Each is preregistered, uses fresh `9g_*` namespaces, and keeps every target representable in the rank-4 solver edit space:
+
+| id | distribution | rationale |
+|---|---|---|
+| R1 | weighted toward G1's weakest cells: unstructured rank 3–4, plus new structured families of rank 4 | 9C/9E: most of the measured headroom lies there |
+| R2 | R1 with wider edit magnitudes, ρ ∈ [0.2, 0.48] (still < τ = 0.5) | larger corrections per task |
+| R3 | R1 with an under-determined support: n_S = 12 < d = 16 | the learner must use structural priors; adaptation quality matters more |
+
+**Measurement:**
+- For each distribution: external AdamW meta-training of I0, I1 **and the full generator** (240 × 8 fresh tasks; 2 seeds), evaluated on fresh final sets of that distribution.
+- **Headroom criterion:** "substantial" means the full-generator external gain is ≥ 3× the 9F mixed-distribution value (0.024 AULC), **and** the I1 interface gain is ≥ 2× its 9F value (0.017).
+- The distribution with the largest honest headroom becomes the Test B / C distribution. If none qualifies, this is **reported as a finding** (the environment cannot provide it), and Tests B and C run on R1 anyway.
+
+### Test B: can the recursive updater reach that improvement?
+
+Four routes from G1, on the Test A distribution:
+
+| route | description |
+|---|---|
+| B1 | **conservative self-modification:** the 9D/9F rule (scales ≤ 0.1, per-generation verified acceptance) |
+| B2 | **larger cumulative self-modification:** the recursive updater applies its own proposals at full scale (c = 1, trust-radius projection kept), **accumulating** many self-steps **without** per-step statistical acceptance. The updater is the latest state, so this is recursive. |
+| B2-C | the same accumulation with the **frozen** G1 updater (capacity and step-size control) |
+| B3 | externally trained modifications (Test A's I1 run), evaluated at the same checkpoints |
+
+**Rules for the unverified routes (B2, B2-C):**
+- **Preregistered checkpoints:** after 2, 5, 10, 20 and 40 accumulated self-steps.
+- **Rollback:** always available to the last checkpoint that did not harm the protected criteria (retention, K16).
+- **Evaluation:** only at the checkpoints, on fresh reporting tasks, with the frozen verifier. Selection never reads them.
+- **Certification:** where requested, it is applied **once** to the final accumulated change against G1, not per step.
+
+Disclosed: this deliberately removes per-step verification, so the verifier can no longer prevent exploration.
+
+**Primary measures** at each checkpoint:
+- improvement over G1 (AULC, K8, K16, retention);
+- fraction of the B3 external improvement recovered;
+- ‖BA‖ / ‖W₂‖ and distance from G1;
+- **D − C at matched cumulative step count** (B2 against B2-C): the recursive contribution once updater change is no longer throttled.
+
+### Test C: does the updater learn to improve its own proposals?
+
+**Generators at progressively larger distances from G1:**
+- along the external I1 trajectory (re-run with checkpoints, E2 M2.4);
+- along the B2 and B2-C accumulated trajectories.
+
+**For each generator U:**
+1. **Proposal change:** ‖P(U) − P(G1)‖ / ‖P(G1)‖ and cos(P(U), P(G1)), on identical inputs.
+2. **Diversity:** pairwise cosine of proposals across 4 objects and 2 construction batches. Diversity is reported, **never rewarded**.
+3. **Alignment with useful changes:**
+   - cosine with the external increment at that point;
+   - cosine with the **best available direction at matched norm**: the external direction, the negative gradient, and the best of 8 random directions, compared on fresh tasks.
+
+   This also tests whether high inter-updater similarity is **benign**, meaning all updaters propose the near-best direction.
+4. **Subsequent self-improvement:** the 9E C measure, i.e. whether U's own next modification makes it a better proposer, on independent tasks.
+
+**Analysis:** each measure as a function of distance from G1, with trajectory-clustered uncertainty.
+- **Recursive feedback is present** if proposal change and alignment grow with distance **and** C > 0 along the recursive (B2) trajectory more than along the frozen-updater (B2-C) one.
+
+**Priority under the cap:** Test A → Test B → Test C → E2 → E1 → E3. Tests A–C answer the reviewer's headroom and exploration questions directly. E1–E3 then explain the mechanism.
+
 ## 5. What this task will not do
 
 The reviewer's decisions are kept:
@@ -167,7 +236,11 @@ The reviewer's decisions are kept:
 | E1 | about 12 groups × 8 directions × 3 ε × about 10 updaters, about 0.11 s per proposal re-step with the cached first gradient; reduced by sharing step 1; plus M1.2–M1.5 | about 160 |
 | E2 | reconstructions (about 12 proposals), power iterations (about 6 points × 5 × 2), external trajectory re-runs (3 × 13 s), counterfactual evaluations (about 20 × 0.7 s) | about 140 |
 | E3 | 2 points × 6 directions × 2 signs × (proposal + 2 evaluations) | about 70 |
-| **total** | | **about 370 CPU-s; requested cap 400 CPU-s** |
+| **E1–E3 subtotal** | | **about 370 CPU-s** |
+| Test A | 3 distributions × 3 interfaces (I0, I1, full) × 2 seeds × about 15 s, plus evaluations | about 330 |
+| Test B | 3 seeds × (B1 6 generations about 50 s + B2 and B2-C 40 steps × 0.12 s + 5 checkpoint evaluations each) | about 300 |
+| Test C | about 12 generators × (4 proposal-change and diversity measurements + alignment comparisons + C measure) | about 170 |
+| **total, revision 2** | | **about 1,170 CPU-s; requested cap 1,250 CPU-s** |
 
 CPU only, with the usual ledger, process-time log and stop rules.
 
