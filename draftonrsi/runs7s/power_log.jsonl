@@ -1,0 +1,6 @@
+{"time": "2026-12-29T23:35:56", "stage": "measure", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:39:22", "stage": "profile", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:40:00", "stage": "profile", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:42:22", "stage": "functional", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:43:33", "stage": "offset_fit", "power": "Now drawing from 'AC Power'"}
+{"time": "2026-12-29T23:43:49", "stage": "offset_fit", "power": "Now drawing from 'AC Power'"}

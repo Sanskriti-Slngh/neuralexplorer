@@ -1,0 +1,66 @@
+{
+ "device": "mps",
+ "t_support_pass_12": 0.06986784934997559,
+ "t_h1_trunk": 0.010987043380737305,
+ "t_decode_one_candidate": 0.0032401084899902344,
+ "t_candidate_heads_6": 0.019286155700683594,
+ "t_check_4inst": 0.009690284729003906,
+ "t_one_instance": 0.009150028228759766,
+ "t_retprobe_16": 0.01246786117553711,
+ "t_taylor_8": 0.0012710094451904297,
+ "t_verifier": 0.00031495094299316406,
+ "t_cand_features_8": 0.0075740814208984375,
+ "flops": {
+  "support_pass_12": 46662303744,
+  "h1_trunk": 12649091072,
+  "decode_one": 12715008,
+  "check_4inst": 2018312192,
+  "retprobe_16": 8063811584,
+  "verifier_8": 645120,
+  "one_instance": 504578048
+ },
+ "policy_total_adaptation": {
+  "no_update": {
+   "GFLOPs": 0.0,
+   "latency_s": 0.0
+  },
+  "H1_alone": {
+   "GFLOPs": 59.324109824,
+   "latency_s": 0.08409500122070312
+  },
+  "exhaustive (8 checks)": {
+   "GFLOPs": 140.05739008,
+   "latency_s": 0.28064632415771484
+  },
+  "random_2 (3 checks)": {
+   "GFLOPs": 89.6467712,
+   "latency_s": 0.16985559463500977
+  },
+  "taylor_2 (3 checks)": {
+   "GFLOPs": 89.6467712,
+   "latency_s": 0.1711266040802002
+  },
+  "one_instance_2 (8 one-instance + 3 checks)": {
+   "GFLOPs": 93.683395584,
+   "latency_s": 0.2430558204650879
+  },
+  "verifier_2 (3 checks)": {
+   "GFLOPs": 89.64741632,
+   "latency_s": 0.17774462699890137
+  },
+  "verifier_only (0 checks)": {
+   "GFLOPs": 59.401044992,
+   "latency_s": 0.11127018928527832
+  }
+ },
+ "t_wta_meta_step_mb4_4cands": 2.0174238681793213,
+ "t_outcome_episode_8cands": 0.37592649459838867,
+ "mps_driver_allocated_GB": 2.686124032,
+ "proposed_full_run_measured_budget": {
+  "WTA_500_steps_s": 1008.7119340896606,
+  "outcomes_1500_episodes_s": 563.889741897583,
+  "evaluation_128_val_episodes_s": 96.2371826171875,
+  "total_min": 27.81398097674052,
+  "note": "excludes verifier training (CPU), checkpointing and monitoring; median timings, MPS"
+ }
+}

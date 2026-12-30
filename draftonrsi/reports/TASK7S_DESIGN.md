@@ -203,8 +203,8 @@ The verifier is never trained on validation or test episodes.
 | id | criterion |
 |---|---|
 | G1 (non-collapse, performance-based) | the oracle best-of-N gain over H1 on fresh queries is ≥ 0.15 W with CI > 0; **and** at least 3 learned hypotheses each win ≥ 5% of validation episodes |
-| G2 (verifier quality) | median within-episode Spearman ρ(predicted, actual ΔW) ≥ 0.5; Speculative top-2 regret ≤ 0.5 × Random-2 regret |
-| G3 (computational advantage) | Speculative top-2 (3 checks) realises ≥ 80% of Exhaustive-8's (9 checks) fresh-query gain, and beats Random-2 at equal checks (CI > 0) |
+| G2 (verifier quality) | median within-episode Spearman ρ(predicted I, actual I), I = W_no-update − W_candidate, ≥ 0.5; Speculative top-2 regret ≤ 0.5 × Random-2 regret |
+| G3 (computational advantage) | Speculative top-2 (3 checks: c₀ + 2) realises ≥ 80% of Exhaustive-8's (8 checks: all candidates, c₀ included) fresh-query gain, and beats Random-2 at equal checks (CI > 0) |
 | G4 (safety) | on fresh queries, accepted edits are no worse than no-update: acc(8) ≥ −0.01 and retention ≥ −0.02 (CI lower bounds), and the no-update fallback rate is reported |
 
 **Reading the outcomes:**
@@ -220,6 +220,8 @@ The verifier is never trained on validation or test episodes.
 | verifier training | CPU, minutes |
 | evaluation of all policies on 128 validation episodes | about 4 GPU-min |
 | **total** | **about 35 GPU-min** (to be profiled before approval) |
+
+> **7S-B correction (accounting).** N = 8 candidates in total, including no-update. Exhaustive evaluation is 8 checks, not 9. Predicted improvement is I = W_no-update − W_candidate (larger is better). The precise acceptance checks are in `srsi_meta/speculative.py` and `reports/TASK7SB_REPORT.md` §2.
 
 ## 7. Limitations and risks
 

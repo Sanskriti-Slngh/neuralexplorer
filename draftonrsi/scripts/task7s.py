@@ -70,8 +70,7 @@ def external_edits(d):
 # ---------------------------------------------------------------- Diagnostic A (CPU)
 def stage_inspect():
     torch.set_num_threads(4); cpu = dev(True); m, sp = HB.base(cpu); H = load_h1(sp)
-    D = PC.data(); eps, fams, sel, hold = HB.val_halves(D)
-    sup = eps[hold[0]][0][:P["n_adapt"]]
+    sup = FF.train_episode("R", P["offset"] + 50_000, 16, 1, PC.excl()).support[:P["n_adapt"]]   # training-stream support (not validation)
     feats = HL.support_features(m, sp, sup, cpu)
     with torch.no_grad():
         Z = SP.h1_trunk(H, feats); h1 = SP.h1_decode(H, Z)
@@ -88,15 +87,88 @@ def stage_inspect():
         pc = [cos(a, b) for a, b in itertools.combinations(E, 2)]
         res["random_offsets"][str(s)] = {"pairwise_cos_mean": float(np.mean(pc)), "pairwise_cos_min": float(np.min(pc)),
                                          "cos_to_H1_mean": float(np.mean([cos(e, h1f) for e in E]))}
-    tgt = external_edits(cpu)
-    for name, st in zip(EXT, tgt):                                          # free latent offset optimised towards each edit
-        t = flat(st); dZ = torch.zeros_like(Z, requires_grad=True); opt = torch.optim.Adam([dZ], lr=0.05)
-        for it in range(300):
-            e = flat(sp.project(SP.h1_decode(H, Z + dZ), P["tau"])); loss = 1 - torch.nn.functional.cosine_similarity(e, t, 0)
-            opt.zero_grad(); loss.backward(); opt.step()
+    tgt = external_edits(cpu); rms = float(Z.pow(2).mean().sqrt())
+
+    def opt_to(t, params, make, lr, steps=500):
+        o = torch.optim.Adam(params, lr=lr)
+        for it in range(steps):
+            loss = 1 - torch.nn.functional.cosine_similarity(flat(sp.project(make(), P["tau"])), t, 0)
+            o.zero_grad(); loss.backward(); o.step()
         with torch.no_grad():
-            e = flat(sp.project(SP.h1_decode(H, Z + dZ), P["tau"]))
-        res["reach"][name] = {"cos_target_vs_H1": cos(t, h1f), "cos_reached": cos(e, t), "offset_rel_norm": float(dZ.norm() / Z.norm())}
+            return flat(sp.project(make(), P["tau"]))
+
+    def decode_hz(hz):                                                     # frozen heads from free unit pre-head vectors
+        A, B = [], []
+        for l, (o_, i) in enumerate(H.shapes):
+            u = hz[l] / hz[l].norm(dim=-1, keepdim=True).clamp_min(1e-12); ab = u @ H.heads[l].T
+            A.append(H.s_A[l] * ab[:, :i] + H.bias_A[l]); B.append((H.s_B[l] * ab[:, i:]).T)
+        return {"A": A, "B": B}
+    with torch.no_grad():
+        hz0 = [H.pre[l](Z[l]) for l in range(H.n)]
+    reached, reached_st = {}, {}
+    for name, st in zip(EXT, tgt):
+        t = flat(st); r = {"cos_target_vs_H1": cos(t, h1f)}
+        for ls in (0.05,):                                              # latent-offset reachability (lr relative to latent RMS)
+            dZ = torch.zeros_like(Z, requires_grad=True)
+            e = opt_to(t, [dZ], lambda: SP.h1_decode(H, Z + dZ), ls * rms)
+            reached[name] = e; reached_st[name] = {k: [x.detach().clone() for x in v] for k, v in sp.project(SP.h1_decode(H, Z + dZ), P["tau"]).items()}
+            r[f"latent_offset_lr{ls}rms"] = {"cos_reached": cos(e, t), "cos_to_H1": cos(e, h1f), "offset_rel_norm": float(dZ.detach().norm() / Z.norm())}
+        hz = [h.clone().requires_grad_(True) for h in hz0]                  # upper bound through the frozen heads
+        e = opt_to(t, hz, lambda: decode_hz(hz), 0.05 * float(torch.stack([h.norm(dim=-1).mean() for h in hz0]).mean()))
+        r["free_prehead_unit_vectors (heads frozen)"] = {"cos_reached": cos(e, t), "cos_to_H1": cos(e, h1f)}
+        A0 = [x.detach().clone() for x in h1["A"]]; B0 = [x.detach().clone() for x in h1["B"]]
+        Af = [x.clone().requires_grad_(True) for x in A0]; Bf = [x.clone().requires_grad_(True) for x in B0]
+        e = opt_to(t, Af + Bf, lambda: {"A": Af, "B": Bf}, 0.01)
+        r["free_rank4_lora (control)"] = {"cos_reached": cos(e, t)}
+        res["reach"][name] = r
+    tf = {n: flat(st) for n, st in zip(EXT, tgt)}; c1 = tf["C1"]
+    res["target_pairwise_cos"] = {f"{a}|{b}": cos(tf[a], tf[b]) for a, b in itertools.combinations(EXT, 2)}
+    res["reached_pairwise_cos"] = {f"{a}|{b}": cos(reached[a], reached[b]) for a, b in itertools.combinations(EXT, 2)}
+    res["reached_vs_target_matrix (rows reached towards, cols target)"] = {a: {b: cos(reached[a], tf[b]) for b in EXT} for a in EXT}
+    # family-specific residual directions (specialist - C1): are they preserved in the reachable set?
+    res["residual_cos (reached - reached_C1) vs (target - C1)"] = {a: cos(reached[a] - reached["C1"], tf[a] - c1) for a in EXT[1:]}
+    res["residual_cross_cos"] = {f"{a}|{b}": cos(reached[a] - reached["C1"], tf[b] - c1) for a in EXT[2:] for b in EXT[2:] if a != b}
+    # maximal diversity: 6 offsets optimised jointly to minimise their mean pairwise dense cosine
+    dZ = torch.zeros((6,) + Z.shape); dZ.normal_(generator=g); dZ = (dZ * 0.3 * rms).requires_grad_(True); o = torch.optim.Adam([dZ], lr=0.05 * rms)
+    iu = torch.triu_indices(6, 6, 1)
+    for it in range(400):
+        E = torch.stack([flat(sp.project(SP.h1_decode(H, Z + dZ[k]), P["tau"])) for k in range(6)]); En = E / E.norm(dim=1, keepdim=True)
+        C = En @ En.T; loss = C[iu[0], iu[1]].mean(); o.zero_grad(); loss.backward(); o.step()
+    with torch.no_grad():
+        E = torch.stack([flat(sp.project(SP.h1_decode(H, Z + dZ[k]), P["tau"])) for k in range(6)]); En = E / E.norm(dim=1, keepdim=True); C = En @ En.T
+        div_st = [{k: [x.detach().clone() for x in v] for k, v in sp.project(SP.h1_decode(H, Z + dZ[k_]), P["tau"]).items()} for k_ in range(6)]
+        res["max_diversity_6_offsets"] = {"pairwise_cos_mean": float(C[iu[0], iu[1]].mean()), "pairwise_cos_max": float(C[iu[0], iu[1]].max()),
+                                          "cos_to_H1": [cos(e, h1f) for e in E], "offset_rel_norm": [float(dZ[k].norm() / Z.norm()) for k in range(6)]}
+    # magnitude-aware versions (the cosine-only optimum shrinks the edit to ~2% of tau: see report)
+    relm = lambda st: torch.stack([r for r in sp.rel_norms(st)]) / P["tau"]
+    regr_st = {}; res["reach_regression (direction AND magnitude)"] = {}
+    for name, st in zip(EXT, tgt):
+        t = flat(st); dZ = torch.zeros_like(Z, requires_grad=True); o = torch.optim.Adam([dZ], lr=0.05 * rms)
+        for it in range(500):
+            e = flat(sp.project(SP.h1_decode(H, Z + dZ), P["tau"])); loss = (e - t).pow(2).sum() / t.pow(2).sum()
+            o.zero_grad(); loss.backward(); o.step()
+        with torch.no_grad():
+            st_r = sp.project(SP.h1_decode(H, Z + dZ), P["tau"]); e = flat(st_r)
+        regr_st[name] = {k: [x.detach().clone() for x in v] for k, v in st_r.items()}
+        res["reach_regression (direction AND magnitude)"][name] = {"rel_err": float((e - t).norm() / t.norm()), "cos": cos(e, t), "rel_norm_over_tau_mean": float(relm(st_r).mean()),
+                                                                     "H1_rel_err": float((h1f - t).norm() / t.norm())}
+    dZ = torch.zeros((6,) + Z.shape); dZ.normal_(generator=g); dZ = (dZ * 0.3 * rms).requires_grad_(True); o = torch.optim.Adam([dZ], lr=0.05 * rms)
+    for it in range(400):
+        sts = [sp.project(SP.h1_decode(H, Z + dZ[k]), P["tau"]) for k in range(6)]
+        E = torch.stack([flat(x) for x in sts]); En = E / E.norm(dim=1, keepdim=True); C = En @ En.T
+        floor = torch.stack([torch.relu(0.9 - relm(x)).mean() for x in sts]).mean()
+        loss = C[iu[0], iu[1]].mean() + 10 * floor; o.zero_grad(); loss.backward(); o.step()
+    with torch.no_grad():
+        sts = [sp.project(SP.h1_decode(H, Z + dZ[k]), P["tau"]) for k in range(6)]
+        E = torch.stack([flat(x) for x in sts]); En = E / E.norm(dim=1, keepdim=True); C = En @ En.T
+        divm_st = [{k: [x.detach().clone() for x in v] for k, v in st_.items()} for st_ in sts]
+        res["max_diversity_6_offsets_magnitude_floor (rel norm >= 0.9 tau)"] = {
+            "pairwise_cos_mean": float(C[iu[0], iu[1]].mean()), "pairwise_cos_max": float(C[iu[0], iu[1]].max()), "cos_to_H1": [cos(e, h1f) for e in E],
+            "rel_norm_over_tau_mean": [float(relm(x).mean()) for x in sts], "offset_rel_norm": [float(dZ[k].norm() / Z.norm()) for k in range(6)]}
+    res["rel_norm_over_tau_mean"] = {"H1": float(relm(sp.project(h1, P["tau"])).mean()), **{f"cosine_reached->{n}": float(relm(x).mean()) for n, x in reached_st.items()},
+                                     **{f"diverse_{k}": float(relm(x).mean()) for k, x in enumerate(div_st)}}
+    (OUT / "ckpt").mkdir(exist_ok=True)
+    torch.save({"reached": reached_st, "diversity": div_st, "regression": regr_st, "diversity_mag": divm_st}, OUT / "ckpt" / "inspect_edits.pt")
     wj("inspect.json", res); print(json.dumps(res, indent=1))
 
 
@@ -161,6 +233,59 @@ def stage_measure():
     wj("measure.json", res); print(json.dumps(res["timing_s"]), json.dumps(res["val_ret"]))
 
 
+def stage_functional():
+    """Diagnostic A, functional: the edits reached through H1's frozen heads, on validation held-out queries (reporting)."""
+    d = dev(); m, sp = HB.base(d); ext = external_edits(d); D = PC.data(); _, va = episode_sets_val(D)
+    IE = torch.load(OUT / "ckpt" / "inspect_edits.pt", map_location="cpu", weights_only=False)
+    fixed = {"no_update": None, **{n: e for n, e in zip(EXT, ext)}}
+    for grp, pre in (("reached", "cosine_reached->"), ("regression", "regression_reached->"), ("diversity", "diverse_"), ("diversity_mag", "diverse_magfloor_")):
+        items = IE[grp].items() if isinstance(IE[grp], dict) else enumerate(IE[grp])
+        fixed.update({f"{pre}{n}": {k: [x.to(d) for x in v] for k, v in st.items()} for n, st in items})
+    res = {}
+    for f in FF.TRAIN_FAMILIES:
+        Q = [x for ep in va if ep["family"] == f for x in ep["query"]]
+        for n, st in fixed.items():
+            E, _ = FA.predict_matrix(m, [g for g, _ in Q], [y for _, y in Q], d, loops=FA.T_MAX, space=sp, st=st)
+            res.setdefault(n, {})[f] = {"W": float(FA.wrong_loops(E).mean()), "acc8": float(E[:, 7].mean())}
+    wj("functional.json", res); print(json.dumps({n: round(float(np.mean([v[f]["W"] for f in v])), 3) for n, v in res.items()}, indent=1))
+
+
+def stage_offset_fit():
+    """Diagnostic A, function-targeted: one CONSTANT latent offset dZ trained on the flood objective through H1's FROZEN
+    heads (generator-training role: the 7-PoC stream, index 300,000+), i.e. "C1 through the frozen heads". Wall-time
+    limited to 40 s. Reported on validation held-out queries."""
+    d = dev(); m, sp = HB.base(d); H = load_h1(sp); ex = PC.excl(); D = PC.data(); _, va = episode_sets_val(D); rb = T.ret_base(m, d)
+    sup = FF.train_episode("R", P["offset"] + 50_000, 16, 1, ex).support[:P["n_adapt"]]
+    fz = HL.support_features(m, sp, sup, d)
+    with torch.no_grad():
+        Z = SP.h1_trunk(H, fz)
+    rms = float(Z.pow(2).mean().sqrt()); dZ = torch.zeros_like(Z, requires_grad=True); o = torch.optim.Adam([dZ], lr=0.02 * rms)
+    log, t0, step = [], time.time(), 0
+    while time.time() - t0 < 40:
+        step += 1; L = 0
+        for j in range(4):
+            e = PC.stream_uncached(step, j, ex); st = sp.project(SP.h1_decode(H, Z + dZ), P["tau"])
+            obj, _ = FA.flood_objective(m, sp, st, None, Held(e["query"]), Held(e["ret"]), rb(e["ret"]), d); L = L + obj / 4
+        o.zero_grad(); L.backward(); o.step()
+        if step % 10 == 1:
+            log.append({"step": step, "t": round(time.time() - t0, 1), "obj": float(L.detach())})
+    with torch.no_grad():
+        st = sp.project(SP.h1_decode(H, Z + dZ), P["tau"]); h1 = sp.project(SP.h1_decode(H, Z), P["tau"])
+    res = {"steps": step, "log": log, "offset_rel_norm": float(dZ.detach().norm() / Z.norm()), "per_family": {}}
+    for f in FF.TRAIN_FAMILIES:
+        Q = [x for ep in va if ep["family"] == f for x in ep["query"]]
+        for n, s_ in (("offset_fit", st), ("H1_from_same_Z", h1)):
+            E, _ = FA.predict_matrix(m, [g for g, _ in Q], [y for _, y in Q], d, loops=FA.T_MAX, space=sp, st=s_)
+            res["per_family"].setdefault(n, {})[f] = {"W": float(FA.wrong_loops(E).mean()), "acc8": float(E[:, 7].mean())}
+    res["mean_W"] = {n: float(np.mean([v[f]["W"] for f in v])) for n, v in res["per_family"].items()}
+    wj("offset_fit.json", res); print(json.dumps({k: res[k] for k in ("steps", "offset_rel_norm", "mean_W")}), res["log"][-3:])
+
+
+def episode_sets_val(D):
+    eps, fams, sel, hold = HB.val_halves(D)
+    return None, [{"support": eps[i][0], "query": eps[i][1], "family": fams[i], "key": f"val_in/{i}"} for i in hold]
+
+
 # ---------------------------------------------------------------- verifier training (CPU; training measurements only)
 def tensors(rows):
     S = torch.tensor([r["shared"] for r in rows]); C = torch.tensor([r["feat"] for r in rows])
@@ -176,17 +301,21 @@ def stage_verifier():
     mu_c, sd_c = C.reshape(-1, C.shape[-1]).mean(0), C.reshape(-1, C.shape[-1]).std(0).clamp_min(1e-6)
     mu_s, sd_s = S.mean(0), S.std(0).clamp_min(1e-6)
     V = SP.Verifier(); opt = torch.optim.AdamW(V.parameters(), lr=2e-3, weight_decay=1e-4); n = len(S); log = []
-    idx = torch.randperm(n); n_tr = int(0.8 * n); tr, ho = idx[:n_tr], idx[n_tr:]            # held-out TRAINING episodes for early check
+    idx = torch.randperm(n); n_tr = int(0.8 * n); tr, ho = idx[:n_tr], idx[n_tr:]            # held-out TRAINING episodes: early stopping
+    best = (float("inf"), None, -1)
     for it in range(1500):
         b = tr[torch.randint(0, n_tr, (32,))]
         mu, lv = V((S[b] - mu_s) / sd_s, (C[b] - mu_c) / sd_c); loss, parts = SP.verifier_loss(mu, lv, Y[b])
         opt.zero_grad(); loss.backward(); opt.step()
-        if it % 100 == 0 or it == 1499:
+        if it % 50 == 0 or it == 1499:
             with torch.no_grad():
                 mh, lh = V((S[ho] - mu_s) / sd_s, (C[ho] - mu_c) / sd_c); lho, _ = SP.verifier_loss(mh, lh, Y[ho])
-            log.append({"it": it, "train_loss": float(loss), "heldout_train_episode_loss": float(lho), **parts})
-    torch.save({"V": V.state_dict(), "norm": {"mu_c": mu_c, "sd_c": sd_c, "mu_s": mu_s, "sd_s": sd_s}}, OUT / "verifier.pt")
-    wj("verifier_train.json", {"log": log, "n_train_episodes": n_tr, "n_heldout_train_episodes": n - n_tr}); print(log[-1])
+            log.append({"it": it, "train_loss": float(loss.detach()), "heldout_train_episode_loss": float(lho), **parts})
+            if float(lho) < best[0]:
+                best = (float(lho), {k: v.clone() for k, v in V.state_dict().items()}, it)
+    V.load_state_dict(best[1])
+    torch.save({"V": V.state_dict(), "early_stop_it": best[2], "norm": {"mu_c": mu_c, "sd_c": sd_c, "mu_s": mu_s, "sd_s": sd_s}}, OUT / "verifier.pt")
+    wj("verifier_train.json", {"early_stop_it": best[2], "early_stop_heldout_train_loss": best[0], "log": log, "n_train_episodes": n_tr, "n_heldout_train_episodes": n - n_tr}); print(log[-1])
 
 
 def spearman(a, b):
@@ -209,7 +338,7 @@ def stage_eval():
     with torch.no_grad():
         mu, lv = V((S - nm["mu_s"]) / nm["sd_s"], (C - nm["mu_c"]) / nm["sd_c"])
     sd = (0.5 * lv).exp(); rng = np.random.default_rng(0)
-    pol = {}; sp_rho, sp_tay, sp_one = [], [], []; disc_s, disc_t, disc_o, disc_l = [], [], [], []
+    pol = {}; sp_rho, sp_tay, sp_one = [], [], []; sx = {}; disc_s, disc_t, disc_o, disc_l = [], [], [], []
     for e, r in enumerate(M["val"]):
         I_true = [r["W_q"][0] - w for w in r["W_q"]]
         pred = {"I_mu": mu[e, :, 0].tolist(), "I_sd": sd[e, :, 0].tolist(), "dA_mu": mu[e, :, 1].tolist(), "dR_mu": mu[e, :, 2].tolist()}
@@ -222,12 +351,16 @@ def stage_eval():
             pol[name]["one_checks"].append(none); pol[name]["picked"].append(SP_NAMES[k]); pol[name]["accepted_nonzero"].append(k != 0)
         sp_rho.append(spearman(pred["I_mu"], I_true)); sp_tay.append(spearman([-t for t in r["taylor"]], I_true))
         sp_one.append(spearman([r["W_one"][0] - w for w in r["W_one"]], I_true))
+        sx.setdefault("verifier", []).append(spearman(pred["I_mu"][1:], I_true[1:])); sx.setdefault("taylor", []).append(spearman([-t for t in r["taylor"][1:]], I_true[1:]))
+        sx.setdefault("one_instance", []).append(spearman([r["W_one"][0] - w for w in r["W_one"][1:]], I_true[1:]))
+        sx.setdefault("check4 (actual)", []).append(spearman([r["W_check"][0] - w for w in r["W_check"][1:]], I_true[1:]))
         for k in range(1, len(I_true)):
             disc_l.append(I_true[k] > 0); disc_s.append(pred["I_mu"][k]); disc_t.append(-r["taylor"][k]); disc_o.append(r["W_one"][0] - r["W_one"][k])
     from srsi_meta.stats import hier_bootstrap, paired_difference
     summ = {}
     for name, v in pol.items():
-        summ[name] = {"realised_I_mean": float(np.mean(v["I"])), "realised_I_ci": hier_bootstrap([v["I"]]), "dacc8_mean": float(np.mean(v["dacc8"])),
+        summ[name] = {"realised_I_mean": float(np.mean(v["I"])), "realised_I_ci": hier_bootstrap([v["I"]]), "dacc8_mean": float(np.mean(v["dacc8"])), "dacc8_ci": hier_bootstrap([v["dacc8"]]),
+                      "gain_over_H1_mean": float(np.mean(np.array(v["I"]) - np.array(pol["H1_alone"]["I"]))),
                       "full_checks_per_episode": float(np.mean(v["checks"])), "one_instance_checks_per_episode": float(np.mean(v["one_checks"])),
                       "accept_rate": float(np.mean(v["accepted_nonzero"])), "picked_counts": {n: v["picked"].count(n) for n in SP_NAMES}}
     orc = pol["oracle_best_fresh_query (upper bound, not a policy)"]["I"]
@@ -241,10 +374,42 @@ def stage_eval():
     matched = {f: {n: sum(1 for r, p in zip(M["val"], pol["verifier_2"]["picked"]) if r["family"] == f and p == n) for n in SP_NAMES} for f in fam}
     res = {"policies": summ, "paired_comparisons": cmp,
            "ranking_spearman_within_episode_median": {"verifier": float(np.median(sp_rho)), "taylor": float(np.median(sp_tay)), "one_instance": float(np.median(sp_one))},
+           "ranking_spearman_excluding_no_update_median (c1..c7)": {k: float(np.median(v)) for k, v in sx.items()},
+           "ranking_spearman_excluding_no_update_mean_ci": {k: hier_bootstrap([v]) for k, v in sx.items()},
            "beneficial_vs_harmful_auc (I_true > 0)": {"verifier": auc(disc_s, disc_l), "taylor": auc(disc_t, disc_l), "one_instance": auc(disc_o, disc_l)},
            "beneficial_share": float(np.mean(disc_l)), "verifier_2_picks_by_family": matched, "val_ret": M["val_ret"],
            "true_I_by_family_and_candidate": {f: {n: float(np.mean([r["W_q"][0] - r["W_q"][k] for r in M["val"] if r["family"] == f])) for k, n in enumerate(SP_NAMES)} for f in fam}}
+    # added after observing that every edit beats no-update (planned AUC undefined): discrimination where harm exists
+    sc = {"verifier_mu": mu[:, :, 0].numpy(), "verifier_lcb": (mu[:, :, 0] - sd[:, :, 0]).numpy(),
+          "taylor (-sum<G,dW>)": -np.array([r["taylor"] for r in M["val"]]),
+          "one_instance_gain": np.array([[r["W_one"][0] - w for w in r["W_one"]] for r in M["val"]]),
+          "check4_gain (actual measurement)": np.array([[r["W_check"][0] - w for w in r["W_check"]] for r in M["val"]])}
+    It = np.array([[r["W_q"][0] - w for w in r["W_q"]] for r in M["val"]]); famv = [r["family"] for r in M["val"]]
+    spec = {"R": 4, "SH": 5, "RM": 6, "DN": 7}; i_c1 = 2
+    disc = {}
+    for n, X in sc.items():
+        a1 = auc([X[e, k] for e in range(len(It)) for k in range(2, 8)], [It[e, k] > It[e, 1] for e in range(len(It)) for k in range(2, 8)])
+        a2 = auc([X[e, k] - X[e, i_c1] for e in range(len(It)) for k in (3, 4, 5, 6, 7)], [It[e, k] > It[e, i_c1] for e in range(len(It)) for k in (3, 4, 5, 6, 7)])
+        top = [int(np.argmax(X[e, 4:8])) + 4 == spec[famv[e]] for e in range(len(It))]
+        pr = [(np.sign(X[e, a] - X[e, b]) == np.sign(It[e, a] - It[e, b])) for e in range(len(It)) for a in range(1, 8) for b in range(a + 1, 8) if abs(It[e, a] - It[e, b]) >= 0.25]
+        disc[n] = {"auc_beats_H1 (c2..c7)": a1, "auc_beats_C1 (C1mix + specialists, score relative to C1)": a2,
+                   "matched_specialist_ranked_first (chance 0.25)": float(np.mean(top)), "pairwise_order_acc (|dI_true| >= 0.25)": float(np.mean(pr)), "n_pairs": len(pr)}
+    res["discrimination_post_hoc"] = disc
+    res["label_base_rates"] = {"beats_H1": float(np.mean(It[:, 2:] > It[:, 1:2])), "specialist_or_C1mix_beats_C1": float(np.mean(It[:, 3:] > It[:, 2:3])),
+                               "oracle_is_matched_specialist": float(np.mean([int(np.argmax(It[e])) == spec[famv[e]] for e in range(len(It))]))}
+    ex_I, v2, r2 = summ["exhaustive"], summ["verifier_2"], summ["random_2"]
+    res["G_readings_on_specialist_diagnostic (not the prospective test)"] = {
+        "G1_oracle_best_of_N_gain_over_H1": paired_difference([orc], [pol["H1_alone"]["I"]]),
+        "G1_note": "hypotheses here are fixed 7H-C edits, not learned; the win-rate part of G1 is not applicable",
+        "G2_median_spearman": res["ranking_spearman_within_episode_median"]["verifier"], "G2_spearman_pass": res["ranking_spearman_within_episode_median"]["verifier"] >= 0.5,
+        "G2_regret_ratio_verifier2_over_random2": v2["regret_vs_oracle_mean"] / r2["regret_vs_oracle_mean"], "G2_regret_pass": v2["regret_vs_oracle_mean"] <= 0.5 * r2["regret_vs_oracle_mean"],
+        "G3_share_of_exhaustive_gain_vs_no_update": v2["realised_I_mean"] / ex_I["realised_I_mean"],
+        "G3_share_of_exhaustive_gain_over_H1": v2["gain_over_H1_mean"] / ex_I["gain_over_H1_mean"],
+        "G3_beats_random2_CI": cmp["verifier_2_minus_random_2"], "G3_pass": (v2["realised_I_mean"] / ex_I["realised_I_mean"] >= 0.8) and cmp["verifier_2_minus_random_2"]["lo"] > 0,
+        "G4_accepted_dacc8_lower_bounds": {n: summ[n]["dacc8_ci"]["lo"] for n in summ}, "G4_fallback_rate": {n: 1 - summ[n]["accept_rate"] for n in summ}}
     wj("eval.json", res)
+    print(json.dumps(res["G_readings_on_specialist_diagnostic (not the prospective test)"], indent=1))
+    print(json.dumps({"discrimination_post_hoc": disc, "label_base_rates": res["label_base_rates"]}, indent=1))
     print(json.dumps({n: (round(v["realised_I_mean"], 3), v["full_checks_per_episode"], round(v["regret_vs_oracle_mean"], 3), round(v["accept_rate"], 2)) for n, v in summ.items()}, indent=1))
     print(json.dumps({k: res[k] for k in ("ranking_spearman_within_episode_median", "beneficial_vs_harmful_auc (I_true > 0)", "beneficial_share")}, indent=1))
     print(json.dumps({k: {x: round(v[x], 3) for x in ("mean", "lo", "hi")} for k, v in cmp.items()}, indent=1))
@@ -284,6 +449,7 @@ def stage_profile():
     res["t_retprobe_16"] = timeit(lambda: FA.predict_matrix(m, [g for g, _ in probe], [y for _, y in probe], d, loops=8, space=sp, st=st))
     V = SP.Verifier().to(d); s_in = SP.Verifier.shared_input(Z, feats["context"]).float()[None]
     cf = torch.stack([SP.cand_features(sp, feats["G"], c, sp.dense(st)) for c in [None, st] + ext]).float()[None]
+    res["t_taylor_8"] = timeit(lambda: [SP.taylor(sp, feats["G"], c) for c in [None, st] + ext])
     res["t_verifier"] = timeit(lambda: V(s_in, cf)); res["t_cand_features_8"] = timeit(lambda: [SP.cand_features(sp, feats["G"], c, sp.dense(st)) for c in [None, st] + ext])
     cpu = torch.device("cpu"); mc, spc = HB.base(cpu); Hc = load_h1(spc); fc = HL.support_features(mc, spc, adapt, cpu)
     with FlopCounterMode(display=False) as f1:
@@ -307,19 +473,20 @@ def stage_profile():
     res["flops"] = {k: int(v) for k, v in fl.items()}
     base = fl["support_pass_12"] + fl["h1_trunk"] + 7 * fl["decode_one"]
     chk = fl["check_4inst"] + fl["retprobe_16"]
-    t_base = res["t_support_pass_12"] + res["t_h1_trunk"] + 7 * res["t_decode_one_candidate"]; t_chk = res["t_check_4inst"] + res["t_retprobe_16"]
-    pol = {"no_update": (0, 0, 0, False), "H1_alone": (fl["support_pass_12"] + fl["h1_trunk"] + fl["decode_one"], 0, 0, False),
-           "exhaustive (8 checks)": (base, 8, 0, False), "random_2 (3 checks)": (base, 3, 0, False), "taylor_2 (3 checks)": (base, 3, 0, False),
-           "one_instance_2 (8 one-instance + 3 checks)": (base, 3, 8, False), "verifier_2 (3 checks)": (base, 3, 0, True), "verifier_only (0 checks)": (base, 0, 0, True)}
+    t_cands = res["t_decode_one_candidate"] + res["t_candidate_heads_6"]    # H1 decode + 6 hypotheses (offset MLPs + decode)
+    t_chk = res["t_check_4inst"] + res["t_retprobe_16"]
+    pol = {"no_update": (0, 0, 0, ""), "H1_alone": (fl["support_pass_12"] + fl["h1_trunk"] + fl["decode_one"], 0, 0, ""),
+           "exhaustive (8 checks)": (base, 8, 0, ""), "random_2 (3 checks)": (base, 3, 0, ""), "taylor_2 (3 checks)": (base, 3, 0, "t"),
+           "one_instance_2 (8 one-instance + 3 checks)": (base, 3, 8, ""), "verifier_2 (3 checks)": (base, 3, 0, "v"), "verifier_only (0 checks)": (base, 0, 0, "v")}
     res["policy_total_adaptation"] = {}
     for n, (b, k, o, v) in pol.items():
-        flops = b + k * chk + o * fl["one_instance"] + (fl["verifier_8"] if v else 0)
-        lat = (0 if n == "no_update" else (res["t_support_pass_12"] + res["t_h1_trunk"] + (res["t_decode_one_candidate"] if n == "H1_alone" else 7 * res["t_decode_one_candidate"]))) \
-            + k * t_chk + o * res["t_one_instance"] + (res["t_verifier"] + res["t_cand_features_8"] if v else 0)
+        flops = b + k * chk + o * fl["one_instance"] + (fl["verifier_8"] if v == "v" else 0)      # Taylor / features: < 0.1 GFLOP, omitted
+        lat = (0 if n == "no_update" else (res["t_support_pass_12"] + res["t_h1_trunk"] + (res["t_decode_one_candidate"] if n == "H1_alone" else t_cands))) \
+            + k * t_chk + o * res["t_one_instance"] + (res["t_verifier"] + res["t_cand_features_8"] if v == "v" else 0) + (res["t_taylor_8"] if v == "t" else 0)
         res["policy_total_adaptation"][n] = {"GFLOPs": flops / 1e9, "latency_s": lat}
     # proposed full run: WTA training step (trunk once + 4 candidates' outer objective through the backbone) and outcome collection
     opt = torch.optim.AdamW(heads.parameters(), lr=1e-4); rb = T.ret_base(m, d)
-    stream = PC.stream(PC.excl()); eps4 = [stream(1, j) for j in range(4)]
+    ex_ = PC.excl(); eps4 = [PC.stream_uncached(1, j, ex_) for j in range(4)]
 
     def wta_step():
         opt.zero_grad()
@@ -340,6 +507,7 @@ def stage_profile():
         "WTA_500_steps_s": 500 * res["t_wta_meta_step_mb4_4cands"], "outcomes_1500_episodes_s": 1500 * res["t_outcome_episode_8cands"],
         "evaluation_128_val_episodes_s": 128 * res["t_outcome_episode_8cands"] * 2}
     res["proposed_full_run_measured_budget"]["total_min"] = sum(res["proposed_full_run_measured_budget"].values()) / 60
+    res["proposed_full_run_measured_budget"]["note"] = "excludes verifier training (CPU), checkpointing and monitoring; median timings, MPS"
     wj("profile.json", res); print(json.dumps(res, indent=1))
 
 
@@ -351,7 +519,7 @@ def power():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); stage = sys.argv[1]
     cpu_stages = {"inspect": stage_inspect, "verifier": stage_verifier, "evaluate": stage_eval}
-    gpu_stages = {"measure": stage_measure, "profile": stage_profile}
+    gpu_stages = {"measure": stage_measure, "profile": stage_profile, "functional": stage_functional, "offset_fit": stage_offset_fit}
     if stage in cpu_stages:
         with CPUBudget(OUT / "cpu_ledger.json", CPU_CAP, f"task7s:{stage}"):
             cpu_stages[stage]()

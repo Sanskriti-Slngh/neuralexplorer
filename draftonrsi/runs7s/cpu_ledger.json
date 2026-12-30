@@ -1,0 +1,78 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task7s:inspect",
+   "cpu_s": 8.58,
+   "status": "ok",
+   "pid": 40771
+  },
+  {
+   "name": "task7s:inspect",
+   "cpu_s": 38.46,
+   "status": "ok",
+   "pid": 40800
+  },
+  {
+   "name": "task7s:inspect",
+   "cpu_s": 37.94,
+   "status": "ok",
+   "pid": 40828
+  },
+  {
+   "name": "task7s:inspect",
+   "cpu_s": 38.0,
+   "status": "ok",
+   "pid": 40862
+  },
+  {
+   "name": "task7s:verifier",
+   "cpu_s": 3.17,
+   "status": "ok",
+   "pid": 40911
+  },
+  {
+   "name": "task7s:verifier",
+   "cpu_s": 3.17,
+   "status": "ok",
+   "pid": 40923
+  },
+  {
+   "name": "task7s:evaluate",
+   "cpu_s": 0.85,
+   "status": "ok",
+   "pid": 40926
+  },
+  {
+   "name": "task7s:evaluate",
+   "cpu_s": 0.98,
+   "status": "ok",
+   "pid": 40950
+  },
+  {
+   "name": "task7s:evaluate",
+   "cpu_s": 0.99,
+   "status": "ok",
+   "pid": 40992
+  },
+  {
+   "name": "task7s:evaluate",
+   "cpu_s": 1.48,
+   "status": "ok",
+   "pid": 41048
+  },
+  {
+   "name": "task7s:inspect",
+   "cpu_s": 62.29,
+   "status": "ok",
+   "pid": 41081
+  },
+  {
+   "name": "task7s:evaluate",
+   "cpu_s": 1.69,
+   "status": "ok",
+   "pid": 41196
+  }
+ ],
+ "used_s": 197.6
+}

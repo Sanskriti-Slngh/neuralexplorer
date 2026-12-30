@@ -1,0 +1,48 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task7s:measure",
+   "start": 1798616156.693132,
+   "wall_s": 115.67,
+   "status": "ok",
+   "pid": 40882
+  },
+  {
+   "name": "task7s:profile",
+   "start": 1798616362.6073852,
+   "wall_s": 12.34,
+   "status": "ok",
+   "pid": 41006
+  },
+  {
+   "name": "task7s:profile",
+   "start": 1798616400.685737,
+   "wall_s": 11.82,
+   "status": "ok",
+   "pid": 41033
+  },
+  {
+   "name": "task7s:functional",
+   "start": 1798616542.7222888,
+   "wall_s": 41.64,
+   "status": "ok",
+   "pid": 41102
+  },
+  {
+   "name": "task7s:offset_fit",
+   "start": 1798616613.63991,
+   "wall_s": 0.29,
+   "status": "error: RuntimeError",
+   "pid": 41119
+  },
+  {
+   "name": "task7s:offset_fit",
+   "start": 1798616629.284665,
+   "wall_s": 44.08,
+   "status": "ok",
+   "pid": 41143
+  }
+ ],
+ "used_s": 225.84
+}
