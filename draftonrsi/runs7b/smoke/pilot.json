@@ -504,7 +504,7 @@
     "curve": [
      {
       "step": 1,
-      "t": 0.6,
+      "t": 0.59,
       "lr": 0.01,
       "grad_norm": 0.011789141222834587,
       "group_grad_norms": {
@@ -534,7 +534,7 @@
     "meta_steps": 2,
     "adapt_fwd": 16,
     "adapt_bwd": 16,
-    "wall_s": 1.4334700107574463,
+    "wall_s": 1.4210529327392578,
     "total_steps": 10,
     "monitor": [
      {
@@ -802,7 +802,7 @@
       "eval_task_normalised_residual": 0.40625
      }
     ],
-    "monitor_s": 0.4190788269042969
+    "monitor_s": 0.4149141311645508
    }
   }
  },

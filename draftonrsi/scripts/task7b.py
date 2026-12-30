@@ -53,7 +53,7 @@ GEN = {"K": 4, "K_diag": 8, "tau": 0.1, "meta_batch": 4, "overfit_steps": 200, "
 TUNE = {"grids": {"SGD_dense": [0.01, 0.03, 0.1, 0.3, 1.0, 3.0], "LoRA_SGD": [0.01, 0.03, 0.1, 0.3, 1.0, 3.0],
                   "Adam_dense": [1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2], "LoRA_Adam": [1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2]},
         "val_per_family": 4, "max_extensions": 2}
-GATE = {"full_min_loops": 0.5, "rank_min_loops": 0.25, "min_families": 2, "overfit_min_loops": 1.0, "overfit_acc_tol": 0.01, "target_offset": 0.01}
+GATE = {"acc_drop_stop": 0.02, "full_min_loops": 0.5, "rank_min_loops": 0.25, "min_families": 2, "overfit_min_loops": 1.0, "overfit_acc_tol": 0.01, "target_offset": 0.01}
 STREAM = {"external": 0, "generator": 100_000, "overfit": 200_000}       # disjoint train-stream index ranges
 SMOKE = False
 
@@ -301,18 +301,32 @@ def val(D, name, per_family=None):
     return eps, fams
 
 
-def headroom(rows_ref, rows_spec_by_f, fams, thr):
-    """H_f = W(reference) - W(specialist f) on family-f episodes, paired over episodes."""
+def headroom(rows_ref, rows_spec_by_f, fams, thr, ret_ref=None, ret_spec=None, retention_stops=False):
+    """H_f = W(reference) - W(specialist f) on family-f episodes, paired over episodes, with loop-8 accuracy and
+    retention alongside (Addendum P1). correctness_stop: a PASSING family whose in-family loop-8 accuracy drops by
+    more than GATE["acc_drop_stop"] (or, if retention_stops, whose val_ret loop-8 accuracy does) -> stop for review."""
     res = {}
     for f in TRAIN:
         idx = [i for i, x in enumerate(fams) if x == f]
         a = [float(FA.wrong_loops(rows_ref[i][0]).mean()) for i in idx]
         b = [float(FA.wrong_loops(rows_spec_by_f[f][k][0]).mean()) for k, i in enumerate(idx)]
         ci = paired_difference([a], [b])
-        res[f] = {"H": ci["mean"], "lo": ci["lo"], "hi": ci["hi"], "W_ref": float(np.mean(a)), "W_spec": float(np.mean(b)),
-                  "passes": bool(ci["mean"] >= thr and ci["lo"] > 0)}
+        acc_r = float(np.concatenate([rows_ref[i][0] for i in idx])[:, 7].mean())
+        acc_s = float(np.concatenate([r[0] for r in rows_spec_by_f[f]])[:, 7].mean())
+        acc8_diff = paired_difference([[float(rows_spec_by_f[f][k][0][:, 7].mean()) for k in range(len(idx))]], [[float(rows_ref[i][0][:, 7].mean()) for i in idx]])
+        row = {"H": ci["mean"], "lo": ci["lo"], "hi": ci["hi"], "W_ref": float(np.mean(a)), "W_spec": float(np.mean(b)),
+               "acc8_ref": acc_r, "acc8_spec": acc_s, "acc8_spec_minus_ref": acc8_diff, "passes": bool(ci["mean"] >= thr and ci["lo"] > 0)}
+        if ret_ref is not None and ret_spec is not None:
+            row["retention_acc8_ref"] = ret_ref["acc_by_loop"]["8"]; row["retention_acc8_spec"] = ret_spec[f]["acc_by_loop"]["8"]
+            row["retention_W_ref"] = ret_ref["W"]; row["retention_W_spec"] = ret_spec[f]["W"]
+        flag = row["passes"] and (acc_r - acc_s > GATE["acc_drop_stop"] or
+                                  (retention_stops and ret_ref is not None and row["retention_acc8_ref"] - row["retention_acc8_spec"] > GATE["acc_drop_stop"]))
+        row["correctness_flag"] = bool(flag)
+        res[f] = row
     res["n_families_passing"] = sum(res[f]["passes"] for f in TRAIN)
     res["gate_passes"] = res["n_families_passing"] >= GATE["min_families"]
+    res["correctness_stop"] = any(res[f]["correctness_flag"] for f in TRAIN)
+    res["proceed"] = bool(res["gate_passes"] and not res["correctness_stop"])
     return res
 
 
@@ -360,7 +374,68 @@ def train_edit(name, fams, steps, dev, base):
     return log
 
 
+def save_rows(name, rows):
+    (OUT / "eval_arrays").mkdir(exist_ok=True)
+    np.savez_compressed(OUT / "eval_arrays" / f"{name}.npz", E=np.stack([r[0] for r in rows]), S=np.stack([r[1] for r in rows]))
+
+
+def load_rows(name):
+    z = np.load(OUT / "eval_arrays" / f"{name}.npz")
+    return list(zip(z["E"], z["S"]))
+
+
+def overfit_episodes(excl):
+    fixed = []
+    for k, f in enumerate(TRAIN):
+        ep = FF.train_episode(f, STREAM["overfit"], SIZES["n_S"], 2 * SIZES["n_Q_train"], excl)
+        r = FF.rng("overfit_ret", k)
+        fixed.append({"support": ep.support, "query": ep.query[:SIZES["n_Q_train"]], "fresh": ep.query[SIZES["n_Q_train"]:],
+                      "ret": [FF.base_instance(r, i % 5, exclude=excl)[:2] for i in range(SIZES["n_R"])]})
+    return fixed
+
+
+def stage_generic():
+    """After S1: generic efficiency (S0 vs S1) on every validation split, the common target, and S1's remaining
+    wrong-loop headroom on the four fixed overfit episodes (is the >= 1-loop criterion attainable at all?)."""
+    dev = device(); D = data(); res = {}
+    m0, m1 = load_model(S0_CKPT, dev), load_model(_ckpt("S1.pt"), dev)
+    eps, fams = val(D, "val_in")
+    r = {k: eval_episodes(m, eps, dev) for k, m in (("S0", m0), ("S1", m1))}
+    for k in r:
+        save_rows(f"{k}_val_in", r[k])
+    alpha = summarise(r["S1"])["pooled"]["acc_by_loop"]["8"] - GATE["target_offset"]
+    (OUT / "common_target.json").write_text(json.dumps({"alpha": alpha, "definition": "pooled val_in exact of S1 at loop 8 minus 0.01", "frozen": True}))
+    res["common_target_alpha"] = alpha
+    for k in r:
+        sm = summarise(r[k], fams, alpha)
+        sm["by_family"] = {f: {"W": float(np.mean(v["W_per_episode"])), **v["frontier"]} for f, v in sm["by_family"].items()}
+        res[f"{k}_val_in"] = sm
+    res["W_S0_minus_S1_val_in"] = paired_difference([res["S0_val_in"]["W_per_episode"]], [res["S1_val_in"]["W_per_episode"]])
+    res["acc8_S1_minus_S0_val_in"] = paired_difference([[float(x[0][:, 7].mean()) for x in r["S1"]]], [[float(x[0][:, 7].mean()) for x in r["S0"]]])
+    for split in ("val_out", "val_hard", "val_ret"):
+        e2 = D.episodes(split)
+        for k, m in (("S0", m0), ("S1", m1)):
+            rows = eval_episodes(m, e2, dev); save_rows(f"{k}_{split}", rows)
+            res[f"{k}_{split}"] = summarise(rows, None, alpha)
+        if split != "val_ret":
+            res[f"W_S0_minus_S1_{split}"] = paired_difference([res[f"S0_{split}"]["W_per_episode"]], [res[f"S1_{split}"]["W_per_episode"]])
+    fx = overfit_episodes(train_exclusion())
+    q = [(e["support"], e["query"]) for e in fx]
+    fe = {k: summarise(eval_episodes(m, q, dev)) for k, m in (("S0", m0), ("S1", m1))}
+    W1 = fe["S1"]["pooled"]["W"]
+    res["fixed_overfit_episodes"] = {"S0": fe["S0"]["pooled"], "S1": fe["S1"]["pooled"], "S1_W_per_episode": fe["S1"]["W_per_episode"],
+                                     "S1_remaining_W": W1, "criterion_loops": GATE["overfit_min_loops"],
+                                     "criterion_attainable_in_principle": bool(W1 >= GATE["overfit_min_loops"]),
+                                     "note": "the criterion needs W(S1) - W(G1) >= 1.0 with W(G1) >= 0, so it is attainable only if W(S1) >= 1.0; "
+                                             "W counts loop 1, so this also requires answers to become correct earlier than S1 at a mass of 1 loop per query"}
+    (OUT / "generic.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps({"alpha": alpha, "W_S0_S1": (res["S0_val_in"]["pooled"]["W"], res["S1_val_in"]["pooled"]["W"]),
+                      "acc8": (res["S0_val_in"]["pooled"]["acc_by_loop"]["8"], res["S1_val_in"]["pooled"]["acc_by_loop"]["8"]),
+                      "fixed": {k: res["fixed_overfit_episodes"][k] for k in ("S1_remaining_W", "criterion_attainable_in_principle")}}, indent=1))
+
+
 def stage_s1():
+    require("mps_check.json", "passes")
     dev = device(); train_full("S1", TRAIN, EXT["steps_mixture"], dev)
 
 
@@ -373,22 +448,20 @@ def stage_specialists():
 def stage_gate_full():
     dev = device(); D = data(); eps, fams = val(D, "val_in"); ret = D.episodes("val_ret")
     res = {"n_val_episodes": len(eps)}
-    m0, m1 = load_model(S0_CKPT, dev), load_model(_ckpt("S1.pt"), dev)
-    r1 = eval_episodes(m1, eps, dev)
-    alpha = res["common_target_alpha"] = summarise(r1)["pooled"]["acc_by_loop"]["8"] - GATE["target_offset"]
-    (OUT / "common_target.json").write_text(json.dumps({"alpha": alpha, "definition": "pooled val_in exact of S1 at loop 8 minus 0.01", "frozen": True}))
-    r0 = eval_episodes(m0, eps, dev)
+    alpha = res["common_target_alpha"] = json.loads((OUT / "common_target.json").read_text())["alpha"]
+    r0, r1 = load_rows("S0_val_in"), load_rows("S1_val_in")                     # from the generic stage (same models, same data)
     res["S0"] = summarise(r0, fams, alpha); res["S1"] = summarise(r1, fams, alpha)
     res["generic_headroom_W_S0_minus_S1"] = paired_difference([res["S0"]["W_per_episode"]], [res["S1"]["W_per_episode"]])
-    res["retention_val_ret"] = {k: summarise(eval_episodes(m, ret, dev))["pooled"] for k, m in (("S0", m0), ("S1", m1))}
-    spec_rows = {}
+    res["retention_val_ret"] = {k: summarise(load_rows(f"{k}_val_ret"))["pooled"] for k in ("S0", "S1")}
+    spec_rows, spec_ret = {}, {}
     for f in TRAIN:
         mf = load_model(_ckpt(f"spec_{f}.pt"), dev)
         idx = [i for i, x in enumerate(fams) if x == f]
-        spec_rows[f] = eval_episodes(mf, [eps[i] for i in idx], dev)
+        spec_rows[f] = eval_episodes(mf, [eps[i] for i in idx], dev); save_rows(f"spec_{f}_val_in_{f}", spec_rows[f])
         res[f"spec_{f}"] = summarise(spec_rows[f], None, alpha)
-        res[f"spec_{f}_retention_val_ret"] = summarise(eval_episodes(mf, ret, dev))["pooled"]
-    res["full_parameter_headroom"] = headroom(r1, spec_rows, fams, GATE["full_min_loops"])
+        rr = eval_episodes(mf, ret, dev); save_rows(f"spec_{f}_val_ret", rr)
+        spec_ret[f] = res[f"spec_{f}_retention_val_ret"] = summarise(rr)["pooled"]
+    res["full_parameter_headroom"] = headroom(r1, spec_rows, fams, GATE["full_min_loops"], res["retention_val_ret"]["S1"], spec_ret, retention_stops=False)
     for k in ("S0", "S1"):
         res[k]["by_family"] = {f: {"W": float(np.mean(v["W_per_episode"])), "acc_by_loop": v["frontier"]["acc_by_loop"]} for f, v in res[k]["by_family"].items()}
     (OUT / "gate_full.json").write_text(json.dumps(res, indent=1))
@@ -406,7 +479,7 @@ def require(gate_file, key):
 
 
 def stage_rank4():
-    require("gate_full.json", "full_parameter_headroom.gate_passes")
+    require("gate_full.json", "full_parameter_headroom.proceed")
     dev = device()
     for f in TRAIN:
         train_edit(f"r4spec_{f}", (f,), EXT["r4_steps_specialist"], dev, _ckpt("S1.pt"))
@@ -418,19 +491,22 @@ def stage_gate_rank():
     alpha = json.loads((OUT / "common_target.json").read_text())["alpha"]
     model = load_model(_ckpt("S1.pt"), dev); space = EditSpace(model)
     ed = lambda name: {k: [x.to(dev) for x in v] for k, v in torch.load(_ckpt(f"{name}.pt"), weights_only=False)["edit"].items()}
-    shared = ed("r4shared"); rs = eval_episodes(model, eps, dev, space, lambda s: shared)
-    res = {"S1_plus_shared_rank4": summarise(rs, fams, alpha),
-           "S1_plus_shared_rank4_retention": summarise(eval_episodes(model, ret, dev, space, lambda s: shared))["pooled"]}
-    spec_rows = {}
+    shared = ed("r4shared"); rs = eval_episodes(model, eps, dev, space, lambda s: shared); save_rows("r4shared_val_in", rs)
+    rsr = eval_episodes(model, ret, dev, space, lambda s: shared); save_rows("r4shared_val_ret", rsr)
+    res = {"S1_plus_shared_rank4": summarise(rs, fams, alpha), "S1_plus_shared_rank4_retention": summarise(rsr)["pooled"],
+           "S1_retention": summarise(load_rows("S1_val_ret"))["pooled"]}
+    spec_rows, spec_ret = {}, {}
     for f in TRAIN:
         e = ed(f"r4spec_{f}"); idx = [i for i, x in enumerate(fams) if x == f]
-        spec_rows[f] = eval_episodes(model, [eps[i] for i in idx], dev, space, lambda s, e=e: e)
+        spec_rows[f] = eval_episodes(model, [eps[i] for i in idx], dev, space, lambda s, e=e: e); save_rows(f"r4spec_{f}_val_in_{f}", spec_rows[f])
         res[f"S1_plus_r4spec_{f}"] = summarise(spec_rows[f], None, alpha)
-        res[f"S1_plus_r4spec_{f}_retention"] = summarise(eval_episodes(model, ret, dev, space, lambda s, e=e: e))["pooled"]
-    res["rank4_headroom"] = headroom(rs, spec_rows, fams, GATE["rank_min_loops"])
+        rr = eval_episodes(model, ret, dev, space, lambda s, e=e: e); save_rows(f"r4spec_{f}_val_ret", rr)
+        spec_ret[f] = res[f"S1_plus_r4spec_{f}_retention"] = summarise(rr)["pooled"]
+    res["rank4_headroom"] = headroom(rs, spec_rows, fams, GATE["rank_min_loops"], res["S1_plus_shared_rank4_retention"], spec_ret, retention_stops=True)
     res["rank4_headroom_vs_P2_threshold_0.5"] = {f: res["rank4_headroom"][f]["H"] >= 0.5 and res["rank4_headroom"][f]["lo"] > 0 for f in TRAIN}
-    r1 = eval_episodes(model, eps, dev)
+    r1 = load_rows("S1_val_in")
     res["shared_rank4_minus_S1_W"] = paired_difference([summarise(r1)["W_per_episode"]], [res["S1_plus_shared_rank4"]["W_per_episode"]])
+    res["shared_rank4_acc8_minus_S1"] = res["S1_plus_shared_rank4"]["pooled"]["acc_by_loop"]["8"] - summarise(r1)["pooled"]["acc_by_loop"]["8"]
     (OUT / "gate_rank.json").write_text(json.dumps(res, indent=1))
     print(json.dumps({"rank4_headroom": res["rank4_headroom"]}, indent=1))
 
@@ -444,7 +520,7 @@ def adapt_edit(model, space, rule_fn, K, dev):
 
 
 def stage_tune():
-    require("gate_rank.json", "rank4_headroom.gate_passes")
+    require("gate_rank.json", "rank4_headroom.proceed")
     dev = device(); D = data(); eps, fams = val(D, "val_in", per_family=TUNE["val_per_family"])
     model = load_model(_ckpt("S1.pt"), dev); space = EditSpace(model)
     alpha = json.loads((OUT / "common_target.json").read_text())["alpha"]
@@ -495,15 +571,10 @@ def gen_monitor(model, space, dev, probe):
 
 
 def stage_overfit():
-    require("gate_rank.json", "rank4_headroom.gate_passes")
+    require("gate_rank.json", "rank4_headroom.proceed")
     dev = device(); model = load_model(_ckpt("S1.pt"), dev); space = EditSpace(model); excl = train_exclusion()
     lr0 = json.loads((OUT / "tune.json").read_text())["lr0_for_generator"]
-    fixed = []
-    for k, f in enumerate(TRAIN):
-        ep = FF.train_episode(f, STREAM["overfit"], SIZES["n_S"], 2 * SIZES["n_Q_train"], excl)
-        r = FF.rng("overfit_ret", k)
-        fixed.append({"support": ep.support, "query": ep.query[:SIZES["n_Q_train"]], "fresh": ep.query[SIZES["n_Q_train"]:],
-                      "ret": [FF.base_instance(r, i % 5, exclude=excl)[:2] for i in range(SIZES["n_R"])]})
+    fixed = overfit_episodes(excl)
     q_eps = [(e["support"], e["query"]) for e in fixed]; f_eps = [(e["support"], e["fresh"]) for e in fixed]
     base = {"query": summarise(eval_episodes(model, q_eps, dev)), "fresh": summarise(eval_episodes(model, f_eps, dev))}
     res = {"lr0": lr0, "S1": {k: v["pooled"] for k, v in base.items()}, "runs": {}}
@@ -542,6 +613,63 @@ def stage_pilot():
     from srsi_meta.transfer import select_meta_lr
     res["selection"] = select_meta_lr({float(k): {"val_residual": v["val_W"], "healthy": v["healthy"]} for k, v in res["candidates"].items()})
     (OUT / "pilot.json").write_text(json.dumps(res, indent=1))
+
+
+# ---------------------------------------------------------------- GPU integration check (Addendum P1)
+MPS_TOL = {"init_equiv_rel": 1e-5, "edit_rel_err": 1e-3, "edit_cos": 0.9999, "meta_grad_rel_err": 1e-2, "meta_grad_cos": 0.999,
+           "param_after_step_rel_err": 1e-3, "merged_abs_logit": 1e-3, "external_loss_rel": 1e-4}
+
+
+def stage_mps_check():
+    """Generator initialisation equivalence, finite gradients and one complete meta-step on the GPU, compared with
+    CPU from identical initialisation and data, within the tolerances of TASK7B_PREREG Addendum P1."""
+    dev, cpu = device(), torch.device("cpu"); res = {"device": str(dev), "tolerances": MPS_TOL}
+    M = {d: load_model(S0_CKPT, d) for d in (dev, cpu)}; SP = {d: EditSpace(M[d]) for d in (dev, cpu)}
+    excl = train_exclusion(); eps = [gen_episode(excl)(1, j) for j in range(GEN["meta_batch"])]; sup = eps[0]["support"]
+    flat = lambda st: torch.cat([x.detach().float().cpu().reshape(-1) for x in st["A"] + st["B"]])
+    dense = lambda sp, st: torch.cat([x.detach().float().cpu().reshape(-1) for x in sp.dense(st)])
+    ref, rlog = FA.adapt_flood(M[dev], SP[dev], Adam(1e-3), sup, GEN["K"], dev, tau=GEN["tau"])
+    for v in ("G1", "metasgd"):
+        st, lg = FA.adapt_flood(M[dev], SP[dev], gen_new(SP[dev], 1e-3, v), sup, GEN["K"], dev, tau=GEN["tau"])
+        d = max(float((flat(a) - flat(b)).abs().max()) for a, b in zip(rlog["trace"], lg["trace"]))
+        scale = max(float(flat(a).abs().max()) for a in rlog["trace"])
+        res[f"init_equivalence_{v}"] = {"bitwise": d == 0.0, "max_abs_diff": d, "rel": d / scale, "passes": d / scale <= MPS_TOL["init_equiv_rel"]}
+    refc, _ = FA.adapt_flood(M[cpu], SP[cpu], Adam(1e-3), sup, GEN["K"], cpu, tau=GEN["tau"])
+    a, b = dense(SP[dev], ref), dense(SP[cpu], refc)
+    res["lora_adam_edit_device_vs_cpu"] = {"rel_err": float((a - b).norm() / b.norm()), "cos": float(torch.nn.functional.cosine_similarity(a, b, 0))}
+    res["lora_adam_edit_device_vs_cpu"]["passes"] = res["lora_adam_edit_device_vs_cpu"]["rel_err"] <= MPS_TOL["edit_rel_err"] and res["lora_adam_edit_device_vs_cpu"]["cos"] >= MPS_TOL["edit_cos"]
+    G, logs = {}, {}
+    for d in (dev, cpu):                                                         # one complete meta-step on each device
+        g = gen_new(SP[d], 1e-3)
+        logs[d] = meta_train(g, lambda s, j: eps[j], run_fn(M[d], SP[d], d, ret_base(M[d], d)), 1, 1e-2, len(eps), log_every=1)
+        G[d] = {"grad": torch.cat([p.grad.detach().float().cpu().reshape(-1) for p in g.parameters()]),
+                "params": torch.cat([p.detach().float().cpu().reshape(-1) for p in g.parameters()]),
+                "finite": bool(all(torch.isfinite(p.grad).all() and torch.isfinite(p).all() for p in g.parameters())),
+                "groups": logs[d]["curve"][0]["group_grad_norms"], "objective": logs[d]["curve"][0]["objective"]}
+    ga, gb = G[dev]["grad"], G[cpu]["grad"]; p0 = torch.cat([p.detach().float().reshape(-1) for p in gen_new(SP[cpu], 1e-3).parameters()])
+    res["meta_step"] = {"finite_device": G[dev]["finite"], "finite_cpu": G[cpu]["finite"], "nonfinite_stop": "nonfinite_at_step" in logs[dev],
+                        "objective_device": G[dev]["objective"], "objective_cpu": G[cpu]["objective"],
+                        "grad_rel_err": float((ga - gb).norm() / gb.norm()), "grad_cos": float(torch.nn.functional.cosine_similarity(ga, gb, 0)),
+                        "param_change_rel_err": float(((G[dev]["params"] - p0) - (G[cpu]["params"] - p0)).norm() / (G[cpu]["params"] - p0).norm()),
+                        "group_grad_norms_device": G[dev]["groups"], "group_grad_norms_cpu": G[cpu]["groups"]}
+    ms = res["meta_step"]
+    ms["passes"] = bool(ms["finite_device"] and ms["finite_cpu"] and not ms["nonfinite_stop"] and ms["grad_rel_err"] <= MPS_TOL["meta_grad_rel_err"]
+                        and ms["grad_cos"] >= MPS_TOL["meta_grad_cos"] and ms["param_change_rel_err"] <= MPS_TOL["param_after_step_rel_err"])
+    q = eps[0]["query"]; b = FA.batch_of([g_ for g_, _ in q], [y for _, y in q], dev)
+    with torch.no_grad():
+        SP[dev].apply(ref); un = M[dev](b, 16, read_at=[8, 16]); SP[dev].clear()
+        before = [x.base.weight.detach().clone() for _, x in SP[dev].mods]
+        with FA.merged(SP[dev], ref):
+            me = M[dev](b, 16, read_at=[8, 16])
+        restored = all(torch.equal(w, x.base.weight) for w, (_, x) in zip(before, SP[dev].mods))
+    md = max(float((x - y).abs().max()) for t in un for x, y in zip(un[t], me[t]))
+    res["merged_vs_unmerged_device"] = {"max_abs_logit_diff": md, "weights_restored_bitwise": restored, "passes": md <= MPS_TOL["merged_abs_logit"] and restored}
+    pairs = ext_batch(TRAIN, excl)(1)
+    lo = {d: float(full_loss(M[d], d)(pairs)[0].detach()) for d in (dev, cpu)}
+    res["external_loss_device_vs_cpu"] = {"device": lo[dev], "cpu": lo[cpu], "rel": abs(lo[dev] - lo[cpu]) / abs(lo[cpu])}
+    res["external_loss_device_vs_cpu"]["passes"] = res["external_loss_device_vs_cpu"]["rel"] <= MPS_TOL["external_loss_rel"]
+    res["passes"] = all(v["passes"] for v in res.values() if isinstance(v, dict) and "passes" in v)
+    (OUT / "mps_check.json").write_text(json.dumps(res, indent=1)); print(json.dumps({k: v for k, v in res.items() if k != "tolerances"}, indent=1)[:3500])
 
 
 # ---------------------------------------------------------------- profile
@@ -624,13 +752,13 @@ def stage_smoke():
     man, excl = build_splits(root, set(), SIZES)
     (root / "train_exclusion_hashes.json").write_text(json.dumps(sorted(excl))); (root / "manifest.json").write_text(json.dumps(man, indent=1))
     heuristics(data(), ["val_in"]); _CACHE.clear(); stage_cache()
-    for fn in (stage_profile, stage_s1, stage_specialists, stage_gate_full, stage_rank4, stage_gate_rank, stage_tune, stage_overfit, stage_pilot):
+    for fn in (stage_mps_check, stage_profile, stage_s1, stage_generic, stage_specialists, stage_gate_full, stage_rank4, stage_gate_rank, stage_tune, stage_overfit, stage_pilot):
         t = time.time(); fn(); print("smoke ok", fn.__name__, round(time.time() - t, 1), flush=True)
     assert data().sealed_accesses() == [], "a pilot stage touched sealed targets"
     print("smoke complete; sealed accesses: 0")
 
 
-EST_S = {"s1": 260, "specialists": 260, "gate_full": 60, "rank4": 520, "gate_rank": 60, "tune": 160, "overfit": 300, "pilot": 720}
+EST_S = {"generic": 45, "s1": 260, "specialists": 260, "gate_full": 60, "rank4": 520, "gate_rank": 60, "tune": 160, "overfit": 300, "pilot": 720}
 
 
 def budget_ok(stage):
@@ -649,7 +777,7 @@ def power_ok():
 
 if __name__ == "__main__":
     stage = sys.argv[1]
-    fns = {"build": stage_build, "cache": stage_cache, "profile": stage_profile, "s1": stage_s1, "specialists": stage_specialists, "gate_full": stage_gate_full,
+    fns = {"build": stage_build, "cache": stage_cache, "profile": stage_profile, "s1": stage_s1, "generic": stage_generic, "mps_check": stage_mps_check, "specialists": stage_specialists, "gate_full": stage_gate_full,
            "rank4": stage_rank4, "gate_rank": stage_gate_rank, "tune": stage_tune, "overfit": stage_overfit, "pilot": stage_pilot, "smoke": stage_smoke}
     OUT.mkdir(exist_ok=True)
     if stage in ("build", "smoke"):

@@ -1,0 +1,83 @@
+{
+ "device": "cpu",
+ "tolerances": {
+  "init_equiv_rel": 1e-05,
+  "edit_rel_err": 0.001,
+  "edit_cos": 0.9999,
+  "meta_grad_rel_err": 0.01,
+  "meta_grad_cos": 0.999,
+  "param_after_step_rel_err": 0.001,
+  "merged_abs_logit": 0.001,
+  "external_loss_rel": 0.0001
+ },
+ "init_equivalence_G1": {
+  "bitwise": true,
+  "max_abs_diff": 0.0,
+  "rel": 0.0,
+  "passes": true
+ },
+ "init_equivalence_metasgd": {
+  "bitwise": true,
+  "max_abs_diff": 0.0,
+  "rel": 0.0,
+  "passes": true
+ },
+ "lora_adam_edit_device_vs_cpu": {
+  "rel_err": 0.0,
+  "cos": 1.0000001192092896,
+  "passes": true
+ },
+ "meta_step": {
+  "finite_device": true,
+  "finite_cpu": true,
+  "nonfinite_stop": false,
+  "objective_device": 0.7982496023178101,
+  "objective_cpu": 0.7982496023178101,
+  "grad_rel_err": 0.0,
+  "grad_cos": 1.0,
+  "param_change_rel_err": 0.0,
+  "group_grad_norms_device": {
+   "log_alpha": 0.02426164411008358,
+   "log_sigma": 0.0,
+   "enc_summary": 0.0,
+   "ctx1": 0.0,
+   "ctx2": 0.0,
+   "slot_emb": 0.0,
+   "coord1": 0.0,
+   "coord2": 0.0,
+   "coord_out": 0.1498538702726364,
+   "film": 0.0,
+   "ln_enc": 0.0,
+   "ln_c1": 0.0,
+   "ln_c2": 0.0
+  },
+  "group_grad_norms_cpu": {
+   "log_alpha": 0.02426164411008358,
+   "log_sigma": 0.0,
+   "enc_summary": 0.0,
+   "ctx1": 0.0,
+   "ctx2": 0.0,
+   "slot_emb": 0.0,
+   "coord1": 0.0,
+   "coord2": 0.0,
+   "coord_out": 0.1498538702726364,
+   "film": 0.0,
+   "ln_enc": 0.0,
+   "ln_c1": 0.0,
+   "ln_c2": 0.0
+  },
+  "passes": true
+ },
+ "merged_vs_unmerged_device": {
+  "max_abs_logit_diff": 3.0994415283203125e-05,
+  "weights_restored_bitwise": true,
+  "passes": true
+ },
+ "external_loss_device_vs_cpu": {
+  "device": 0.7743139863014221,
+  "cpu": 0.7743139863014221,
+  "rel": 0.0,
+  "passes": true
+ },
+ "passes": true
+}

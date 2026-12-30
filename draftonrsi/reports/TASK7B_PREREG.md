@@ -268,3 +268,38 @@ Everything is reported per family and pooled, on validation splits only.
 | CPU checks `runs7a/cpu_ledger_checks.json` (Task 7A) | 120 s | 12.97 s |
 
 **Remaining for the pilot:** 2,379 GPU-s and 278 CPU-s. Stages 3–10 need only the GPU ledger, apart from small host work inside the GPU-timed runs.
+
+## Addendum P1 (reviewer approval of `7b3bcf0`; written before any substantive training)
+
+1. **GPU integration check (`mps_check`; its own ledger `runs7b/gpu_ledger_checks.json`, cap 120 s; must pass before S1).**
+   - **Comparisons:** on MPS, and against CPU from identical initialisation and data.
+   - **Tolerances** (float32, `MPS_TOL` in `scripts/task7b.py`):
+     - G1 and metasgd at initialisation vs LoRA-Adam on MPS (4 steps): relative difference ≤ 1e-5. Bitwise equality is expected, since the operations are identical; its presence or absence is recorded.
+     - LoRA-Adam edits, MPS vs CPU: dense-edit relative error ≤ 1e-3 and cosine ≥ 0.9999.
+     - One complete meta-step (meta-batch 4, cached stream step 1), MPS vs CPU:
+       - finite objective, gradients and parameters on both devices, no non-finite stop;
+       - post-clip meta-gradient relative error ≤ 1e-2 with cosine ≥ 0.999;
+       - parameter change after the AdamW step, relative error ≤ 1e-3.
+     - Merged vs unmerged edit on MPS: logits ≤ 1e-3 absolute, weights restored bitwise.
+     - External-training loss, MPS vs CPU: relative ≤ 1e-4.
+   - **Why these tolerances:**
+     - one float32 forward pass carries about 1e-6 relative error from reduction reordering (CPU merged/unmerged: 1.7e-6 over 16 loops);
+     - Adam normalises gradients, which amplifies relative differences on low-gradient coordinates over K = 4 steps (hence 1e-3 on edits);
+     - the meta-gradient composes four adaptations with outer passes (hence 1e-2), and the first AdamW step is sign-like (hence 1e-3 on the step).
+   - **If any check fails, stop for review.**
+2. **Correctness next to headroom.**
+   - Every full-parameter and rank-4 headroom result reports:
+     - in-family loop-8 accuracy of the reference and the specialist, with a paired CI;
+     - retention (val_ret) loop-8 accuracy and W for both.
+   - **Stop rule:** if a family that **passes** the headroom threshold loses more than 0.02 in-family loop-8 accuracy (the 7C P1 margin), the gate sets `correctness_stop` and later stages refuse to run (`proceed = gate_passes and not correctness_stop`).
+     - For rank-4 edits, which live in the generator's edit space, a retention loss of more than 0.02 also triggers the stop.
+     - For full-parameter specialists, retention is reported only: they are diagnostic models trained on one family, so forgetting the base distribution is expected and does not bear on the generator.
+   - **Thresholds unchanged:** the existing gate thresholds are not changed.
+3. **After S1 (`generic`):**
+   - generic efficiency of S0 vs S1 on every validation split (W, accuracy at every loop, loop-8 accuracy, retention);
+   - the common target;
+   - **S1's remaining W on the four fixed overfit episodes, and whether the ≥ 1.0-loop overfit criterion is attainable at all** (it needs W(S1) ≥ 1.0). The criterion is not changed after the fact.
+   - Per-example accuracy-by-loop arrays of every evaluated model are saved (`runs7b/eval_arrays/`).
+4. **Compute accounting:**
+   - additional checks go to their own ledger;
+   - previously uncharged development compute is recorded in `runs7b/uncharged_dev_compute.json` (432.9 CPU-s in total, 279.4 of them measured; no GPU).

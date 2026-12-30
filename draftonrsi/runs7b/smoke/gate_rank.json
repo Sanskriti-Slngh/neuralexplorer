@@ -585,6 +585,95 @@
    }
   }
  },
+ "S1_retention": {
+  "n": 8,
+  "acc_by_loop": {
+   "1": 0.0,
+   "2": 0.125,
+   "3": 0.125,
+   "4": 0.75,
+   "5": 1.0,
+   "6": 1.0,
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0,
+   "11": 1.0,
+   "12": 1.0,
+   "13": 1.0,
+   "14": 1.0,
+   "15": 1.0,
+   "16": 1.0
+  },
+  "W": 3.0,
+  "first_correct_mean_if_any": 4.0,
+  "never_correct_share": 0.0,
+  "sustained_to_16_mean_if_any": 4.0,
+  "sustained_to_tmax_mean_if_any": 4.0,
+  "correct_at_tmax_then_wrong_later": 0.0,
+  "transitions": {
+   "1->2": {
+    "wrong_to_correct": 0.125,
+    "correct_to_wrong": 0.0
+   },
+   "2->3": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "3->4": {
+    "wrong_to_correct": 0.625,
+    "correct_to_wrong": 0.0
+   },
+   "4->5": {
+    "wrong_to_correct": 0.25,
+    "correct_to_wrong": 0.0
+   },
+   "5->6": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "6->7": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "7->8": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "8->9": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "9->10": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "10->11": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "11->12": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "12->13": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "13->14": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "14->15": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   },
+   "15->16": {
+    "wrong_to_correct": 0.0,
+    "correct_to_wrong": 0.0
+   }
+  }
+ },
  "S1_plus_r4spec_R": {
   "pooled": {
    "n": 8,
@@ -1384,7 +1473,24 @@
    "hi": 0.0,
    "W_ref": 4.0,
    "W_spec": 4.0,
-   "passes": false
+   "acc8_ref": 1.0,
+   "acc8_spec": 1.0,
+   "acc8_spec_minus_ref": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_seeds": 1,
+    "n_tasks": [
+     2
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false,
+   "retention_acc8_ref": 1.0,
+   "retention_acc8_spec": 1.0,
+   "retention_W_ref": 3.0,
+   "retention_W_spec": 3.0,
+   "correctness_flag": false
   },
   "SH": {
    "H": 0.0,
@@ -1392,7 +1498,24 @@
    "hi": 0.0,
    "W_ref": 5.375,
    "W_spec": 5.375,
-   "passes": false
+   "acc8_ref": 0.625,
+   "acc8_spec": 0.625,
+   "acc8_spec_minus_ref": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_seeds": 1,
+    "n_tasks": [
+     2
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false,
+   "retention_acc8_ref": 1.0,
+   "retention_acc8_spec": 1.0,
+   "retention_W_ref": 3.0,
+   "retention_W_spec": 3.0,
+   "correctness_flag": false
   },
   "RM": {
    "H": -0.125,
@@ -1400,7 +1523,24 @@
    "hi": 0.0,
    "W_ref": 4.375,
    "W_spec": 4.5,
-   "passes": false
+   "acc8_ref": 0.75,
+   "acc8_spec": 0.75,
+   "acc8_spec_minus_ref": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_seeds": 1,
+    "n_tasks": [
+     2
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false,
+   "retention_acc8_ref": 1.0,
+   "retention_acc8_spec": 1.0,
+   "retention_W_ref": 3.0,
+   "retention_W_spec": 3.0,
+   "correctness_flag": false
   },
   "DN": {
    "H": 0.0,
@@ -1408,10 +1548,29 @@
    "hi": 0.0,
    "W_ref": 4.125,
    "W_spec": 4.125,
-   "passes": false
+   "acc8_ref": 1.0,
+   "acc8_spec": 1.0,
+   "acc8_spec_minus_ref": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_seeds": 1,
+    "n_tasks": [
+     2
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false,
+   "retention_acc8_ref": 1.0,
+   "retention_acc8_spec": 1.0,
+   "retention_W_ref": 3.0,
+   "retention_W_spec": 3.0,
+   "correctness_flag": false
   },
   "n_families_passing": 0,
-  "gate_passes": false
+  "gate_passes": false,
+  "correctness_stop": false,
+  "proceed": false
  },
  "rank4_headroom_vs_P2_threshold_0.5": {
   "R": false,
@@ -1428,5 +1587,6 @@
    8
   ],
   "seed_variance_measured": false
- }
+ },
+ "shared_rank4_acc8_minus_S1": 0.0
 }

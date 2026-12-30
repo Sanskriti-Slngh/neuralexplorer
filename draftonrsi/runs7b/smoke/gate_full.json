@@ -1392,7 +1392,24 @@
    "hi": 0.0,
    "W_ref": 4.0,
    "W_spec": 4.0,
-   "passes": false
+   "acc8_ref": 1.0,
+   "acc8_spec": 1.0,
+   "acc8_spec_minus_ref": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_seeds": 1,
+    "n_tasks": [
+     2
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false,
+   "retention_acc8_ref": 1.0,
+   "retention_acc8_spec": 1.0,
+   "retention_W_ref": 3.0,
+   "retention_W_spec": 3.125,
+   "correctness_flag": false
   },
   "SH": {
    "H": 0.0,
@@ -1400,7 +1417,24 @@
    "hi": 0.0,
    "W_ref": 5.375,
    "W_spec": 5.375,
-   "passes": false
+   "acc8_ref": 0.625,
+   "acc8_spec": 0.625,
+   "acc8_spec_minus_ref": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_seeds": 1,
+    "n_tasks": [
+     2
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false,
+   "retention_acc8_ref": 1.0,
+   "retention_acc8_spec": 1.0,
+   "retention_W_ref": 3.0,
+   "retention_W_spec": 3.125,
+   "correctness_flag": false
   },
   "RM": {
    "H": -0.125,
@@ -1408,7 +1442,24 @@
    "hi": 0.0,
    "W_ref": 4.5,
    "W_spec": 4.625,
-   "passes": false
+   "acc8_ref": 0.75,
+   "acc8_spec": 0.75,
+   "acc8_spec_minus_ref": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_seeds": 1,
+    "n_tasks": [
+     2
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false,
+   "retention_acc8_ref": 1.0,
+   "retention_acc8_spec": 1.0,
+   "retention_W_ref": 3.0,
+   "retention_W_spec": 3.125,
+   "correctness_flag": false
   },
   "DN": {
    "H": 0.0,
@@ -1416,9 +1467,28 @@
    "hi": 0.0,
    "W_ref": 4.125,
    "W_spec": 4.125,
-   "passes": false
+   "acc8_ref": 1.0,
+   "acc8_spec": 1.0,
+   "acc8_spec_minus_ref": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_seeds": 1,
+    "n_tasks": [
+     2
+    ],
+    "seed_variance_measured": false
+   },
+   "passes": false,
+   "retention_acc8_ref": 1.0,
+   "retention_acc8_spec": 1.0,
+   "retention_W_ref": 3.0,
+   "retention_W_spec": 3.0,
+   "correctness_flag": false
   },
   "n_families_passing": 0,
-  "gate_passes": false
+  "gate_passes": false,
+  "correctness_stop": false,
+  "proceed": false
  }
 }

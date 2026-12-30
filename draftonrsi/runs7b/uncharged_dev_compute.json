@@ -1,0 +1,65 @@
+{
+ "note": "CPU work during Task 7B development that was NOT charged to runs7b/cpu_ledger.json (cap 600). Measured = from /usr/bin/time or shell time (user + sys CPU-s); estimated = not timed, value inferred from identical timed runs. No GPU work was uncharged.",
+ "entries": [
+  {
+   "what": "development smoke run 1 (failed at gzip mtime)",
+   "cpu_s": 0.8,
+   "kind": "measured"
+  },
+  {
+   "what": "development smoke run 2 (full)",
+   "cpu_s": 74.9,
+   "kind": "measured"
+  },
+  {
+   "what": "development smoke run 3 (after the cache stage was added)",
+   "cpu_s": 75.0,
+   "kind": "estimated"
+  },
+  {
+   "what": "development smoke run 4 (after Addendum P1 changes)",
+   "cpu_s": 74.8,
+   "kind": "measured"
+  },
+  {
+   "what": "tests/test_task7b.py runs (4 runs)",
+   "cpu_s": 7.3,
+   "kind": "measured",
+   "detail": "first run (one failure)"
+  },
+  {
+   "what": "tests/test_task7b.py run 2",
+   "cpu_s": 11.9,
+   "kind": "measured"
+  },
+  {
+   "what": "tests/test_task7b.py run 3 (cache test added)",
+   "cpu_s": 12.0,
+   "kind": "estimated"
+  },
+  {
+   "what": "tests/test_task7b.py run 4",
+   "cpu_s": 12.1,
+   "kind": "measured"
+  },
+  {
+   "what": "full test suite run 1 (163 tests)",
+   "cpu_s": 97.6,
+   "kind": "measured"
+  },
+  {
+   "what": "full test suite run 2 (164 tests)",
+   "cpu_s": 95.0,
+   "kind": "estimated",
+   "detail": "65.6 s wall"
+  },
+  {
+   "what": "family feasibility / 5D-R identity check, generation profiling, merged-difference measurement, output inspection",
+   "cpu_s": 8.0,
+   "kind": "estimated"
+  }
+ ],
+ "total_cpu_s": 469.4,
+ "measured_cpu_s": 279.4,
+ "estimated_cpu_s": 190.0
+}
