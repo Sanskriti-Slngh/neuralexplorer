@@ -135,3 +135,22 @@ def test_diagnostic_concepts_are_new():
     used = h1_behaviours(T.make_concept, D.KINDS)
     new = [behaviour(T.make_concept(f, "train", s, k)) for f, k, s in D.concepts()]
     assert len(set(new)) == 7 and not set(new) & used
+
+
+def test_replay_keeps_compute_fixed_and_uses_old_examples(tiny, tmp_path):
+    import sys
+    sys.path.insert(0, "scripts")
+    import replay as P
+    from mrsi.record import Recorder, read
+    b = Budget(chunks=2, chunk=8, updates=2, batch=4, n_iid=3, n_ood=3)
+    cs = [("algo", "train", 0, "pipe"), ("math", "train", 1, "ops")]
+    rec = Recorder(str(tmp_path / "x.jsonl.gz"))
+    r = run_lifetime(tiny, Learner(P.spec(0.5), 0), cs, 0, b, log=lambda *_: None, recorder=rec)
+    rows = read(rec.path)
+    up, con = [x for x in rows if x["type"] == "update"], [x for x in rows if x["type"] == "concept"]
+    assert all(len(u["idx"]) + len(u["memory"]) == 4 for u in up)
+    assert all(not u["memory"] for u in up if u["c"] == 0) and all(len(u["memory"]) == 2 for u in up if u["c"] == 1)
+    old = {e["prompt"] for e in con[0]["train"]}
+    tests = {e["prompt"] for c in con for e in c["eval"]}
+    assert all(set(u["memory"]) <= old and not set(u["memory"]) & tests for u in up)
+    assert 0 <= P.end_accuracy(r) <= 1 and len(P.tuning_stream()) == 7
