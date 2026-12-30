@@ -385,8 +385,16 @@ def criteria(res):
 
 # ---------------------------------------------------------------- orchestration
 def power():
+    """AC power, or (user instruction of 2026-12-29: "run without plugging in unless at 10 percent") battery above 10%.
+    Checked before every stage; the battery level and Low Power Mode state are logged (latency is measured as found)."""
+    import re
     b = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
-    return "AC Power" in b, b.strip().splitlines()[0] if b.strip() else ""
+    line = " ".join(x.strip() for x in b.strip().splitlines())
+    if "AC Power" in b:
+        return True, line
+    pct = re.search(r"(\d+)%", b); lpm = re.search(r"lowpowermode\s+(\d)", subprocess.run(["pmset", "-g"], capture_output=True, text=True).stdout)
+    ok = pct is not None and int(pct.group(1)) > 10
+    return ok, line + f" | battery allowed above 10% (user); low_power_mode={lpm.group(1) if lpm else '?'}"
 
 
 def used():
