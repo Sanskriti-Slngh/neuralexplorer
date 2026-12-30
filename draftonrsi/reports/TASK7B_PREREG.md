@@ -302,4 +302,4 @@ Everything is reported per family and pooled, on validation splits only.
    - Per-example accuracy-by-loop arrays of every evaluated model are saved (`runs7b/eval_arrays/`).
 4. **Compute accounting:**
    - additional checks go to their own ledger;
-   - previously uncharged development compute is recorded in `runs7b/uncharged_dev_compute.json` (432.9 CPU-s in total, 279.4 of them measured; no GPU).
+   - previously uncharged development compute is recorded in `runs7b/uncharged_dev_compute.json` (469.4 CPU-s in total, 279.4 of them measured; no GPU).
