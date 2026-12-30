@@ -1,0 +1,12 @@
+0 0 C b0_x0.03 accepted_provisional_not_certified | D b0_x0.03 accepted_provisional_not_certified shared 42.5
+0 1 C no_change no_change_selected | D no_change no_change_selected  50.6
+0 2 C no_change no_change_selected | D no_change no_change_selected  58.6
+0 3 C b1_x0.03 rejected | D b1_x0.03 rejected  72.3
+0 4 C no_change no_change_selected | D no_change no_change_selected  79.8
+0 5 C b0_x0.01 rejected | D b0_x0.01 rejected  93.4
+0 0 B b1_lr0.01 rejected 102.5
+0 1 B b1_lr0.01 accepted_provisional_not_certified 111.0
+0 2 B no_change no_change_selected 115.5
+0 3 B b0_lr0.001 rejected 122.9
+0 4 B no_change no_change_selected 127.6
+0 5 B no_change no_change_selected 132.4

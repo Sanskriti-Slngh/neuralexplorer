@@ -38,3 +38,31 @@ sys 0.11
 real 29.69
 user 29.40
 sys 0.13
+== run 0
+real 103.90
+user 101.69
+sys 0.76
+== run 1
+real 95.85
+user 94.29
+sys 0.62
+== run 2
+real 134.54
+user 133.42
+sys 0.47
+== final
+real 114.05
+user 113.31
+sys 0.28
+== s3
+real 48.57
+user 47.59
+sys 0.42
+== secondary9c
+real 58.34
+user 57.59
+sys 0.38
+== analyze
+real 4.96
+user 4.66
+sys 0.13
