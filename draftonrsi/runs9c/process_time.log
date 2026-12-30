@@ -30,3 +30,44 @@ user 2.78
 sys 0.15
 == run 0
 == run 0 (stopped for amendment 1; conservative 56 s charged in ledger)
+== pilot
+real 24.91
+user 24.73
+sys 0.13
+== run 0
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi/scripts/task9c.py", line 440, in <module>
+    fns[st]()
+    ~~~^^^^
+KeyError: 'run 0'
+real 0.60
+user 0.53
+sys 0.06
+== run 0
+real 197.17
+user 196.35
+sys 0.41
+== run 1
+real 185.49
+user 184.78
+sys 0.36
+== run 2
+real 185.54
+user 184.85
+sys 0.35
+== rep 1
+real 52.91
+user 52.30
+sys 0.23
+== rep 2
+real 52.99
+user 52.60
+sys 0.18
+== baselines
+real 38.90
+user 38.58
+sys 0.12
+== analyze
+real 20.61
+user 20.25
+sys 0.12

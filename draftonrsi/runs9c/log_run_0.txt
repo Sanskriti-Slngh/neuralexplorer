@@ -1,0 +1,7 @@
+D_small done 141.8
+E_small done 141.8
+C_full done 141.8
+C_small done 141.8
+D_full done 141.8
+E_full done 141.8
+B_full done 141.8

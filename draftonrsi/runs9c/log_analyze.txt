@@ -1,0 +1,10 @@
+no successive improvement demonstrated under the tested conditions (see failure taxonomy)
+{
+ "H1_room_to_improve": "see analysis",
+ "H2_small_subset_expressive": true,
+ "H3_successive_small": false,
+ "H3_successive_full": false,
+ "H4_transfer": "see analysis",
+ "H5_vs_single_global_fix_DIAGNOSTIC": "see analysis",
+ "H6_retention": "see analysis"
+}

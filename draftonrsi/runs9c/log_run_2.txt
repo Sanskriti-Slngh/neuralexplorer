@@ -1,0 +1,7 @@
+D_small done 522.3
+E_small done 522.3
+C_full done 522.3
+C_small done 522.3
+D_full done 522.3
+E_full done 522.3
+B_full done 522.3

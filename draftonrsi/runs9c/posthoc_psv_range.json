@@ -1,0 +1,13 @@
+{
+ "note": "POST-HOC, exploratory, not preregistered: sensitivity of the PSV lifetime estimate to the assumed bounded range of a lifetime gain (prereg used [-1,1]). A narrower range must be justified a priori (e.g. by a preregistered clip) to be valid.",
+ "results": {
+  "D_small_range+-0.1_null0_alpha0.0304": {
+   "median": 41.0,
+   "p90": 42.0
+  },
+  "D_small_range+-0.05_null0_alpha0.0304": {
+   "median": 22.0,
+   "p90": 23.0
+  }
+ }
+}

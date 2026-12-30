@@ -1,0 +1,23 @@
+{
+ "identifiable_support_full_rank": true,
+ "edit_rank_exact": true,
+ "trust_region_feasible": true,
+ "analytically_recoverable": true,
+ "rank4_representable": true,
+ "no_namespace_collision": true
+} {
+ "U": {
+  "construct_vs_heldout": 0.9352946448994477,
+  "construct_vs_val": 0.9187738051784425,
+  "heldout_vs_val": 0.8448679183801192,
+  "construct_vs_construct": 0.8541173543501526,
+  "new_vs_F_train": 0.8605557227139728
+ },
+ "V": {
+  "construct_vs_heldout": 0.8953687271470753,
+  "construct_vs_val": 0.9628245571023134,
+  "heldout_vs_val": 0.887065858638794,
+  "construct_vs_construct": 0.8887992910511994,
+  "new_vs_F_train": 0.8139216616810425
+ }
+}

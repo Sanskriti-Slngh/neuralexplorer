@@ -1,0 +1,113 @@
+{
+ "G1_val": 0.07560900248756582,
+ "candidates": {
+  "small_0.001": {
+   "val": 0.07281272921331595,
+   "train_curve": [
+    {
+     "step": 1,
+     "train_eval_norm_mse": 0.05907307396898247
+    },
+    {
+     "step": 25,
+     "train_eval_norm_mse": 0.047044963539697796
+    },
+    {
+     "step": 50,
+     "train_eval_norm_mse": 0.07118132764756341
+    },
+    {
+     "step": 75,
+     "train_eval_norm_mse": 0.063671797750695
+    },
+    {
+     "step": 100,
+     "train_eval_norm_mse": 0.0512164711457361
+    }
+   ],
+   "cpu_s": 4.879509
+  },
+  "small_0.003": {
+   "val": 0.07032787225428674,
+   "train_curve": [
+    {
+     "step": 1,
+     "train_eval_norm_mse": 0.05907307396898247
+    },
+    {
+     "step": 25,
+     "train_eval_norm_mse": 0.050406872368811646
+    },
+    {
+     "step": 50,
+     "train_eval_norm_mse": 0.06872290506508547
+    },
+    {
+     "step": 75,
+     "train_eval_norm_mse": 0.06005379896057618
+    },
+    {
+     "step": 100,
+     "train_eval_norm_mse": 0.05004056744965315
+    }
+   ],
+   "cpu_s": 4.8830610000000005
+  },
+  "full_0.001": {
+   "val": 0.0670037095324088,
+   "train_curve": [
+    {
+     "step": 1,
+     "train_eval_norm_mse": 0.05907307396898247
+    },
+    {
+     "step": 25,
+     "train_eval_norm_mse": 0.047619140041458854
+    },
+    {
+     "step": 50,
+     "train_eval_norm_mse": 0.06273812405502985
+    },
+    {
+     "step": 75,
+     "train_eval_norm_mse": 0.055599554696031644
+    },
+    {
+     "step": 100,
+     "train_eval_norm_mse": 0.05238300741655228
+    }
+   ],
+   "cpu_s": 6.229218999999999
+  },
+  "full_0.003": {
+   "val": 0.0681751295063672,
+   "train_curve": [
+    {
+     "step": 1,
+     "train_eval_norm_mse": 0.05907307396898247
+    },
+    {
+     "step": 25,
+     "train_eval_norm_mse": 0.04227272381884194
+    },
+    {
+     "step": 50,
+     "train_eval_norm_mse": 0.06394432588462093
+    },
+    {
+     "step": 75,
+     "train_eval_norm_mse": 0.05816631919346441
+    },
+    {
+     "step": 100,
+     "train_eval_norm_mse": 0.048647171929214125
+    }
+   ],
+   "cpu_s": 6.216038000000001
+  }
+ },
+ "selected": {
+  "small": 0.003,
+  "full": 0.001
+ }
+}

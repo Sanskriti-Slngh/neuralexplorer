@@ -60,7 +60,67 @@
    "cpu_s": 0.7,
    "status": "ok",
    "pid": 54390
+  },
+  {
+   "name": "task9c:pilot",
+   "cpu_s": 24.2,
+   "status": "ok",
+   "pid": 54420
+  },
+  {
+   "name": "task9c:run 0",
+   "cpu_s": 0.0,
+   "status": "error: KeyError",
+   "pid": 54436
+  },
+  {
+   "name": "task9c:run:0",
+   "cpu_s": 196.06,
+   "status": "ok",
+   "pid": 54479
+  },
+  {
+   "name": "task9c:run:1",
+   "cpu_s": 184.45,
+   "status": "ok",
+   "pid": 54521
+  },
+  {
+   "name": "task9c:run:2",
+   "cpu_s": 184.5,
+   "status": "ok",
+   "pid": 54574
+  },
+  {
+   "name": "task9c:rep:1",
+   "cpu_s": 51.82,
+   "status": "ok",
+   "pid": 54630
+  },
+  {
+   "name": "task9c:rep:2",
+   "cpu_s": 52.1,
+   "status": "ok",
+   "pid": 54651
+  },
+  {
+   "name": "task9c:baselines",
+   "cpu_s": 38.08,
+   "status": "ok",
+   "pid": 54667
+  },
+  {
+   "name": "task9c:analyze",
+   "cpu_s": 19.72,
+   "status": "ok",
+   "pid": 54692
+  },
+  {
+   "name": "task9c:posthoc_psv_range",
+   "cpu_s": 0.06,
+   "status": "ok",
+   "pid": 54714
   }
  ],
- "used_s": 117.55
+ "used_s": 868.54
 }
