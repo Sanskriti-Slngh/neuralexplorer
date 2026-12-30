@@ -86,7 +86,6 @@ Accepted and rejected candidates are both also run on the diagnosis pool, so the
 | `execution` | Token limit, stopping, step loop, retry, voting | Check each step; retry on a failed check |
 | `tools` | Enabled tools and when they are called | Turn on an arithmetic tool |
 | `learning` | The five learner hooks, and which stores they may write to | Prioritise forgotten examples; write to both stores |
-
 | `generator` | Its report format, proposal rules, exploration order, operator registry | Add a new operator |
 
 The seventh family, `generator`, uses the same edit format in its own namespace. Checkers, data pools, budgets and the acceptance
