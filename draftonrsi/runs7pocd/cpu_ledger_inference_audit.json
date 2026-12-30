@@ -1,0 +1,18 @@
+{
+ "cap_s": 180.0,
+ "runs": [
+  {
+   "name": "task7pocd:dose_response_validation",
+   "cpu_s": 63.91,
+   "status": "ok",
+   "pid": 35457
+  },
+  {
+   "name": "task7pocd:dose_response_residual_budget",
+   "cpu_s": 48.01,
+   "status": "ok",
+   "pid": 35470
+  }
+ ],
+ "used_s": 111.92
+}

@@ -1,0 +1,18 @@
+{
+ "cap_s": 60.0,
+ "runs": [
+  {
+   "name": "task7pocd:reachability_audit",
+   "cpu_s": 0.07,
+   "status": "ok",
+   "pid": 35443
+  },
+  {
+   "name": "task7pocd:factorisation_scale_tradeoff",
+   "cpu_s": 0.03,
+   "status": "ok",
+   "pid": 35449
+  }
+ ],
+ "used_s": 0.1
+}

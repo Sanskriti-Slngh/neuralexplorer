@@ -1,0 +1,761 @@
+{
+ "lr0": 0.01,
+ "K": 4,
+ "tau": 0.1,
+ "per_matrix": {
+  "blocks.0.qkv": {
+   "rel_norm": 0.10000000012694578,
+   "rank": 4,
+   "sv": [
+    1.1743643024347232,
+    0.923950651371475,
+    0.6074170792926783,
+    0.39242016064563634
+   ],
+   "cos_principal_angles_rowspace_C1_vs_A0": [
+    0.8862390399278114,
+    0.8129256688292874,
+    0.6927794963478424,
+    0.660713133374034
+   ],
+   "share_of_C1_energy_in_rowspace_A0": 0.525406588099852,
+   "min_move_factorisation": {
+    "relA_move": 0.6389787512531958,
+    "recon_rel_err": 7.785821536214287e-16,
+    "dA_abs_q50_q90_q99_max": [
+     0.022385703795331485,
+     0.05509409549101535,
+     0.08412039105515819,
+     0.10149895503684443
+    ],
+    "B_abs_q50_q90_q99_max": [
+     0.06443673398667932,
+     0.15675481926481072,
+     0.28140803930221964,
+     0.546839146131374
+    ]
+   },
+   "C1_actual_factors": {
+    "relA_move": 1.1334238941292167,
+    "dA_abs_q50_q99": [
+     0.04301309213042259,
+     0.13628852570429445
+    ],
+    "B_abs_q50_q99": [
+     0.027865215204656124,
+     0.1124634899199009
+    ]
+   },
+   "A0_abs_q50": 0.04575186222791672,
+   "four_step_max_per_coordinate": {
+    "init": 0.12,
+    "trained_A": 0.13992893482441104,
+    "trained_B": 0.10658037693417327,
+    "bounds": 4.8
+   },
+   "share_B_coords_exceeding_budget": {
+    "init": 0.197265625,
+    "trained_B": 0.25,
+    "bounds": 0.0
+   },
+   "share_dA_coords_exceeding_budget": {
+    "init": 0.0,
+    "trained_A": 0.0,
+    "bounds": 0.0
+   },
+   "alpha_A,sigma_A,alpha_B,sigma_B_trained": [
+    1.1184160709381104,
+    1.1278371810913086,
+    0.903668224811554,
+    0.9485483169555664
+   ]
+  },
+  "blocks.0.proj": {
+   "rel_norm": 0.09999999710832443,
+   "rank": 4,
+   "sv": [
+    0.967276110515092,
+    0.07972943250941673,
+    0.03638897219849686,
+    0.027919679168124253
+   ],
+   "cos_principal_angles_rowspace_C1_vs_A0": [
+    0.9982701564751222,
+    0.9946663350356408,
+    0.9640304026296138,
+    0.4918667441625836
+   ],
+   "share_of_C1_energy_in_rowspace_A0": 0.2491704287862523,
+   "min_move_factorisation": {
+    "relA_move": 0.472870239044276,
+    "recon_rel_err": 8.68639241455636e-16,
+    "dA_abs_q50_q90_q99_max": [
+     0.01655028989788273,
+     0.03958712523820748,
+     0.057299461505576105,
+     0.06640840338262911
+    ],
+    "B_abs_q50_q90_q99_max": [
+     0.0879319633450438,
+     0.24476527810114054,
+     0.438773258477,
+     0.6053794582054511
+    ]
+   },
+   "C1_actual_factors": {
+    "relA_move": 0.8657831353902282,
+    "dA_abs_q50_q99": [
+     0.033588103018701077,
+     0.10540034693316554
+    ],
+    "B_abs_q50_q99": [
+     0.023656397126615047,
+     0.11706718958914279
+    ]
+   },
+   "A0_abs_q50": 0.041877128183841705,
+   "four_step_max_per_coordinate": {
+    "init": 0.12,
+    "trained_A": 0.22672589028896256,
+    "trained_B": 0.19597730292388632,
+    "bounds": 4.8
+   },
+   "share_B_coords_exceeding_budget": {
+    "init": 0.359375,
+    "trained_B": 0.169921875,
+    "bounds": 0.0
+   },
+   "share_dA_coords_exceeding_budget": {
+    "init": 0.0,
+    "trained_A": 0.0,
+    "bounds": 0.0
+   },
+   "alpha_A,sigma_A,alpha_B,sigma_B_trained": [
+    1.5538578033447266,
+    1.6477901935577393,
+    1.383026361465454,
+    1.5425446033477783
+   ]
+  },
+  "blocks.0.ff1": {
+   "rel_norm": 0.09999999463848792,
+   "rank": 4,
+   "sv": [
+    1.888748815739535,
+    0.5165018303590259,
+    0.2151364278720014,
+    0.14585736213471967
+   ],
+   "cos_principal_angles_rowspace_C1_vs_A0": [
+    0.979646929290278,
+    0.8657218449594772,
+    0.8518025444158759,
+    0.5062536119706855
+   ],
+   "share_of_C1_energy_in_rowspace_A0": 0.3189109870379589,
+   "min_move_factorisation": {
+    "relA_move": 0.5805766966842618,
+    "recon_rel_err": 1.0532323171576805e-15,
+    "dA_abs_q50_q90_q99_max": [
+     0.01929254276685983,
+     0.050476451178900344,
+     0.07026245677454976,
+     0.08395769546956038
+    ],
+    "B_abs_q50_q90_q99_max": [
+     0.07195486484511499,
+     0.24013703995859914,
+     0.40703926068781393,
+     0.4860759579582924
+    ]
+   },
+   "C1_actual_factors": {
+    "relA_move": 1.1176782431990882,
+    "dA_abs_q50_q99": [
+     0.0437078857794404,
+     0.1235920902900397
+    ],
+    "B_abs_q50_q99": [
+     0.019775770604610443,
+     0.10214738473296164
+    ]
+   },
+   "A0_abs_q50": 0.0430098045617342,
+   "four_step_max_per_coordinate": {
+    "init": 0.12,
+    "trained_A": 0.19083198391100042,
+    "trained_B": 0.12484674008051116,
+    "bounds": 4.8
+   },
+   "share_B_coords_exceeding_budget": {
+    "init": 0.328125,
+    "trained_B": 0.31494140625,
+    "bounds": 0.0
+   },
+   "share_dA_coords_exceeding_budget": {
+    "init": 0.0,
+    "trained_A": 0.0,
+    "bounds": 0.0
+   },
+   "alpha_A,sigma_A,alpha_B,sigma_B_trained": [
+    1.2847470045089722,
+    1.7134156227111816,
+    1.0101490020751953,
+    1.0898100137710571
+   ]
+  },
+  "blocks.0.ff2": {
+   "rel_norm": 0.09205461936780054,
+   "rank": 4,
+   "sv": [
+    1.2934268313600008,
+    0.32755839848635726,
+    0.09800746332376763,
+    0.048393956571937916
+   ],
+   "cos_principal_angles_rowspace_C1_vs_A0": [
+    0.932340062040971,
+    0.8499338631360562,
+    0.5219607974388719,
+    0.24689661937059745
+   ],
+   "share_of_C1_energy_in_rowspace_A0": 0.08241170141715706,
+   "min_move_factorisation": {
+    "relA_move": 0.716113054132887,
+    "recon_rel_err": 3.0522999494206258e-15,
+    "dA_abs_q50_q90_q99_max": [
+     0.012519049566090155,
+     0.030767669517061,
+     0.04533978004391329,
+     0.0767818216721361
+    ],
+    "B_abs_q50_q90_q99_max": [
+     0.27647499803201636,
+     0.6683353064053451,
+     1.1878225814343832,
+     1.7181550202436848
+    ]
+   },
+   "C1_actual_factors": {
+    "relA_move": 1.547853029802539,
+    "dA_abs_q50_q99": [
+     0.026636655442416668,
+     0.09473251590505241
+    ],
+    "B_abs_q50_q99": [
+     0.028137261979281902,
+     0.10921635754406442
+    ]
+   },
+   "A0_abs_q50": 0.021968807093799114,
+   "four_step_max_per_coordinate": {
+    "init": 0.12,
+    "trained_A": 0.047625330838463494,
+    "trained_B": 0.04989723254529239,
+    "bounds": 4.8
+   },
+   "share_B_coords_exceeding_budget": {
+    "init": 0.810546875,
+    "trained_B": 0.93359375,
+    "bounds": 0.0
+   },
+   "share_dA_coords_exceeding_budget": {
+    "init": 0.0,
+    "trained_A": 0.00732421875,
+    "bounds": 0.0
+   },
+   "alpha_A,sigma_A,alpha_B,sigma_B_trained": [
+    0.4546184837818146,
+    0.6189724206924438,
+    0.49378055334091187,
+    0.5262858271598816
+   ]
+  },
+  "blocks.1.qkv": {
+   "rel_norm": 0.10000000454162233,
+   "rank": 4,
+   "sv": [
+    1.0207049244763426,
+    0.826987108964628,
+    0.6872334096234083,
+    0.6315474412792097
+   ],
+   "cos_principal_angles_rowspace_C1_vs_A0": [
+    0.8344362996176184,
+    0.7261201764933574,
+    0.7072017110664038,
+    0.5005115772010893
+   ],
+   "share_of_C1_energy_in_rowspace_A0": 0.4433158016472188,
+   "min_move_factorisation": {
+    "relA_move": 0.7113989277896102,
+    "recon_rel_err": 2.47136414276837e-15,
+    "dA_abs_q50_q90_q99_max": [
+     0.024233081565083234,
+     0.061062010166733176,
+     0.08301520658511675,
+     0.10401737486988664
+    ],
+    "B_abs_q50_q90_q99_max": [
+     0.06631173079420485,
+     0.18227438556671366,
+     0.37248291014231594,
+     0.5659665713137999
+    ]
+   },
+   "C1_actual_factors": {
+    "relA_move": 1.1588077724238681,
+    "dA_abs_q50_q99": [
+     0.04199306480586529,
+     0.13868510674685236
+    ],
+    "B_abs_q50_q99": [
+     0.025150117464363575,
+     0.14196011051535637
+    ]
+   },
+   "A0_abs_q50": 0.0419644471257925,
+   "four_step_max_per_coordinate": {
+    "init": 0.12,
+    "trained_A": 0.11133463535944799,
+    "trained_B": 0.09211690047415744,
+    "bounds": 4.8
+   },
+   "share_B_coords_exceeding_budget": {
+    "init": 0.2552083333333333,
+    "trained_B": 0.3678385416666667,
+    "bounds": 0.0
+   },
+   "share_dA_coords_exceeding_budget": {
+    "init": 0.0,
+    "trained_A": 0.0,
+    "bounds": 0.0
+   },
+   "alpha_A,sigma_A,alpha_B,sigma_B_trained": [
+    0.9897023439407349,
+    0.8123262524604797,
+    0.8117932677268982,
+    0.8368337154388428
+   ]
+  },
+  "blocks.1.proj": {
+   "rel_norm": 0.09999999539408022,
+   "rank": 4,
+   "sv": [
+    0.8961496749149677,
+    0.3086090399818997,
+    0.09703063930384004,
+    0.04641439305027359
+   ],
+   "cos_principal_angles_rowspace_C1_vs_A0": [
+    0.9755183246565711,
+    0.9590470071629537,
+    0.6098760547832631,
+    0.17861991207059455
+   ],
+   "share_of_C1_energy_in_rowspace_A0": 0.10493999641969172,
+   "min_move_factorisation": {
+    "relA_move": 0.6544985152857595,
+    "recon_rel_err": 2.4776951336270827e-15,
+    "dA_abs_q50_q90_q99_max": [
+     0.022807167329546192,
+     0.05475009088296359,
+     0.07925721770699616,
+     0.11815701676150347
+    ],
+    "B_abs_q50_q90_q99_max": [
+     0.2593574014889276,
+     0.6264855955823089,
+     1.1096705074615985,
+     1.7583737415318534
+    ]
+   },
+   "C1_actual_factors": {
+    "relA_move": 1.1923512124084936,
+    "dA_abs_q50_q99": [
+     0.03557054419070482,
+     0.18978503648191689
+    ],
+    "B_abs_q50_q99": [
+     0.025859312154352665,
+     0.10497693069279188
+    ]
+   },
+   "A0_abs_q50": 0.046243637800216675,
+   "four_step_max_per_coordinate": {
+    "init": 0.12,
+    "trained_A": 0.06907203802802542,
+    "trained_B": 0.15972033858100984,
+    "bounds": 4.8
+   },
+   "share_B_coords_exceeding_budget": {
+    "init": 0.75390625,
+    "trained_B": 0.69140625,
+    "bounds": 0.0
+   },
+   "share_dA_coords_exceeding_budget": {
+    "init": 0.0,
+    "trained_A": 0.033203125,
+    "bounds": 0.0
+   },
+   "alpha_A,sigma_A,alpha_B,sigma_B_trained": [
+    0.754913330078125,
+    0.28741616010665894,
+    1.2890634536743164,
+    1.0976042747497559
+   ]
+  },
+  "blocks.1.ff1": {
+   "rel_norm": 0.1000000143602353,
+   "rank": 4,
+   "sv": [
+    2.0034147038631986,
+    0.2019374294112722,
+    0.14789890208295292,
+    0.12010095721474373
+   ],
+   "cos_principal_angles_rowspace_C1_vs_A0": [
+    0.9830082117239477,
+    0.9414891493817739,
+    0.920547305900037,
+    0.33372807164688195
+   ],
+   "share_of_C1_energy_in_rowspace_A0": 0.12968084054830403,
+   "min_move_factorisation": {
+    "relA_move": 0.5471883078963004,
+    "recon_rel_err": 1.4311835846232709e-15,
+    "dA_abs_q50_q90_q99_max": [
+     0.018135860858213233,
+     0.04641870285776805,
+     0.06968713877302886,
+     0.08462382053804941
+    ],
+    "B_abs_q50_q90_q99_max": [
+     0.13360691544720638,
+     0.38999716859790834,
+     0.6566678977448495,
+     1.0584737405555655
+    ]
+   },
+   "C1_actual_factors": {
+    "relA_move": 1.1513506193001664,
+    "dA_abs_q50_q99": [
+     0.044312644051387906,
+     0.11803832607343792
+    ],
+    "B_abs_q50_q99": [
+     0.02170961257070303,
+     0.0955663601309061
+    ]
+   },
+   "A0_abs_q50": 0.04196026921272278,
+   "four_step_max_per_coordinate": {
+    "init": 0.12,
+    "trained_A": 0.1261875505823707,
+    "trained_B": 0.15277019031100564,
+    "bounds": 4.8
+   },
+   "share_B_coords_exceeding_budget": {
+    "init": 0.529296875,
+    "trained_B": 0.453125,
+    "bounds": 0.0
+   },
+   "share_dA_coords_exceeding_budget": {
+    "init": 0.0,
+    "trained_A": 0.0,
+    "bounds": 0.0
+   },
+   "alpha_A,sigma_A,alpha_B,sigma_B_trained": [
+    1.04244065284729,
+    1.0262526273727417,
+    1.2093311548233032,
+    1.1581546068191528
+   ]
+  },
+  "blocks.1.ff2": {
+   "rel_norm": 0.10000000165638079,
+   "rank": 4,
+   "sv": [
+    1.2664759324953136,
+    0.7945846910977963,
+    0.2544852799964989,
+    0.0745564195192211
+   ],
+   "cos_principal_angles_rowspace_C1_vs_A0": [
+    0.9185389395831083,
+    0.5959462146599395,
+    0.31843467520524565,
+    0.17756758574994969
+   ],
+   "share_of_C1_energy_in_rowspace_A0": 0.07301323517941988,
+   "min_move_factorisation": {
+    "relA_move": 0.8152158050217256,
+    "recon_rel_err": 4.276821407898652e-15,
+    "dA_abs_q50_q90_q99_max": [
+     0.01477190761326459,
+     0.034583018708424375,
+     0.0452646431783727,
+     0.05874568331801806
+    ],
+    "B_abs_q50_q90_q99_max": [
+     0.4102550916595455,
+     0.8766662496199285,
+     1.3753835703357773,
+     1.6791186279685866
+    ]
+   },
+   "C1_actual_factors": {
+    "relA_move": 1.746752252519208,
+    "dA_abs_q50_q99": [
+     0.02691875584423542,
+     0.11840886741876601
+    ],
+    "B_abs_q50_q99": [
+     0.0383915901184082,
+     0.12301698386669148
+    ]
+   },
+   "A0_abs_q50": 0.021687932312488556,
+   "four_step_max_per_coordinate": {
+    "init": 0.12,
+    "trained_A": 0.08133609607628926,
+    "trained_B": 0.1157466407439702,
+    "bounds": 4.8
+   },
+   "share_B_coords_exceeding_budget": {
+    "init": 0.869140625,
+    "trained_B": 0.869140625,
+    "bounds": 0.0
+   },
+   "share_dA_coords_exceeding_budget": {
+    "init": 0.0,
+    "trained_A": 0.0,
+    "bounds": 0.0
+   },
+   "alpha_A,sigma_A,alpha_B,sigma_B_trained": [
+    0.771858274936676,
+    0.6344245672225952,
+    0.9658364653587341,
+    0.9960206747055054
+   ]
+  }
+ },
+ "scale_tradeoff_init_budget": {
+  "blocks.0.qkv": {
+   "1.0": {
+    "B_over_init_budget": 0.197265625,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.802734375
+   },
+   "1.5": {
+    "B_over_init_budget": 0.06640625,
+    "dA_over_init_budget": 0.001953125,
+    "both_within_init": 0.9317703247070312
+   },
+   "2.0": {
+    "B_over_init_budget": 0.020833333333333332,
+    "dA_over_init_budget": 0.015625,
+    "both_within_init": 0.9638671875
+   },
+   "3.0": {
+    "B_over_init_budget": 0.0032552083333333335,
+    "dA_over_init_budget": 0.16015625,
+    "both_within_init": 0.837109883626302
+   },
+   "4.0": {
+    "B_over_init_budget": 0.0006510416666666666,
+    "dA_over_init_budget": 0.373046875,
+    "both_within_init": 0.6265449523925781
+   }
+  },
+  "blocks.0.proj": {
+   "1.0": {
+    "B_over_init_budget": 0.359375,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.640625
+   },
+   "1.5": {
+    "B_over_init_budget": 0.220703125,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.779296875
+   },
+   "2.0": {
+    "B_over_init_budget": 0.103515625,
+    "dA_over_init_budget": 0.015625,
+    "both_within_init": 0.882476806640625
+   },
+   "3.0": {
+    "B_over_init_budget": 0.021484375,
+    "dA_over_init_budget": 0.1875,
+    "both_within_init": 0.7950439453125
+   },
+   "4.0": {
+    "B_over_init_budget": 0.009765625,
+    "dA_over_init_budget": 0.419921875,
+    "both_within_init": 0.5744132995605469
+   }
+  },
+  "blocks.0.ff1": {
+   "1.0": {
+    "B_over_init_budget": 0.328125,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.671875
+   },
+   "1.5": {
+    "B_over_init_budget": 0.19482421875,
+    "dA_over_init_budget": 0.001953125,
+    "both_within_init": 0.8036031723022461
+   },
+   "2.0": {
+    "B_over_init_budget": 0.10107421875,
+    "dA_over_init_budget": 0.01171875,
+    "both_within_init": 0.8883914947509766
+   },
+   "3.0": {
+    "B_over_init_budget": 0.02197265625,
+    "dA_over_init_budget": 0.18359375,
+    "both_within_init": 0.7984676361083984
+   },
+   "4.0": {
+    "B_over_init_budget": 0.00048828125,
+    "dA_over_init_budget": 0.388671875,
+    "both_within_init": 0.6110296249389648
+   }
+  },
+  "blocks.0.ff2": {
+   "1.0": {
+    "B_over_init_budget": 0.810546875,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.189453125
+   },
+   "1.5": {
+    "B_over_init_budget": 0.701171875,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.298828125
+   },
+   "2.0": {
+    "B_over_init_budget": 0.57421875,
+    "dA_over_init_budget": 0.00048828125,
+    "both_within_init": 0.42557334899902344
+   },
+   "3.0": {
+    "B_over_init_budget": 0.380859375,
+    "dA_over_init_budget": 0.00439453125,
+    "both_within_init": 0.616419792175293
+   },
+   "4.0": {
+    "B_over_init_budget": 0.259765625,
+    "dA_over_init_budget": 0.0390625,
+    "both_within_init": 0.7113189697265625
+   }
+  },
+  "blocks.1.qkv": {
+   "1.0": {
+    "B_over_init_budget": 0.2552083333333333,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.7447916666666666
+   },
+   "1.5": {
+    "B_over_init_budget": 0.10416666666666667,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.8958333333333334
+   },
+   "2.0": {
+    "B_over_init_budget": 0.051432291666666664,
+    "dA_over_init_budget": 0.01171875,
+    "both_within_init": 0.9374516805013021
+   },
+   "3.0": {
+    "B_over_init_budget": 0.012369791666666666,
+    "dA_over_init_budget": 0.13671875,
+    "both_within_init": 0.8526026407877605
+   },
+   "4.0": {
+    "B_over_init_budget": 0.0026041666666666665,
+    "dA_over_init_budget": 0.3125,
+    "both_within_init": 0.6857096354166667
+   }
+  },
+  "blocks.1.proj": {
+   "1.0": {
+    "B_over_init_budget": 0.75390625,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.24609375
+   },
+   "1.5": {
+    "B_over_init_budget": 0.654296875,
+    "dA_over_init_budget": 0.00390625,
+    "both_within_init": 0.34435272216796875
+   },
+   "2.0": {
+    "B_over_init_budget": 0.544921875,
+    "dA_over_init_budget": 0.015625,
+    "both_within_init": 0.447967529296875
+   },
+   "3.0": {
+    "B_over_init_budget": 0.34375,
+    "dA_over_init_budget": 0.169921875,
+    "both_within_init": 0.54473876953125
+   },
+   "4.0": {
+    "B_over_init_budget": 0.197265625,
+    "dA_over_init_budget": 0.33984375,
+    "both_within_init": 0.5299301147460938
+   }
+  },
+  "blocks.1.ff1": {
+   "1.0": {
+    "B_over_init_budget": 0.529296875,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.470703125
+   },
+   "1.5": {
+    "B_over_init_budget": 0.39599609375,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.60400390625
+   },
+   "2.0": {
+    "B_over_init_budget": 0.2841796875,
+    "dA_over_init_budget": 0.025390625,
+    "both_within_init": 0.6976451873779297
+   },
+   "3.0": {
+    "B_over_init_budget": 0.12353515625,
+    "dA_over_init_budget": 0.173828125,
+    "both_within_init": 0.7241106033325195
+   },
+   "4.0": {
+    "B_over_init_budget": 0.05224609375,
+    "dA_over_init_budget": 0.35546875,
+    "both_within_init": 0.6108570098876953
+   }
+  },
+  "blocks.1.ff2": {
+   "1.0": {
+    "B_over_init_budget": 0.869140625,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.130859375
+   },
+   "1.5": {
+    "B_over_init_budget": 0.794921875,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.205078125
+   },
+   "2.0": {
+    "B_over_init_budget": 0.681640625,
+    "dA_over_init_budget": 0.0,
+    "both_within_init": 0.318359375
+   },
+   "3.0": {
+    "B_over_init_budget": 0.55078125,
+    "dA_over_init_budget": 0.00146484375,
+    "both_within_init": 0.4485607147216797
+   },
+   "4.0": {
+    "B_over_init_budget": 0.4296875,
+    "dA_over_init_budget": 0.02099609375,
+    "both_within_init": 0.5583381652832031
+   }
+  }
+ }
+}
