@@ -1,0 +1,9 @@
+== testA R1
+== testA R2
+== testA R3
+== choose
+== testB 0 R2
+== testB 1 R2
+== testB 2 R2
+== testC R2
+== analyze

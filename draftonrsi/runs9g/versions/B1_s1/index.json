@@ -1,0 +1,84 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "37ba733d5265c8afef2249da6b2ca386e05e2ace92fac55dc7d0e30aa1c60c8e",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_fe4018f29d4b": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "fe4018f29d4b7fbe29a33c0527f1edbfb98e65e43320833123147846cb427fb0",
+   "gen": 0,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.1"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v1_39751e1662d3": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "39751e1662d3d01d6c9d155adea97600326ae26fb253c290bad961870e351cdd",
+   "gen": 1,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.1"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v2_04b4f1c2f1ba": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "04b4f1c2f1ba9fd5a42601abb553914043c4694bae792a37a269214a23c9c533",
+   "gen": 2,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.1"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v3_bcaffdcba7da": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "bcaffdcba7da3c205a7e1bfe08c185b6fbc29b7c72b4faee05bb22145fbc4491",
+   "gen": 3,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.1"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v4_4fa1d525f9b5": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "4fa1d525f9b55fc21333f2b71818b4b3393cce0e433088321f4d223657086aba",
+   "gen": 4,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.1"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v5_4119a31526ec": {
+   "parent": "G1",
+   "status": "committed",
+   "hash": "4119a31526ecc69e227662b9b87afdde99aaaabbe850da24c4ea317710dfd1bb",
+   "gen": 5,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.03"
+   },
+   "decision": {
+    "accepted": "v5_4119a31526ec",
+    "incumbent": "G1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  }
+ },
+ "head": "v5_4119a31526ec"
+}

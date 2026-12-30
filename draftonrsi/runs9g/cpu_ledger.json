@@ -1,0 +1,60 @@
+{
+ "cap_s": 1250.0,
+ "runs": [
+  {
+   "name": "task9g:testA:R1",
+   "cpu_s": 126.25,
+   "status": "ok",
+   "pid": 61015
+  },
+  {
+   "name": "task9g:testA:R2",
+   "cpu_s": 125.22,
+   "status": "ok",
+   "pid": 61105
+  },
+  {
+   "name": "task9g:testA:R3",
+   "cpu_s": 129.28,
+   "status": "ok",
+   "pid": 61169
+  },
+  {
+   "name": "task9g:choose",
+   "cpu_s": 0.0,
+   "status": "ok",
+   "pid": 61230
+  },
+  {
+   "name": "task9g:testB:0:R2",
+   "cpu_s": 106.91,
+   "status": "ok",
+   "pid": 61237
+  },
+  {
+   "name": "task9g:testB:1:R2",
+   "cpu_s": 89.14,
+   "status": "ok",
+   "pid": 61355
+  },
+  {
+   "name": "task9g:testB:2:R2",
+   "cpu_s": 86.78,
+   "status": "ok",
+   "pid": 61432
+  },
+  {
+   "name": "task9g:testC:R2",
+   "cpu_s": 101.52,
+   "status": "ok",
+   "pid": 61507
+  },
+  {
+   "name": "task9g:analyze",
+   "cpu_s": 0.01,
+   "status": "ok",
+   "pid": 62036
+  }
+ ],
+ "used_s": 765.11
+}

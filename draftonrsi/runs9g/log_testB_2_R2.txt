@@ -1,0 +1,3 @@
+testB 2 B2_recursive [(2, 0.0059, False), (5, 0.0149, False), (10, 0.0078, False), (20, 0.0188, False), (40, 0.0516, False)]
+testB 2 B2C_frozen [(2, 0.0059, False), (5, 0.0145, False), (10, 0.0074, False), (20, 0.017, False), (40, 0.0546, False)]
+testB 2 done

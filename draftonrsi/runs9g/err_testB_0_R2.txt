@@ -1,0 +1,6 @@
+/Users/sanskritisingh/experiments/exp2/draftonrsi_9g/draftonrsi/scripts/task9g.py:196: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  g1 = gen_iface(space, "I1"); W2 = float(g1.coord2.base.weight.norm())
+real 108.02
+user 107.16
+sys 0.50

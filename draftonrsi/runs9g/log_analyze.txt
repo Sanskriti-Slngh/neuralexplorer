@@ -1,0 +1,141 @@
+== Test A R1: substantial {'full': False, 'I1': True, 'thresholds': {'full': 0.07200000000000001, 'I1': 0.034}}
+   I0    in-family +0.0434 seeds [0.0413, 0.0455]  held-out +0.0407  held/in 0.94
+   I1    in-family +0.0406 seeds [0.0406, 0.0405]  held-out +0.0383  held/in 0.94
+   full  in-family +0.0444 seeds [0.0419, 0.0469]  held-out +0.0368  held/in 0.83
+   I0_s0    in +0.0413±0.0022  k1 -0.0008 k16 -0.0091  held +0.0395±0.0037  ret +0.0127  cells {'U_r3': 0.0478, 'U_r4': 0.0405, 'S_r4': 0.0357}
+   I0_s1    in +0.0455±0.0023  k1 +0.0005 k16 -0.0125  held +0.0419±0.0038  ret +0.0142  cells {'U_r3': 0.0514, 'U_r4': 0.0429, 'S_r4': 0.0423}
+   I1_s0    in +0.0406±0.0022  k1 +0.0007 k16 -0.0089  held +0.0384±0.0037  ret +0.0125  cells {'U_r3': 0.0465, 'U_r4': 0.0387, 'S_r4': 0.0367}
+   I1_s1    in +0.0405±0.0022  k1 +0.0013 k16 -0.0111  held +0.0382±0.0038  ret +0.0104  cells {'U_r3': 0.0483, 'U_r4': 0.0383, 'S_r4': 0.0349}
+   full_s0  in +0.0419±0.0026  k1 +0.0062 k16 -0.0063  held +0.0352±0.0033  ret +0.0146  cells {'U_r3': 0.0458, 'U_r4': 0.037, 'S_r4': 0.0429}
+   full_s1  in +0.0469±0.0027  k1 +0.0070 k16 -0.0037  held +0.0384±0.0034  ret +0.0188  cells {'U_r3': 0.0517, 'U_r4': 0.0409, 'S_r4': 0.048}
+   specialists transfer (row = trained on):
+      U_r3 {'U_r3': 0.0492, 'U_r4': 0.0389, 'S_r4': 0.0368, 'S_held_r4': 0.0373}
+      U_r4 {'U_r3': 0.0488, 'U_r4': 0.0388, 'S_r4': 0.0387, 'S_held_r4': 0.0393}
+      S_r4 {'U_r3': 0.0189, 'U_r4': 0.0151, 'S_r4': 0.0158, 'S_held_r4': 0.0147}
+   dominance {'U_r3': 0.0003, 'U_r4': -0.0001, 'S_r4': -0.0229} typical SE 0.0038 n_distinct 0
+   param cos {'U_r3~U_r4': 0.862, 'U_r3~S_r4': 0.538, 'U_r4~S_r4': 0.465}
+== Test A R2: substantial {'full': False, 'I1': True, 'thresholds': {'full': 0.07200000000000001, 'I1': 0.034}}
+   I0    in-family +0.0533 seeds [0.0509, 0.0557]  held-out +0.0547  held/in 1.03
+   I1    in-family +0.0537 seeds [0.0577, 0.0498]  held-out +0.0523  held/in 0.97
+   full  in-family +0.0593 seeds [0.0576, 0.061]  held-out +0.0519  held/in 0.87
+   I0_s0    in +0.0509±0.0022  k1 +0.0024 k16 -0.0095  held +0.0517±0.0040  ret +0.0084  cells {'U_r3': 0.0517, 'U_r4': 0.0555, 'S_r4': 0.0455}
+   I0_s1    in +0.0557±0.0024  k1 +0.0011 k16 -0.0109  held +0.0577±0.0044  ret +0.0106  cells {'U_r3': 0.0565, 'U_r4': 0.0608, 'S_r4': 0.0499}
+   I1_s0    in +0.0577±0.0021  k1 +0.0056 k16 -0.0057  held +0.0572±0.0041  ret +0.0098  cells {'U_r3': 0.0595, 'U_r4': 0.0616, 'S_r4': 0.0521}
+   I1_s1    in +0.0498±0.0017  k1 +0.0060 k16 -0.0079  held +0.0474±0.0032  ret +0.0114  cells {'U_r3': 0.0508, 'U_r4': 0.0526, 'S_r4': 0.0459}
+   full_s0  in +0.0576±0.0027  k1 +0.0091 k16 +0.0009  held +0.0508±0.0043  ret +0.0150  cells {'U_r3': 0.061, 'U_r4': 0.0573, 'S_r4': 0.0546}
+   full_s1  in +0.0610±0.0028  k1 +0.0093 k16 -0.0032  held +0.0530±0.0045  ret +0.0162  cells {'U_r3': 0.0641, 'U_r4': 0.0617, 'S_r4': 0.0573}
+   specialists transfer (row = trained on):
+      U_r3 {'U_r3': 0.0475, 'U_r4': 0.0548, 'S_r4': 0.0435, 'S_held_r4': 0.0449}
+      U_r4 {'U_r3': 0.0527, 'U_r4': 0.0605, 'S_r4': 0.0495, 'S_held_r4': 0.0506}
+      S_r4 {'U_r3': 0.0246, 'U_r4': 0.0255, 'S_r4': 0.0236, 'S_held_r4': 0.022}
+   dominance {'U_r3': -0.0052, 'U_r4': 0.0057, 'S_r4': -0.0259} typical SE 0.0035 n_distinct 0
+   param cos {'U_r3~U_r4': 0.946, 'U_r3~S_r4': 0.309, 'U_r4~S_r4': 0.234}
+== Test A R3: substantial {'full': False, 'I1': False, 'thresholds': {'full': 0.07200000000000001, 'I1': 0.034}}
+   I0    in-family +0.0309 seeds [0.0317, 0.0301]  held-out +0.0269  held/in 0.87
+   I1    in-family +0.0319 seeds [0.0316, 0.0322]  held-out +0.0274  held/in 0.86
+   full  in-family +0.0400 seeds [0.0405, 0.0396]  held-out +0.0286  held/in 0.72
+   I0_s0    in +0.0317±0.0036  k1 +0.0001 k16 -0.0292  held +0.0267±0.0048  ret +0.0080  cells {'U_r3': 0.0336, 'U_r4': 0.0294, 'S_r4': 0.0321}
+   I0_s1    in +0.0301±0.0034  k1 -0.0004 k16 -0.0255  held +0.0272±0.0040  ret +0.0075  cells {'U_r3': 0.0312, 'U_r4': 0.0268, 'S_r4': 0.0324}
+   I1_s0    in +0.0316±0.0036  k1 -0.0029 k16 -0.0342  held +0.0281±0.0045  ret +0.0098  cells {'U_r3': 0.0352, 'U_r4': 0.0292, 'S_r4': 0.0303}
+   I1_s1    in +0.0322±0.0035  k1 -0.0034 k16 -0.0368  held +0.0268±0.0045  ret +0.0138  cells {'U_r3': 0.0343, 'U_r4': 0.0288, 'S_r4': 0.0334}
+   full_s0  in +0.0405±0.0044  k1 +0.0007 k16 -0.0051  held +0.0289±0.0050  ret +0.0148  cells {'U_r3': 0.049, 'U_r4': 0.0333, 'S_r4': 0.0392}
+   full_s1  in +0.0396±0.0039  k1 +0.0006 k16 -0.0151  held +0.0283±0.0051  ret +0.0105  cells {'U_r3': 0.0494, 'U_r4': 0.0333, 'S_r4': 0.036}
+   specialists transfer (row = trained on):
+      U_r3 {'U_r3': 0.023, 'U_r4': 0.0177, 'S_r4': 0.0202, 'S_held_r4': 0.022}
+      U_r4 {'U_r3': 0.0267, 'U_r4': 0.0198, 'S_r4': 0.0217, 'S_held_r4': 0.0202}
+      S_r4 {'U_r3': 0.0213, 'U_r4': 0.0137, 'S_r4': 0.0169, 'S_held_r4': 0.0144}
+   dominance {'U_r3': -0.0037, 'U_r4': 0.0021, 'S_r4': -0.0047} typical SE 0.005 n_distinct 0
+   param cos {'U_r3~U_r4': 0.821, 'U_r3~S_r4': 0.579, 'U_r4~S_r4': 0.657}
+== Test B  B3 final rep AULC 0.05576378547836633 B3 traj [(20, 0.0213, 0.07), (60, 0.0433, 0.204), (120, 0.053, 0.281), (240, 0.0558, 0.315)]
+   B2_recursive  k= 2 rep +0.0090 [0.0176, 0.0034, 0.0059] held +0.0069 k16 -0.0097 ret -0.0031 acc 0/3 dist 0.051 BA 0.0063 frac 0.16083024492528186
+   B2_recursive  k= 5 rep +0.0139 [0.0054, 0.0214, 0.0149] held +0.0118 k16 -0.0103 ret -0.0029 acc 0/3 dist 0.085 BA 0.0068 frac 0.2491286741800278
+   B2_recursive  k=10 rep +0.0108 [0.0243, 0.0003, 0.0078] held +0.0088 k16 -0.0150 ret -0.0046 acc 0/3 dist 0.127 BA 0.0093 frac 0.1936569827902951
+   B2_recursive  k=20 rep +0.0323 [0.039, 0.0392, 0.0188] held +0.0257 k16 -0.0138 ret -0.0020 acc 0/3 dist 0.248 BA 0.0232 frac 0.5794584418726619
+   B2_recursive  k=40 rep +0.0520 [0.0466, 0.0577, 0.0516] held +0.0397 k16 -0.0060 ret +0.0064 acc 0/3 dist 0.461 BA 0.0570 frac 0.93225644928395
+   B2C_frozen    k= 2 rep +0.0088 [0.0172, 0.0034, 0.0059] held +0.0068 k16 -0.0100 ret -0.0032 acc 0/3 dist 0.051 BA 0.0062 frac 0.15828514399369145
+   B2C_frozen    k= 5 rep +0.0142 [0.0068, 0.0213, 0.0145] held +0.0119 k16 -0.0106 ret -0.0020 acc 0/3 dist 0.085 BA 0.0073 frac 0.2542229777290835
+   B2C_frozen    k=10 rep +0.0111 [0.0237, 0.0022, 0.0074] held +0.0087 k16 -0.0144 ret -0.0045 acc 0/3 dist 0.118 BA 0.0096 frac 0.19904385642346206
+   B2C_frozen    k=20 rep +0.0241 [0.0214, 0.0339, 0.017] held +0.0191 k16 -0.0155 ret -0.0012 acc 0/3 dist 0.213 BA 0.0205 frac 0.43187330257053086
+   B2C_frozen    k=40 rep +0.0534 [0.0445, 0.0611, 0.0546] held +0.0395 k16 -0.0078 ret +0.0044 acc 0/3 dist 0.455 BA 0.0670 frac 0.9578051094893691
+   D-C matched {2: (0.0001, [0.0004, 0.0, 0.0]), 5: (-0.0003, [-0.0014, 0.0001, 0.0004]), 10: (-0.0003, [0.0006, -0.0019, 0.0004]), 20: (0.0082, [0.0176, 0.0053, 0.0018]), 40: (-0.0014, [0.0021, -0.0033, -0.003])}
+   B1 0.0057865802833553664 [0.0034, 0.0048, 0.0092] {0: (0.00827865140262589, ['b1_x0.03', 'b0_x0.1', 'b0_x0.01', 'b0_x0.03', 'no_change', 'b0_x0.01']), 1: (0.007805207369052352, ['b0_x0.1', 'b1_x0.1', 'b1_x0.1', 'b0_x0.1', 'b1_x0.1', 'b1_x0.03']), 2: (0.028125727921013297, ['b1_x0.1', 'b0_x0.1', 'no_change', 'b0_x0.1', 'b0_x0.01', 'b1_x0.1'])}
+   best verified s 0 {'step': 0, 'aulc_gain': 0.0} {'step': 0, 'aulc_gain': 0.0}
+   best verified s 1 {'step': 0, 'aulc_gain': 0.0} {'step': 0, 'aulc_gain': 0.0}
+   best verified s 2 {'step': 0, 'aulc_gain': 0.0} {'step': 0, 'aulc_gain': 0.0}
+== Test C refs {'external_direction': 0.00084, 'neg_gradient': 0.00055, 'best_of_8_random': 0.00076, 'mean_random': 0.00013} G1 sub 0.02469 G1 quality 0.0007
+   G1                             d 0.000 pcos 1.000 prel 0.000 q +0.00070 cext 0.093 cgrad 0.362 sub +0.02469
+   external_final_s0              d 0.315 pcos 0.961 prel 0.457 q +0.00078 cext 0.117 cgrad 0.384 sub +0.00295
+   external_final_s1              d 0.262 pcos 0.973 prel 0.345 q +0.00077 cext 0.101 cgrad 0.385 sub -0.00159
+   self_improved_s0_k5            d 0.085 pcos 0.975 prel 0.315 q +0.00076 cext 0.091 cgrad 0.329 sub +0.01717
+   self_improved_s0_k20           d 0.272 pcos 0.952 prel 0.372 q +0.00080 cext 0.127 cgrad 0.345 sub -0.00848
+   self_improved_s0_k40           d 0.479 pcos 0.891 prel 0.486 q +0.00077 cext 0.16 cgrad 0.323 sub +0.00577
+   frozen_updater_route_s0_k5     d 0.091 pcos 0.975 prel 0.308 q +0.00076 cext 0.094 cgrad 0.326 sub +0.01807
+   frozen_updater_route_s0_k20    d 0.221 pcos 0.948 prel 0.432 q +0.00080 cext 0.107 cgrad 0.324 sub +0.00984
+   frozen_updater_route_s0_k40    d 0.454 pcos 0.872 prel 0.664 q +0.00060 cext 0.176 cgrad 0.312 sub -0.01220
+   conservative_s0                d 0.008 pcos 0.999 prel 0.035 q +0.00070 cext 0.097 cgrad 0.364 sub +0.02109
+   external_traj_m20              d 0.070 pcos 0.996 prel 0.131 q +0.00070 cext 0.105 cgrad 0.359 sub -0.00872
+   external_traj_m60              d 0.204 pcos 0.974 prel 0.386 q +0.00080 cext 0.117 cgrad 0.366 sub -0.01832
+   external_traj_m120             d 0.281 pcos 0.966 prel 0.444 q +0.00078 cext 0.116 cgrad 0.383 sub +0.00041
+   external_traj_m240             d 0.315 pcos 0.961 prel 0.457 q +0.00078 cext 0.117 cgrad 0.384 sub +0.00295
+   self_improved_s1_k5            d 0.097 pcos 0.995 prel 0.108 q +0.00070 cext 0.108 cgrad 0.369 sub -0.00236
+   self_improved_s1_k20           d 0.252 pcos 0.956 prel 0.395 q +0.00074 cext 0.122 cgrad 0.364 sub -0.00929
+   self_improved_s1_k40           d 0.473 pcos 0.855 prel 0.587 q +0.00073 cext 0.176 cgrad 0.330 sub -0.00002
+   frozen_updater_route_s1_k5     d 0.094 pcos 0.995 prel 0.107 q +0.00070 cext 0.108 cgrad 0.367 sub -0.00340
+   frozen_updater_route_s1_k20    d 0.212 pcos 0.965 prel 0.339 q +0.00074 cext 0.123 cgrad 0.355 sub -0.00716
+   frozen_updater_route_s1_k40    d 0.487 pcos 0.836 prel 0.663 q +0.00078 cext 0.176 cgrad 0.311 sub -0.00220
+   conservative_s1                d 0.008 pcos 0.999 prel 0.053 q +0.00075 cext 0.098 cgrad 0.367 sub +0.00458
+   self_improved_s2_k5            d 0.073 pcos 0.990 prel 0.151 q +0.00069 cext 0.109 cgrad 0.370 sub +0.00101
+   self_improved_s2_k20           d 0.221 pcos 0.955 prel 0.400 q +0.00076 cext 0.101 cgrad 0.334 sub +0.01781
+   self_improved_s2_k40           d 0.430 pcos 0.904 prel 0.494 q +0.00075 cext 0.158 cgrad 0.338 sub -0.00263
+   frozen_updater_route_s2_k5     d 0.069 pcos 0.990 prel 0.147 q +0.00069 cext 0.109 cgrad 0.368 sub +0.00113
+   frozen_updater_route_s2_k20    d 0.205 pcos 0.962 prel 0.352 q +0.00074 cext 0.102 cgrad 0.331 sub +0.02029
+   frozen_updater_route_s2_k40    d 0.424 pcos 0.897 prel 0.509 q +0.00073 cext 0.153 cgrad 0.334 sub +0.00038
+   conservative_s2                d 0.028 pcos 0.999 prel 0.049 q +0.00070 cext 0.102 cgrad 0.362 sub +0.01001
+   self-frozen sub {'mean': -0.00063929619746273, 'n_pairs': 9, 'n_positive': 3, 'sd': 0.009227058072366616} corr {'subsequent_self_improvement_aulc': -0.319630777355399, 'quality_matched_aulc_gain': 0.20403835047025606, 'proposal_rel_change_vs_G1': 0.9313877698890191, 'cos_external_direction': 0.8811730989273392}
+   by class {
+"G1": {
+"n": 1,
+"sub_mean": 0.02468834928329039,
+"sub_minus_G1_mean": 0.0,
+"quality_mean": 0.0007018124067996977,
+"prop_cos_vs_G1_mean": 0.9999999999999999,
+"prop_rel_change_mean": 0.0,
+"distance_mean": 0.0
+},
+"external": {
+"n": 6,
+"sub_mean": -0.003722619382026592,
+"sub_minus_G1_mean": -0.028410968665316987,
+"quality_mean": 0.0007696236830223597,
+"prop_cos_vs_G1_mean": 0.9717570210348292,
+"prop_rel_change_mean": 0.3698599764678044,
+"distance_mean": 0.24099962873811087
+},
+"self_improved": {
+"n": 9,
+"sub_mean": 0.0021093769634322013,
+"sub_minus_G1_mean": -0.022578972319858188,
+"quality_mean": 0.0007433078989459695,
+"prop_cos_vs_G1_mean": 0.9414278815600647,
+"prop_rel_change_mean": 0.3675817459474212,
+"distance_mean": 0.2647045292797461
+},
+"frozen_updater_route": {
+"n": 9,
+"sub_mean": 0.0027486731608949316,
+"sub_minus_G1_mean": -0.02193967612239546,
+"quality_mean": 0.0007258404064649959,
+"prop_cos_vs_G1_mean": 0.9377365655588155,
+"prop_rel_change_mean": 0.39123700904823155,
+"distance_mean": 0.25087894102153996
+},
+"conservative": {
+"n": 3,
+"sub_mean": 0.01189326554025342,
+"sub_minus_G1_mean": -0.01279508374303697,
+"quality_mean": 0.0007173847895646472,
+"prop_cos_vs_G1_mean": 0.9989652739347655,
+"prop_rel_change_mean": 0.0456034661721356,
+"distance_mean": 0.014736528897563847
+}
+}

@@ -1,0 +1,7 @@
+R3 I0_s0 AULC gain 0.0317
+R3 I0_s1 AULC gain 0.0301
+R3 I1_s0 AULC gain 0.0316
+R3 I1_s1 AULC gain 0.0322
+R3 full_s0 AULC gain 0.0405
+R3 full_s1 AULC gain 0.0396
+testA R3 done
