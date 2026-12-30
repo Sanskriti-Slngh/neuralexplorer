@@ -1,0 +1,12 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task7hb:eval_cpu",
+   "cpu_s": 255.25,
+   "status": "ok",
+   "pid": 38846
+  }
+ ],
+ "used_s": 255.25
+}

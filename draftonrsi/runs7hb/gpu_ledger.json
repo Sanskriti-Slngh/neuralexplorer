@@ -42,7 +42,21 @@
    "wall_s": 236.83,
    "status": "error: KeyboardInterrupt",
    "pid": 37876
+  },
+  {
+   "name": "task7hb:e2e_const",
+   "start": 1798611125.1817842,
+   "wall_s": 322.42,
+   "status": "ok",
+   "pid": 38412
+  },
+  {
+   "name": "task7hb:eval",
+   "start": 1798611447.631576,
+   "wall_s": 78.19,
+   "status": "ok",
+   "pid": 38412
   }
  ],
- "used_s": 1660.62
+ "used_s": 2061.23
 }

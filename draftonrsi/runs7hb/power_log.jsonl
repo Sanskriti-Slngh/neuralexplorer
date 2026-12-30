@@ -4,3 +4,5 @@
 {"time": "2026-12-29T21:42:57", "stage": "pilot", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t91%; discharging; 17:32 remaining present: true | battery allowed above 10% (user); low_power_mode=0"}
 {"time": "2026-12-29T21:50:49", "stage": "e2e_H1", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t86%; discharging; 15:42 remaining present: true | battery allowed above 10% (user); low_power_mode=0"}
 {"time": "2026-12-29T22:05:04", "stage": "e2e_const", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t77%; discharging; 12:42 remaining present: true | battery allowed above 10% (user); low_power_mode=0"}
+{"time": "2026-12-29T22:12:05", "stage": "e2e_const", "power": "Now drawing from 'AC Power' -InternalBattery-0 (id=22675555)\t75%; charging; 1:33 remaining present: true"}
+{"time": "2026-12-29T22:17:27", "stage": "eval", "power": "Now drawing from 'AC Power' -InternalBattery-0 (id=22675555)\t75%; charging; 2:22 remaining present: true"}

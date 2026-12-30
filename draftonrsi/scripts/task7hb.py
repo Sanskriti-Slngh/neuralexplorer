@@ -384,6 +384,45 @@ def stage_eval_priority():
     save(); print(json.dumps(res["criteria"], indent=1))
 
 
+def stage_eval_cpu():
+    """CPU completion of the evaluation (added after the GPU budget ran out with the 'core' component skipped):
+    H1, S0, G1, H1-const on both val_in halves (loops 1-8: W and T_dep need no more), retention (loops 1-8, first
+    16 held-out episodes) for H1, S0 (then G1, H1-const if CPU budget remains). Single thread, CPU ledger."""
+    import resource
+    torch.set_num_threads(1)
+    cpu = torch.device("cpu"); D = PC.data(); a0 = PC.alpha0(); eps, fams, sel, hold = val_halves(D); ret = D.episodes("val_ret")[0][1]
+    res = rj("eval.json"); M, _ = PC.build_methods(cpu); m0, sp0, _ = M["S0"]
+    for arm in ("e2e_H1", "e2e_const"):
+        H = load_h(sp0, arm); M[arm.replace("e2e_", "H1-" if arm != "e2e_H1" else "")] = (m0, sp0, edit_fn(H, m0, sp0, cpu))
+    led = json.loads((OUT / "cpu_ledger.json").read_text()) if (OUT / "cpu_ledger.json").exists() else {"used_s": 0.0}
+    t0 = sum(resource.getrusage(resource.RUSAGE_SELF)[:2]); used0 = led.get("used_s", 0.0)
+    cleft = lambda: CPU_CAP - used0 - (sum(resource.getrusage(resource.RUSAGE_SELF)[:2]) - t0)
+    res["cpu_completion"] = {"device": "cpu (1 thread)", "loops": "1-8", "retention_episodes": 16, "methods": []}
+    plan = [("H1", 50, True), ("S0", 15, True), ("G1", 105, False), ("H1-const", 15, False), ("G1", 45, "ret_only"), ("H1-const", 45, "ret_only")]
+    for name, est, with_ret in plan:
+        if cleft() < est + 10:
+            res.setdefault("skipped", []).append({"component": f"cpu:{name}:{with_ret}", "estimate_s": est, "left_s": cleft()}); continue
+        if with_ret == "ret_only":
+            rr = [FA.predict_matrix(m0, [g for g, _ in ret], [y for _, y in ret], cpu, loops=FA.T_MAX, space=sp0, st=M[name][2](eps[i][0])) for i in hold[:16]]
+            res["methods"][name]["retention_acc8"] = float(np.mean([x[0][:, 7].mean() for x in rr]))
+            res["methods"][name]["retention_per_episode_acc8"] = [float(x[0][:, 7].mean()) for x in rr]
+        else:
+            r_sel, _, _ = PC.eval_method(M, name, [eps[i] for i in sel], cpu, loops=FA.T_MAX)
+            r_hold, rr, at = PC.eval_method(M, name, [eps[i] for i in hold], cpu, ret=ret if with_ret else None, n_ret=16, loops=FA.T_MAX)
+            Td = T.summarise(r_sel, None, a0)["common_target"]["depth"]; s_ = T.summarise(r_hold, [fams[i] for i in hold], a0)
+            Eh = np.concatenate([x[0] for x in r_hold])
+            res["methods"][name] = {"T_dep_from_sel_half": Td, "hold": {"W": s_["pooled"]["W"], "acc_by_loop": s_["pooled"]["acc_by_loop"], "W_per_episode": s_["W_per_episode"],
+                                    "acc_at_T_dep": float(Eh[:, Td - 1].mean()) if Td else None, "per_episode_acc_at_T_dep": [float(x[0][:, Td - 1].mean()) for x in r_hold] if Td else None,
+                                    "per_episode_acc8": [float(x[0][:, 7].mean()) for x in r_hold], "acc_at_matched_depth": {str(t): s_["pooled"]["acc_by_loop"][str(t)] for t in (3, 4, 5, 6, 7, 8)},
+                                    "W_by_family": {f: float(np.mean(v["W_per_episode"])) for f, v in s_["by_family"].items()}, "stability_halt": s_["stability_halt"]},
+                                    "retention_acc8": float(np.mean([x[0][:, 7].mean() for x in rr])) if rr else None,
+                                    "retention_per_episode_acc8": [float(x[0][:, 7].mean()) for x in rr], "adapt_s_per_episode_cpu1thread": at}
+        res["cpu_completion"]["methods"].append(f"{name}:{with_ret}")
+        res["criteria"] = criteria(res); wj("eval.json", res)
+        print("cpu-eval", name, with_ret, res["methods"][name]["T_dep_from_sel_half"], round(res["methods"][name]["hold"]["W"], 3), res["methods"][name]["retention_acc8"], "cpu left %.0f" % cleft(), flush=True)
+    res["criteria"] = criteria(res); wj("eval.json", res); print(json.dumps(res["criteria"], indent=1))
+
+
 def controls(M, eps, fams, d, a0, names=("H1", "H1-ud", "LoRA_Adam")):
     out = {}; fam_order = sorted(set(fams)); idx = {f: [i for i, x in enumerate(fams) if x == f] for f in fam_order}
     for name in [n for n in names if n in M]:
@@ -529,6 +568,10 @@ def stage_smoke():
 
 if __name__ == "__main__":
     stage = sys.argv[1]; OUT.mkdir(exist_ok=True)
+    if stage == "eval_cpu":
+        with CPUBudget(OUT / "cpu_ledger.json", CPU_CAP, "task7hb:eval_cpu"):
+            stage_eval_cpu()
+        sys.exit(0)
     if stage == "smoke":
         torch.set_num_threads(4)
         with CPUBudget(OUT / "cpu_ledger.json", CPU_CAP, "task7hb:smoke"):
