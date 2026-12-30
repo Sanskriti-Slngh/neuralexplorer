@@ -69,7 +69,7 @@ One *concept run* is one system learning and being tested on one concept.
 | Seconds per concept run (scenarios, **not measured**) | Lean | Full |
 |---|---|---|
 | 30 | 2.5 h | 4.7 h |
-| 60 | 4.9 h | 9.5 h |
+| 60 | 4.9 h | 9.4 h |
 | 120 | 9.8 h | 18.9 h |
 
 H1's timing replaces these scenarios. Runs without weight updates are probably cheaper and WH is probably dearer, because
