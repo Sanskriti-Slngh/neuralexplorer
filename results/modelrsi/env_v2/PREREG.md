@@ -1,0 +1,35 @@
+# Environment v2 preregistration: larger rule spaces and clean splits
+
+Written 2026-12-30. **Not built.** To be built after H1b. v1 stays as it is: `mrsi/tasks.py` at commit 33764da, sha256
+`85d91d08f24607a1c86dbe2a6aceb7ce46919e7096fb1b75e4ac6956ab0fb15e`. v2 goes in a new module, and v1 results are never pooled with v2 results.
+
+## Why
+1. v1 has too few rules in `selection`: graph 8, dynamic programming 29, digit functions 32, sequences 113.
+2. v1 splits by how a rule is written. Some rules that behave identically fall in different splits (4 of 52 graph behaviours, 7 of 134
+   dynamic-programming behaviours), and reordering a concept's components can change its split.
+
+## Rules
+- The same 7 kinds. Graph, dynamic programming, digit functions and sequences get larger rule spaces. The other three change only in how
+  they are split.
+- **Target:** at least 400 distinct behaviours in `selection` and 400 in `evaluation` for every kind.
+- **Split by behaviour.** Each rule gets a canonical form, with components sorted, and a behaviour signature: its answers on a fixed set of 500
+  probe inputs. The split is a hash of the signature, so equivalent rules always share a split.
+- Shares: train 40%, selection 40%, evaluation 20%.
+- `evaluation` stays sealed until H4 is frozen. Its use is logged, once.
+
+## Contamination checks: all must pass before any model sees v2
+| | Check | Pass |
+|---|---|---|
+| K1 | Signatures shared between splits | 0 |
+| K2 | Same, on 2,000 new probe inputs not used to define the split | 0 |
+| K3 | Every v2 rule that behaves like a v1 rule used in H1 or H1b | Forced into `train` |
+| K4 | Near-duplicates: rules agreeing on over 90% of probes across splits | Reported; none above 98% |
+| K5 | Components shared between splits (single list operations, single binary operations) | Reported per kind; cannot be 0 for list operations |
+| K6 | Prompt overlap between learning and test instances | 0 |
+| K7 | Score of always giving the most common answer | At most 0.35 per kind |
+| K8 | Reference solutions accepted; false accepts by the code checker | 100%; 0 in 1,000 pairs |
+| K9 | v1 module hash | Unchanged |
+
+## Difficulty check
+After K1-K9 pass: Base and W on 14 v2 `train` concepts from the four changed kinds, compared with v1 (28 runs). If final accuracy differs by more
+than 0.15 for a kind, its H1b findings are marked as not carried over to v2.

@@ -247,7 +247,8 @@ choice and against always picking the most common family. Keep some fault types 
   the test.
 - Each verdict still reveals a little about the acceptance pool. Fresh concepts and an error budget shared across all proposals
   limit this.
-- Acceptance requires a gain, no loss of retention, and staying within the declared compute.
+- Edits are *screened*, then held on reversible *probation*, and only persistent checkpoints are *certified*. Certification requires a gain,
+  a retention loss below 0.05 and staying within the declared compute. Only certified versions may be called improvements.
 - Every edit must be shown to have executed. The paper found three accepted edits that had never run because of a bug.
 - One problem family is kept out of generator development as the transfer test.
 
@@ -279,7 +280,8 @@ fit. Otherwise it is not built.
 | Order | Stage | Content | Gate to the next stage |
 |---|---|---|---|
 | 1 | **H1** | Weight-only baseline, unchanged criteria, everything recorded | Report against preregistered C0-C3 |
-| 2 | **H1b** | Hand-built weight-only, harness-only, combined | Which kinds of improvement exist here |
+| 2 | **H1b** | Hand-built weight-only, harness-only, combined, and their interactions | Which kinds of improvement exist here |
+| 2b | **Environment v2** | More rules, splits by behaviour, contamination checks | All checks pass |
 | 3 | **H3** | Independent verifier, versioning, rollback, isolation | Passes null, known-good, known-bad and attack tests |
 | 4 | **H2** | Typed generator: (a) planted faults, (b) natural failures | Beats random choice on planted faults |
 | 5 | **H4** | Six arms A-F. C (frozen generator) and D (self-modifying) use all families, compared on M2 and M3 | |

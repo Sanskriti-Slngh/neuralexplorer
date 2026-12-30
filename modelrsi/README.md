@@ -7,8 +7,8 @@ This track is separate from `draftonrsi/` (own branch, data, ledger). Results: `
 | Order | Task | Content | Status |
 |---|---|---|---|
 | 1 | H1 | Task environment, weight-only learner, baseline learning curves | code ready, first run waiting for AC power |
-| 2 | H1b | Hand-built weight-only, harness-only and combined systems | [plan](docs/H1B_PLAN.md) for review |
-| 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) for review |
+| 2 | H1b | Hand-built weight-only, harness-only and combined systems | approved (lean); [preregistered](../results/modelrsi/h1b/PREREG.md); waits for H1 |
+| 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) approved; certification uses [environment v2](../results/modelrsi/env_v2/PREREG.md) |
 | 4 | H2 | Typed generator: planted faults, then natural failures | after H3 |
 | 5 | H4 | Six-arm recursive experiment | not started |
 | 6 | H5 | Transfer of the learned mechanism to a fresh model | not started |

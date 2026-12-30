@@ -1,0 +1,91 @@
+{
+ "math/seq": {
+  "rules": 576,
+  "distinct_behaviours": 576,
+  "behaviours_in_several_splits": 0,
+  "train_total/clean": [
+   339,
+   339
+  ],
+  "selection_total/clean": [
+   113,
+   113
+  ],
+  "evaluation_total/clean": [
+   124,
+   124
+  ],
+  "example": null
+ },
+ "math/digits": {
+  "rules": 175,
+  "distinct_behaviours": 175,
+  "behaviours_in_several_splits": 0,
+  "train_total/clean": [
+   119,
+   119
+  ],
+  "selection_total/clean": [
+   32,
+   32
+  ],
+  "evaluation_total/clean": [
+   24,
+   24
+  ],
+  "example": null
+ },
+ "algo/graph": {
+  "rules": 60,
+  "distinct_behaviours": 52,
+  "behaviours_in_several_splits": 4,
+  "train_total/clean": [
+   37,
+   33
+  ],
+  "selection_total/clean": [
+   8,
+   6
+  ],
+  "evaluation_total/clean": [
+   12,
+   9
+  ],
+  "example": [
+   "algo/graph/{\"k\": 1, \"key\": \"dist\", \"mode\": \"bfs\", \"tie\": -1}",
+   "algo/graph/{\"k\": 1, \"key\": \"dist\", \"mode\": \"bfs\", \"tie\": 1}",
+   "algo/graph/{\"k\": null, \"key\": \"asc\", \"mode\": \"bfs\", \"tie\": null}"
+  ]
+ },
+ "algo/dp": {
+  "rules": 144,
+  "distinct_behaviours": 134,
+  "behaviours_in_several_splits": 7,
+  "train_total/clean": [
+   83,
+   77
+  ],
+  "selection_total/clean": [
+   28,
+   24
+  ],
+  "evaluation_total/clean": [
+   30,
+   26
+  ],
+  "example": [
+   "algo/dp/{\"agg\": \"max\", \"c\": 5, \"gap\": 2, \"w\": 1}",
+   "algo/dp/{\"agg\": \"max\", \"c\": 5, \"gap\": 3, \"w\": 1}",
+   "algo/dp/{\"agg\": \"max\", \"c\": 5, \"gap\": 4, \"w\": 1}"
+  ]
+ },
+ "math/ops": {
+  "reordering_can_change_split": 0.572
+ },
+ "algo/pipe": {
+  "reordering_can_change_split": 0.953
+ },
+ "code/kit": {
+  "reordering_can_change_split": 1.0
+ }
+}
