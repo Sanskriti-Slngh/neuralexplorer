@@ -1,0 +1,34 @@
+{
+ "P1": {
+  "n_episodes": 20,
+  "families": [
+   "B",
+   "DN",
+   "R",
+   "RM",
+   "SH"
+  ],
+  "chance": 0.2,
+  "acc_from_context_inputs": 1.0,
+  "acc_from_trained_G1_film_outputs_step1": 0.7,
+  "note": "5-fold CV softmax regression; linear probe, not an upper bound on nonlinear decodability"
+ },
+ "P2": {
+  "n_train_episodes": 2,
+  "n_test_episodes": 1,
+  "features": "the generator's 12 per-coordinate features at inner step 1",
+  "A_delta": {
+   "n_coords": 7168,
+   "linear_ridge_R2_heldout": 0.006481945514678955,
+   "mlp_R2_heldout": 0.014714360237121582,
+   "target_rms": 0.038421630859375
+  },
+  "B": {
+   "n_coords": 9216,
+   "linear_ridge_R2_heldout": -0.018738269805908203,
+   "mlp_R2_heldout": -0.03338980674743652,
+   "target_rms": 0.12021008878946304
+  },
+  "note": "neither fit is an upper bound on nonlinear expressiveness; FiLM/slot context is not included in these features"
+ }
+}

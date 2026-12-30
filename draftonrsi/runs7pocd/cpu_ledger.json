@@ -1,0 +1,12 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task7pocd:smoke",
+   "cpu_s": 71.02,
+   "status": "ok",
+   "pid": 36105
+  }
+ ],
+ "used_s": 71.02
+}

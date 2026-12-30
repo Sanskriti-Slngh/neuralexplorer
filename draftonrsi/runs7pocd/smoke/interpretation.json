@@ -1,0 +1,45 @@
+{
+ "verdicts": {
+  "D-N1": "did not reproduce within the diagnostic budget",
+  "D-N4": "did not reproduce within the diagnostic budget",
+  "D-T1": "partial",
+  "D-T4": "partial"
+ },
+ "pattern_indicative_only": [
+  "no arm reproduced C1 within the diagnostic budget (not a proof of unreachability)"
+ ],
+ "continuous": {
+  "D-N1": {
+   "dense_rel_err_mean": 1.0204699635505676,
+   "dense_cos_mean": 0.16072208434343338,
+   "W": 3.83984375,
+   "T_dep": 8,
+   "retention_acc8": 0.96435546875,
+   "dose_response_predicted_W": 4.5029296875
+  },
+  "D-N4": {
+   "dense_rel_err_mean": 1.014892190694809,
+   "dense_cos_mean": 0.15644149854779243,
+   "W": 3.98828125,
+   "T_dep": 8,
+   "retention_acc8": 0.95947265625,
+   "dose_response_predicted_W": 4.5029296875
+  },
+  "D-T1": {
+   "dense_rel_err_mean": 1.0232475697994232,
+   "dense_cos_mean": 0.17128915712237358,
+   "W": 3.7421875,
+   "T_dep": 7,
+   "retention_acc8": 0.9658203125,
+   "dose_response_predicted_W": 4.5029296875
+  },
+  "D-T4": {
+   "dense_rel_err_mean": 1.0118077099323273,
+   "dense_cos_mean": 0.19235391542315483,
+   "W": 3.7421875,
+   "T_dep": 7,
+   "retention_acc8": 0.96630859375,
+   "dose_response_predicted_W": 4.5029296875
+  }
+ }
+}
