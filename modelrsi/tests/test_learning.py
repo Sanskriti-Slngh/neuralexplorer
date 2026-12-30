@@ -111,3 +111,27 @@ def test_recording_changes_nothing_and_is_complete(tiny, tmp_path):
     assert all(len(r["outputs"]) == 6 for r in rows if r["type"] == "eval")
     saved = mx.load(str(tmp_path / "a" / "c1.safetensors"))
     assert all(mx.array_equal(v, saved[k]) for k, v in end.items())
+
+
+def test_diagnostic_matches_h1_then_branches_exactly(tiny):
+    import sys
+    sys.path.insert(0, "scripts")
+    import h1_diag as D
+    r = D.run(tiny, "algo", "pipe", 5)
+    # the first 24 updates are H1's own procedure
+    h1 = run_lifetime(tiny, Learner(BASELINE, 0), [("algo", "train", 5, "pipe")], 0, log=lambda *_: None)
+    mean = [sum(u["losses"]) / len(u["losses"]) for u in r["updates_shared"]]
+    assert [round(x, 4) for x in mean] == h1["concepts"][0]["losses"]
+    assert all(max(u["idx"]) < 64 for u in r["updates_repeat"])
+    assert {i for u in r["updates_new"] for i in u["idx"]} >= set(range(64, 128))
+    assert [c[0] for c in r["curves"]["new"]] == [c[0] for c in r["curves"]["repeat"]] == [30, 36, 42, 48]
+
+
+def test_diagnostic_concepts_are_new():
+    import sys
+    sys.path.insert(0, "scripts")
+    import h1_diag as D
+    from mrsi.behaviour import behaviour, h1_behaviours
+    used = h1_behaviours(T.make_concept, D.KINDS)
+    new = [behaviour(T.make_concept(f, "train", s, k)) for f, k, s in D.concepts()]
+    assert len(set(new)) == 7 and not set(new) & used
