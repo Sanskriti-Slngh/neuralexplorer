@@ -1,0 +1,12 @@
+{
+ "cap_s": 3600.0,
+ "runs": [
+  {
+   "name": "task8:tests",
+   "cpu_s": 46.03,
+   "status": "ok",
+   "pid": 44144
+  }
+ ],
+ "used_s": 46.03
+}
