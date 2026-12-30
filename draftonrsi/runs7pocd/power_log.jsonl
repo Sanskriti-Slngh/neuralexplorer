@@ -1,0 +1,6 @@
+{"time": "2026-12-29T20:16:52", "stage": "D-N1", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t100%; discharging; 11:30 remaining present: true | battery exception approved; low_power_mode=0"}
+{"time": "2026-12-29T20:18:19", "stage": "D-N4", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t100%; discharging; 11:20 remaining present: true | battery exception approved; low_power_mode=0"}
+{"time": "2026-12-29T20:19:45", "stage": "D-T1", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t100%; discharging; 11:00 remaining present: true | battery exception approved; low_power_mode=0"}
+{"time": "2026-12-29T20:21:09", "stage": "D-T4", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t100%; discharging; 10:50 remaining present: true | battery exception approved; low_power_mode=0"}
+{"time": "2026-12-29T20:23:08", "stage": "probes", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t100%; discharging; 10:30 remaining present: true | battery exception approved; low_power_mode=0"}
+{"time": "2026-12-29T20:24:06", "stage": "probes", "power": "Now drawing from 'Battery Power' -InternalBattery-0 (id=22675555)\t100%; discharging; 10:20 remaining present: true | battery exception approved; low_power_mode=0"}

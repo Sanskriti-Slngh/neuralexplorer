@@ -1,0 +1,45 @@
+{
+ "verdicts": {
+  "D-N1": "did not reproduce within the diagnostic budget",
+  "D-N4": "partial",
+  "D-T1": "partial",
+  "D-T4": "reaches"
+ },
+ "pattern_indicative_only": [
+  "suggests the update scale is binding (lr0-coupled residual cap) for the free table"
+ ],
+ "continuous": {
+  "D-N1": {
+   "dense_rel_err_mean": 0.9691954329609871,
+   "dense_cos_mean": 0.2452475526370108,
+   "W": 3.89990234375,
+   "T_dep": null,
+   "retention_acc8": 0.93548583984375,
+   "dose_response_predicted_W": 4.408590700943023
+  },
+  "D-N4": {
+   "dense_rel_err_mean": 0.9790845718234777,
+   "dense_cos_mean": 0.2029739199206233,
+   "W": 3.88427734375,
+   "T_dep": 7,
+   "retention_acc8": 0.9615478515625,
+   "dose_response_predicted_W": 4.438876188709401
+  },
+  "D-T1": {
+   "dense_rel_err_mean": 0.6257844250649214,
+   "dense_cos_mean": 0.781583160161972,
+   "W": 3.29638671875,
+   "T_dep": 8,
+   "retention_acc8": 0.93914794921875,
+   "dose_response_predicted_W": 3.3593205747092725
+  },
+  "D-T4": {
+   "dense_rel_err_mean": 0.30942630395293236,
+   "dense_cos_mean": 0.951186578720808,
+   "W": 2.79150390625,
+   "T_dep": 6,
+   "retention_acc8": 0.95867919921875,
+   "dose_response_predicted_W": 2.595042893655773
+  }
+ }
+}

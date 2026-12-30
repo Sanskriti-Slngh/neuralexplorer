@@ -6,7 +6,19 @@
    "cpu_s": 71.02,
    "status": "ok",
    "pid": 36105
+  },
+  {
+   "name": "task7pocd:probes",
+   "cpu_s": 86.32,
+   "status": "error: _LinAlgError",
+   "pid": 36652
+  },
+  {
+   "name": "task7pocd:probes",
+   "cpu_s": 89.57,
+   "status": "ok",
+   "pid": 36683
   }
  ],
- "used_s": 71.02
+ "used_s": 246.91
 }

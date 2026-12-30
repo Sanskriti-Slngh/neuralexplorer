@@ -236,21 +236,27 @@ def probe_p2(n_train, n_test):
     for fac, mask in (("A_delta", ~is_B), ("B", is_B)):
         Xtr = torch.cat([f[mask] for f in F_[:n_train]]); ytr = t_flat[mask].repeat(n_train)
         Xte = torch.cat([f[mask] for f in F_[n_train:]]); yte = t_flat[mask].repeat(n_test)
-        Xa = torch.cat([Xtr, torch.ones(len(Xtr), 1)], 1); w = torch.linalg.solve(Xa.T @ Xa + 1e-3 * torch.eye(Xa.shape[1]), Xa.T @ ytr)
-        pred = torch.cat([Xte, torch.ones(len(Xte), 1)], 1) @ w
+        keep = Xtr.std(0) > 1e-8                                              # drop constant columns (e.g. A0 / flag for B at step 1)
+        mu, sd = Xtr[:, keep].mean(0), Xtr[:, keep].std(0)
+        Ztr = ((Xtr[:, keep] - mu) / sd).double(); Zte = ((Xte[:, keep] - mu) / sd).double()
+        Za = torch.cat([Ztr, torch.ones(len(Ztr), 1, dtype=torch.float64)], 1)
+        w = torch.linalg.solve(Za.T @ Za + 1e-6 * len(Za) * torch.eye(Za.shape[1], dtype=torch.float64), Za.T @ ytr.double())
+        pred = (torch.cat([Zte, torch.ones(len(Zte), 1, dtype=torch.float64)], 1) @ w).float()
         r2 = lambda p: float(1 - ((p - yte) ** 2).sum() / ((yte - yte.mean()) ** 2).sum())
         torch.manual_seed(0); net = nn.Sequential(nn.Linear(12, 32), nn.GELU(), nn.Linear(32, 32), nn.GELU(), nn.Linear(32, 1)); opt = torch.optim.Adam(net.parameters(), lr=3e-3)
         for it in range(600):
             ib = torch.randint(0, len(Xtr), (4096,)); opt.zero_grad(); l = (net(Xtr[ib]).squeeze(1) - ytr[ib]).pow(2).mean(); l.backward(); opt.step()
         with torch.no_grad():
             pm = net(Xte).squeeze(1)
-        out[fac] = {"n_coords": int(mask.sum()), "linear_ridge_R2_heldout": r2(pred), "mlp_R2_heldout": r2(pm), "target_rms": float(yte.pow(2).mean().sqrt())}
+        out[fac] = {"n_coords": int(mask.sum()), "n_nonconstant_features": int(keep.sum()), "linear_ridge_R2_heldout": r2(pred), "mlp_R2_heldout": r2(pm), "target_rms": float(yte.pow(2).mean().sqrt())}
     return {"n_train_episodes": n_train, "n_test_episodes": n_test, "features": "the generator's 12 per-coordinate features at inner step 1", **out,
             "note": "neither fit is an upper bound on nonlinear expressiveness; FiLM/slot context is not included in these features"}
 
 
 def stage_probes():
-    res = {"P1": probe_p1(20 if SMOKE else 300), "P2": probe_p2(*((2, 1) if SMOKE else (40, 10)))}
+    res = {"P1": probe_p1(20 if SMOKE else 300)}
+    (OUT / "probes.json").write_text(json.dumps(res, indent=1))
+    res["P2"] = probe_p2(*((2, 1) if SMOKE else (40, 10)))
     (OUT / "probes.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
 
 
