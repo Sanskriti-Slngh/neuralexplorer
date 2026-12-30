@@ -1,241 +1,309 @@
-# Task 9B design: backbone and curriculum for layered compositional abstraction (toward ARC-AGI-1)
+# Task 9B design (revision 2): a hierarchical ARC-Mini curriculum and backbone for the three-stage programme
 
 **Status:** design only, for review. Branch `design/task9`, 2026-12-30.
-- **Not done:** no training, no data generation, no implementation, no ARC access.
-- **No earlier version:** none existed; this is the first version, written to the revised brief.
-- **Companion:** `TASK9A_DESIGN.md`, the headroom diagnostic. Its admissibility gates A1–A7 decide whether this environment is used for RSI at all.
+- **Not done:** no training, no data generation, no implementation, no ARC-AGI-1 or ARC-AGI-2 data access.
+- **Companions:**
+  - `TASK9_LITERATURE.md`: verified literature and reuse decisions;
+  - `TASK9A_DESIGN.md`: headroom measurement, references, controls, admissibility.
 
-**The requirement.** An environment where **learning one abstraction creates opportunities to discover another**, rather than a single fixed modification solving most of the available problem. Flood fill appears to be the second kind (Task 8; 9A §1, §7). The environment should support:
-- compositional reasoning;
-- reusable computational abstractions;
-- progressively discovered shortcuts;
-- unfamiliar combinations.
-
-It must also lead to an ARC-AGI-1 backbone and curriculum.
+**What revision 2 changes** (revision 1 was `777ae16`, "Layered Grid Programs"):
+- **Superseded:** revision 1 gave the model the symbolic program as input ("Tier E"). That conflicts with the requirement that **generating programs stay hidden from the reasoning model**, so it is superseded.
+- **Kept:** revision 1's abstraction DAG, analytic depths and enablement tests carry over, now behind hidden programs and inside an ARC-Mini curriculum.
+- **New:** the curriculum reuses established generator frameworks. The flood-fill environment is set aside (the working hypothesis: too little successive headroom).
 
 ## 0. Summary
 
-1. **The environment: Layered Grid Programs (LGP).**
-   - ARC-format grids, generated from a typed grid DSL whose primitives and abstractions are the ARC concepts already tagged in dataset v2 (geom, recolour, move, ray, fill_region, count, sort, tile, periodic, symmetry, crop, boolean, scale).
-   - Tasks are organised by an explicit **abstraction DAG**:
-     - L0 primitives;
-     - L1 reusable computations (group normal forms, objectness, rays, counting, periods);
-     - L2 families whose *efficient* algorithm consumes L1 outputs;
-     - L3 combinations of L2 families.
-2. **Enablement is designed in, then tested.**
-   - **Designed in:** each L2/L3 family has a naive execution path (deep) and a shortcut path built from specific L1 abstractions, with analytic depths for both.
-   - **Tested:** the DAG predicts which pairs should unlock, measured as E(B|A) > 0, and which should be additive or interfere. 9A D4 tests this prediction; it is not assumed.
-3. **Progressive shortcuts.** For several families, depth falls in stages as abstractions are acquired. Example: gravity goes from O(fall distance) by simulation, to O(1) per object with rays, to parallel across objects with objectness. Successive improvements are therefore **different, class-specific drops in the depth-scaling law**, not one global speed-up.
-4. **Two tiers, staged.**
-   - **Tier E (execution):** the program is given explicitly. This isolates computation and abstraction from the rule-induction bottleneck seen in 5E–5H.
-   - **Tier I (induction):** demonstrations only, with the 5A identifiability machinery, toward ARC. It is introduced only after Tier E passes its gates.
-5. **Honest base** (9A §3).
-   - The backbone is pretrained to a plateau on a fixed pretraining distribution, with the generic efficiency objective included, plus a continued-pretraining control.
-   - Lifetime headroom comes only from a **preregistered distribution shift**: held-out L2/L3 combinations, longer programs, larger grids, new operands. It never comes from weakening the base.
-6. **The four quantities are measured as in 9A §2.** The DSL also gives **analytic depth floors**, so headroom can be separated from "no optimiser found more".
-7. **Minimal plan (§8):**
-   - implementation and tests: about 10 CPU-min;
-   - backbone profiling;
-   - Tier E base to plateau: cap 90 GPU-min;
-   - A1–A7 admissibility: about 60 GPU-min.
+1. **Goal.** A sufficiently rich, **learnable** ARC-Mini environment, in which absorbing one improvement can open further, *different* improvements. It must support three stages:
+   - **Stage 1, ARC-Mini:** foundational reasoning and initial learning-mechanism training;
+   - **Stage 2, ARC-AGI-1:** autonomous persistent, and eventually recursive, improvement;
+   - **Stage 3, ARC-AGI-2:** independent transfer of the improved learning mechanism into a fresh reasoning model.
+2. **Curriculum: five levels** (§3), arranged in a prerequisite DAG:
+   - **L1 fundamental operations;**
+   - **L2 compositions;**
+   - **L3 computational shortcuts:** iterative families with closed-form shortcuts and measurable depth scaling;
+   - **L4 conditional reasoning;**
+   - **L5 higher-order abstractions:** the rule is specified inside the grid by a key, an exemplar or a parameter panel.
 
-   Then stop for review. No generator or verifier work happens on LGP until A1–A7 pass.
+   Each family varies its rule's **structure**, not only colours and sizes, which fixes the single-template defect found by our training audit.
+3. **Reuse** (§2; `TASK9_LITERATURE.md` §3):
+   - the **arc-dsl** primitives (Hodel) as the hidden program language;
+   - **COGITAO** for compositions;
+   - **Compositional-ARC** split logic for unfamiliar combinations;
+   - audited **ARC-TGI** ARC-Mini generators and object utilities for L1;
+   - the **`srsi_env`** identifiability and shortcut-audit machinery (5A).
 
-## 1. Why the existing environments do not suffice
+   RE-ARC, BARC seeds and ARC-TGI's ARC-AGI-1 and ARC-AGI-2 folders are kept **out of Stage 1** to avoid leaking Stage 2 and Stage 3 task logic.
+4. **Hidden programs** (§4):
+   - programs, generator and family identifiers, tags, reasoning chains and difficulty labels **never enter the model's input**, in any stage;
+   - during **autonomous learning** (mechanism training, lifetimes), the only training signals are demonstrations and protocol feedback through the out-of-process evaluator;
+   - program-derived *auxiliary targets* in base pretraining are **off by default** (decision D1).
+5. **Backbone** (§6). The looped Transformer is in the same family as HRM, TRM and VARC, the strongest small-model ARC architectures. Proposed additions for approval:
+   - capacity profiled at 2–8M parameters;
+   - TRM-style answer re-injection (refinement);
+   - optional object positional encoding from **input** segmentation (ViTARC);
+   - **no puzzle-identity embeddings**, given the documented memorisation in arXiv:2512.11847.
+6. **Honest base** (9A §3): trained to plateau on the base partition, with deep supervision and standard augmentations. It is never weakened. Headroom must come from preregistered held-out structure.
+7. **Measurement** (9A, revised): strong conventional references, a successive-increment ladder, enablement factorials, **memorisation controls** and **fixed-global-modification controls**. Admissibility gates A1–A9 must pass before any learning-mechanism training.
+8. **Next step, if approved** (§10): build dataset `srsi-arcmini-v3`, profile the backbone, train the honest base, run admissibility. About 20 CPU-min and about 190 GPU-min, then stop for review.
 
-| environment | strength | why it is not enough for successive RSI |
-|---|---|---|
-| flood fill (Tasks 5D-R–8) | iterative computation; depth headroom measurable | one algorithm (BFS). Generic multi-depth training (S1) removes most depth headroom. One fixed edit (C1) beats per-task adaptation. Successive commits are parallel. |
-| `srsi_env` P0 (5A) | exact semantics; identifiability machinery; shortcut audit | 6-op pilot; levels 1–2; no composition training; no abstraction layering |
-| ARC-Mini / ARC-AGI-1 v2 generators | the actual target; ARC concepts | rules must be induced from demonstrations, and unfamiliar-rule induction scored 0.000 (5G/5H). There is no base reasoner. Generators are independent, so no designed enablement exists. |
-| GPX (8A, archived) | algebraic shortcuts with known analytic depths; depth-scaling exponent β; strong theory (Liu et al., 2023) | sequence-register world, not ARC grids. Its structure classes are **independent**: learning C-POW does not create C-BLK opportunities by design. |
+## 1. Requirements and how the design meets them
 
-LGP keeps GPX's algebraic shortcuts and its β measurement, and moves them into grid operations. It adds objectness, propagation, counting and periodicity, and arranges them in a DAG with designed dependencies.
-
-## 2. The DSL
-
-**Grids:** H × W ≤ 15 × 15 in stages 1–2, ≤ 30 × 30 later; colours 0–9; 0 is background. Every operation has exact semantics, specified in code with tests. In the style of `srsi_env/ops.py`, unit tests check every algebraic law the analytic depths rely on.
-
-### 2.1 L0 primitives
-
-| primitive | semantics | algebra |
-|---|---|---|
-| ROT, FLIPH, FLIPV, TRANS | D4 generators on the whole grid or a region | D4 (order 8) |
-| RECOL(π) | colour permutation π of {1..9} (the p0 RECOL generalised) | S₉ subgroup ⟨given generators⟩ |
-| SHIFT(d) | cyclic translation by one cell in direction d on the torus | Z_H × Z_W |
-| CROP | crop to the bounding box of non-background cells | idempotent |
-| SCALE(k) | k × k cell upscaling | monoid (k₁k₂) |
-| OVERLAY(op) | combine two half-grids cell-wise: AND, OR, XOR | Boolean |
-| PAINT(c, mask) | colour a mask's cells c | — |
-
-### 2.2 L1 reusable computations (never supplied; the model must compute them internally)
-
-| id | computation | naive depth (op-by-op execution) | shortcut depth (analytic, composition steps) | ARC tags |
-|---|---|---|---|---|
-| A1 | D4 normal form of a geom word of length m | O(m) | O(log m) by associative composition; O(1) given A6 counting for powers | geom |
-| A2 | colour-permutation normal form of a RECOL word | O(m) | O(log m); exponent mod order for powers | recolour_map |
-| A3 | translation accumulation | O(m) | O(1) given counting of each direction (A6) | move |
-| A4 | objectness: connected-component labels (4- or 8-connectivity) | O(object diameter) propagation (= flood fill) | no O(1) shortcut expected (connectivity); log-depth pointer jumping in principle | fill_region, frame, copy_object, stamp |
-| A5 | ray to obstacle: per cell, the distance to the first non-background cell in direction d | O(distance) | O(log distance) (doubling); O(1) is not expected in general | ray, diag |
-| A6 | counting: cells or objects of a colour, or occurrences of an op in a word | O(n) incremental | O(log n) aggregation | count |
-| A7 | period of a row or column pattern | O(length) comparisons | O(log length) with doubling comparisons | periodic, tile |
-
-### 2.3 L2 families: the efficient algorithm consumes L1 outputs (enablement by construction)
-
-| id | task family | naive algorithm (deep) | shortcut algorithm | requires | ARC tags |
-|---|---|---|---|---|---|
-| B1 | per-object D4 word: apply a geom word to each object in place | label, then execute the word op by op per object | label once (A4), then apply the word's normal form (A1) | A4, A1 | geom, copy_object |
-| B2 | gravity: drop objects in direction d until contact | simulate one cell per step: O(fall distance) | per-object ray distance to obstacle (A5 over A4 objects), then move once | A4, A5 | move, ray |
-| B3 | sort objects by size into a row | pairwise compare and swap | count sizes (A6 over A4), then place by rank | A4, A6 | sort |
-| B4 | recolour objects by size rank or count | per-object count, then map | A6 over A4, then A2-style map | A4, A6, A2 | recolour_prop |
-| B5 | extend a periodic pattern or tile to a target size | copy cell by cell | detect the period (A7), then a modular index (A3) | A7, A3 | tile, periodic |
-| B6 | repeated macro Q^k (Q a word of L0 ops, k given as a count grid) | O(k·\|Q\|) | Q's normal form (A1/A2/A3), then exponentiate: O(\|Q\| + log k), needs k from A6 | A1–A3, A6 | compose |
-| B7 | Boolean of cropped halves | per-cell | CROP + OVERLAY (L0 only; a **control family with no enablement**) | — | boolean, crop |
-| B8 | ray paint: from each seed cell, paint in direction d until an obstacle | extend one cell per step | ray distance (A5), then a single paint | A5 | ray, diag |
-
-### 2.4 L3 combinations (unfamiliar combinations at test)
-
-| id | composition | abstractions exercised |
-|---|---|---|
-| C1 | symmetric completion: complete a grid to its D4-symmetric closure | A1, A7, A4 |
-| C2 | count-then-act: the number of objects sets k in B6 | A6 → B6 |
-| C3 | gravity, then per-object geom (B2 ∘ B1) | A4, A5, A1 |
-| C4 | sort, then tile (B3 ∘ B5) | A4, A6, A7, A3 |
-| C5 | per-object recolour by period of the object's row pattern | A4, A7, A2 |
-
-### 2.5 Predicted enablement structure (tested by 9A D4, never assumed)
-
-The DAG predicts four kinds of relation:
-- **Unlocking:** E(B2|A5) > 0, E(B1|A1) > 0, E(B3|A6) > 0, E(B6|A1) > 0, E(C2|B6) > 0, E(C3|B2) > 0. Absorbing the parent should make the child's efficient strategy reachable within a bounded edit.
-- **Additive:** pairs with no shared abstraction, for example E(B7|A5) ≈ 0.
-- **Interference candidates:** families that reuse a representation differently, for example A4 with 4- versus 8-connectivity. These are reported.
-- **No designed enablement:** B7, the control.
-
-A2–A5 of 9A require that some predicted unlocking pairs are confirmed at the honest base. If none are, the DAG's dependencies are not real *for this backbone*, and LGP fails admissibility.
-
-## 3. Curriculum, splits and the honest base
-
-**Partition, preregistered before any training.** The partition is a property of the environment, like ARC's train and evaluation split. It is fixed by rule, never by measured headroom.
-
-| partition | content | used for |
-|---|---|---|
-| **P_base** (pretraining) | all L0; all L1 computations in isolation; all L2 families **except two held out** (B2 and B6, chosen by the rule below); grids ≤ 10 × 10; program lengths m ≤ 12; operand ranges R_base | backbone pretraining to plateau; the coverage matrix (every op × size band × length band ≥ 2% of batches) |
-| **lifetime** (fresh streams, procedural, new seeds) | held-out L2 families (B2, B6); all L3 combinations; longer programs (13–32); larger grids (11–15); new operands (new colour permutations, k values) | experiences, PSV decision units, retention and anchor (from P_base-distribution streams) |
-| **test** (sealed, hash-excluded, single unsealing) | test_comp (L3 combinations and held-out L0-adjacency pairs), test_len, test_size, test_operand, test_rep (equivalent rewritings), test_class (C5 fully held out) | final reporting only |
-
-**Rule for choosing held-out families.**
-- A family may be held out only if **every L1 abstraction it requires is trained in P_base**, and at least one other P_base family uses each such abstraction.
-- B2 (A4, A5) satisfies this: A4 is used by B1, B3 and B4, and A5 by B8.
-- B6 (A1–A3, A6) satisfies this: A1 by B1, A2 by B4, A3 by B5, and A6 by B3 and B4.
-- So do the L3 combinations.
-- Held-out structure is therefore **reachable by composition** of competences the base has. That is the honest definition of "unfamiliar combination", and it does not deprive the base of any abstraction.
-
-**Honest base** (9A §3). The base is trained to plateau on P_base, with:
-- final-state cross-entropy at a length-proportional loop budget T(m) (8A §3.1; Fan et al., 2025);
-- **plus** the multi-depth efficiency term (S1-style generic objective);
-- plus coverage.
-
-The continued-pretraining control (R-cont) and the generic reference (R-gen) are run before any headroom is attributed to RSI. Capacity, schedule and coverage are chosen as a standard pipeline would choose them for this compute, and then held fixed.
-
-**Lifetime orders** (identical experiences, different order):
-- **DAG order:** families whose prerequisites are most exercised come first;
-- **reverse-DAG order:** the control;
-- **interleaved.**
-
-If enablement is real *and* the learner absorbs it, DAG order should accumulate certified commits faster than reverse order. That makes the order effect a **lifetime-level** signature of enablement, complementing the reference-level E(B|A) of 9A D4.
-
-## 4. Backbone
-
-**Starting point.** The looped Transformer (`srsi_model/model.py`), whose 2D sinusoidal positions are defined up to 30 × 30. What it keeps:
-- weight-shared blocks;
-- input re-injection every loop (recall; Bansal et al., 2022);
-- the shared readout at any loop;
-- recurrence A, the 5D-R retained choice.
-
-**Changes (configuration, plus one addition needing approval):**
-
-| item | current | proposed | why |
-|---|---|---|---|
-| capacity | d 128, 2 blocks (409k) | profile {d 128 / 2 blocks, d 192 / 3, d 256 / 4} on LGP at P_base sizes. Choose the **smallest** that meets the V1 execution gate at plateau, then fix it. | Multi-abstraction execution may exceed 409k. The smallest adequate model avoids over-provisioning but **is not undersized** to manufacture headroom: the rule picks capacity by V1, not by headroom. |
-| max_loops | 16 | 32 | length-proportional T(m) for m ≤ 32 |
-| program input (Tier E) | op-token mechanism (`n_ops`, one token) | **a program-token sequence**: one token per op, with an argument sub-token, a learned embedding and positions in a separate 1D index | the explicit program must be readable. **This is a small architectural addition and needs approval.** |
-| memory | 16 GB shared on the M5 | per-loop gradient checkpointing; token budget ≤ about 8k per batch; check swap first | lessons from Task 2 / 2B |
-
-**Tier I.** The program tokens are removed, and demonstration pairs are used in the existing DEMO roles. Representation supervision toward the Tier E program embeddings is used **on P_base only** (the 5F result: supervision works for familiar rules). It is never used on lifetime or test splits.
-
-## 5. Measuring the four quantities on LGP
-
-| quantity | LGP measurement |
+| requirement | design element |
 |---|---|
-| initial reasoning competence | Honest-base accuracy at T(m), and acc(t) curves, on P_base validation and on every lifetime and test split, per family and per abstraction. β (depth-scaling exponent) per family, against the analytic naive and shortcut depths. |
-| remaining improvement headroom | 9A H^edit, H^dense, H^full per split and per family, after R-gen and R-cont, **plus H^floor from the analytic shortcut depth**. Composition steps map to loops empirically: the loops-per-composition-step constant is calibrated on the L1 isolates. |
-| successive reasoning-model improvements | the 9A ladder (h_k, ν_k), with LGP-specific evidence that increments are distinct: **each increment lowers β on a different family set, in an order consistent with the DAG**. Linear probes on early-loop states decode the relevant L1 quantity (D4 element, object label, ray distance, count, period) better after the increment than before. Probes are evidence, not proof. |
-| learning-mechanism improvement | the Task 8 §7.2 transplant on held-out lifetimes (θ fixed, φ swapped): gain per experience and per adaptation FLOP, against the 9A D7 reference curves. It is reported separately and never inferred from θ-gains. |
+| fundamental operations, compositions, computational shortcuts, conditional reasoning, higher-order abstractions | levels L1–L5 (§3) |
+| learning one abstraction creates opportunities for another; no single fixed modification solves most | prerequisite DAG with **predicted enablement pairs** (§3.6), tested by the 9A factorial. Fixed-global-modification control and capture ratio κ_G (9A A3) must stay ≤ 0.5. |
+| programs hidden during autonomous learning | §4, enforced in code: the model-side data path has no field that can carry them (as in `srsi_data/evaluator.py` today) |
+| reuse established implementations | §2 |
+| strong conventional references; controls against memorisation and fixed global modifications | 9A §4–§5 (revised) |
+| no artificial weakening | §6.3 and 9A §3 |
+| three-stage structure preserved | §9 |
+| no generator retraining on flood fill | none is planned. Flood fill is set aside; the optional 9A flood check is diagnostic only. |
 
-## 6. Bridge to ARC-AGI-1
+## 2. Generation framework (reuse first)
 
-**Coverage of the v2 `rsi` generators** (tags from `srsi_data/selection_v2.py`):
+**Dataset.** A new ARC-Mini dataset version, `srsi-arcmini-v3`. Dataset v2 stays frozen: its ARC-AGI-1 `rsi` / `inter_transfer` and ARC-AGI-2 `final_transfer` splits are unchanged and remain the Stage 2 and Stage 3 data. v3 replaces v2's ARC-Mini partitions **for new work only**; v2 results are preserved.
 
-| `rsi` generator (ARC-AGI-1/Train) | tags | LGP support |
+| component | source | role |
 |---|---|---|
-| task0520fde7, taskce4f8723 | boolean, crop | B7 (L0) |
-| task08ed6ac7 | recolour_prop, sort | B3, B4 (A4, A6) |
-| task7fe24cdd | geom, tile | A1, B5 |
-| taskd13f3404 | ray, diag | A5, B8 |
-| task4093f84a | move | B2, A3 |
-| taskf25fbde4 | crop, scale | CROP, SCALE |
-| taskf9012d9b | periodic, crop | A7, B5 |
+| hidden program language | **arc-dsl** `dsl.py` primitives, or the type-safe rewrite `mdda/arc-dsl-llm`, plus a few additions (§3) | Every v3 family is a *program template* over these primitives. Programs are executed by an interpreter on the experimenter side only. |
+| composition generator | **COGITAO** (`yassinetb/COGITAO`): 28 atomic transformations, arbitrary depth, object-centric sampling | the L2 composition layer, after a licence check and a wrapper to the v3 schema |
+| unfamiliar-combination splits | **Compositional-ARC** split logic: primitives plus level-1 compositions in training; held-out level-2 compositions | the L2 and L4 held-out structure |
+| L1 single-rule families | **ARC-TGI** ARC-Mini generators (pinned `a614132f`), **only** those that pass the v3 audit (§5) or can be wrapped into contrastive groups | L1 coverage of established ARC-Mini operations |
+| input sampling, objects | ARC-TGI `input_library` and `objectness_library`; COGITAO object placement | input grids with controlled object counts, sizes and colours |
+| identifiability, shortcut audit | `srsi_env/identify.py`, `srsi_env/audit.py` (5A) | Demonstrations must determine the query output within the family's hypothesis space. Contrastive and pairing groups; query-only predictors reach 0 at group level. |
+| storage, evaluator | `srsi_data` v2 layout, `evaluator.py` (submit-only learner port), `privileged.py` | programs and metadata live only on the privileged side |
 
-Every `rsi` generator's tags map onto LGP elements. Several of them need L1 abstractions that LGP trains, then recombines. `inter_transfer` adds count, symmetry and compose, which map to A6, C1 and L3.
+**Kept out of Stage 1:**
+- **RE-ARC task generators and BARC seeds:** they derive from ARC-AGI-1 training tasks, and Stage 2 uses ARC-AGI-1 Train-task generators.
+- **ARC-TGI's ARC-AGI-1 and ARC-AGI-2 folders.**
+- **ConceptARC and Mini-ARC:** development diagnostics only; never trained on, never used for a decision.
 
-**Staging to ARC** (each step gated; later steps need separate approval):
-1. **Tier E on LGP** (§8): base, then A1–A7.
-2. **Tier I on LGP:** induction of P_base programs from demonstrations, then of held-out *combinations*.
-   - Gate: complete-group accuracy on contrastive and pairing groups, using the 5A machinery.
-   - Known risk: 5G/5H. The "unfamiliar" here means new combinations of familiar abstractions, not new primitives. That is a different and possibly easier problem, but not a demonstrated one.
-3. **Base ARC reasoner.** The LGP Tier I backbone is further pretrained on v2 `base` / `metatrain` (`TRAINABLE`), to plateau. This meets the blocking prerequisite of `TASK8_DESIGN.md` §10 if v2 `base` / `metatrain` accuracy is non-trivial.
-4. **ARC-AGI-1 lifetimes** (v2 `rsi`), following the Task 8 report §9 allocation. Certification is DEFERRED unless one of the unit-supply options is approved (Task 8 report §9.2).
-5. **ARC-AGI-2 `final_transfer`:** sealed, a single final evaluation.
+## 3. The hierarchy (hidden programs; families vary structure, not just appearance)
 
-## 7. Validity gates (before any RSI experiment on LGP)
+**Families and notation.** Each family is a program **template** with structural slots: which primitive, which predicate, which composition order, which parameter source. An episode samples an instance of the template, 3–4 demonstrations and 1–2 queries. Grids are ≤ 10 × 10 (the v2 ARC-Mini size policy), and ≤ 15 × 15 in a later size band. "Requires" lists the DAG prerequisites.
 
-| gate | criterion | if it fails |
+### 3.1 L1 fundamental operations (about 20 families)
+
+| group | families (examples) | structural variation within the family | ARC concept tags |
+|---|---|---|---|
+| geometry | D4 transform of grid / object; translate by (dx, dy) | which D4 element; which axis; which object set | geom, move |
+| colour | colour map; colour permutation; recolour by object colour | the map itself (paired demonstrations needed) | recolour_map |
+| objects | extract the largest / smallest / unique object; bounding box; outline | selection criterion | crop, frame |
+| counting | output a size or colour from counts; tally | what is counted (cells, objects, colours) | count |
+| scale and tile | upscale ×k; downscale; tile n × m | k, n, m read from the demonstrations | scale, tile |
+| lines | ray from seed until a border or obstacle; connect same-colour pairs | direction set, stop condition | ray, diag |
+| regions | fill enclosed regions; frame | 4- vs 8-connectivity, fill colour rule | fill_region, frame |
+| Boolean | AND / OR / XOR of two panels | operator | boolean |
+
+### 3.2 L2 compositions (COGITAO / Compositional-ARC)
+
+**Families:**
+- sequential compositions of 2–3 L1 operations;
+- **object-wise maps** (apply an L1 operation to each object);
+- **panel pipelines** (split, operate, combine).
+
+**Splits:**
+- **train:** all primitives and a preregistered subset of level-2 pairs;
+- **held out:** the remaining level-2 pairs and all level-3 compositions.
+
+A pair may be held out only if both components are trained, which is revision 1's rule (§7).
+
+### 3.3 L3 computational shortcuts (iterative families with measurable depth scaling)
+
+| family | naive computation (depth grows with k or distance) | shortcut (closed form) | requires |
+|---|---|---|---|
+| repeat-k | apply an L1 operation k times, where k is shown in-grid by a count panel | reduce k by the operation's order (D4: order ≤ 4; colour permutation: its order), then apply once | L1 geometry or colour, L1 counting |
+| gravity | move objects one cell per step until contact | per-object ray distance to obstacle, then a single move | L1 objects, L1 lines |
+| propagate | extend rays or fronts step by step | direct distance-to-obstacle | L1 lines |
+| periodic extension | copy cell by cell to the target size | detect the period, then a modular index | L1 tile |
+| symmetric completion | fill missing cells by search | infer the symmetry group, then a reflection map | L1 geometry |
+| k-step local rule | k iterations of a fixed local rule (e.g. grow by one cell) | dilation by radius k in one step | L1 regions, L1 counting |
+
+**What is measured.** Depth against k and distance (the depth-scaling exponent β, revision 1 §5 and 8A §4.1) is measured per family. The analytic naive and shortcut depths are **research-only metadata**. Successive computational improvements should appear as **β drops on different families at different times**, not as one global speed-up.
+
+### 3.4 L4 conditional reasoning
+
+**Families:**
+- per-object conditionals (if size > t, or shape ∈ S, or touching the border: apply A, else B);
+- global case splits (count parity selects the transform);
+- selection by predicate (keep the objects satisfying P);
+- odd-one-out.
+
+**Within-family variation:** the predicate, the threshold source (the demonstrations), and the branch operations.
+
+**Held out:** predicate × branch combinations never seen together in training.
+
+**Requires:** L1 predicates (size from counting, shape from objects), L2 object-wise maps.
+
+### 3.5 L5 higher-order abstractions (the rule is specified inside the input)
+
+| family | what the model must do | requires |
 |---|---|---|
-| V1 execution | honest base: every L0 op ≥ 0.99 exact per size band; every L1 isolate ≥ 0.95 at T(m); P_base L2 families ≥ 0.9 at T(m) | stop: not learnable as configured (or capacity is insufficient by the §4 rule) |
-| V2 no trivial solution | every scripted heuristic ≤ 0.2 exact on every lifetime and test split: copy input; last op only; order-insensitive application; per-cell-local only; size-only; most-frequent-op × count | redesign the family generators |
-| V3 coverage | the coverage matrix is satisfied by every training stream; retention covers it | fix the streams before training |
-| A1–A7 | `TASK9A_DESIGN.md` §8 at the honest base | LGP is not admitted for RSI. Report which property failed; **no weakening of the base**. |
+| legend / key | a key panel maps colours or shapes to colours or operations; apply it to the main panel | L1 colour map, L2 panel pipeline |
+| exemplar analogy | one exemplar object shows before → after; apply the same transformation to the other objects | L1 geometry or colour, L2 object-wise map |
+| parameter panel | a count panel sets k for an L3 family, or a marker sets the direction | L3, L1 counting |
+| composition by markers | in-grid markers give the order of two operations | L2, L4 |
+| rule-of-rules | the demonstrations vary the exemplar; the query needs the exemplar's rule applied k times (k from a panel) | L5 analogy, L3 repeat-k |
 
-**Two outcomes count as findings, not failures:**
-- **Base-level shortcut discovery:** the honest base already shows β near the shortcut depth on held-out families. This is a result about standard training, as Liu et al. (2023) predict is possible. LGP then fails A2–A4 *for RSI*.
-- **Additive-only structure:** E ≈ 0 everywhere. LGP then fails A5 *for this backbone*.
+### 3.6 Predicted enablement (tested by 9A D4, never assumed)
 
-## 8. Minimal plan and budget (for review; nothing runs until approved)
+| relation | predicted pairs |
+|---|---|
+| **unlocking** | L1 lines → gravity; L1 counting → repeat-k; L1 objects → L4 per-object conditionals; L2 object-wise → L5 exemplar analogy; L3 repeat-k → L5 parameter panel |
+| **additive (controls)** | L1 Boolean ↔ L3 gravity |
+| **possible interference** | 4- vs 8-connectivity families |
 
-| stage | content | estimate |
+The environment is admitted only if some predicted unlocking pairs are confirmed at the honest base (9A A5).
+
+## 4. Hidden programs (enforced)
+
+1. **The model-side data path carries only grids** (demonstration inputs and outputs, query inputs) and protocol feedback. Program text, AST, template id, generator or family id, tags, reasoning-chain text (ARC-TGI templates), difficulty labels and analytic depths are stored **only** in privileged files. They are read only by the evaluator and by experimenter-side analysis (the existing `privileged.py` / `evaluator.py` split).
+2. **Autonomous learning** covers Stage 1 mechanism training, Stage 1 ARC-Mini lifetimes, and Stages 2–3. There, the learner and its learning mechanism receive **no** program-derived signal: no auxiliary losses, no labels, no grouping hints, and no curriculum signal readable from the stream itself.
+   - Families are not marked.
+   - The stream order is part of the experiment, set by the experimenter, and **not** visible as data.
+3. **Base pretraining (Stage 1a), decision D1.**
+   - **Default:** outcome supervision only (target grids).
+   - **Alternative:** a program-derived *auxiliary target* (the 5F result: representation supervision fixed demonstration-based induction, 0.949).
+   - **If D1 is enabled:** it is used only in base pretraining, only as a loss target and never as input, and it is disclosed. A no-auxiliary base is trained as a control, so the four 9A quantities can be reported for both.
+4. **Audit.** A unit test asserts that the model-side batch contains no tensor derived from privileged fields. The evaluator logs every privileged read.
+
+## 5. Shortcut, memorisation and leak audits (before any training)
+
+**Per family, run on the generator** (the training-audit lessons plus the 5A machinery):
+
+| audit | criterion |
+|---|---|
+| family-identity shortcut | Contrastive groups: same demonstration inputs and query, different answers. Every query-only predictor reaches **0% complete-group accuracy**. |
+| demonstrations needed | The demonstrations determine the answer within the family's hypothesis space (bounded enumeration). Pairing groups are measured where applicable. |
+| trivial heuristics | copy input, most-common output, size-only, colour-map heuristic, last-operation-only: each ≤ 0.2 exact on lifetime and test splits |
+| structural variation | ≥ 3 structural variants per family. A single-template family is allowed only in L1, and only inside contrastive groups. |
+| difficulty knobs | each family exposes k, distance, composition depth, object count and grid size, so depth scaling is measurable |
+
+**Memorisation safeguards in the data:**
+- fresh procedural instances only, with no repeated episode uid;
+- grid-level and program-equivalence deduplication across splits (behavioural equivalence on probe inputs);
+- held-out *structures*, not just held-out instances.
+
+**Leak control against Stages 2 and 3:**
+- **ARC-AGI-1 (Stage 2) task logic.** Every v3 family template is checked for behavioural equivalence against the arc-dsl `solvers.py` programs of the v2 `rsi` and `inter_transfer` tasks. All 12 are ARC-AGI-1 Train tasks, which `solvers.py` covers.
+  - **How:** both programs run on shared random ARC-Mini-style probe inputs. No ARC episode is generated or read.
+  - **Exclusion:** a family whose outputs agree with any such solver on ≥ 50% of probe inputs is excluded or redesigned.
+- **ARC-AGI-2 (sealed).** Nothing is executed and no ARC-AGI-2 generator code is read. The tag-level overlap is reported. The v3 DSL and families are designed without consulting ARC-AGI-2 tasks.
+- **Disclosure (decision D2).** arc-dsl's primitive vocabulary was designed from the ARC-AGI-1 **training** set, the same source as our Stage 2 tasks. Primitives are generic, and the behavioural exclusion removes task-equivalent families, but the vocabulary is a prior informed by ARC-AGI-1 training tasks.
+  - **Alternative:** build primitives only from ARC-TGI ARC-Mini plus COGITAO.
+  - **Cost:** less coverage of the L3–L5 needs.
+
+## 6. Backbone
+
+### 6.1 Starting point and evidence
+
+Our looped Transformer (`srsi_model/model.py`):
+- weight-shared blocks;
+- input re-injected every loop;
+- a readout at any loop;
+- 2D sinusoidal positions up to 30 × 30;
+- a canvas output.
+
+It belongs to the recursive small-network family. The ARC literature (`TASK9_LITERATURE.md` §2) shows:
+- this family can reach strong ARC-AGI-1 performance at 7–27M parameters;
+- refinement and deep supervision matter more than hierarchy (ARC Prize HRM analysis; TRM);
+- 2D and object positions matter (ViTARC);
+- per-task adaptation is a large share of performance (TTT, VARC, CompressARC);
+- puzzle-identity embeddings create memorisation dependence (arXiv:2512.11847).
+
+### 6.2 Proposed configuration (each item needs approval)
+
+| item | current | proposal | evidence |
+|---|---|---|---|
+| capacity | 409k (d 128, 2 blocks) | Profile {2M, 4M, 8M} on v3 base-partition sizes (≤ 10 × 10, 3–4 demonstrations: about 800 tokens), with per-loop checkpointing on the M5. Choose the **smallest** that meets the V1 execution gate at plateau (§7), then freeze it. | TRM 7M, VARC about 18M, HRM 27M. M5 memory: Tasks 2 and 2B. |
+| refinement | h carried across loops; input re-injected | add **answer re-injection**: embed the current predicted canvas, add it to the loop input (TRM's y), with deep supervision at every refinement step | TRM; the HRM analysis (outer loop and deep supervision) |
+| positions | 2D sinusoidal | plus optional **object positional encoding** from a deterministic segmentation of the *input* grids (input-derived, not privileged) | ViTARC |
+| identity | none | **never** add a puzzle, task or family embedding | standing rule; arXiv:2512.11847 |
+| augmentation | none in pretraining | D4 and colour-permutation augmentation applied identically to demonstrations and query (standard ARC practice); recorded per batch | TTT, VARC, ARChitects |
+| adaptation interface | LoRA sessions, `AdaptableLinear` | unchanged. This is where conventional per-task adaptation (TTT-style references) and the learning mechanism act. | TTT; Task 7/8 interfaces |
+
+### 6.3 Honest base (9A §3)
+
+- **Plateau.** The base is trained on the v3 **base** partition to the plateau criterion, with deep supervision across loops and refinement steps (the generic efficiency objective) and augmentations.
+- **Control.** A continued-pretraining control gets 2× compute.
+- **Capacity rule.** Capacity is chosen by the execution gate, not by headroom.
+- **No handicaps:** no withheld families beyond the preregistered held-out structure, no truncated training, no removed coverage.
+- **No adaptation in the base.** The base is evaluated with and without conventional per-task adaptation (TTT-style), and both are reported as initial competence.
+
+## 7. Partitions (fixed by rule before any training)
+
+| partition | content | role |
 |---|---|---|
-| 9B-1 implementation (CPU) | DSL with exact semantics and law tests; family generators with analytic naive and shortcut depths; heuristics (V2); coverage matrix; partition and sealing; Tier E encoding; tests | about 10 CPU-min |
-| 9B-2 profiling (GPU) | three capacities × token budgets at P_base sizes; memory and swap check; s/step | about 5 GPU-min |
-| 9B-3 honest base, Tier E (GPU) | plateau-criterion training on P_base with the generic objective. **Hard cap 90 GPU-min**; V1 at stop; R-cont included. | ≤ 90 GPU-min |
-| 9B-4 admissibility (GPU) | the 9A protocol on LGP: R-gen, D1–D4 for 2 predicted-unlocking pairs (B2 \| A5, B6 \| A1) and 1 additive control (B7), A1–A7 | about 60 GPU-min |
-| **total, then stop for review** | | **about 155 GPU-min, about 15 CPU-min** |
+| **base** | all L1; L2 training pairs; L3 at small k and distance; L4 training combinations; L5 legend and exemplar families at the simplest settings | honest-base pretraining |
+| **metatrain** | **different families** from base (as in v2): L2 to L4 combinations disjoint from base, plus L3 at intermediate k | initial learning-mechanism training (Stage 1d). Never used for base training. |
+| **devval** | further disjoint families | development decisions |
+| **lifetime-mini** | held-out L2 compositions, L3 at large k and distance, held-out L4 combinations, L5 parameter-panel and rule-of-rules families; DAG, reverse-DAG and interleaved orders | Stage 1e ARC-Mini persistent-improvement pilot, before ARC-AGI-1 |
+| **test (sealed)** | test_comp (held-out compositions), test_depth (larger k and distance), test_cond (held-out predicate × branch), test_hoa (one held-out L5 family), test_size (11–15) | final reporting only; single unsealing |
 
-**Not in this plan:** Tier I, ARC data, generator or verifier training on LGP, PSV lifetimes on LGP, and recursion.
+**Hold-out rule.** A structure may be held out only if every prerequisite it needs (§3.6) is trained in base, and each prerequisite is used by at least one other base family. Held-out structure is therefore reachable by composing competences the base has. That is the definition of an *unfamiliar combination*, and it does not deprive the base of any abstraction.
 
-## 9. Risks and limitations
+**Validity gates** (before admissibility):
+- **V1 execution:** base L1 ≥ 0.95 complete-group accuracy; base L2 training pairs ≥ 0.9.
+- **V2 trivial heuristics:** each ≤ 0.2 exact.
+- **V3 coverage:** the coverage matrix is satisfied.
+- **V4 identifiability:** 100% of episodes are identifiable within the family hypothesis space.
 
-- **The abstractions are designer-known.** "Discovery" means measured β drops, ladder novelty and probe evidence on held-out splits. It is not a claim of new algorithms.
-- **Hard computations.** A4 (connectivity) and A5 have no expected O(1) shortcuts. Their gains are bounded, which caps some of the progressive-shortcut ladders. This is intended: not every abstraction collapses to constant depth.
-- **Capacity versus honesty.** The §4 rule selects capacity by the execution gate. A larger model might absorb more abstractions at base level and reduce headroom. That is acceptable and reported, not avoided.
-- **Tier I may fail as 5G/5H did.** The staging keeps Tier E results interpretable regardless.
-- **M5 memory and the 90-minute cap may not reach a plateau** at d 256. V1 then stops the stage rather than extending the budget.
-- **ARC transfer is not implied.** LGP covers the `rsi` tags, but real ARC tasks mix concepts in unscripted ways. ARC certification also remains unit-limited (Task 8 report §9.2).
+## 8. Measuring successive computational improvements
 
-## References
+Measurement follows `TASK9A_DESIGN.md` (revision 2), applied to ARC-Mini:
+- the four quantities;
+- references R-cont, R-gen, R-TTT, R-CompressARC-style, R-edit, R-dense, R-full;
+- the successive ladder (free / orthogonal / scale increments);
+- capture ratios, including the **fixed-global-modification** capture κ_G;
+- enablement factorials on the §3.6 pairs;
+- memorisation controls;
+- admissibility gates A1–A9.
 
-All of the following are already verified in `TASK8A_DESIGN.md` §9, 2026-12-29. No new citations are introduced.
-- Liu, Ash, Goel, Krishnamurthy, Zhang, *Transformers Learn Shortcuts to Automata*, ICLR 2023, arXiv:2210.10749.
-- Fan, Du, Ramchandran, Lee, *Looped Transformers for Length Generalization*, ICLR 2025, arXiv:2409.15647.
-- Bansal et al., *End-to-end Algorithm Synthesis with Recurrent Networks: Logical Extrapolation Without Overthinking*, arXiv:2202.05826.
-- Ellis et al., *DreamCoder: Growing generalizable, interpretable knowledge with wake-sleep Bayesian program learning*, arXiv:2006.08381. Its learned library growing on earlier abstractions is the closest precedent for designed enablement.
-- Lake, Baroni, *Generalization without Systematicity*, ICML 2018, arXiv:1711.00350.
+**ARC-Mini-specific computational metrics, per level:**
+- correctness at a loop budget;
+- T_dep at the common target;
+- β against k, distance and composition depth (L2/L3);
+- refinement steps to a stable answer;
+- adaptation FLOPs per task.
+
+**What counts as successive improvement.** Successive computational improvements are claimed only as increments that are **non-parallel** and **certifiable**, and that move **different** level or family sets. A DAG-consistent order is supporting evidence, not required.
+
+## 9. The three-stage programme (preserved)
+
+| stage | data | what happens | key gates |
+|---|---|---|---|
+| **1a** | v3 build | DSL wrapper, families, audits (§5), partitions, sealing | V2–V4; leak checks |
+| **1b** | v3 base | honest-base pretraining (§6.3) | V1; plateau; continued-pretraining control |
+| **1c** | v3 lifetime-mini and devval | **admissibility** (9A A1–A9): is there successive headroom, and not one global fix? | A1–A9. On failure, stop and report; no weakening. |
+| **1d** | v3 metatrain | initial **learning-mechanism** training: the generator (proposer) and the verifier, with PSV integration. The mechanism never sees programs. Trained on base-model states **and** on states along conventional-reference ladders (so proposals are conditioned on the current weights), only if 9A attribution justifies it. | Mechanism-headroom curves (9A D7); transplant baseline |
+| **1e** | v3 lifetime-mini | persistent PSV lifetimes on ARC-Mini (the Task 8 machinery): do commits continue past two, with non-parallel increments? | Must show ≥ 3 certified, non-parallel commits before Stage 2 is proposed. |
+| **2** | v2 `rsi` (ARC-AGI-1) | autonomous persistent improvement with PSV. Recursion levels L1+ only after L0 meets its criteria (Task 8 design §5). The unit-supply decision (Task 8 report §9.2) is needed. | Task 8 protected core; lifetime FWER 0.05 |
+| **3** | v2 `final_transfer` (ARC-AGI-2, sealed) | **Fresh reasoning model θ′:** the same honest Stage 1b pipeline with a new seed, never exposed to Stage 2. Transplant φ_final against φ_initial (and conventional references) onto θ′. A single unsealing. | Transplant contrast with CI > 0 on fresh lifetimes; Task 8 design §7.2 |
+
+## 10. Next-step plan and budget (for review; nothing runs until approved)
+
+| step | content | estimate |
+|---|---|---|
+| 1a implementation (CPU) | arc-dsl and COGITAO wrappers; about 40 families across L1–L5 with structural slots; identifiability and shortcut audits; behavioural leak exclusion; partitions; privileged storage; tests (including the no-privileged-tensor test) | about 20 CPU-min |
+| backbone profiling (GPU) | 3 capacities × with / without answer re-injection; memory and swap; s/step | about 10 GPU-min |
+| 1b honest base (GPU) | plateau-criterion training. **Hard cap 120 GPU-min.** V1 at stop; continued-pretraining control in 1c. | ≤ 120 GPU-min |
+| 1c admissibility (GPU) | 9A references and ladder on 2 predicted-unlocking pairs and 1 control; κ_G; memorisation controls | about 60 GPU-min |
+| **total, then stop for review** | | **about 190 GPU-min, about 20 CPU-min** |
+
+## 11. Decisions for the reviewer
+
+| id | decision | default in this design |
+|---|---|---|
+| D1 | program-derived auxiliary targets in base pretraining only (never input, never in autonomous learning) | **off** (with an on-arm as a control, if enabled) |
+| D2 | arc-dsl primitives (a prior informed by ARC-AGI-1 training tasks, behind a behavioural exclusion), or ARC-TGI ARC-Mini plus COGITAO primitives only | arc-dsl, with exclusion and disclosure |
+| D3 | new dataset version `srsi-arcmini-v3`; v2 frozen and kept for Stages 2–3 | yes |
+| D4 | backbone additions: capacity profile, answer re-injection, object PE, augmentation | profile all; adopt by the V1 rule |
+| D5 | Stage 2 certification unit supply (Task 8 report §9.2) | DEFER until decided |
+
+## 12. Risks
+
+1. **The honest base may already solve held-out compositions,** or show shortcut-level β. That is a finding, and the environment then fails A2–A4. Composition failure is the common outcome in the literature (COGITAO), so outright saturation is less likely than in flood fill.
+2. **It may not be learnable on the M5 at 2–8M parameters within the cap.** V1 then stops the stage; the budget is not extended.
+3. **Induction may fail on held-out combinations** as on unfamiliar rules (5G/5H). Composition of familiar abstractions differs from new primitives, and Compositional-ARC shows small models can learn it with meta-learning for compositionality. That is not demonstrated for our backbone.
+4. **arc-dsl prior (D2).** Disclosed; the alternative is available.
+5. **ARC-Mini to ARC-AGI-1 transfer is not implied.** Stage 1e is the bridge test.

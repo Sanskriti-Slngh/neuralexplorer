@@ -1,0 +1,73 @@
+# Task 9: ARC reasoning architectures and procedural ARC task generation — literature review
+
+Branch `design/task9`, 2026-12-30.
+
+**How each entry was checked.** Every entry was checked against its arXiv record or venue page by web search on 2026-12-30. Numbers are **as reported by the authors** unless marked. Figures taken only from secondary summaries are marked *(secondary)*, or omitted. Entries already verified in `TASK8A_DESIGN.md` §9 are reused without re-checking.
+
+**Purpose.** Pick what to **reuse**, and what to **avoid**, for:
+- the hierarchical ARC-Mini curriculum and backbone (`TASK9B_DESIGN.md`);
+- the headroom measurement (`TASK9A_DESIGN.md`).
+
+## 1. Procedural ARC task generation
+
+| work | what it provides | relevance to us | reuse decision |
+|---|---|---|---|
+| **ARC-TGI** — Lehmann, Khushbakht, Salehfard, Nishat, Bhandiwad, Aioanei, Vahdati, *ARC-TGI: Human-Validated Task Generators with Reasoning Chain Templates for ARC-AGI*, arXiv:2603.05099 (2026) | 461 generators: 180 ARC-Mini, 215 ARC-AGI-1, 66 ARC-AGI-2. Latent rule preserved. Constraints against test-only features and degenerate shortcuts. Reasoning-chain templates. Already pinned in this repo (`third_party/arc_tgi`, `a614132f`) and used for dataset v2. | The ARC-AGI-1 and ARC-AGI-2 generators **define our Stage 2 and Stage 3 data**; the ARC-Mini generators define the v2 ARC-Mini partitions. **Our training audit found each generator is one fixed rule template.** For 21 of 36 selected ARC-Mini generators, family identity plus the query suffices, and only 3 need demonstration pairing. | **Keep** for Stages 2 and 3, unchanged and frozen. **Reuse** its ARC-Mini generators only as part of the L1 "fundamental operations" layer, after the shortcut audit and with contrastive grouping (9B §4). The framework's object utilities (`find_connected_objects`, `GridObject(s)`) can be reused as helpers. **Never expose** its reasoning-chain text to the model: it is a program description. |
+| **RE-ARC** — Hodel, *Addressing the Abstraction and Reasoning Corpus via Procedural Example Generation*, arXiv:2404.07353 (2024) | One generator per **ARC-AGI-1 training task** (400), each with a verifier that often builds on the DSL solver programs | High quality and verified. **But it reproduces ARC-AGI-1 training tasks.** Our Stage 2 `rsi` and `inter_transfer` generators are ARC-AGI-1 **Train** tasks (`selection_v2.py`). | **Do not use its task generators in ARC-Mini**: that would put ARC-AGI-1 task logic into foundational training (the v2 rule "no ARC-AGI-1 in any pre- or meta-training partition"). It can serve later as an experimenter-side leak checker (9B §5). |
+| **arc-dsl** — Hodel (GitHub `michaelhodel/arc-dsl`; `dsl.py` primitives, `solvers.py` hand-written solvers for the 400 training tasks; designed from the training set only, per CodeIt arXiv:2402.04858) | A generic, typed DSL of grid, object and set primitives, each reusable across many tasks | A mature, **compositional** substrate. Its solvers show which primitive compositions ARC-AGI-1 training tasks need. | **Reuse the primitives** (or the type-safe rewrite `mdda/arc-dsl-llm`, cited in arXiv:2411.11206) as the **hidden program language** for new ARC-Mini families. Use `solvers.py` **only** for the behavioural-equivalence exclusion against Stage 2 tasks, never to generate training tasks. Licence to be checked before vendoring. |
+| **BARC / ARC-Heavy** — Li, Ellis, et al., *Combining Induction and Transduction for Abstract Reasoning*, ICLR 2025, arXiv:2411.02272 | LLM-written Python generators (a function plus a stochastic input sampler) derived from seed programs. Induction is better on precise computation and multi-concept composition; transduction is better on perceptual concepts. Ensembling helps. | The generator *format* (function + input sampler) fits ours. The induction/transduction split informs which ARC-Mini levels test which ability. | **Do not use its datasets for training.** Its seeds derive from ARC-AGI-1 training tasks: the same leak risk as RE-ARC. **Reuse the format** and the finding. |
+| **COGITAO** — arXiv:2509.05249 (v1 *A Visual Reasoning Framework To Study Compositionality & Generalization*; v2 retitled; ICML 2026 listing) | A procedural, object-centric generator: 28 atomic transformations composable at arbitrary depth, in the ARC colour format. Reported: baselines do well in-domain but **fail on novel combinations of familiar elements**. Open source (`yassinetb/COGITAO`). | Directly provides the **composition layer** and composition-depth control. It is a strong precedent that unfamiliar-combination splits are hard for standard models. | **Reuse** as the generator for the composition level (L2), after a licence check. Its transformations are generic geometry and object operations, not ARC-AGI-1 tasks. |
+| **Compositional-ARC** — Mondorf, Zhou, Riedler, Plank, arXiv:2504.01445 (ICLR 2026; v1 "SYGAR") | 5 geometric transformations; train on primitives plus level-1 compositions; test on unseen level-2 compositions. A 5.7M encoder–decoder trained with meta-learning for compositionality (Lake & Baroni, 2023) generalises systematically. | An exact template for the **unfamiliar-combination** split. It shows small models can do it **with the right meta-training**. | **Reuse its split logic** (primitive / level-1 / held-out level-2) inside L2. Use the dataset as a development diagnostic. |
+| **ConceptARC** — Moskvichev, Odouard, Mitchell, TMLR 2023, arXiv:2305.07141 | 16 concept groups, each a set of variations on one concept. Humans far outperform the 2021 Kaggle solvers. | A concept-organised **evaluation** set. | **Development diagnostic only**: never trained on, never used for decisions. |
+| **Mini-ARC** — Kim, Phunyaphibarn, Ahn, Kim, *Playgrounds for Abstraction and Reasoning*, NeurIPS 2022 workshop (NCSAI) | About 150 human-written 5 × 5 tasks; the O2ARC interface; human solving traces | A small human-authored check of the procedural curriculum's coverage | **Development diagnostic only.** |
+
+**Common lessons:**
+1. **Single-rule generators invite family-identity shortcuts** (our audit). Composition and conditional families must vary the rule's *structure* within a family, and use contrastive groups.
+2. **Generators built from ARC-AGI-1 tasks** (RE-ARC, BARC seeds, ARC-TGI's ARC-AGI-1 folder) must stay out of Stage 1.
+3. **Composition-generalisation failures are common** (COGITAO). The successful case used meta-learning for compositionality (Compositional-ARC). That supports a **learning-mechanism** stage, not only a bigger backbone.
+
+## 2. ARC reasoning architectures
+
+| work | approach | reported result | relevance and lesson |
+|---|---|---|---|
+| **HRM** — Wang et al., *Hierarchical Reasoning Model*, arXiv:2506.21734 (2025) | Two coupled recurrent modules at different timescales; deep supervision; adaptive halting; 27M parameters; trained from scratch on about 1,000 examples | ARC-AGI-1 and -2 scores reported in the paper's figures | Recurrent, weight-shared and small: the same family as our looped Transformer. |
+| **ARC Prize analysis of HRM** — *The Hidden Drivers of HRM's Performance on ARC-AGI*, arcprize.org blog, 15 Aug 2025 | ablations | A plain Transformer came within about 5 pp. The **outer refinement loop** (predict → "done?" → refine), mostly at training time, and **test-time training** drove performance. HRM is purely transductive. | **The architecture mattered less than refinement plus deep supervision**, and training on the evaluation puzzles' demonstrations (task-identity embeddings) contributed. Our base must reach competence **without** puzzle identities (a standing rule). |
+| **TRM** — Jolicoeur-Martineau, *Less is More: Recursive Reasoning with Tiny Networks*, arXiv:2510.04871 (2025) | One 2-layer network, recursed on a latent and an answer, with deep supervision | 45% ARC-AGI-1, 8% ARC-AGI-2 with 7M parameters (authors) | The closest architecture to ours. Recursion with answer re-injection and deep supervision. ARC Prize 2025 first-place paper award (arXiv:2601.10904). |
+| **TRM analysis** — Roye-Azar et al., *Tiny Recursive Models on ARC-AGI-1: Inductive Biases, Identity Conditioning, and Test-Time Compute*, arXiv:2512.11847 (2025) | analysis of the released checkpoint | **Accuracy collapses when puzzle identifiers are manipulated**: strict dependence on puzzle identity | **A memorisation warning.** A puzzle-ID embedding lets a model store task-specific solutions. We exclude identifiers from the input (standing rule) and add explicit memorisation controls (9A §5). |
+| HRM variants — Ge, Liao, Poggio, arXiv:2510.00355 (2025) | design-choice study | better Sudoku and Maze variants (authors) | Recurrent design choices are still being worked out. Profile rather than assume. |
+| **VARC** — Hu, Cy, Qiu, Ding, Wang, Zhu, Andreas, He, *ARC Is a Vision Problem!*, arXiv:2511.14761 (CVPR 2026) | Image-to-image on a canvas; ViT or CNN from scratch; test-time adaptation | 54.5% ARC-1 with about 18M parameters; 60.4% ensembled (authors) | **Canvas plus 2D inductive bias plus test-time adaptation** are strong without language pretraining. Our canvas design is compatible. |
+| **ViTARC** — Li, Xu, Sanner, Khalil, TMLR 2025, arXiv:2410.06405 | ViT with pixel tokens, 2D positions, object-based positional encoding from automatic segmentation | A vanilla ViT fails on most tasks even with 1M examples per task. 2D, relative and object positions fix much of it. | **2D positions** (we have them) and **object positions from input segmentation** are a candidate addition. Segmentation of the input is a function of the input, so it is not privileged. |
+| **CompressARC** — Liao, Gu, *ARC-AGI Without Pretraining*, arXiv:2512.06104 (2025) | 76K parameters, per-puzzle description-length minimisation; no pretraining, no other data | 20% ARC-AGI-1 evaluation (authors); 20–34% ARC-1, 4% ARC-2 (ARC Prize 2025 report) | **Pure test-time learning** from one puzzle is a strong per-task baseline: the extreme "learning mechanism only" reference. |
+| **Test-time training** — Akyürek et al., arXiv:2411.07279 (2024; v2 retitled *… for Few-Shot Learning*) | Fine-tune on similar tasks, then per-instance training with augmentations; self-consistency over invertible transforms | 61.9% on ARC validation with an 8B LM (authors; via search snippet) | **Per-task adaptation is decisive.** Our task-local edit (T1) is an amortised form of it. TTT is a **strong conventional reference** for the learning mechanism (9A D7). |
+| **The ARChitects, product of experts** — Franzen, Disselhoff, Hartmann, ICML 2025, arXiv:2505.07859 | One LLM generates candidates by depth-first search and scores them as a product of experts across augmentations | 71.6% ARC-AGI-1 public evaluation (authors) | Augmentation-consistency scoring is a **label-free verifier signal**. Our 7V finding stands: label-free selection is unsafe for acceptance. It may be usable for ordering only. |
+| **CodeIt** — Butt et al., ICML 2024, arXiv:2402.04858 | Self-improving program synthesis: sampling, hindsight relabelling, prioritised replay over arc-dsl programs | 59 of 400 ARC evaluation tasks (authors) | A **self-improvement** precedent. Hindsight relabelling turns failures into training data. It relies on an explicit DSL, whereas our model must not see programs. |
+| **SOAR** — Pourcel, Colas, Oudeyer, ICML 2025, arXiv:2507.14172 | An LLM in an evolutionary sample-and-refine loop, fine-tuned on its own search results | 52% of the ARC-AGI public test set (authors); ARC Prize 2025 second-place paper award | A **learning-mechanism self-improvement** precedent: the search operator improves from its own experience. That is the spirit of our Stage 2 recursion levels. |
+
+**ARC Prize reports** (benchmark context):
+- Chollet, Knoop, Kamradt, Landers, *ARC Prize 2024: Technical Report*, arXiv:2412.04604. ARC-AGI-1 state of the art rose from 33% to 55.5% during the 2024 Kaggle competition.
+- *ARC Prize 2025: Technical Report*, arXiv:2601.10904. "Refinement loops" in program space and in weight space were the 2025 theme. Top ARC-AGI-2 private score: 24.03%.
+- Chollet, Knoop, Kamradt, Landers, Pinkard, *ARC-AGI-2: A New Challenge for Frontier AI Reasoning Systems*, arXiv:2505.11831. Frontier systems struggle with multiple *interacting* rules.
+
+## 3. Implications for Task 9
+
+1. **Backbone family.** Small, weight-shared recursive networks with deep supervision, refinement and 2D inductive bias (HRM, TRM, VARC, ViTARC) are the strongest small-model ARC architectures. Our looped Transformer is already in that family. What it lacks:
+   - **capacity** (409k against 7–27M);
+   - **answer re-injection or refinement** (TRM's y; HRM's outer loop);
+   - **object positional information** (ViTARC).
+2. **Memorisation risk is real and documented.** HRM's and TRM's ARC results depend on puzzle-identity embeddings, per the ARC Prize analysis and arXiv:2512.11847.
+   - We never input identifiers. That is already a standing rule.
+   - We test memorisation explicitly: resampled-instance versus new-structure splits, shuffled demonstrations, query-only probes, and a puzzle-identity probe on internal states (9A §5).
+3. **Per-task adaptation is a large part of ARC performance** (TTT, VARC, CompressARC). It is the natural home of the learning mechanism. Strong references therefore include **TTT-style per-task fine-tuning** and **CompressARC-style single-puzzle learning**, not only the generator.
+4. **Composition generalisation is the known hard part** (COGITAO, Compositional-ARC, ARC-AGI-2's interacting rules). An environment that rewards it supports the successive-improvement objective. A curriculum built only from single-rule families does not.
+5. **Reuse and avoid:**
+   - **Reuse:** arc-dsl primitives as the hidden program language; COGITAO for compositions; Compositional-ARC split logic; ARC-TGI ARC-Mini generators for L1, plus object utilities.
+   - **Avoid in Stage 1:** RE-ARC task generators, BARC seeds and data, and the ARC-TGI ARC-AGI-1 and ARC-AGI-2 folders.
+   - **Diagnostics only:** ConceptARC and Mini-ARC.
+
+**Reused from `TASK8A_DESIGN.md` §9:**
+- Liu et al., *Transformers Learn Shortcuts to Automata*, ICLR 2023, arXiv:2210.10749.
+- Fan et al., *Looped Transformers for Length Generalization*, ICLR 2025, arXiv:2409.15647.
+- Ellis et al., *DreamCoder*, arXiv:2006.08381.
+- Lake & Baroni, ICML 2018, arXiv:1711.00350.
+
+Lake & Baroni (2023), *Human-like systematic generalization through a meta-learning neural network* (*Nature*), is cited here only as attributed in arXiv:2504.01445. It was not re-checked.

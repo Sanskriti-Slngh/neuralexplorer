@@ -1,8 +1,15 @@
-# Task 9A design: an improvement-headroom diagnostic
+# Task 9A design (revision 2): measuring successive improvement headroom, with references and controls
 
 **Status:** design only, for review. Branch `design/task9`, 2026-12-30.
 - **Not done:** no training, no GPU or CPU experiments, no new data, no ARC access.
-- **No earlier version:** no 9A or 9B document existed in the repository, on any branch, or as an artifact. This is the first version, written to the revised brief.
+- **History:** revision 1 was `777ae16`; no earlier 9A or 9B document existed.
+
+**What revision 2 changes**, following the reviewer's direction to prioritise the ARC environment, keep programs hidden, and not retrain the generator on flood fill:
+- **Primary application:** the hierarchical ARC-Mini curriculum (`TASK9B_DESIGN.md` revision 2), in new §7A.
+- **New references:** per-task references (TTT-style per-task fine-tuning, single-puzzle learning in the style of CompressARC), and a **fixed-global-modification** reference R-global with its capture ratio κ_G.
+- **New controls:** an explicit **memorisation** protocol (D8) and **global-vs-task-specific** decomposition (D9).
+- **Gates:** two new admissibility gates (A8, A9).
+- **Flood fill:** demoted to an optional diagnostic of the working hypothesis that flood fill lacks successive headroom (§7). No generator retraining on flood fill follows from it under any outcome.
 
 **The question.** The Task 8 lifetimes plateaued after at most two certified commits (`TASK8_REPORT.md` §6). Before any generator is retrained, establish whether the environment still contains **successive** improvement headroom once earlier improvements have been absorbed. The plateau could reflect:
 - **generator failure:** the improvements exist, but the frozen proposer does not find them;
@@ -24,16 +31,20 @@ The diagnostic uses strong conventional optimisers as references. It does **not*
    - and after a continued-pretraining control.
 
    The initial model is never weakened to create headroom.
-3. **Reference optimisers (§4).** Seven classes, from rank-r trust-region edits (the generator's own edit class at its best) up to unconstrained full-parameter training. Each is tuned on development data and given at least the compute of any mechanism it is compared with.
+3. **Reference optimisers (§4).** Ten classes: rank-r trust-region edits (the generator's own edit class at its best), the best fixed global modification, per-task adaptation (TTT-style, single-puzzle), up to unconstrained full-parameter training. Each is tuned on development data and given at least the compute of any mechanism it is compared with.
 4. **The headroom ladder (§5).** From each starting state, apply successive bounded improvements found by the reference optimiser. Each gain is split into:
    - **more of the same direction** (scale);
    - **new directions** (gain orthogonal to what has already been absorbed).
 
    Pairwise factorial runs measure **enablement**: whether absorbing improvement A creates gain available to B.
 5. **Attribution (§6).** A decision table assigns the plateau to generator failure, edit-class limitation, step-size limitation, environmental saturation, or a combination. It also states the **only** conditions under which retraining the generator on drifted weights is justified.
-6. **Two applications.**
-   - **Flood fill (§7):** existing checkpoints, including the Task 8 PSV heads, plus fresh flood streams. About 50 GPU-min for the core set, about 120 GPU-min for the full set; for approval.
-   - **Admissibility gates A1–A7 (§8)** for any new environment, including 9B. An environment must pass them **before** any RSI experiment runs on it.
+6. **Applications.**
+   - **ARC-Mini (§7A, primary):** the honest base of `TASK9B_DESIGN.md`, on its lifetime-mini and devval partitions.
+   - **Admissibility gates A1–A9 (§8):** an environment must pass them **before** any learning-mechanism training or RSI experiment.
+   - **Flood fill (§7):** **optional**, a diagnostic of the flood hypothesis on existing checkpoints only (about 50 GPU-min core). It is not a prerequisite for the ARC work.
+7. **Controls against memorisation and fixed global modifications (§5 D8–D9).**
+   - **Fixed global modifications:** the best *single, task-independent* modification for the whole lifetime distribution (R-global) is a mandatory reference. An environment where it captures most of the headroom (κ_G > 0.5) fails admissibility.
+   - **Memorisation:** gains must survive the memorisation controls: new-structure against resampled-instance gaps, shuffled demonstrations, query-only probes, and identity-free inputs.
 
 ## 1. Evidence so far (results preserved; not re-interpreted beyond what they show)
 
@@ -119,6 +130,9 @@ Every reference:
 | R-full | full-parameter fine-tune | unconstrained except retention monitoring | headroom ceiling for conventional training |
 | R-full-long | R-full at 2–4× compute | | checks that the ceiling has converged |
 | R-spec | class or family specialists | R-edit restricted to one family or class | specificity; the components for enablement |
+| **R-global** | **the best fixed global modification** | One task-independent edit (rank-r, τ-bounded; plus a dense variant) trained on the **whole** lifetime-distribution pool and then frozen. C1 is the flood-fill instance. | The "single fixed modification" bar. Capture ratio κ_G = gain(R-global) / H^full. |
+| **R-TTT** | per-task conventional adaptation | On each task: fine-tune (LoRA and dense, K ∈ {4, 16, 64} steps) on its demonstrations, with D4 and colour augmentations and leave-one-out demonstration targets (the test-time-training recipe of arXiv:2411.07279, adapted to our backbone) | Per-task headroom. The strong conventional reference for the learning mechanism. |
+| **R-1puz** | single-puzzle learning | CompressARC-style per-task optimisation from the base, with no cross-task learning | The "learning from one task only" reference |
 
 ## 5. Diagnostic protocol: the headroom ladder
 
@@ -151,6 +165,21 @@ All measurements use paired, fresh episodes on one common evaluation set per env
 
 **D6. Depth floors.** For each split, the floor is the best T_dep and W observed across all references, including R-full-long. Floors are analytic where the environment defines them (9B), with the stability exit's minimum of 2 loops as a hard bound. H^floor separates "no optimiser found more" from "no more exists".
 
+**D8. Memorisation controls** (every reported gain must pass them; research-only metadata is used only on the analysis side):
+1. **Structure gap.** Gain on *new-structure* episodes (held-out compositions, predicates or parameters) against *resampled instances of trained structures*. A gain confined to resampled instances is labelled **memorisation of structure** and does not count as headroom realised.
+2. **Shuffled demonstrations.** Replace an episode's demonstrations with those of another episode (another family). Accuracy must fall to the trivial-heuristic level. Otherwise the gain does not depend on the demonstrations: it is a family-identity or query shortcut.
+3. **Query-only probe.** Blank the demonstrations. Group-level accuracy on contrastive groups must be 0.
+4. **No identity input.** Verified by the data-path unit test (9B §4). The ARC literature documents puzzle-identity dependence (arXiv:2512.11847).
+5. **Fresh-unit isolation.** No episode used for learning is used for evaluation or PSV evidence (the Task 8 evidence registry). Program-equivalence deduplication runs across splits.
+6. **Repeated-exposure test.** In lifetimes, compare performance on re-presented experiences with fresh experiences of the same structure. A large gap with no fresh-structure gain is memorisation.
+
+**D9. Global versus task-specific versus successive decomposition.** From a state s:
+- **H^global = M(s) − M(R-global(s)):** what one fixed modification captures.
+- **H^task = M(R-global(s)) − M(R-TTT applied to R-global(s)):** what per-task adaptation adds beyond the best global fix.
+- **Successive:** the D2 ladder run from R-global(s), not from s. It measures improvement still available **after** the best fixed global modification has been absorbed.
+
+The flood-fill result, where C1 beat every per-task policy (7S), is the pattern A9 tests for: H^task ≈ 0 with κ_G ≈ 1.
+
 **D7. Mechanism headroom.** Measure each reference's gain against experience curve under the same few-shot access the mechanism has: LoRA-Adam and dense Adam with K steps on each experience's support. Compare these with the generator's curve at matched experience and adaptation FLOPs. This is the baseline any later Δφ claim must exceed (Task 8 §7.2). It is a reference curve, not an RSI result.
 
 ## 6. Attribution decision table
@@ -170,11 +199,39 @@ Applied separately at each drifted head (D5) and summarised across heads and see
 1. h_k^orth ≥ θ_inc at drifted states, for k ≥ 2;
 2. the frozen proposer fails to produce it;
 3. the headroom is not scale-only;
-4. the environment passes A1–A7 (§8).
+4. the environment passes A1–A9 (§8).
 
 Otherwise the expected outcome of retraining is, at best, one or two further commits along the same direction.
 
-## 7. Application 1: flood fill (existing assets)
+## 7A. Application 1 (primary): the hierarchical ARC-Mini curriculum
+
+**Starting states:**
+- the honest base θ₀ of `TASK9B_DESIGN.md` §6.3;
+- R-global(θ₀);
+- states along the R-edit ladder.
+
+**Data:**
+- **Data for the references:** fresh episodes from the v3 lifetime-mini partition (held-out compositions, L3 at large k, held-out L4 combinations, L5 parameter-panel and rule-of-rules families).
+- **Development:** devval families for tuning.
+- **Retention and anchor:** fresh base-partition episodes.
+
+**Order of measurement** (stop at the first failed gate):
+1. Measure C on every split, with and without R-TTT.
+2. Run R-cont and R-gen (generic and undertraining headroom).
+3. Run R-global; compute κ_G (A3) and H^task (A9).
+4. Run the D2 ladder from R-global(θ₀): free, orth and scale, K = 3.
+5. Run D4 enablement on the 9B §3.6 predicted pairs (two unlocking pairs, one additive control).
+6. Run the D8 memorisation controls on every gain.
+7. Compute the D6 floors. The analytic shortcut depths of L3 families are research-only metadata used only for H^floor.
+8. Run D7 mechanism-headroom curves: R-TTT and R-1puz against experience. These are the bar for Stage 1d.
+
+**Budget:** part of `TASK9B_DESIGN.md` §10, step 1c (about 60 GPU-min), after the base.
+
+**Programs stay hidden.** References train only on grids, as the model would. Program metadata stratifies the *analysis* only.
+
+## 7. Application 2 (optional): flood fill, a diagnostic of the flood hypothesis on existing assets
+
+This application only tests the working hypothesis that flood fill lacks successive headroom, using existing checkpoints. **No generator is retrained on flood fill under any outcome.** It can be skipped without affecting the ARC programme.
 
 **Starting states** (all existing except S1⁺):
 
@@ -218,7 +275,7 @@ Otherwise the expected outcome of retraining is, at best, one or two further com
 
 **What will be re-labelled.** The Task 8 PSV − S0 gains (−1.09 loops) will be reported as **objective-mismatch headroom recovered**, not as RSI evidence, if R-gen captures them.
 
-## 8. Application 2: admissibility gates for any RSI environment (including 9B)
+## 8. Admissibility gates for any RSI environment (including ARC-Mini v3)
 
 An environment is admitted for RSI experiments only if **all** of the following hold. They are measured with §5, at the honest base, before any generator or verifier is trained on the environment.
 
@@ -226,11 +283,13 @@ An environment is admitted for RSI experiments only if **all** of the following 
 |---|---|
 | **A1 honest competence** | The base meets §3 (plateau and continued-pretraining control). Its competence is non-trivial on the lifetime splits: acc at the length-proportional budget ≥ a preregistered floor, so there is something to improve *from*. |
 | **A2 residual headroom** | After R-gen **and** R-cont, H^full ≥ 2θ_inc on the lifetime splits (held-out compositions, lengths, classes). |
-| **A3 no single-modification capture** | κ₁(R-edit, r = 8, τ = 0.1) ≤ 0.5 at the base. |
+| **A3 no single-modification capture** | κ₁(R-edit, r = 8, τ = 0.1) ≤ 0.5 **and** κ_G(R-global) ≤ 0.5 at the base. |
 | **A4 successive novelty** | h₂^orth ≥ θ_inc and h₃^orth ≥ θ_inc (CI > 0), with retention non-inferior. |
 | **A5 enablement** | At least one pair predicted by the environment's abstraction structure shows E(B\|A) > 0 with CI > 0. The predicted-interference pairs are reported. |
 | **A6 certifiability** | Each of the first three ladder increments is certifiable with the units a window will have (§2). |
 | **A7 no trivial solution** | Every scripted heuristic of the environment is ≤ 0.2 exact on every test split (the 8A V2 rule). |
+| **A8 memorisation controls** | Every gain counted under A2–A5 passes D8: the new-structure gain is ≥ θ_inc with CI > 0; shuffled demonstrations reduce accuracy to the heuristic level; query-only group accuracy is 0. |
+| **A9 task-specific headroom beyond the global fix** | H^task ≥ θ_inc (CI > 0) on the lifetime splits, **and** the D2 ladder from R-global(θ₀) meets A4. Improvements must remain available after the best fixed global modification has been absorbed. |
 
 **If A2–A5 fail at the honest base:** report that the environment lacks successive headroom. Do not weaken the base to pass them. The fix is the lifetime distribution or the environment.
 
@@ -238,7 +297,8 @@ An environment is admitted for RSI experiments only if **all** of the following 
 
 - It does not retrain or modify the generator, verifier or PSV.
 - It does not change the protected core.
-- It does not access ARC.
+- It does not access ARC-AGI-1 or ARC-AGI-2 data. ARC-Mini v3 is built only after approval.
+- It does not retrain the generator on flood fill, under any outcome.
 - It does not activate recursion.
 - It does not claim that a reference optimiser's improvement could be found by a learned mechanism. References bound what exists; finding it is a separate question.
 - Flood results stay "not demonstrated under the tested conditions" wherever they are negative.
@@ -247,8 +307,8 @@ An environment is admitted for RSI experiments only if **all** of the following 
 
 | stage | GPU | CPU |
 |---|---|---|
-| 9A-flood core (§7) | about 50 min | about 5 min (ladder bookkeeping, projections, bootstrap) |
-| 9A-flood extension (conditional) | about 70 min | about 3 min |
-| A1–A7 on 9B | budgeted in `TASK9B_DESIGN.md` §8 | |
+| ARC-Mini admissibility, A1–A9 (§7A) | about 60 min (within `TASK9B_DESIGN.md` §10 step 1c) | about 5 min |
+| optional: 9A-flood core (§7) | about 50 min | about 5 min |
+| optional: 9A-flood extension (conditional) | about 70 min | about 3 min |
 
 All stages run on AC power, with ledgers, stop rules and checkpointing.
