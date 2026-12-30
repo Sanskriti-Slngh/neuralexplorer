@@ -28,7 +28,8 @@ class ConfigEditor:
         self.policy = {"pref": np.zeros(len(self.params)),            # parameter-choice logits
                        "W": np.zeros((len(self.params), n_feat)),     # feature-conditioned mean step (unit scale)
                        "b": np.zeros(len(self.params)),
-                       "sigma": float(sigma), "n_change": tuple(n_change), "lr": 0.5}
+                       "sigma": float(sigma), "n_change": tuple(n_change), "lr": 0.5,
+                       "move_mix": (1 / 3, 1 / 3, 1 / 3)}
 
     def _choose_params(self, rng):
         p = np.exp(self.policy["pref"] - self.policy["pref"].max()); p /= p.sum()
@@ -42,8 +43,15 @@ class ConfigEditor:
             return others[int(rng.integers(len(others)))]
         lo, hi = dom; u = (float(cur) - lo) / (hi - lo)
         mu = float(self.policy["W"][j] @ f + self.policy["b"][j])
+        mix = self.policy.get("move_mix", (1 / 3, 1 / 3, 1 / 3))             # local step / uniform resample / domain edge
         for _ in range(8):
-            u2 = float(np.clip(u + mu + self.policy["sigma"] * rng.standard_normal(), 0.0, 1.0))
+            mode = rng.choice(3, p=np.array(mix) / sum(mix))
+            if mode == 0:
+                u2 = float(np.clip(u + mu + self.policy["sigma"] * rng.standard_normal(), 0.0, 1.0))
+            elif mode == 1:
+                u2 = float(rng.uniform())
+            else:
+                u2 = float(rng.integers(2))
             v = lo + u2 * (hi - lo)
             v = int(round(v)) if kind == "int" else float(v)
             if v != cur:
