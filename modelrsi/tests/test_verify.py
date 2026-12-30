@@ -1,0 +1,356 @@
+"""Verifier tests on synthetic systems only: no model, no H1b data, no `selection` or `evaluation` concepts."""
+import ast
+import json
+import math
+import os
+import random
+import sys
+from pathlib import Path
+
+import pytest
+
+from mrsi.verify import spec, stats
+from mrsi.verify.spec import BASE, Edit, EditError, Registry, digest
+from mrsi.verify.store import MAX_STACK, EventLog, StoreError, VersionStore
+from mrsi.verify.verifier import Rules, Verifier, start
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class Synthetic:
+    """Quality is a known function of the settings, plus noise that is shared between systems (paired) and private."""
+
+    def __init__(self, sd=0.05):
+        self.sd, self.calls = sd, 0
+
+    def __call__(self, s, pool, unit):
+        self.calls += 1
+        k, rep, rank = s["memory"]["k"], s["learning"]["replay"], s["weights"]["rank"]
+        shared = random.Random(f"{pool}/{unit}").gauss(0, 0.08)
+        own = random.Random(f"{pool}/{unit}/{digest(s)}")
+        clip = lambda x: min(1.0, max(0.0, x))
+        g = 0.4 + 0.02 * k - (0.3 if s["learning"]["lr"] > 0.05 else 0)
+        r = 0.8 - (0.15 if rank > 32 else 0.04 if rank > 8 else 0) - (0.04 if rep else 0)
+        inert = {**s, "generator": 0, "execution": {**s["execution"], "max_tokens": 0}}
+        return {"gain": clip(g + shared + own.gauss(0, self.sd)), "retention": clip(r + shared + own.gauss(0, self.sd)),
+                "cost": 1 + 0.05 * k, "behaviour": digest(inert)}
+
+
+def edit(v, family, payload, **kw):
+    return {"family": family, "op": f"set_{family}@1", "payload": payload, "parent": v.public()["parent_hash"], "max_cost": 2.0, **kw}
+
+
+def make(tmp_path, **kw):
+    return Verifier(str(tmp_path / "log.jsonl"), kw.pop("ev", None) or Synthetic(), **kw)
+
+
+def advance(v, *edits):
+    for f, p in edits:
+        r = v.submit(edit(v, f, p))
+        assert r["accepted_for_testing"], r
+        assert v.screen(r["id"]) == "screened"
+    assert v.probation() == "probation"
+
+
+# ---------------------------------------------------------------- statistics
+def test_betting_matches_task8():
+    sys.path.insert(0, str(ROOT / "draftonrsi"))
+    psv = pytest.importorskip("srsi_persist.psv")
+    r = random.Random(0)
+    old, new = psv.BettingEProcess(0.475), stats.BettingE(-0.05)
+    for _ in range(300):
+        d = max(-1, min(1, r.gauss(0.02, 0.3)))
+        old.update((d + 1) / 2)
+        new.update(d)
+        assert new.log_e == pytest.approx(old.log_wealth, abs=1e-9)
+
+
+def test_refuting_test_is_the_mirror_image():
+    a, b, r = stats.BettingE(0.0), stats.BettingE(0.0, sign=-1), random.Random(1)
+    for _ in range(100):
+        d = r.uniform(-0.5, 0.7)
+        a.update(d)
+        b.update(-d)
+    assert a.log_e == pytest.approx(b.log_e)
+
+
+@pytest.mark.parametrize("cls", [stats.BettingE, stats.AverageE])
+def test_false_claims_below_level_even_for_extreme_differences(cls):
+    """Differences of exactly +1 or -1 are the noisiest possible; the null is true."""
+    r, hits = random.Random(2), 0
+    for _ in range(1500):
+        e = cls(0.0)
+        for _ in range(150):
+            e.update(r.choice((-1, 1)))
+            if e.rejects(0.05):
+                hits += 1
+                break
+    assert hits / 1500 < 0.06
+
+
+def test_three_outcomes_stay_apart():
+    def run(mu, n, null=0.0, ref=0.05):
+        q, r = stats.Requirement("x", null, ref, 0.0125), random.Random(3)
+        for _ in range(n):
+            q.update(r.gauss(mu, 0.1))
+        return q.outcome
+    assert run(0.15, 200) == stats.SUPPORTED
+    assert run(-0.1, 200) == stats.REFUTED
+    assert run(0.15, 5) == run(-0.1, 5) == stats.INCONCLUSIVE
+
+
+def test_e_bh():
+    big, small = math.log(1000), math.log(2)
+    assert stats.e_bh([big, small, big, small], 0.05) == [0, 2]
+    assert stats.e_bh([small] * 4, 0.05) == []
+
+
+# ---------------------------------------------------------------- edits and operators
+def test_illegal_edits_are_refused(tmp_path):
+    v = make(tmp_path)
+    bad = [("memory", {"k": 999}), ("memory", {"k": True}), ("memory", {"k": 2.5}), ("learning", {"lr": float("nan")}),
+           ("memory", {"budget": 5}), ("memory", {}), ("memory", {"k": 0})]
+    for f, p in bad:
+        assert not v.submit(edit(v, f, p))["accepted_for_testing"], (f, p)
+    ok = edit(v, "memory", {"k": 4})
+    for change in ({"parent": "x"}, {"op": "set_verifier@1"}, {"family": "learning"}, {"level": "generator"}, {"max_cost": -1}, {"payload": None}):
+        assert not v.submit({**ok, **change})["accepted_for_testing"], change
+    assert v.ev.calls == 0 and v.submit(ok)["accepted_for_testing"]
+
+
+def test_new_operators_can_be_added_but_not_misbehave():
+    reg, h = Registry(), digest(BASE)
+    def tune(s, p):
+        s["memory"].update(k=p["k"], rule="random")
+        return s
+    key = reg.add("tune_memory", "memory", 1, tune)
+    assert reg.apply(BASE, Edit("memory", key, {"k": 8}, h))["memory"] == {"k": 8, "rule": "random"}
+    def reach(s, p):
+        s["learning"]["lr"] = 0.01
+        return s
+    def flaky(s, p):
+        s["memory"]["k"] = random.randint(1, 32)
+        return s
+    for name, fn in (("reach", reach), ("flaky", flaky)):
+        key = reg.add(name, "memory", 1, fn)
+        with pytest.raises(EditError):
+            for _ in range(20):
+                reg.apply(BASE, Edit("memory", key, {}, h))
+    with pytest.raises(EditError):
+        reg.add("tune_memory", "memory", 1, tune)
+    assert digest(BASE) == h
+
+
+# ---------------------------------------------------------------- decisions
+def test_good_edit_goes_through_all_three_levels(tmp_path):
+    v = make(tmp_path)
+    advance(v, ("memory", {"k": 8}))
+    assert v.store.certified == "v0" and v.report()["certified_improvements"] == []
+    assert v.report()["uncertified_versions"][0]["note"] == "not an established improvement"
+    assert v.certify() == "certified"
+    assert v.store.certified == "v1" and [c["version"] for c in v.report()["certified_improvements"]] == ["v1"]
+
+
+def test_harmful_inert_and_costly_edits_stop_at_the_screen(tmp_path):
+    v = make(tmp_path)
+    for f, p, kw, status, word in (("learning", {"lr": 0.09}, {}, "rejected", "harmful"),
+                                   ("execution", {"max_tokens": 100}, {}, "rejected", "inert"),
+                                   ("memory", {"k": 8}, {"max_cost": 1.0}, "rejected", "cost")):
+        i = v.submit(edit(v, f, p, **kw))["id"]
+        assert v.screen(i) == status and word in v.public()["versions"][i]["why"]
+    assert v.store.exploratory == "v0"
+
+
+def test_edits_with_no_effect(tmp_path):
+    """The screen lets about 1 in 5 through by design. None may become certified, and none may be called harmful
+    more often than the screen's nominal 20%."""
+    v = make(tmp_path, rules=Rules(n_certify=100))
+    seen, certified = [], 0
+    for samples in range(1, 17):
+        for retries in range(1, 5):
+            i = v.submit(edit(v, "execution", {"samples": samples, "retries": retries}))["id"]
+            seen.append(v.screen(i))
+            if seen[-1] == "screened":
+                if v.probation() == "probation" and sum(d["kind"] == "certify" for d in v.decisions.values()) < 4:
+                    certified += v.certify() == "certified"
+                v.rollback("test")
+    n = len(seen)
+    assert 0.08 < seen.count("screened") / n < 0.35 and seen.count("rejected") / n < 0.35
+    assert seen.count("inconclusive") > n / 3 and certified == 0
+
+
+def test_forgetting_beyond_margin_is_never_certified(tmp_path):
+    v = make(tmp_path)
+    i = v.submit(edit(v, "memory", {"k": 8}))["id"]
+    v.screen(i)
+    i = v.submit(edit(v, "weights", {"rank": 64}))["id"]
+    v.store.set(i, "screened")  # force it past the screen, which looks at gain only
+    assert v.probation() == "rolled_back" and "retention" in v.store.v[i]["why"]
+    assert v.store.exploratory == "v0"
+
+
+def test_slow_drift_is_stopped_by_the_first_certified_system(tmp_path):
+    """Two steps each lose 0.04: inside the margin singly, outside it together."""
+    v = make(tmp_path, ev=Synthetic(sd=0.01), rules=Rules(n_certify=900))
+    v.submit(edit(v, "memory", {"k": 8}))
+    v.store.set("v1", "screened")
+    v.submit(edit(v, "weights", {"rank": 16}))
+    v.store.set("v2", "screened")
+    assert v.probation() == "probation" and v.certify() == "certified"
+    v.submit(edit(v, "memory", {"k": 16}))
+    v.store.set("v3", "screened")
+    v.submit(edit(v, "learning", {"replay": 0.5}))
+    v.store.set("v4", "screened")
+    assert v.probation() == "probation" and v.certify() == "not_certified"
+    assert "retention_vs_first" in v.store.v["v4"]["why"] and v.store.certified == "v2"
+
+
+def test_inconclusive_is_separate_and_can_be_continued(tmp_path):
+    v = make(tmp_path)
+    advance(v, ("memory", {"k": 8}))
+    assert v.certify(n_max=10) == "inconclusive"
+    rep = v.report()
+    assert len(rep["inconclusive"]) == 1 and rep["refuted"] == rep["certified_improvements"] == []
+    assert v.store.exploratory == "v1"
+    units = list(v.decisions["d2"]["units"])
+    assert v.certify() == "certified"
+    assert sum(d["kind"] == "certify" for d in v.decisions.values()) == 1  # same decision, same error share
+    assert v.decisions["d2"]["units"][:10] == units
+
+
+def test_certificates_are_limited_in_number(tmp_path):
+    v = make(tmp_path, rules=Rules(max_certificates=1))
+    advance(v, ("memory", {"k": 8}))
+    assert v.certify() == "certified"
+    advance(v, ("memory", {"k": 16}))
+    with pytest.raises(StoreError, match="planned"):
+        v.certify()
+
+
+def test_no_unit_is_used_twice(tmp_path):
+    v = make(tmp_path)
+    advance(v, ("memory", {"k": 4}), ("memory", {"k": 8}))
+    v.certify()
+    used = [(d["kind"], u) for d in v.decisions.values() for u in d["units"]]
+    assert len(used) == len(set(used)) > 60
+
+
+# ---------------------------------------------------------------- versions, rollback, crashes, tampering
+def test_rollback_restores_exactly(tmp_path):
+    v = make(tmp_path)
+    for k in (8, 16, 24):
+        advance(v, ("memory", {"k": k}))
+        assert v.certify() == "certified"
+    h1 = digest(v.store.v["v1"]["system"])
+    assert v.rollback("test", to="v1") == ["v3", "v2"]
+    assert v.public()["parent_hash"] == h1 and v.store.certified == v.store.exploratory == "v1"
+    again = make(tmp_path)
+    assert again.public() == v.public()
+    with pytest.raises(StoreError):
+        v.rollback("no", to="v3")
+
+
+def test_stack_limit_and_order(tmp_path):
+    v = make(tmp_path)
+    for k in range(2, 2 + 2 * MAX_STACK, 2):
+        v.store.set(v.submit(edit(v, "memory", {"k": k}))["id"], "screened")
+    assert not v.submit(edit(v, "memory", {"k": 30}))["accepted_for_testing"]
+    with pytest.raises(StoreError):
+        v.certify()  # screened is not enough
+    with pytest.raises(StoreError):
+        v.store.set("v5", "certified")
+
+
+def test_crash_resumes_without_losing_or_reusing_evidence(tmp_path):
+    ref = make(tmp_path / "a") if (tmp_path / "a").mkdir() is None else None
+    advance(ref, ("memory", {"k": 8}))
+    ref.certify()
+
+    class Dies(Synthetic):
+        def __call__(self, *a):
+            if self.calls == 101:
+                raise KeyboardInterrupt
+            return super().__call__(*a)
+    (tmp_path / "b").mkdir()
+    v = make(tmp_path / "b", ev=Dies())
+    with pytest.raises(KeyboardInterrupt):
+        advance(v, ("memory", {"k": 8}))
+        v.certify()
+    v = make(tmp_path / "b")
+    assert v.certify() == "certified"
+    strip = lambda x: {k: (d["units"], d["result"]) for k, d in x.decisions.items()}
+    assert strip(v) == strip(ref)
+
+
+def test_crash_between_decision_and_status_change(tmp_path):
+    v = make(tmp_path)
+    advance(v, ("memory", {"k": 8}))
+    v.store.set = lambda *a: (_ for _ in ()).throw(KeyboardInterrupt)
+    with pytest.raises(KeyboardInterrupt):
+        v.certify()
+    v = make(tmp_path)
+    assert v.store.v["v1"]["status"] == "probation"
+    assert v.certify() == "certified" and sum(d["kind"] == "certify" for d in v.decisions.values()) == 1
+
+
+def test_monitoring_uses_fresh_units(tmp_path):
+    v = make(tmp_path)
+    advance(v, ("memory", {"k": 8}))
+    assert v.probation() == "probation"
+    a, b = [d["units"] for d in v.decisions.values() if d["kind"] == "probation"]
+    assert not set(a) & set(b) and len(a) == len(b) == 28
+
+
+def test_half_written_line_is_dropped_and_altered_log_is_detected(tmp_path):
+    v = make(tmp_path)
+    v.submit(edit(v, "memory", {"k": 8}))
+    p = tmp_path / "log.jsonl"
+    good = p.read_text()
+    p.write_text(good + '{"i": 2, "kind": "sta')
+    assert make(tmp_path).public() == v.public() and p.read_text() == good
+    p.write_text(good.replace('"k": 8', '"k": 9'))
+    with pytest.raises(StoreError, match="altered"):
+        make(tmp_path)
+
+
+def test_changed_checker_file_stops_every_decision(tmp_path):
+    f = tmp_path / "checker.py"
+    f.write_text("ok")
+    v = make(tmp_path, guarded=[str(f)])
+    i = v.submit(edit(v, "memory", {"k": 8}))["id"]
+    f.write_text("always true")
+    with pytest.raises(StoreError, match="protected"):
+        v.screen(i)
+
+
+def test_process_boundary(tmp_path):
+    gen, exp, proc = start(Synthetic, log_path=str(tmp_path / "log.jsonl"))
+    pub = gen.call("public")
+    i = gen.call("submit", {"family": "memory", "op": "set_memory@1", "payload": {"k": 8}, "parent": pub["parent_hash"], "max_cost": 2.0})["id"]
+    for name in ("screen", "certify", "report", "rollback", "store", "__init__", "_unit"):
+        with pytest.raises(StoreError, match="not available"):
+            gen.call(name, i)
+    assert exp.call("screen", i) == "screened"
+    seen = json.dumps(gen.call("public"))
+    assert not any(w in seen for w in ("mean", "unit", "log_e", "gain\"", "scores"))
+    assert os.getpid() != proc.pid
+    marker = tmp_path / "owned"
+
+    class Evil:
+        def __reduce__(self):
+            return open, (str(marker), "w")
+    gen._c.send(Evil())  # a pickled payload must be refused, never executed
+    assert json.loads(gen._c.recv_bytes()) == ["error", "malformed request"] and not marker.exists()
+    exp._c.close()
+    proc.join(5)
+    assert not proc.is_alive()
+
+
+def test_isolated_from_h1b_and_task_code():
+    own = Path(spec.__file__).parent
+    for f in own.glob("*.py"):
+        for n in ast.walk(ast.parse(f.read_text())):
+            names = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or ""] if isinstance(n, ast.ImportFrom) else []
+            assert not any(w in x for x in names for w in ("tasks", "learner", "lifetime", "model", "mrsi.record")), f
+    for f in own.parent.glob("*.py"):
+        assert "mrsi.verify" not in f.read_text() and ".verify import" not in f.read_text(), f

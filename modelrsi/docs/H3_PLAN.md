@@ -1,7 +1,11 @@
 # H3 plan: independent verifier, versioning and rollback
 
 Status: **approved 2026-12-30 with a 0.05 retention margin.** Non-GPU parts are built in parallel with H1b, isolated from it until
-integration testing. Not started.
+integration testing.
+
+Progress: V-M1 and V-M2 are done. V-M3 is partly done: the verifier process, attack tests and crash tests exist, while the diagnostics
+service and the contamination-check gate for environment v2 do not. All of it has run on synthetic systems only.
+Accumulating evidence across experiences and generations: [H3_ACCUMULATION.md](H3_ACCUMULATION.md).
 
 ## Purpose
 Decide whether a proposed system is really better, using evidence the proposer cannot see or influence, and always be able to
@@ -41,6 +45,12 @@ actually ran and changed behaviour.
 certified one if probation fails, the stack reaches 5 without a certificate, or certification fails.
 
 **Enforced in code:** every version carries its status, and the report writer refuses to describe an uncertified version as an improvement.
+
+**Outcomes stay separate.** Each requirement ends as *supported*, *refuted* or *inconclusive*. Reports list refuted and inconclusive certificates
+apart. An inconclusive one keeps its probation status and can be continued on fresh concepts at no extra error.
+
+**Three claims stay separate:** one modification, a sequence of modifications, and the cumulative system. A certificate supports only the
+cumulative claim for the exact version tested, against the certified version it replaces.
 
 ## Protecting earlier capabilities
 - **Primary:** loss of retention below **0.05**. The 0.10 boundary is reported as exploratory and can never authorise acceptance.

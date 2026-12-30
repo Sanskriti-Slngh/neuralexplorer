@@ -41,6 +41,13 @@ Every contrast is paired by concept, with a bootstrap interval over concepts str
 | B3 | Process checking works | P > Base |
 | B4 | Combining helps | WM > W **and** WM > M |
 
+**Three possible outcomes for each claim, never merged:**
+- *Supported*: every required interval lies above 0.
+- *Contradicted*: some required interval lies entirely below 0 (the change harms), or entirely below 0.05 (no useful gain).
+- *Inconclusive*: anything else. This is missing evidence, and is never described as "does not work".
+
+Summary tables and headlines give the three counts separately. (Wording added 2026-12-30 at the user's request, before any run.)
+
 ## Interactions
 For changes X and Y: `I = (XY - X) - (Y - Base)`. Computed for W with M (28 concepts), and for W with P and M with P (14 each). The
 three-way term is reported without a conclusion.

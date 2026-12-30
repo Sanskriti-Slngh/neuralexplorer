@@ -30,6 +30,9 @@ Written 2026-12-30. **Not built.** To be built after H1b. v1 stays as it is: `mr
 | K8 | Reference solutions accepted; false accepts by the code checker | 100%; 0 in 1,000 pairs |
 | K9 | v1 module hash | Unchanged |
 
+**No certification may use v2 until all nine checks have been completed and recorded as passed.** K4 and K5 also need their reports reviewed.
+The verifier will require the saved check results, and their hash, before it opens a certificate.
+
 ## Difficulty check
 After K1-K9 pass: Base and W on 14 v2 `train` concepts from the four changed kinds, compared with v1 (28 runs). If final accuracy differs by more
 than 0.15 for a kind, its H1b findings are marked as not carried over to v2.

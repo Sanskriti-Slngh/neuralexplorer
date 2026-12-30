@@ -8,7 +8,7 @@ This track is separate from `draftonrsi/` (own branch, data, ledger). Results: `
 |---|---|---|---|
 | 1 | H1 | Task environment, weight-only learner, baseline learning curves | code ready, first run waiting for AC power |
 | 2 | H1b | Hand-built weight-only, harness-only and combined systems | approved (lean); [preregistered](../results/modelrsi/h1b/PREREG.md); waits for H1 |
-| 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) approved; certification uses [environment v2](../results/modelrsi/env_v2/PREREG.md) |
+| 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) approved, non-GPU part in progress; certification uses [environment v2](../results/modelrsi/env_v2/PREREG.md) |
 | 4 | H2 | Typed generator: planted faults, then natural failures | after H3 |
 | 5 | H4 | Six-arm recursive experiment | not started |
 | 6 | H5 | Transfer of the learned mechanism to a fresh model | not started |
@@ -21,6 +21,7 @@ Architecture and claim levels: [docs/TYPED_MODIFICATION_PROPOSAL.md](docs/TYPED_
 - `mrsi/learner.py`: the learning mechanism, five hooks; this is what later tasks modify
 - `mrsi/lifetime.py`: one online learning lifetime, learning curves, retention
 - `mrsi/record.py`: full trace of every answer, update and end-of-concept adapter
+- `mrsi/verify/`: independent verifier (H3): typed edits, version store, sequential tests, separate process
 - `mrsi/ledger.py`: GPU ledger with hard cap, crash-safe results
 - `scripts/h1.py`: H1 stages; `scripts/audit_env.py`: shortcut audit
 
