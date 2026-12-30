@@ -54,7 +54,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "runs8"
 GPU_CAP, CPU_CAP, ELAPSED_CAP = 4 * 3600, 3600, 6 * 3600
 CORE = ProtectedCore()
-P = {"n_q": 16, "V": 6, "R": 4, "A": 4, "B": 16, "rank": 8, "tau_task": 0.1, "n_max_decision": 600, "horizon_queries": 1e6,
+P = {"n_q": 16, "V": 6, "R": 12, "A": 12, "B": 16, "rank": 8, "tau_task": 0.1, "n_max_decision": 900, "horizon_queries": 1e6,
      "probation": 60, "eval_every": 50, "ckpt_every": 100, "exp_offset": 600_000, "unit_offset": 700_000, "conv_lr": 1e-3, "conv_K": 4}
 F = {"loop": 0.0630e9, "support_inst": 46.66e9 / 12, "trunk": 12.65e9, "decode7": 0.138e9}   # 7SF FlopCounter profile
 FAMS = FF.TRAIN_FAMILIES
@@ -192,7 +192,7 @@ class ArmPersistDense(ArmS0):
 
     def __init__(self, d, gen, c1):
         super().__init__(d, gen, c1); self.gen = gen
-        self.W0 = [m.base.weight.detach().double().cpu().clone() for _, m in self.sp.mods]; self.w0n = [float(w.norm()) for w in self.W0]
+        self.W0 = [m.base.weight.detach().cpu().double().clone() for _, m in self.sp.mods]; self.w0n = [float(w.norm()) for w in self.W0]
         self.pending = None
 
     def refresh(self):
@@ -211,7 +211,7 @@ class ArmPersistDense(ArmS0):
         self.pending = None
 
     def drift(self):
-        return float(np.mean([float((m.base.weight.detach().double().cpu() - w0).norm()) / n for (_, m), w0, n in zip(self.sp.mods, self.W0, self.w0n)]))
+        return float(np.mean([float((m.base.weight.detach().cpu().double() - w0).norm()) / n for (_, m), w0, n in zip(self.sp.mods, self.W0, self.w0n)]))
 
     def state(self):
         return {"led": self.led.state(), "W": [m.base.weight.detach().cpu().clone() for _, m in self.sp.mods]}
@@ -269,7 +269,7 @@ class ArmPSV(ArmS0):
         r = qmetrics(o); r["t1_index"] = sel.index; r["head"] = head
         if sel.index != 0:
             self.cnt["t1_unverified"] += 1
-            self.buf.append([x.detach().double().cpu() for x in self.sp.dense(cands[sel.index])]); self.buf_ids.append(e["id"])
+            self.buf.append([x.detach().cpu().double() for x in self.sp.dense(cands[sel.index])]); self.buf_ids.append(e["id"])
         if self.win is not None:                                                    # diagnostic: provisional on the incoming queries
             r["provisional_on_queries"] = {}
             for c in self.win.candidates:
@@ -294,6 +294,10 @@ class ArmPSV(ArmS0):
             dec = decision_units(self.seed, t, self.ex); ret = base_units("ret", self.seed, t, P["R"], self.ex); anc = base_units("anc", self.seed, t, P["A"], self.ex)
         if self.win is not None:
             ev = self._window_step(t, dec, ret, anc)
+            if self.win is not None and t % 25 == 0:
+                self.events.append({"t": t, "event": "window_progress", "window": self.win.id, "n": dict(self.win.n),
+                                    "log_e": {f"{c}|{k}": round(self.win.e[(c, k)].log_wealth, 3) for c in self.win.candidates for k in [x.name for x in self.win.components]},
+                                    "log_threshold": float(np.log(self.win.threshold))})
         if self.prob is not None and ev != "committed":
             self._probation_step(t, dec, ret, anc)
         if self.win is None and len(self.buf) >= P["B"]:

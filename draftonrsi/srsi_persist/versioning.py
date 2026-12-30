@@ -28,7 +28,7 @@ def low_rank(dense: list, rank: int):
     """Best rank-r factors (A [r, in], B [out, r]) of each dense matrix (truncated SVD, float64)."""
     A, B = [], []
     for D in dense:
-        U, S, Vh = torch.linalg.svd(D.detach().double().cpu(), full_matrices=False)
+        U, S, Vh = torch.linalg.svd(D.detach().cpu().double(), full_matrices=False)
         r = min(rank, len(S))
         B.append((U[:, :r] * S[:r].sqrt()).float()); A.append((S[:r].sqrt()[:, None] * Vh[:r]).float())
     return A, B
@@ -38,7 +38,7 @@ class VersionStore:
     def __init__(self, model, space, root: str | Path, d_max: float = 0.30):
         self.model, self.space, self.root = model, space, Path(root)
         self.root.mkdir(parents=True, exist_ok=True); (self.root / "entries").mkdir(exist_ok=True)
-        self.W0 = [m.base.weight.detach().double().cpu().clone() for _, m in space.mods]
+        self.W0 = [m.base.weight.detach().cpu().double().clone() for _, m in space.mods]
         self.w0norm = [float(w.norm()) for w in self.W0]
         self.d_max = d_max
         self.versions = {"S0": {"vid": "S0", "parent": None, "entry": None, "status": "committed", "reason": "base", "step": 0,

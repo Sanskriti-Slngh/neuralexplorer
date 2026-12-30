@@ -6,7 +6,13 @@
    "cpu_s": 46.03,
    "status": "ok",
    "pid": 44144
+  },
+  {
+   "name": "task8:tests",
+   "cpu_s": 45.62,
+   "status": "ok",
+   "pid": 44286
   }
  ],
- "used_s": 46.03
+ "used_s": 91.65
 }

@@ -6,4 +6,4 @@ tests/test_task7sf.py::test_hypotheses_depend_on_support_through_the_conditionin
     d = sum(float((x - y).norm()) for x, y in zip(sp.dense(a[2]), sp.dense(b[2])))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-26 passed, 1 warning in 23.12s
+26 passed, 1 warning in 22.83s
