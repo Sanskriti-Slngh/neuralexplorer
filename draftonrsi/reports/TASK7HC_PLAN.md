@@ -106,3 +106,18 @@
 - **Training data overlap:** the specialists reuse the episodes C1 trained on (the family-f subset of the cache). They see each family-f episode about 1.25 times, against C1's 1 time.
 - **Validation reuse:** validation sets were used in 7H-B. No sealed data is used; any positive result needs confirmation on a fresh sealed split later.
 - **Scope of families:** the families vary input structure, not the rule (as before). "Family-specific" means distribution-specific computation.
+
+## 4. Amendment before execution (reviewer approval of `dda3bc2`)
+
+- **Scope:** **primary diagnostic only**, with a hard cap of **15 GPU-min**, 5 CPU-min. The optional τ = 0.2 arms are **not run**.
+- **Unchanged:** arms, equal-compute control, prospective criteria (P1, P2, thresholds) and evaluation priorities. No automatic extension of training, no H1 redesign, no sealed data.
+- **Corrected interpretation of negative results** (this replaces the "✗ –" row of §2.3):
+  - **If P1 fails,** the report says only: **"meaningful family-specific headroom beyond C1 was not demonstrated under the tested conditions"** (250 steps from C1, τ = 0.1, fixed lr 3e-4, one seed).
+  - **It does not say** that C1 is near-optimal, or that specialisation is impossible.
+  - **The same wording applies** to the "✓ ✗" row: generic improvement is reported as observed under these conditions.
+- **Training trajectories:** recorded so that plateauing can be told apart from insufficient optimisation.
+  - the training objective every 5 steps;
+  - every 50 steps, the validation W of each specialist on its own family, measured on the selection half (episodes 0–7) only.
+- **Budget reservation:** the core evaluation (the cross-family matrix and retention) is **reserved before training**.
+  - An arm starts only if its estimate fits within (cap − reserve − used).
+  - If an arm cannot fit, training stops; the core evaluation still runs on the completed arms; this is reported.

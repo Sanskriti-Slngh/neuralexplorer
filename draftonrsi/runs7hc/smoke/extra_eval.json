@@ -1,0 +1,86 @@
+{
+ "C1|val_out": {
+  "W": 2.03125,
+  "acc8": 0.96875,
+  "W_per_episode": [
+   2.03125
+  ]
+ },
+ "E_R|val_out": {
+  "W": 2.03125,
+  "acc8": 0.953125,
+  "W_per_episode": [
+   2.03125
+  ]
+ },
+ "E_SH|val_out": {
+  "W": 1.96875,
+  "acc8": 0.96875,
+  "W_per_episode": [
+   1.96875
+  ]
+ },
+ "E_RM|val_out": {
+  "W": 2.109375,
+  "acc8": 0.96875,
+  "W_per_episode": [
+   2.109375
+  ]
+ },
+ "E_DN|val_out": {
+  "W": 2.171875,
+  "acc8": 0.96875,
+  "W_per_episode": [
+   2.171875
+  ]
+ },
+ "C1mix|val_out": {
+  "W": 1.984375,
+  "acc8": 0.953125,
+  "W_per_episode": [
+   1.984375
+  ]
+ },
+ "C1|val_hard": {
+  "W": 5.5,
+  "acc8": 0.953125,
+  "W_per_episode": [
+   5.5
+  ]
+ },
+ "E_R|val_hard": {
+  "W": 5.015625,
+  "acc8": 0.96875,
+  "W_per_episode": [
+   5.015625
+  ]
+ },
+ "E_SH|val_hard": {
+  "W": 5.28125,
+  "acc8": 0.96875,
+  "W_per_episode": [
+   5.28125
+  ]
+ },
+ "E_RM|val_hard": {
+  "W": 5.625,
+  "acc8": 0.9375,
+  "W_per_episode": [
+   5.625
+  ]
+ },
+ "E_DN|val_hard": {
+  "W": 5.734375,
+  "acc8": 0.9375,
+  "W_per_episode": [
+   5.734375
+  ]
+ },
+ "C1mix|val_hard": {
+  "W": 5.03125,
+  "acc8": 0.96875,
+  "W_per_episode": [
+   5.03125
+  ]
+ }
+}
