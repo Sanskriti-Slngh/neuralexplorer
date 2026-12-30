@@ -255,3 +255,22 @@ def train_episode(fam, idx, n_S, n_Q, exclude):
 
 def episode_hashes(ep):
     return [ghash(g) for g, _ in ep.support + ep.query]
+
+
+def base_episode(key, n_S, n_Q, exclude=frozenset()):
+    """Family B (Task 7-PoC): an episode from the 5D-R base distribution (sides 3-6, wall density U(0.15, 0.5),
+    stratified over the 5D-R difficulty bins), so three-sided grids are covered in meta-training. No unreachable
+    constraint (the base distribution is used as it is). Distinct instances within the episode; exclusion by hash."""
+    r = rng("base_episode", *key)
+    seen, sets, info, rej = set(), [], [], 0
+    for n in (n_S, n_Q):
+        out = []
+        for i in range(n):
+            g, y, d, k = base_instance(r, i % 5, exclude=_Either(exclude, seen))
+            seen.add(ghash(g)); out.append((g, y)); info.append((d, min(g.shape) == 3)); rej += k
+        sets.append(out)
+    meta = {"family": "B", "theta": {}, "key": list(map(str, key)), "hard": False,
+            "d_support": [x[0] for x in info[:n_S]], "d_query": [x[0] for x in info[n_S:]],
+            "three_sided_support": [x[1] for x in info[:n_S]], "three_sided_query": [x[1] for x in info[n_S:]],
+            "rejected_by_exclusion_or_duplicate": rej}
+    return Episode(sets[0], sets[1], meta)

@@ -170,3 +170,63 @@ Episode-level paired bootstrap 95% CIs. One meta-training seed: this is a proof 
 2. **Budget:** 80 GPU-min and 5 CPU-min. Stop after Phase 1 (default), or continue automatically when the gates pass?
 3. **Family B:** 1 in 5 meta-training episodes (proposed), as the retention-coverage fix.
 4. **Optional:** a second G1 seed.
+
+## Preregistration addendum (reviewer approval of `3056a5e`; frozen before any training)
+
+**Approved decisions:**
+- S0 is the primary base and S1 a reference only.
+- PC1–PC5, with proof of concept A = PC1–PC4 and B = A + PC5.
+- Budgets: GPU 80 min (cap 4,800 s on `runs7poc/gpu_ledger.json`), with Phase 1 (tune, overfit, pilot) ≤ 25 min; CPU 5 min (`runs7poc/cpu_ledger.json`, cap 300 s).
+- Family B makes up 20% of meta-training episodes.
+- One meta-training seed.
+- Phase 2 **continues automatically** when every Phase 1 gate passes.
+
+**Implementation details, fixed now** (`scripts/task7poc.py`, `srsi_env/flood_families.base_episode`):
+
+1. **Meta-training stream.**
+   - **Indexing:** episode index idx = (step − 1) · 4 + j, with family = (R, SH, RM, DN, B)[idx mod 5] and stream index 300,000 + idx div 5.
+   - **Episode contents:** 16 support, 32 query and 16 retention instances (5D-R base distribution).
+   - **Family B episodes:** `base_episode` (sides 3–6; 39% of instances are three-sided).
+   - **Data:** pre-generated (`runs7poc/cache/`). The research-only family label is stripped before an episode reaches any method.
+2. **Pilot and main run.** The pilot runs the first 150 steps of the 1,000-step schedule. The main G1 run **continues the selected candidate's pilot checkpoint**: the same schedule, stream and optimiser state.
+3. **metasgd** uses G1's selected meta-learning rate. It is reported only, and is skipped (and reported as skipped) if running it would leave less than the select + final estimates in the budget.
+4. **C1 (constant rank-4 edit).**
+   - **Experience:** the identical 1,000 × 4 episodes in the same order. For each episode, the generator's outer objective, i.e. the **same query and retention experience** (reasoning + compute surrogate + retention hinge + magnitude, with the constant edit in place of the adapted edit), **plus** the multi-depth loss on the episode's support (G1 sees support labels through its inner updates).
+   - **Optimisation:** AdamW, lr 1e-3, 50-step warm-up, cosine to 5%, clip 1.0, τ-projection.
+   - **C2** = S0 with C1 merged, followed by LoRA-Adam at S0's tuned LoRA-Adam rate.
+5. **Selection (`select`, validation only).**
+   - **Scope:** every method's T_dep for α₀ on val_in (all 128 episodes); the best conventional method among B1/B2 by val_in W; val_ret loop-8 accuracy under the edits of the first 32 val_in episodes.
+   - **Correctness stop:** G1's val_in loop-8 accuracy or val_ret loop-8 accuracy more than 0.02 below S0's.
+   - **Freezing:** everything is written to **`runs7poc/selection.json`**, including checkpoint sha256 values. That file's sha256 is logged with the single unseal. `final` refuses to run without it, and no selection is revisited after unsealing.
+6. **Final evaluation (`final`).** The sealed test targets are unsealed **once** (the 4 sealed splits, logged).
+   - **Splits:** every frozen method on test_in, test_out and test_hard, loops 1–16, with the edit merged. Retention: every test_in episode's edit applied to test_ret, loops 1–8, also split into three-sided and side ≥ 4.
+   - **Accuracy trade-off (approval item 1):** the PC1 threshold is unchanged. **Test accuracy of G1 at T_dep(G1) against S0's test accuracy at T_dep(S0)** is reported with an episode-paired 95% CI, as is the loop-8 accuracy difference.
+   - **Support dependence (item 3):**
+     - G1 vs C1 (paired W);
+     - **shuffled-family support:** the support of the episode at the same position in the next training-family block (test_in is ordered R, SH, RM, DN, 25 each), for G1 and LoRA-Adam;
+     - **cross-family matrix:** edits from family f's support applied to family g's queries, 10 episodes per family, for G1 and LoRA-Adam.
+   - **Costs, kept separate (item 4):**
+     - **inference acceleration:** measured fixed-depth latency with merged edits at each method's frozen T_dep (MPS batch 256; CPU 1 thread batch 1), and inference FLOPs;
+     - **adaptation cost:** wall-clock time and FLOPs per episode;
+     - **total learning + inference cost** for fixed workloads, and amortisation. These are reported in separate tables.
+7. **Stop conditions** (enforced in `run_all`):
+   - Gate O unattainable or failed;
+   - no healthy pilot candidate;
+   - main G1 run not healthy (R1/R2) or non-finite;
+   - C1 non-finite;
+   - the validation correctness stop;
+   - any stage whose profiled estimate exceeds the remaining budget (or the Phase 1 sub-budget);
+   - no AC power.
+
+   The success criteria are not modified after results are seen.
+
+**Verification:**
+- **Tests:** `tests/test_task7poc.py`, 5 tests:
+  - family B coverage and exclusion;
+  - the 20% family share, with the label hidden, and the cache equal to on-the-fly generation;
+  - C1 receiving exactly the same query and retention sets as G1;
+  - attainability, and α₀ derived from S0 only;
+  - `final` refusing without a frozen selection.
+- **Smoke:** the end-to-end smoke test (`runs7poc/smoke/`) asserts exactly one granted unseal per sealed split.
+- **Full suite:** 169 passed.
+- **Development compute:** recorded in `runs7poc/uncharged_dev_compute.json` (216.5 CPU-s).

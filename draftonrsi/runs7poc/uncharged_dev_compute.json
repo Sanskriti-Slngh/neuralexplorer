@@ -1,0 +1,7 @@
+{"note": "Task 7-PoC development CPU work NOT charged to runs7poc/cpu_ledger.json; measured with /usr/bin/time (user+sys) unless marked estimated. No GPU work uncharged.",
+ "entries": [
+  {"what": "family B feasibility check (40 episodes)", "cpu_s": 0.5, "kind": "estimated"},
+  {"what": "tests/test_task7poc.py, 2 runs", "cpu_s": 5.0, "kind": "estimated"},
+  {"what": "development smoke run (full pipeline at toy size, CPU)", "cpu_s": 111.8, "kind": "measured"},
+  {"what": "full test suite (169 tests)", "cpu_s": 99.2, "kind": "measured"}],
+ "total_cpu_s": 216.5}
