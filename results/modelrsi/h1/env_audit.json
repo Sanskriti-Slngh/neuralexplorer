@@ -1,0 +1,40 @@
+{
+ "math/ops": {
+  "modal_iid": 0.224,
+  "modal_ood": 0.234,
+  "distinct_rules_in_400": 400
+ },
+ "math/seq": {
+  "modal_iid": 0.247,
+  "modal_ood": 0.306,
+  "distinct_rules_in_400": 229
+ },
+ "math/digits": {
+  "modal_iid": 0.142,
+  "modal_ood": 0.206,
+  "distinct_rules_in_400": 113
+ },
+ "algo/pipe": {
+  "modal_iid": 0.06,
+  "modal_ood": 0.102,
+  "distinct_rules_in_400": 399
+ },
+ "algo/graph": {
+  "modal_iid": 0.042,
+  "modal_ood": 0.042,
+  "distinct_rules_in_400": 39
+ },
+ "algo/dp": {
+  "modal_iid": 0.211,
+  "modal_ood": 0.19,
+  "distinct_rules_in_400": 84
+ },
+ "code/kit": {
+  "modal_iid": 0.177,
+  "modal_ood": 0.154,
+  "distinct_rules_in_400": 400,
+  "pairs": 912,
+  "equivalent": 0.067,
+  "false_accept": 0.0
+ }
+}
