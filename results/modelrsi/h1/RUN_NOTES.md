@@ -16,3 +16,8 @@ Written 2026-12-30, before any model result.
    - learning-rate seeds are taken in the order 0, 2, 3;
    - stream seeds are taken in the order 0, 1, 3.
    The number of each depends only on measured run time and the 90-minute cap, and is recorded here before the learning-rate stage.
+4. **Aborted first timing run (14:49).** MLX's unlimited buffer cache drove the machine to 4% free memory. The run was stopped after 6 updates and is
+   not used. Fix: cache capped at 512 MB, plus gradient checkpointing. Replaying the same 6 updates gave bit-identical losses, so learning is
+   unchanged. 120 s (estimated) were charged to the H1 budget for the aborted run.
+5. **Seed counts, fixed after timing and before any learning-rate result.** A full concept is projected at about 70 s, so within the 90-minute cap:
+   learning-rate stage with seed 0 (7 concepts per rate, one per kind), in-context stage with seed 0, and streams with seeds 0, 1 and 3 (21 concepts).

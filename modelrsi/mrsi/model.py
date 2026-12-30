@@ -7,6 +7,7 @@ import mlx.nn as nn
 from mlx.utils import tree_flatten, tree_unflatten
 from mlx_lm import load
 from mlx_lm.generate import batch_generate
+from mlx_lm.tuner.trainer import grad_checkpoint
 from mlx_lm.tuner.utils import linear_to_lora_layers
 
 BASE = "Qwen/Qwen3-1.7B-Base"
@@ -21,6 +22,13 @@ class Reasoner:
         self.model.freeze()
         linear_to_lora_layers(self.model, layers, lora)
         self.model.eval()
+        # Memory only: both leave losses bit-identical (scripts/h1_memory.py). Without the cap, MLX's buffer cache grew
+        # until a 16 GB machine swapped heavily.
+        mx.set_cache_limit(512 << 20)
+        layer = self.model.layers[0]
+        if not getattr(type(layer), "_checkpointed", False):
+            grad_checkpoint(layer)
+            type(layer)._checkpointed = True
         self.eos = self.tok.eos_token_id
         self.reset(0)
         self._vg = nn.value_and_grad(self.model, self._loss)

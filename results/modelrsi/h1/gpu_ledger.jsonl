@@ -1,0 +1,4 @@
+{"t": "2026-12-30T14:52:18", "stage": "memory_diagnosis", "s": 23.2}
+{"t": "2026-12-30T14:53:47", "stage": "profile:aborted (memory thrashing; time estimated)", "s": 120}
+{"t": "2026-12-30T14:54:23", "stage": "profile:math/ops", "s": 28.0}
+{"t": "2026-12-30T14:54:51", "stage": "profile:algo/graph", "s": 28.8}
