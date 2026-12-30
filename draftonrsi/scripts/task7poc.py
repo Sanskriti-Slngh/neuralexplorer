@@ -500,8 +500,14 @@ STAGES = {"tune": stage_tune, "overfit": stage_overfit, "pilot": stage_pilot, "t
           "train_metasgd": stage_train_metasgd, "select": stage_select, "final": stage_final}
 
 
+DONE = {"tune": "tune.json", "overfit": "overfit.json", "pilot": "pilot.json", "train_g1": "train_G1.json", "train_constant": "train_C1.json",
+        "train_metasgd": "train_metasgd.json", "select": "selection.json", "final": "final.json"}
+
+
 def run_all():
     def step(n):
+        if not SMOKE and (OUT / DONE[n]).exists() and (n != "pilot" or "selection" in rjson("pilot.json")):
+            print("skip (done)", n, flush=True); return                     # resumable: completed stages are not rerun
         if SMOKE:
             STAGES[n]()
         else:

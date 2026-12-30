@@ -1,0 +1,13 @@
+{
+ "cap_s": 120.0,
+ "runs": [
+  {
+   "name": "task7poc:mps_monitor_regression_test",
+   "start": 1798596267.962827,
+   "wall_s": 1.42,
+   "status": "ok",
+   "pid": 33720
+  }
+ ],
+ "used_s": 1.42
+}

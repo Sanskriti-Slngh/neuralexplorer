@@ -1,0 +1,20 @@
+{
+ "cap_s": 4800.0,
+ "runs": [
+  {
+   "name": "task7poc:tune",
+   "start": 1798596117.432263,
+   "wall_s": 99.9,
+   "status": "ok",
+   "pid": 33639
+  },
+  {
+   "name": "task7poc:overfit",
+   "start": 1798596217.3448498,
+   "wall_s": 2.53,
+   "status": "error: TypeError",
+   "pid": 33639
+  }
+ ],
+ "used_s": 102.43
+}

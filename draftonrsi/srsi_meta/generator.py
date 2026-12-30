@@ -158,8 +158,8 @@ class UpdateGenerator(nn.Module):
         out = {"alpha": a.tolist(), "sigma": sg.tolist(), "alpha_x_sigma": (a * sg).tolist(), "alpha_x_sigma_max": float((a * sg).max())}
         if self.stabilized:
             d = lambda raw: 1.0 - torch.tanh(raw.detach() / LOG_MULT_MAX) ** 2
-            out["alpha_bound_saturated_share"] = float((d(self.log_alpha) < SAT_DERIV).double().mean())
-            out["sigma_bound_saturated_share"] = float((d(self.log_sigma) < SAT_DERIV).double().mean())
+            out["alpha_bound_saturated_share"] = float((d(self.log_alpha) < SAT_DERIV).detach().cpu().double().mean())
+            out["sigma_bound_saturated_share"] = float((d(self.log_sigma) < SAT_DERIV).detach().cpu().double().mean())
         return out
 
     @staticmethod
@@ -220,8 +220,8 @@ class UpdateGenerator(nn.Module):
                 rawg = torch.cat([g1, g2], -1).detach(); rawb = torch.cat([b1, b2], -1).detach()
                 self._mon.update({"film_raw_gain_absmax": float(rawg.abs().max()), "film_raw_bias_absmax": float(rawb.abs().max()),
                                   # saturation of the FiLM bounding tanh (stabilised); the original FiLM is unbounded (share 0)
-                                  "film_gain_bound_saturated_share": float(((1 - torch.tanh(rawg) ** 2) < SAT_DERIV).double().mean()) if self.stabilized else 0.0,
-                                  "film_bias_bound_saturated_share": float(((1 - torch.tanh(rawb) ** 2) < SAT_DERIV).double().mean()) if self.stabilized else 0.0})
+                                  "film_gain_bound_saturated_share": float(((1 - torch.tanh(rawg) ** 2) < SAT_DERIV).detach().cpu().double().mean()) if self.stabilized else 0.0,
+                                  "film_bias_bound_saturated_share": float(((1 - torch.tanh(rawb) ** 2) < SAT_DERIV).detach().cpu().double().mean()) if self.stabilized else 0.0})
                 self._mon.update({"film_gain_min": float(G.min()), "film_gain_max": float(G.max()), "film_gain_absdev_mean": float((G - 1).abs().mean()),
                                   "film_bias_absmax": float(Bb.abs().max()), "film_bias_absmean": float(Bb.abs().mean()),
                                   "coord_h1_rms": float(h1.detach().pow(2).mean().sqrt()), "coord_h2_rms": float(h2.detach().pow(2).mean().sqrt()),
@@ -229,7 +229,7 @@ class UpdateGenerator(nn.Module):
                                   **{f"{n}_abs_{q}": float(o.detach()[:, j].abs().quantile(qq)) for j, n in ((0, "o1"), (1, "o2")) for q, qq in (("median", 0.5), ("p99", 0.99))},
                                   **{f"{n}_abs_max": float(o.detach()[:, j].abs().max()) for j, n in ((0, "o1"), (1, "o2"))},
                                   **{f"{n}_deriv_mean": float(d[:, j].mean()) for j, n in ((0, "o1"), (1, "o2"))},
-                                  **{f"{n}_saturated_share": float((d[:, j] < SAT_DERIV).double().mean()) for j, n in ((0, "o1"), (1, "o2"))},
+                                  **{f"{n}_saturated_share": float((d[:, j] < SAT_DERIV).detach().cpu().double().mean()) for j, n in ((0, "o1"), (1, "o2"))},
                                   "features_absmax": float(f.detach().abs().max()), "features_rms": float(f.detach().pow(2).mean().sqrt())})
             o1 = [x.reshape(sh[3]) for x, sh in zip(o[:, 0].split(sizes), layout)]
             o2 = [x.reshape(sh[3]) for x, sh in zip(o[:, 1].split(sizes), layout)]

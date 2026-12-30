@@ -64,3 +64,15 @@ def test_final_refuses_without_a_frozen_selection(tmp_path, monkeypatch):
     monkeypatch.setattr(PC, "OUT", tmp_path)
     with pytest.raises(SystemExit):
         PC.stage_final()
+
+
+@pytest.mark.skipif(not torch.backends.mps.is_available(), reason="MPS only")
+def test_monitored_adaptation_runs_on_mps():
+    """Regression: the generator's saturation monitor used float64 on device tensors (unsupported on MPS)."""
+    from scripts import task7b as T
+    from srsi_meta import flood_adapt as FA
+    from srsi_meta.meta_train import probe_flood
+    d = torch.device("mps"); m = T.load_model(T.S0_CKPT, d); sp = PC.edit_space(m)
+    ep = PC.stream_uncached(1, 0, frozenset())
+    pr, st = probe_flood(m, sp, T.gen_new(sp, 1e-3), ep["support"], 2, d, 0.1, FA.adapt_flood)
+    assert pr["inner_steps"] and all(np.isfinite(v) for s in pr["inner_steps"] for v in s.values() if isinstance(v, float))
