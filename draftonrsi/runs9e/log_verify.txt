@@ -1,0 +1,20 @@
+{
+ "_9c_reproduction_check": {
+  "stored": [
+   0.061831296611139924,
+   0.03883597602752076,
+   0.030237695739193222,
+   0.15402991384332354,
+   0.02647423971213745
+  ],
+  "recomputed": [
+   0.061831296611139924,
+   0.03883597602752076,
+   0.030237695739193222,
+   0.15402991384332354,
+   0.02647423971213745
+  ],
+  "match": true
+ },
+ "_unavailable": "9D intermediate accepted versions of seed 2 (v0, v2, v3 of arms C and D): only hashes were stored; not regenerated (would re-execute 9D)."
+} 38 checkpoints

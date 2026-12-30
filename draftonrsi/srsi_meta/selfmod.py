@@ -129,7 +129,7 @@ def _cos(a, b):
     return float(torch.nn.functional.cosine_similarity(a.reshape(1, -1), b.reshape(1, -1), eps=1e-30)[0])
 
 
-def propose_learned(env, model, space, updater, obj, theta_t, tasks, K_self, selfspace, inner_scale=None):
+def propose_learned(env, model, space, updater, obj, theta_t, tasks, K_self, selfspace, inner_scale=None, first=None):
     """Self-modification proposal by the learned rule of `updater` (arms C and D). Everything inside U.step is detached.
     inner_scale None: POST-trajectory scaling (the caller scales the final Delta). inner_scale c: IN-trajectory scaling,
     Delta_k = Delta_{k-1} + c (U.step(...) - Delta_{k-1}), so the next gradient is taken at the scaled position; the
@@ -140,7 +140,10 @@ def propose_learned(env, model, space, updater, obj, theta_t, tasks, K_self, sel
     layout = selfspace.layout()
     for k in range(1, K_self + 1):
         cur = [a + b for a, b in zip(theta_t, delta)]
-        g, ctx, j = performance_gradient(env, model, space, obj, cur, tasks)
+        if k == 1 and first is not None:                                   # Task 9E: identical, cached starting gradient
+            g, ctx, j = [x.clone() for x in first[0]], first[1], first[2]
+        else:
+            g, ctx, j = performance_gradient(env, model, space, obj, cur, tasks)
         if g_first is None:
             g_first = flat(g)
         stats, prev = L.regression_stats(ctx, prev, keep_graph=False)
@@ -159,13 +162,28 @@ def propose_learned(env, model, space, updater, obj, theta_t, tasks, K_self, sel
                    "cos_with_first_neg_grad": _cos(flat(delta), -g_first), "proposal_vec": flat(delta).tolist()}
 
 
-def propose_adamw(env, model, space, obj, theta_t, tasks, K_self, lr):
+def propose_gd(env, model, space, obj, theta_t, tasks, K_self, lr, first=None):
+    """CONTROL (Task 9E): plain gradient descent on the performance gradient, K_self steps."""
+    delta = [torch.zeros_like(t) for t in theta_t]; g_first = None
+    for k in range(1, K_self + 1):
+        cur = [a + b for a, b in zip(theta_t, delta)]
+        g = [x.clone() for x in first[0]] if (k == 1 and first is not None) else performance_gradient(env, model, space, obj, cur, tasks)[0]
+        if g_first is None:
+            g_first = flat(g)
+        delta = [d - lr * gi for d, gi in zip(delta, g)]
+    return delta, {"grad_task_evals": K_self * len(tasks), "cos_with_first_neg_grad": _cos(flat(delta), -g_first), "proposal_vec": flat(delta).tolist()}
+
+
+def propose_adamw(env, model, space, obj, theta_t, tasks, K_self, lr, first=None):
     """EXTERNAL baseline (arm B only, explicitly labelled): K_self AdamW steps on the same gradients and tasks."""
     delta = [torch.zeros_like(t).requires_grad_(True) for t in theta_t]
     opt = torch.optim.AdamW(delta, lr=lr, betas=(0.9, 0.95), weight_decay=0.0); steps = []; g_first = None
     for k in range(1, K_self + 1):
         cur = [(a + b).detach() for a, b in zip(theta_t, delta)]
-        g, _, j = performance_gradient(env, model, space, obj, cur, tasks)
+        if k == 1 and first is not None:
+            g, j = [x.clone() for x in first[0]], first[2]
+        else:
+            g, _, j = performance_gradient(env, model, space, obj, cur, tasks)
         if g_first is None:
             g_first = flat(g)
         for d, gi in zip(delta, g):

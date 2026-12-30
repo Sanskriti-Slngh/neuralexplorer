@@ -1,0 +1,18 @@
+{
+ "cap_s": 600.0,
+ "runs": [
+  {
+   "name": "task9e:verify",
+   "cpu_s": 0.31,
+   "status": "ok",
+   "pid": 56812
+  },
+  {
+   "name": "task9e:profile",
+   "cpu_s": 0.44,
+   "status": "ok",
+   "pid": 56816
+  }
+ ],
+ "used_s": 0.75
+}

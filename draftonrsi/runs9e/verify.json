@@ -1,0 +1,247 @@
+{
+ "G1": {
+  "kind": "g1",
+  "cluster": "G1",
+  "param_sha256": "15d1fbe4d6cdbb70"
+ },
+ "9c_s0_t0_C_small": {
+  "kind": "9c",
+  "cluster": "9c_C_small_s0",
+  "param_sha256": "18eeed804589f73d",
+  "file_sha256": "46e0c0b8a73940c7"
+ },
+ "9c_s0_t0_C_full": {
+  "kind": "9c",
+  "cluster": "9c_C_full_s0",
+  "param_sha256": "d5a2b07355404465",
+  "file_sha256": "e8d418354139632d"
+ },
+ "9c_s0_t0_D_small_stage1": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t0",
+  "param_sha256": "3025bf8b12445f3e",
+  "file_sha256": "1894ba428ec60e45"
+ },
+ "9c_s0_t0_D_full_stage1": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s0",
+  "param_sha256": "5e4225fbeebb84d4",
+  "file_sha256": "20a743337ec3ffc5"
+ },
+ "9c_s0_t0_D_small_stage2": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t0",
+  "param_sha256": "8c1109e05edfdd44",
+  "file_sha256": "ae9d69f9ddb5972a"
+ },
+ "9c_s0_t0_D_full_stage2": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s0",
+  "param_sha256": "212c691af9ab9e26",
+  "file_sha256": "17b370f289308567"
+ },
+ "9c_s0_t0_D_small_stage3": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t0",
+  "param_sha256": "89e72daf13933ffb",
+  "file_sha256": "dc6ef73c98162d4e"
+ },
+ "9c_s0_t0_D_full_stage3": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s0",
+  "param_sha256": "d3aa4b86fded6e67",
+  "file_sha256": "0e889314a54de5a2"
+ },
+ "9c_s1_t0_C_small": {
+  "kind": "9c",
+  "cluster": "9c_C_small_s1",
+  "param_sha256": "53297ec8cd013fa4",
+  "file_sha256": "adc53cfe29858e1b"
+ },
+ "9c_s1_t0_C_full": {
+  "kind": "9c",
+  "cluster": "9c_C_full_s1",
+  "param_sha256": "ad0806d484847fdd",
+  "file_sha256": "836294759d5bb62a"
+ },
+ "9c_s1_t0_D_small_stage1": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s1_t0",
+  "param_sha256": "a1f76484d99d8084",
+  "file_sha256": "7040fa779e7feec5"
+ },
+ "9c_s1_t0_D_full_stage1": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s1",
+  "param_sha256": "79589df38374f052",
+  "file_sha256": "8ce7508336ab5a83"
+ },
+ "9c_s1_t0_D_small_stage2": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s1_t0",
+  "param_sha256": "08f6cd3a79bfa3ac",
+  "file_sha256": "8276ce95fc2d44df"
+ },
+ "9c_s1_t0_D_full_stage2": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s1",
+  "param_sha256": "f3dab1f370534db9",
+  "file_sha256": "b7ab8fb59c494d83"
+ },
+ "9c_s1_t0_D_small_stage3": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s1_t0",
+  "param_sha256": "5917209ee87e8666",
+  "file_sha256": "cb9291f6bbcabc51"
+ },
+ "9c_s1_t0_D_full_stage3": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s1",
+  "param_sha256": "01d745930478f03d",
+  "file_sha256": "cbfefcab051b6246"
+ },
+ "9c_s2_t0_C_small": {
+  "kind": "9c",
+  "cluster": "9c_C_small_s2",
+  "param_sha256": "e09996a3f8a3e4ab",
+  "file_sha256": "1ff377d745f99f31"
+ },
+ "9c_s2_t0_C_full": {
+  "kind": "9c",
+  "cluster": "9c_C_full_s2",
+  "param_sha256": "72b5eb62dd71a048",
+  "file_sha256": "07155eb0bb60a9b9"
+ },
+ "9c_s2_t0_D_small_stage1": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s2_t0",
+  "param_sha256": "42b99e4a048d2566",
+  "file_sha256": "54fbbb9959c8349c"
+ },
+ "9c_s2_t0_D_full_stage1": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s2",
+  "param_sha256": "4a55d3e0bf5009ac",
+  "file_sha256": "590bb249a14da830"
+ },
+ "9c_s2_t0_D_small_stage2": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s2_t0",
+  "param_sha256": "1a4b290c46276324",
+  "file_sha256": "c4a83212f5282ef4"
+ },
+ "9c_s2_t0_D_full_stage2": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s2",
+  "param_sha256": "748f038a38761898",
+  "file_sha256": "7f01f7ac0f54bf52"
+ },
+ "9c_s2_t0_D_small_stage3": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s2_t0",
+  "param_sha256": "5be527d4f3c9d7da",
+  "file_sha256": "a4e6b2b83009d8c5"
+ },
+ "9c_s2_t0_D_full_stage3": {
+  "kind": "9c",
+  "cluster": "9c_D_full_s2",
+  "param_sha256": "e3f9fd7916c27212",
+  "file_sha256": "7557914c47c9581c"
+ },
+ "9c_s0_t1_D_small_stage1": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t1",
+  "param_sha256": "3bf7a9ff546e6dc0",
+  "file_sha256": "ff7edefe79396a32"
+ },
+ "9c_s0_t1_D_small_stage2": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t1",
+  "param_sha256": "34c24d3f830843c3",
+  "file_sha256": "060518fff4070bfd"
+ },
+ "9c_s0_t1_D_small_stage3": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t1",
+  "param_sha256": "8fa86b456cb90ef8",
+  "file_sha256": "fb40d452e8476d7e"
+ },
+ "9c_s0_t2_D_small_stage1": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t2",
+  "param_sha256": "2675c15ff13510d7",
+  "file_sha256": "ee385b4d59084566"
+ },
+ "9c_s0_t2_D_small_stage2": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t2",
+  "param_sha256": "bad4e7ceab11f380",
+  "file_sha256": "09efed3b00b11e12"
+ },
+ "9c_s0_t2_D_small_stage3": {
+  "kind": "9c",
+  "cluster": "9c_D_small_s0_t2",
+  "param_sha256": "91a05af8335f4a4b",
+  "file_sha256": "a1126e014f1ba493"
+ },
+ "9d_s0_B": {
+  "kind": "9d",
+  "cluster": "9d_B_s0",
+  "param_sha256": "e06ef447f4256d37",
+  "editable_hash_matches_9d_store": true
+ },
+ "9d_s0_C": {
+  "kind": "9d",
+  "cluster": "9d_C_s0",
+  "param_sha256": "d148fa74e2a916aa",
+  "editable_hash_matches_9d_store": true
+ },
+ "9d_s1_B": {
+  "kind": "9d",
+  "cluster": "9d_B_s1",
+  "param_sha256": "779b2e4debade01c",
+  "editable_hash_matches_9d_store": true
+ },
+ "9d_s1_C": {
+  "kind": "9d",
+  "cluster": "9d_C_s1",
+  "param_sha256": "75487fa7ad5020a3",
+  "editable_hash_matches_9d_store": true
+ },
+ "9d_s2_B": {
+  "kind": "9d",
+  "cluster": "9d_B_s2",
+  "param_sha256": "a7f6440be61a2d9c",
+  "editable_hash_matches_9d_store": true
+ },
+ "9d_s2_C": {
+  "kind": "9d",
+  "cluster": "9d_C_s2",
+  "param_sha256": "458e388fd4407644",
+  "editable_hash_matches_9d_store": true
+ },
+ "9d_s2_D": {
+  "kind": "9d",
+  "cluster": "9d_D_s2",
+  "param_sha256": "fef75ac59fcefa89",
+  "editable_hash_matches_9d_store": true
+ },
+ "_9c_reproduction_check": {
+  "stored": [
+   0.061831296611139924,
+   0.03883597602752076,
+   0.030237695739193222,
+   0.15402991384332354,
+   0.02647423971213745
+  ],
+  "recomputed": [
+   0.061831296611139924,
+   0.03883597602752076,
+   0.030237695739193222,
+   0.15402991384332354,
+   0.02647423971213745
+  ],
+  "match": true
+ },
+ "_unavailable": "9D intermediate accepted versions of seed 2 (v0, v2, v3 of arms C and D): only hashes were stored; not regenerated (would re-execute 9D)."
+}
