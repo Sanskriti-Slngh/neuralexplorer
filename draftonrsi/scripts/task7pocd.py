@@ -267,12 +267,28 @@ def stage_smoke():
 
 
 def power():
+    """(ok, description). AC power is required unless --battery-approved is given (one-time user exception of
+    2026-12-29 for Task 7-PoC-D): then battery is allowed while >= 50% and Low Power Mode is off."""
+    import re
     b = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
-    return "AC Power" in b, b.strip().splitlines()[0] if b.strip() else ""
+    line = " ".join(x.strip() for x in b.strip().splitlines())
+    if "AC Power" in b:
+        return True, line
+    if "--battery-approved" not in sys.argv:
+        return False, line
+    pct = re.search(r"(\d+)%", b); lpm = re.search(r"lowpowermode\s+(\d)", subprocess.run(["pmset", "-g"], capture_output=True, text=True).stdout)
+    ok = pct is not None and int(pct.group(1)) >= 50 and not (lpm and lpm.group(1) == "1")
+    return ok, line + f" | battery exception approved; low_power_mode={lpm.group(1) if lpm else '?'}"
 
 
 if __name__ == "__main__":
     stage = sys.argv[1]; OUT.mkdir(exist_ok=True)
+    if stage == "probes":
+        ok, line = power()
+        if not ok:
+            raise SystemExit(f"STOP: power ({line})")
+        with open(OUT / "power_log.jsonl", "a") as f:
+            f.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "stage": "probes", "power": line}) + "\n")
     if stage in ("probes", "smoke"):
         torch.set_num_threads(4)
         with CPUBudget(OUT / "cpu_ledger.json", CPU_CAP, f"task7pocd:{stage}"):
