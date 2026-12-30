@@ -21,3 +21,6 @@ Written 2026-12-30, before any model result.
    unchanged. 120 s (estimated) were charged to the H1 budget for the aborted run.
 5. **Seed counts, fixed after timing and before any learning-rate result.** A full concept is projected at about 70 s, so within the 90-minute cap:
    learning-rate stage with seed 0 (7 concepts per rate, one per kind), in-context stage with seed 0, and streams with seeds 0, 1 and 3 (21 concepts).
+6. **Learning rate:** 0.001 chosen by the preregistered rule (mean AULC 0.130 / 0.221 / 0.180 for 3e-4 / 1e-3 / 3e-3), not at the edge of the grid.
+7. **In-context stage ran out of GPU memory** on its first attempt with 48 long prompts per batch, before saving any row. It now uses batches of
+   12. Streams keep batches of 48, as in the learning-rate stage.

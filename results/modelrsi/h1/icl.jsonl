@@ -1,0 +1,7 @@
+{"key": "math/ops/s0/k8", "kind": "math/ops", "seed": 0, "shots": 8, "iid": 0.6666666666666666, "ood": 0.375, "sample": "1 bagaz 1: 1*1 + 5*1 + 1 = 7, 7 mod 8 = 7\n7 bremuz 5: 1*7 + 5*5 + 3 = 37, 37 mod 8 = 5\nAnswer: 5\n\n"}
+{"key": "math/seq/s0/k8", "kind": "math/seq", "seed": 0, "shots": 8, "iid": 0.5833333333333334, "ood": 0.125, "sample": "term 3: 2*6 + 1*5 + 4 = 21, 21 mod 9 = 3\nterm 4: 2*3 + 1*6 + 4 = 16, 16 mod 9 = 7\nAnswer: 7\n\n"}
+{"key": "math/digits/s0/k8", "kind": "math/digits", "seed": 0, "shots": 8, "iid": 0.4583333333333333, "ood": 0.5416666666666666, "sample": "drogurk(160): digits 1 + 6 + 0 = 7, 160 mod 9 = 7, 6*7 + 5*7 = 77\nAnswer: 77\n\n"}
+{"key": "algo/pipe/s0/k8", "kind": "algo/pipe", "seed": 0, "shots": 8, "iid": 0.2916666666666667, "ood": 0.041666666666666664, "sample": "dem: [0, 0]\nAnswer: [0, 0]\n\n"}
+{"key": "algo/graph/s0/k8", "kind": "algo/graph", "seed": 0, "shots": 8, "iid": 0.20833333333333334, "ood": 0.041666666666666664, "sample": "visit 1, waiting [2, 8, 7]\nvisit 2, waiting []\nvisit 8, waiting [7]\nvisit 7, waiting []\nAnswer: [1, 2, 8, 7]\n\n"}
+{"key": "algo/dp/s0/k8", "kind": "algo/dp", "seed": 0, "shots": 8, "iid": 0.25, "ood": 0.125, "sample": "1: min(6, 3) = 3\n2: min(12, 6) = 6\n6: min(18, 12) = 12\n5: min(24, 15) = 15\n1: min(18, 12) = 12\nAnswer: 12\n\n"}
+{"key": "code/kit/s0/k8", "kind": "code/kit", "seed": 0, "shots": 8, "iid": 0.8333333333333334, "ood": 0.4166666666666667, "sample": "def f(xs):\n    xs = nilan.drirnan(xs)\n    return xs\n\n"}

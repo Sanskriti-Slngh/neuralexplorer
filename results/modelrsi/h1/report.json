@@ -1,0 +1,776 @@
+{
+ "streams": [
+  0,
+  1,
+  3
+ ],
+ "by_kind": {
+  "math/ops": {
+   "zero_shot": 0.0,
+   "iid_curve": [
+    0.0,
+    0.153,
+    0.292,
+    0.417,
+    0.569
+   ],
+   "ood_curve": [
+    0.0,
+    0.111,
+    0.222,
+    0.139,
+    0.236
+   ],
+   "iid_final_each": [
+    0.75,
+    0.62,
+    0.33
+   ],
+   "ood_final_each": [
+    0.29,
+    0.17,
+    0.25
+   ],
+   "aulc": 0.217
+  },
+  "math/seq": {
+   "zero_shot": 0.014,
+   "iid_curve": [
+    0.014,
+    0.292,
+    0.333,
+    0.347,
+    0.417
+   ],
+   "ood_curve": [
+    0.014,
+    0.264,
+    0.292,
+    0.278,
+    0.347
+   ],
+   "iid_final_each": [
+    0.29,
+    0.46,
+    0.5
+   ],
+   "ood_final_each": [
+    0.08,
+    0.38,
+    0.58
+   ],
+   "aulc": 0.275
+  },
+  "math/digits": {
+   "zero_shot": 0.0,
+   "iid_curve": [
+    0.0,
+    0.236,
+    0.292,
+    0.347,
+    0.444
+   ],
+   "ood_curve": [
+    0.0,
+    0.0,
+    0.042,
+    0.056,
+    0.125
+   ],
+   "iid_final_each": [
+    0.58,
+    0.33,
+    0.42
+   ],
+   "ood_final_each": [
+    0.29,
+    0.0,
+    0.08
+   ],
+   "aulc": 0.157
+  },
+  "algo/pipe": {
+   "zero_shot": 0.0,
+   "iid_curve": [
+    0.0,
+    0.167,
+    0.472,
+    0.528,
+    0.611
+   ],
+   "ood_curve": [
+    0.0,
+    0.014,
+    0.139,
+    0.278,
+    0.292
+   ],
+   "iid_final_each": [
+    0.83,
+    0.17,
+    0.83
+   ],
+   "ood_final_each": [
+    0.75,
+    0.08,
+    0.04
+   ],
+   "aulc": 0.256
+  },
+  "algo/graph": {
+   "zero_shot": 0.0,
+   "iid_curve": [
+    0.0,
+    0.361,
+    0.472,
+    0.583,
+    0.486
+   ],
+   "ood_curve": [
+    0.0,
+    0.0,
+    0.014,
+    0.014,
+    0.014
+   ],
+   "iid_final_each": [
+    0.25,
+    0.71,
+    0.5
+   ],
+   "ood_final_each": [
+    0.04,
+    0.0,
+    0.0
+   ],
+   "aulc": 0.212
+  },
+  "algo/dp": {
+   "zero_shot": 0.014,
+   "iid_curve": [
+    0.028,
+    0.319,
+    0.569,
+    0.639,
+    0.708
+   ],
+   "ood_curve": [
+    0.0,
+    0.278,
+    0.278,
+    0.306,
+    0.25
+   ],
+   "iid_final_each": [
+    0.46,
+    0.92,
+    0.75
+   ],
+   "ood_final_each": [
+    0.04,
+    0.58,
+    0.12
+   ],
+   "aulc": 0.36
+  },
+  "code/kit": {
+   "zero_shot": 0.0,
+   "iid_curve": [
+    0.0,
+    0.153,
+    0.444,
+    0.917,
+    0.917
+   ],
+   "ood_curve": [
+    0.0,
+    0.056,
+    0.153,
+    0.611,
+    0.861
+   ],
+   "iid_final_each": [
+    0.96,
+    1.0,
+    0.79
+   ],
+   "ood_final_each": [
+    0.79,
+    0.96,
+    0.83
+   ],
+   "aulc": 0.403
+  }
+ },
+ "criteria": {
+  "C0": [
+   0.004,
+   true
+  ],
+  "C1": [
+   "2/7",
+   [
+    "algo/dp",
+    "code/kit"
+   ],
+   false
+  ],
+  "C2": [
+   0.269,
+   0.304,
+   true
+  ],
+  "C3": true
+ },
+ "gain_per_interval": {
+  "iid": {
+   "0-6": [
+    0.234,
+    0.157,
+    0.321
+   ],
+   "6-12": [
+    0.171,
+    0.091,
+    0.252
+   ],
+   "12-18": [
+    0.129,
+    0.046,
+    0.214
+   ],
+   "18-24": [
+    0.054,
+    -0.01,
+    0.115
+   ]
+  },
+  "ood": {
+   "0-6": [
+    0.101,
+    0.032,
+    0.194
+   ],
+   "6-12": [
+    0.06,
+    0.024,
+    0.095
+   ],
+   "12-18": [
+    0.077,
+    -0.01,
+    0.173
+   ],
+   "18-24": [
+    0.063,
+    -0.018,
+    0.147
+   ]
+  }
+ },
+ "last_gain_both": [
+  0.059,
+  0.008,
+  0.108
+ ],
+ "concepts_up_same_down_last_interval": [
+  13,
+  1,
+  7
+ ],
+ "last_gain_by_kind": {
+  "math/ops": [
+   0.153,
+   0.097
+  ],
+  "math/seq": [
+   0.069,
+   0.069
+  ],
+  "math/digits": [
+   0.097,
+   0.069
+  ],
+  "algo/pipe": [
+   0.083,
+   0.014
+  ],
+  "algo/graph": [
+   -0.097,
+   0.0
+  ],
+  "algo/dp": [
+   0.069,
+   -0.056
+  ],
+  "code/kit": [
+   0.0,
+   0.25
+  ]
+ },
+ "fresh_example_loss_by_chunk": [
+  1.6475,
+  0.1579,
+  0.0771,
+  0.0482
+ ],
+ "fresh_loss_drop_last": [
+  0.029,
+  0.016,
+  0.043
+ ],
+ "failures_at_24": {
+  "algo/dp/iid": {
+   "unclear": 10,
+   "correct": 51,
+   "rule": 9,
+   "structure": 1,
+   "execution": 1
+  },
+  "algo/dp/ood": {
+   "rule": 35,
+   "unclear": 16,
+   "correct": 18,
+   "structure": 1,
+   "execution": 2
+  },
+  "algo/graph/iid": {
+   "correct": 35,
+   "execution": 23,
+   "rule": 14
+  },
+  "algo/graph/ood": {
+   "execution": 56,
+   "rule": 11,
+   "other": 4,
+   "correct": 1
+  },
+  "algo/pipe/iid": {
+   "correct": 44,
+   "execution": 20,
+   "rule": 8
+  },
+  "algo/pipe/ood": {
+   "correct": 21,
+   "execution": 37,
+   "rule": 14
+  },
+  "code/kit/iid": {
+   "correct": 66,
+   "other": 5,
+   "structure": 1
+  },
+  "code/kit/ood": {
+   "correct": 62,
+   "rule": 5,
+   "other": 3,
+   "structure": 2
+  },
+  "math/digits/iid": {
+   "execution": 39,
+   "rule": 1,
+   "correct": 32
+  },
+  "math/digits/ood": {
+   "execution": 18,
+   "structure": 44,
+   "correct": 9,
+   "rule": 1
+  },
+  "math/ops/iid": {
+   "correct": 41,
+   "other": 2,
+   "execution": 26,
+   "rule": 3
+  },
+  "math/ops/ood": {
+   "correct": 17,
+   "rule": 16,
+   "structure": 11,
+   "execution": 28
+  },
+  "math/seq/iid": {
+   "execution": 41,
+   "correct": 30,
+   "other": 1
+  },
+  "math/seq/ood": {
+   "structure": 31,
+   "correct": 25,
+   "other": 1,
+   "execution": 15
+  }
+ },
+ "failures_over_time": {
+  "6/iid": {
+   "execution": 151,
+   "rule": 147,
+   "correct": 121,
+   "other": 42,
+   "unclear": 37,
+   "structure": 6
+  },
+  "6/ood": {
+   "execution": 126,
+   "rule": 131,
+   "other": 61,
+   "correct": 52,
+   "structure": 91,
+   "unclear": 43
+  },
+  "12/iid": {
+   "correct": 207,
+   "execution": 162,
+   "rule": 100,
+   "other": 14,
+   "unclear": 19,
+   "structure": 2
+  },
+  "12/ood": {
+   "execution": 136,
+   "rule": 139,
+   "structure": 99,
+   "other": 21,
+   "correct": 82,
+   "unclear": 27
+  },
+  "18/iid": {
+   "rule": 46,
+   "correct": 272,
+   "execution": 166,
+   "other": 2,
+   "structure": 1,
+   "unclear": 17
+  },
+  "18/ood": {
+   "execution": 148,
+   "rule": 105,
+   "other": 9,
+   "structure": 103,
+   "correct": 121,
+   "unclear": 18
+  },
+  "24/iid": {
+   "correct": 299,
+   "execution": 150,
+   "rule": 35,
+   "other": 8,
+   "unclear": 10,
+   "structure": 2
+  },
+  "24/ood": {
+   "execution": 156,
+   "rule": 82,
+   "other": 8,
+   "correct": 153,
+   "structure": 89,
+   "unclear": 16
+  },
+  "end/iid": {
+   "other": 422,
+   "correct": 4,
+   "structure": 6
+  },
+  "end/ood": {
+   "other": 417,
+   "correct": 10,
+   "structure": 5
+  }
+ },
+ "retention": {
+  "n": 18,
+  "iid_learned": 0.588,
+  "iid_end": 0.009,
+  "ood_learned": 0.296,
+  "ood_end": 0.023,
+  "loss_iid": [
+   0.579,
+   0.463,
+   0.694
+  ],
+  "loss_ood": [
+   0.273,
+   0.148,
+   0.419
+  ],
+  "by_later_concepts": {
+   "1": [
+    0.35,
+    0.0
+   ],
+   "2": [
+    0.82,
+    0.0
+   ],
+   "3": [
+    0.68,
+    0.0
+   ],
+   "4": [
+    0.68,
+    0.04
+   ],
+   "5": [
+    0.5,
+    0.0
+   ],
+   "6": [
+    0.5,
+    0.01
+   ]
+  },
+  "each": [
+   {
+    "seed": 0,
+    "kind": "algo/graph",
+    "later_concepts": 6,
+    "iid": [
+     0.25,
+     0.0
+    ],
+    "ood": [
+     0.041666666666666664,
+     0.0
+    ]
+   },
+   {
+    "seed": 0,
+    "kind": "math/digits",
+    "later_concepts": 5,
+    "iid": [
+     0.5833333333333334,
+     0.0
+    ],
+    "ood": [
+     0.2916666666666667,
+     0.0
+    ]
+   },
+   {
+    "seed": 0,
+    "kind": "math/ops",
+    "later_concepts": 4,
+    "iid": [
+     0.75,
+     0.08333333333333333
+    ],
+    "ood": [
+     0.2916666666666667,
+     0.0
+    ]
+   },
+   {
+    "seed": 0,
+    "kind": "algo/pipe",
+    "later_concepts": 3,
+    "iid": [
+     0.8333333333333334,
+     0.0
+    ],
+    "ood": [
+     0.75,
+     0.0
+    ]
+   },
+   {
+    "seed": 0,
+    "kind": "code/kit",
+    "later_concepts": 2,
+    "iid": [
+     0.9583333333333334,
+     0.0
+    ],
+    "ood": [
+     0.7916666666666666,
+     0.041666666666666664
+    ]
+   },
+   {
+    "seed": 0,
+    "kind": "math/seq",
+    "later_concepts": 1,
+    "iid": [
+     0.2916666666666667,
+     0.0
+    ],
+    "ood": [
+     0.08333333333333333,
+     0.0
+    ]
+   },
+   {
+    "seed": 1,
+    "kind": "algo/dp",
+    "later_concepts": 6,
+    "iid": [
+     0.9166666666666666,
+     0.041666666666666664
+    ],
+    "ood": [
+     0.5833333333333334,
+     0.3333333333333333
+    ]
+   },
+   {
+    "seed": 1,
+    "kind": "algo/pipe",
+    "later_concepts": 5,
+    "iid": [
+     0.16666666666666666,
+     0.0
+    ],
+    "ood": [
+     0.08333333333333333,
+     0.0
+    ]
+   },
+   {
+    "seed": 1,
+    "kind": "math/seq",
+    "later_concepts": 4,
+    "iid": [
+     0.4583333333333333,
+     0.041666666666666664
+    ],
+    "ood": [
+     0.375,
+     0.041666666666666664
+    ]
+   },
+   {
+    "seed": 1,
+    "kind": "algo/graph",
+    "later_concepts": 3,
+    "iid": [
+     0.7083333333333334,
+     0.0
+    ],
+    "ood": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "seed": 1,
+    "kind": "code/kit",
+    "later_concepts": 2,
+    "iid": [
+     1.0,
+     0.0
+    ],
+    "ood": [
+     0.9583333333333334,
+     0.0
+    ]
+   },
+   {
+    "seed": 1,
+    "kind": "math/digits",
+    "later_concepts": 1,
+    "iid": [
+     0.3333333333333333,
+     0.0
+    ],
+    "ood": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "seed": 3,
+    "kind": "math/ops",
+    "later_concepts": 6,
+    "iid": [
+     0.3333333333333333,
+     0.0
+    ],
+    "ood": [
+     0.25,
+     0.0
+    ]
+   },
+   {
+    "seed": 3,
+    "kind": "algo/dp",
+    "later_concepts": 5,
+    "iid": [
+     0.75,
+     0.0
+    ],
+    "ood": [
+     0.125,
+     0.0
+    ]
+   },
+   {
+    "seed": 3,
+    "kind": "algo/pipe",
+    "later_concepts": 4,
+    "iid": [
+     0.8333333333333334,
+     0.0
+    ],
+    "ood": [
+     0.041666666666666664,
+     0.0
+    ]
+   },
+   {
+    "seed": 3,
+    "kind": "algo/graph",
+    "later_concepts": 3,
+    "iid": [
+     0.5,
+     0.0
+    ],
+    "ood": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "seed": 3,
+    "kind": "math/seq",
+    "later_concepts": 2,
+    "iid": [
+     0.5,
+     0.0
+    ],
+    "ood": [
+     0.5833333333333334,
+     0.0
+    ]
+   },
+   {
+    "seed": 3,
+    "kind": "math/digits",
+    "later_concepts": 1,
+    "iid": [
+     0.4166666666666667,
+     0.0
+    ],
+    "ood": [
+     0.08333333333333333,
+     0.0
+    ]
+   }
+  ]
+ },
+ "seconds": {
+  "per_stream": [
+   438.2,
+   435.4,
+   422.1
+  ],
+  "train": [
+   151.19,
+   149.19,
+   151.31
+  ],
+  "eval": [
+   284.53,
+   283.64,
+   268.24
+  ]
+ }
+}

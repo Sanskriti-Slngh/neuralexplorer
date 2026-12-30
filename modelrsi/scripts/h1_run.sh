@@ -1,6 +1,6 @@
 #!/bin/bash
 # H1 after profiling: learning rate -> preregistered choice -> in-context reference -> streams
-set -e
+set -eo pipefail
 cd "$(dirname "$0")/.."; export PYTHONPATH=. PYTHONUNBUFFERED=1
 P=.venv/bin/python
 $P scripts/h1.py lr --seeds 0

@@ -110,7 +110,8 @@ class Reasoner:
         return res
 
     def accuracy(self, concept, examples, prefix="", max_tokens=224):
-        outs = self.generate([prefix + e.prompt for e in examples], max_tokens)
+        # long prompts: 48 at once exceeds this machine's GPU memory
+        outs = self.generate([prefix + e.prompt for e in examples], max_tokens, batch=12 if prefix else 48)
         if prefix:  # in-context: the base model tends to run on into a new problem
             outs = [o.split("### Problem")[0] for o in outs]
         ok = [bool(concept.verify(e, o)) for e, o in zip(examples, outs)]

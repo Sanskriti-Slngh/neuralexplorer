@@ -6,8 +6,8 @@ This track is separate from `draftonrsi/` (own branch, data, ledger). Results: `
 
 | Order | Task | Content | Status |
 |---|---|---|---|
-| 1 | H1 | Task environment, weight-only learner, baseline learning curves | code ready, first run waiting for AC power |
-| 2 | H1b | Hand-built weight-only, harness-only and combined systems | approved (lean); [preregistered](../results/modelrsi/h1b/PREREG.md); waits for H1 |
+| 1 | H1 | Task environment, weight-only learner, baseline learning curves | done: [fails C1](../results/modelrsi/h1/REPORT.md) (2 of 7 kinds reach 0.70) |
+| 2 | H1b | Hand-built weight-only, harness-only and combined systems | approved (lean); [preregistered](../results/modelrsi/h1b/PREREG.md); blocked, because H1 failed C1 |
 | 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) approved, non-GPU part in progress; certification uses [environment v2](../results/modelrsi/env_v2/PREREG.md) |
 | 4 | H2 | Typed generator: planted faults, then natural failures | after H3 |
 | 5 | H4 | Six-arm recursive experiment | not started |
