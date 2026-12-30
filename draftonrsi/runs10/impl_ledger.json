@@ -1,0 +1,18 @@
+{
+ "cap_s": 100.0,
+ "runs": [
+  {
+   "name": "task10_amend2:cert_feasibility",
+   "cpu_s": 7.69,
+   "status": "ok",
+   "pid": 67595
+  },
+  {
+   "name": "task10_amend2:tests",
+   "cpu_s": 2.62,
+   "status": "ok",
+   "pid": 67647
+  }
+ ],
+ "used_s": 10.31
+}

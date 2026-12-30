@@ -1,0 +1,275 @@
+{
+ "alpha_per_window": 0.016666666666666666,
+ "delta_min": 0.01,
+ "eps_certification": 0.02,
+ "hard_lower_bound": {
+  "residual clip 1.5 (range [-1.5, 1.5])": 306,
+  "residual clip 0.5 (range [-0.5, 0.5])": 101
+ },
+ "scenarios": [
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.03,
+   "sd_sup": 0.1,
+   "sd_ni": 0.02,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.3
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.03,
+   "sd_sup": 0.1,
+   "sd_ni": 0.05,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.13
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.03,
+   "sd_sup": 0.15,
+   "sd_ni": 0.02,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.21
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.03,
+   "sd_sup": 0.15,
+   "sd_ni": 0.05,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.085
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.05,
+   "sd_sup": 0.1,
+   "sd_ni": 0.02,
+   "median_units": 386,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.79
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.05,
+   "sd_sup": 0.1,
+   "sd_ni": 0.05,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.34
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.05,
+   "sd_sup": 0.15,
+   "sd_ni": 0.02,
+   "median_units": 389,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.75
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.05,
+   "sd_sup": 0.15,
+   "sd_ni": 0.05,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.32
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.1,
+   "sd_sup": 0.1,
+   "sd_ni": 0.02,
+   "median_units": 390,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.785
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.1,
+   "sd_sup": 0.1,
+   "sd_ni": 0.05,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.3
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.1,
+   "sd_sup": 0.15,
+   "sd_ni": 0.02,
+   "median_units": 387,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.775
+  },
+  {
+   "ni_range_half": 1.5,
+   "mu_sup": 0.1,
+   "sd_sup": 0.15,
+   "sd_ni": 0.05,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.0,
+   "p_certify_within_400": 0.37
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.03,
+   "sd_sup": 0.1,
+   "sd_ni": 0.02,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.005,
+   "p_certify_within_300": 0.07,
+   "p_certify_within_400": 0.385
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.03,
+   "sd_sup": 0.1,
+   "sd_ni": 0.05,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.095,
+   "p_certify_within_400": 0.31
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.03,
+   "sd_sup": 0.15,
+   "sd_ni": 0.02,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.0,
+   "p_certify_within_300": 0.055,
+   "p_certify_within_400": 0.22
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.03,
+   "sd_sup": 0.15,
+   "sd_ni": 0.05,
+   "median_units": 401,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.01,
+   "p_certify_within_300": 0.09,
+   "p_certify_within_400": 0.22
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.05,
+   "sd_sup": 0.1,
+   "sd_ni": 0.02,
+   "median_units": 206,
+   "p_certify_within_143": 0.04,
+   "p_certify_within_200": 0.405,
+   "p_certify_within_300": 0.985,
+   "p_certify_within_400": 1.0
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.05,
+   "sd_sup": 0.1,
+   "sd_ni": 0.05,
+   "median_units": 209,
+   "p_certify_within_143": 0.0,
+   "p_certify_within_200": 0.37,
+   "p_certify_within_300": 0.97,
+   "p_certify_within_400": 1.0
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.05,
+   "sd_sup": 0.15,
+   "sd_ni": 0.02,
+   "median_units": 227,
+   "p_certify_within_143": 0.025,
+   "p_certify_within_200": 0.325,
+   "p_certify_within_300": 0.825,
+   "p_certify_within_400": 0.975
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.05,
+   "sd_sup": 0.15,
+   "sd_ni": 0.05,
+   "median_units": 228,
+   "p_certify_within_143": 0.02,
+   "p_certify_within_200": 0.34,
+   "p_certify_within_300": 0.835,
+   "p_certify_within_400": 0.975
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.1,
+   "sd_sup": 0.1,
+   "sd_ni": 0.02,
+   "median_units": 133,
+   "p_certify_within_143": 0.86,
+   "p_certify_within_200": 1.0,
+   "p_certify_within_300": 1.0,
+   "p_certify_within_400": 1.0
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.1,
+   "sd_sup": 0.1,
+   "sd_ni": 0.05,
+   "median_units": 158,
+   "p_certify_within_143": 0.28,
+   "p_certify_within_200": 0.89,
+   "p_certify_within_300": 1.0,
+   "p_certify_within_400": 1.0
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.1,
+   "sd_sup": 0.15,
+   "sd_ni": 0.02,
+   "median_units": 132,
+   "p_certify_within_143": 0.855,
+   "p_certify_within_200": 1.0,
+   "p_certify_within_300": 1.0,
+   "p_certify_within_400": 1.0
+  },
+  {
+   "ni_range_half": 0.5,
+   "mu_sup": 0.1,
+   "sd_sup": 0.15,
+   "sd_ni": 0.05,
+   "median_units": 157,
+   "p_certify_within_143": 0.29,
+   "p_certify_within_200": 0.87,
+   "p_certify_within_300": 1.0,
+   "p_certify_within_400": 1.0
+  }
+ ]
+}
