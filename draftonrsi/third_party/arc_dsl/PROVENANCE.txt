@@ -1,0 +1,4 @@
+arc-dsl (Michael Hodel), MIT License, https://github.com/michaelhodel/arc-dsl
+pinned commit 635de4902a5fb4e376f27333feaa396d3f5dfdcb
+Vendored: dsl.py, arc_types.py, constants.py (generic primitives only), unmodified.
+solvers.py (ARC-AGI-1 training-task solutions) is NOT here: it lives in third_party/arc_dsl_audit and is used only by the leak audit (D2).

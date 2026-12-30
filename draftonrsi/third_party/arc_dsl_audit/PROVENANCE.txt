@@ -1,0 +1,2 @@
+arc-dsl solvers.py (ARC-AGI-1 training-task solutions), MIT, pinned 635de4902a5fb4e376f27333feaa396d3f5dfdcb.
+AUDIT ONLY (Task 9, decision D2): never imported by generators, training, or the learner. Enforced by tests/test_arcmini.py.
