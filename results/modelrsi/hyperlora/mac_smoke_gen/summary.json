@@ -1,0 +1,69 @@
+{
+ "concepts": [
+  {
+   "ci": 0,
+   "phase": "train",
+   "unit": 300,
+   "family": "code",
+   "kind": "kit",
+   "curve": [
+    [
+     24,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 3.164313966408372e-08,
+   "param_rms_max": 0.012289692967805453,
+   "finite": true,
+   "seconds": 78.9
+  },
+  {
+   "ci": 1,
+   "phase": "train",
+   "unit": 300,
+   "family": "algo",
+   "kind": "graph",
+   "curve": [
+    [
+     48,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 9.737414075061679e-08,
+   "param_rms_max": 0.018058942439363537,
+   "finite": true,
+   "seconds": 75.0
+  }
+ ],
+ "meta_steps": 48,
+ "timing": {
+  "learner_grad": 62.5,
+  "gen_forward": 0.53,
+  "apply": 0.13,
+  "look_grad": 62.78,
+  "look_loss": 3.37,
+  "meta_backward": 2.62,
+  "scoring": 19.54,
+  "checks": 0.1
+ },
+ "wall_s": 155.9,
+ "peak_memory_gb": 6.244,
+ "counters": {
+  "train_tokens": 128896,
+  "updates": 96,
+  "gen_tokens": 4650,
+  "train_s": 125.14413375218282,
+  "eval_s": 19.53770604202873
+ },
+ "passes": 48
+}
