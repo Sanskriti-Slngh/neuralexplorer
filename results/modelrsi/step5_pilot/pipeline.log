@@ -31,3 +31,4 @@ N-only 100 spent 438 gain {'gen_sealed': 0.0, 'gen_unfamiliar': 0.0} 433 s
 N-only 101 spent 488 gain {'gen_sealed': 0.0, 'gen_unfamiliar': 0.0} 566 s
 B-tpe 100 spent 537 gain {'gen_sealed': 0.531, 'gen_unfamiliar': 0.483} 984 s
 B-tpe 101 spent 407 gain {'gen_sealed': 0.299, 'gen_unfamiliar': -0.003} 1848 s
+B-sh 100 spent 442 gain {'gen_sealed': 0.42, 'gen_unfamiliar': 0.33} 586 s
