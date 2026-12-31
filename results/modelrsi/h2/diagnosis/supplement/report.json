@@ -2,7 +2,7 @@
  "replies": {
   "own report": 192,
   "no report": 64,
-  "swapped": 224
+  "swapped": 448
  },
  "category": {
   "own report": 0.281,
@@ -17,14 +17,14 @@
    "tiny batches": 0,
    "replay hardly counts": 0.12
   },
-  "same settings, another learner's report": 0.205,
-  "effect of the report, settings fixed": 0.0759,
-  "p report": 0.2131,
-  "effect of the settings, report fixed": 0.0491,
-  "p settings": 0.3334,
+  "same settings, another learner's report": 0.203,
+  "effect of the report, settings fixed": 0.0625,
+  "p report": 0.1784,
+  "effect of the settings, report fixed": -0.0045,
+  "p settings": 0.6048,
   "when settings and report disagree": {
-   "follows settings": 0.188,
-   "follows report": 0.219
+   "follows settings": 0.18,
+   "follows report": 0.258
   }
  },
  "setting": {
@@ -40,14 +40,14 @@
    "tiny batches": 0,
    "replay hardly counts": 0.12
   },
-  "same settings, another learner's report": 0.04,
-  "effect of the report, settings fixed": 0.0536,
-  "p report": 0.1245,
-  "effect of the settings, report fixed": 0.0491,
-  "p settings": 0.1836,
+  "same settings, another learner's report": 0.049,
+  "effect of the report, settings fixed": 0.0446,
+  "p report": 0.1209,
+  "effect of the settings, report fixed": 0.0201,
+  "p settings": 0.2974,
   "when settings and report disagree": {
-   "follows settings": 0.04,
-   "follows report": 0.045
+   "follows settings": 0.049,
+   "follows report": 0.074
   }
  }
 }

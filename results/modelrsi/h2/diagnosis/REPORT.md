@@ -4,6 +4,7 @@
 
 - Qwen chooses the right kind of change in 27% of cases. Random choice gets 26%. Always giving the best fixed answer gets 29%.
 - Its answers do vary with the prompt, more than chance allows. **We cannot say that this comes from reading the report.** With the learner's settings held fixed, the report's effect is positive but unproven.
+- **Told the cause in one sentence, it picks the right setting in 56% of cases, against 7% from a report alone.** The bottleneck is diagnosis more than remedy (section 3, added later under [Amendment 3](supplement/AMENDMENT_3.md); it does not affect the verdict).
 - By the rule fixed in advance, the main experiment does not start with this proposer as it is.
 
 ## 1. Preregistered result (full report)
@@ -36,19 +37,19 @@ G1 swaps finished replies, so report and displayed settings move together. The c
 |---|---|---|---|
 | Settings and own report | .281 | .115 | 192 |
 | Settings, no report | .219 | .141 | 64 |
-| Settings, another faulty learner's report | .205 | .040 | 224 |
+| Settings, another faulty learner's report | .203 | .049 | 448 |
 
 | Effect | Category | Setting |
 |---|---|---|
-| Report, settings fixed | +.076, p = .21 | +.054, p = .12 |
-| Settings, report fixed | +.049, p = .33 | +.049, p = .18 |
+| Report, settings fixed | +.063, p = .18 | +.045, p = .12 |
+| Settings, report fixed | -.005, p = .60 | +.020, p = .30 |
 
-When settings and report point to different categories, the answer follows the settings in 19% of cases and the report in 22%. Both are at or below chance.
+When settings and report point to different categories, the answer follows the settings in 18% of cases and the report in 26%. Neither beats chance (26%).
 
 - **Settings alone would be enough to identify every fault**: exactly one displayed setting is unusual in each prompt. Qwen does not exploit this in general. Without a report it fixes "nothing kept to replay" (75% right setting) and sometimes
   "no replay" (25%), and almost nothing else. Here its replies mostly talk about memory whatever the fault.
 - **The report helps in some places and hurts in others.** Without it, the two missing-replay faults get the right category in 75% and 88% of cases; with it, 29% and 29%. The execution faults go from 0% to 25% and 21%.
-- **So G1 is not described as "Qwen reads the report".** Neither source of information has a clear effect alone. The test is weak: one reply for each of 4 report versions per pair. The planned second reply did not fit under the cap.
+- **So G1 is not described as "Qwen reads the report".** Neither source has a proven effect alone. If anything it is the report that matters, and the displayed settings do not explain G1. The second reply per pair was added under Amendment 3; the first block alone gave +.076 (p = .21) and +.049 (p = .33).
 
 ## 3. Exploratory findings
 
@@ -72,7 +73,19 @@ Qwen avoids harmful options more than chance. That is its clearest sign of ML kn
 - Stock answers (`short_first`, `high_loss`) recur for unrelated faults.
 - Three of every four unusable replies "change" a setting to the value it already has. Qwen often misreads the settings list.
 - For the learner whose learning rate was far too low, one of 24 replies chose the learning rate. For the wrong optimizer, none chose the optimizer.
-- **Not answered:** would Qwen know the remedy if told the cause? That question set did not fit under the cap. We cannot yet separate "cannot diagnose" from "does not know the fix".
+
+**Does it know the remedy? Often, once told the cause** (added under Amendment 3; 192 replies per row, 8 faults). Replies that set the current value again are not counted as right settings here.
+
+| Shown to Qwen | Right category | Right setting | Repairs (grade A) |
+|---|---|---|---|
+| Faulty learner's report, healthy settings | .266 | .073 | 6% |
+| Healthy learner's report, faulty settings | .234 | .062 | 6% |
+| **One sentence naming the cause, no report** | **.698** | **.557** | **56%** |
+
+- It repairs a missing calculator in 24 of 24 cases, and nothing kept to replay in 21 of 24.
+- **Naming the setting is not the same as repairing it.** Told that the learning rate is far too low, 14 of 24 replies chose the learning rate but gave the same low value again. None repaired it.
+- "No replay" (3 of 24) and "replay hardly counts" (6 of 24) stay mostly unrepaired even when named.
+- Caution: the sentence often shares words with the right menu line, so part of this is matching words and not knowledge of ML.
 
 **Representative replies**
 
@@ -89,6 +102,7 @@ loudest symptom; a correct fix does not show a correct diagnosis; extra facts ad
 
 ## 4. What this means for how a generator acquires improvement intelligence
 
+- **The missing skill is going from symptoms to a cause.** Given the cause, the same model often finds the setting. Teaching or searching should aim at that step first.
 - **This generator does not start with usable diagnostic skill.** A general model this small, prompted once without thinking, supplies little beyond avoiding obviously bad options. Any skill would have to come from a larger model, from training on outcomes, or
   from measured search.
 - **A correct proposal is weak evidence of understanding.** Future tests need swapped reports with settings fixed, random menu order and a check of the reason.
@@ -97,7 +111,7 @@ loudest symptom; a correct fix does not show a correct diagnosis; extra facts ad
 
 ## 5. Budget, incidents and limits
 
-- **GPU: 7,981 of 8,000 s.** No training. Of these, 239 s went to an attempt the user stopped; its replies were not saved or seen. An earlier attempt failed on a wrong option name before any reply.
-- **Not run:** the second swapped-report block (224 replies) and the three question sets of Amendment 2 (576 replies: *report only*, *healthy report with faulty settings*, *told the cause*). At the measured speed they need about 420 s.
-- **A flaw in our parser,** found after the verdict: if Qwen writes the current value as text ("0.0001"), it counts as a legal change. This concerns 9 of 648 replies. Excluding them changes no criterion (G3 .802, G2 .262; `supplement/noop_check.py`). The verdict stands as recorded.
+- **GPU: 8,356 of 8,500 s**; 7,981 s under the first cap of 8,000. No training. Of these, 239 s went to an attempt the user stopped; its replies were not saved or seen. An earlier attempt failed on a wrong option name before any reply.
+- **Added after the verdict,** with the user's approval: the second swapped-report block (224 replies) and the three question sets of Amendment 2 (576 replies). They were designed before any reply was seen, but run after the first results were known.
+- **A flaw in our parser,** found after the verdict: if Qwen writes the current value as text ("0.0001"), it counts as a legal change. This concerns 9 of 648 replies. Excluding them changes no criterion (G3 .802, G2 .262; `supplement/noop_check.py`). The verdict stands as recorded. In the *told the cause* set it matters more: 21 of 192 replies, so those are excluded there.
 - Eight faults, one model, one prompt wording. The `weakness` field is short and may not show how the choice was made. Causes and symptoms were coded by fixed word lists.

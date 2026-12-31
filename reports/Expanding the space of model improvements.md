@@ -25,7 +25,7 @@ Marks: [M] measured in the source, [C] claimed by its authors, [I] our inference
 | Training on measured outcomes | [MLExpert](https://arxiv.org/abs/2610.22344)†, [EFT](https://arxiv.org/abs/2606.29082), [LM2LM](https://arxiv.org/abs/2610.23344)† | Better proposals on held-out problems [M] | Later generations rarely compared; needs many outcomes |
 | Compressing own solutions | [DreamCoder](https://arxiv.org/abs/2006.08381) | Reusable parts; more held-out tasks solved [M] | Shown on small synthetic programs, one library per domain |
 
-**Our own result adds one point.** Qwen3-1.7B does not bring usable diagnostic skill: 27% right category against 26% by chance, with stock answers and symptoms for causes ([diagnosis report](../results/modelrsi/h2/diagnosis/REPORT.md)). In our setting, foundational knowledge
+**Our own result adds one point.** Qwen3-1.7B does not bring usable diagnostic skill: 27% right category against 26% by chance, with stock answers and symptoms for causes ([diagnosis report](../results/modelrsi/h2/diagnosis/REPORT.md)). Told the cause in one sentence, it finds the right setting in 56% of cases, so the gap is mainly diagnosis. In our setting, foundational knowledge
 must come from outcomes, from a stored library, or from a larger model. It cannot be assumed.
 
 ## 3. How systems represent possible changes (question 2, incomplete)

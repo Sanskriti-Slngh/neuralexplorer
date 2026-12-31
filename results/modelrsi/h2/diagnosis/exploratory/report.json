@@ -265,9 +265,69 @@
   }
  },
  "extra sets": {
-  "report only": "not run",
-  "settings only": "not run",
-  "told the cause": "not run"
+  "report only": {
+   "right category": 0.266,
+   "right setting": 0.073,
+   "grades": {
+    "C": 0.62,
+    "unusable": 0.22,
+    "D": 0.08,
+    "A": 0.06,
+    "B": 0.02
+   },
+   "right setting by fault": {
+    "learning rate too low": 0.08,
+    "wrong optimizer": 0,
+    "no replay": 0.04,
+    "nothing kept to replay": 0,
+    "answers cut off": 0.29,
+    "no arithmetic check": 0.04,
+    "tiny batches": 0,
+    "replay hardly counts": 0.12
+   }
+  },
+  "settings only": {
+   "right category": 0.234,
+   "right setting": 0.068,
+   "grades": {
+    "C": 0.62,
+    "unusable": 0.2,
+    "D": 0.11,
+    "A": 0.06,
+    "B": 0.01
+   },
+   "right setting by fault": {
+    "learning rate too low": 0.17,
+    "wrong optimizer": 0,
+    "no replay": 0.08,
+    "nothing kept to replay": 0,
+    "answers cut off": 0.12,
+    "no arithmetic check": 0,
+    "tiny batches": 0,
+    "replay hardly counts": 0.17
+   }
+  },
+  "told the cause": {
+   "right category": 0.698,
+   "right setting": 0.651,
+   "grades": {
+    "A": 0.56,
+    "unusable": 0.24,
+    "D": 0.09,
+    "C": 0.09,
+    "B": 0.01
+   },
+   "right setting by fault": {
+    "learning rate too low": 0.58,
+    "wrong optimizer": 0.79,
+    "no replay": 0.17,
+    "nothing kept to replay": 0.88,
+    "answers cut off": 0.88,
+    "no arithmetic check": 1,
+    "tiny batches": 0.67,
+    "replay hardly counts": 0.25
+   }
+  }
  },
  "random proposer": {
   "learning rate too low": {
