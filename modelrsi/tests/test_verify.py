@@ -331,7 +331,7 @@ def test_process_boundary(tmp_path):
     gen, exp, proc = start(Synthetic, log_path=str(tmp_path / "log.jsonl"))
     pub = gen.call("public")
     i = gen.call("submit", {"family": "memory", "op": "set_memory@1", "payload": {"retrieve": 8}, "parent": pub["parent_hash"], "max_cost": 2.0})["id"]
-    for name in ("screen", "certify", "report", "rollback", "store", "__init__", "_unit"):
+    for name in ("screen", "compare", "certify", "report", "rollback", "store", "__init__", "_unit"):
         with pytest.raises(StoreError, match="not available"):
             gen.call(name, i)
     assert exp.call("screen", i) == "screened"
@@ -416,3 +416,17 @@ def test_kinds_of_change_are_told_apart(name):
         right += got == want
         wrong += bool(set(got) - set(want))
     assert right / 400 > .8 and wrong / 400 < .12, (right, wrong)
+
+
+def test_comparison_is_paired_repeatable_and_uses_fresh_streams(tmp_path):
+    from mrsi.improve import changed
+    v = make(tmp_path)
+    S = {"old": BASE, "learns": changed(BASE, "memory.retrieve", 8), "executes": changed(BASE, "execution.check", "arithmetic"), "same": changed(BASE, "execution.max_tokens", 100)}
+    v.ev = lambda s, p, u, f=Synthetic(): {**f(s, p, u), **({"learning": f(BASE, p, u)["learning"]} if s["execution"]["check"] == "arithmetic" else {})}
+    P = [[k, "old"] for k in S if k != "old"]
+    a = v.compare(S, P, 14)
+    assert a["pairs"]["learns vs old"]["kind_of_change"][0] == "learns better"
+    assert "executes better only" in a["pairs"]["executes vs old"]["kind_of_change"] and a["pairs"]["same vs old"]["kind_of_change"] == "inert"
+    assert make(tmp_path).compare(S, P, 14)["units"] == a["units"]
+    assert not set(v.compare({k: S[k] for k in ("old", "learns")}, P[:1], 14)["units"]) & set(a["units"])
+    assert v.report()["certified_improvements"] == []

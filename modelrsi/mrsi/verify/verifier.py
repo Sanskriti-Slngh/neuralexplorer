@@ -73,7 +73,7 @@ class Verifier:
         self.guarded = {p: self._sha(p) for p in guarded}
         self.store = VersionStore(self.log, base)
         self.next = {"screen": 0, "probation": 0, "certify": 0}
-        self.scores, self.decisions = {}, {}
+        self.scores, self.decisions, self.comparisons = {}, {}, {}
         for r in self.log.rows:
             d = r["data"]
             if r["kind"] == "open":
@@ -82,6 +82,9 @@ class Verifier:
                 self._drew(d)
             elif r["kind"] == "score":
                 self.scores[(d["decision"], d["unit"])] = d["values"]
+            elif r["kind"] == "compare":
+                self.comparisons[d["id"]] = d
+                self.next["probation"] = max(self.next["probation"], d["units"][-1] + 1)
             elif r["kind"] == "close":
                 self.decisions[d["id"]]["result"] = d["result"]
 
@@ -277,6 +280,34 @@ class Verifier:
             s.rollback(why)
         return outcome  # inconclusive: stays on probation, may be continued later
 
+    def compare(self, systems, pairs, n):
+        """Frozen systems, all on the same n fresh streams. pairs: [[new, old], ...]. Certifies nothing. Asking again for the same systems
+        returns to the same streams, so a comparison cannot be redrawn until it looks good."""
+        for s in systems.values():
+            validate_system(s)
+        pairs = [list(p) for p in pairs]
+        if n < 5 or not pairs or any(len(p) != 2 or set(p) - set(systems) for p in pairs):
+            raise StoreError("a comparison needs known systems and at least 5 streams")
+        key = digest([systems, pairs, n])
+        if key not in self.comparisons:
+            a = self.next["probation"]
+            self.log.append("compare", id=key, systems=systems, pairs=pairs, units=list(range(a, a + n)))
+            self.comparisons[key] = self.log.rows[-1]["data"]
+            self.next["probation"] = a + n
+        rows = []
+        for u in self.comparisons[key]["units"]:
+            self._guard()
+            rows.append({k: self.ev(s, "probation", u) for k, s in systems.items()})
+        out = {"units": self.comparisons[key]["units"], "scores": {k: {m: [r[k][m] for r in rows] for m in (*METRICS, "cost")} for k in systems}, "pairs": {}}
+        for k, reference in pairs:
+            d = {m: [r[k][m] - r[reference][m] for r in rows] for m in METRICS}
+            out["pairs"][f"{k} vs {reference}"] = {
+                "change": {m: [round(f, 4) for f in (statistics.mean(x), bound(x, -1, .975), bound(x, 1, .975))] for m, x in d.items()},
+                "kind_of_change": "inert" if all(r[k]["behaviour"] == r[reference]["behaviour"] for r in rows) else describe_change(d, self.rules.margin),
+                "cost_ratio": round(sum(r[k]["cost"] for r in rows) / sum(r[reference]["cost"] for r in rows), 3)}
+        self.log.append("compared", id=key, result=out["pairs"])
+        return out
+
     def rollback(self, why, to=None):
         return self.store.rollback(why, to)
 
@@ -304,7 +335,7 @@ def _recv(c):
 
 
 GENERATOR_CALLS = {"submit", "public"}
-EXPERIMENTER_CALLS = GENERATOR_CALLS | {"screen", "probation", "certify", "rollback", "report"}
+EXPERIMENTER_CALLS = GENERATOR_CALLS | {"screen", "probation", "certify", "compare", "rollback", "report"}
 
 
 def _serve(gen, exp, factory, kwargs):
