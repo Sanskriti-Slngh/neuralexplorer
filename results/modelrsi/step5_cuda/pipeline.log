@@ -33,3 +33,26 @@ Traceback (most recent call last):
     assert hits, f"no cached record for learner {row['learner']}"
            ^^^^
 AssertionError: no cached record for learner 0
+=== resumed after a failed d2a lookup (likely a race with a data sync); base and heldout already complete
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+=== d2a-smoke Thu Dec 31 10:56:53 UTC 2026
+Traceback (most recent call last):
+  File "/root/modelrsi/scripts/step5.py", line 416, in <module>
+    d2a(smoke=cmd.endswith("smoke"))
+  File "/root/modelrsi/scripts/step5.py", line 103, in d2a
+    recs = {r["learner"]: cached_record(r, ROOT) for r in todo}
+                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modelrsi/scripts/step5.py", line 77, in cached_record
+    assert hits, f"no cached record for learner {row['learner']}"
+           ^^^^
+AssertionError: no cached record for learner 0
+=== resumed after fixing the digest comparison (commit above)
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+=== d2a-smoke Thu Dec 31 10:58:30 UTC 2026
+gen 0 24 6
+=== d2a Thu Dec 31 10:58:55 UTC 2026
+gen 1 17 3
+gen 2 8 2
+gen 3 9 3
+gen 4 11 5
+gen 6 8 2
