@@ -83,7 +83,7 @@ def ask():
                 for i in range(REPLIES):
                     meta.append({"fault": n, "set": kind, "left_out": out, "i": i})
                     jobs.append(prompt(sys_, t, [], None, MENU, random.Random(f"{out}/{i}")))
-    led, B = Ledger(f"{OUT}/gpu_ledger.jsonl", 8000), 48
+    led, B = Ledger(f"{OUT}/gpu_ledger.jsonl", 8500), 48
     got = LocalLLM().saved_batches([{"prompts": jobs[a:a + B], "temperature": 0.7, "seed": 5000 + a} for a in range(0, len(jobs), B)], f"{X}/replies_raw.jsonl", led, "exploratory replies")
     with open(f"{X}/replies.jsonl", "w") as f:
         for m, q, t in zip(meta, jobs, got):

@@ -37,7 +37,7 @@ def ask():
     open_experiment("h2/diagnosis")
     assert os.path.exists(f"{OUT}/verdict.json"), "the preregistered verdict comes first"
     os.makedirs(X, exist_ok=True)
-    main, led = [json.loads(l)["s"] for l in open(f"{OUT}/replies_raw.jsonl")], Ledger(f"{OUT}/gpu_ledger.jsonl", 8000)
+    main, led = [json.loads(l)["s"] for l in open(f"{OUT}/replies_raw.jsonl")], Ledger(f"{OUT}/gpu_ledger.jsonl", 8500)
     for k, (b, items) in enumerate(build(json.load(open(f"{OUT}/runs.json"))).items()):
         f = f"{X}/{b.replace(', ', '_').replace(' ', '_')}"
         if os.path.exists(f"{f}.jsonl"):
