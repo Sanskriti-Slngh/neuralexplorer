@@ -20,14 +20,14 @@ from srsi_lrsi import metrics
 from srsi_lrsi.head import HIST_DIM, MODES, N_HIST, ImprovementHead, flat_edit, observe
 from srsi_lrsi.ledger import accept_binding, make_ledger
 from srsi_lrsi.metatrain import surrogate
-from srsi_lrsi.sources import ARCMINI_ROOT, Capability, LearnerTask, ReservedVault, TaskSource, VaultError
+from srsi_lrsi.sources import ARCMINI_ROOT, Capability, LearnerTask, ReservedVault, TaskSource, VaultError, open_stream
 from srsi_lrsi.stream import Stream
 from srsi_lrsi.trm_lite import TRMConfig, TRMLite, decode_grid, encode_grid
 from srsi_lrsi.verifier import HeadEvaluator, Verifier
 
 PKG = Path(__file__).resolve().parents[1] / "srsi_lrsi"
 TINY = dict(d=32, heads=2, n_sup=2, H_cycles=1, L_cycles=1)
-CFG = dict(K=2, batch=4, n_aug=2, buffer=2, k_prob=2, e_window=1, retention_every=3, retention_tasks=1)
+CFG = dict(K=2, batch=4, n_aug=2, buffer=2, k_prob=2, e_window=1, retention_every=3, retention_tasks=1, head_update=True)
 ROLESEQ = ["V", "V", "E", "V", "V", "E"]
 torch.set_num_threads(2)
 
@@ -37,18 +37,14 @@ def uids6():
 
 
 def make(tmp, roles, replay=None, put=None, spec=None, mode="traj", sB=1.0, cfg=None, n=None):
-    vault = ReservedVault(roles)
-    if put is not None:
-        orig = vault._put
-        vault._put = lambda uid, pair: orig(uid, put(uid, pair))
-    src = TaskSource.arcmini("lifetime", vault)
+    src, vault = open_stream("lifetime", roles, reserved_transform=put)
     model = TRMLite(TRMConfig(**TINY), seed=0)
     head = ImprovementHead(model, mode=mode, d_h=16, rank=2, seed=0)
     with torch.no_grad():
         head.s_B.fill_(sB)                       # tests only: non-zero proposals without meta-training
     port, ctl = EV.start(spec or EV.arcmini_spec("lifetime"))
     u = list(roles)[: n or len(roles)]
-    S = Stream(model, head, src, u, port, tmp, cfg={**CFG, **(cfg or {})}, replay=replay, log=lambda *_: None)
+    S = Stream(model, head, src, vault, u, port, tmp, cfg={**CFG, **(cfg or {})}, replay=replay, log=lambda *_: None)
     return S, ctl, vault
 
 
@@ -170,7 +166,7 @@ def test_04_head_generates_persistent_edit(tmp_path):
 # ---------------------------------------------------------------- 5. verification on held-out demonstrations; role checks
 def test_05_verifier_uses_only_heldout_V_evidence(base_run):
     S, vault = base_run["S"], base_run["vault"]
-    roles = {u: vault.role(u) for u in S.uids}
+    roles = vault.roles()
     for purpose, uid, role in S.verifier.evidence:
         assert role == "V" and roles[uid] == "V"
     for purpose, uid, role in S.heval.evidence:
@@ -250,11 +246,11 @@ def test_09_data_roles(base_run):
     S, vault = base_run["S"], base_run["vault"]
     for d in S.decisions:
         if d["kind"] == "v1":
-            assert all(vault.role(x) == "V" for x in d["units"])
+            assert all(vault.roles()[x] == "V" for x in d["units"])
         if d["kind"] == "head_window":
-            assert all(vault.role(x) == "E" for _, x in d["units"])
+            assert all(vault.roles()[x] == "E" for _, x in d["units"])
     log = vault.access_log
-    assert log and all(vault.role(uid) == role for role, uid, _ in log)
+    assert log and all(vault.roles()[uid] == role for role, uid, _ in log)
     v_units = {uid for role, uid, _ in log if role == "V"}; e_units = {uid for role, uid, _ in log if role == "E"}
     assert not v_units & e_units
 
@@ -430,34 +426,56 @@ def test_17_resume_reproduces(tmp_path, base_run):
 
 
 # ---------------------------------------------------------------- 18. adversarial isolation of h(sigma)
-def _walk(obj, seen, depth=0):
-    if id(obj) in seen or depth > 6:
-        return []
+def _walk(obj, seen, found, arrays, depth=0, skip=()):
+    """Every object reachable from obj (attributes, slots, dict values, sequence items), excluding `skip` subtrees.
+    Collects vaults/capabilities in `found` and numpy arrays in `arrays`."""
+    if id(obj) in seen or depth > 40 or any(obj is x for x in skip):
+        return
     seen.add(id(obj))
     if isinstance(obj, (ReservedVault, Capability)):
-        return [obj]
-    found = []
-    vals = []
+        found.append(obj); return
+    if isinstance(obj, np.ndarray):
+        arrays.append(obj); return
+    if isinstance(obj, (torch.Tensor, str, bytes, int, float, bool, type(None))) or callable(obj) and not hasattr(obj, "__dict__"):
+        return
     if isinstance(obj, dict):
-        vals = list(obj.values())
-    elif isinstance(obj, (list, tuple)):
+        vals = list(obj.keys()) + list(obj.values())
+    elif isinstance(obj, (list, tuple, set, frozenset)):
         vals = list(obj)
-    elif hasattr(obj, "__dict__"):
-        vals = list(vars(obj).values())
+    else:
+        vals = []
+        if hasattr(obj, "__dict__"):
+            vals += list(vars(obj).values())
+        for sl in getattr(type(obj), "__slots__", ()):
+            if hasattr(obj, sl):
+                vals.append(getattr(obj, sl))
+        if hasattr(obj, "__self__"):                                                   # bound methods expose their object
+            vals.append(obj.__self__)
     for v in vals:
-        if isinstance(v, (torch.Tensor, np.ndarray, str, int, float)):
-            continue
-        found += _walk(v, seen, depth + 1)
-    return found
+        _walk(v, seen, found, arrays, depth + 1, skip)
+
+
+def _reserved_pairs(vault):
+    return {u: vault._store[u] for u in vault._store}
 
 
 def test_18_reserved_demonstration_isolation(tmp_path, base_run):
     S, vault = base_run["S"], base_run["vault"]
-    # (1) no reference to the vault or a capability from learner-side objects
-    for t in S.tasks.values():
-        assert not _walk(t, set())
-    assert not _walk(S.head, set()) and not _walk(S.model, set())
-    v_uid = [x for x in S.uids if vault.role(x) == "V"][0]; e_uid = [x for x in S.uids if vault.role(x) == "E"][0]
+    # (1) everything reachable from the Stream except the two evidence services: no vault, no capability, no reserved array
+    found, arrays = [], []
+    _walk(S, set(), found, arrays, skip=(S.verifier, S.heval))
+    assert not found, found
+    visible = {(a.shape, a.tobytes()) for t in S.tasks.values() for x, y in t.demos for a in (x, y)} | \
+              {(a.shape, a.tobytes()) for t in S.tasks.values() for a in t.test_inputs}
+    reach = {(a.shape, a.tobytes()) for a in arrays if a.dtype == np.int8}
+    for uid, (x, y) in _reserved_pairs(vault).items():
+        for a in (x, y):
+            k = (a.shape, a.tobytes())
+            assert k not in reach or k in visible, f"reserved array of {uid} reachable from learner-side state"
+    f2, _ = [], []
+    _walk(S.verifier, set(), f2, [])
+    assert any(isinstance(x, ReservedVault) for x in f2) and any(isinstance(x, Capability) for x in f2)   # positive control
+    v_uid = [x for x in S.uids if vault.roles()[x] == "V"][0]; e_uid = [x for x in S.uids if vault.roles()[x] == "E"][0]
     with pytest.raises(VaultError):
         vault.open(None, v_uid)
     with pytest.raises(VaultError):
@@ -530,3 +548,110 @@ def test_18b_isolation_test_detects_a_planted_leak(tmp_path, monkeypatch):
         return (rng.integers(0, 10, (h, w)).astype(np.int8), rng.integers(0, 10, (w, h)).astype(np.int8))
     B, cb, _ = make(tmp_path / "b", roles, replay=A.replay_log(), put=poison); B.run(); close(cb)
     assert any(a["head_input_digest"] != b["head_input_digest"] for a, b in zip(A.records, B.records))
+
+
+# ---------------------------------------------------------------- 18c. ingestion-time separation in the source itself
+def test_18c_source_holds_no_reserved_demonstration():
+    u = uids6(); roles = dict(zip(u, ROLESEQ))
+    src, vault = open_stream("lifetime", roles)
+    raw = {}
+    with gzip.open(ARCMINI_ROOT / "visible" / "lifetime.jsonl.gz", "rt") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["uid"] in roles:
+                raw[r["uid"]] = r["demos"]
+    found, arrays = [], []
+    _walk(src, set(), found, arrays)
+    assert not found and not any(isinstance(v, ReservedVault) for v in vars(src).values())
+    for uid in u:
+        rec = src._records[uid]["demos"]
+        assert len(rec) == len(raw[uid]) - 1                                           # one fewer than the file
+        hx, hy = vault._store[uid]
+        assert np.array_equal(hx, np.asarray(raw[uid][-1][0])) and np.array_equal(hy, np.asarray(raw[uid][-1][1]))
+        for x, y in rec:
+            assert not (np.array_equal(x, hx) and np.array_equal(y, hy))
+        assert len(src.load(uid).demos) == len(raw[uid]) - 1
+    with pytest.raises(VaultError):
+        src.load_full(u[0])                                                             # no full-record path on a role source
+    assert not hasattr(vault, "_put")                                                   # the vault cannot be refilled after ingestion
+    assert src.load(u[0]).demos[0][0] is not src._records[u[0]]["demos"][0][0]          # tasks get copies, not the source's arrays
+
+
+# ---------------------------------------------------------------- 20. permitted feedback channel; 21. forbidden signals blocked
+def test_20_feedback_whitelist_and_channel():
+    from srsi_lrsi.feedback import V1_CODES, Feedback, ForbiddenFeedback, history_row
+    for ev in ("v1:provisional", "v1:reject", "v1:no_evidence", "v1:busy", "settle:commit", "settle:revert"):
+        Feedback(0, ev)
+    for bad in ("gain", "v1:0.0123", "settle:0.5", 0.3, torch.tensor(1.0), None):
+        with pytest.raises(ForbiddenFeedback):
+            Feedback(0, bad)
+    with pytest.raises(ForbiddenFeedback):
+        history_row(0.1, [0.3], 0, 12)                                                  # raw numbers never enter
+    with pytest.raises(ForbiddenFeedback):
+        history_row(0.1, [torch.tensor([0.2])], 0, 12)
+    with pytest.raises(ForbiddenFeedback):
+        history_row(torch.tensor(0.1), [], 0, 12)
+    r1 = history_row(0.1, [Feedback(3, "v1:provisional")], 3, 12)
+    r2 = history_row(0.1, [Feedback(3, "v1:reject")], 3, 12)
+    assert r1 != r2                                                                     # the discrete channel carries information
+    src = TaskSource.arcmini("lifetime"); t = src.load_full(src.uids()[0])
+    m = TRMLite(TRMConfig(**TINY)); _, _, obs = observe(m, t, K=2)
+    H = ImprovementHead(m, d_h=16, rank=2); H.set_weight_norms(m); _warm(H, obs)
+    h1 = torch.zeros(N_HIST, HIST_DIM); h2 = h1.clone(); h1[-1] = torch.tensor(r1); h2[-1] = torch.tensor(r2)
+    a1, b1, _ = H(obs, h1); a2, b2, _ = H(obs, h2)
+    assert not torch.equal(flat_edit(a1, b1), flat_edit(a2, b2))                       # and the head can use it
+
+
+def test_21_forbidden_signals_cannot_reach_the_head(tmp_path, base_run, monkeypatch):
+    """Perturb every raw verifier and head-evaluator score (gains and losses), keeping the decisions replayed: head inputs and
+    proposals must not change. Every history row in the run and in its checkpoint uses only permitted codes."""
+    from srsi_lrsi.feedback import SETTLE_CODES, V1_CODES
+    from srsi_lrsi.verifier import _Scorer
+    S = base_run["S"]
+    real = _Scorer.score
+
+    def noisy(self, task, vid, purpose, probe_tag=None):
+        l, e = real(self, task, vid, purpose, probe_tag)
+        return l + 17.0 + 0.01 * len(purpose), (not e)
+    monkeypatch.setattr(_Scorer, "score", noisy)
+    u = uids6()
+    S2, c2, _ = make(tmp_path / "noisy", dict(zip(u, ROLESEQ)), replay=S.replay_log())
+    S2.run(); close(c2)
+    for a, b in zip(S.records, S2.records):
+        assert all(a[k] == b[k] for k in SYS_KEYS), a["pos"]
+        assert a["feedback"] == b["feedback"]
+    st = torch.load(base_run["dir"] / "run" / "state.pt", weights_only=False)
+    for hist in (S.hist, st["hist"]):
+        for row in hist.tolist():
+            assert row[1] in set(V1_CODES.values()) | {0.0} and row[2] in set(SETTLE_CODES.values()) | {0.0}
+    assert all(set(r["feedback"]) <= {"v1:provisional", "v1:reject", "v1:no_evidence", "v1:busy", "settle:commit", "settle:revert"} for r in S.records)
+
+
+def test_18d_audit_detects_the_original_leak_paths(base_run):
+    """Detector sanity for the reachability audit: re-plant each leak path the code review found (a vault reference kept on
+    the source, a bound vault.role method on the Stream, the full demonstration list kept in source records). Each must be
+    flagged by the same audit test 18 uses."""
+    S, vault = base_run["S"], base_run["vault"]
+    uid = next(u for u in S.uids if vault.roles()[u] == "V")
+    hx, hy = vault._store[uid]
+    visible = {(a.shape, a.tobytes()) for t in S.tasks.values() for x, y in t.demos for a in (x, y)} | \
+              {(a.shape, a.tobytes()) for t in S.tasks.values() for a in t.test_inputs}
+
+    def audit():
+        found, arrays = [], []
+        _walk(S, set(), found, arrays, skip=(S.verifier, S.heval))
+        reach = {(a.shape, a.tobytes()) for a in arrays if a.dtype == np.int8}
+        leaked = [k for k in ((hx.shape, hx.tobytes()), (hy.shape, hy.tobytes())) if k in reach and k not in visible]
+        return found, leaked
+    assert audit() == ([], [])
+    for plant, undo in (
+            (lambda: setattr(S.source, "_vault", vault), lambda: delattr(S.source, "_vault")),
+            (lambda: setattr(S, "role", vault.role), lambda: delattr(S, "role")),
+            (lambda: S.source._records[uid].__setitem__("full_demos", (hx.copy(), hy.copy())), lambda: S.source._records[uid].pop("full_demos"))):
+        plant()
+        try:
+            found, leaked = audit()
+            assert found or leaked, "the audit missed a planted leak path"
+        finally:
+            undo()
+    assert audit() == ([], [])

@@ -22,7 +22,7 @@ from srsi_lrsi import evaluator as EV  # noqa: E402
 from srsi_lrsi import fast_state as FS  # noqa: E402
 from srsi_lrsi.head import ImprovementHead, observe  # noqa: E402
 from srsi_lrsi.ledger import accept_binding  # noqa: E402
-from srsi_lrsi.sources import ReservedVault, TaskSource  # noqa: E402
+from srsi_lrsi.sources import open_stream  # noqa: E402
 from srsi_lrsi.stream import Stream, _att_digest, _h  # noqa: E402
 from srsi_lrsi.trm_lite import TRMConfig, TRMLite  # noqa: E402
 
@@ -42,13 +42,12 @@ def main():
     model = TRMLite(TRMConfig(**ck["config"])); model.load_state_dict(ck["state"]); model = model.to(a.device)
     hs = torch.load(R / "head_smoke.pt", weights_only=False)
     head = ImprovementHead(model, mode="traj"); head.load_state_dict(hs["traj"]["state"]); head = head.to(a.device)
-    vault = ReservedVault(pre["roles"])
-    src = TaskSource.arcmini("lifetime", vault)
+    src, vault = open_stream("lifetime", pre["roles"])
     port, ctl = EV.start(EV.arcmini_spec("lifetime"))
     out = R / "demo"; shutil.rmtree(out, ignore_errors=True)
     lines = [f"# S0 prototype transcript ({time.strftime('%Y-%m-%d %H:%M')})", "",
              f"Preregistration: runs_lrsi/s0/stream_prereg.json, sha256 {pre_sha}.", ""]
-    S = Stream(model, head, src, pre["uids"], port, out, cfg=pre["config"], device=a.device, log=lambda s: (print(s, flush=True), lines.append("    " + s)))
+    S = Stream(model, head, src, vault, pre["uids"], port, out, cfg=pre["config"], device=a.device, log=lambda s: (print(s, flush=True), lines.append("    " + s)))
     S.run()
 
     # ---------------- requirement 8: carry an accepted modification into a second, different problem

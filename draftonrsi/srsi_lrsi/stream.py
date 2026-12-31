@@ -1,7 +1,7 @@
 """Lifetime runner (design §6; S0 plan §3.3).
 
 For each task, in preregistered order:
-  1. load          LearnerTask; the reserved demonstration goes to the vault
+  1. load          LearnerTask from the source (the reserved demonstration was split off at ingestion, sources.open_stream)
   2. deploy        the provisional version if a probation is open, else the committed head
   3. observe       adapt on LearnerTask.demos; trajectories before and after; gradients            [learner side]
   4. solve         augmentation vote on the test inputs; submit (receipt only)                     [learner side]
@@ -13,8 +13,10 @@ For each task, in preregistered order:
   9. retention     every `retention_every` tasks, re-solve the first tasks: checkpoint receipts (P2)
  10. record
 
-Learner-side code (steps 3-5) receives only the LearnerTask. The vault capabilities live inside the Verifier and the
-HeadEvaluator. `replay` (isolation test only) substitutes the verifier's decisions and the head-update parameters from an
+Learner-side code (steps 3-5) receives only the LearnerTask, the model, the head and the history. The vault and its
+capabilities live only inside the Verifier and the HeadEvaluator; the Stream keeps no reference to the vault, only a plain copy
+of the public role table. Verifier-derived information reaches the learner's inputs only as whitelisted discrete
+`feedback.Feedback` events, encoded by `feedback.history_row`. `replay` (isolation test only) substitutes the verifier's decisions and the head-update parameters from an
 earlier run. These are the two sanctioned channels from h(sigma) to later state; with them replayed, learner-side computation
 must not change when h changes.
 """
@@ -23,7 +25,6 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import math
 import time
 from pathlib import Path
 
@@ -31,13 +32,14 @@ import numpy as np
 import torch
 
 from srsi_lrsi import fast_state as FS
+from srsi_lrsi.feedback import Feedback, history_row
 from srsi_lrsi.head import HIST_DIM, N_HIST, digest_inputs, flat_edit, observe
 from srsi_lrsi.ledger import accept_binding, make_ledger
 from srsi_lrsi.metatrain import surrogate_step
 from srsi_lrsi.verifier import HeadEvaluator, Verifier
 
 DEFAULTS = dict(K=16, batch=8, n_aug=8, buffer=4, k_prob=2, e_window=2, delta_r=0.02, head_lr=1e-3, retention_every=6,
-                retention_tasks=2, swap_test=True, head_update=True, d_max=0.30)
+                retention_tasks=2, swap_test=True, head_update=False, d_max=0.30)   # head_update: the J_dep parameter channel (stage S4 only)
 
 
 def _h(*arrs):
@@ -70,16 +72,16 @@ class Timer:
 
 
 class Stream:
-    def __init__(self, model, head, source, uids, port, run_dir, cfg=None, device="cpu", replay=None, log=print):
+    def __init__(self, model, head, source, vault, uids, port, run_dir, cfg=None, device="cpu", replay=None, log=print):
         self.model, self.head, self.source, self.uids, self.port = model, head, source, list(uids), port
         self.cfg = {**DEFAULTS, **(cfg or {})}
         self.device, self.replay, self.log = device, replay, log
         self.dir = Path(run_dir); self.dir.mkdir(parents=True, exist_ok=True)
         self.ledger = make_ledger(model, self.dir / "ledger", d_max=self.cfg["d_max"])
-        vault = source._vault                                     # the runner owns the vault; learner code never receives it
+        # the vault goes only to the evidence services; the Stream keeps a plain copy of the (public) role table
         self.verifier = Verifier(model, self.ledger, vault, vault.capability("V"), port, self.cfg, device)
         self.heval = HeadEvaluator(model, self.ledger, vault, vault.capability("E"), port, self.cfg, device)
-        self.role = vault.role
+        self.roles = vault.roles()
         self.opt = torch.optim.Adam(head.parameters(), lr=self.cfg["head_lr"])
         self.hist = torch.zeros(N_HIST, HIST_DIM, device=device)
         self.records, self.decisions, self.prob, self.timer = [], [], None, Timer()
@@ -108,7 +110,7 @@ class Stream:
         with self.timer("load"):
             task = self.source.load(uid)
         self.tasks[uid] = task
-        role = self.role(uid)
+        role = self.roles.get(uid)
         rec = {"pos": pos, "uid": uid, "role": role, "order": []}
         dep = self.deployed()
         with self.timer("ledger"):
@@ -201,10 +203,14 @@ class Stream:
         t_book = time.perf_counter()
         if role == "V":
             self.verifier.add(task)
-        # history tokens carry DECISIONS only (the sanctioned channel), never gains or scores computed from reserved targets
-        acc = 1.0 if (rec["v1"]["decision"] == "provisional") else 0.0
-        settled = (1.0 if rec["settle"]["commit"] else -1.0) if "settle" in rec else 0.0
-        self._push_hist([math.log10(rec["proposal_norm"] + 1e-12) / 10, acc, settled, pos / max(1, len(self.uids))])
+        # history: whitelisted discrete feedback only (srsi_lrsi.feedback); never gains, losses or other scores
+        v1 = rec["v1"]
+        v1_event = ("v1:busy" if v1.get("reason") == "probation busy" else
+                    "v1:no_evidence" if v1.get("reason") == "no V evidence yet" else
+                    "v1:provisional" if v1["decision"] == "provisional" else "v1:reject")
+        events = [Feedback(pos, v1_event)] + ([Feedback(pos, "settle:commit" if rec["settle"]["commit"] else "settle:revert")] if "settle" in rec else [])
+        rec["feedback"] = [e.event for e in events]
+        self._push_hist(history_row(float(rec["proposal_norm"]), events, pos, len(self.uids)))
         self.timer.t["bookkeeping"] = self.timer.t.get("bookkeeping", 0.0) + time.perf_counter() - t_book
         if (pos + 1) % self.cfg["retention_every"] == 0:
             with self.timer("retention"):

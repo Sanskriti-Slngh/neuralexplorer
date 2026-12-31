@@ -1,19 +1,23 @@
 """Learner-visible task sources, the reserved-demonstration vault, and role capabilities (S0 plan §3.2).
 
-Isolation by construction:
-- `TaskSource.load(uid)` returns a `LearnerTask`. Its demos EXCLUDE the reserved demonstration h(sigma), which goes into the
-  `ReservedVault`. The LearnerTask holds no reference to the vault.
-- `ReservedVault.open(cap, uid)` returns h(sigma) only for a capability of the task's own role. Exactly one capability per
-  role is issued, to the verifier (V) or the head evaluator (E). Every access is logged.
-- Test OUTPUTS are never read here. Only the evaluator process (srsi_lrsi.evaluator) and the meta-trainer, for training
-  partitions only (srsi_lrsi.metatrain), open privileged files.
+Isolation is enforced at INGESTION (revision after the S0 code review):
+- `open_stream(partition, roles)` reads the visible file once. For every role task it splits the last demonstration h(sigma)
+  off BEFORE anything is stored. The `TaskSource` keeps only the learner-visible demonstrations; the reserved pairs go only into
+  a new `ReservedVault`.
+- The source holds no reference to the vault and no raw file lines (a sha256 provenance tag only).
+- A training source (`TaskSource.arcmini(partition)`, no roles) has no vault at all.
+- `ReservedVault.open(cap, uid)` returns h(sigma) only for a capability of the task's own role.
+  - Exactly one capability per role is issued, to the Verifier (V) or the HeadEvaluator (E).
+  - Every access is logged.
+- Test OUTPUTS are never read here. Only the evaluator process (srsi_lrsi.evaluator) and, for training partitions only, the
+  meta-trainer (srsi_lrsi.metatrain) open privileged files.
 """
 from __future__ import annotations
 
 import gzip
 import hashlib
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -65,9 +69,11 @@ class VaultError(PermissionError):
 
 
 class ReservedVault:
-    def __init__(self, roles: dict):
+    """Holds the reserved demonstrations, filled once at ingestion. There is no method to add pairs later."""
+
+    def __init__(self, roles: dict, reserved: dict):
         self._roles = dict(roles)                     # uid -> "V" | "E"
-        self._store = {}
+        self._store = {u: (x.copy(), y.copy()) for u, (x, y) in reserved.items()}
         self._tokens = {r: object() for r in ROLES}
         self._issued = set()
         self.access_log = []
@@ -80,74 +86,102 @@ class ReservedVault:
         self._issued.add(role)
         return Capability(role, self._tokens[role])
 
-    def _put(self, uid, pair):
-        self._store[uid] = pair
-
     def open(self, cap, uid, purpose=""):
         if not isinstance(cap, Capability) or cap._token is not self._tokens.get(cap.role):
             raise VaultError("invalid capability")
         if self._roles.get(uid) != cap.role:
             raise VaultError(f"capability {cap.role} cannot open {uid} (role {self._roles.get(uid)})")
         if uid not in self._store:
-            raise VaultError(f"{uid} not loaded")
+            raise VaultError(f"{uid} has no reserved demonstration")
         self.access_log.append((cap.role, uid, purpose))
         x, y = self._store[uid]
         return x.copy(), y.copy()
 
+    def roles(self):
+        """A plain copy of the public role table (holding it gives no access to the vault)."""
+        return dict(self._roles)
+
     def role(self, uid):
+        """For the evidence services, which hold the vault; the Stream uses its own copy of the table instead."""
         return self._roles.get(uid)
 
 
 class TaskSource:
-    """Reads ONLY visible records. For a task with a role, the last demonstration is moved into the vault."""
+    """Learner-visible records only. Built by `open_stream` (with roles) or `TaskSource.arcmini/arcagi1` (training, no roles)."""
 
-    def __init__(self, records: dict, source: str, vault: ReservedVault | None):
-        self._records, self.source, self._vault = records, source, vault
+    def __init__(self, records: dict, source: str, has_roles: bool):
+        self._records, self.source, self.has_roles = records, source, has_roles
 
-    @classmethod
-    def arcmini(cls, partition, vault=None, root=ARCMINI_ROOT, check_manifest=True):
+    @staticmethod
+    def _read_arcmini(partition, root, check_manifest):
         path = Path(root) / "visible" / f"{partition}.jsonl.gz"
         if check_manifest:
             man = json.loads((Path(root) / "manifest.json").read_text())
             want = man["files"].get(f"visible/{partition}.jsonl.gz")
             if want is None or _sha(path) != want:
                 raise RuntimeError(f"ARC-Mini v3 {partition}: file does not match manifest.json")
-        recs = {}
         with gzip.open(path, "rt") as f:
             for line in f:
                 r = json.loads(line)
-                recs[r["uid"]] = {"demos": r["demos"], "test_inputs": [r["query"]], "sha": hashlib.sha256(line.encode()).hexdigest()}
-        return cls(recs, f"arcmini_v3/{partition}", vault)
+                yield r["uid"], r["demos"], [r["query"]], hashlib.sha256(line.encode()).hexdigest()
 
-    @classmethod
-    def arcagi1(cls, split, vault=None, root=ARCAGI1_ROOT):
+    @staticmethod
+    def _read_arcagi1(split, root):
         if split not in ("training", "dev"):
             raise VaultError("ARC-AGI-1 confirmation tasks are sealed (srsi_lrsi.ingest_arcagi1.unseal)")
-        recs = {}
         with gzip.open(Path(root) / "visible" / f"{split}.jsonl.gz", "rt") as f:
             for line in f:
                 r = json.loads(line)
-                recs[r["uid"]] = {"demos": r["demos"], "test_inputs": r["test_inputs"], "sha": hashlib.sha256(line.encode()).hexdigest()}
-        return cls(recs, f"arcagi1/{split}", vault)
+                yield r["uid"], r["demos"], r["test_inputs"], hashlib.sha256(line.encode()).hexdigest()
+
+    @classmethod
+    def _build(cls, rows, name, roles=None, reserved_transform=None):
+        recs, reserved = {}, {}
+        for uid, demos, tests, sha in rows:
+            demos = [(_grid(a), _grid(b)) for a, b in demos]
+            if roles is not None and uid in roles:
+                if len(demos) < 2:
+                    raise ValueError(f"{uid}: a role task needs >= 2 demonstrations")
+                pair = demos[-1]
+                if reserved_transform is not None:                 # isolation tests only: substitute the reserved content
+                    pair = reserved_transform(uid, pair)
+                reserved[uid] = pair
+                demos = demos[:-1]                                  # the reserved pair never enters the source
+            recs[uid] = {"demos": tuple(demos), "test_inputs": tuple(_grid(x) for x in tests), "sha": sha}
+        src = cls(recs, name, roles is not None)
+        return (src, ReservedVault(roles, reserved)) if roles is not None else src
+
+    @classmethod
+    def arcmini(cls, partition, root=ARCMINI_ROOT, check_manifest=True):
+        """A training source (no roles, no vault): all demonstrations are visible."""
+        return cls._build(cls._read_arcmini(partition, root, check_manifest), f"arcmini_v3/{partition}")
+
+    @classmethod
+    def arcagi1(cls, split, root=ARCAGI1_ROOT):
+        return cls._build(cls._read_arcagi1(split, root), f"arcagi1/{split}")
 
     def uids(self):
         return list(self._records)
 
     def load(self, uid) -> LearnerTask:
         r = self._records[uid]
-        demos = [(_grid(a), _grid(b)) for a, b in r["demos"]]
-        if self._vault is not None and self._vault.role(uid) is not None:
-            if len(demos) < 2:
-                raise ValueError(f"{uid}: a role task needs >= 2 demonstrations")
-            self._vault._put(uid, demos[-1])
-            demos = demos[:-1]
-        return LearnerTask(uid=uid, demos=tuple(demos), test_inputs=tuple(_grid(x) for x in r["test_inputs"]),
-                           source=self.source, provenance=r["sha"])
+        return LearnerTask(uid=uid, demos=tuple((x.copy(), y.copy()) for x, y in r["demos"]),
+                           test_inputs=tuple(x.copy() for x in r["test_inputs"]), source=self.source, provenance=r["sha"])
 
     def load_full(self, uid):
-        """Training partitions only (pretraining / meta-training): all demonstrations, no vault involvement."""
-        if self._vault is not None:
-            raise VaultError("load_full is for training partitions without roles")
-        r = self._records[uid]
-        return LearnerTask(uid=uid, demos=tuple((_grid(a), _grid(b)) for a, b in r["demos"]),
-                           test_inputs=tuple(_grid(x) for x in r["test_inputs"]), source=self.source, provenance=r["sha"])
+        """Training sources only (pretraining / meta-training): every demonstration."""
+        if self.has_roles:
+            raise VaultError("load_full is for training sources without roles")
+        return self.load(uid)
+
+
+def open_stream(partition, roles, root=ARCMINI_ROOT, reserved_transform=None):
+    """A stream source and its vault. The reserved demonstration of each role task is split off at ingestion."""
+    rows = TaskSource._read_arcmini(partition, root, True)
+    rows = [r for r in rows if r[0] in roles]                       # only the stream's tasks are ingested
+    return TaskSource._build(rows, f"arcmini_v3/{partition}", roles=roles, reserved_transform=reserved_transform)
+
+
+def open_stream_arcagi1(split, roles, root=ARCAGI1_ROOT, reserved_transform=None):
+    rows = [r for r in TaskSource._read_arcagi1(split, root) if r[0] in roles]
+    return TaskSource._build(rows, f"arcagi1/{split}", roles=roles, reserved_transform=reserved_transform)
