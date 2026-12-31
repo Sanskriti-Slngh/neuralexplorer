@@ -27,7 +27,7 @@ def run():
     from mrsi.lifetime import run_lifetime
     from mrsi.model import Reasoner
     from mrsi.record import Recorder
-    led = Ledger(f"{OUT}/gpu_ledger.jsonl", 2300)
+    led = Ledger(f"{OUT}/gpu_ledger.jsonl", 2400)  # amended 2026-12-30 (approved): 2,300 -> 2,400 to run kit_1003 only; see RUN_NOTES.md
     led.check()
     R, done = Reasoner(), {r["key"] for r in rows(f"{OUT}/runs.jsonl")}
     for f, k, s in JOBS:

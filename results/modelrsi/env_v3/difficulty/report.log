@@ -1,0 +1,19 @@
+concepts 28
+familiar_valid_curve {"0": [0.0, 0.0, 0.0], "6": [0.045, 0.024, 0.068], "12": [0.244, 0.161, 0.332], "18": [0.344, 0.246, 0.455], "24": [0.387, 0.28, 0.501]}
+unseen_valid_curve {"0": [0.0, 0.0, 0.0], "6": [0.013, 0.001, 0.028], "12": [0.092, 0.04, 0.152], "18": [0.192, 0.091, 0.308], "24": [0.223, 0.109, 0.356]}
+familiar valid {"mean": [0.387, 0.278, 0.501], "ops": 0.229, "seq": 0.281, "digits": 0.312, "pipe": 0.615, "graph": 0.135, "dp": 0.167, "kit": 0.969}
+familiar answer {"mean": [0.473, 0.372, 0.577], "ops": 0.281, "seq": 0.344, "digits": 0.333, "pipe": 0.625, "graph": 0.177, "dp": 0.583, "kit": 0.969}
+familiar valid, checked {"mean": [0.673, 0.534, 0.804], "ops": 0.854, "seq": 0.969, "digits": 1.0, "pipe": 0.615, "graph": 0.135, "dp": 0.167, "kit": 0.969}
+unseen valid {"mean": [0.223, 0.109, 0.351], "ops": 0.062, "seq": 0.094, "digits": 0.021, "pipe": 0.354, "graph": 0.062, "dp": 0.01, "kit": 0.958}
+unseen answer {"mean": [0.314, 0.207, 0.438], "ops": 0.167, "seq": 0.188, "digits": 0.062, "pipe": 0.427, "graph": 0.104, "dp": 0.292, "kit": 0.958}
+unseen valid, checked {"mean": [0.452, 0.298, 0.615], "ops": 0.333, "seq": 0.979, "digits": 0.469, "pipe": 0.354, "graph": 0.062, "dp": 0.01, "kit": 0.958}
+pair valid {"mean": [0.583, 0.312, 0.844], "pipe": 0.25, "kit": 0.917}
+long valid {"mean": [0.244, 0.121, 0.387], "ops": 0.062, "seq": 0.094, "digits": 0.021, "pipe": 0.458, "graph": 0.062, "dp": 0.01, "kit": 1.0}
+unseen steps {"mean": [0.386, 0.279, 0.499], "ops": 0.128, "seq": 0.214, "digits": 0.205, "pipe": 0.563, "graph": 0.176, "dp": 0.458, "kit": 0.958}
+v1 valid [familiar, unseen] {"graph": [0.39, 0.0], "digits": [0.44, 0.0], "ops": [0.53, 0.04], "pipe": [0.6, 0.24], "kit": [0.92, 0.86], "seq": [0.32, 0.01], "dp": [0.49, 0.0]}
+criteria {"D0": [0.0, true], "D1": [["graph", "dp"], false], "D2": [0.387, 0.223, true], "D3": [["digits", "dp"], true], "D4": [0.225, false]}
+seconds_per_concept 68.1
+v2 [familiar valid, unseen valid] {"ops": [0.323, 0.021], "seq": [0.281, 0.042], "digits": [0.51, 0.0], "pipe": [0.604, 0.365], "graph": [0.208, 0.0], "dp": [0.021, 0.0], "kit": [0.812, 0.75]}
+differences from v2 above .15 ["digits", "kit"]
+unseen failures that are arithmetic slips {"ops": [82, 90], "seq": [86, 87], "digits": [79, 94], "pipe": [0, 62], "graph": [0, 90], "dp": [0, 95], "kit": [0, 4]}
+verdict_passed false
