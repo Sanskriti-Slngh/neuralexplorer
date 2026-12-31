@@ -83,7 +83,10 @@ def test_01_learner_never_sees_test_outputs(base_run):
     assert set(LearnerTask.__dataclass_fields__) == {"uid", "demos", "test_inputs", "source", "provenance"}
     bad = [p for p in base_run["opened"] if "/privileged/" in p or "/sealed/" in p]
     assert not bad, bad
-    allowed = {"evaluator.py", "metatrain.py", "ingest_arcagi1.py"}
+    # evaluator: scores; metatrain / pretrain: TRAINING-partition targets only (refuse others); ingest: writes the stores;
+    # gateb: passes the development targets path to the evaluator PROCESS (its prediction step opens none: test_lrsi_s1 audit);
+    # synthetic: writes synthetic test stores
+    allowed = {"evaluator.py", "metatrain.py", "ingest_arcagi1.py", "pretrain.py", "gateb.py", "synthetic.py"}
     for f in PKG.glob("*.py"):
         tree = ast.parse(f.read_text())
         docs = {id(n.body[0].value) for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef))
