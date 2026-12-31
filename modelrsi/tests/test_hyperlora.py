@@ -350,3 +350,21 @@ def test_normgrad_arm_and_momentum_fit(tmp_path):
     ng, pd = mx.random.normal((1000,)), mx.random.normal((1000,))
     f = RUN.momentum_fit(0.3 * ng + 0.7 * pd, ng, pd)
     assert abs(f["fit_a"] - 0.3) < 1e-4 and abs(f["fit_b"] - 0.7) < 1e-4 and f["fit_r2"] > 0.9999
+
+
+def test_score_every_and_interference_tracking(tmp_path):
+    """Training-phase accuracy only at every N-th training concept; held-out scoring and per-pass losses unchanged; every concept
+    records its initial and final lookahead loss and the chunk-start / chunk-end recovery trajectory."""
+    out = str(tmp_path / "e")
+    run_main(["--arm", "adamw", "--tiny", "--out", out, "--train-units", "300", "--eval-units", "300", "--max-concepts", "5", "--score-every", "2"])
+    s, rows = read(out)
+    tr = [c for c in s["concepts"] if c["phase"] == "train"]
+    ev = [c for c in s["concepts"] if c["phase"] == "eval"]
+    assert [c["final_iid"] is not None for c in tr] == [False, True, False]
+    assert all(len(c["curve"]) == 5 and c["aulc_iid"] is not None and "end_iid" in c for c in ev)
+    assert len(rows) == 5 * 24
+    for c in s["concepts"]:
+        mine = [r for r in rows if r["ci"] == c["ci"]]
+        assert c["look_initial"] == pytest.approx(mine[0]["look_pre"], abs=1e-4) and c["look_final"] == pytest.approx(mine[-1]["look_post"], abs=1e-4)
+        assert len(c["chunk_pre"]) == len(c["chunk_post"]) == 4
+        assert c["chunk_post"][0] == pytest.approx([r for r in mine if r["k"] == 0][-1]["look_post"], abs=1e-4)

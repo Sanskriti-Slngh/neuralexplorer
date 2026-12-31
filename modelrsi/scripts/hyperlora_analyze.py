@@ -11,7 +11,7 @@ import sys
 
 import numpy as np
 
-ARMS = ["gen", "const", "adamw", "adamw2x", "noedit", "const_crashed_c7"]
+ARMS = ["gen", "const", "adamw", "adamw2x", "noedit", "const_crashed_c7", "persist", "reset", "adamw13", "normgrad"]
 
 
 def load(d, arm):
@@ -34,22 +34,32 @@ def boot(x, n=10000, seed=0):
 def main(d):
     A = {a: load(d, a) for a in ARMS}
     A = {a: v for a, v in A.items() if v}
-    t = json.load(open(f"{d}/timing_gen/summary.json"))
-    n_t = t["passes"]
-    sec = {"lfb": t["timing"]["learner_grad"] / n_t, "gen_fwd": t["timing"]["gen_forward"] / n_t, "meta": t["timing"]["meta_backward"] / n_t}
-    out = {"isolated_seconds_per_pass": {k: round(v, 4) for k, v in sec.items()}, "peak_memory_gb_isolated": t["peak_memory_gb"]}
+    iso = os.path.exists(f"{d}/timing_gen/summary.json")       # Stage 1: concurrent arms, so seconds come from the isolated timing run
+    if iso:
+        t = json.load(open(f"{d}/timing_gen/summary.json"))
+        n_t = t["passes"]
+        sec = {"lfb": t["timing"]["learner_grad"] / n_t, "gen_fwd": t["timing"]["gen_forward"] / n_t, "meta": t["timing"]["meta_backward"] / n_t}
+        out = {"isolated_seconds_per_pass": {k: round(v, 4) for k, v in sec.items()}, "peak_memory_gb_isolated": t["peak_memory_gb"]}
+    else:                                                     # Stage 2: sequential arms, each arm's own measured training compute (t_train)
+        out = {"compute_source": "each arm's own measured t_train (sequential runs)"}
 
     def compute(a, phase):
         rows = [r for r in A[a]["rows"] if r["phase"] == phase]
         n = len(rows)
         if a == "noedit":
             return 0.0, 0.0
-        if a in ("gen", "const"):
-            lfb = n * (2 if phase == "train" else 1)
-            s = lfb * sec["lfb"] + n * sec["gen_fwd"] + (n * sec["meta"] if phase == "train" else 0)
+        gen_like = a in ("gen", "const", "persist", "reset")
+        lfb = n * (2 if phase == "train" and gen_like else 1)
+        if not iso:
+            allr = A[a]["rows"]
+            t_end_train = max((r["t_train"] for r in allr if r["phase"] == "train"), default=0.0)
+            t_end = max((r["t_train"] for r in allr), default=0.0)
+            return lfb, (t_end_train if phase == "train" else t_end - t_end_train)
+        if gen_like:
+            s_ = lfb * sec["lfb"] + n * sec["gen_fwd"] + (n * sec["meta"] if phase == "train" else 0)
         else:
-            lfb, s = n, n * sec["lfb"]
-        return lfb, s
+            s_ = n * sec["lfb"]
+        return lfb, s_
 
     per = {}
     for a in A:
@@ -59,8 +69,9 @@ def main(d):
         look = lambda ph: [np.mean([r["look_post"] for r in rows if r["phase"] == ph and r["ci"] == c["ci"]]) for c in (tr if ph == "train" else ev)]
         ctr, cev = compute(a, "train"), compute(a, "eval")
         per[a] = {
-            "train_end_acc": [round((c["final_iid"] + c["final_ood"]) / 2, 3) for c in tr],
-            "train_mean_end_acc": round(float(np.mean([(c["final_iid"] + c["final_ood"]) / 2 for c in tr])), 4) if tr else None,
+            "train_end_acc": [round((c["final_iid"] + c["final_ood"]) / 2, 3) for c in tr if c["final_iid"] is not None],
+            "train_mean_end_acc": round(float(np.mean([(c["final_iid"] + c["final_ood"]) / 2 for c in tr if c["final_iid"] is not None])), 4)
+                                  if any(c["final_iid"] is not None for c in tr) else None,
             "train_mean_look": round(float(np.mean(look("train"))), 4) if tr else None,
             "eval_aulc": [round((c["aulc_iid"] + c["aulc_ood"]) / 2, 4) for c in ev],
             "eval_final": [round((c["final_iid"] + c["final_ood"]) / 2, 4) for c in ev],
@@ -94,28 +105,66 @@ def main(d):
     def metric(x, ci, key):
         c = byci[x][ci]
         if key == "end_acc":
-            return (c["final_iid"] + c["final_ood"]) / 2
+            return None if c["final_iid"] is None else (c["final_iid"] + c["final_ood"]) / 2
+        if key in ("look_initial", "look_final"):
+            return c.get(key)
         if key == "aulc":
             return (c["aulc_iid"] + c["aulc_ood"]) / 2
         if key == "look":
             return float(np.mean(looks[x][ci]))
     cmp = {}
-    for a_, b_ in (("gen", "const"), ("gen", "adamw"), ("gen", "noedit"), ("const", "noedit"), ("adamw", "noedit"), ("gen", "adamw2x"), ("adamw2x", "adamw"), ("const", "adamw")):
+    for a_, b_ in (("gen", "const"), ("gen", "adamw"), ("gen", "noedit"), ("const", "noedit"), ("adamw", "noedit"), ("gen", "adamw2x"), ("adamw2x", "adamw"), ("const", "adamw"),
+                   ("persist", "reset"), ("persist", "adamw"), ("persist", "adamw13"), ("persist", "normgrad"), ("reset", "adamw"), ("reset", "normgrad"),
+                   ("normgrad", "adamw"), ("adamw13", "adamw")):
         if a_ not in A or b_ not in A:
             continue
         for ph in ("train", "eval"):
             common = sorted(ci for ci in byci[a_] if ci in byci[b_] and byci[a_][ci]["phase"] == ph)
             if not common:
                 continue
-            keys = ("end_acc", "look") + (("aulc",) if ph == "eval" else ())
-            cmp[f"{a_}-{b_}/{ph}"] = {"n": len(common), **{k: boot([metric(a_, ci, k) - metric(b_, ci, k) for ci in common]) for k in keys},
-                                       "means": {k: [round(float(np.mean([metric(a_, ci, k) for ci in common])), 4), round(float(np.mean([metric(b_, ci, k) for ci in common])), 4)] for k in keys}}
+            keys = ("end_acc", "look", "look_initial", "look_final") + (("aulc",) if ph == "eval" else ())
+            res = {"n": len(common)}
+            for k in keys:
+                pairs = [(metric(a_, ci, k), metric(b_, ci, k)) for ci in common]
+                pairs = [(x, y) for x, y in pairs if x is not None and y is not None]
+                if pairs:
+                    res[k] = boot([x - y for x, y in pairs])
+                    res[f"{k}_means"] = [round(float(np.mean([x for x, _ in pairs])), 4), round(float(np.mean([y for _, y in pairs])), 4), len(pairs)]
+            cmp[f"{a_}-{b_}/{ph}"] = res
     out["paired"] = cmp
 
+    # interference and recovery: lookahead loss at each new concept's start and end, and the chunk-start trajectory, per arm and phase
+    out["interference"] = {}
+    for x in A:
+        for ph in ("train", "eval"):
+            cs = [c for c in A[x]["s"]["concepts"] if c["phase"] == ph and "look_initial" in c]
+            if cs:
+                out["interference"][f"{x}/{ph}"] = {"initial": boot([c["look_initial"] for c in cs]), "final": boot([c["look_final"] for c in cs]),
+                                                    "chunk_pre_mean": [round(float(np.mean([c["chunk_pre"][j] for c in cs])), 4) for j in range(len(cs[0]["chunk_pre"]))],
+                                                    "initial_first_half_vs_second_half": [round(float(np.mean([c["look_initial"] for c in cs[:len(cs) // 2]])), 4),
+                                                                                          round(float(np.mean([c["look_initial"] for c in cs[len(cs) // 2:]])), 4)]}
+    # momentum-like behaviour: fit of each update on (-g, previous update), and the memory probes (eval phase)
+    out["momentum"] = {}
+    for x in A:
+        for ph in ("train", "eval"):
+            rs = [r for r in A[x]["rows"] if r["phase"] == ph and "fit_b" in r]
+            if rs:
+                out["momentum"][f"{x}/{ph}"] = {k: boot([r[k] for r in rs]) for k in ("fit_a", "fit_b", "fit_r2", "cos_prev", "cos_negg")}
+                md = [r["mix_diag"] for r in rs if r.get("mix_diag")]
+                if md:
+                    out["momentum"][f"{x}/{ph}"]["mix_diag_mean"] = [round(float(v), 5) for v in np.mean(np.array(md), axis=0)]
+        pr = [r for r in A[x]["rows"] if "look_noprev" in r]
+        if pr:
+            out["momentum"][f"{x}/memory_probes"] = {"n": len(pr),
+                "noprev_minus_actual": boot([r["look_noprev"] - r["look_post"] for r in pr]),
+                "resetstate_minus_actual": boot([r["look_resetstate"] - r["look_post"] for r in pr if "look_resetstate" in r]) if any("look_resetstate" in r for r in pr) else None}
+
     # state dependence: own edit vs an edit generated from an earlier concept's inputs, at the same learner state
-    if "gen" in A:
-        m = [r for r in A["gen"]["rows"] if "look_mismatched" in r]
-        out["input_dependence"] = {"n": len(m), "own_post_minus_mismatched": boot([r["look_post"] - r["look_mismatched"] for r in m]),
+    for g_ in [x for x in ("gen", "persist", "reset") if x in A]:
+        m = [r for r in A[g_]["rows"] if "look_mismatched" in r]
+        if not m:
+            continue
+        out[f"input_dependence_{g_}"] = {"n": len(m), "own_post_minus_mismatched": boot([r["look_post"] - r["look_mismatched"] for r in m]),
                                    "own_gain": boot([r["look_pre"] - r["look_post"] for r in m]),
                                    "mismatched_gain": boot([r["look_pre"] - r["look_mismatched"] for r in m]),
                                    "cosine_own_vs_mismatched": boot([r["cos_mismatched"] for r in m])}

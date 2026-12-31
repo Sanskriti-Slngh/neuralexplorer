@@ -172,6 +172,8 @@ def main():
     ap.add_argument("--ledger", default=None)
     ap.add_argument("--cap-s", type=float, default=1800)
     ap.add_argument("--max-concepts", type=int, default=0, help="smoke: stop after this many concepts")
+    ap.add_argument("--score-every", type=int, default=1, help="training phase: score accuracy only at every N-th training concept "
+                    "(N-1, 2N-1, ...); held-out (eval) scoring and per-pass losses are unaffected")
     ap.add_argument("--tiny", action="store_true", help="tiny random model (tests and plumbing only)")
     ap.add_argument("--updates", type=int, default=BUD.updates, help="updates per chunk; adamw with 12 = AdamW-2x, the equal-compute control "
                     "(the generator's training passes cost two learner forward+backward passes)")
@@ -202,7 +204,7 @@ def main():
                [("eval", u, c) for u in a.eval_units for c in E.concepts_for("gen_select", u)]
     if a.max_concepts:
         concepts = concepts[:a.max_concepts]
-    meta = {"arm": a.arm, "state": a.state, "window": a.window, "stride": a.stride, "train_units": a.train_units, "eval_units": a.eval_units,
+    meta = {"arm": a.arm, "state": a.state, "window": a.window, "stride": a.stride, "score_every": a.score_every, "train_units": a.train_units, "eval_units": a.eval_units,
             "meta_lr": a.meta_lr, "d": a.d, "updates": a.updates, "cap": a.cap, "tiny": a.tiny, "budget": BUD.__dict__,
             "gen_params": G.n_params() if G else 0, "lora_params": sum(v.size for v in flat(R.adapter()).values()),
             "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
@@ -255,11 +257,13 @@ def main():
         history = [[] for _ in train]
         curve = [(0, *score(c, iid, ood))] if phase == "eval" else []
         losses, p = [], 0
+        chunk_pre, chunk_post = [], []                         # interference / recovery: lookahead loss at each chunk start and end
         for k in range(BUD.chunks):
             pool, lb = train[:(k + 1) * BUD.chunk], look_batch(look, k)
             t0 = time.perf_counter()
             pre = loss_only(R, lb)
             timing["look_loss"] += time.perf_counter() - t0
+            chunk_pre.append(round(pre, 5))
             for u in range(BUD.updates):
                 idx, mem = sel.select_examples(pool, history, BUD.batch)
                 exs = [pool[i] for i in idx] + mem
@@ -381,10 +385,12 @@ def main():
                 append(rows_path, row)
                 step += 1
                 p += 1
+            chunk_post.append(round(pre, 5))                    # after the chunk's last update (pre now holds its post loss)
             if phase == "eval":
                 curve.append((step, *score(c, iid, ood)))
         sel.update_memory(train, history)
-        if phase == "train":
+        n_train_seen = sum(1 for x in concepts[:ci + 1] if x[0] == "train")
+        if phase == "train" and n_train_seen % a.score_every == 0:
             curve.append((step, *score(c, iid, ood)))
         if G is not None:
             stash = stash_now
@@ -392,7 +398,9 @@ def main():
         drift = max(float(np.abs(np.array(now[kk], dtype=np.float64) - shadow[kk]).max()) for kk in shadow)
         scale = max(float(np.sqrt(np.mean(shadow[kk] ** 2))) for kk in shadow)
         rec = {"ci": ci, "phase": phase, "unit": unit, "family": fam, "kind": kind, "curve": curve,
-               "final_iid": curve[-1][1], "final_ood": curve[-1][2],
+               "final_iid": curve[-1][1] if curve else None, "final_ood": curve[-1][2] if curve else None,
+               "look_initial": chunk_pre[0], "look_final": chunk_post[-1], "chunk_pre": chunk_pre, "chunk_post": chunk_post,
+               "train_initial": losses[0] if losses else None, "train_final": losses[-1] if losses else None,
                "aulc_iid": aulc([(s, i) for s, i, _ in curve]) if len(curve) > 1 else None,
                "aulc_ood": aulc([(s, o) for s, _, o in curve]) if len(curve) > 1 else None,
                "shadow_drift": drift, "param_rms_max": scale, "finite": all(bool(mx.isfinite(v).all()) for v in now.values()),
