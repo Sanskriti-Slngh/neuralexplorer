@@ -12,11 +12,12 @@ sys.path.insert(0, os.path.dirname(__file__))
 from mrsi.ledger import Ledger, OverBudget, append, rows  # noqa: E402
 from mrsi.verify.spec import digest  # noqa: E402
 
+os.environ.setdefault("STEP5_ROOT", os.path.join(os.path.dirname(__file__), "../../results/modelrsi/step5_cuda"))
 ROOT = os.path.join(os.path.dirname(__file__), "../../results/modelrsi/step5_pilot")
-S5 = os.path.join(os.path.dirname(__file__), "../../results/modelrsi/step5")
+S5 = os.environ["STEP5_ROOT"]                    # the Step 5 training reports and priors of the machine that runs the pilot (CUDA)
 ART = os.path.join(os.path.dirname(__file__), "../../results/modelrsi/gen_artifacts")
 CAP, BUDGET, LEARNERS = 12_000, 400.0, (100, 101)
-ORDER = ["G2", "R-only", "N-only", "G3", "B-hpo", "B-rand", "G1", "B-default", "G2-8", "G4"]
+ORDER = ["G2", "R-only", "N-only", "G3", "B-tpe", "B-sh", "B-rand", "G1", "B-default", "G2-8", "G4"]   # Amendment 1
 
 
 class TransientLLM:
@@ -83,8 +84,11 @@ def make_arm(name, R, ev, G):
     from mrsi.gen.unified import UnifiedGenerator
     if name == "B-rand":
         return RandomSearch(R), {}
-    if name == "B-hpo":
+    if name == "B-sh":                                   # successive halving (was "B-hpo")
         return RandomSearch(R, n=8), {"probe_first": True, "n_probe": 8, "probe": CostedProbe(ShortRunProbe(ev.R, tasks2))}
+    if name == "B-tpe":                                  # Amendment 1: conventional optimiser (TPE) over the same operator space
+        from mrsi.gen.policies import TPE
+        return TPE(R), {}
     if name == "B-default":
         return FixedBundle(R), {}
     if name == "G1":
@@ -140,9 +144,9 @@ def run(arms=None, smoke=False):
         for u, (i, (start, changes)) in enumerate(learners.items()):
             if (name, i) in done:
                 continue
-            try:
-                led.check(900)
-            except OverBudget as e:
+            try:                                         # the wall-clock SAFETY cap is checked only between whole arm-learner runs:
+                led.check(900)                           # an arm is never cut short, so matched experimental budgets (BUDGET, in the
+            except OverBudget as e:                      # evaluator's units) stay identical across arms
                 print("stopped at the cap:", e); use_registry(None); return
             t = time.perf_counter()
             try:

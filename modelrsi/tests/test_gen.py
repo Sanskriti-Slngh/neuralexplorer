@@ -51,8 +51,9 @@ class StubLLM:
         self.prompts.append(prompt)
         return {"thought": "replay is low and earlier concepts are forgotten", "texts": self.replies[:n], "tokens": {"prefill": 900, "thought": 120, "answers": 300}}
 
-    def embed(self, prefix, candidates):
-        return [[float(len(c) % 7)] * 8 for c in candidates]
+    def embed(self, prefix, candidates, numeric=None, with_tokens=False):
+        h = [[float(len(c) % 7)] * 8 for c in candidates]
+        return (h, 100 + 10 * len(candidates)) if with_tokens else h
 
 
 REPLY = json.dumps({"proposals": [
@@ -199,3 +200,29 @@ def test_a_supplied_hidden_state_projection_is_kept_and_used():
     g2 = UnifiedGenerator(StubLLM([REPLY] * 2), default_registry(), K=2, use_hidden=True, value=trained)
     with pytest.raises(ValueError):
         g2.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0)
+
+
+def test_generator_cost_counts_decode_prefill_and_embeddings():
+    from mrsi.gen.unified import MS_FWD, MS_GEN
+    g = UnifiedGenerator(StubLLM([REPLY] * 2), default_registry(), K=2, use_hidden=True)
+    x = g.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0)
+    emb = x["generator_tokens"]["embedding"]
+    assert emb > 0 and abs(x["generator_cost"] - (MS_GEN * (120 + 300) + MS_FWD * (900 + emb)) / 1000) < 1e-9
+
+
+def test_tpe_baseline_learns_to_prefer_what_worked():
+    from mrsi.gen.policies import TPE
+    from mrsi.improve import improve_budget
+    t = TPE(default_registry(), pool=16, min_obs=2)
+    improve_budget(copy.deepcopy(BASE), t, fake_run, [0], budget=120.0, seed=3, checks=2)
+    assert len(t.obs) >= 4
+    good = max(t.obs, key=lambda o: o[1])[0]
+    x = t.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=9)
+    assert "tpe" in x["ranked"][0] and x["ranked"][0]["tpe"] >= x["ranked"][-2].get("tpe", 0)
+
+
+def test_extra_candidates_are_scored_like_the_models_own():
+    g = UnifiedGenerator(StubLLM([REPLY]), default_registry(), K=1, use_hidden=True)
+    x = g.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0, extra=[[("memory.retrieve@1", {"value": 4})]])
+    ex = [c for c in x["ranked"] if c.get("source") == "extra"]
+    assert len(ex) == 1 and "lcb" in ex[0] and ex[0]["gen_index"] == 1000 and len(ex[0]["features"]) == len(x["ranked"][0]["features"])

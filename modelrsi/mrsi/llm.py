@@ -85,8 +85,9 @@ class LLMServer:
     def info(self):
         return self.request({"mode": "info"})
 
-    def embed(self, prefix, candidates, numeric=None):
-        return self.request({"mode": "embed", "prefix": prefix, "candidates": candidates, "numeric": numeric})["hidden"]
+    def embed(self, prefix, candidates, numeric=None, with_tokens=False):
+        r = self.request({"mode": "embed", "prefix": prefix, "candidates": candidates, "numeric": numeric})
+        return (r["hidden"], r.get("tokens", 0)) if with_tokens else r["hidden"]
 
     def close(self):
         if self.p.poll() is None:
@@ -307,12 +308,14 @@ def embed_job(model, tok, j):
         pre = list(pre) + list(after or [])
         cache = make_prompt_cache(model)
         model.model(mx.array(pre)[None], cache=cache)
-    out = []
+    out, n = [], cache[0].offset
     for c in j["candidates"]:
         cc = _copy.deepcopy(cache)
-        h = model.model(mx.array(tok.encode(c, add_special_tokens=False) or [tok.eos_token_id])[None], cache=cc)[0, -1].astype(mx.float32)
+        ids = tok.encode(c, add_special_tokens=False) or [tok.eos_token_id]
+        n += len(ids)
+        h = model.model(mx.array(ids)[None], cache=cc)[0, -1].astype(mx.float32)
         out.append([round(float(x), 5) for x in h.tolist()])
-    return {"hidden": out}
+    return {"hidden": out, "tokens": n}                 # forward tokens computed (prefix once + every candidate), for compute accounting
 
 
 def _key(job):

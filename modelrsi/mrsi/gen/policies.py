@@ -121,5 +121,61 @@ class LegacyAdapter:
             s = _legal(self.R, system, [(k, {"value": x["value"]})])
             if s is not None:
                 out.insert(0, {"changes": [(k, {"value": x["value"]})], "system": s, "source": "legacy"})
-        toks = sum(len(t) for t in x.get("replies", [])) / 4
-        return {"ranked": out, "generator_cost": MS_GEN * toks / 1000}
+        gen = sum(len(t) for t in x.get("replies", [])) / 4               # the legacy server returns texts only: about 4 characters per token
+        pre = len(x.get("prompt", "")) / 4 * len(x.get("replies", []) or [1])  # its prompt is prefilled once per draft
+        return {"ranked": out, "generator_cost": (MS_GEN * gen + (1.05 / 3) * pre) / 1000, "cost_note": "legacy: tokens estimated from characters"}
+
+
+class TPE:
+    """Conventional optimisation baseline: a tree-structured Parzen estimator (TPE, Bergstra et al. 2011) over the same level-1
+    operator space, with no learned priors and no language model. Each round: sample a pool of random legal candidates, encode each as
+    (operator, normalised argument), score by l(x)/g(x) where l and g are kernel densities over the encodings of the best gamma share and
+    the rest of the candidates evaluated so far on this learner; propose the best-scoring ones. Cold start: random, until min_obs."""
+
+    def __init__(self, registry, pool=48, gamma=0.25, min_obs=3, bw=0.15):
+        self.R, self.pool, self.gamma, self.min_obs, self.bw, self.obs = registry, pool, gamma, min_obs, bw, []
+        self.keys = sorted(d.key for d in registry.view())
+
+    def _enc(self, changes):
+        x = np.zeros(2 * len(self.keys))
+        for k, a in changes:
+            i = self.keys.index(k) if k in self.keys else None
+            if i is None:
+                continue
+            x[2 * i] = 1.0
+            d = self.R.descriptor(k)
+            p = next(iter(d.params.values()), None)
+            v = next(iter(a.values()), None)
+            if p is not None and p.type in ("float", "int") and isinstance(v, (int, float)):
+                lo, hi = (np.log(p.lo), np.log(p.hi)) if p.log and p.lo > 0 else (p.lo, p.hi)
+                vv = np.log(v) if p.log and p.lo > 0 and v > 0 else v
+                x[2 * i + 1] = (vv - lo) / (hi - lo) if hi > lo else 0.0
+            elif p is not None and p.type == "choice":
+                x[2 * i + 1] = p.choices.index(v) / max(1, len(p.choices) - 1) if v in p.choices else 0.0
+        return x
+
+    def _density(self, X, x):
+        if not len(X):
+            return 1e-12
+        d2 = ((np.asarray(X) - x) ** 2).sum(1)
+        return float(np.mean(np.exp(-d2 / (2 * self.bw ** 2)))) + 1e-12
+
+    def propose(self, system, runs, log, seed, probes=None):
+        rng = random.Random(f"tpe/{seed}")
+        cands = random_candidates(self.R, system, rng, self.pool)
+        if len(self.obs) >= self.min_obs:
+            ys = sorted(y for _, y in self.obs)
+            cut = ys[-max(1, int(np.ceil(self.gamma * len(ys))))]          # the best gamma share counts as "good"
+            good = [x for x, y in self.obs if y >= cut]
+            bad = [x for x, y in self.obs if y < cut]
+            for c in cands:
+                e = self._enc(c["changes"])
+                c["tpe"] = self._density(good, e) / self._density(bad, e)
+            cands.sort(key=lambda c: -c["tpe"])
+        return {"ranked": cands + [{"changes": [], "system": system, "source": "none"}], "generator_cost": 0.0}
+
+    def learn(self, candidate, outcome, role):
+        if role != "practice":
+            raise ValueError("only practice outcomes may be learned from")
+        if candidate["changes"]:
+            self.obs.append((self._enc(candidate["changes"]), outcome))

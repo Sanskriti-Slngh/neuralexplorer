@@ -88,7 +88,10 @@ def load_streams(root, jsonl="d1_zoo.jsonl"):
     from ..evaluate import load_numeric
     out = []
     for r in (json.loads(l) for l in open(os.path.join(root, jsonl))):
-        num = load_numeric(r.get("numeric_path"))
+        p = r.get("numeric_path")
+        if p and not os.path.exists(p):              # records copied from another machine: same layout under this root's cache
+            p = os.path.join(root, "cache", "adapters", os.path.basename(os.path.dirname(p)), "numeric.npz")
+        num = load_numeric(p)
         recs = glob.glob(os.path.join(root, "cache", f"{r['pool']}_{r['unit']}_*.json"))
         recs = [p for p in recs if json.load(open(p)).get("system") == r["system_digest"]]
         if num is not None and recs:

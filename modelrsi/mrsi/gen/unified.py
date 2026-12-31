@@ -33,6 +33,7 @@ def _seed(*parts):
 
 
 MS_GEN = 2.1   # the evaluator's fixed price per generated token (evaluate.MS_GEN), so generator compute is in the same units
+MS_FWD = 1.05 / 3   # a forward-only token (prefill, hidden-state embedding): a third of the evaluator's training price (forward + backward)
 
 
 class UnifiedGenerator:
@@ -92,7 +93,9 @@ class UnifiedGenerator:
         return "\n".join(L)
 
     # ---- one generation
-    def propose(self, system, runs, log, seed, probes=None):
+    def propose(self, system, runs, log, seed, probes=None, extra=None):
+        """extra: further candidates ([changes]) scored in the SAME way (registry check, embedding, value model), e.g. for the
+        speculative-verification ablation; they keep source "extra" and come after the model's own in generator order."""
         rng, tm, t0 = np.random.default_rng(_seed("rank", seed)), {}, time.perf_counter()
         state = build_state(runs, system)
         tm["state_s"], t0 = time.perf_counter() - t0, time.perf_counter()
@@ -114,7 +117,8 @@ class UnifiedGenerator:
         default = self.memory.best_change()
         pool = [{"changes": [], "rationale": "no change", "source": "none"}] + \
                ([{"changes": default, "rationale": "best change across earlier practice", "source": "default"}] if default else []) + \
-               [{**p, "source": "model"} for p in props]
+               [{**p, "source": "model", "gen_index": k} for k, p in enumerate(props)] + \
+               [{"changes": [tuple(x) for x in ch], "rationale": "", "source": "extra", "gen_index": 1000 + k} for k, ch in enumerate(extra or [])]
         for c in pool:
             sig = json.dumps(sorted(c["changes"], key=lambda x: x[0]), sort_keys=True)
             if sig in seen:
@@ -134,9 +138,9 @@ class UnifiedGenerator:
         tm["registry_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         diversity = self._merge_functional(cands, system)
         tm["probe_s"], t0 = time.perf_counter() - t0, time.perf_counter()
-        hid = None
+        hid, emb_tokens = None, 0
         if self.use_hidden and len(cands) > 1:
-            hid = self.llm.embed(q, [json.dumps(c["changes"]) for c in cands], **({"numeric": num} if num else {}))
+            hid, emb_tokens = self.llm.embed(q, [json.dumps(c["changes"]) for c in cands], with_tokens=True, **({"numeric": num} if num else {}))
             if self._proj is None:
                 if self.value.n > 0:                # a trained value model must get the representation it was trained on
                     raise ValueError("use_hidden with a trained value model needs its fitted value_proj; refusing a random substitute")
@@ -154,11 +158,12 @@ class UnifiedGenerator:
             key = (lambda c: self.value.thompson(c["x"], rng)) if explore else (lambda c: c["lcb"])
             ranked = sorted(cands, key=key, reverse=True)
         gen_tokens = out["tokens"]["thought"] + out["tokens"]["answers"]
+        fwd_tokens = out["tokens"].get("prefill", 0) + emb_tokens            # computed prefill (reused prefix tokens cost nothing) + embeddings
         top = next((c for c in ranked if c["changes"]), None)
         self.last = {"state": state, "prompt": q}
         tm["rank_s"] = time.perf_counter() - t0
         r = {"timing": tm, "llm_timing": out.get("timing", {}), "prompt": q, "thought": out.get("thought", ""), "replies": out["texts"], "valid_drafts": len(props), "refused": refused, "gaps": gaps,
-             "diversity": diversity, "explored": explore, "generator_tokens": out["tokens"], "generator_cost": MS_GEN * gen_tokens / 1000,
+             "diversity": diversity, "explored": explore, "generator_tokens": {**out["tokens"], "embedding": emb_tokens}, "generator_cost": (MS_GEN * gen_tokens + MS_FWD * fwd_tokens) / 1000,
              "ranked": [{k: v for k, v in c.items() if k != "x"} | {"features": c["x"].tolist()} for c in ranked],
              "state_features": state.features.tolist(), "category_offered": None}
         if top:

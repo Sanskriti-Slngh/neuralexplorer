@@ -81,3 +81,33 @@ Same operator library (level 1 only; procedural construction and recursion disab
 - generator version digests (model, quantisation, code commit, registry descriptor hashes, bridge, adapter and head sha256);
 - GPU ledger;
 - negative results kept.
+
+## Amendment 1 (2026-12-31): prospective, before any pilot run or any Step 5 training
+**Why:** a code review found the issues listed below. The user approved moving D2, training and the pilot to a rented RTX 4090 (MLX CUDA backend; `results/modelrsi/cuda_bench/README.md`). Nothing of the pilot has run.
+
+1. **Backend.**
+   - Every paired comparison runs on one machine. D2, training and the whole pilot (all arms, the ablation and the sealed evaluations) run on CUDA, under `results/modelrsi/step5_cuda` and this directory.
+   - The Mac zoo (D1, `results/modelrsi/step5`) is reused **only as training data** and is preserved separately.
+   - Measured CUDA vs Mac differences: utility +0.031 ± 0.033 over 5 learners. That is why results from the two machines are never paired.
+   - D2 baselines are re-trained on CUDA (`d2-base`).
+2. **Gates use held-out CUDA learners.** The bridge and the weight head are trained on Mac `gen_zoo` learners and early-stopped on Mac `gen_select` learners at even positions. They are reported on the Mac `gen_select` learners at odd positions **and** on 6 held-out learners run on CUDA (`heldout`: zoo learners 40–45, pool `gen_select`).
+   - **G3 gate:** the bridge beats majority, shuffled, text and logistic regression on every predictive question **on the CUDA held-out learners**. Numerical agreement alone is not taken as transfer.
+   - **G4 weight-head gate:** the head's CUDA held-out relative error is below the constant edit's.
+   - Early stopping never uses the data that decides the gate.
+3. **Value model.** In its leave-one-learner-out validation, the hidden-state projection (principal components) is fitted inside each fold, without the held-out learner. The deployed projection is fitted on all D2 learners, none of which is a pilot learner.
+4. **All generator computation is charged** in the evaluator's units:
+   - decoded tokens at the decode price;
+   - prefill tokens actually computed, plus every hidden-state embedding token, at a forward price (1.05/3 ms per token, a third of the training price);
+   - the legacy generator by its prompt and replies, estimated from characters (flagged in its records).
+5. **Stronger conventional baseline B-tpe:** a tree-structured Parzen estimator (TPE) over the same level-1 operator space, with no learned priors and no language model (`gen.policies.TPE`). B-hpo is renamed **B-sh** (successive halving with short-run probes).
+   - **Order:** G2, R-only, N-only, G3, B-tpe, B-sh, B-rand, G1, B-default, G2-8, G4.
+   - **Contrasts:** G3 − B-hpo becomes **G3 − B-tpe** and **G3 − B-sh**.
+6. **Speculative-verification ablation** (`scripts/step5_ablation.py`, charged to this cap):
+   - **States:** 3 learners (zoo 100, 101, 102) on practice units 10–12.
+   - **Candidates:** one set per state, from the gated generator (G3 if it passes, else G2) plus 2 random and 2 weight-operator candidates. Every candidate is scored by the same value model, probed and **fully checked**.
+   - **Rankers on identical sets:** learned (value lower bound), random (mean of 200 orders), generator order, probe score, exhaustive.
+   - **Reported:** best verified gain against total verification cost (checks plus the ranker's own scoring cost), for every budget of 1..n checks. This replaces "top-1 vs top-2".
+7. **Matched budgets vs safety caps.**
+   - The experimental budget per arm and learner (400 evaluator units) is matched across arms and does not depend on hardware.
+   - The wall-clock safety cap (12,000 GPU-s, ledger) is checked only between whole arm-learner runs, so no arm is ever cut short.
+   - An arm that cannot start within the cap is reported as not run.

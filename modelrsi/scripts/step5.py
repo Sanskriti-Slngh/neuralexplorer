@@ -13,7 +13,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from mrsi.ledger import Ledger, OverBudget, append, rows  # noqa: E402
 from mrsi.verify.spec import digest  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(__file__), "../../results/modelrsi/step5")
+ROOT = os.environ.get("STEP5_ROOT", os.path.join(os.path.dirname(__file__), "../../results/modelrsi/step5"))       # this machine's records
+D1ROOT = os.environ.get("STEP5_D1", os.path.join(os.path.dirname(__file__), "../../results/modelrsi/step5"))      # the Mac zoo (read only here)
 CAP, PHASE = 20_500, {"D0": 400, "D1": 6_800, "D2": 9_100, "T": 4_200}
 
 
@@ -66,12 +67,12 @@ def d1(n=36, smoke=False):
 
 
 def _d1_rows():
-    return [r for r in rows(f"{ROOT}/d1_zoo.jsonl") if r["pool"] == "gen_zoo"]
+    return [r for r in rows(f"{D1ROOT}/d1_zoo.jsonl") if r["pool"] == "gen_zoo"]
 
 
-def cached_record(row):
+def cached_record(row, root=None):
     import glob
-    hits = [json.load(open(p)) for p in glob.glob(f"{ROOT}/cache/{row['pool']}_{row['unit']}_*.json")]
+    hits = [json.load(open(p)) for p in glob.glob(f"{root or D1ROOT}/cache/{row['pool']}_{row['unit']}_*.json")]
     hits = [h for h in hits if h.get("system") == row["system_digest"]]
     assert hits, f"no cached record for learner {row['learner']}"
     return hits[0]
@@ -98,7 +99,8 @@ def d2a(n=10, smoke=False):
     todo = [r for r in _d1_rows()[:1 if smoke else n] if r["learner"] not in done]
     if not todo:
         return
-    recs = {r["learner"]: cached_record(r) for r in todo}          # read from the D1 cache files; no model loaded
+    # Baselines: the learner's own practice run ON THIS MACHINE (d2-base), never a Mac record (cross-backend results are not paired)
+    recs = {r["learner"]: cached_record(r, ROOT) for r in todo}
     check(led, "D2", 120)
     t = time.perf_counter()
     try:
@@ -116,6 +118,56 @@ def d2a(n=10, smoke=False):
                 print("gen", row["learner"], round(time.perf_counter() - t1), len(x["ranked"]), flush=True)
     finally:
         led.charge(f"D2/{'smoke' if smoke else 'generate'}", time.perf_counter() - t)
+
+
+def d2_base(n=10, smoke=False):
+    """Recompute the D2 learners' baseline practice runs on this machine (same systems, pools, units as the Mac zoo)."""
+    led, ev = ledger(), evaluator()
+    for row in _d1_rows()[:1 if smoke else n]:
+        check(led, "D2", 200)
+        t = time.perf_counter()
+        try:
+            r = ev.run(row["system"], row["pool"], row["unit"])
+            append(f"{ROOT}/d2_base.jsonl", {"learner": row["learner"], "scores": r["scores"], "mac_scores": row["scores"], "gpu_s": round(time.perf_counter() - t, 1)})
+        finally:
+            led.charge(f"D2/base/{row['learner']}", time.perf_counter() - t)
+        print("base", row["learner"], round(time.perf_counter() - t), flush=True)
+
+
+def heldout(learners=(40, 41, 42, 43, 44, 45)):
+    """Held-out learners run on THIS machine, for testing whether the bridge and weight head trained on Mac data TRANSFER.
+    Pool gen_select, learner indices never used by the Mac zoo (it stops at 36). Charged to phase T."""
+    from mrsi.gen.zoo import healthy, zoo_learner
+    from mrsi.ops.builtin import default_registry
+    R, led, ev = default_registry(), ledger(), evaluator()
+    done = {r["learner"] for r in rows(f"{ROOT}/heldout.jsonl")}
+    for i in learners:
+        if i in done:
+            continue
+        system, changes = zoo_learner(i, R, base=None if i % 2 == 0 else healthy(R))
+        check(led, "T", 200)
+        t = time.perf_counter()
+        try:
+            r = ev.run(system, "gen_select", i)
+            append(f"{ROOT}/heldout.jsonl", {"learner": i, "pool": "gen_select", "unit": i, "changes": changes, "system": system,
+                                             "system_digest": digest(system), "scores": r["scores"], "numeric_path": r.get("numeric_path"), "gpu_s": round(time.perf_counter() - t, 1)})
+        finally:
+            led.charge(f"T/heldout/{i}", time.perf_counter() - t)
+        print("heldout", i, round(time.perf_counter() - t), flush=True)
+
+
+def _streams_split():
+    """Mac zoo streams (training: gen_zoo; selection: gen_select learners at even positions; Mac report: odd positions) and the
+    CUDA held-out streams (transfer report; the gates use these)."""
+    from mrsi.gen import numeric_qa as Q
+    mac = Q.load_streams(D1ROOT)
+    sel = sorted(l for l, p, _, _ in mac if p == "gen_select")
+    role = {l: ("select" if k % 2 == 0 else "report") for k, l in enumerate(sel)}
+    out = {"train": [], "select": [], "report": [], "cuda": []}
+    for st_ in mac:
+        out["train" if st_[1] == "gen_zoo" else role[st_[0]]].append(st_)
+    out["cuda"] = Q.load_streams(ROOT, "heldout.jsonl") if os.path.exists(f"{ROOT}/heldout.jsonl") else []
+    return out
 
 
 def d2b(smoke=False):
@@ -136,7 +188,7 @@ def d2b(smoke=False):
     probe = CostedProbe(ShortRunProbe(ev.R, tasks2))
     for g in gens:
         row = d1[g["learner"]]
-        base = _record(ev, row)
+        base = _record(ev, row)                    # this machine's own baseline (computed by d2_base; cached)
         rng = _r.Random(f"d2b/{g['learner']}")
         model = [c for c in g["candidates"] if _legal(R, row["system"], [tuple(x) for x in c["changes"]]) is not None]
         extra = random_candidates(R, row["system"], rng, 2)
@@ -182,58 +234,74 @@ def _sha(p):
 
 
 def t_bridge(steps=1500, smoke=False):
-    """B1: train the numeric bridge on gen_zoo learners, select on gen_select learners, report all controls. Decision (fixed now): the
-    bridge reads numbers for a predictive question if its held-out accuracy beats majority, shuffled, text and logreg."""
+    """B1 (Amendment 1): train on Mac gen_zoo learners; EARLY-STOP on Mac gen_select learners at even positions; report controls on the
+    Mac report learners (odd positions) and on held-out CUDA learners. The gate uses the CUDA held-out learners (the pilot's backend):
+    the bridge reads numbers for a predictive question if it beats majority, shuffled, text and logreg there."""
+    import collections
+
     from mlx_lm import load
 
     from mrsi.evaluate import N
     from mrsi.gen import numeric_qa as Q
     from mrsi.gen.train_bridge import controls, train
-    led = ledger()
-    tr, te, nums = Q.dataset(Q.load_streams(ROOT), N)
-    balance = {q: {"train": dict(__import__("collections").Counter(x["answer"] for x in tr if x["question"] == q)),
-                   "heldout": dict(__import__("collections").Counter(x["answer"] for x in te if x["question"] == q))} for q in Q.QUESTIONS}
-    print("items", len(tr), len(te), json.dumps(balance), flush=True)
+    led, S = ledger(), _streams_split()
+    def items(streams, base):
+        tr, te, nums = Q.dataset(streams, N)
+        return [{**x, "stream": x["stream"] + base} for x in tr + te], nums
+    sets, nums = {}, []
+    for k in ("train", "select", "report", "cuda"):
+        it, ns = items(S[k], len(nums))
+        sets[k], nums = it, nums + ns
+    balance = {k: {q: dict(collections.Counter(x["answer"] for x in v if x["question"] == q)) for q in Q.QUESTIONS} for k, v in sets.items()}
+    print("items", {k: len(v) for k, v in sets.items()}, flush=True)
+    if not sets["cuda"]:
+        raise SystemExit("no held-out CUDA learners: run `heldout` first")
     check(led, "T", 150 if smoke else 1200)
     os.makedirs(ART, exist_ok=True)
     out = f"{ART}/bridge_v1{'_smoke' if smoke else ''}.safetensors"
     t = time.perf_counter()
     try:
         model, tok = load("Qwen/Qwen3-1.7B")
-        bridge, curve, best = train(model, tok, tr, te, nums, steps=10 if smoke else steps, eval_every=5 if smoke else 250, out_path=out,
-                                    log=lambda m: print(m, flush=True))
-        c = controls(model, tok, bridge, tr, te, nums)
+        bridge, curve, best = train(model, tok, sets["train"], sets["select"], nums, steps=10 if smoke else steps, eval_every=5 if smoke else 250,
+                                    out_path=out, log=lambda m: print(m, flush=True))
+        rep = {k: controls(model, tok, bridge, sets["train"], sets[k], nums) for k in ("report", "cuda")}
     finally:
         led.charge(f"T/{'smoke' if smoke else 'bridge'}", time.perf_counter() - t)
-    pred = [q for q in ("falls", "solves", "keeps") if q in c["bridge"]]
-    reads = {q: c["bridge"][q] > max(c[k].get(q, 0.0) for k in ("majority", "shuffled", "text", "logreg")) for q in c["bridge"]}
-    rep = {"items": {"train": len(tr), "heldout": len(te)}, "balance": balance, "curve": curve, "best_step": best, "controls": c,
-           "reads_numbers": reads, "passes": all(reads.get(q, False) for q in pred), "weights": out, "weights_sha256": _sha(out),
-           "gpu_s": round(time.perf_counter() - t, 1)}
-    json.dump(rep, open(f"{ROOT}/t_bridge{'_smoke' if smoke else ''}.json", "w"), indent=1)
-    print(json.dumps({k: rep[k] for k in ("controls", "reads_numbers", "passes")}, indent=1))
+    def reads(c):
+        return {q: c["bridge"][q] > max(c[k].get(q, 0.0) for k in ("majority", "shuffled", "text", "logreg")) for q in c["bridge"]}
+    pred = [q for q in ("falls", "solves", "keeps") if q in rep["cuda"]["bridge"]]
+    r = {"items": {k: len(v) for k, v in sets.items()}, "balance": balance, "curve": curve, "best_step": best, "controls": rep,
+         "reads_numbers": {k: reads(v) for k, v in rep.items()}, "passes": all(reads(rep["cuda"]).get(q, False) for q in pred),
+         "passes_mac_report": all(reads(rep["report"]).get(q, False) for q in pred), "weights": out, "weights_sha256": _sha(out),
+         "gpu_s": round(time.perf_counter() - t, 1)}
+    json.dump(r, open(f"{ROOT}/t_bridge{'_smoke' if smoke else ''}.json", "w"), indent=1)
+    print(json.dumps({k: r[k] for k in ("controls", "reads_numbers", "passes", "passes_mac_report")}, indent=1))
 
 
 def t_residual(steps=2000, smoke=False):
-    """Weight-edit head, imitation stage (initialisation only). Decision (fixed now): usable only if its held-out relative error is
-    below the CONSTANT edit's (it must use the state)."""
-    from mrsi.gen import numeric_qa as Q
+    """Weight-edit head, imitation stage (initialisation only), Amendment 1: train on Mac gen_zoo transitions, early-stop on Mac select
+    learners, report on Mac report learners and held-out CUDA learners. Usable (gate) only if its CUDA held-out relative error is below the
+    CONSTANT edit's (it must use the state, and transfer)."""
     from mrsi.gen import residual as RS
-    led = ledger()
-    items = RS.transitions([(l, p, n, r) for l, p, n, r in Q.load_streams(ROOT)])
-    tr, te = [x for x in items if x["pool"] == "gen_zoo"], [x for x in items if x["pool"] == "gen_select"]
+    led, S = ledger(), _streams_split()
+    T = {k: RS.transitions(v) for k, v in S.items()}
     check(led, "T", 60 if smoke else 400)
     os.makedirs(ART, exist_ok=True)
     out = f"{ART}/residual_v1{'_smoke' if smoke else ''}.safetensors"
     t = time.perf_counter()
     try:
-        head, rep = RS.train(tr, te, steps=20 if smoke else steps, eval_every=10 if smoke else 250, out_path=out, log=lambda m: print(m, flush=True))
+        head, rep = RS.train(T["train"], T["select"], steps=20 if smoke else steps, eval_every=10 if smoke else 250, out_path=out, log=lambda m: print(m, flush=True))
+        import mlx.core as mx
+        import numpy as np
+        err = lambda items: float(np.mean([float(RS.rel_error(head(RS.tokens_of(x["num"], x["s"])), *RS._arrays(x))) for x in items])) if items else None
+        rep["report"] = {k: {"learned": err(T[k]), **RS.references(T[k])[0]} for k in ("report", "cuda") if T[k]}
     finally:
         led.charge(f"T/{'smoke' if smoke else 'residual'}", time.perf_counter() - t)
-    rep.update(transitions={"train": len(tr), "heldout": len(te)}, weights=out, weights_sha256=_sha(out),
-               passes=rep["heldout"]["learned"] is not None and rep["heldout"]["learned"] < rep["heldout"]["constant"])
+    cu = rep["report"].get("cuda")
+    rep.update(transitions={k: len(v) for k, v in T.items()}, weights=out, weights_sha256=_sha(out),
+               passes=bool(cu) and cu["learned"] < cu["constant"])
     json.dump(rep, open(f"{ROOT}/t_residual{'_smoke' if smoke else ''}.json", "w"), indent=1)
-    print(json.dumps({"heldout": rep["heldout"], "passes": rep["passes"]}, indent=1))
+    print(json.dumps({"report": rep["report"], "passes": rep["passes"]}, indent=1))
 
 
 def _spearman(a, b):
@@ -271,10 +339,15 @@ def t_value(smoke=False):
                     hid[id(o)] = np.array(h, np.float32)
     finally:
         led.charge(f"T/{'smoke' if smoke else 'value'}", time.perf_counter() - t)
-    H = np.stack([hid[id(o)] for o in outs])
-    mu = H.mean(0)
-    U, S, Vt = np.linalg.svd(H - mu, full_matrices=False)
-    P = (Vt[:N_HIDDEN].T / (S[:N_HIDDEN] / np.sqrt(len(H)) + 1e-6)).astype(np.float32)
+    def fit_proj(rows_):                         # principal components of hidden states, fitted on the given rows only
+        H = np.stack([hid[id(o)] for o in rows_])
+        mu = H.mean(0)
+        _, S, Vt = np.linalg.svd(H - mu, full_matrices=False)
+        k = min(N_HIDDEN, len(S))
+        P = np.zeros((H.shape[1], N_HIDDEN), np.float32)
+        P[:, :k] = Vt[:k].T / (S[:k] / np.sqrt(len(H)) + 1e-6)
+        return P, mu.astype(np.float32)
+    P, mu = fit_proj(outs)                       # deployment projection: all D2 learners (none of them is a pilot learner)
     X = lambda o, proj: features(states[o["learner"]].features, candidate_features([tuple(c) for c in o["changes"]], R, d1[o["learner"]]["system"]),
                                  hid[id(o)] if proj is not None else None, proj)
     y = np.array([o["full_change"] for o in outs])
@@ -283,11 +356,14 @@ def t_value(smoke=False):
         sp = []
         for l in states:
             m = BayesRidge()
+            if kind == "hidden":                 # NO leakage: the held-out learner's hidden states are not used to fit the projection
+                proj = fit_proj([o for o in outs if o["learner"] != l])
             for o, yy in zip(outs, y):
                 if o["learner"] != l:
                     m.update(X(o, proj), yy)
             te = [(o, yy) for o, yy in zip(outs, y) if o["learner"] == l]
             sp.append(_spearman([m.predict(X(o, proj))[0] for o, _ in te], [yy for _, yy in te]))
+        proj = (P, mu) if kind == "hidden" else None
         full = BayesRidge()
         for o, yy in zip(outs, y):
             full.update(X(o, proj), yy)
@@ -338,6 +414,10 @@ if __name__ == "__main__":
         d1(int(sys.argv[2]) if len(sys.argv) > 2 else 36)
     elif cmd in ("d2a", "d2a-smoke"):
         d2a(smoke=cmd.endswith("smoke"))
+    elif cmd in ("d2-base", "d2-base-smoke"):
+        d2_base(smoke=cmd.endswith("smoke"))
+    elif cmd == "heldout":
+        heldout()
     elif cmd in ("d2b", "d2b-smoke"):
         d2b(smoke=cmd.endswith("smoke"))
     elif cmd in ("t-bridge", "t-bridge-smoke"):
