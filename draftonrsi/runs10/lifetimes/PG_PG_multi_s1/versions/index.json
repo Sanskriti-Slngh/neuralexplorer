@@ -1,0 +1,77 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v2_a643528b9886": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "a643528b9886644e0b39efa04b64ecae7896ad3883430ad62d9007070645df00",
+   "gen": 2,
+   "meta": {
+    "component": "weights+tools",
+    "describe": "tools.grad_project: 0.0 -> 0.6411154257681848; tools.linesearch: False -> True + theta (|delta| = 0.007472)"
+   },
+   "decision": {
+    "accepted": "v2_a643528b9886",
+    "aulc_gain": 0.05184210025752813,
+    "k8_gain": 0.019962557546952527,
+    "k16_gain": 0.009164299778380992,
+    "retention_gain": 0.0009329808482538355,
+    "accept": true
+   }
+  },
+  "v3_809f165dae89": {
+   "parent": "v2_a643528b9886",
+   "status": "committed",
+   "hash": "809f165dae897ba5949ba5b9ee0e666f0d4ba2f8c1d1cd358622ef0d45c94c30",
+   "gen": 3,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.101)"
+   },
+   "decision": {
+    "accepted": "v3_809f165dae89",
+    "aulc_gain": 0.0013644240181808417,
+    "k8_gain": 0.0003454989761618752,
+    "k16_gain": 0.00458442619200338,
+    "retention_gain": 0.0029781871920139184,
+    "accept": true
+   }
+  },
+  "v7_2c675172ebe4": {
+   "parent": "v3_809f165dae89",
+   "status": "committed",
+   "hash": "2c675172ebe43f05a43c4c7eed30ce2f09a1f820195c3291636e9f44117dcb24",
+   "gen": 7,
+   "meta": {
+    "component": "execution",
+    "describe": "execution.backtrack_retries: 0 -> 3"
+   },
+   "decision": {
+    "accepted": "v7_2c675172ebe4",
+    "aulc_gain": 0.00014156973023677957,
+    "k8_gain": 0.0,
+    "k16_gain": 0.0011325578418942513,
+    "retention_gain": 0.000238994898532302,
+    "accept": true
+   }
+  },
+  "v8_d57277c952e9": {
+   "parent": "v7_2c675172ebe4",
+   "status": "rejected",
+   "hash": "d57277c952e997d2cbd340a7f2292c038296f9e94e9d4c35b4a56ecee6bb8b55",
+   "gen": 8,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.0205)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v7_2c675172ebe4"
+}

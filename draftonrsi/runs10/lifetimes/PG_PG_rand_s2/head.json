@@ -1,0 +1,80 @@
+{
+ "arm": "PG_rand",
+ "seed": 2,
+ "head": "v10_560dee71659a",
+ "config": [
+  [
+   "execution.backtrack_retries",
+   2
+  ],
+  [
+   "execution.backtrack_shrink",
+   0.5956865739396597
+  ],
+  [
+   "execution.early_stop_tol",
+   0.0
+  ],
+  [
+   "learning.example_power",
+   0.0
+  ],
+  [
+   "learning.log_lr_scale",
+   0.0
+  ],
+  [
+   "learning.lr_decay",
+   0.0
+  ],
+  [
+   "learning.minibatch_frac",
+   1.0
+  ],
+  [
+   "learning.write_policy",
+   "all"
+  ],
+  [
+   "tools.grad_project",
+   0.0
+  ],
+  [
+   "tools.linesearch",
+   true
+  ],
+  [
+   "tools.ls_grid",
+   "narrow"
+  ],
+  [
+   "tools.ls_subset",
+   0
+  ],
+  [
+   "workspace.capacity",
+   16
+  ],
+  [
+   "workspace.enabled",
+   false
+  ],
+  [
+   "workspace.init_mix",
+   0.0
+  ],
+  [
+   "workspace.organization",
+   "svd"
+  ],
+  [
+   "workspace.rank",
+   4
+  ],
+  [
+   "workspace.retrieval",
+   "nearest"
+  ]
+ ],
+ "cpu_s": 28.805015999999995
+}

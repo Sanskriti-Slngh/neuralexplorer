@@ -30,3 +30,11 @@
 == O E_shuf 0,1,2
 == final
 == analyze
+== PG PG 0,1,2,3,4
+== PG PG_cm 0,1,2,3,4
+== PG PG_fe 0,1,2
+== PG PG_rand 0,1,2
+== PG PG_fixed 0,1,2
+== PG PG_multi 0,1,2
+== final2
+== analyze_pg

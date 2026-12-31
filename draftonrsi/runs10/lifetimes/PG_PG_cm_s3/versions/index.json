@@ -1,0 +1,88 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v2_3c2b78b8cd7f": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "3c2b78b8cd7f86e6da79066822b78184a06430b14a240c1da5f99b032dc63d5d",
+   "gen": 2,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.02052)"
+   },
+   "decision": {
+    "accepted": "v2_3c2b78b8cd7f",
+    "aulc_gain": 0.003009636137876498,
+    "k8_gain": 0.004705834776450599,
+    "k16_gain": 0.00030902880888128355,
+    "retention_gain": 0.002572515440235765,
+    "accept": true
+   }
+  },
+  "v4_7795d614cf06": {
+   "parent": "v2_3c2b78b8cd7f",
+   "status": "rejected",
+   "hash": "7795d614cf066a088762c72c1830dae20281a6ca6489028fac5e41de4618a0df",
+   "gen": 4,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.03214)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v5_432b5ed70e15": {
+   "parent": "v2_3c2b78b8cd7f",
+   "status": "committed",
+   "hash": "432b5ed70e1540c18ae9994f24c1a589535c0c5b54f2f721441daf8c3048d315",
+   "gen": 5,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.01016)"
+   },
+   "decision": {
+    "accepted": "v5_432b5ed70e15",
+    "aulc_gain": 0.0010574791961916279,
+    "k8_gain": 0.0006227721070992503,
+    "k16_gain": 0.0003083580205676018,
+    "retention_gain": 0.0005617036054232078,
+    "accept": true
+   }
+  },
+  "v7_678f3f9499e3": {
+   "parent": "v5_432b5ed70e15",
+   "status": "committed",
+   "hash": "678f3f9499e33e7f95f2b690012c22be4e32cd5a0adc99b3327b318ab3d5cee9",
+   "gen": 7,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.01156)"
+   },
+   "decision": {
+    "accepted": "v7_678f3f9499e3",
+    "aulc_gain": 0.0017078619585023797,
+    "k8_gain": 0.0006035919224266365,
+    "k16_gain": 0.0013177943894113954,
+    "retention_gain": 0.0006855085692271026,
+    "accept": true
+   }
+  },
+  "v12_d4173624db11": {
+   "parent": "v7_678f3f9499e3",
+   "status": "rejected",
+   "hash": "d4173624db110ec09a2501e755a4dd97b7d9e1c184ca72c974220f0e73869355",
+   "gen": 12,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.0324)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v7_678f3f9499e3"
+}

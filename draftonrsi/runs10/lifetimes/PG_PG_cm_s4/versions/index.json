@@ -1,0 +1,59 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_0f96e039b4ad": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "0f96e039b4ad2c05c17747820fdd2573203d6da3c908154fd91a25eb58f8daf5",
+   "gen": 1,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.0231)"
+   },
+   "decision": {
+    "accepted": "v1_0f96e039b4ad",
+    "aulc_gain": 0.0032632466970295496,
+    "k8_gain": 0.003424855242537049,
+    "k16_gain": -0.0020439036839424935,
+    "retention_gain": 0.0027335765801111815,
+    "accept": true
+   }
+  },
+  "v3_bac044bdbf97": {
+   "parent": "v1_0f96e039b4ad",
+   "status": "committed",
+   "hash": "bac044bdbf9767964948df356bbef185fbafe1181c73f64ec249b1f4e5ea3896",
+   "gen": 3,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.09056)"
+   },
+   "decision": {
+    "accepted": "v3_bac044bdbf97",
+    "aulc_gain": 0.00452739971139246,
+    "k8_gain": 0.005112213628398109,
+    "k16_gain": -0.00022002646679866083,
+    "retention_gain": 0.00204822676832349,
+    "accept": true
+   }
+  },
+  "v11_5a0e65085b59": {
+   "parent": "v3_bac044bdbf97",
+   "status": "rejected",
+   "hash": "5a0e65085b59b0d781bc4ebaea1b4c74bab51b0ff3ba61f6bd1323fe487344fc",
+   "gen": 11,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.01054)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v3_bac044bdbf97"
+}

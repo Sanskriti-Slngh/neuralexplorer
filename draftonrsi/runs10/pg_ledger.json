@@ -1,0 +1,54 @@
+{
+ "cap_s": 1700.0,
+ "runs": [
+  {
+   "name": "task10:PG_lifetimes:PG:PG:0,1,2,3,4",
+   "cpu_s": 148.58,
+   "status": "ok",
+   "pid": 79927
+  },
+  {
+   "name": "task10:PG_lifetimes:PG:PG_cm:0,1,2,3,4",
+   "cpu_s": 145.84,
+   "status": "ok",
+   "pid": 80046
+  },
+  {
+   "name": "task10:PG_lifetimes:PG:PG_fe:0,1,2",
+   "cpu_s": 84.17,
+   "status": "ok",
+   "pid": 80236
+  },
+  {
+   "name": "task10:PG_lifetimes:PG:PG_rand:0,1,2",
+   "cpu_s": 86.33,
+   "status": "ok",
+   "pid": 80288
+  },
+  {
+   "name": "task10:PG_lifetimes:PG:PG_fixed:0,1,2",
+   "cpu_s": 62.08,
+   "status": "ok",
+   "pid": 80380
+  },
+  {
+   "name": "task10:PG_lifetimes:PG:PG_multi:0,1,2",
+   "cpu_s": 83.44,
+   "status": "ok",
+   "pid": 80434
+  },
+  {
+   "name": "task10:final2:final2",
+   "cpu_s": 113.3,
+   "status": "ok",
+   "pid": 80544
+  },
+  {
+   "name": "task10:analyze_pg:analyze_pg",
+   "cpu_s": 5.83,
+   "status": "ok",
+   "pid": 80653
+  }
+ ],
+ "used_s": 729.57
+}

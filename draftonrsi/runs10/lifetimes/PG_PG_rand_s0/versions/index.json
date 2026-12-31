@@ -1,0 +1,142 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_94b6468cd507": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "94b6468cd50761edb17a0dc22865db3b60e2730566eff7707603acb9ce2b3f99",
+   "gen": 1,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.00938)"
+   },
+   "decision": {
+    "accepted": "v1_94b6468cd507",
+    "aulc_gain": 0.0016840044206320598,
+    "k8_gain": 0.001101329983705389,
+    "k16_gain": 0.0015298544788268623,
+    "retention_gain": -6.814385359826178e-05,
+    "accept": true
+   }
+  },
+  "v4_bff60d9f86a3": {
+   "parent": "v1_94b6468cd507",
+   "status": "committed",
+   "hash": "bff60d9f86a3689091ef50bc0cfe34504dbbf26a7c9b7840534a128aa94eb231",
+   "gen": 4,
+   "meta": {
+    "component": "execution",
+    "describe": "execution.backtrack_retries: 0 -> 1; execution.backtrack_shrink: 0.5 -> 0.9"
+   },
+   "decision": {
+    "accepted": "v4_bff60d9f86a3",
+    "aulc_gain": 0.0001577218717073748,
+    "k8_gain": 5.526343947532952e-05,
+    "k16_gain": 0.0011512480947084283,
+    "retention_gain": 0.0004159579978433127,
+    "accept": true
+   }
+  },
+  "v5_d3274a0d9d97": {
+   "parent": "v4_bff60d9f86a3",
+   "status": "rejected",
+   "hash": "d3274a0d9d970dcb2f26ab60abab55d1da94ae79c82fad6f24f800202b5f6cc0",
+   "gen": 5,
+   "meta": {
+    "component": "execution",
+    "describe": "execution.backtrack_shrink: 0.9 -> 0.43533312396583135"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v6_b44d4d1e2343": {
+   "parent": "v4_bff60d9f86a3",
+   "status": "committed",
+   "hash": "b44d4d1e23434e5aeb19cb428356ec96b90550eeedb1186da631872ba1492385",
+   "gen": 6,
+   "meta": {
+    "component": "execution",
+    "describe": "execution.backtrack_retries: 1 -> 3"
+   },
+   "decision": {
+    "accepted": "v6_b44d4d1e2343",
+    "aulc_gain": 0.0001906501743445139,
+    "k8_gain": 0.0,
+    "k16_gain": 0.0015252013947562064,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  },
+  "v7_ecc28ed289b4": {
+   "parent": "v6_b44d4d1e2343",
+   "status": "committed",
+   "hash": "ecc28ed289b4d07867413b5b66b7777af7f853f7efe1f260be8a6aefc2d6eac6",
+   "gen": 7,
+   "meta": {
+    "component": "tools",
+    "describe": "tools.grad_project: 0.0 -> 0.11652015823800156; tools.linesearch: False -> True"
+   },
+   "decision": {
+    "accepted": "v7_ecc28ed289b4",
+    "aulc_gain": 0.03281316414495856,
+    "k8_gain": 0.005354087599052994,
+    "k16_gain": 0.00650571111932249,
+    "retention_gain": 0.0005654481682806694,
+    "accept": true
+   }
+  },
+  "v8_572a6cdcdcac": {
+   "parent": "v7_ecc28ed289b4",
+   "status": "rejected",
+   "hash": "572a6cdcdcacaed5f214efcdbc287d8e987f43ddb1829dea0214dfc2784e9cb8",
+   "gen": 8,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.03731)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_eb2be657835f": {
+   "parent": "v7_ecc28ed289b4",
+   "status": "committed",
+   "hash": "eb2be657835ffd164e52b17833420e628cd6b755b8627d4f0bc0c17a15285c09",
+   "gen": 10,
+   "meta": {
+    "component": "weights",
+    "describe": "theta (|delta| = 0.03435)"
+   },
+   "decision": {
+    "accepted": "v10_eb2be657835f",
+    "aulc_gain": 0.0022980021699075827,
+    "k8_gain": 0.001105156549815591,
+    "k16_gain": -0.001153096710981425,
+    "retention_gain": 0.0016716044228515553,
+    "accept": true
+   }
+  },
+  "v12_07946744c8c1": {
+   "parent": "v10_eb2be657835f",
+   "status": "committed",
+   "hash": "07946744c8c1f627055e5ac5976b6b74705072f3cc021a3c0868098064b19a60",
+   "gen": 12,
+   "meta": {
+    "component": "execution",
+    "describe": "execution.backtrack_shrink: 0.9 -> 0.44694622397411676"
+   },
+   "decision": {
+    "accepted": "v12_07946744c8c1",
+    "aulc_gain": 4.4580924882797746e-06,
+    "k8_gain": 0.0,
+    "k16_gain": 3.5664739906300735e-05,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  }
+ },
+ "head": "v12_07946744c8c1"
+}

@@ -1,0 +1,63 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_edff1affa1cd": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "edff1affa1cd4f57c2343a215ac36bea85e0fb9b71d895239097a481f85ce482",
+   "gen": 1,
+   "meta": {
+    "component": "tools",
+    "describe": "tools.linesearch: False -> True; tools.ls_subset: 0 -> 28"
+   },
+   "decision": {
+    "accepted": "v1_edff1affa1cd",
+    "aulc_gain": 0.053080358672135286,
+    "k8_gain": 0.01649658125591828,
+    "k16_gain": 0.009340946468895665,
+    "retention_gain": 0.01931253956853834,
+    "accept": true
+   }
+  },
+  "v5_7e647525b807": {
+   "parent": "v1_edff1affa1cd",
+   "status": "rejected",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 5,
+   "meta": {
+    "component": "tools",
+    "describe": "tools.ls_subset: 28 -> 0"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v9_f132840a4c7f": {
+   "parent": "v1_edff1affa1cd",
+   "status": "rejected",
+   "hash": "f132840a4c7f2806ea56c706833c3dcffca74f06cc4e96b92a484802436a5148",
+   "gen": 9,
+   "meta": {
+    "component": "tools",
+    "describe": "tools.ls_subset: 28 -> 26"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v11_3cc8e7e10899": {
+   "parent": "v1_edff1affa1cd",
+   "status": "rejected",
+   "hash": "3cc8e7e10899c425036bf05a94bed25eaf34a0f20730cd3e59a0974699608425",
+   "gen": 11,
+   "meta": {
+    "component": "tools",
+    "describe": "tools.ls_subset: 28 -> 18"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v1_edff1affa1cd"
+}

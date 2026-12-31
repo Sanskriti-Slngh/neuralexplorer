@@ -1,0 +1,16 @@
+{
+ "holm_primary": {
+  "E6_PG_cm_vs_G1_Ca": true,
+  "E1_PG_vs_E": false,
+  "E2_PG_vs_PG_rand": false,
+  "E2_PG_vs_PG_fixed": false,
+  "E4_PG_vs_PG_fe": false
+ },
+ "decision_table_inputs": {
+  "PG_beats_E": false,
+  "PG_beats_PG_fe": false,
+  "PG_beats_random": false,
+  "PG_beats_always_tools": false,
+  "PG_cm_beats_weights_only_Ca": false
+ }
+}

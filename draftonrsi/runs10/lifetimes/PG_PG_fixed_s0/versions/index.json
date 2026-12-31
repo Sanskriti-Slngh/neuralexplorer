@@ -1,0 +1,30 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_bd0d46cf61f0": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "bd0d46cf61f0a43ba0e666a9c4083957c3edf868c219ce4b76f423aa1e2b5d34",
+   "gen": 1,
+   "meta": {
+    "component": "tools",
+    "describe": "tools.grad_project: 0.0 -> 0.800047976393495; tools.linesearch: False -> True"
+   },
+   "decision": {
+    "accepted": "v1_bd0d46cf61f0",
+    "aulc_gain": 0.045718514052200475,
+    "k8_gain": 0.02088922472692351,
+    "k16_gain": -0.000684059336057845,
+    "retention_gain": 0.015147142821764492,
+    "accept": true
+   }
+  }
+ },
+ "head": "v1_bd0d46cf61f0"
+}
