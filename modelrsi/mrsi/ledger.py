@@ -22,8 +22,9 @@ class Ledger:
         s = self.spent()
         if s + need > self.cap:
             raise OverBudget(f"spent {s:.0f}s + {need:.0f}s > cap {self.cap}s")
-        if "AC Power" not in subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout:
-            raise RuntimeError("not on AC power")
+        import sys
+        if sys.platform == "darwin" and "AC Power" not in subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout:
+            raise RuntimeError("not on AC power")          # laptops only; a rented Linux GPU has no battery
 
     def charge(self, stage, seconds):
         append(self.path, {"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "stage": stage, "s": round(seconds, 1)})

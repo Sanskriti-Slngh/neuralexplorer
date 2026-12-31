@@ -1,0 +1,55 @@
+{
+ "generator": {
+  "load": {
+   "load_s": 3.11,
+   "model": "Qwen/Qwen3-1.7B",
+   "quant_bits": 0,
+   "batch": 4,
+   "peak_memory_gb": 3.2
+  },
+  "wall_s": 29.01,
+  "model_timing": {
+   "template_s": 0.03587598213925958,
+   "prefill_s": 7.6309457598254085,
+   "prefill_tokens": 2776,
+   "prefill_reused_tokens": 0,
+   "thinking_s": 10.328114899806678,
+   "thinking_trimmed_tokens": 1,
+   "thinking_closed_by_model": true,
+   "candidates_s": 10.9651611559093,
+   "peak_memory_gb": 7.62
+  },
+  "tokens": {
+   "prefill": 2776,
+   "prefill_reused": 0,
+   "thought": 484,
+   "answers": 650
+  },
+  "valid": 6,
+  "ranked": 2
+ },
+ "learner": {
+  "wall_s": 82.5,
+  "scores": {
+   "learning": 0.3958333333333333,
+   "performance": 0.3958333333333333,
+   "process": 0.40121527777777777,
+   "transfer": 0.3333333333333333,
+   "retention": 0.21875
+  },
+  "mac_scores": {
+   "learning": 0.4166666666666667,
+   "performance": 0.4166666666666667,
+   "process": 0.421875,
+   "transfer": 0.2916666666666667,
+   "retention": 0.0625
+  },
+  "mac_gpu_s": 173.3,
+  "peak_memory_gb": 5.63
+ },
+ "verifier": {
+  "wall_s": 0.0,
+  "result": "/venv/main/bin/python: No module named pytest\n"
+ },
+ "total_s": 120.1
+}
