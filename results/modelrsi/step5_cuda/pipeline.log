@@ -21,3 +21,15 @@ heldout 41 83
 heldout 42 156
 heldout 43 273
 heldout 44 88
+heldout 45 127
+=== d2a-smoke Thu Dec 31 10:51:41 UTC 2026
+Traceback (most recent call last):
+  File "/root/modelrsi/scripts/step5.py", line 416, in <module>
+    d2a(smoke=cmd.endswith("smoke"))
+  File "/root/modelrsi/scripts/step5.py", line 103, in d2a
+    recs = {r["learner"]: cached_record(r, ROOT) for r in todo}
+                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modelrsi/scripts/step5.py", line 77, in cached_record
+    assert hits, f"no cached record for learner {row['learner']}"
+           ^^^^
+AssertionError: no cached record for learner 0
