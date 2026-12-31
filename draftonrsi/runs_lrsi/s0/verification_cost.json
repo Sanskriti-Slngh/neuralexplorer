@@ -1,0 +1,32 @@
+{
+ "source": "runs_lrsi/s0/demo/results.json (S0 re-run under the corrected code)",
+ "n_scores": 84,
+ "per_score_s": 0.74,
+ "by_kind": {
+  "V1": 44,
+  "swap": 22,
+  "V2": 8,
+  "E": 8,
+  "E:cotangent": 2
+ },
+ "verification_plus_head_eval_s": 62.2,
+ "own_task_adaptation_s": 18.2,
+ "incumbent_scores": 30,
+ "incumbent_unique_version_task": 11,
+ "exact_cache_saves_scores": 19,
+ "early_reject_skippable_units": 2,
+ "buffer2_saved_units": 9,
+ "buffer2_changed_v1_decisions": [
+  [
+   10,
+   false,
+   true
+  ],
+  [
+   11,
+   false,
+   true
+  ]
+ ],
+ "m1_probe_solve_s": 0.025
+}

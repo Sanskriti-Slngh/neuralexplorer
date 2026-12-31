@@ -1,4 +1,4 @@
-# Looped recursive self-improvement on ARC: design, revision 2 (for review; nothing implemented, no GPU used)
+# Looped recursive self-improvement on ARC: design, revision 3 (revision 2 plus the S0-review corrections to §3.2 and §3.3)
 
 Date: 2026-12-31. Branch `design/looped-rsi`. Revision 1 is commit e4afc37; this file is revision 2.
 
@@ -239,7 +239,12 @@ Then a preregistered confirmation on held-out ARC-AGI-1 tasks and transfer to AR
      **1b. Test-input trajectory tokens:** the same per-loop statistics on the current test input, *without* an error map: predictions, confidence, the change in the answer between loops, and the halting logit. The output is unknown.
   2. **Gradient tokens:** MEND-style (u, δ) factors of the demonstration loss at the adapted state, for each trunk matrix (reusing `Capture`).
   3. **Adaptation-result tokens:** the achieved fast-state change φ_τ − φ_0 and the loss reduction.
-  4. **History tokens:** a memory of the last M edit outcomes (proposed norm, accepted or not, probation gain), plus statistics of the current accumulated drift ‖θ − θ_0‖.
+  4. **History tokens:** a memory of the last M edit outcomes, as **discrete verifier decisions only** (§3.3, "Permitted feedback"):
+     - the V1 decision (provisional / reject / no evidence / busy) and the V2 settlement (commit / revert) of the head's own proposals;
+     - the proposal norm, which is learner-side;
+     - the stream position.
+
+     Revision 3 removes "probation gain": it is a score computed from reserved demonstrations.
 - **Network:**
   - The H1/HyperLoRA trunk: a Perceiver with latents per (matrix, rank) and heads that emit A rows and B columns.
   - Plus the Stage-1 mixing head, which combines the edit from gradient rows, parameter rows and previous-edit rows. This addresses the 39%-span limit: an AdamW update is only 39% inside the span of gradient and parameter rows [E].
@@ -290,6 +295,22 @@ Roles only decide which tasks may serve as *evidence* for which decision. Every 
 **Acceptance rule:** accept provisionally if V1 shows retention not worse (margin δ_r) and mean gain > 0. Make it permanent after V2; otherwise revert exactly.
 
 **Which signals to trust is measured, not assumed.** In S2 of the path (§9), every signal is logged on streams where the evaluator, and only the evaluator, holds test outputs. Its reliability is then measured: AUC for "the edit really helps later test accuracy" and for "the test answer is correct". Thresholds are frozen before the confirmation stream.
+
+**Permitted feedback** (revision 3, after the S0 code review; implemented in `srsi_lrsi/feedback.py`):
+
+| channel | what may pass | what may never pass |
+|---|---|---|
+| verification → learner **inputs** (the head's history tokens) | whitelisted discrete events about the head's own proposals: `v1:{provisional, reject, no_evidence, busy}`, `settle:{commit, revert}` | held-out losses, gains, exact flags, scores of any kind, cotangents or gradients, reserved inputs or targets, verifier unit records, free-text reasons, any tensor |
+| head evaluation → head **parameters** (J_dep) | the first-order update of ψ from role-E held-out cotangents, gated at head level | anything from role-V or proposal data. Stage S4 only; off by default (`head_update`) |
+
+**Why the discrete channel is kept:**
+- It lets the head condition later proposals on whether its earlier ones were accepted, which N2 needs. For example, it can shrink edits after rejections, or avoid re-proposing a rejected direction.
+- It reveals almost nothing new: an accepted or reverted edit changes the deployed weights, which the learner already observes through adaptation. The added information is at most a few bits per task.
+
+**Enforcement:**
+- `Feedback` and `history_row` reject anything outside the whitelist.
+- Test 21 perturbs every raw verifier and head-evaluator score, with decisions replayed, and requires head inputs and proposals to be bitwise unchanged.
+- Test 20 shows the permitted channel changes the head's output.
 
 **No reward for premature halting.** Loops enter only through V4, and only *given* correctness on held-out demonstrations.
 

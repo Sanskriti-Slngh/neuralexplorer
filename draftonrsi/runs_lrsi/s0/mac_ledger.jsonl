@@ -7,3 +7,8 @@
 {"t": "2026-12-31T14:15:15", "stage": "s0_demo", "s": 85.7}
 {"t": "2026-12-31T14:15:47", "stage": "tests", "s": 16, "note": "full suite after demo"}
 {"t": "2026-12-31T14:17:37", "stage": "profile_s1", "s": 91.0}
+{"t": "2026-12-31T14:25:53", "stage": "tests", "s": 6, "note": "review fixes: full suite"}
+{"t": "2026-12-31T14:26:19", "stage": "tests", "s": 16, "note": "review fixes: full suite"}
+{"t": "2026-12-31T14:26:44", "stage": "tests", "s": 9, "note": "tests 18*"}
+{"t": "2026-12-31T14:28:37", "stage": "s0_demo", "s": 90.1}
+{"t": "2026-12-31T14:30:13", "stage": "tests", "s": 17, "note": "final full suite"}
