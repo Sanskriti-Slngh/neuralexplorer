@@ -1,3 +1,287 @@
 === resumed: training rerun after the two fixes (bridge NaN, head baseline); first-run reports kept in first_training_run/
 [32mActivated conda/uv virtual environment at [36m/venv/main[0m
 === t-residual Thu Dec 31 12:05:47 UTC 2026
+{"step": 250, "train_loss": 0.7257546186447144, "heldout_rel_error": 0.8716724647416009}
+{"step": 500, "train_loss": 1.181076169013977, "heldout_rel_error": 1.0834111836221483}
+{"step": 750, "train_loss": 0.7850483059883118, "heldout_rel_error": 0.8870210117763944}
+{"step": 1000, "train_loss": 1.6378847360610962, "heldout_rel_error": 0.9542808135350546}
+{"step": 1250, "train_loss": 0.5869689583778381, "heldout_rel_error": 0.8588613304826949}
+{"step": 1500, "train_loss": 0.7064384818077087, "heldout_rel_error": 0.8824721939033933}
+{"step": 1750, "train_loss": 0.9479097127914429, "heldout_rel_error": 1.0580966340170965}
+{"step": 2000, "train_loss": 0.48374366760253906, "heldout_rel_error": 0.9128181007173326}
+{
+ "report": {
+  "report": {
+   "learned": 1.0622107320361667,
+   "constant": 2.408035629325443,
+   "constant_fitted_on_eval (oracle)": 1.1132036811775632,
+   "adam_oracle_scale": 0.6948663708236482,
+   "hindsight_ls (lower bound)": 0.6852910766998926
+  },
+  "cuda": {
+   "learned": 0.5834545879452316,
+   "constant": 0.4518568192919095,
+   "constant_fitted_on_eval (oracle)": 0.42116527452513025,
+   "adam_oracle_scale": 0.3989586554191731,
+   "hindsight_ls (lower bound)": 0.3884628750383854
+  }
+ },
+ "passes": false
+}
+=== t-bridge-smoke Thu Dec 31 12:07:08 UTC 2026
+items {'train': 1325, 'select': 159, 'report': 106, 'cuda': 318}
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 828.51it/s]
+{"step": 5, "loss": 0.7149330973625183, "heldout": {"where": 0.3888888888888889, "part": 1.0, "solves": 0.2222222222222222, "falls": 0.5925925925925926, "keeps": 0.3333333333333333}, "s": 2.1}
+{"step": 10, "loss": 0.672166645526886, "heldout": {"where": 0.3888888888888889, "part": 1.0, "solves": 0.2222222222222222, "falls": 0.4444444444444444, "keeps": 0.3333333333333333}, "s": 3.3}
+{
+ "controls": {
+  "report": {
+   "bridge": {
+    "where": 0.125,
+    "part": 0.9583333333333334,
+    "solves": 0.3333333333333333,
+    "falls": 0.8888888888888888,
+    "keeps": 1.0
+   },
+   "shuffled": {
+    "where": 0.125,
+    "part": 0.9583333333333334,
+    "solves": 0.3333333333333333,
+    "falls": 0.8888888888888888,
+    "keeps": 1.0
+   },
+   "text": {
+    "where": 0.125,
+    "part": 0.041666666666666664,
+    "solves": 0.3333333333333333,
+    "falls": 0.8888888888888888,
+    "keeps": 1.0
+   },
+   "majority": {
+    "where": 0.75,
+    "part": 0.9583333333333334,
+    "falls": 0.8888888888888888,
+    "solves": 0.6666666666666666,
+    "keeps": 0.0
+   },
+   "logreg": {
+    "where": 0.8333333333333334,
+    "part": 0.9583333333333334,
+    "falls": 0.7777777777777778,
+    "solves": 0.75,
+    "keeps": 0.0
+   }
+  },
+  "cuda": {
+   "bridge": {
+    "where": 0.18055555555555555,
+    "part": 1.0,
+    "solves": 0.5,
+    "falls": 0.8148148148148148,
+    "keeps": 0.5
+   },
+   "shuffled": {
+    "where": 0.18055555555555555,
+    "part": 1.0,
+    "solves": 0.5,
+    "falls": 0.8148148148148148,
+    "keeps": 0.5
+   },
+   "text": {
+    "where": 0.18055555555555555,
+    "part": 0.0,
+    "solves": 0.5,
+    "falls": 0.8148148148148148,
+    "keeps": 0.5
+   },
+   "majority": {
+    "where": 0.6527777777777778,
+    "part": 1.0,
+    "falls": 0.8148148148148148,
+    "solves": 0.5,
+    "keeps": 0.5
+   },
+   "logreg": {
+    "where": 0.75,
+    "part": 1.0,
+    "falls": 0.8148148148148148,
+    "solves": 0.625,
+    "keeps": 0.5
+   }
+  }
+ },
+ "reads_numbers": {
+  "report": {
+   "where": false,
+   "part": false,
+   "solves": false,
+   "falls": false,
+   "keeps": false
+  },
+  "cuda": {
+   "where": false,
+   "part": false,
+   "solves": false,
+   "falls": false,
+   "keeps": false
+  }
+ },
+ "passes": false,
+ "passes_mac_report": false
+}
+=== t-bridge Thu Dec 31 12:07:30 UTC 2026
+items {'train': 1325, 'select': 159, 'report': 106, 'cuda': 318}
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 647.05it/s]
+{"step": 250, "loss": 0.5820575952529907, "heldout": {"where": 0.9444444444444444, "part": 1.0, "solves": 0.7777777777777778, "falls": 0.8518518518518519, "keeps": 0.6666666666666666}, "s": 29.6}
+{"step": 500, "loss": 0.6621472239494324, "heldout": {"where": 0.9444444444444444, "part": 1.0, "solves": 0.7777777777777778, "falls": 0.5925925925925926, "keeps": 0.6666666666666666}, "s": 57.8}
+{"step": 750, "loss": 0.4925904870033264, "heldout": {"where": 0.9166666666666666, "part": 1.0, "solves": 0.7777777777777778, "falls": 0.8518518518518519, "keeps": 0.6666666666666666}, "s": 86.5}
+{"step": 1000, "loss": 0.7749032974243164, "heldout": {"where": 0.9444444444444444, "part": 1.0, "solves": 0.7777777777777778, "falls": 0.8518518518518519, "keeps": 0.6666666666666666}, "s": 115.2}
+{"step": 1250, "loss": 0.5312477946281433, "heldout": {"where": 0.9166666666666666, "part": 1.0, "solves": 0.7777777777777778, "falls": 0.8148148148148148, "keeps": 0.6666666666666666}, "s": 143.7}
+{"step": 1500, "loss": 0.4139551520347595, "heldout": {"where": 0.9444444444444444, "part": 1.0, "solves": 0.75, "falls": 0.5925925925925926, "keeps": 0.6666666666666666}, "s": 172.5}
+{
+ "controls": {
+  "report": {
+   "bridge": {
+    "where": 0.6666666666666666,
+    "part": 0.9583333333333334,
+    "solves": 0.6666666666666666,
+    "falls": 0.8333333333333334,
+    "keeps": 0.0
+   },
+   "shuffled": {
+    "where": 0.75,
+    "part": 0.9583333333333334,
+    "solves": 0.6666666666666666,
+    "falls": 0.8333333333333334,
+    "keeps": 0.0
+   },
+   "text": {
+    "where": 0.125,
+    "part": 0.041666666666666664,
+    "solves": 0.3333333333333333,
+    "falls": 0.8888888888888888,
+    "keeps": 1.0
+   },
+   "majority": {
+    "where": 0.75,
+    "part": 0.9583333333333334,
+    "falls": 0.8888888888888888,
+    "solves": 0.6666666666666666,
+    "keeps": 0.0
+   },
+   "logreg": {
+    "where": 0.8333333333333334,
+    "part": 0.9583333333333334,
+    "falls": 0.7777777777777778,
+    "solves": 0.75,
+    "keeps": 0.0
+   }
+  },
+  "cuda": {
+   "bridge": {
+    "where": 0.6527777777777778,
+    "part": 1.0,
+    "solves": 0.5,
+    "falls": 0.8148148148148148,
+    "keeps": 0.5
+   },
+   "shuffled": {
+    "where": 0.6527777777777778,
+    "part": 1.0,
+    "solves": 0.5,
+    "falls": 0.8148148148148148,
+    "keeps": 0.5
+   },
+   "text": {
+    "where": 0.18055555555555555,
+    "part": 0.0,
+    "solves": 0.5,
+    "falls": 0.8148148148148148,
+    "keeps": 0.5
+   },
+   "majority": {
+    "where": 0.6527777777777778,
+    "part": 1.0,
+    "falls": 0.8148148148148148,
+    "solves": 0.5,
+    "keeps": 0.5
+   },
+   "logreg": {
+    "where": 0.75,
+    "part": 1.0,
+    "falls": 0.8148148148148148,
+    "solves": 0.625,
+    "keeps": 0.5
+   }
+  }
+ },
+ "reads_numbers": {
+  "report": {
+   "where": false,
+   "part": false,
+   "solves": false,
+   "falls": false,
+   "keeps": false
+  },
+  "cuda": {
+   "where": false,
+   "part": false,
+   "solves": false,
+   "falls": false,
+   "keeps": false
+  }
+ },
+ "passes": false,
+ "passes_mac_report": false
+}
+=== t-value Thu Dec 31 12:10:40 UTC 2026
+{
+ "rows": 25,
+ "learners": 10,
+ "features": {
+  "loo_spearman": [
+   0.5,
+   -1.0,
+   null,
+   0.5,
+   1.0,
+   null,
+   null,
+   null,
+   null,
+   1.0
+  ],
+  "mean": 0.4
+ },
+ "hidden": {
+  "loo_spearman": [
+   -0.5,
+   -0.5,
+   null,
+   1.0,
+   1.0,
+   null,
+   null,
+   null,
+   null,
+   0.5
+  ],
+  "mean": 0.3
+ },
+ "probe_score": {
+  "loo_spearman": [
+   -0.5,
+   0.5,
+   null,
+   -1.0,
+   1.0,
+   null,
+   null,
+   null,
+   null,
+   0.5
+  ]
+ },
+ "outcome_sd": 0.10109584744375195
+}
+=== done Thu Dec 31 12:10:53 UTC 2026

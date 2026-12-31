@@ -99,27 +99,27 @@
  "curve": [
   {
    "step": 5,
-   "loss": NaN,
+   "loss": 0.7149330973625183,
    "heldout": {
     "where": 0.3888888888888889,
-    "part": 0.0,
+    "part": 1.0,
     "solves": 0.2222222222222222,
     "falls": 0.5925925925925926,
     "keeps": 0.3333333333333333
    },
-   "s": 8.1
+   "s": 2.1
   },
   {
    "step": 10,
-   "loss": NaN,
+   "loss": 0.672166645526886,
    "heldout": {
     "where": 0.3888888888888889,
-    "part": 0.0,
+    "part": 1.0,
     "solves": 0.2222222222222222,
-    "falls": 0.5925925925925926,
+    "falls": 0.4444444444444444,
     "keeps": 0.3333333333333333
    },
-   "s": 9.4
+   "s": 3.3
   }
  ],
  "best_step": 5,
@@ -127,14 +127,14 @@
   "report": {
    "bridge": {
     "where": 0.125,
-    "part": 0.041666666666666664,
+    "part": 0.9583333333333334,
     "solves": 0.3333333333333333,
     "falls": 0.8888888888888888,
     "keeps": 1.0
    },
    "shuffled": {
     "where": 0.125,
-    "part": 0.041666666666666664,
+    "part": 0.9583333333333334,
     "solves": 0.3333333333333333,
     "falls": 0.8888888888888888,
     "keeps": 1.0
@@ -164,14 +164,14 @@
   "cuda": {
    "bridge": {
     "where": 0.18055555555555555,
-    "part": 0.0,
+    "part": 1.0,
     "solves": 0.5,
     "falls": 0.8148148148148148,
     "keeps": 0.5
    },
    "shuffled": {
     "where": 0.18055555555555555,
-    "part": 0.0,
+    "part": 1.0,
     "solves": 0.5,
     "falls": 0.8148148148148148,
     "keeps": 0.5
@@ -218,6 +218,6 @@
  "passes": false,
  "passes_mac_report": false,
  "weights": "/root/modelrsi/scripts/../../results/modelrsi/gen_artifacts/bridge_v1_smoke.safetensors",
- "weights_sha256": "fa84d515cbf19c25ceec2ac12b2a4955108ef5f166733786c296f7f109b182b5",
- "gpu_s": 23.5
+ "weights_sha256": "cf852c203833c33327bacf4581b8b00d5a984d10edf326f9e45158abde593dd7",
+ "gpu_s": 17.7
 }
