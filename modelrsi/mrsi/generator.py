@@ -71,6 +71,7 @@ def signals(runs):
         "answers cut off before the end": st.mean(float("Answer:" not in o and not k) for o, k in zip(outs, code)),
         "answers containing false arithmetic": st.mean(float(first_slip(o) is not None) for o in outs),
         "right answers with wrong working": sum(a and not v for a, v in zip(ans, val)) / max(1, sum(ans)),
+        "concepts that did not improve or got worse": st.mean(float(c["performance"] <= 0) for r in runs for c in r["by_concept"]),
         "earlier concepts, right when just learned": st.mean(st.mean(float(g["valid"]) for g in c["after"][:n(c)]) for c in end) if end else 0.0,
         "earlier concepts, right at the end": st.mean(st.mean(float(g["valid"]) for g in c["end"]) for c in end) if end else 0.0,
     }
@@ -106,11 +107,15 @@ def pick_category(cfg, log, cats, rng):
     return max(cats, key=lambda c: rng.betavariate(1 + good[c], 1 + tried[c] - good[c]))
 
 
-def prompt(system, text, log, cat, menu):
+def prompt(system, text, log, cat, menu, rng=None):
+    """rng: the settings are listed in random order, so that a preference for the first one cannot pass for a diagnosis."""
     cfg, tried = system["generator"], {(x["path"], json.dumps(x["value"])) for x in log if x.get("path") and x.get("base") == "same"}
     L = ["A small language model learns a series of new concepts from worked examples. Your job is to improve HOW it learns.", "", "Report on the current system:", text, "",
          "Settings you may change (current value; other options):"]
-    for p, vs in menu.items():
+    listed = list(menu.items())
+    if rng:
+        rng.shuffle(listed)
+    for p, vs in listed:
         if cat and not p.startswith(cat + "."):
             continue
         o = [v for v in vs if v != get(system, p) and (p, json.dumps(v)) not in tried]
@@ -151,7 +156,7 @@ class ModelGenerator:
     def propose(self, system, runs, log, seed, probes=None):
         cfg, rng = system["generator"], random.Random(f"propose/{seed}")
         cat = pick_category(cfg, log, sorted({p.split(".")[0] for p in self.menu}), rng)
-        q = prompt(system, report(runs, cfg["diagnose"], probes), log, cat, self.menu)
+        q = prompt(system, report(runs, cfg["diagnose"], probes), log, cat, self.menu, rng)
         texts = self.llm([q] * cfg["candidates"], cfg["temperature"], seed)
         menu = {p: v for p, v in self.menu.items() if not cat or p.startswith(cat + ".")}
         got = [x for x in (parse(t, system, menu) for t in texts) if x]

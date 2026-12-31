@@ -21,3 +21,8 @@ told apart. Bounds are one-sided 97.5% and approximate; nothing here is a certif
 **What this does not test.** Subtle effects, combinations beyond these, or how often a false label appears (see `tests/test_verify.py`: at most 12% in 400 simulated decisions per case).
 
 **Cap:** 7,200 GPU-seconds. Expected: about 80 minutes (4 distinct trainings and 6 ways of answering, on 14 streams).
+
+---
+**Amendment 1 (2026-12-30, before any run).** At the user's request the measurements no longer clip negative learning, performance or transfer to zero: clipping hid concepts that got worse and
+inflated averages. Per-concept and per-kind changes are now reported, and any kind that loses more than .05 is named. Cases, labels and pass rule are unchanged. If the difficulty check leaves out
+kinds, the same kinds are left out here.

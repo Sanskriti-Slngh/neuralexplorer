@@ -29,7 +29,7 @@ def ev(tiny, tmp_path, monkeypatch):
 
 def test_results_are_cached_and_reproducible(ev, tiny):
     a = ev(system(), "diagnosis", 0)
-    assert set(METRICS) <= set(a) and all(0 <= a[k] <= 1 for k in METRICS) and a["cost"] > 0
+    assert set(METRICS) <= set(a) and all(-1 <= a[k] <= 1 for k in METRICS) and len(a['by_concept']) == 3 and a["cost"] > 0
     n = tiny.counters["updates"]
     assert ev(system(), "diagnosis", 0) == a and tiny.counters["updates"] == n
     for f in os.listdir(ev.dir):

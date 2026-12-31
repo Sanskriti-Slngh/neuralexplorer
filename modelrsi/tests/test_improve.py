@@ -19,7 +19,7 @@ def run(s, unit):
     keep = good * (.8 if s["memory"]["replay"] >= .5 else .05)
     v = {"learning": good, "performance": good, "process": good, "transfer": good / 3, "retention": keep}
     g = {"answer": True, "valid": True, "steps": 1.0}
-    return {"scores": {k: min(1, max(0, x + e)) for k, x in v.items()}, "losses": [[1.0, .5]], "concepts": [{"kind": "ops", "outputs": ["Answer: 1"], "after": [g], "end": [g]}]}
+    return {"scores": {k: min(1, max(0, x + e)) for k, x in v.items()}, "by_concept": [{"performance": .1}], "losses": [[1.0, .5]], "concepts": [{"kind": "ops", "outputs": ["Answer: 1"], "after": [g], "end": [g]}]}
 
 
 class Expert:

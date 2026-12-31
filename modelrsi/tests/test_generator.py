@@ -12,7 +12,7 @@ from mrsi.verify.spec import BASE, SCHEMA
 
 def run(ok=True, out="x: 2 + 2 = 5\nAnswer: 5"):
     g = {"answer": True, "valid": ok, "steps": .5}
-    return {"scores": {k: .4 for k in ("learning", "performance", "process", "transfer", "retention")}, "losses": [[1.0, .1, .1, .1, .1]],
+    return {"scores": {k: .4 for k in ("learning", "performance", "process", "transfer", "retention")}, "by_concept": [{"performance": -.1}], "losses": [[1.0, .1, .1, .1, .1]],
             "concepts": [{"kind": "ops", "outputs": [out, "cut off"], "after": [g, g], "end": [g]}]}
 
 
@@ -40,7 +40,7 @@ def test_parse_accepts_only_menu_options():
 
 def test_report_detail_and_no_hidden_information():
     a, b, c = (report([run()], d, {"arithmetic corrected": .12}) for d in ("scores", "signals", "signals_and_probes"))
-    assert "arithmetic" not in a and "false arithmetic: 50%" in b and "cut off before the end: 50%" in b and "+12 points" in c and "test:" not in b
+    assert "arithmetic" not in a and "did not improve or got worse: 100%" in b and "false arithmetic: 50%" in b and "cut off before the end: 50%" in b and "+12 points" in c and "test:" not in b
     q = prompt(system(), c, [], None, MENU)
     assert not any(w in q for w in ("rule/", "held_pairs", "fingerprint", "ops", "digits"))
 

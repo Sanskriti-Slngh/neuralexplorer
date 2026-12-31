@@ -47,7 +47,7 @@ def training_part(system):
 
 
 class Evaluator:
-    """evaluator(system, pool, unit) -> five measurements, cost and a hash of all answers. Deterministic; results and adapters are cached."""
+    """evaluator(system, pool, unit) -> five measurements (stream averages and per concept), cost and a hash of all answers. Deterministic; results and adapters are cached."""
 
     def __init__(self, reasoner, cache_dir, kinds=None, keep=400):
         self.R, self.dir, self.kinds, self.keep, self.last = reasoner, cache_dir, kinds, keep, None
@@ -126,7 +126,8 @@ class Evaluator:
             out = ask(system, tests[i][:N], store, True)
             rows[i].update(end=judge(i, tests[i][:N], out), end_outputs=out)
         ups = [x for x in trace if x["type"] == "update"]
-        r = {"system": digest(system), "pool": pool, "unit": unit, "scores": measure(rows, N), "cost": (MS_TRAIN * info["train_tokens"] + MS_GEN * spent) / 1000,
+        scores, each = measure(rows, N)
+        r = {"system": digest(system), "pool": pool, "unit": unit, "scores": scores, "by_concept": [{"kind": x["kind"], **e} for x, e in zip(rows, each)], "cost": (MS_TRAIN * info["train_tokens"] + MS_GEN * spent) / 1000,
              "behaviour": digest([[x["outputs"], x.get("end_outputs")] for x in rows]), "concepts": rows,
              "losses": [[round(sum(u["losses"]) / len(u["losses"]), 4) for u in ups if u["c"] == i] for i in range(len(C))], "tests": tests}
         with open(path + ".tmp", "w") as f:
@@ -147,7 +148,7 @@ class Evaluator:
 
     def __call__(self, system, pool, unit):
         r = self.run(system, pool, unit)
-        return {**r["scores"], "cost": r["cost"], "behaviour": r["behaviour"]}
+        return {**r["scores"], "cost": r["cost"], "behaviour": r["behaviour"], "by_concept": r["by_concept"]}
 
 
 def real_evaluator(cache_dir=None, kinds=None):

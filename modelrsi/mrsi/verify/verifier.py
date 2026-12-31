@@ -62,8 +62,28 @@ def describe_change(diffs, margin=0.05, level=0.975):
     return out
 
 
+def by_kind(pairs, margin):
+    """pairs: [(new, old)] evaluator results. -> per kind: number of concepts, mean change, how many concepts got worse or better by more than the
+    margin; and every concept separately. Averages can hide a loss; this cannot."""
+    each = [{"unit": u, "kind": a["kind"], **{m: None if a[m] is None else round(a[m] - b[m], 4) for m in METRICS}}
+            for u, (n, o) in enumerate(pairs) for a, b in zip(n.get("by_concept", ()), o.get("by_concept", ()))]
+    out = {}
+    for k in sorted({e["kind"] for e in each}):
+        out[k] = {}
+        for m in METRICS:
+            x = [e[m] for e in each if e["kind"] == k and e[m] is not None]
+            if x:
+                out[k][m] = {"n": len(x), "mean": round(statistics.mean(x), 4), "worse": sum(v < -margin for v in x), "better": sum(v > margin for v in x)}
+    return out, each
+
+
+def losers(kinds, margin):
+    return [f"{k}: {m} {v['mean']:+.3f} (n={v['n']})" for k, ms in kinds.items() for m, v in ms.items() if v["mean"] < -margin]
+
+
 class Verifier:
-    """evaluator(system, pool, unit) -> {each of METRICS: in [0,1], "cost": > 0, "behaviour": str}.
+    """evaluator(system, pool, unit) -> {each of METRICS: in [-1,1], "cost": > 0, "behaviour": str,
+    optional "by_concept": [{"kind", each of METRICS or None}]}. Negative values are kept, never clipped.
     It must be deterministic. Scores count validly worked answers, not final answers alone (mrsi/measure.py).
     An edit must improve the measurement it names, and may not lose more than the margin on any other. Unit numbers only ever increase within a pool, so no unit serves two decisions."""
 
@@ -151,12 +171,18 @@ class Verifier:
             vals = {}
             for name, vid in d["ids"].items():
                 r = self.ev(self.store.system(vid), d["kind"], u)
-                if not all(isinstance(r[k], (int, float)) and 0 <= r[k] <= 1 for k in METRICS) or not r["cost"] > 0:
-                    raise StoreError("evaluator returned an illegal score")
-                vals[name] = r
+                vals[name] = self._legal(r)
+            if any(abs(a[k] - b[k]) > 1 + 1e-9 for a in vals.values() for b in vals.values() for k in METRICS):
+                raise StoreError("a paired difference left [-1, 1], which the betting test needs")
             self.log.append("score", decision=d["id"], unit=u, values=vals)
             self.scores[(d["id"], u)] = vals
         return self.scores[(d["id"], u)]
+
+    @staticmethod
+    def _legal(r):
+        if not all(isinstance(r[k], (int, float)) and not isinstance(r[k], bool) and math.isfinite(r[k]) and -1 <= r[k] <= 1 for k in METRICS) or not r["cost"] > 0:
+            raise StoreError("evaluator returned an illegal score")
+        return r
 
     def _close(self, d, result):
         d["result"] = result
@@ -205,7 +231,8 @@ class Verifier:
             status, why = "rejected", f"{goal}: looks harmful"
         else:
             status, why = "inconclusive", f"{goal}: no clear difference"
-        self._close(d, {"outcome": status, "why": why, "goal": goal, "mean_change": self._means(vs),
+        kinds, _ = by_kind([(v["new"], v["old"]) for v in vs], self.rules.margin)
+        self._close(d, {"outcome": status, "why": why, "goal": goal, "mean_change": self._means(vs), "by_kind": kinds, "kinds_that_lose": losers(kinds, self.rules.margin),
                         "kind_of_change": describe_change({k: [self._diff(v, k, "old") for v in vs] for k in METRICS}, self.rules.margin)})
         s.set(vid, status, why)
         return status
@@ -223,7 +250,9 @@ class Verifier:
         why = (", ".join(flat) + ": no longer positive" if flat else
                ", ".join(harmed) + ": loss beyond the margin" if harmed else
                "cost above the declared limit" if not self._cost_ok(vs, s.stack()) else "")
-        self._close(d, {"outcome": "rolled_back" if why else "probation", "why": why, "goals": goals, "mean_change": mean,
+        kinds, _ = by_kind([(v["new"], v["old"]) for v in vs], self.rules.margin)
+        self._close(d, {"outcome": "rolled_back" if why else "probation", "why": why, "goals": goals, "mean_change": mean, "by_kind": kinds,
+                        "kinds_that_lose": losers(kinds, self.rules.margin),
                         "kind_of_change": describe_change({k: [self._diff(v, k, "old") for v in vs] for k in METRICS}, self.rules.margin)})
         if why:
             s.rollback(why)
@@ -271,7 +300,8 @@ class Verifier:
         else:
             outcome, why = INCONCLUSIVE, ", ".join(k for k, x in o.items() if x == INCONCLUSIVE) + ": inconclusive"
         weak = [k for k in METRICS if k not in goals and statistics.mean(v["old"][k] for v in vs) < R.floor]
-        self._close(d, {"outcome": outcome, "why": why, "pairs": j, "improved": goals if outcome == "certified" else [],
+        kinds, _ = by_kind([(v["new"], v["old"]) for v in vs], R.margin)
+        self._close(d, {"outcome": outcome, "why": why, "pairs": j, "by_kind": kinds, "kinds_that_lose": losers(kinds, R.margin), "improved": goals if outcome == "certified" else [],
                         "uninformative_no_loss_results": weak, "mean_change": self._means(vs), "requirements": {k: q.summary() for k, q in req.items()},
                         "secondary_margin_0.10": second.summary()})
         if outcome == "certified":
@@ -297,13 +327,15 @@ class Verifier:
         rows = []
         for u in self.comparisons[key]["units"]:
             self._guard()
-            rows.append({k: self.ev(s, "probation", u) for k, s in systems.items()})
+            rows.append({k: self._legal(self.ev(s, "probation", u)) for k, s in systems.items()})
         out = {"units": self.comparisons[key]["units"], "scores": {k: {m: [r[k][m] for r in rows] for m in (*METRICS, "cost")} for k in systems}, "pairs": {}}
         for k, reference in pairs:
             d = {m: [r[k][m] - r[reference][m] for r in rows] for m in METRICS}
+            kinds, each = by_kind([(r[k], r[reference]) for r in rows], self.rules.margin)
             out["pairs"][f"{k} vs {reference}"] = {
                 "change": {m: [round(f, 4) for f in (statistics.mean(x), bound(x, -1, .975), bound(x, 1, .975))] for m, x in d.items()},
                 "kind_of_change": "inert" if all(r[k]["behaviour"] == r[reference]["behaviour"] for r in rows) else describe_change(d, self.rules.margin),
+                "by_kind": kinds, "by_concept": each, "kinds_that_lose": losers(kinds, self.rules.margin),
                 "cost_ratio": round(sum(r[k]["cost"] for r in rows) / sum(r[reference]["cost"] for r in rows), 3)}
         self.log.append("compared", id=key, result=out["pairs"])
         return out

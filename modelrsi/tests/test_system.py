@@ -109,4 +109,16 @@ def test_five_measurements():
     N, Y = g(False), g(True, 1)
     a = {"before": [N] * 4, "after": [Y, Y, Y, N], "plain_after": [Y, N, N, N], "end": [Y, N]}
     b = {"before": [N] * 4, "after": [Y] * 4, "plain_after": [Y] * 4, "end": None}
-    assert measure([a, b], 2) == {"learning": 0.75, "performance": 1.0, "process": 0.875, "transfer": 0.75, "retention": 0.5}
+    avg, each = measure([a, b], 2)
+    assert avg == {"learning": 0.75, "performance": 1.0, "process": 0.875, "transfer": 0.75, "retention": 0.5}
+    assert each[0]["change since learned"] == -0.5 and each[1]["retention"] is None
+
+
+def test_getting_worse_is_never_hidden():
+    """One concept gains, one loses as much: the average is zero, not +0.5, and the loss is visible."""
+    N, Y = {"valid": False, "steps": 0, "answer": False}, {"valid": True, "steps": 1, "answer": True}
+    up = {"before": [N] * 4, "after": [Y] * 4, "plain_after": [Y] * 4, "end": [Y, Y]}
+    down = {"before": [Y] * 4, "after": [N] * 4, "plain_after": [N] * 4, "end": None}
+    avg, each = measure([up, down], 2)
+    assert avg["learning"] == avg["performance"] == avg["transfer"] == 0 and [c["learning"] for c in each] == [1, -1]
+    assert measure([down], 2)[0]["learning"] == -1

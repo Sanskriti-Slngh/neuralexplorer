@@ -430,3 +430,27 @@ def test_comparison_is_paired_repeatable_and_uses_fresh_streams(tmp_path):
     assert make(tmp_path).compare(S, P, 14)["units"] == a["units"]
     assert not set(v.compare({k: S[k] for k in ("old", "learns")}, P[:1], 14)["units"]) & set(a["units"])
     assert v.report()["certified_improvements"] == []
+
+
+def test_a_loss_in_one_kind_is_named_even_if_the_average_rises(tmp_path):
+    def ev(s, pool, unit):
+        new = s["memory"]["retrieve"] > 0
+        c = [{"kind": k, **{m: (.2 + d * new) for m in spec.METRICS}} for k, d in (("ops", .5), ("dp", -.3))]
+        c[1]["learning"] = -.1 - .3 * new  # below where it started
+        return {**{m: sum(x[m] for x in c) / 2 for m in spec.METRICS}, "cost": 1, "behaviour": str(new), "by_concept": c}
+    from mrsi.improve import changed
+    v = make(tmp_path, ev=ev)
+    r = v.compare({"a": BASE, "b": changed(BASE, "memory.retrieve", 8)}, [["b", "a"]], 6)["pairs"]["b vs a"]
+    assert r["change"]["learning"][0] > 0 and any(x.startswith("dp: learning -0.300") for x in r["kinds_that_lose"])
+    assert r["by_kind"]["dp"]["learning"]["worse"] == 6 and r["by_kind"]["ops"]["learning"]["better"] == 6 and len(r["by_concept"]) == 12
+    i = v.submit(edit(v, "memory", {"retrieve": 8}))["id"]
+    v.screen(i)
+    assert v.decisions["d0"]["result"]["kinds_that_lose"] and "dp" not in json.dumps(v.public())
+
+
+def test_illegal_scores_are_refused(tmp_path):
+    for bad in (1.2, float("nan"), True):
+        (tmp_path / str(bad)).mkdir()
+        v = make(tmp_path / str(bad), ev=lambda *a: {**Synthetic()(*a), "learning": bad})
+        with pytest.raises(StoreError, match="illegal"):
+            v.screen(v.submit(edit(v, "memory", {"retrieve": 8}))["id"])
