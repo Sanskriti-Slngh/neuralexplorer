@@ -12,7 +12,7 @@ This track is separate from `draftonrsi/` (own branch, data, ledger). Results: `
 | 2 | H1b | Hand-built weight-only, harness-only and combined systems | needs a new preregistration and an approved cost; not started |
 | 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) approved, non-GPU part in progress; measures learning, process, transfer, retention |
 | 4 | H2 | Generator choosing among five categories: weights, memory, execution, learning procedure, itself | after H3; edit format and runtime built |
-| 5 | H4 | Six-arm recursive experiment | not started |
+| 5 | H4 | Main experiment: random, model, fixed and recursive proposers; learner, generator and recursive improvement reported separately | [draft design](docs/H4_PLAN.md) |
 | 6 | H5 | Transfer of the learned mechanism to a fresh model | not started |
 
 Architecture and claim levels: [docs/TYPED_MODIFICATION_PROPOSAL.md](docs/TYPED_MODIFICATION_PROPOSAL.md).
