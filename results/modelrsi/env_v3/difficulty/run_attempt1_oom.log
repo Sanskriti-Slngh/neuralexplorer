@@ -1,0 +1,30 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3392.67it/s]
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/env3_difficulty.py", line 110, in <module>
+    {"run": run, "report": report}[sys.argv[1]]()
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/env3_difficulty.py", line 40, in run
+    r = run_lifetime(R, Learner(seed=s), [(f, "train", s, k)], s, recorder=Recorder(f"{OUT}/traces/{key}.jsonl.gz", f"{OUT}/adapters/{key}"), env=T)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/lifetime.py", line 71, in run_lifetime
+    a, b, ok = score(step)
+               ^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/lifetime.py", line 44, in score
+    _, ok, outs = reasoner.accuracy(c, both)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/model.py", line 119, in accuracy
+    outs = self.generate([prefix + e.prompt for e in examples], max_tokens, batch=12 if prefix else 48)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/model.py", line 107, in generate
+    r = batch_generate(self.model, self.tok, ids[i:i + batch], max_tokens=max_tokens,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1886, in _next
+    self._prompt_batch.prompt(prompts)
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1229, in prompt
+    mx.eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).

@@ -172,13 +172,20 @@ def looks_broken(text):
     return ("Answer:" not in text and "return" not in text) or first_slip(text) is not None
 
 
-def answer(reasoner, prompts, system, store=(), seed=0, gate=None):
+def answer(reasoner, prompts, system, store=(), seed=0, gate=None, placebo=False):
     """Answers the way the system description says. `store`: worked examples the learner has seen and may look up.
     gate: gated retrieval (out-of-menu reference, see retrieve); None leaves the behaviour exactly as before."""
     x, m, rng = system["execution"], system["memory"], random.Random(f"answer/{seed}")
     shown = list(prompts)
     if m["retrieve"] and store:
-        shown = ["".join(f"{e.prompt}{e.target}\n\n" for e in retrieve(p, list(store), m["retrieve"], m["retrieve_rule"], rng, gate)) + p for p in prompts]
+        def shown_for(p):
+            got = retrieve(p, list(store), m["retrieve"], m["retrieve_rule"], rng, gate)
+            targets = [e.target for e in got]
+            if placebo:   # reference placebo: the retrieved problems, each shown with the solution of a DIFFERENT stored problem
+                r_, pool_ = random.Random(f"placebo/{seed}/{p}"), [s.target for s in store]
+                targets = [r_.choice([t for t in pool_ if t != tt] or [tt]) for tt in targets]
+            return "".join(f"{e.prompt}{t}\n\n" for e, t in zip(got, targets)) + p
+        shown = [shown_for(p) for p in prompts]
     kw = {"max_tokens": x["max_tokens"], "batch": 12 if shown != list(prompts) else 48}
 
     def go(ps, **more):

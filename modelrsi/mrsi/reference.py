@@ -75,9 +75,40 @@ class ReferenceLearner(SystemLearner):
         self._phase, self._lr_mult = "short", 1.0
 
 
+class ShuffledTrainEnv:
+    """W-placebo: the environment with solutions (target and answer) shuffled between TRAINING problems of a concept. Tests unchanged."""
+
+    def __init__(self, env):
+        self.env = env
+
+    def __getattr__(self, n):
+        return getattr(self.env, n)
+
+    def make_data(self, c, seed, n_train, n_iid, n_ood):
+        import random as _r
+        tr, iid, ood = self.env.make_data(c, seed, n_train, n_iid, n_ood)
+        order = list(range(len(tr)))
+        _r.Random(f"placebo/{seed}/{c.fingerprint()}").shuffle(order)
+        give = {order[i]: order[(i + 1) % len(order)] for i in range(len(order))}   # a derangement: no problem keeps its own solution
+        return [type(e)(e.prompt, tr[give[i]].target, tr[give[i]].answer, e.structure, e.check) for i, e in enumerate(tr)], iid, ood
+
+
+def training_part(ref):
+    """The parts of a reference that change training (and so the cached adapter)."""
+    return {k: ref[k] for k in ("learner", "updates", "train_shuffle") if ref and k in ref} or None
+
+
 def learner_for(system, ref, seed):
     return ReferenceLearner(system, ref, seed) if ref and ref.get("learner") is not None else SystemLearner(system, seed)
 
 
 def ref_learner_part(ref):
     return {"learner": (ref or {}).get("learner")} if ref and ref.get("learner") else None
+
+
+# Controls, not mechanisms (kept apart from REFERENCES, which must lie outside the menu). The evaluator takes either as `ref`.
+CONTROLS = {
+    "placebo_retrieval": {"answer": {"shuffle_targets": True}},       # retrieved worked examples with solutions shuffled among them
+    "placebo_weights": {"train_shuffle": True},                      # trained on solutions shuffled between problems
+    "double_updates": {"updates": 12},                               # training-compute control: 12 updates per chunk (48 per concept)
+}

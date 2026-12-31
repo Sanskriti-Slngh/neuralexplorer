@@ -1,0 +1,1 @@
+{"requires": ["env_v3/difficulty"], "why": "H1b-headroom timing and power calibration (approved: H1b at most 16,500 GPU-s in all, 8-stream design first). Runs only on a validated environment: v3 must pass its preregistered difficulty check. Not while another GPU experiment runs."}

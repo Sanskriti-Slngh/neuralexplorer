@@ -112,3 +112,50 @@ def test_attribute_labels():
     up, flat = [0.1] * 10, [0.0, 0.01, -0.01] * 4
     lab = attribute({"weights_learning": flat, "retrieval_gain": up, "execution_gain": flat}, {"learning": up}, {"total": 1.0, "equal_compute": True})
     assert "retrieval adds" in lab and "learning gain not in the weights" in lab and not any("compute" in x for x in lab)
+
+
+# ---- placebo controls (H1b)
+
+class _Env:
+    """A stand-in environment: make_data returns 6 training problems, each with its own solution."""
+    class C:
+        def fingerprint(self):
+            return "c/0"
+
+    def make_data(self, c, seed, n_train, n_iid, n_ood):
+        return [Example(f"p{i}", f"t{i}", str(i), "iid", None) for i in range(6)], ["iid"], ["ood"]
+
+
+def test_weights_placebo_gives_every_training_problem_another_problems_solution():
+    tr, iid, ood = RF.ShuffledTrainEnv(_Env()).make_data(_Env.C(), 0, 6, 1, 1)
+    assert [e.prompt for e in tr] == [f"p{i}" for i in range(6)] and (iid, ood) == (["iid"], ["ood"])      # prompts and tests unchanged
+    assert all(e.target != f"t{i}" for i, e in enumerate(tr))                                              # a derangement
+    assert sorted(e.target for e in tr) == sorted(f"t{i}" for i in range(6))                               # same solutions, moved
+    assert all(e.target == f"t{e.answer}" for e in tr)                                                     # target and answer move together
+    assert RF.training_part(RF.CONTROLS["placebo_weights"]) == {"train_shuffle": True}
+    assert RF.training_part(RF.CONTROLS["double_updates"]) == {"updates": 12}
+    assert RF.training_part(RF.CONTROLS["placebo_retrieval"]) is None                                    # answering only: same adapter
+
+
+def test_retrieval_placebo_shows_the_same_problems_with_other_problems_solutions():
+    from mrsi import system as S
+    seen = []
+
+    class R:
+        def generate(self, ps, **kw):
+            seen.extend(ps)
+            return ["Answer: 1" for _ in ps]
+    store = [Example(f"### Problem\nbrip on {i}\n", f"SOL{i}\n", "1", "iid", None) for i in range(5)]
+    sys_ = copy.deepcopy(BASE)
+    sys_["memory"].update(retrieve=2, retrieve_rule="similar")
+    sys_["execution"].update(check="none", samples=1, retries=0)
+    q = "### Problem\nbrip on 3\n"
+    S.answer(R(), [q], sys_, store, seed=0)
+    S.answer(R(), [q], sys_, store, seed=0, placebo=True)
+    real, fake = seen
+    import re
+    pairs = lambda s: re.findall(r"brip on (\d)\nSOL(\d)", s)
+    assert len(pairs(real)) == 2 and [p for p, _ in pairs(real)] == [p for p, _ in pairs(fake)]            # same retrieved problems
+    assert all(p == t for p, t in pairs(real))
+    assert all(p != t for p, t in pairs(fake))                                                             # never its own solution
+    assert fake.endswith(q)

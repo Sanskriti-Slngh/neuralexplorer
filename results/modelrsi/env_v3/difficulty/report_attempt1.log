@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/env3_difficulty.py", line 110, in <module>
+    {"run": run, "report": report}[sys.argv[1]]()
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/env3_difficulty.py", line 57, in report
+    R = [json.loads(l) for l in open(f"{OUT}/runs.jsonl")]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../results/modelrsi/env_v3/difficulty/runs.jsonl'
