@@ -67,3 +67,32 @@ G1 is the key test. A model that always answers "learning rate" is right for som
 **Known limits.** Qwen answers with thinking switched off, in at most 160 tokens, with a short `weakness` field. That field is the only visible reasoning and may not reflect how the choice was made. Grades A-D are our judgement, not measured effects.
 
 **Note to Amendment 2 (2026-12-30, still before any Qwen response).** The first attempt to ask Qwen stopped with a programming error before a reply was generated: the sampling option had the wrong name for the installed library. Only that name was changed, and it was tested on prompts unrelated to this experiment.
+
+---
+**Supplement (2026-12-30, before any Qwen response was seen).** Requested by the user after an independent review found a confound. **It changes no criterion and cannot change the verdict.**
+
+**What happened first.** A second attempt to ask Qwen was stopped by the user after 239 s. Its replies were not saved or seen. The 239 s are charged to the ledger. Replies are now saved and charged after every batch of 48; prompts, seeds and
+analysis of the preregistered part are the same. Because the cap may stop the run, everything below may stay partly unanswered.
+
+**The confound.** Each prompt shows the learner's current settings next to the report. The preregistered swap (G1) exchanges *finished replies* between faults, so settings and report move together. **G1 can therefore show that a choice depends on the
+prompt, but not that it depends on the report.** Checked without a model:
+- In all 8 faults exactly one displayed setting differs from the other prompts, and it is the fault. Whoever knows usual values can find it without the report. For "replay hardly counts" the displayed value (0.1) is not even among the menu options.
+- The current value is never offered as an option, so a repair may be legal only in its own prompt. The effect is negligible: a fixed random preference scores .252 with its own prompts and .250 with swapped ones.
+
+**Controls.** Full report; learner settings, menu order and temperature as in the preregistered prompts. In this order, each block only if all of it should fit under the cap:
+
+| Block | Settings shown | Report shown | Replies |
+|---|---|---|---|
+| 1 Settings only | Faulty learner | "(no report available)" | 64 |
+| 2 Swapped report | Faulty learner | A real report of another faulty learner, all 56 pairs | 224 |
+| 3 Swapped report, second reply | Same | Same | 224 |
+
+Then the exploratory sets of Amendment 2. Its "settings only" set shows a *healthy* learner's report and stays as a second, different control.
+
+**Analysis** (`modelrsi/scripts/h2_supplement.py`, all 8 faults, no pass criterion):
+- *Effect of the report, settings fixed:* share of right answers with the learner's own report minus the mean with the 7 other reports. Exact test: within each row, any of the 8 reports could have been called "own". Compared at equal numbers of replies.
+- *Effect of the settings, report fixed:* the same with the roles exchanged.
+- *When settings and report point to different faults:* which of the two does the answer follow?
+
+**How G1 will be described.** If G1 passes, the claim "Qwen reads the report" is made only if the report has an effect with settings fixed. If accuracy without a report equals accuracy with it, a pass of G1 is attributed to the displayed settings.
+Reports of faults with the same symptom (three of them cause forgetting) resemble each other, which makes this test conservative.

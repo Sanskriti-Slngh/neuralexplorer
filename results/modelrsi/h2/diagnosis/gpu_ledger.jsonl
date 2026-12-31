@@ -168,3 +168,4 @@
 {"t": "2026-12-30T20:44:28", "stage": "tiny batches+longer answers allowed|3", "s": 58.4}
 {"t": "2026-12-30T20:44:28", "stage": "replay hardly counts+arithmetic corrected by a calculator|3", "s": 0.0}
 {"t": "2026-12-30T20:45:22", "stage": "replay hardly counts+longer answers allowed|3", "s": 54.3}
+{"t": "2026-12-30T20:50:29", "stage": "replies, stopped by the user, not saved (time from the session record)", "s": 239.0}

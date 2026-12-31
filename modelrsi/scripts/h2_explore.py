@@ -8,7 +8,6 @@ import random
 import re
 import statistics as st
 import sys
-import time
 
 from h2_diagnosis import CAT, DETAIL, FAULTS, HEALTHY, LEARNERS, OUT, REPLIES, UNITS, probes
 
@@ -84,10 +83,8 @@ def ask():
                 for i in range(REPLIES):
                     meta.append({"fault": n, "set": kind, "left_out": out, "i": i})
                     jobs.append(prompt(sys_, t, [], None, MENU, random.Random(f"{out}/{i}")))
-    led, B, t0 = Ledger(f"{OUT}/gpu_ledger.jsonl", 8000), 48, time.perf_counter()
-    led.check(300)
-    got = [t for r in LocalLLM().batch([{"prompts": jobs[a:a + B], "temperature": 0.7, "seed": 5000 + a} for a in range(0, len(jobs), B)]) for t in r]
-    led.charge("exploratory replies", time.perf_counter() - t0)
+    led, B = Ledger(f"{OUT}/gpu_ledger.jsonl", 8000), 48
+    got = LocalLLM().saved_batches([{"prompts": jobs[a:a + B], "temperature": 0.7, "seed": 5000 + a} for a in range(0, len(jobs), B)], f"{X}/replies_raw.jsonl", led, "exploratory replies")
     with open(f"{X}/replies.jsonl", "w") as f:
         for m, q, t in zip(meta, jobs, got):
             p = parse(t, HEALTHY if m["set"] == "report only" else LEARNERS[m["fault"]], MENU)
