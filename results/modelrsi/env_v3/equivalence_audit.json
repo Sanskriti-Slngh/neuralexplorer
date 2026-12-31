@@ -1,0 +1,57 @@
+{
+ "definition": "Review finding 2: does exact line matching (grade1) reject mathematically equivalent working? CPU only, on the recorded env v3 traces.",
+ "by_kind": {
+  "ops": {
+   "outputs": 192,
+   "right": 43,
+   "valid": 28,
+   "lucky": 15,
+   "lucky_but_equivalent": 1
+  },
+  "seq": {
+   "outputs": 192,
+   "right": 51,
+   "valid": 36,
+   "lucky": 15
+  },
+  "digits": {
+   "outputs": 192,
+   "right": 38,
+   "valid": 32,
+   "lucky": 6
+  },
+  "pipe": {
+   "outputs": 192,
+   "right": 101,
+   "valid": 93,
+   "lucky": 8
+  },
+  "graph": {
+   "outputs": 192,
+   "right": 27,
+   "valid": 19,
+   "lucky": 8
+  },
+  "dp": {
+   "outputs": 192,
+   "right": 84,
+   "valid": 17,
+   "lucky": 67
+  }
+ },
+ "examples": {
+  "ops": [
+   {
+    "target": "2 glul 4: 2*2 + 4*4 + 4 = 24, 24 mod 10 = 4\n0 glul 4: 2*0 + 4*4 + 4 = 20, 20 mod 10 = 0\nAnswer: 0",
+    "output": "2 glul 4: 2*2 + 4*4 + 4 = 24, 24 mod 10 = 4\n0 glul 4: 0*2 + 4*4 + 4 = 20, 20 mod 10 = 0\nAnswer: 0"
+   }
+  ]
+ },
+ "total": {
+  "outputs": 1152,
+  "right": 344,
+  "valid": 225,
+  "lucky": 119,
+  "lucky_but_equivalent": 1
+ }
+}

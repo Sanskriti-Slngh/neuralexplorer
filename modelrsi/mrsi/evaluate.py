@@ -157,7 +157,7 @@ class Evaluator:
         return r
 
     def _before(self, pool, unit, i, exs, judge):
-        path = f"{self.dir}/before_{pool}_{unit}_{i}_{digest(self.kinds)}.json"
+        path = f"{self.dir}/before_{pool}_{unit}_{i}_{digest([self.kinds] + self.env_tag) if self.env_tag else digest(self.kinds)}.json"
         if not os.path.exists(path):
             import mlx.core as mx
             from mlx.utils import tree_flatten, tree_unflatten

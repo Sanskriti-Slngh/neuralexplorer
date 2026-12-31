@@ -1,0 +1,340 @@
+{
+ "checks": {
+  "K1 same behaviour in two splits": [
+   0,
+   true
+  ],
+  "K2 same, 2,000 new probes": [
+   0,
+   true
+  ],
+  "K3 v1 rules outside train": [
+   0,
+   true
+  ],
+  "K4 highest agreement across splits": [
+   0.978,
+   true
+  ],
+  "K5 components shared (reported)": [
+   {
+    "ops": "71 of 243 selection components also in train (150 concepts each)",
+    "pipe": "28 of 28 selection components also in train (150 concepts each)",
+    "kit": "27 of 27 selection components also in train (150 concepts each)"
+   },
+   true
+  ],
+  "K6 test problems in training": [
+   0,
+   true
+  ],
+  "K7 always giving the commonest answer": [
+   {
+    "ops": 0.212,
+    "seq": 0.199,
+    "digits": 0.17,
+    "pipe": 0.092,
+    "graph": 0.043,
+    "kit": 0.258
+   },
+   true
+  ],
+  "K8 reference refused / false accepts": [
+   [
+    0,
+    0,
+    10637
+   ],
+   true
+  ],
+  "K9 v1 unchanged": [
+   null,
+   true
+  ],
+  "K10 repairs violated": [
+   {
+    "R10 repeated words": 0
+   },
+   true
+  ],
+  "K11 wrong targets": [
+   0,
+   true
+  ],
+  "K12 shuffled answers right": [
+   {
+    "ops": 0.099,
+    "seq": 0.089,
+    "digits": 0.062,
+    "pipe": 0.002,
+    "graph": 0.0,
+    "kit": 0.105
+   },
+   true
+  ],
+  "K13 longest solution, tokens": [
+   {
+    "ops": 119,
+    "seq": 147,
+    "digits": 160,
+    "pipe": 157,
+    "graph": 133,
+    "kit": 56
+   },
+   true
+  ],
+  "Target: behaviours in selection and evaluation (400)": [
+   {
+    "digits": {
+     "evaluation": 449,
+     "selection": 977,
+     "train": 954
+    },
+    "graph": {
+     "evaluation": 463,
+     "selection": 991,
+     "train": 1025
+    },
+    "seq": {
+     "evaluation": 437,
+     "selection": 850,
+     "train": 963
+    }
+   },
+   true
+  ],
+  "K14 v2 unchanged": [
+   null,
+   true
+  ],
+  "K15 v3 unchanged (code, splits, preregistration, failed verdict)": [
+   null,
+   true
+  ]
+ },
+ "kinds": {
+  "ops": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 119,
+   "false_accepts": [
+    0,
+    1705
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.209,
+     0.292
+    ],
+    "long": [
+     0.212,
+     0.333
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.097,
+    "long": 0.099
+   }
+  },
+  "seq": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 147,
+   "false_accepts": [
+    0,
+    1708
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.178,
+     0.292
+    ],
+    "long": [
+     0.199,
+     0.333
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.082,
+    "long": 0.089
+   }
+  },
+  "digits": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 160,
+   "false_accepts": [
+    0,
+    1787
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.129,
+     0.25
+    ],
+    "long": [
+     0.17,
+     0.292
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.035,
+    "long": 0.062
+   }
+  },
+  "pipe": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 157,
+   "false_accepts": [
+    0,
+    1879
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.056,
+     0.125
+    ],
+    "pair": [
+     0.092,
+     0.167
+    ],
+    "long": [
+     0.092,
+     0.167
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.002,
+    "pair": 0.002,
+    "long": 0.002
+   }
+  },
+  "graph": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 133,
+   "false_accepts": [
+    0,
+    1880
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.043,
+     0.083
+    ],
+    "long": [
+     0.042,
+     0.042
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.0,
+    "long": 0
+   }
+  },
+  "kit": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 56,
+   "false_accepts": [
+    0,
+    1678
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.198,
+     0.333
+    ],
+    "pair": [
+     0.258,
+     0.333
+    ],
+    "long": [
+     0.123,
+     0.25
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.09,
+    "pair": 0.105,
+    "long": 0.009
+   }
+  }
+ },
+ "cross_split": {
+  "seq": {
+   "identical_across_splits": 0,
+   "rules_with_a_90%_twin_in_another_split": 0,
+   "rules": 2250,
+   "highest_agreement": 0.836,
+   "example": [
+    {
+     "m": 8,
+     "p": 2,
+     "q": 1,
+     "r": 4
+    },
+    {
+     "m": 8,
+     "p": 2,
+     "q": 5,
+     "r": 4
+    }
+   ]
+  },
+  "digits": {
+   "identical_across_splits": 0,
+   "rules_with_a_90%_twin_in_another_split": 0,
+   "rules": 2380,
+   "highest_agreement": 0.657,
+   "example": [
+    {
+     "k": 9,
+     "p": 6,
+     "q": 1,
+     "r": 1
+    },
+    {
+     "k": 9,
+     "p": 5,
+     "q": 2,
+     "r": 10
+    }
+   ]
+  },
+  "graph": {
+   "identical_across_splits": 0,
+   "rules_with_a_90%_twin_in_another_split": 5081,
+   "rules": 6191,
+   "highest_agreement": 0.978,
+   "example": [
+    {
+     "dir": -1,
+     "k": 10,
+     "mode": "dfs",
+     "rot": 3,
+     "then": [
+      "dist",
+      7
+     ]
+    },
+    {
+     "dir": -1,
+     "k": 10,
+     "mode": "dfs",
+     "rot": 3,
+     "then": [
+      "desc",
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "module_sha256": {
+  "mrsi/tasks4.py": "ee325b5030b9111e8cfb34a85972929c04c70400c2b94583e9a49e4ced7cb3e1",
+  "mrsi/splits_v3.json": "b2e2d9d00a9d86aa5c5e272e1e8f6c55725afdb417f810cdbd433177322b89a1"
+ },
+ "all_passed": true
+}

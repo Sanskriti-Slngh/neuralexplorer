@@ -1,6 +1,6 @@
 """H1b-headroom (docs/H1B_HEADROOM_PLAN.md; results/modelrsi/h1b_headroom/calibration/PREREG.md). Hand-designed systems only; no generator.
 
-  calibrate   GPU. Streams 0 and 1 of the dedicated `headroom` pool (environment v3), every cell. Gate: env_v3/difficulty passed.
+  calibrate   GPU. Streams 0 and 1 of the dedicated `headroom` pool (environment v4, Amendment 1), every cell. Gate: env_v4/difficulty passed.
   report      CPU. GPU time per cell, the compute estimate for 8 and 14 streams, and BLINDED power: spreads of paired differences only,
               never their means, so the decision on the number of streams cannot depend on how the comparisons are turning out.
   main        not here: it needs its own preregistration, written after the calibration report and approved.
@@ -22,6 +22,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "../../results/modelrsi/h1b_headr
 CAL = f"{ROOT}/calibration"
 CAP, CAL_CAP, NEED = 16_500, 5_000, 700          # GPU-s: whole H1b-headroom, calibration share, most one cell may take on one stream
 CAL_UNITS = (0, 1)                               # = streams 1 and 2 of the main run (disclosed in its preregistration)
+ENV_REPORT = os.path.join(ROOT, "../env_v4/difficulty/report.json")   # Amendment 1: environment v4 (was v3)
 K_RETRIEVE = 8                                   # fixed in advance (no tuning streams), the middle of the draft's {4, 8, 16}
 DELTA = 0.05                                     # smallest difference in `learning` that counts as meaningful (fixed in advance)
 ALPHA, POWER = 0.05, 0.80                        # two-sided; Holm over the Q6 family
@@ -69,11 +70,24 @@ OTHER = {"Q1": [("W", "Base"), ("W", "W-placebo")], "Q2": [("R", "W"), ("M", "Ba
          "Q5": [("WMP", "W"), ("RMP", "W"), ("V", "W"), ("W×2", "W")]}
 
 
+def kinds():
+    """Amendment 1: v4's kinds, minus those its verdict leaves out (named by a failed D1 or D3, or over D4's luck-rate limit)."""
+    from mrsi import tasks4
+    rep = json.load(open(ENV_REPORT))
+    out = set(rep["left out of later decisions"])
+    return tuple(c.kind for f in tasks4.FAMILIES for c in tasks4.KINDS[f] if c.kind not in out)
+
+
+def ceiling_kinds():
+    """Kinds v4's report classes as at ceiling (final accuracy > .85): learning speed and retention only."""
+    return {k for k, x in json.load(open(ENV_REPORT))["per kind"].items() if not x["final-accuracy headroom"]}
+
+
 def evaluator():
-    from mrsi import tasks3
+    from mrsi import tasks4
     from mrsi.evaluate import Evaluator
     from mrsi.model import Reasoner
-    return Evaluator(Reasoner(), f"{ROOT}/cache", env=tasks3)
+    return Evaluator(Reasoner(), f"{ROOT}/cache", kinds=kinds(), env=tasks4)
 
 
 def _done(path):
@@ -113,6 +127,7 @@ def calibrate():
     from mrsi.gate import open_experiment
     open_experiment("h1b_headroom/calibration")
     from mrsi.ledger import Ledger
+    assert set(kinds()) <= {"ops", "seq", "digits", "pipe", "graph", "kit"} and "dp" not in kinds()
     led = Ledger(f"{ROOT}/gpu_ledger.jsonl", CAP)
     led.check()
     path, ev = f"{CAL}/cells.jsonl", evaluator()
@@ -130,21 +145,21 @@ def calibrate():
 
 # ------------------------------------------------------------------ CPU: cost and power
 def kind_factor():
-    """Relative GPU time per kind from the environment v3 check (one lifetime per concept, every kind), for extrapolating to the main streams' kinds."""
+    """Relative GPU time per kind from the environment v4 check (Amendment 1; was v3) (one lifetime per concept, every kind), for extrapolating to the main streams' kinds."""
     from collections import defaultdict
     last, t = {}, defaultdict(list)
-    for r in rows_(os.path.join(ROOT, "../env_v3/difficulty/gpu_ledger.jsonl")):
+    for r in rows_(os.path.join(ROOT, "../env_v4/difficulty/gpu_ledger.jsonl")):
         last[r["stage"]] = r["s"]                           # the last charge per concept: a crashed attempt's partial row is superseded
     for stage, sec in last.items():
         if stage.count("_") == 1 and sec > 0:
             t[stage.split("_")[0]].append(sec)
     m = {k: st.mean(v) for k, v in t.items() if v}
-    return {k: v / st.mean(m.values()) for k, v in m.items()} if len(m) == 7 else None
+    return {k: v / st.mean(m.values()) for k, v in m.items()} if len(m) == 6 else None
 
 
-def stream_kinds(units):
+def stream_kinds(units, ks=None):
     from mrsi.evaluate import concepts_for
-    return {u: [k for *_, k in concepts_for("headroom", u)] for u in units}
+    return {u: [k for *_, k in concepts_for("headroom", u, ks)] for u in units}
 
 
 def t_q(p, df):
@@ -199,7 +214,7 @@ def mde(sd, n, m):
     return (t_q(1 - ALPHA / (2 * m), n - 1) + t_q(POWER, n - 1)) * sd / math.sqrt(n)
 
 
-def blinded_sd(R, pairs, metric="learning"):
+def blinded_sd(R, pairs, metric="learning", skip=()):
     """Pooled SD of concept-level paired differences, each comparison centred on ITS OWN mean (which is not reported). -> (sd_concept, df)."""
     ss, df = 0.0, 0
     for a, b in pairs:
@@ -207,7 +222,7 @@ def blinded_sd(R, pairs, metric="learning"):
         for u in CAL_UNITS:
             x, y = R.get((a, u)), R.get((b, u))
             if x and y:
-                d += [p[metric] - q[metric] for p, q in zip(x["by_concept"], y["by_concept"])]
+                d += [p[metric] - q[metric] for p, q in zip(x["by_concept"], y["by_concept"]) if p["kind"] not in skip]
         if len(d) > 1:
             m = st.mean(d); ss += sum((v - m) ** 2 for v in d); df += len(d) - 1
     return (math.sqrt(ss / df), df) if df else (None, 0)
@@ -219,7 +234,7 @@ def report():
     cells = list(dict.fromkeys(r["cell"] for r in rows))
     per = {c: st.mean(R[(c, u)]["gpu_s"] for u in CAL_UNITS if (c, u) in R) for c in cells}
     kf, units14 = kind_factor(), range(14)
-    sk = stream_kinds(units14)
+    sk = stream_kinds(units14, kinds())
     w = lambda u: sum(kf[k] for k in sk[u]) if kf else 3.0
     cal_w = st.mean(w(u) for u in CAL_UNITS)
     stream_cost = sum(per.values())
@@ -244,6 +259,17 @@ def report():
         out["decision"] = ("8 streams suffice" if u[8] <= DELTA else "14 streams needed: ask for approval" if u[14] <= DELTA
                            else "even 14 streams cannot detect the meaningful difference: report and ask")
         out["other_questions_sd_concept"] = {q: round(blinded_sd(R, p)[0] or float("nan"), 4) for q, p in OTHER.items()}
+        # Amendment 1: per-kind spread, and power without ceiling kinds (their final-accuracy differences are not headroom)
+        ks = sorted({c["kind"] for r in rows for c in r["by_concept"]})
+        out["per_kind_sd_concept"] = {k: round(blinded_sd(R, Q6, skip=set(ks) - {k})[0] or float("nan"), 4) for k in ks}
+        ceil = ceiling_kinds() & set(ks)
+        sd_n, df_n = blinded_sd(R, Q6, skip=ceil)
+        if sd_n and ceil:
+            per_stream = st.mean(sum(k not in ceil for k in v) for u, v in sk.items() if u < 8)   # non-ceiling concepts per main stream
+            up = sd_n * math.sqrt(df_n / chi2_q(1 - POWER, df_n)) / math.sqrt(per_stream)
+            out["power_without_ceiling_kinds"] = {"left_out": sorted(ceil), "sd_concept_upper80": round(up * math.sqrt(per_stream), 4), "df": df_n,
+                                                  "mde_learning_upper80": {n: round(mde(up, n, m), 4) for n in (8, 14)}}
+        out["kind_suitability_from_env_v4"] = json.load(open(ENV_REPORT))["per kind"]
     out["delta"], out["alpha"], out["power_target"], out["q6_comparisons"] = DELTA, ALPHA, POWER, m
     json.dump(out, open(f"{CAL}/report.json", "w"), indent=1)
     print(json.dumps(out, indent=1))

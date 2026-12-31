@@ -1,0 +1,18 @@
+PASS K1 same behaviour in two splits 0
+PASS K2 same, 2,000 new probes 0
+PASS K3 v1 rules outside train 0
+PASS K4 highest agreement across splits 0.978
+PASS K5 components shared (reported) {"ops": "71 of 243 selection components also in train (150 concepts each)", "pipe": "28 of 28 selection components also in train (150 concepts each)", "kit": "27 of 27 selection components also in train (150 concepts each)"}
+PASS K6 test problems in training 0
+PASS K7 always giving the commonest answer {"ops": 0.212, "seq": 0.199, "digits": 0.17, "pipe": 0.092, "graph": 0.043, "kit": 0.258}
+PASS K8 reference refused / false accepts [0, 0, 10637]
+PASS K9 v1 unchanged null
+PASS K10 repairs violated {"R10 repeated words": 0}
+PASS K11 wrong targets 0
+PASS K12 shuffled answers right {"ops": 0.099, "seq": 0.089, "digits": 0.062, "pipe": 0.002, "graph": 0.0, "kit": 0.105}
+PASS K13 longest solution, tokens {"ops": 119, "seq": 147, "digits": 160, "pipe": 157, "graph": 133, "kit": 56}
+PASS Target: behaviours in selection and evaluation (400) {"digits": {"evaluation": 449, "selection": 977, "train": 954}, "graph": {"evaluation": 463, "selection": 991, "train": 1025}, "seq": {"evaluation": 437, "selection": 850, "train": 963}}
+PASS K14 v2 unchanged null
+PASS K15 v3 unchanged (code, splits, preregistration, failed verdict) null
+{"ops": [7040, [0, 1705], {"iid": 0.097, "long": 0.099}], "seq": [7040, [0, 1708], {"iid": 0.082, "long": 0.089}], "digits": [7040, [0, 1787], {"iid": 0.035, "long": 0.062}], "pipe": [7040, [0, 1879], {"iid": 0.002, "pair": 0.002, "long": 0.002}], "graph": [7040, [0, 1880], {"iid": 0.0, "long": 0}], "kit": [7040, [0, 1678], {"iid": 0.09, "pair": 0.105, "long": 0.009}]}
+{"seq": {"identical_across_splits": 0, "rules_with_a_90%_twin_in_another_split": 0, "rules": 2250, "highest_agreement": 0.836, "example": [{"m": 8, "p": 2, "q": 1, "r": 4}, {"m": 8, "p": 2, "q": 5, "r": 4}]}, "digits": {"identical_across_splits": 0, "rules_with_a_90%_twin_in_another_split": 0, "rules": 2380, "highest_agreement": 0.657, "example": [{"k": 9, "p": 6, "q": 1, "r": 1}, {"k": 9, "p": 5, "q": 2, "r": 10}]}, "graph": {"identical_across_splits": 0, "rules_with_a_90%_twin_in_another_split": 5081, "rules": 6191, "highest_agreement": 0.978, "example": [{"dir": -1, "k": 10, "mode": "dfs", "rot": 3, "then": ["dist", 7]}, {"dir": -1, "k": 10, "mode": "dfs", "rot": 3, "then": ["desc", 0]}]}}

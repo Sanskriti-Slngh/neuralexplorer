@@ -45,6 +45,11 @@ def test_blinded_spread_ignores_the_mean_difference(tmp_path):
 def test_report_gives_cost_power_and_decision_without_means(tmp_path, monkeypatch):
     monkeypatch.setattr(H, "ROOT", str(tmp_path)); monkeypatch.setattr(H, "CAL", str(tmp_path / "cal"))
     os.makedirs(tmp_path / "cal")
+    per = {k: {"final-accuracy headroom": k != "kit"} for k in ("ops", "seq", "digits", "pipe", "graph", "kit")}
+    json.dump({"criteria": {"D1": [["graph"], True], "D3": [["digits"], False]}, "left out of later decisions": ["digits"], "per kind": per}, open(tmp_path / "env.json", "w"))
+    monkeypatch.setattr(H, "ENV_REPORT", str(tmp_path / "env.json"))
+    assert H.kinds() == ("ops", "seq", "pipe", "graph", "kit")            # D3 failed: digits left out; D1 passed: graph kept
+    assert H.ceiling_kinds() == {"kit"}
     with open(tmp_path / "cal" / "cells.jsonl", "w") as f:
         for r in _rows(0.01, {"WG": 0.2}):
             f.write(json.dumps(r) + "\n")
@@ -54,4 +59,5 @@ def test_report_gives_cost_power_and_decision_without_means(tmp_path, monkeypatc
     out = json.load(open(tmp_path / "cal" / "report.json"))
     assert out["complete"] and out["estimated_total_gpu_s"]["8"] == 3600 + 6 * 18 * 100 and out["estimated_total_gpu_s"]["14"] == 3600 + 12 * 1800
     assert out["decision"] == "8 streams suffice" and out["power"]["upper80"]["sd_concept"] > out["power"]["point"]["sd_concept"]
+    assert out["power_without_ceiling_kinds"]["left_out"] == ["kit"] and set(out["per_kind_sd_concept"]) == {"kit", "ops", "pipe"}
     assert "0.2" not in json.dumps(out["power"]) and not any("mean" in k for k in json.dumps(out))   # blinded: no effect estimate

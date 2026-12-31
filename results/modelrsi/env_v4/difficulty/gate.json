@@ -1,0 +1,1 @@
+{"requires": [], "why": "Difficulty check of environment v4 = v3 without DP (approved cap 2,300 GPU-s). Its audit passed (env_v4/audit.json). Runs only when no other GPU experiment is running."}

@@ -77,3 +77,20 @@ All cells use the base learner (`verify/spec.py` BASE = the H1 learner) and 24 u
 ## Blinding
 - `cells.jsonl` holds per-stream scores. They are needed later as streams 1–2.
 - Until the main preregistration is fixed, nobody looks at mean differences between cells. Only the outputs listed above are read.
+
+## Amendment 1 (2026-12-30): prospective, before any calibration run or any v4 result
+**Why:** environment v3 failed its difficulty check, and its verdict is kept. The user approved environment v4 (v3 without DP), and an independent review asked for this gate to reference the newly validated environment through a documented amendment.
+**Status when written:** nothing of H1b-headroom has run. The H1b ledger is empty. No v4 GPU result exists.
+
+1. **Gate.** `gate.json` now requires `env_v4/difficulty` (was `env_v3/difficulty`). If v4 fails, the calibration does not run.
+2. **Environment.** `mrsi/tasks4.py` (was `tasks3`).
+3. **Streams.**
+   - Kinds are v4's six (ops, seq, digits, pipe, graph, kit), minus any kind that v4's verdict leaves out: those named by a failed D1 or D3, or over D4's luck-rate limit (field `left out of later decisions` in v4's report).
+   - The algo family now alternates between pipe and graph. Calibration units 0 and 1 are then kit / ops / pipe and seq / graph / kit, as before.
+4. **Report additions.** Nothing else changes, including cells, budgets, blinding, δ, α, power and the decision rule. The report adds:
+   - **Per-kind spread** of the Q6 paired differences.
+   - **Power without ceiling kinds.** These are kinds that v4 classes as "ceiling: learning speed and retention only", such as code if it stays above .85. Their final-accuracy differences are not read as headroom. This is the point-estimate and upper-bound MDE computed on the remaining concepts.
+   - **v4's per-kind suitability:** headroom or ceiling, learning speed, assisted and unassisted valid. Together with the per-kind spread, this gives the suitability of each kind for measuring learning improvements, reported before any substantive run.
+   - The decision rule is still applied to the preregistered all-concept MDE. The no-ceiling MDE is reported beside it, for the main run's preregistration to decide on.
+5. **Cost scaling** uses the v4 check's per-kind GPU time (was v3's).
+6. **Primary measurement unchanged:** `learning`, with plain execution. Execution-assisted results (the checker) are reported separately.
