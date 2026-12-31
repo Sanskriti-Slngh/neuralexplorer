@@ -56,3 +56,21 @@ gen 2 8 2
 gen 3 9 3
 gen 4 11 5
 gen 6 8 2
+gen 7 12 2
+gen 8 10 2
+gen 9 10 2
+gen 10 9 3
+=== d2b-smoke Thu Dec 31 11:00:30 UTC 2026
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 219.05it/s]
+out 0 model 13.4497 0.0 52.9
+out 0 model 0.0 0.0 61.6
+out 0 model 10.3058 None 5.9
+out 0 model 0.0 None 5.9
+out 0 model 13.4497 None 5.7
+out 0 random 0.0 0.0 46.0
+out 0 random 0.0 None 4.6
+out 0 weight_operator -6.6662 None 6.0
+out 0 weight_operator 0.0475 None 6.1
+=== d2b Thu Dec 31 11:03:51 UTC 2026
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 193.55it/s]
+out 1 model 0.0 -0.08333333333333331 26.8
