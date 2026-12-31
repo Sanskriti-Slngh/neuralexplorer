@@ -95,3 +95,11 @@ out 4 model -0.9312 -0.2361111111111111 66.8
 out 4 model -1.1798 None 8.6
 out 4 model -1.1827 None 7.7
 out 4 random 0.0 None 4.6
+out 4 random -0.1055 -0.02777777777777779 59.4
+out 4 weight_operator 0.0249 None 7.0
+out 4 weight_operator -0.0129 None 5.5
+out 6 model 0.0 0.05555555555555558 60.2
+out 6 random 0.0 None 4.5
+out 6 random 0.181 None 4.7
+out 6 weight_operator 0.1873 None 4.6
+out 6 weight_operator -0.0007 -0.0069444444444444475 80.2
