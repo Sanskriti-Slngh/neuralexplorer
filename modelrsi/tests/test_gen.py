@@ -183,3 +183,19 @@ def test_improve_budget_charges_everything_and_stops_at_the_budget():
     assert n.value.n >= 2                                                              # learned from practice outcomes (and no change = 0)
     with pytest.raises(ValueError):
         n.learn({"features": [0.0] * 10, "changes": []}, 1.0, role="sealed")
+
+
+def test_a_supplied_hidden_state_projection_is_kept_and_used():
+    from mrsi.gen.value import N_HIDDEN
+    P = (np.full((8, N_HIDDEN), 0.1, np.float32), np.zeros(8, np.float32))
+    gen = UnifiedGenerator(StubLLM([REPLY] * 2), default_registry(), K=2, use_hidden=True, value_proj=P)
+    assert gen._proj is P
+    x = gen.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0)
+    assert gen._proj is P                                                          # not replaced by a random fallback
+    for c in x["ranked"]:                         # the stub embeds a candidate as 8 copies of len(json)%7: tanh((h - 0) @ P) = tanh(0.8 v)
+        v = len(json.dumps(c["changes"])) % 7
+        assert np.allclose(c["features"][-N_HIDDEN:], np.tanh(0.8 * v), atol=1e-5)
+    trained = BayesRidge(); trained.n = 3
+    g2 = UnifiedGenerator(StubLLM([REPLY] * 2), default_registry(), K=2, use_hidden=True, value=trained)
+    with pytest.raises(ValueError):
+        g2.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0)

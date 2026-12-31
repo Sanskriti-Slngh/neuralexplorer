@@ -49,9 +49,7 @@ class UnifiedGenerator:
         self.explore, self.probe, self.merge_corr, self.use_hidden, self.history = explore, probe, merge_corr, use_hidden, history
         self.per_reply, self.llm_mode, self.diverse = per_reply, llm_mode, diverse
         self.numeric_tokens, self.rank = numeric_tokens, rank
-        if value_proj is not None:
-            self._proj = value_proj
-        self._proj = None
+        self._proj = value_proj                      # the projection the value model was trained with (None: none trained yet)
         self.last = None
 
     # ---- prompt
@@ -139,7 +137,10 @@ class UnifiedGenerator:
         hid = None
         if self.use_hidden and len(cands) > 1:
             hid = self.llm.embed(q, [json.dumps(c["changes"]) for c in cands], **({"numeric": num} if num else {}))
-            self._proj = self._proj if self._proj is not None else hidden_projection(len(hid[0]))
+            if self._proj is None:
+                if self.value.n > 0:                # a trained value model must get the representation it was trained on
+                    raise ValueError("use_hidden with a trained value model needs its fitted value_proj; refusing a random substitute")
+                self._proj = hidden_projection(len(hid[0]))
         for i, c in enumerate(cands):
             c["x"] = features(state.features, candidate_features(c["changes"], self.R, system), hid[i] if hid else None, self._proj)
             c["mean"], c["sd"] = self.value.predict(c["x"])
