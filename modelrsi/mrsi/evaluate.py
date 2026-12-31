@@ -23,7 +23,8 @@ from .system import RankLimited, SystemLearner, answer
 POOLS = {"diagnosis": ("train", 10_000), "practice": ("train", 20_000), "screen": ("train", 30_000), "probation": ("train", 40_000), "certify": ("selection", 0),
          "headroom": ("train", 60_000),  # H1b-headroom only (hand-designed systems; never seen by a generator)
          # Step 5 (results/modelrsi/step5/README.md): training data, model selection, the generators' pilot practice, sealed unfamiliar
-         "gen_zoo": ("train", 70_000), "gen_select": ("train", 80_000), "gen_pilot": ("train", 90_000), "gen_unfamiliar": ("selection", 50_000)}
+         "gen_zoo": ("train", 70_000), "gen_select": ("train", 80_000), "gen_pilot": ("train", 90_000), "gen_unfamiliar": ("selection", 50_000),
+         "gen_sealed": ("train", 95_000)}    # Step 5 pilot: sealed familiar-rule evaluation of final systems (experimenter side only)
 PER_FAMILY = {"math": ("ops", "seq", "digits"), "algo": ("pipe", "graph", "dp"), "code": ("kit",)}
 N = 16                       # familiar tests and unseen tests per concept
 TRAINING = ("weights", "memory", "learning")

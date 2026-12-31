@@ -236,6 +236,100 @@ def t_residual(steps=2000, smoke=False):
     print(json.dumps({"heldout": rep["heldout"], "passes": rep["passes"]}, indent=1))
 
 
+def _spearman(a, b):
+    import numpy as np
+    ra, rb = np.argsort(np.argsort(a)), np.argsort(np.argsort(b))
+    return float(np.corrcoef(ra, rb)[0, 1]) if len(a) > 2 and np.std(ra) > 0 and np.std(rb) > 0 else None
+
+
+def t_value(smoke=False):
+    """Value model prior from D2 practice outcomes. Rows: candidates with a FULL practice outcome (target = utility gain); probe-only rows
+    are used through the probe score as a reference predictor. Two models: features only (G2, N-only) and + hidden states of the generator
+    (principal components fitted on D2, G3/G4). Judged leave-one-learner-out by within-learner Spearman against: probe score, constant."""
+    import numpy as np
+
+    from mrsi.gen.state import build_state
+    from mrsi.gen.value import N_HIDDEN, BayesRidge, candidate_features, features
+    from mrsi.llm import LLMServer
+    from mrsi.ops.builtin import default_registry
+    R, led = default_registry(), ledger()
+    outs = [o for o in rows(f"{ROOT}/d2_outcomes.jsonl") if "full_change" in o]
+    gens = {g["learner"]: g for g in rows(f"{ROOT}/d2_generations.jsonl")}
+    d1 = {r["learner"]: r for r in _d1_rows()}
+    states = {l: build_state([cached_record(d1[l])], d1[l]["system"]) for l in {o["learner"] for o in outs}}
+    G = json.load(open(f"{ROOT}/t_bridge.json")) if os.path.exists(f"{ROOT}/t_bridge.json") else {}
+    check(led, "T", 60 if smoke else 300)
+    t = time.perf_counter()
+    try:
+        with LLMServer(log=f"{ROOT}/t_value_server.log", bridge=G.get("weights") if G.get("passes") else None) as llm:
+            hid = {}
+            for l in states:
+                cs = [o for o in outs if o["learner"] == l]
+                num = states[l].numeric
+                kw = {"numeric": {"sketch": num["sketch"][-1].tolist(), "stats": num["stats"][-1].tolist()}} if (num is not None and G.get("passes")) else {}
+                for o, h in zip(cs, llm.embed(gens[l]["prompt"], [json.dumps(o["changes"]) for o in cs], **kw)):
+                    hid[id(o)] = np.array(h, np.float32)
+    finally:
+        led.charge(f"T/{'smoke' if smoke else 'value'}", time.perf_counter() - t)
+    H = np.stack([hid[id(o)] for o in outs])
+    mu = H.mean(0)
+    U, S, Vt = np.linalg.svd(H - mu, full_matrices=False)
+    P = (Vt[:N_HIDDEN].T / (S[:N_HIDDEN] / np.sqrt(len(H)) + 1e-6)).astype(np.float32)
+    X = lambda o, proj: features(states[o["learner"]].features, candidate_features([tuple(c) for c in o["changes"]], R, d1[o["learner"]]["system"]),
+                                 hid[id(o)] if proj is not None else None, proj)
+    y = np.array([o["full_change"] for o in outs])
+    rep = {"rows": len(outs), "learners": len(states)}
+    for kind, proj in (("features", None), ("hidden", (P, mu))):
+        sp = []
+        for l in states:
+            m = BayesRidge()
+            for o, yy in zip(outs, y):
+                if o["learner"] != l:
+                    m.update(X(o, proj), yy)
+            te = [(o, yy) for o, yy in zip(outs, y) if o["learner"] == l]
+            sp.append(_spearman([m.predict(X(o, proj))[0] for o, _ in te], [yy for _, yy in te]))
+        full = BayesRidge()
+        for o, yy in zip(outs, y):
+            full.update(X(o, proj), yy)
+        rep[kind] = {"loo_spearman": [v for v in sp], "mean": float(np.nanmean([v for v in sp if v is not None])) if any(v is not None for v in sp) else None}
+        json.dump({"prior": full.state_dict(), **({"projection": P.tolist(), "mean": mu.tolist()} if kind == "hidden" else {}), "report": rep[kind]},
+                  open(f"{ROOT}/t_value_{kind}.json", "w"))
+    rep["probe_score"] = {"loo_spearman": [_spearman([o["probe_score"] for o in outs if o["learner"] == l], [o["full_change"] for o in outs if o["learner"] == l]) for l in states]}
+    rep["outcome_sd"] = float(y.std())
+    json.dump(rep, open(f"{ROOT}/t_value.json", "w"), indent=1)
+    print(json.dumps(rep, indent=1))
+
+
+def t_adapter(steps=300, smoke=False):
+    """Generator adapter phi on D2 practice pairs, held out by learner. Decision (fixed now): passes if held-out preference accuracy
+    exceeds the base model's."""
+    from mlx_lm import load
+
+    from mrsi.gen import train_adapter as TA
+    led = ledger()
+    P = TA.pairs(rows(f"{ROOT}/d2_generations.jsonl"), rows(f"{ROOT}/d2_outcomes.jsonl"))
+    ls = sorted({p["learner"] for p in P})
+    test_l = set(ls[-2:])
+    tr, te = [p for p in P if p["learner"] not in test_l], [p for p in P if p["learner"] in test_l]
+    print("pairs", len(tr), len(te), flush=True)
+    check(led, "T", 120 if smoke else 1300)
+    os.makedirs(ART, exist_ok=True)
+    out = f"{ART}/adapter_v1{'_smoke' if smoke else ''}.safetensors"
+    t = time.perf_counter()
+    try:
+        model, tok = load("Qwen/Qwen3-1.7B")
+        TA.attach_lora(model)
+        rep = TA.train(model, tok, tr[:3] if smoke else tr, te[:2] if smoke else te, steps=4 if smoke else steps, eval_every=4 if smoke else 100,
+                       out_path=out, log=lambda m: print(m, flush=True))
+    finally:
+        led.charge(f"T/{'smoke' if smoke else 'adapter'}", time.perf_counter() - t)
+    last = rep["curve"][-1]
+    rep.update(weights=out, weights_sha256=_sha(out), heldout_learners=sorted(test_l),
+               passes=last["heldout_pref_acc"] is not None and last["heldout_pref_acc"] > last["base_pref_acc"])
+    json.dump(rep, open(f"{ROOT}/t_adapter{'_smoke' if smoke else ''}.json", "w"), indent=1)
+    print(json.dumps({"last": last, "passes": rep["passes"]}, indent=1))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "d1-smoke":
@@ -250,3 +344,7 @@ if __name__ == "__main__":
         t_bridge(smoke=cmd.endswith("smoke"))
     elif cmd in ("t-residual", "t-residual-smoke"):
         t_residual(smoke=cmd.endswith("smoke"))
+    elif cmd in ("t-value", "t-value-smoke"):
+        t_value(smoke=cmd.endswith("smoke"))
+    elif cmd in ("t-adapter", "t-adapter-smoke"):
+        t_adapter(smoke=cmd.endswith("smoke"))

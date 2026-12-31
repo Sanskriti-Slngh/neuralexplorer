@@ -47,7 +47,7 @@ def random_candidates(registry, system, rng, n, weight_ops=True):
         for k, args in weight_candidates(registry, rng):
             s = _legal(registry, system, [(k, args)])
             if s is not None:
-                out.append({"changes": [(k, args)], "system": s, "source": "weights"})
+                out.append({"changes": [(k, args)], "system": s, "source": "weight_operator"})
     return out
 
 

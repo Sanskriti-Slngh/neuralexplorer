@@ -53,9 +53,11 @@ def candidate_features(changes, registry, system, hidden=None):
 
 
 def features(state_features, cand, hidden=None, proj=None):
+    """proj: a [d, N_HIDDEN] matrix, or (P, mu) for a centred projection (principal components fitted on practice data, Step 5 T3)."""
     h = np.zeros(N_HIDDEN, np.float32)
     if hidden is not None and proj is not None:
-        h = np.tanh(np.asarray(hidden, np.float32) @ proj)
+        P, mu = proj if isinstance(proj, tuple) else (proj, 0.0)
+        h = np.tanh((np.asarray(hidden, np.float32) - mu) @ P)
     return np.concatenate([[1.0], state_features, cand, h]).astype(np.float64)
 
 
