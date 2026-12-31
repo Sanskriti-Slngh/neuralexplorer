@@ -111,6 +111,7 @@ def tiny_reasoner():
 
 
 def main():
+    global BUD
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True, choices=["gen", "const", "adamw", "noedit"])
     ap.add_argument("--out", required=True)
@@ -125,7 +126,10 @@ def main():
     ap.add_argument("--cap-s", type=float, default=1800)
     ap.add_argument("--max-concepts", type=int, default=0, help="smoke: stop after this many concepts")
     ap.add_argument("--tiny", action="store_true", help="tiny random model (tests and plumbing only)")
+    ap.add_argument("--updates", type=int, default=BUD.updates, help="updates per chunk; adamw with 12 = AdamW-2x, the equal-compute control "
+                    "(the generator's training passes cost two learner forward+backward passes)")
     a = ap.parse_args()
+    BUD = Budget(n_iid=E.N, n_ood=E.N, updates=a.updates)
     os.makedirs(a.out, exist_ok=True)
     ledger = Ledger(a.ledger or f"{a.out}/ledger.jsonl", a.cap_s)
     t_start = time.perf_counter()
@@ -149,7 +153,7 @@ def main():
     if a.max_concepts:
         concepts = concepts[:a.max_concepts]
     meta = {"arm": a.arm, "state": a.state, "window": a.window, "train_units": a.train_units, "eval_units": a.eval_units,
-            "meta_lr": a.meta_lr, "d": a.d, "cap": a.cap, "tiny": a.tiny, "budget": BUD.__dict__,
+            "meta_lr": a.meta_lr, "d": a.d, "updates": a.updates, "cap": a.cap, "tiny": a.tiny, "budget": BUD.__dict__,
             "gen_params": G.n_params() if G else 0, "lora_params": sum(v.size for v in flat(R.adapter()).values()),
             "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     json.dump(meta, open(f"{a.out}/meta.json", "w"), indent=1)
