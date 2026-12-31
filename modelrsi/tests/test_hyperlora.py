@@ -256,13 +256,20 @@ def test_generator_learns_beneficial_edits_on_tiny(tiny):
 
 
 # ---------------------------------------------------------------- Stage 2: cold-start integration (runner end to end, tiny model)
+class _TestLedger(RUN.Ledger):
+    """Tiny-model runs only: the budget cap still applies, the laptop AC-power guard (meant for real GPU work) does not."""
+    def check(self, need=0.0):
+        if self.spent() + need > self.cap:
+            raise RUN.OverBudget("over cap")
+
+
 def run_main(argv):
-    old = sys.argv
-    sys.argv = ["hyperlora_run.py"] + argv
+    old, led = sys.argv, RUN.Ledger
+    sys.argv, RUN.Ledger = ["hyperlora_run.py"] + argv, _TestLedger
     try:
         RUN.main()
     finally:
-        sys.argv = old
+        sys.argv, RUN.Ledger = old, led
 
 
 def read(d):
@@ -298,10 +305,13 @@ def test_stage2_cold_start_two_eight_pass_windows_then_frozen_eval(tmp_path, sta
     assert os.path.exists(f"{out}/boundary.pkl")
 
 
-def test_stage2_resume_from_boundary_reproduces_eval_phase(tmp_path):
+@pytest.mark.parametrize("arm", ["gen", "adamw"])
+def test_resume_from_boundary_reproduces_eval_phase_and_retention(tmp_path, arm):
+    """Two eval concepts after the boundary, so retention must be matched to the right concept records (by ci, not by position)."""
     import shutil
     a, b = str(tmp_path / "a"), str(tmp_path / "b")
-    args = ["--arm", "gen", "--state", "persist", "--window", "8", "--tiny", "--d", "32", "--train-units", "300", "--eval-units", "300", "--max-concepts", "4"]
+    args = ["--arm", arm, "--state", "persist" if arm == "gen" else "none", "--window", "8" if arm == "gen" else "1", "--tiny", "--d", "32",
+            "--train-units", "300", "--eval-units", "300", "--max-concepts", "5"]
     run_main(args + ["--out", a])
     os.makedirs(b)
     shutil.copy(f"{a}/boundary.pkl", f"{b}/boundary.pkl")
@@ -309,14 +319,22 @@ def test_stage2_resume_from_boundary_reproduces_eval_phase(tmp_path):
     sa, ra = read(a)
     sb, rb = read(b)
     ea, eb = [r for r in ra if r["phase"] == "eval"], [r for r in rb if r["phase"] == "eval"]
-    assert len(ea) == len(eb) == 24
+    assert len(ea) == len(eb) == 48
     assert max(abs(x["look_post"] - y["look_post"]) for x, y in zip(ea, eb)) < 1e-4
-    assert sa["concepts"][-1]["curve"] == sb["concepts"][-1]["curve"]
+    assert [c["ci"] for c in sa["concepts"]] == [c["ci"] for c in sb["concepts"]] == list(range(5))
+    for x, y in zip(sa["concepts"], sb["concepts"]):
+        assert x["curve"] == y["curve"]
+        if x["phase"] == "eval":
+            assert "end_iid" in x and (x["end_iid"], x["end_ood"]) == (y["end_iid"], y["end_ood"])
+        else:
+            assert "end_iid" not in x and "end_iid" not in y
 
 
-def test_sliding_windows_double_the_meta_updates(tmp_path):
+def test_overlapping_windows_need_explicit_flag(tmp_path):
     out = str(tmp_path / "s")
-    run_main(["--arm", "gen", "--state", "persist", "--window", "8", "--stride", "4", "--tiny", "--d", "32", "--out", out,
+    with pytest.raises(SystemExit):        # overlapping windows replay stale trajectories: refused unless explicitly allowed
+        run_main(["--arm", "gen", "--state", "persist", "--window", "8", "--stride", "4", "--tiny", "--out", out])
+    run_main(["--arm", "gen", "--state", "persist", "--window", "8", "--stride", "4", "--allow-overlap", "--tiny", "--d", "32", "--out", out,
               "--train-units", "300", "--eval-units", "--max-concepts", "3"])
     s, _ = read(out)
     assert s["meta_steps"] == (72 - 8) // 4 + 1

@@ -18,6 +18,10 @@ state modes (one code path):
   none     Stage 1. Every pass starts from the learned Z0; no previous-edit or loss-change input. A one-shot generator.
   reset    Stage 2 control. Z0 every pass; previous-edit and loss-change inputs kept.
   persist  Stage 2. Z carried across passes.
+           Its learned initial state Z0 stays effectively UNTRAINED, for two reasons:
+           - it is used only in the first meta-window, and truncated BPTT detaches the carried state at every later window;
+           - in that first window every edit is still exactly zero (zero-initialised output heads), so Z0 receives no gradient.
+           In 'reset' Z0 is used at every pass and is trained.
 mode "const": the learner is never read. The edit comes from learned constant tokens through the same network (constant-edit control).
 """
 from __future__ import annotations

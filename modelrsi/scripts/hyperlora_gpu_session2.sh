@@ -16,11 +16,16 @@ for arm in gen const; do
   echo "exit $? $(date)" | tee -a $S1/pipeline_seq.log
 done
 cd /root/modelrsi
-for spec in "persist gen 8 4 2" "reset gen 8 4 2" "none normgrad 1 1 1" "none adamw 1 1 1"; do
+# non-overlapping 8-pass windows (stride = window); overlapping windows are not validated
+for spec in "persist gen 8 8 2" "reset gen 8 8 2" "none normgrad 1 1 1" "none adamw 1 1 1"; do
   set -- $spec
   echo "=== stage2 timing $1 $2 $(date)" | tee -a $T2/pipeline.log
   python scripts/hyperlora_run.py --arm $2 --state $1 --window $3 --stride $4 --out $T2/$1_$2 --train-units 300 --eval-units --max-concepts $5 --cap-s 300 > $T2/$1_$2.log 2>&1
   echo "exit $? $(date)" | tee -a $T2/pipeline.log
   tail -1 $T2/$1_$2.log | tee -a $T2/pipeline.log
 done
+echo "=== span probe (SVD, with the QR version alongside) $(date)" | tee -a $T2/pipeline.log
+mkdir -p /root/results/modelrsi/hyperlora/span_probe
+python scripts/hyperlora_span_probe.py /root/results/modelrsi/hyperlora/span_probe/adamw_span_svd_cuda.json > /root/results/modelrsi/hyperlora/span_probe/svd_cuda.log 2>&1
+tail -1 /root/results/modelrsi/hyperlora/span_probe/svd_cuda.log | tee -a $T2/pipeline.log
 echo "=== done $(date)" | tee -a $T2/pipeline.log

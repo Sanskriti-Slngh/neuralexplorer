@@ -146,3 +146,28 @@ Every K = 8 passes (truncated back-propagation through time over the edit chain 
 **Proposed caps:** 9,000 GPU-s and $1.20 rental for this experiment. The AdamW-2× arm adds about 15 minutes if wanted.
 
 **Fallback:** if the instance can't be restarted, the same run on the Mac takes about 5 hours at no rental cost.
+
+## 6. Stage 2 notes after Stage 1 and the 07e70e1 review (2026-12-31)
+
+**Meta-windows are non-overlapping (stride = window = 8).**
+- Overlapping windows would replay observations and lookahead gradients produced under older generator parameters. That is a stale-trajectory approximation on top of the first-order one, and it is not validated.
+- The runner refuses `--stride < --window` unless `--allow-overlap` is passed.
+- Consequence: with 8-pass windows, N training passes give only N / 8 meta-updates. 1,152 passes give 144, against Stage 1's 288 from 288 passes.
+
+**The persistent arm's Z0 stays effectively untrained.**
+- It is used only in the first window, and truncated BPTT detaches the carried state at every later window.
+- In that first window every edit is still exactly zero (zero-initialised output heads), so Z0 receives no gradient.
+- The state-reset arm uses Z0 at every pass and trains it.
+
+**Arms that separate previous-update information from learned internal memory:**
+- **persist:** previous-edit input plus carried state.
+- **reset:** previous-edit input, with the state reset every pass. Same network, inputs and 8-pass objective.
+- **The memory probes in the evaluation phase:** at each chunk, the edit is recomputed (a) with the previous-edit input zeroed and (b) for persist, with the state reset. The loss after each is compared with the loss after the actual edit.
+
+**Mixing-span probe** (`scripts/hyperlora_span_probe.py`):
+- **What it measures:** the share of an AdamW update that lies in the row span the *mixing head* can combine.
+- **What it excludes:**
+  - the learned free head;
+  - any previous-update rows other than AdamW's *own* previous update. A generator only has those rows if it already produces AdamW-like updates.
+- **What it is not:** a measure of full generator capacity.
+- **Method:** rank detection uses SVD. The first, unpivoted-QR version is reported alongside on the same data.

@@ -37,7 +37,7 @@ from mlx.utils import tree_flatten, tree_unflatten
 from mrsi import evaluate as E
 from mrsi import tasks2 as T
 from mrsi.gen import hyperlora as H
-from mrsi.ledger import Ledger, append
+from mrsi.ledger import Ledger, OverBudget, append  # noqa: F401  (OverBudget: tests)
 from mrsi.learner import BASELINE, Learner
 from mrsi.lifetime import Budget, aulc
 
@@ -161,6 +161,8 @@ def main():
     ap.add_argument("--state", default="none", choices=list(H.STATES))
     ap.add_argument("--window", type=int, default=1)
     ap.add_argument("--stride", type=int, default=0, help="meta-update every STRIDE passes over the last WINDOW passes (default = window: disjoint windows)")
+    ap.add_argument("--allow-overlap", action="store_true", help="permit stride < window. Overlapping windows replay features and lookahead gradients "
+                    "produced under OLDER generator parameters (a stale-trajectory approximation on top of the first-order one); not validated")
     ap.add_argument("--resume", action="store_true", help="continue from OUT/boundary.pkl (the train/eval boundary checkpoint)")
     ap.add_argument("--train-units", type=int, nargs="*", default=[300, 301, 302, 303])
     ap.add_argument("--eval-units", type=int, nargs="*", default=[300, 301])
@@ -175,6 +177,8 @@ def main():
                     "(the generator's training passes cost two learner forward+backward passes)")
     a = ap.parse_args()
     a.stride = a.stride or a.window
+    if a.stride < a.window and not a.allow_overlap:
+        ap.error("stride < window replays stale trajectories; pass --allow-overlap to use it (unvalidated)")
     BUD = Budget(n_iid=E.N, n_ood=E.N, updates=a.updates)
     os.makedirs(a.out, exist_ok=True)
     ledger = Ledger(a.ledger or f"{a.out}/ledger.jsonl", a.cap_s)
@@ -212,7 +216,7 @@ def main():
     window, since = [], 0
     # Stage 2 inputs at a cold start: the previous edit is all zeros (there was none), never missing
     prev_edit = tree_unflatten([(kk, mx.zeros_like(v)) for kk, v in tree_flatten(R.adapter())]) if G is not None and G._prev else None
-    last_gain, step, taken, done = 0.0, 0, set(), []
+    last_gain, step, taken, done = 0.0, 0, set(), {}      # done: ci -> (concept, iid, ood), for retention
     prev_delta = None                               # the previous applied update as one vector (momentum diagnostics; every arm)
     stash, stash_now = None, None                   # features of an earlier concept (input-dependence check)
     start_ci = 0
@@ -227,6 +231,7 @@ def main():
         stash = to_mx(b["stash"])
         last_gain, step, taken, start_ci = b["last_gain"], b["step"], set(b["taken"]), b["next_ci"]
         sel.rng.setstate(b["sel_rng"]); sel.memory = b["sel_memory"]
+        sel.opt = to_mx(b["sel_opt"])          # AdamW state (the baseline resets it at every concept start, so at the boundary it is reset anyway)
         shadow, summ, timing = b["shadow"], b["summ"], b["timing"]
         assert b["concepts"] == [list(map(str, x)) for x in concepts], "resume: different stream"
         print(f"resumed at concept {start_ci}, step {step}", flush=True)
@@ -394,7 +399,7 @@ def main():
                "seconds": round(time.perf_counter() - t_c, 1)}
         summ["concepts"].append(rec)
         json.dump({**summ, "partial": True, "timing": timing}, open(f"{a.out}/summary.json", "w"), indent=1)   # a crash keeps finished concepts
-        done.append((c, iid, ood))
+        done[ci] = (c, iid, ood)
         ledger.charge(f"{a.arm}/{phase}/c{ci}", time.perf_counter() - t_c)
         print(f"[{a.arm} {phase} c{ci} {fam}/{kind}] curve {[(s, round(i, 2), round(o, 2)) for s, i, o in curve]} drift {drift:.2e} {rec['seconds']} s", flush=True)
         if phase == "train" and ci + 1 < len(concepts) and concepts[ci + 1][0] == "eval":
@@ -404,13 +409,16 @@ def main():
             ck = {"adapter": npd(R.adapter()), "phi": npd(G.parameters()) if G is not None else None,
                   "Z": None if Z is None else np.array(Z), "prev_edit": npd(prev_edit), "prev_delta": None if prev_delta is None else np.array(prev_delta),
                   "stash": to_np(stash), "last_gain": last_gain, "step": step, "taken": sorted(taken), "next_ci": ci + 1,
-                  "sel_rng": sel.rng.getstate(), "sel_memory": sel.memory, "shadow": shadow, "summ": summ, "timing": dict(timing),
+                  "sel_rng": sel.rng.getstate(), "sel_memory": sel.memory, "sel_opt": to_np(getattr(sel, "opt", None)), "shadow": shadow, "summ": summ, "timing": dict(timing),
                   "concepts": [list(map(str, x)) for x in concepts]}
             pickle.dump(ck, open(f"{a.out}/boundary.pkl.tmp", "wb"))
             os.replace(f"{a.out}/boundary.pkl.tmp", f"{a.out}/boundary.pkl")
     t0 = time.perf_counter()
-    for rec, (c, iid, ood) in zip(summ["concepts"], done):                  # retention at the end of the stream (eval concepts)
+    for rec in summ["concepts"]:                                            # retention at the end of the stream (eval concepts), matched by ci
         if rec["phase"] == "eval":
+            if rec["ci"] not in done:                                       # a resumed run rebuilds every eval concept itself (they follow the boundary)
+                raise RuntimeError(f"no data for eval concept {rec['ci']}")
+            c, iid, ood = done[rec["ci"]]
             rec["end_iid"], rec["end_ood"] = score(c, iid, ood)
     ledger.charge(f"{a.arm}/retention", time.perf_counter() - t0)
     summ.update(timing={k: round(v, 2) for k, v in timing.items()}, wall_s=round(time.perf_counter() - t_start, 1),
