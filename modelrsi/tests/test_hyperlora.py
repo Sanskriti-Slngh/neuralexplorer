@@ -203,7 +203,7 @@ def test_lookahead_examples_are_training_examples_disjoint_from_tests():
     from mrsi import evaluate as E
     from mrsi import tasks2 as T
     taken = set()
-    for pool, units in (("gen_zoo", (300, 301)), ("gen_select", (300,))):
+    for pool, units in (("gen_zoo", (300, 301, 302, 303)), ("gen_select", (300, 301))):    # 303 holds a repeated prompt (regression)
         for u in units:
             for fam, split, cs, kind in E.concepts_for(pool, u):
                 c = T.make_concept(fam, split, cs, kind, tuple(sorted(taken)))

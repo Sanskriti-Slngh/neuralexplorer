@@ -58,10 +58,12 @@ def concept_data(c, unit):
         raise RuntimeError(f"no held-out training examples for {c.fingerprint()}")
     assert [e.prompt for e in allt[:N_TRAIN]] == [e.prompt for e in base], "prefix of the training stream changed"
     assert [e.prompt for e in iid2 + ood2] == [e.prompt for e in iid + ood]
-    look = allt[N_TRAIN:]
-    tests = {e.prompt for e in iid + ood}
-    assert not tests & {e.prompt for e in look} and not tests & {e.prompt for e in base}
-    assert not {e.prompt for e in look} & {e.prompt for e in base}
+    tests, seen = {e.prompt for e in iid + ood}, {e.prompt for e in base}
+    # tasks2 de-duplicates by problem key, not prompt text, so an extra example can repeat a training prompt (gen_zoo unit 303,
+    # math/ops: 1 of 32): drop any such example, so the lookahead set is disjoint by prompt from the stream and the tests
+    look = [e for e in allt[N_TRAIN:] if e.prompt not in seen and e.prompt not in tests]
+    assert len(look) >= 16, f"too few held-out training examples: {len(look)}"
+    assert not tests & {e.prompt for e in look} and not tests & seen and not {e.prompt for e in look} & seen
     return base, look, iid, ood
 
 
@@ -297,6 +299,7 @@ def main():
                "shadow_drift": drift, "param_rms_max": scale, "finite": all(bool(mx.isfinite(v).all()) for v in now.values()),
                "seconds": round(time.perf_counter() - t_c, 1)}
         summ["concepts"].append(rec)
+        json.dump({**summ, "partial": True, "timing": timing}, open(f"{a.out}/summary.json", "w"), indent=1)   # a crash keeps finished concepts
         done.append((c, iid, ood))
         ledger.charge(f"{a.arm}/{phase}/c{ci}", time.perf_counter() - t_c)
         print(f"[{a.arm} {phase} c{ci} {fam}/{kind}] curve {[(s, round(i, 2), round(o, 2)) for s, i, o in curve]} drift {drift:.2e} {rec['seconds']} s", flush=True)
