@@ -1,0 +1,19 @@
+{
+ "overridden": {
+  "dose": 18,
+  "met": false
+ },
+ "lost": {
+  "dose": 72,
+  "met": false
+ },
+ "shrink": {
+  "dose": 0.1,
+  "met": true
+ },
+ "steps too small": {
+  "dose": 0.0001,
+  "met": false
+ },
+ "lost by": "shrink"
+}

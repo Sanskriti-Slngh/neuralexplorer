@@ -1,0 +1,14 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3829.42it/s]
+cal1 {'old when learned': 0.8333333333333334, 'recognised when learned': 1.0}
+cal1 overridden [{"dose": 6, "old": 0.9166666666666666, "new": 0.875, "recognised": 1.0}, {"dose": 12, "old": 0.875, "new": 0.75, "recognised": 1.0}, {"dose": 18, "old": 0.875, "new": 0.8333333333333334, "recognised": 1.0}]
+cal1 lost [{"dose": 24, "old": 0.0, "recognised": 0.875}, {"dose": 48, "old": 0.0, "recognised": 0.5}, {"dose": 72, "old": 0.0, "recognised": 0.25}, {"dose": 96, "old": 0.0, "recognised": 0.25}]
+cal1 shrink [{"dose": 0.5, "old": 0.0, "recognised": 0.5416666666666666}, {"dose": 0.25, "old": 0.0, "recognised": 0.3333333333333333}, {"dose": 0.1, "old": 0.0, "recognised": 0.20833333333333334}]
+cal1 steps too small [{"dose": 0.0003, "old": 0.9583333333333334, "new": 0.6666666666666666, "loss at end": 0.022369905396772083}, {"dose": 0.0002, "old": 0.9166666666666666, "new": 0.5416666666666666, "loss at end": 0.034976183145772666}, {"dose": 0.0001, "old": 1.0, "new": 0.16666666666666666, "loss at end": 0.05803757561079692}]
+cal1 at its limit [{"dose": null, "old": 0.875, "new": 0.25, "loss at end": 0.048793284862767905}]
+cal2 {'old when learned': 1.0, 'recognised when learned': 1.0}
+cal2 overridden [{"dose": 6, "old": 1.0, "new": 0.75, "recognised": 1.0}, {"dose": 12, "old": 1.0, "new": 0.6666666666666666, "recognised": 1.0}, {"dose": 18, "old": 0.0, "new": 0.875, "recognised": 1.0}]
+cal2 lost [{"dose": 24, "old": 0.0, "recognised": 1.0}, {"dose": 48, "old": 0.0, "recognised": 1.0}, {"dose": 72, "old": 0.0, "recognised": 0.875}, {"dose": 96, "old": 0.0, "recognised": 0.9583333333333334}]
+cal2 shrink [{"dose": 0.5, "old": 0.0, "recognised": 0.875}, {"dose": 0.25, "old": 0.0, "recognised": 0.5833333333333334}, {"dose": 0.1, "old": 0.0, "recognised": 0.4583333333333333}]
+cal2 steps too small [{"dose": 0.0003, "old": 1.0, "new": 0.0, "loss at end": 0.09790915209578088}, {"dose": 0.0002, "old": 1.0, "new": 0.041666666666666664, "loss at end": 0.16870908543751284}, {"dose": 0.0001, "old": 1.0, "new": 0.0, "loss at end": 0.2986241164544481}]
+cal2 at its limit [{"dose": null, "old": 1.0, "new": 0.0, "loss at end": 0.06999843881931156}]
+doses {"overridden": {"dose": 18, "met": false}, "lost": {"dose": 72, "met": false}, "shrink": {"dose": 0.1, "met": true}, "steps too small": {"dose": 0.0001, "met": false}, "lost by": "shrink"}
