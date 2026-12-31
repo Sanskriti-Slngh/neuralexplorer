@@ -1,0 +1,16 @@
+{
+ "version": "Task 10 Amendment 4 (B1')",
+ "n_train_new_per_cell": 6,
+ "n_test_sev_per_family": 3,
+ "n_test_inst_per_cell": 1,
+ "n_unseen_per_cell": 2,
+ "subcap": 1300,
+ "n_props": 6,
+ "lambda_grid": [
+  0.1,
+  1.0,
+  10.0,
+  100.0,
+  1000.0
+ ]
+}

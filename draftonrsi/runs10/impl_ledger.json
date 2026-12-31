@@ -48,7 +48,19 @@
    "cpu_s": 4.78,
    "status": "ok",
    "pid": 69925
+  },
+  {
+   "name": "task10_impl:b1prime_tests_smoke",
+   "cpu_s": 9.06,
+   "status": "error: ValueError",
+   "pid": 72724
+  },
+  {
+   "name": "task10_impl:b1prime_smoke_2",
+   "cpu_s": 0.88,
+   "status": "ok",
+   "pid": 72752
   }
  ],
- "used_s": 64.74
+ "used_s": 74.68
 }

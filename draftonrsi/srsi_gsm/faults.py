@@ -77,3 +77,53 @@ def make_episode(ctx, pool, fault, si, seed, root_dir, base=None):
 def episodes(ctx, pool, types, n_per_cell, seed0, root_dir):
     """n_per_cell episodes for every (type, severity) cell; seeds seed0, seed0 + 1, ..."""
     return [make_episode(ctx, pool, f, si, seed0 + k, root_dir) for f in types for si in range(len(types[f])) for k in range(n_per_cell)]
+
+
+# ---------------------------------------------------------------- Amendment 4 (B1'): balanced families, held-out severities
+# family: (training severities [3], held-out severity). Every family is a TRAINING family; what is held out is one severity
+# level per family (never trained on) and individual instances (new seeds). learning_low / execution / tools / weights / none
+# reuse the Gate-2 TRAINING-pool episodes (outcomes reused; diagnosis recomputed); the other five families are new.
+B1P_FAMILIES = {
+    "learning_low": ([-1.5, -2.0, -2.5], -2.25), "learning_high": ([1.5, 2.0, 2.5], 2.25),
+    "minibatch_small": ([(0.25, 2.0), (0.25, 1.5), (0.35, 2.0)], (0.3, 1.75)),
+    "workspace": ([(1, 1.0), (2, 1.0), (1, 0.7)], (2, 0.85)),
+    "execution": ([0.2, 0.3, 0.45], 0.375), "backtrack_aggressive": ([(0.1, 3, 1.5), (0.1, 3, 2.0), (0.15, 2, 2.0)], (0.125, 3, 1.75)),
+    "tools": ([1, 2, 3], 4), "weights": ([0.6, 0.8, 1.0], 0.9), "weights_small": ([0.1, 0.2, 0.3], 0.25), "none": ([0, 1, 2], 3),
+}
+B1P_REUSED = ("learning_low", "execution", "tools", "weights", "none")
+# entirely unseen fault types (exploratory generalisation test only; never trained on)
+B1P_UNSEEN = {"lr_decay_strong": [0.3, 0.4, 0.5], "grad_project_harmful": [0.7, 0.85, 1.0],
+              "example_power_extreme": [1.5, 1.75, 2.0], "weights_random": [0.6, 0.8, 1.0]}
+B1P_INTENDED = {"learning_high": "learning", "minibatch_small": "learning", "workspace": "workspace", "backtrack_aggressive": "execution",
+                "weights_small": "weights", "lr_decay_strong": "learning", "grad_project_harmful": "tools", "example_power_extreme": "learning",
+                "weights_random": "weights", "learning_low": "learning", "execution": "execution", "tools": "tools", "weights": "weights", "none": "none"}
+
+
+def random_weight_dir(ctx):
+    if "r" not in _DIR:
+        g = torch.Generator().manual_seed(int.from_bytes(__import__("hashlib").sha256(b"t10_weights_random").digest()[:4], "little"))
+        u = torch.randn(int(S.flat(list(ctx.theta_root)).numel()), generator=g, dtype=torch.float64); _DIR["r"] = u / u.norm()
+    return _DIR["r"]
+
+
+def faulted_b1p(ctx, fault, sev, root_dir):
+    root = ctx.root_system(); radius = 0.10 * float(S.flat(list(ctx.theta_root)).norm())
+    if fault == "weights_small":
+        return faulted(ctx, "weights", sev, root_dir)
+    if fault == "weights_random":
+        return root.with_changes({}, theta=S.unflat(S.flat(list(root.theta)) + float(sev) * radius * random_weight_dir(ctx), ctx.iface))
+    if fault == "lr_decay_strong":
+        return root.with_changes({"learning.lr_decay": float(sev)})
+    if fault == "grad_project_harmful":
+        return root.with_changes({"workspace.enabled": True, "tools.grad_project": float(sev)})
+    if fault == "example_power_extreme":
+        return root.with_changes({"learning.example_power": float(sev)})
+    return faulted(ctx, fault, sev, root_dir)
+
+
+def make_episode_b1p(ctx, pool, fault, sev, level, seed, root_dir):
+    """pool in {'b1p_train', 'b1p_test_sev', 'b1p_test_inst', 'b1p_unseen'}; level = severity index (3 = held-out level)."""
+    eid = f"{pool}:{fault}:{level}:{seed}"
+    data = V.roles(ctx, seed, 0, SIZES_P, prefix=f"t10P_{pool}_{fault}_{level}")
+    return {"id": eid, "pool": pool, "fault": fault, "sev": str(sev), "level": level, "seed": seed, "start": faulted_b1p(ctx, fault, sev, root_dir),
+            "data": data, "intended": B1P_INTENDED[fault]}

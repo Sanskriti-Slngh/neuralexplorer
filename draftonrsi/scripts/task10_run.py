@@ -127,6 +127,57 @@ def stage_gate2(smoke=False):
         (OUT / "STOP_B1_FAILED").write_text("B1 failed its preregistered criterion; F0/F1, certification and all remaining stages wait for review.\n")
 
 
+def stage_gate2b(smoke=False):
+    """B1' (Amendment 4): balanced training families, held-out severities and instances, exploratory unseen types."""
+    ctx = SY.Ctx("R2"); v = V.SystemVerifier(); t0 = time.process_time()
+    Q = json.loads((ROOT / "reports" / "task10_b1prime_params.json").read_text()) if not smoke else \
+        {"n_train_new_per_cell": 1, "n_test_sev_per_family": 1, "n_test_inst_per_cell": 1, "n_unseen_per_cell": 1, "subcap": 1e9}
+    tag = "smoke_" if smoke else ""
+    if smoke:
+        FT.SIZES_P.update({"construct": 2, "diag": 2, "experience": 2, "select": 2, "accept": 2, "retain": 2})
+    def budget_ok():
+        return smoke or block_used("gate2b") + (time.process_time() - t0) <= Q["subcap"]
+    store = jload(OUT / f"{tag}gate2b_records.json", {"train": {}, "test": {}, "unseen": {}})
+    def save():
+        jdump(OUT / f"{tag}gate2b_records.json", store)
+    # (1) reused Gate-2 TRAINING-pool episodes: same deterministic episode, diagnosis v2 recomputed, outcomes reused
+    pool = jload(OUT / "gate2_pool.json", {})
+    reuse = [k for k in pool if k.split(":")[1] in FT.B1P_REUSED][: (1 if smoke else None)]
+    for k in reuse:
+        if k in store["train"]:
+            continue
+        if not budget_ok():
+            raise SystemExit("gate2b sub-cap reached")
+        _, f, si, sd = k.split(":"); ep = FT.make_episode(ctx, "pool", f, int(si), int(sd), OUT)
+        rep2, vecs = RP.diag_v2(ctx, ep); rec = dict(pool[k]); rec.update(diagnosis_v2=rep2, **vecs, reused_from="gate2_pool"); store["train"][k] = rec; save()
+    jobs = []
+    for f, (levels, held) in FT.B1P_FAMILIES.items():
+        if f not in FT.B1P_REUSED:
+            jobs += [("train", "b1p_train", f, sev, li, sd) for li, sev in enumerate(levels) for sd in range(Q["n_train_new_per_cell"])]
+        jobs += [("test", "b1p_test_sev", f, held, 3, 200 + sd) for sd in range(Q["n_test_sev_per_family"])]
+        jobs += [("test", "b1p_test_inst", f, sev, li, 300 + sd) for li, sev in enumerate(levels) for sd in range(Q["n_test_inst_per_cell"])]
+    for f, levels in FT.B1P_UNSEEN.items():
+        jobs += [("unseen", "b1p_unseen", f, sev, li, 400 + sd) for li, sev in enumerate(levels) for sd in range(Q["n_unseen_per_cell"])]
+    if smoke:
+        jobs = [j for j in jobs if j[0] == "train"][:2] + [j for j in jobs if j[0] == "test"][:2] + [j for j in jobs if j[0] == "unseen"][:1]
+    for grp, pl, f, sev, li, sd in jobs:
+        ep = FT.make_episode_b1p(ctx, pl, f, sev, li, sd, OUT)
+        if ep["id"] in store[grp]:
+            continue
+        if not budget_ok():
+            raise SystemExit("gate2b sub-cap reached")
+        rec = RP.full_info(ctx, v, ep, 1 if smoke else N_PROPS, diag_version=2)
+        if grp != "train":
+            rec["always_line_search"] = RP.fixed_outcome(ctx, v, ep, "tools", BL.LS_CHANGES)["aulc_gain"]
+        store[grp][ep["id"]] = rec; save()
+        print(grp, ep["id"], {s_: round(o["realised"]["aulc_gain"], 4) for s_, o in rec["outcomes"].items()}, flush=True)
+    tr, te, un = list(store["train"].values()), list(store["test"].values()), list(store["unseen"].values())
+    res = RP.b1p_analysis(tr, te, un, [r["always_line_search"] for r in te], [r["always_line_search"] for r in un])
+    res["cpu_s"] = time.process_time() - t0
+    jdump(OUT / f"{tag}gate2b.json", res)
+    print("B1prime_pass", res["B1prime_pass"], json.dumps({k: (round(x["mean"], 4), round(x["lower95_one_sided"], 4)) for k, x in res["main"]["comparisons"].items()}))
+
+
 def require_b1():
     if (OUT / "STOP_B1_FAILED").exists() or not jload(OUT / "gate2.json", {}).get("B1", {}).get("B1_pass"):
         raise SystemExit("gate: B1 has not passed; remaining stages wait for review")
@@ -439,11 +490,11 @@ if __name__ == "__main__":
         sys.exit(0)
     if P is None:
         raise SystemExit("reports/task10_final_params.json (committed final preregistration parameters) is required")
-    block = {"gate2": "gate2", "O": None, "ablate": "ablations", "xsearch": "xsearch", "F": "F", "Fmeasure": "Fmeasure", "final": "final",
+    block = {"gate2": "gate2", "gate2b": "gate2b", "O": None, "ablate": "ablations", "xsearch": "xsearch", "F": "F", "Fmeasure": "Fmeasure", "final": "final",
              "analyze": "analyze", "certify": "certification"}[a[0]]
     if a[0] == "certify":
         FULL, FULL_CAP = OUT / "certification_ledger.json", 2700.0              # separately approved block
-    if a[0] != "gate2":
+    if a[0] not in ("gate2", "gate2b"):
         require_b1()
     if a[0] == "O":
         ols = len(a) > 3 and a[3] == "ols"; arm = a[1]
@@ -451,7 +502,7 @@ if __name__ == "__main__":
     name = f"task10:{block}:{':'.join(a)}"
     with CPUBudget(FULL, FULL_CAP, name):
         seeds = lambda x: [int(z) for z in x.split(",")]                         # one process may run several seeds (less overhead)
-        {"gate2": lambda: stage_gate2(), "O": lambda: [stage_O(a[1], sd, ols=len(a) > 3 and a[3] == "ols") for sd in seeds(a[2])],
+        {"gate2": lambda: stage_gate2(), "gate2b": lambda: stage_gate2b(), "O": lambda: [stage_O(a[1], sd, ols=len(a) > 3 and a[3] == "ols") for sd in seeds(a[2])],
          "ablate": lambda: [stage_O(f"E_minus_{a[1]}", sd) for sd in seeds(a[2])], "xsearch": lambda: [stage_xsearch(sd) for sd in seeds(a[1])],
          "F": lambda: [stage_F(a[1], sd) for sd in seeds(a[2])], "Fmeasure": lambda: [stage_Fmeasure(sd) for sd in seeds(a[1])], "final": lambda: stage_final(),
          "analyze": lambda: AN.main(OUT, P), "certify": lambda: stage_certify(int(a[1]))}[a[0]]()

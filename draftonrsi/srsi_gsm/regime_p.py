@@ -11,7 +11,14 @@ import numpy as np
 from srsi_gsm import baselines as BL, diagnose as DG, editors as ED, mechanism as MC, modification as M, selector as SEL, system as SY, verify as V
 
 
-def full_info(ctx, v, ep, n_props=6):
+def diag_v2(ctx, ep):
+    gv = V.generator_view(ep["data"])
+    rep = DG.diagnose(ctx, ep["start"], gv["diag"], gv["experience"], version=2)
+    return rep, {"f_full": DG.vector(rep, "full", ep["start"]).tolist(), "f_bv2": DG.vector(rep, "behaviour_v2").tolist(),
+                 "f_score": DG.vector(rep, "scores_only").tolist()}
+
+
+def full_info(ctx, v, ep, n_props=6, diag_version=1):
     gv = V.generator_view(ep["data"]); start = ep["start"]
     rep = MC.episode_diag(ctx, ep); f = DG.vector(rep)
     sel0, ev0, rt0 = MC._start_metrics(ctx, v, ep, "Q")
@@ -32,8 +39,11 @@ def full_info(ctx, v, ep, n_props=6):
                 A, R = ep["data"]["accept"].get(), ep["data"]["retain"].get()
                 r = MC._summ(v.metrics_sys(ctx, best[2], A, mem), v.retention_sys(ctx, best[2], R, mem), ev0, rt0)
             out[s] = {"select_best": best[0], "realised": r, "describe": best[1].describe()}
-    return {"id": ep["id"], "fault": ep["fault"], "sev": ep["sev"], "intended": ep["intended"], "diagnosis": rep,
-            "f": f.tolist(), "f_score": DG.vector(rep, "scores_only").tolist(), "outcomes": out, "proposals": props}
+    rec = {"id": ep["id"], "fault": ep["fault"], "sev": ep["sev"], "intended": ep["intended"], "diagnosis": rep,
+           "f": f.tolist(), "f_score": DG.vector(rep, "scores_only").tolist(), "outcomes": out, "proposals": props}
+    if diag_version == 2:
+        rep2, vecs = diag_v2(ctx, ep); rec.update(diagnosis_v2=rep2, **vecs)
+    return rec
 
 
 def fixed_outcome(ctx, v, ep, comp, changes):
@@ -118,3 +128,65 @@ def b1_analysis(pool, held, fixed_ls, fixed_best, fixed_best_desc):
             "lambda_cv": {"behaviour": lam, "behaviour_scores": cvs, "scores_only": lam_s, "scores_only_scores": cvs_s},
             "accuracy_vs_oracle": acc, "binomial_p_vs_1_6": p, "choices": ch, "oracle": oracle,
             "confusion_fault_to_choice": confusion, "best_fixed_modification": fixed_best_desc, "n_pool": len(pool), "n_heldout": n}
+
+
+# ---------------------------------------------------------------- Amendment 4: B1' (balanced training, held-out severities / instances)
+def b1p_analysis(train, test, unseen, ls_test, ls_unseen, lam_grid=(0.1, 1.0, 10.0, 100.0, 1000.0)):
+    """Preregistered B1' (Amendment 4 section 3). Learned selector on the 'full' diagnosis vector; it passes if its mean
+    realised gain on the held-out-severity + held-out-instance test set beats EACH of random, best fixed strategy,
+    scores-only, shuffled diagnosis (another family's vector) and round-robin, with a one-sided paired 95 % bootstrap
+    lower bound > 0. Everything else is reported, not a criterion."""
+    from collections import Counter
+    from scipy.stats import binomtest
+    real = lambda y, c: 0.0 if c == "none" else float(y[SEL.STRATS.index(c)])
+    Ytr = Y_of(train)
+    def fit(key, F_tr):
+        lam, cvs = cv_lambda(F_tr, Ytr, lam_grid); sel = SEL.LearnedSelector(F_tr.shape[1], lam=lam); sel.fit(F_tr, Ytr); return sel, lam, cvs
+    S_full, lam_full, cv_full = fit("f_full", np.array([r["f_full"] for r in train]))
+    S_score, lam_score, _ = fit("f_score", np.array([r["f_score"] for r in train]))
+    S_bv2, lam_bv2, _ = fit("f_bv2", np.array([r["f_bv2"] for r in train]))
+    dbest = SEL.STRATS[int(np.argmax(Ytr.mean(0)))]
+
+    def evaluate(eps, ls_gain, seed):
+        Y = Y_of(eps); n = len(eps); rng = np.random.default_rng(seed)
+        ch = [S_full.choose(np.array(r["f_full"])) for r in eps]; learned = np.array([real(y, c) for y, c in zip(Y, ch)])
+        shuf_idx = []
+        for i, r in enumerate(eps):
+            other = [j for j, q in enumerate(eps) if q["fault"] != r["fault"]] or [j for j in range(n) if j != i] or [i]
+            shuf_idx.append(int(other[int(rng.integers(len(other)))]))
+        order = sorted(range(n), key=lambda i: eps[i]["id"]); rr = {i: SEL.STRATS[k % 5] for k, i in enumerate(order)}
+        ctrl = {"random": Y.mean(1), f"best_fixed_strategy_{dbest}": Y[:, SEL.STRATS.index(dbest)],
+                "scores_only": np.array([real(y, S_score.choose(np.array(r["f_score"]))) for y, r in zip(Y, eps)]),
+                "shuffled_diagnosis": np.array([real(y, S_full.choose(np.array(eps[j]["f_full"]))) for y, j in zip(Y, shuf_idx)]),
+                "round_robin": np.array([real(Y[i], rr[i]) for i in range(n)])}
+        reported = {"always_line_search": np.asarray(ls_gain, float),
+                    "learned_behaviour_v2_only (ablation)": np.array([real(y, S_bv2.choose(np.array(r["f_bv2"]))) for y, r in zip(Y, eps)])}
+        comps = {k: paired_lower(learned - c, seed=seed) for k, c in ctrl.items()}
+        oracle = [SEL.STRATS[int(np.argmax(y))] if y.max() > 0 else "none" for y in Y]
+        acc = float(np.mean([a == o for a, o in zip(ch, oracle)]))
+        fam = {}
+        for r, y, c, o in zip(eps, Y, ch, oracle):
+            d = fam.setdefault(r["fault"], {"learned": [], "oracle": [], "choices": [], "oracle_choices": []})
+            d["learned"].append(real(y, c)); d["oracle"].append(max(0.0, float(y.max()))); d["choices"].append(c); d["oracle_choices"].append(o)
+        fam = {k: {"learned": float(np.mean(d["learned"])), "oracle": float(np.mean(d["oracle"])), "choices": dict(Counter(d["choices"])),
+                   "oracle_choices": dict(Counter(d["oracle_choices"]))} for k, d in fam.items()}
+        return {"pass": all(x["lower95_one_sided"] > 0 for x in comps.values()), "comparisons": comps,
+                "learned_mean": float(learned.mean()), "controls_mean": {k: float(np.mean(c)) for k, c in ctrl.items()},
+                "reported_mean": {k: float(np.mean(c)) for k, c in reported.items()},
+                "reported_vs_learned": {k: paired_lower(learned - c, seed=seed) for k, c in reported.items()},
+                "oracle_mean": float(np.mean([max(0.0, y.max()) for y in Y])), "accuracy_vs_oracle": acc,
+                "binomial_p_vs_1_6": float(binomtest(int(round(acc * n)), n, 1 / 6, alternative="greater").pvalue),
+                "per_family": fam, "n": n}
+    main = evaluate(test, ls_test, 0)
+    by = {}
+    for tag in ("b1p_test_sev", "b1p_test_inst"):
+        idx = [i for i, r in enumerate(test) if r["id"].startswith(tag)]
+        if idx:
+            by[tag] = evaluate([test[i] for i in idx], [ls_test[i] for i in idx], 1)
+    out = {"B1prime_pass": main["pass"], "main": main, "by_holdout_kind": by,
+           "exploratory_unseen_types": evaluate(unseen, ls_unseen, 2) if unseen else None,
+           "lambda_cv": {"full": lam_full, "full_scores": cv_full, "scores_only": lam_score, "behaviour_v2": lam_bv2},
+           "best_fixed_strategy": dbest,
+           "training_balance": {"oracle_counts": dict(Counter([SEL.STRATS[int(np.argmax(y))] if y.max() > 0 else "none" for y in Ytr])),
+                                "families": dict(Counter(r["fault"] for r in train)), "n_train": len(train)}}
+    return out
