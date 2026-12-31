@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass
 
 from .record import NullRecorder
 
-from .tasks import make_concept, make_data
+from . import tasks as V1
 
 
 @dataclass(frozen=True)
@@ -23,15 +23,17 @@ def aulc(points):
     return a / (points[-1][0] - points[0][0])
 
 
-def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=True, log=print, recorder=NullRecorder()):
+def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=True, log=print, recorder=NullRecorder(), env=V1):
     """concepts: list of (family, split, concept_seed, kind). Every arm given the same
-    (concepts, seed) sees identical examples and evaluation instances."""
+    (concepts, seed) sees identical examples and evaluation instances. env: tasks (v1, default) or tasks2 (v2)."""
     t0, start = time.perf_counter(), dict(reasoner.counters)
     reasoner.reset(seed)
+    taken = set()  # v2 only: invented names already used in this lifetime
     rec, done = {"seed": seed, "spec": learner.spec, "budget": asdict(budget), "concepts": []}, []
     for ci, (fam, split, cs, kind) in enumerate(concepts):
-        c = make_concept(fam, split, cs, kind)
-        train, iid, ood = make_data(c, seed, budget.chunks * budget.chunk, budget.n_iid, budget.n_ood)
+        c = env.make_concept(fam, split, cs, kind, *([] if env is V1 else [tuple(sorted(taken))]))
+        taken |= set(c.names)
+        train, iid, ood = env.make_data(c, seed, budget.chunks * budget.chunk, budget.n_iid, budget.n_ood)
         both = iid + ood
 
         recorder.concept(ci, c, train, iid, ood)

@@ -31,3 +31,14 @@ def test_stream_names_are_unique_and_order_of_components_is_irrelevant():
     assert len(names) == len(set(names))
     r = T.make_concept("math", "selection", 0, "ops").rule
     assert T.MathOps.split_rule({**r, "ops": r["ops"][::-1]}) == "selection"
+
+
+def test_both_graders_agree():
+    """Traces are graded without the concept object (grade1); that must equal the concept's own grading."""
+    from mrsi.grade1 import grade
+    for f, k in ALL:
+        c = T.make_concept(f, "train", 5, k)
+        ex = T.make_data(c, 0, 30, 10, 10)[0]
+        for a, b in zip(ex, ex[1:]):
+            for out in (a.target, b.target, "\n".join(a.target.split("\n")[1:]), "", a.target.replace("1", "2")):
+                assert grade({"target": a.target}, out, c.verify(a, out)) == c.grade(a, out)
