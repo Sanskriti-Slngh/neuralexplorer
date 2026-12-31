@@ -1,0 +1,45 @@
+{
+ "arm": "gen",
+ "state": "persist",
+ "window": 8,
+ "stride": 8,
+ "score_every": 4,
+ "train_units": [
+  300,
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315
+ ],
+ "eval_units": [
+  300,
+  301
+ ],
+ "meta_lr": 0.001,
+ "d": 128,
+ "updates": 6,
+ "cap": 0.01,
+ "tiny": false,
+ "budget": {
+  "chunks": 4,
+  "chunk": 16,
+  "updates": 6,
+  "batch": 8,
+  "n_iid": 16,
+  "n_ood": 16
+ },
+ "gen_params": 8639458,
+ "lora_params": 3440640,
+ "started": "2026-12-31T20:38:07"
+}

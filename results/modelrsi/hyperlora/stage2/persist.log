@@ -1,0 +1,56 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 331.56it/s]
+[gen train c0 code/kit] curve [] drift 9.04e-09 26.7 s
+[gen train c1 algo/graph] curve [] drift 2.85e-08 27.6 s
+[gen train c2 math/ops] curve [] drift 5.00e-08 27.7 s
+[gen train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 1.54e-07 32.3 s
+[gen train c4 code/kit] curve [] drift 2.85e-07 29.4 s
+[gen train c5 math/seq] curve [] drift 3.85e-07 25.7 s
+[gen train c6 algo/pipe] curve [] drift 4.48e-07 28.2 s
+[gen train c7 code/kit] curve [(192, 0.19, 0.31)] drift 4.16e-07 34.5 s
+[gen train c8 math/digits] curve [] drift 4.13e-07 30.1 s
+[gen train c9 code/kit] curve [] drift 4.22e-07 36.8 s
+[gen train c10 algo/dp] curve [] drift 4.22e-07 29.4 s
+[gen train c11 math/ops] curve [(288, 0.31, 0.06)] drift 4.21e-07 28.2 s
+[gen train c12 math/seq] curve [] drift 4.19e-07 24.7 s
+[gen train c13 code/kit] curve [] drift 4.11e-07 29.3 s
+[gen train c14 algo/pipe] curve [] drift 4.11e-07 28.4 s
+[gen train c15 code/kit] curve [(384, 0.0, 0.0)] drift 6.56e-07 32.2 s
+[gen train c16 algo/graph] curve [] drift 8.40e-07 30.3 s
+[gen train c17 math/digits] curve [] drift 9.85e-07 29.0 s
+[gen train c18 algo/pipe] curve [] drift 1.16e-06 34.1 s
+[gen train c19 math/ops] curve [(480, 0.0, 0.0)] drift 1.45e-06 35.1 s
+[gen train c20 code/kit] curve [] drift 1.42e-06 16.5 s
+[gen train c21 math/seq] curve [] drift 2.27e-06 12.6 s
+[gen train c22 algo/graph] curve [] drift 3.16e-06 13.9 s
+[gen train c23 code/kit] curve [(576, 0.0, 0.0)] drift 4.42e-06 22.1 s
+[gen train c24 code/kit] curve [] drift 3.89e-06 16.2 s
+[gen train c25 algo/dp] curve [] drift 4.37e-06 13.5 s
+[gen train c26 math/digits] curve [] drift 5.46e-06 10.8 s
+[gen train c27 algo/graph] curve [(672, 0.0, 0.0)] drift 5.93e-06 19.6 s
+[gen train c28 math/ops] curve [] drift 6.16e-06 12.0 s
+[gen train c29 code/kit] curve [] drift 6.06e-06 14.0 s
+[gen train c30 code/kit] curve [] drift 5.83e-06 16.3 s
+[gen train c31 math/seq] curve [(768, 0.0, 0.0)] drift 5.49e-06 16.2 s
+[gen train c32 algo/dp] curve [] drift 5.50e-06 12.7 s
+[gen train c33 math/digits] curve [] drift 8.38e-06 10.3 s
+[gen train c34 algo/pipe] curve [] drift 7.76e-06 11.7 s
+[gen train c35 code/kit] curve [(864, 0.0, 0.0)] drift 1.02e-05 21.0 s
+[gen train c36 math/ops] curve [] drift 1.05e-05 10.8 s
+[gen train c37 code/kit] curve [] drift 8.81e-06 15.8 s
+[gen train c38 algo/dp] curve [] drift 8.69e-06 13.1 s
+[gen train c39 code/kit] curve [(960, 0.0, 0.0)] drift 9.06e-06 20.5 s
+[gen train c40 algo/pipe] curve [] drift 8.91e-06 12.1 s
+[gen train c41 math/seq] curve [] drift 9.83e-06 11.8 s
+[gen train c42 math/digits] curve [] drift 9.53e-06 10.6 s
+[gen train c43 code/kit] curve [(1056, 0.0, 0.0)] drift 1.03e-05 21.3 s
+[gen train c44 algo/graph] curve [] drift 1.51e-05 13.6 s
+[gen train c45 math/ops] curve [] drift 1.31e-05 11.2 s
+[gen train c46 code/kit] curve [] drift 1.86e-05 15.0 s
+[gen train c47 algo/pipe] curve [(1152, 0.12, 0.0)] drift 1.78e-05 18.8 s
+[gen eval c48 math/ops] curve [(0, 0.06, 0.06), (1158, 0.12, 0.0), (1164, 0.0, 0.06), (1170, 0.0, 0.0), (1176, 0.0, 0.0)] drift 1.60e-05 36.7 s
+[gen eval c49 algo/graph] curve [(0, 0.0, 0.0), (1182, 0.0, 0.0), (1188, 0.0, 0.0), (1194, 0.0, 0.0), (1200, 0.0, 0.0)] drift 1.79e-05 37.1 s
+[gen eval c50 code/kit] curve [(0, 0.0, 0.0), (1206, 0.06, 0.06), (1212, 0.0, 0.0), (1218, 0.06, 0.0), (1224, 0.0, 0.0)] drift 1.67e-05 41.1 s
+[gen eval c51 code/kit] curve [(0, 0.0, 0.0), (1230, 0.0, 0.0), (1236, 0.0, 0.0), (1242, 0.0, 0.06), (1248, 0.0, 0.0)] drift 1.65e-05 40.0 s
+[gen eval c52 algo/dp] curve [(0, 0.0, 0.0), (1254, 0.0, 0.0), (1260, 0.0, 0.0), (1266, 0.0, 0.0), (1272, 0.0, 0.0)] drift 1.79e-05 37.0 s
+[gen eval c53 math/seq] curve [(0, 0.0, 0.0), (1278, 0.0, 0.0), (1284, 0.0, 0.06), (1290, 0.0, 0.12), (1296, 0.06, 0.0)] drift 1.95e-05 37.0 s
+{"timing": {"learner_grad": 203.41, "gen_forward": 34.21, "apply": 6.55, "look_grad": 173.03, "look_loss": 19.03, "meta_backward": 93.65, "scoring": 262.64, "checks": 37.63}, "wall_s": 1280.6, "peak_gb": 7.622}

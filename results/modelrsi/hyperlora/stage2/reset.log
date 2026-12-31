@@ -1,0 +1,15 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 175.92it/s]
+[gen train c0 code/kit] curve [] drift 8.96e-09 14.3 s
+[gen train c1 algo/graph] curve [] drift 3.20e-08 13.1 s
+[gen train c2 math/ops] curve [] drift 3.70e-08 10.6 s
+[gen train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 3.70e-08 18.0 s
+[gen train c4 code/kit] curve [] drift 4.24e-08 14.5 s
+[gen train c5 math/seq] curve [] drift 5.02e-08 10.5 s
+[gen train c6 algo/pipe] curve [] drift 1.56e-07 12.3 s
+[gen train c7 code/kit] curve [(192, 0.0, 0.0)] drift 3.79e-07 17.2 s
+[gen train c8 math/digits] curve [] drift 5.79e-07 10.3 s
+[gen train c9 code/kit] curve [] drift 1.11e-06 15.8 s
+[gen train c10 algo/dp] curve [] drift 1.53e-06 16.0 s
+[gen train c11 math/ops] curve [(288, 0.12, 0.06)] drift 1.57e-06 21.0 s
+[gen train c12 math/seq] curve [] drift 2.06e-06 12.2 s
+[gen train c13 code/kit] curve [] drift 2.24e-06 16.1 s
