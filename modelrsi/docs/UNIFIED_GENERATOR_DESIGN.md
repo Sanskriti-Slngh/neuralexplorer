@@ -483,7 +483,7 @@ It may emit `Gap` records, in any proposal or on its own.
 | 5. Learned parts | **Interface only.** The numeric bridge exists with zero output and is off. The hidden-state value features exist and are off by default. The generator adapter (DPO) and residual weight head are not implemented | `mrsi/gen/bridge.py` |
 | 6. Self-modification | Not started; generator-family edits are still refused by the verifier | — |
 
-**Tests:** 217 pass (`tests/`), including the tiny-model tests.
+**Tests:** 216 pass (`tests/`), including the tiny-model tests.
 
 **Real-model smoke check** (`scripts/gen_smoke.py`, `results/modelrsi/gen_smoke/`, 46.5 GPU-s):
 - What ran: one generation on recorded H2 practice runs, with no training and no evaluation.
