@@ -85,7 +85,7 @@ The failures come from how the generator was implemented, not from using a pretr
 | Structured latent → row/column low-rank decoding | H1 `hyperlora.py:176–181` | Weight-edit head (§4.4). Avoids G1's per-coordinate failure |
 | Learned η-scaled gradient path | 7SF `speculative.py:201–259` | Weight hypotheses = scaled, projected gradient directions |
 | Candidate set always containing no-change and the strong fixed default | 7SF (C1 beat every policy) | Every proposal set includes them, so a learned proposal wins only where it adapts to the situation |
-| Learned verifier / ranker with uncertainty and Taylor features; few measured checks | 7SF verifier-2; Task 10 Bayesian ridge + Thompson (`selector.py:66–115`) | Value model V (§4.5) |
+| Learned verifier / ranker with uncertainty and Taylor features; few measured checks; ranking by lower confidence bound; checks on held-out instances | 7SF verifier-2 (`speculative.py:115–186`); Task 10 Bayesian ridge + Thompson (`selector.py:66–115`) | Value model V (§4.5) |
 | Typed, parented, invertible modifications; scope checks; verifier-named commit | Task 10 `modification.py`; ModelRSI `spec.Edit`/`Registry` | Output grammar compiles to `spec.Edit` (unchanged verifier) |
 | Sealed data roles; version store; rollback; anytime-valid (PSV) acceptance | Task 10 `verify.py`; Task 8 `psv.py`; ModelRSI `verify/` | Unchanged. The generator still never sees verifier data |
 | Compute views and a discovery-cost meter | Task 10 `compute.py`; HR `verify/compute.py` | Generation cost counted in total compute (§6) |
@@ -164,7 +164,13 @@ The backbone thinks within a budget b (a generator setting), then emits a **prop
 - **At s = 0** the head is exactly "η more Adam-like steps along a chosen direction on a chosen scope". That is G1's identity-at-start property, without its per-coordinate cost.
 - Weight edits are **applied to the LoRA adapter and verified like any other change.** They are recorded as a typed edit whose payload is the direction, scope, scale and seed. Being reproducible, the payload stores no tensors.
 
-**No-change and the fixed default** are always members of P_t. The default is the current system with one more Adam chunk.
+**No-change and the fixed default** are always members of P_t. The default is the current system with one more Adam chunk. In 7SF a single constant edit (C1) beat every policy, including the oracle best-of-8 (TASK7SF:20), so:
+- a learned proposal must beat the default to be worth anything;
+- the default can later be a *learned constant* edit, C1's analogue, fitted across practice concepts.
+
+**Diversity is structural, not sampled.** 7SF's six hypothesis decoders produced nearly collinear edits (cosine 0.97, all at τ, TASK7SF:191) because every hypothesis went through the same frozen heads. Here candidates differ in direction operator D_j, scope S and scale η_k, which are orthogonal axes by construction.
+
+**Explicit learning-rate grid.** 7SF's learned gradient-step size stayed near zero (|η| ≈ 0.007 ‖W‖). The η grid is explicit and chosen by the model or the ranker, not learned from zero.
 
 **Later, not now:** conditional rules (`if signal op threshold then … else …`) and procedures enter as new productions of the same grammar. The heads, value model and verifier do not change.
 
@@ -178,11 +184,19 @@ For each candidate m_i:
   - weight edits: the Taylor term ⟨g_sel, ΔW_i⟩ on a small practice batch (one backward, about one training step), plus the trust-region ratio;
   - setting changes: a short probe on a cached adapter, an execution-only re-score (22–43 GPU-s instead of 135–200), or no probe;
   - cost features: declared training and inference cost.
-- **Selection:** a Thompson sample over P_t. Only the top 1–2 candidates get a measured practice check (7SF: 3 checks instead of 140). The best goes to the verifier.
+- **Selection:**
+  - Rank P_t by the **lower confidence bound** μ − σ, as 7SF's verifier-2 did (a Thompson sample only for exploration on the practice pool).
+  - Only the top 1–2 get a measured practice check, on instances disjoint from those the proposal saw (7SF: 3 checks instead of 140).
+  - Among the checked candidates, the one that passes with the best *lower bound* goes to the verifier, not the largest measured gain. Exhaustive measured choice showed a winner's curse in 7SF (TASK7SF:118).
+- **Limits of the Taylor check** (7SF, TASK7SF:129): ⟨g, ΔW⟩ was *anti-correlated* with outcome among candidates that all sat on the trust-region boundary.
+  - So Taylor terms are used only to compare candidates of the **same scale and scope**, or small steps (well inside τ).
+  - They are always one feature of the value model, never the ranking by themselves.
+  - The value model learns when to trust them.
 
 ### 4.6 Learning from experience
 After each outcome y (practice gain at equal compute, later the verifier's verdict on submitted edits):
 1. **Online, every outcome:** a rank-1 Bayesian update of (ω_μ, Σ_ω), with Task 10's selector mathematics. It is cheap and calibrated, and it learns which kinds of proposal pay off in which states.
+   - Learning online, from states along the whole trajectory, answers Task 8's failure: a proposer trained only at the starting weights passed 100% there and 0.5% after drift 0.05 (TASK8_REPORT:311).
 2. **Retrieval:** (s_t, m_i, y_i) is appended to the experience memory. Similar past cases are shown in later prompts, which is in-context learning from outcomes.
 3. **Periodically, offline on the practice pool, never on verifier data:**
    - **Value head and bridge:** train by regression on y, with Gaussian NLL plus ranking loss (7SF verifier).
