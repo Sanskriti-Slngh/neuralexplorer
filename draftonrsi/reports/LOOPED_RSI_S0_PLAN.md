@@ -1,4 +1,4 @@
-# S0 implementation plan: an end-to-end prototype of the looped self-improvement architecture on ARC-Mini (for approval; not started)
+# S0 implementation plan: an end-to-end prototype of the looped self-improvement architecture on ARC-Mini (approved 2026-12-31, with the correction in §3.2)
 
 Date: 2026-12-31. This implements stage S0 of `reports/LOOPED_RSI_DESIGN.md`, revision 2.
 
@@ -80,7 +80,65 @@ It also builds what later stages depend on, so no prerequisite work is redone:
   - a test asserts that no module except the unsealer opens `sealed/`.
 - **The data files themselves are gitignored** (ARC-AGI-1 is Apache-2.0, checked 2026-12-31; the stores are regenerable from the recorded source commit); only the manifest, split and hashes are committed.
 
-### 3.2 Changes to the TRM port (`trm_lite.py`)
+### 3.2 Isolating the reserved demonstration h(σ) (correction required at approval)
+
+Every stream task has role V or E, so every task has a reserved demonstration h(σ): its last demonstration.
+
+**The interfaces enforce isolation by construction:**
+- **What the learner gets.** `TaskSource.load()` returns a `LearnerTask(uid, demos, test_inputs)` whose `demos` already **exclude h(σ)**.
+  - The reserved pair goes into a `ReservedVault`.
+  - No other path returns it. `LearnerTask` holds no reference to the vault.
+- **What may read the vault.**
+  - Only `vault.open(capability)` reads it.
+  - Two capability objects exist, constructed by the stream runner: one handed only to the `Verifier` (V tasks) and one only to the `HeadEvaluator` (E tasks).
+  - A capability opens only its own role's tasks; any other call raises.
+- **The learner side never receives a capability or the vault:** `fast_state.adapt`, `trajectory.capture` / `featurise`, `head.ImprovementHead` and `stream.solve`.
+  - Fast-state adaptation, the head's inputs and the submitted answer therefore depend only on the `LearnerTask`: demonstrations without h(σ), and the test inputs.
+  - Test inputs may feed trajectory features. Test outputs exist only in the evaluator process.
+- **Inside the verifier and head evaluator, h(σ) is used only as a held-out target:**
+  - the fast state is adapted on `LearnerTask.demos` (h excluded) and then scored on h;
+  - their results (gains, decisions) are the only values passed back. No tensor derived from h is returned to the learner side.
+
+**Adversarial acceptance test (test 18).** It attacks isolation in four ways and fails if any information from h(σ) reaches adaptation or the head:
+1. **Direct access:**
+   - learner-side objects (`LearnerTask`, adaptation, featuriser, head, solver) are searched recursively by attribute for a vault or capability reference; any found fails;
+   - calling `vault.open` without a capability, or with the wrong role's capability, must raise.
+2. **Non-interference:** the same stream is run twice. Between runs, every reserved demonstration is replaced by different random content: input, target, size and colours.
+   - Must be **bitwise identical:** every fast-state adaptation result, every head input token, every proposed edit and every submitted answer.
+   - May differ: only verifier and head-evaluator outputs.
+3. **Positive control:** the verifier's held-out scores *do* change between the two runs. This shows the test can detect dependence.
+4. **Test outputs:** the privileged test outputs are replaced, and everything the system computes must be bitwise identical, except the evaluator report.
+
+### 3.3 The 12-task stream: deterministic and preregistered
+
+The selection script runs on the experimenter side. It may read ARC-Mini family labels, which the system never sees:
+- it picks 12 `lifetime` tasks from 4 families, 3 each, interleaved, with seed 20261231;
+- it writes `runs_lrsi/s0/stream_prereg.json`, committed **before** the run. The file holds the uids in order, the roles, k, the buffer size and every threshold.
+
+**Roles and positions** (fixed by hand so that every path is exercised; not drawn by hash in S0):
+
+| position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| role | V | V | E | V | V | E | V | E | V | V | E | V |
+
+8 V and 4 E. Probation k = 2 V tasks, head-evaluation window 2 E tasks, V1 buffer ≤ 4 past V tasks, at most one open probation.
+
+**What each path requires, and where it is guaranteed:**
+- **V1 with an empty buffer** (task 1): the proposal is rejected for lack of evidence.
+- **V1 with evidence:** from task 2 on.
+- **Probation:**
+  - a provisional edit opens a 2-V-task window and settles at its second V task;
+  - the stream has room for at least two windows (V tasks 4–5, 7–9, 10–12).
+- **Head evaluation:**
+  - E tasks 3 and 6 close window 1;
+  - one first-order J_dep head update is then proposed;
+  - E tasks 8 and 11 close window 2, which keeps the head update if the window-2 gain is not lower, otherwise reverts it.
+- **A forced rollback** after task 12 (requirement 7).
+- **Carry-over check** (requirement 8): on the first accepted edit and the next task from a different family.
+
+Natural outcomes may skip a path (for example, no proposal passes V1). Tests 6 and 7 force the accept, reject and rollback paths on fixtures, and the transcript reports which paths occurred naturally.
+
+### 3.4 Changes to the TRM port (`trm_lite.py`)
 
 **Kept unchanged:**
 - one weight-shared `L_level` (2 layers: attention qkv/o, SwiGLU gate-up/down, RMSNorm, RoPE);
@@ -115,7 +173,7 @@ These are computed before adaptation (φ_0) and after it (φ_τ). The test input
 | head | d_h = 64, rank 4; 8 trunk matrices |
 | head meta-training smoke | 20 meta-steps on ARC-Mini `metatrain` streams (targets for meta-training only), k = 2 future tasks, **≤ 300 Mac-s** |
 | verifier | buffer of up to 4 past V tasks, probation k = 2 V tasks, δ_r = 0.02 |
-| stream | 12 ARC-Mini `lifetime` problems from ≥ 3 families, roles by hash |
+| stream | 12 ARC-Mini `lifetime` problems from 4 families, preregistered order and roles (§3.3) |
 
 ## 5. Acceptance tests
 
@@ -140,6 +198,8 @@ These are what "S0 passes" means. Tests 1–8 are your eight requirements, in or
 | 15 | first-order meta-gradient | On a tiny model, the cotangent gradient equals autodiff of the unroll with stop-gradient features (< 1e-4), and equals the exact gradient for one step |
 | 16 | compute ledger | Every component's time is attributed, and the sum equals the measured wall time within 2% |
 | 17 | resume | A stream interrupted after task t and resumed reproduces the uninterrupted run's per-task records exactly |
+| 18 | reserved-demonstration isolation, adversarial (§3.2) | (1) No vault or capability is reachable from learner-side objects, and `open` without or with the wrong capability raises. (2) Replacing every h(σ) leaves adaptation results, head inputs, proposals and submitted answers bitwise identical. (3) Positive control: verifier scores change. (4) Replacing test outputs leaves everything the system computes unchanged |
+| 19 | preregistered allocation (§3.3) | The run's uids, roles and thresholds match the committed `stream_prereg.json` (sha256 recorded at start); the transcript lists which paths occurred naturally |
 
 ## 6. The end-to-end prototype run (`scripts/lrsi_s0_demo.py`)
 
