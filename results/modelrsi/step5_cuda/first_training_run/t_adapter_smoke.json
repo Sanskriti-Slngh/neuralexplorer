@@ -1,0 +1,22 @@
+{
+ "curve": [
+  {
+   "step": 4,
+   "loss": 0.19094356894493103,
+   "heldout_pref_acc": 1.0,
+   "base_pref_acc": 1.0,
+   "s": 9.1
+  }
+ ],
+ "pairs": {
+  "train": 3,
+  "heldout": 2
+ },
+ "weights": "/root/modelrsi/scripts/../../results/modelrsi/gen_artifacts/adapter_v1_smoke.safetensors",
+ "weights_sha256": "44da69bd418fb1f8a0a48b6ac01706eb4c47e4b9e60df0be4925cfe960422d56",
+ "heldout_learners": [
+  9,
+  10
+ ],
+ "passes": false
+}

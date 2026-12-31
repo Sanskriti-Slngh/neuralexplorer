@@ -1,0 +1,36 @@
+{
+ "curve": [
+  {
+   "step": 100,
+   "loss": 0.5642637610435486,
+   "heldout_pref_acc": 0.75,
+   "base_pref_acc": 0.8,
+   "s": 31.5
+  },
+  {
+   "step": 200,
+   "loss": 0.3068186044692993,
+   "heldout_pref_acc": 0.65,
+   "base_pref_acc": 0.8,
+   "s": 63.5
+  },
+  {
+   "step": 300,
+   "loss": 0.20114131271839142,
+   "heldout_pref_acc": 0.75,
+   "base_pref_acc": 0.8,
+   "s": 93.4
+  }
+ ],
+ "pairs": {
+  "train": 111,
+  "heldout": 20
+ },
+ "weights": "/root/modelrsi/scripts/../../results/modelrsi/gen_artifacts/adapter_v1.safetensors",
+ "weights_sha256": "31350046c48bbb75ba5f54af2d7ba7ecac2d42f04b5335a640ea6ae38fa9b706",
+ "heldout_learners": [
+  9,
+  10
+ ],
+ "passes": false
+}

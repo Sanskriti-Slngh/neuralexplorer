@@ -1,0 +1,3 @@
+=== resumed: training rerun after the two fixes (bridge NaN, head baseline); first-run reports kept in first_training_run/
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+=== t-residual Thu Dec 31 12:05:47 UTC 2026
