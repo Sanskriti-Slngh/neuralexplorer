@@ -1,6 +1,14 @@
 # Learner-conditioned diagnosis: design of the first experiment
 
-2026-12-30. **Design for review. Nothing here is built, trained or preregistered.** Items marked (proposal) are open to change; the rest was set by the user.
+2026-12-30. Approved by the user for **Stage 0 only** ([preregistration](../../results/modelrsi/lcd/stage0/PREREG.md)). Stage 1 needs a separate approval.
+
+## 0. Place in the larger project
+
+**Learner-conditioned discovery is the objective. Diagnosis is one capability of the generator, not its purpose.** The eventual generator keeps all five modification capabilities (weights, memory, execution, learning procedure, itself), composable
+mechanisms, a growing library of its own discoveries, independent verification and recursive self-modification.
+
+**A failed criterion here is not evidence that this architecture cannot work.** It says that these signals, on this test bed, did not meet the bar. If the look-alike pairs fail, the environment is not redesigned for them; the generator and the diagnostic question are
+then considered separately.
 
 ## 1. Question
 
@@ -95,7 +103,7 @@ Four interventions, each the expected remedy for two different mechanisms. **The
 | Then | B against A and against mismatched B; only then C1 and C2 |
 
 - **If P1 or P2 fails for A,** B is still tested once, because internal signals may help where behaviour does not. For that, B must beat report-only and mismatched B at p < .025; 8 of 8 gives .004, 7 of 8 is not enough.
-- **If neither passes: stop.** The larger architecture does not go ahead on this assumption.
+- **If neither passes:** the generator is not built on the assumption that these signals identify causes. That is a failed criterion, not proof that the architecture cannot work.
 - **The mechanism is the unit, so there are only eight.** If A is truly better on 90% of mechanisms, 7 of 8 is reached in 81% of studies; at 80%, in 50%. A near miss is inconclusive, but still not permission to proceed.
 
 ## 7. Order and cost
@@ -136,8 +144,6 @@ Four interventions, each the expected remedy for two different mechanisms. **The
 
 A pass shows better **diagnosis**. It does not show discovery of new mechanisms, and says nothing about recursion. Whether others already do this has not been checked.
 
-## 10. Decisions needed
+## 10. Decisions
 
-1. Are these eight mechanisms and four interventions right?
-2. Is .03 utility on 7 of 8 mechanisms the right bar?
-3. May Stage 0 be built and run (cap 2 GPU-hours), returning to you before Stage 1?
+2026-12-30, user: mechanisms and interventions kept; .03 utility and 7 of 8 kept for Stage 1; Stage 0 approved with a hard cap of 2 GPU-hours; Stage 1 not approved. Several equally good interventions are kept as such.

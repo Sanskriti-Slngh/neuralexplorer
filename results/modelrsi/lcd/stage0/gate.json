@@ -1,0 +1,1 @@
+{"requires": [], "why": "Stand-alone component experiment on environment v2 as it is. v2 failed its difficulty check for judging transfer; this experiment does not measure transfer and uses only problem kinds that are learned within the budget, apart from two kinds that are used because they are not learned."}
