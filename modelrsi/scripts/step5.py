@@ -173,6 +173,69 @@ def d2b(smoke=False):
                 led.charge(f"D2/{'smoke' if smoke else 'evaluate'}/{g['learner']}", time.perf_counter() - t)
 
 
+ART = os.path.join(os.path.dirname(__file__), "../../results/modelrsi/gen_artifacts")   # = ops.builtin.ARTIFACT_ROOTS[0] (tensors; not in git)
+
+
+def _sha(p):
+    import hashlib
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def t_bridge(steps=1500, smoke=False):
+    """B1: train the numeric bridge on gen_zoo learners, select on gen_select learners, report all controls. Decision (fixed now): the
+    bridge reads numbers for a predictive question if its held-out accuracy beats majority, shuffled, text and logreg."""
+    from mlx_lm import load
+
+    from mrsi.evaluate import N
+    from mrsi.gen import numeric_qa as Q
+    from mrsi.gen.train_bridge import controls, train
+    led = ledger()
+    tr, te, nums = Q.dataset(Q.load_streams(ROOT), N)
+    balance = {q: {"train": dict(__import__("collections").Counter(x["answer"] for x in tr if x["question"] == q)),
+                   "heldout": dict(__import__("collections").Counter(x["answer"] for x in te if x["question"] == q))} for q in Q.QUESTIONS}
+    print("items", len(tr), len(te), json.dumps(balance), flush=True)
+    check(led, "T", 150 if smoke else 1200)
+    os.makedirs(ART, exist_ok=True)
+    out = f"{ART}/bridge_v1{'_smoke' if smoke else ''}.safetensors"
+    t = time.perf_counter()
+    try:
+        model, tok = load("Qwen/Qwen3-1.7B")
+        bridge, curve, best = train(model, tok, tr, te, nums, steps=10 if smoke else steps, eval_every=5 if smoke else 250, out_path=out,
+                                    log=lambda m: print(m, flush=True))
+        c = controls(model, tok, bridge, tr, te, nums)
+    finally:
+        led.charge(f"T/{'smoke' if smoke else 'bridge'}", time.perf_counter() - t)
+    pred = [q for q in ("falls", "solves", "keeps") if q in c["bridge"]]
+    reads = {q: c["bridge"][q] > max(c[k].get(q, 0.0) for k in ("majority", "shuffled", "text", "logreg")) for q in c["bridge"]}
+    rep = {"items": {"train": len(tr), "heldout": len(te)}, "balance": balance, "curve": curve, "best_step": best, "controls": c,
+           "reads_numbers": reads, "passes": all(reads.get(q, False) for q in pred), "weights": out, "weights_sha256": _sha(out),
+           "gpu_s": round(time.perf_counter() - t, 1)}
+    json.dump(rep, open(f"{ROOT}/t_bridge{'_smoke' if smoke else ''}.json", "w"), indent=1)
+    print(json.dumps({k: rep[k] for k in ("controls", "reads_numbers", "passes")}, indent=1))
+
+
+def t_residual(steps=2000, smoke=False):
+    """Weight-edit head, imitation stage (initialisation only). Decision (fixed now): usable only if its held-out relative error is
+    below the CONSTANT edit's (it must use the state)."""
+    from mrsi.gen import numeric_qa as Q
+    from mrsi.gen import residual as RS
+    led = ledger()
+    items = RS.transitions([(l, p, n, r) for l, p, n, r in Q.load_streams(ROOT)])
+    tr, te = [x for x in items if x["pool"] == "gen_zoo"], [x for x in items if x["pool"] == "gen_select"]
+    check(led, "T", 60 if smoke else 400)
+    os.makedirs(ART, exist_ok=True)
+    out = f"{ART}/residual_v1{'_smoke' if smoke else ''}.safetensors"
+    t = time.perf_counter()
+    try:
+        head, rep = RS.train(tr, te, steps=20 if smoke else steps, eval_every=10 if smoke else 250, out_path=out, log=lambda m: print(m, flush=True))
+    finally:
+        led.charge(f"T/{'smoke' if smoke else 'residual'}", time.perf_counter() - t)
+    rep.update(transitions={"train": len(tr), "heldout": len(te)}, weights=out, weights_sha256=_sha(out),
+               passes=rep["heldout"]["learned"] is not None and rep["heldout"]["learned"] < rep["heldout"]["constant"])
+    json.dump(rep, open(f"{ROOT}/t_residual{'_smoke' if smoke else ''}.json", "w"), indent=1)
+    print(json.dumps({"heldout": rep["heldout"], "passes": rep["passes"]}, indent=1))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "d1-smoke":
@@ -183,3 +246,7 @@ if __name__ == "__main__":
         d2a(smoke=cmd.endswith("smoke"))
     elif cmd in ("d2b", "d2b-smoke"):
         d2b(smoke=cmd.endswith("smoke"))
+    elif cmd in ("t-bridge", "t-bridge-smoke"):
+        t_bridge(smoke=cmd.endswith("smoke"))
+    elif cmd in ("t-residual", "t-residual-smoke"):
+        t_residual(smoke=cmd.endswith("smoke"))

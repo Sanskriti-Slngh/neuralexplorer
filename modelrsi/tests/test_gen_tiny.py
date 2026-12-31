@@ -228,3 +228,45 @@ def test_residual_head_trains_and_runs_as_an_operator(tiny, tmp_path, monkeypatc
         B.use_registry(None)
     run_lifetime(tiny, L, CONCEPTS, 0, Budget(chunks=2, chunk=8, updates=2, batch=4, n_iid=2, n_ood=2), retention=False, log=lambda *_: None, scoring=False)
     assert [a["op"] for a in L.components.log] == [key] * 2 and L.components.log[-1]["head_sha256"]
+
+
+def test_soft_tokens_enter_at_the_marker_and_the_cache_stays_exact(tiny):
+    import numpy as np
+    from mrsi import llm as M
+    from mrsi.gen.bridge import NumericBridge
+    m, tok = tiny.model, tiny.tok
+    num = {"sketch": np.random.default_rng(0).normal(size=(6, 2, 64)).astype("float32").tolist(), "stats": np.ones((6, 6), "float32").tolist()}
+    j = {"prompt": f"Static part.\n{M.MARK}\nEvidence part.", "n": 2, "temperature": 0.0, "seed": 0, "thinking": True, "think_tokens": 3, "answer_tokens": 4, "numeric": num}
+    M.BRIDGE[0] = None
+    r0 = M.propose_job(m, tok, j, M.PrefixCache())
+    assert "soft_tokens" not in r0["timing"]                                         # no bridge: the marker is simply removed
+    b = NumericBridge(64, n_queries=4, d=16, n_modules=6); b.scale = mx.ones((1,))
+    M.BRIDGE[0] = b
+    try:
+        cache, nxt, ids, thought, T = M.think(m, tok, j, M.PrefixCache())
+        assert T["soft_tokens"] == 4 and cache[0].offset + len(nxt) == len(ids) + len(thought) + len(nxt)
+        r = M.propose_job(m, tok, j, M.PrefixCache())
+        assert len(r["texts"]) == 2
+        h = M.embed_job(m, tok, {"prefix": j["prompt"], "candidates": ["x"], "numeric": num})["hidden"]
+        assert len(h[0]) == 64
+    finally:
+        M.BRIDGE[0] = None
+
+
+def test_adapter_dpo_trains_from_practice_pairs_and_starts_at_the_base(tiny, tmp_path):
+    from mlx_lm.models import qwen3
+    from mrsi.gen import train_adapter as TA
+    mx.random.seed(1)
+    m = qwen3.Model(qwen3.ModelArgs(model_type="qwen3", hidden_size=64, num_hidden_layers=2, intermediate_size=128, num_attention_heads=4,
+                                    num_key_value_heads=2, head_dim=16, rms_norm_eps=1e-6, vocab_size=151936, max_position_embeddings=2048,
+                                    rope_theta=1e6, tie_word_embeddings=True))
+    mx.eval(m.parameters())
+    TA.attach_lora(m, layers=2)
+    gens = [{"learner": l, "prompt": f"Improve learner {l}.", "candidates": [{"changes": [["memory.replay@1", {"value": 0.5}]], "rationale": "forgetting"},
+                                                                       {"changes": [["weights.lr@1", {"value": 0.01}]], "rationale": "faster"}]} for l in (1, 2)]
+    outs = [{"learner": l, "changes": [["memory.replay@1", {"value": 0.5}]], "probe_score": 0.02, "full_change": 0.05} for l in (1, 2)] + \
+           [{"learner": l, "changes": [["weights.lr@1", {"value": 0.01}]], "probe_score": -0.01, "full_change": -0.03} for l in (1, 2)]
+    P = TA.pairs(gens, outs)
+    assert len(P) == 2 and all(p["fidelity"] == "full" and "replay" in p["better"] for p in P)
+    rep = TA.train(m, tiny.tok, [P[0]], [P[1]], steps=3, eval_every=3, log=lambda *_: None, out_path=str(tmp_path / "phi.safetensors"))
+    assert rep["curve"][-1]["base_pref_acc"] is not None and (tmp_path / "phi.safetensors").exists()

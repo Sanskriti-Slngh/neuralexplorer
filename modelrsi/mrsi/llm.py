@@ -57,10 +57,11 @@ class LLMServer:
     """One resident model process for many requests (no reload per call). Requests with "mode" use the functions below; requests
     without it are the original batch format, unchanged."""
 
-    def __init__(self, model=None, log=None, quant_bits=0):
+    def __init__(self, model=None, log=None, quant_bits=0, bridge=None, adapter=None):
         import os
         import tempfile
-        env = {**os.environ, **({"MRSI_LLM_MODEL": model} if model else {}), **({"MRSI_LLM_QUANT": str(quant_bits)} if quant_bits else {})}
+        env = {**os.environ, **({"MRSI_LLM_MODEL": model} if model else {}), **({"MRSI_LLM_QUANT": str(quant_bits)} if quant_bits else {}),
+               **({"MRSI_LLM_BRIDGE": bridge} if bridge else {}), **({"MRSI_LLM_ADAPTER": adapter} if adapter else {})}
         self.log = log or tempfile.mktemp(prefix="mrsi_llm_", suffix=".log")
         self._err = open(self.log, "w")
         self.p = subprocess.Popen([sys.executable, "-m", "mrsi.llm"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._err, text=True, env=env)
@@ -75,16 +76,17 @@ class LLMServer:
             raise RuntimeError(f"the model process stopped (exit {self.p.poll()}); its log ends with:\n{tail}")
         return json.loads(line)
 
-    def propose(self, prompt, n, temperature, seed, thinking=True, think_tokens=768, answer_tokens=384, mode="propose", starts=None):
-        """starts: optional per-candidate beginnings of the answer (structural diversity after one shared thought)."""
+    def propose(self, prompt, n, temperature, seed, thinking=True, think_tokens=768, answer_tokens=384, mode="propose", starts=None, numeric=None):
+        """starts: optional per-candidate beginnings of the answer (structural diversity after one shared thought).
+        numeric: {"sketch", "stats"} of one snapshot, encoded by the server's bridge at the prompt's MARK."""
         return self.request({"mode": mode, "prompt": prompt, "n": n, "temperature": temperature, "seed": seed, "thinking": thinking,
-                             "think_tokens": think_tokens, "answer_tokens": answer_tokens, "starts": starts})
+                             "think_tokens": think_tokens, "answer_tokens": answer_tokens, "starts": starts, "numeric": numeric})
 
     def info(self):
         return self.request({"mode": "info"})
 
-    def embed(self, prefix, candidates):
-        return self.request({"mode": "embed", "prefix": prefix, "candidates": candidates})["hidden"]
+    def embed(self, prefix, candidates, numeric=None):
+        return self.request({"mode": "embed", "prefix": prefix, "candidates": candidates, "numeric": numeric})["hidden"]
 
     def close(self):
         if self.p.poll() is None:
@@ -200,17 +202,55 @@ def _generate(model, tok, prompts, caches, max_tokens, temperature, stop):
     return [out[u] for u in uids], [why[u] for u in uids], [fin[u] for u in uids], stats
 
 
+MARK = "@@NUMERIC@@"                     # where the bridge's soft tokens go in the prompt (gen.unified puts it before the evidence)
+BRIDGE = [None]                           # the server's trained numeric bridge, if one is loaded (MRSI_LLM_BRIDGE)
+
+
+def _ids(tok, prompt, thinking):
+    """Chat-template the prompt; if it holds MARK and a bridge is loaded, -> (ids before, ids after) around the soft tokens."""
+    if MARK in prompt and BRIDGE[0] is not None:
+        text = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True, enable_thinking=thinking, tokenize=False)
+        a, b = text.split(MARK, 1)
+        return tok.encode(a, add_special_tokens=False), tok.encode(b, add_special_tokens=False)
+    prompt = prompt.replace(MARK, "")
+    return tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True, enable_thinking=thinking), None
+
+
+def _prefill_soft(model, prefix_cache, before, soft, after):
+    """Prefill [before ; soft tokens ; after[:-1]]: `before` reuses the previous prompt's prefill; the rest goes in as embeddings."""
+    import copy as _copy
+
+    import mlx.core as mx
+    pc = prefix_cache or PrefixCache()
+    cache, reused = pc.prefill(model, before)
+    emb = model.model.embed_tokens
+    x = mx.concatenate([soft.astype(emb.weight.dtype), emb(mx.array(after[:-1]))], axis=0)[None]
+    model.model(None, cache=cache, input_embeddings=x)
+    mx.eval([c.state for c in cache])
+    pc.tokens, pc.cache = list(before) + [-1] * soft.shape[0] + list(after[:-1]), _copy.deepcopy(cache)   # sentinels: never reused past here
+    return cache, reused
+
+
 def think(model, tok, j, prefix_cache=None):
     """Prefill (reusing the common beginning with the previous prompt), then think from that cache until </think>.
     -> (cache, nxt, ids, thought_tokens, info): `cache` holds exactly the tokens fed so far and `nxt` the tokens still to feed before
     the answer, so cache offset + len(nxt) == len(prompt + thought + "</think>\n\n")."""
     import mlx.core as mx
     T, t0 = {}, time.perf_counter()
-    ids = tok.apply_chat_template([{"role": "user", "content": j["prompt"]}], add_generation_prompt=True, enable_thinking=bool(j.get("thinking")))
+    ids, after = _ids(tok, j["prompt"], bool(j.get("thinking")))
     T["template_s"] = _sync_time(t0)
     mx.random.seed(j["seed"])
     t0 = time.perf_counter()
-    cache, reused = (prefix_cache or PrefixCache()).prefill(model, ids[:-1])
+    if after is not None and j.get("numeric"):
+        num = {k: __import__("numpy").array(v, dtype="float32")[None] for k, v in j["numeric"].items()}
+        soft = BRIDGE[0](num, 0)
+        cache, reused = _prefill_soft(model, prefix_cache, ids, soft, after)
+        T["soft_tokens"] = int(soft.shape[0])
+        ids = list(ids) + [0] * int(soft.shape[0]) + list(after)          # positions only (for the accounting below)
+    else:
+        if after is not None:                                              # marker but no numbers: plain prompt
+            ids = list(ids) + list(after)
+        cache, reused = (prefix_cache or PrefixCache()).prefill(model, ids[:-1])
     T["prefill_s"], T["prefill_tokens"], T["prefill_reused_tokens"] = _sync_time(t0), len(ids) - 1 - reused, reused
     nxt, thought = [ids[-1]], []
     if j.get("thinking"):
@@ -259,9 +299,14 @@ def embed_job(model, tok, j):
 
     import mlx.core as mx
     from mlx_lm.models.cache import make_prompt_cache
-    pre = tok.apply_chat_template([{"role": "user", "content": j["prefix"]}], add_generation_prompt=True, enable_thinking=False)
-    cache = make_prompt_cache(model)
-    model.model(mx.array(pre)[None], cache=cache)
+    pre, after = _ids(tok, j["prefix"], False)
+    if after is not None and j.get("numeric"):                         # the same numbers, through the bridge, as in the proposal
+        num = {k: __import__("numpy").array(v, dtype="float32")[None] for k, v in j["numeric"].items()}
+        cache, _ = _prefill_soft(model, None, pre, BRIDGE[0](num, 0), after + [after[-1]])
+    else:
+        pre = list(pre) + list(after or [])
+        cache = make_prompt_cache(model)
+        model.model(mx.array(pre)[None], cache=cache)
     out = []
     for c in j["candidates"]:
         cc = _copy.deepcopy(cache)
@@ -281,6 +326,18 @@ if __name__ == "__main__":
     import os
     t_load = time.perf_counter()
     model, tok = load(os.environ.get("MRSI_LLM_MODEL", MODEL))
+    if os.environ.get("MRSI_LLM_ADAPTER"):                 # optional generator adapter phi (Step 5), LoRA weights from a pinned file
+        from mlx_lm.tuner.utils import linear_to_lora_layers
+        cfg = json.load(open(os.environ["MRSI_LLM_ADAPTER"] + ".json"))
+        linear_to_lora_layers(model, cfg["layers"], cfg["lora"])
+        model.load_weights(os.environ["MRSI_LLM_ADAPTER"], strict=False)
+        model.eval()
+    if os.environ.get("MRSI_LLM_BRIDGE"):                  # optional trained numeric bridge (Step 5)
+        from mrsi.gen.bridge import NumericBridge
+        b = NumericBridge(model.model.embed_tokens.weight.shape[1])
+        b.load_weights(os.environ["MRSI_LLM_BRIDGE"])
+        b.enabled = True
+        BRIDGE[0] = b
     bits = int(os.environ.get("MRSI_LLM_QUANT", "0"))      # optional in-memory weight quantization of the GENERATOR (never the learner)
     if bits:
         import mlx.nn as nn

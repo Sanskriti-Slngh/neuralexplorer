@@ -37,13 +37,20 @@ MS_GEN = 2.1   # the evaluator's fixed price per generated token (evaluate.MS_GE
 
 class UnifiedGenerator:
     def __init__(self, llm, registry, memory=None, value=None, K=6, temperature=0.8, thinking=True, think_tokens=768, answer_tokens=384,
-                 explore=0.25, probe=None, merge_corr=0.98, use_hidden=False, history=8, per_reply=1, llm_mode="propose", diverse=True):
+                 explore=0.25, probe=None, merge_corr=0.98, use_hidden=False, history=8, per_reply=1, llm_mode="propose", diverse=True,
+                 numeric_tokens=False, rank="value", value_proj=None):
+        """numeric_tokens: pass the learner's last numeric snapshot to the server's bridge (soft tokens before the evidence).
+        rank: "value" (value model, lower bound) or "model" (the language model's own order: the reasoning-only control).
+        value_proj: a fitted projection of hidden states for the value model (Step 5 T3), used when use_hidden."""
         self.llm, self.R, self.K, self.T = llm, registry, K, temperature
         self.thinking, self.think_tokens, self.answer_tokens = thinking, think_tokens, answer_tokens
         self.memory = memory or ExperienceMemory()
         self.value = value or BayesRidge()
         self.explore, self.probe, self.merge_corr, self.use_hidden, self.history = explore, probe, merge_corr, use_hidden, history
         self.per_reply, self.llm_mode, self.diverse = per_reply, llm_mode, diverse
+        self.numeric_tokens, self.rank = numeric_tokens, rank
+        if value_proj is not None:
+            self._proj = value_proj
         self._proj = None
         self.last = None
 
@@ -70,7 +77,11 @@ class UnifiedGenerator:
         """Static parts first (instructions, operator library, reply format), so consecutive prompts share their beginning and the
         model server reuses its prefill (llm.PrefixCache); then the evidence and history of this generation."""
         L = [INTRO, "", "OPERATOR LIBRARY (the only changes you may propose)", render_library(self.R.view()), "", FORMAT, "",
-             "CURRENT SYSTEM (a change must differ from these values)", self.current(system), "", "EVIDENCE", state.text]
+             "CURRENT SYSTEM (a change must differ from these values)", self.current(system), ""]
+        if self.numeric_tokens:
+            from ..llm import MARK
+            L += ["Learned encoding of the learner's gradients and optimiser state (read it together with the evidence): " + MARK, ""]
+        L += ["EVIDENCE", state.text]
         past = self.memory.render(self.memory.similar(state.features))
         if past:
             L += ["", past]
@@ -90,6 +101,10 @@ class UnifiedGenerator:
         q = self.prompt(state, log, system)
         tm["prompt_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         kw = {"mode": self.llm_mode} if self.llm_mode != "propose" else {"starts": self.starts()} if self.diverse else {}
+        num = None
+        if self.numeric_tokens and state.numeric is not None:
+            num = {"sketch": state.numeric["sketch"][-1].tolist(), "stats": state.numeric["stats"][-1].tolist()}
+            kw["numeric"] = num
         out = self.llm.propose(q, self.K, self.T, _seed("llm", seed), self.thinking, self.think_tokens, self.answer_tokens, **kw)
         tm["llm_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         props, refused, gaps = [], [], []
@@ -123,7 +138,7 @@ class UnifiedGenerator:
         tm["probe_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         hid = None
         if self.use_hidden and len(cands) > 1:
-            hid = self.llm.embed(q, [json.dumps(c["changes"]) for c in cands])
+            hid = self.llm.embed(q, [json.dumps(c["changes"]) for c in cands], **({"numeric": num} if num else {}))
             self._proj = self._proj if self._proj is not None else hidden_projection(len(hid[0]))
         for i, c in enumerate(cands):
             c["x"] = features(state.features, candidate_features(c["changes"], self.R, system), hid[i] if hid else None, self._proj)
@@ -132,8 +147,11 @@ class UnifiedGenerator:
             c["state_features"] = state.features.tolist()
         tm["embed_and_score_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         explore = rng.random() < self.explore
-        key = (lambda c: self.value.thompson(c["x"], rng)) if explore else (lambda c: c["lcb"])
-        ranked = sorted(cands, key=key, reverse=True)
+        if self.rank == "model":                     # reasoning-only: keep the language model's order, no-change last
+            ranked = [c for c in cands if c["changes"]] + [c for c in cands if not c["changes"]]
+        else:
+            key = (lambda c: self.value.thompson(c["x"], rng)) if explore else (lambda c: c["lcb"])
+            ranked = sorted(cands, key=key, reverse=True)
         gen_tokens = out["tokens"]["thought"] + out["tokens"]["answers"]
         top = next((c for c in ranked if c["changes"]), None)
         self.last = {"state": state, "prompt": q}
@@ -169,6 +187,11 @@ class UnifiedGenerator:
 
     # ---- learning from PRACTICE outcomes only
     def learn(self, candidate, outcome, role):
-        """candidate: an entry of propose()['ranked']; outcome: practice gain. Sealed verifier verdicts are refused by the memory."""
+        """candidate: an entry of propose()['ranked']; outcome: practice gain. Sealed verifier verdicts are refused by the memory.
+        The reasoning-only control (rank="model") keeps no value model and no memory, by construction."""
+        if self.rank == "model":
+            if role != "practice":
+                raise ValueError("only practice outcomes may be learned from")
+            return
         self.memory.add(candidate["state_features"], candidate["changes"], outcome, role, candidate.get("rationale", ""))
         self.value.update(np.asarray(candidate["features"]), outcome)
