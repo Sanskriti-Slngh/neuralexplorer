@@ -1,0 +1,13 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 4388.00it/s]
+20 gen_zoo 233 {'learning': 0.229, 'performance': 0.479, 'process': 0.49, 'transfer': 0.229, 'retention': 0.125}
+21 gen_zoo 397 {'learning': 0.417, 'performance': 0.521, 'process': 0.453, 'transfer': 0.292, 'retention': 0.844}
+22 gen_zoo 151 {'learning': 0.438, 'performance': 0.438, 'process': 0.464, 'transfer': 0.312, 'retention': 0.0}
+23 gen_select 152 {'learning': 0.521, 'performance': 0.812, 'process': 0.708, 'transfer': 0.271, 'retention': 1.0}
+24 gen_zoo 402 {'learning': 0.312, 'performance': 0.354, 'process': 0.383, 'transfer': 0.229, 'retention': 0.0}
+25 gen_zoo 551 {'learning': 0.667, 'performance': 0.854, 'process': 0.752, 'transfer': 0.354, 'retention': 0.688}
+26 gen_zoo 160 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0}
+27 gen_zoo 180 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0}
+28 gen_zoo 182 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0}
+29 gen_select 183 {'learning': 0.479, 'performance': 0.667, 'process': 0.649, 'transfer': 0.333, 'retention': 0.5}
+stopped: phase D1: 6690 + 260 > 6800 GPU-s (approved phase cap)
+D1 spent 6690

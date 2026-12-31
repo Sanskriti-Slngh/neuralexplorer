@@ -1,0 +1,32 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3971.34it/s]
+1 gen_zoo 190 {'learning': 0.292, 'performance': 0.583, 'process': 0.414, 'transfer': 0.167, 'retention': 0.5}
+2 gen_zoo 281 {'learning': 0.333, 'performance': 0.354, 'process': 0.338, 'transfer': 0.25, 'retention': 0.0}
+3 gen_zoo 173 {'learning': 0.417, 'performance': 0.417, 'process': 0.422, 'transfer': 0.292, 'retention': 0.062}
+4 gen_zoo 162 {'learning': 0.375, 'performance': 0.375, 'process': 0.384, 'transfer': 0.25, 'retention': 0.0}
+5 gen_select 182 {'learning': 0.021, 'performance': 0.021, 'process': 0.01, 'transfer': 0.0, 'retention': 0.031}
+6 gen_zoo 174 {'learning': 0.417, 'performance': 0.417, 'process': 0.487, 'transfer': 0.333, 'retention': 0.0}
+7 gen_zoo 464 {'learning': 0.292, 'performance': 0.521, 'process': 0.541, 'transfer': 0.271, 'retention': 0.656}
+8 gen_zoo 141 {'learning': 0.354, 'performance': 0.354, 'process': 0.389, 'transfer': 0.333, 'retention': 0.0}
+9 gen_zoo 167 {'learning': 0.812, 'performance': 0.979, 'process': 0.948, 'transfer': 0.771, 'retention': 0.906}
+10 gen_zoo 159 {'learning': 0.292, 'performance': 0.292, 'process': 0.349, 'transfer': 0.312, 'retention': 0.0}
+11 gen_select 143 {'learning': 0.438, 'performance': 0.667, 'process': 0.677, 'transfer': 0.333, 'retention': 1.0}
+12 gen_zoo 318 {'learning': 0.479, 'performance': 0.479, 'process': 0.493, 'transfer': 0.354, 'retention': 0.0}
+13 gen_zoo 197 {'learning': 0.521, 'performance': 0.812, 'process': 0.726, 'transfer': 0.333, 'retention': 0.688}
+14 gen_zoo 134 {'learning': 0.646, 'performance': 0.646, 'process': 0.631, 'transfer': 0.583, 'retention': 0.0}
+15 gen_zoo 189 {'learning': 0.375, 'performance': 0.562, 'process': 0.572, 'transfer': 0.417, 'retention': 0.125}
+16 gen_zoo 224 {'learning': 0.458, 'performance': 0.458, 'process': 0.402, 'transfer': 0.271, 'retention': 0.0}
+17 gen_select 244 {'learning': 0.333, 'performance': 0.396, 'process': 0.384, 'transfer': 0.333, 'retention': 0.562}
+18 gen_zoo 159 {'learning': 0.792, 'performance': 0.792, 'process': 0.753, 'transfer': 0.604, 'retention': 0.0}
+19 gen_zoo 239 {'learning': 0.438, 'performance': 0.583, 'process': 0.478, 'transfer': 0.333, 'retention': 0.594}
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/step5.py", line 73, in <module>
+    import glob
+        ^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/step5.py", line 52, in d1
+    check(led, "D1", 260)
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/step5.py", line 29, in check
+    led.check(need)
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/../mrsi/ledger.py", line 26, in check
+    if sys.platform == "darwin" and "AC Power" not in subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: not on AC power
