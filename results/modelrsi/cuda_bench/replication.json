@@ -1,0 +1,107 @@
+[
+ {
+  "learner": 1,
+  "cuda": {
+   "learning": 0.375,
+   "performance": 0.625,
+   "process": 0.4171006944444444,
+   "transfer": 0.14583333333333334,
+   "retention": 0.46875
+  },
+  "mac": {
+   "learning": 0.2916666666666667,
+   "performance": 0.5833333333333334,
+   "process": 0.4144965277777778,
+   "transfer": 0.16666666666666666,
+   "retention": 0.5
+  },
+  "cuda_s": 90.2,
+  "mac_s": 189.9,
+  "peak_gb": 5.94,
+  "d_utility": -0.0034722222222222654
+ },
+ {
+  "learner": 2,
+  "cuda": {
+   "learning": 0.4166666666666667,
+   "performance": 0.4791666666666667,
+   "process": 0.367505787037037,
+   "transfer": 0.20833333333333334,
+   "retention": 0.0
+  },
+  "mac": {
+   "learning": 0.3333333333333333,
+   "performance": 0.3541666666666667,
+   "process": 0.3383391203703704,
+   "transfer": 0.25,
+   "retention": 0.0
+  },
+  "cuda_s": 105.5,
+  "mac_s": 281.2,
+  "peak_gb": 5.58,
+  "d_utility": 0.02777777777777779
+ },
+ {
+  "learner": 3,
+  "cuda": {
+   "learning": 0.3958333333333333,
+   "performance": 0.3958333333333333,
+   "process": 0.40121527777777777,
+   "transfer": 0.3333333333333333,
+   "retention": 0.21875
+  },
+  "mac": {
+   "learning": 0.4166666666666667,
+   "performance": 0.4166666666666667,
+   "process": 0.421875,
+   "transfer": 0.2916666666666667,
+   "retention": 0.0625
+  },
+  "cuda_s": 0.0,
+  "mac_s": 173.3,
+  "peak_gb": 0.0,
+  "d_utility": 0.059027777777777735
+ },
+ {
+  "learner": 4,
+  "cuda": {
+   "learning": 0.4791666666666667,
+   "performance": 0.4791666666666667,
+   "process": 0.46284722222222224,
+   "transfer": 0.3541666666666667,
+   "retention": 0.0
+  },
+  "mac": {
+   "learning": 0.375,
+   "performance": 0.375,
+   "process": 0.38425925925925924,
+   "transfer": 0.25,
+   "retention": 0.0
+  },
+  "cuda_s": 75.9,
+  "mac_s": 161.6,
+  "peak_gb": 5.47,
+  "d_utility": 0.06944444444444445
+ },
+ {
+  "learner": 6,
+  "cuda": {
+   "learning": 0.4166666666666667,
+   "performance": 0.4166666666666667,
+   "process": 0.44751157407407405,
+   "transfer": 0.3333333333333333,
+   "retention": 0.0
+  },
+  "mac": {
+   "learning": 0.4166666666666667,
+   "performance": 0.4166666666666667,
+   "process": 0.48723958333333334,
+   "transfer": 0.3333333333333333,
+   "retention": 0.0
+  },
+  "cuda_s": 75.1,
+  "mac_s": 173.8,
+  "peak_gb": 5.48,
+  "d_utility": 0.0
+ }
+]
