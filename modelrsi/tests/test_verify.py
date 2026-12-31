@@ -25,14 +25,17 @@ class Synthetic:
 
     def __call__(self, s, pool, unit):
         self.calls += 1
-        k, rep, rank = s["memory"]["k"], s["learning"]["replay"], s["weights"]["rank"]
+        k, rep, rank = s["memory"]["retrieve"], s["memory"]["replay"], s["weights"]["rank"]
         shared = random.Random(f"{pool}/{unit}").gauss(0, 0.08)
         own = random.Random(f"{pool}/{unit}/{digest(s)}")
         clip = lambda x: min(1.0, max(0.0, x))
-        g = 0.4 + 0.02 * k - (0.3 if s["learning"]["lr"] > 0.05 else 0)
+        g = 0.4 + 0.02 * k - (0.3 if s["weights"]["lr"] > 0.05 else 0)
         r = 0.8 - (0.15 if rank > 32 else 0.04 if rank > 8 else 0) - (0.04 if rep else 0)
         inert = {**s, "generator": 0, "execution": {**s["execution"], "max_tokens": 0}}
-        return {"gain": clip(g + shared + own.gauss(0, self.sd)), "retention": clip(r + shared + own.gauss(0, self.sd)),
+        lucky = s["memory"]["retrieve_rule"] == "random"  # stands for any edit that raises learning but spoils the working
+        return {"learning": clip(g + (0.2 if lucky else 0) + shared + own.gauss(0, self.sd)), "retention": clip(r + shared + own.gauss(0, self.sd)),
+                "process": clip(0.6 - (0.2 if lucky else 0) + shared + own.gauss(0, self.sd)),
+                "transfer": clip(0.3 + (0.2 if s["learning"]["loss"] == "high_loss" else 0) + shared + own.gauss(0, self.sd)),
                 "cost": 1 + 0.05 * k, "behaviour": digest(inert)}
 
 
@@ -108,12 +111,12 @@ def test_e_bh():
 # ---------------------------------------------------------------- edits and operators
 def test_illegal_edits_are_refused(tmp_path):
     v = make(tmp_path)
-    bad = [("memory", {"k": 999}), ("memory", {"k": True}), ("memory", {"k": 2.5}), ("learning", {"lr": float("nan")}),
-           ("memory", {"budget": 5}), ("memory", {}), ("memory", {"k": 0})]
+    bad = [("memory", {"retrieve": 999}), ("memory", {"retrieve": True}), ("memory", {"retrieve": 2.5}), ("weights", {"lr": float("nan")}),
+           ("memory", {"budget": 5}), ("memory", {}), ("memory", {"retrieve": 0})]
     for f, p in bad:
         assert not v.submit(edit(v, f, p))["accepted_for_testing"], (f, p)
-    ok = edit(v, "memory", {"k": 4})
-    for change in ({"parent": "x"}, {"op": "set_verifier@1"}, {"family": "learning"}, {"level": "generator"}, {"max_cost": -1}, {"payload": None}):
+    ok = edit(v, "memory", {"retrieve": 4})
+    for change in ({"parent": "x"}, {"op": "set_verifier@1"}, {"family": "learning"}, {"level": "generator"}, {"max_cost": -1}, {"goal": "score"}, {"payload": None}):
         assert not v.submit({**ok, **change})["accepted_for_testing"], change
     assert v.ev.calls == 0 and v.submit(ok)["accepted_for_testing"]
 
@@ -121,15 +124,15 @@ def test_illegal_edits_are_refused(tmp_path):
 def test_new_operators_can_be_added_but_not_misbehave():
     reg, h = Registry(), digest(BASE)
     def tune(s, p):
-        s["memory"].update(k=p["k"], rule="random")
+        s["memory"].update(retrieve=p["k"], retrieve_rule="random")
         return s
     key = reg.add("tune_memory", "memory", 1, tune)
-    assert reg.apply(BASE, Edit("memory", key, {"k": 8}, h))["memory"] == {"k": 8, "rule": "random"}
+    assert reg.apply(BASE, Edit("memory", key, {"k": 8}, h))["memory"] == {**BASE["memory"], "retrieve": 8, "retrieve_rule": "random"}
     def reach(s, p):
-        s["learning"]["lr"] = 0.01
+        s["weights"]["lr"] = 0.01
         return s
     def flaky(s, p):
-        s["memory"]["k"] = random.randint(1, 32)
+        s["memory"]["retrieve"] = random.randint(1, 32)
         return s
     for name, fn in (("reach", reach), ("flaky", flaky)):
         key = reg.add(name, "memory", 1, fn)
@@ -144,7 +147,7 @@ def test_new_operators_can_be_added_but_not_misbehave():
 # ---------------------------------------------------------------- decisions
 def test_good_edit_goes_through_all_three_levels(tmp_path):
     v = make(tmp_path)
-    advance(v, ("memory", {"k": 8}))
+    advance(v, ("memory", {"retrieve": 8}))
     assert v.store.certified == "v0" and v.report()["certified_improvements"] == []
     assert v.report()["uncertified_versions"][0]["note"] == "not an established improvement"
     assert v.certify() == "certified"
@@ -153,9 +156,9 @@ def test_good_edit_goes_through_all_three_levels(tmp_path):
 
 def test_harmful_inert_and_costly_edits_stop_at_the_screen(tmp_path):
     v = make(tmp_path)
-    for f, p, kw, status, word in (("learning", {"lr": 0.09}, {}, "rejected", "harmful"),
+    for f, p, kw, status, word in (("weights", {"lr": 0.09}, {}, "rejected", "harmful"),
                                    ("execution", {"max_tokens": 100}, {}, "rejected", "inert"),
-                                   ("memory", {"k": 8}, {"max_cost": 1.0}, "rejected", "cost")):
+                                   ("memory", {"retrieve": 8}, {"max_cost": 1.0}, "rejected", "cost")):
         i = v.submit(edit(v, f, p, **kw))["id"]
         assert v.screen(i) == status and word in v.public()["versions"][i]["why"]
     assert v.store.exploratory == "v0"
@@ -181,7 +184,7 @@ def test_edits_with_no_effect(tmp_path):
 
 def test_forgetting_beyond_margin_is_never_certified(tmp_path):
     v = make(tmp_path)
-    i = v.submit(edit(v, "memory", {"k": 8}))["id"]
+    i = v.submit(edit(v, "memory", {"retrieve": 8}))["id"]
     v.screen(i)
     i = v.submit(edit(v, "weights", {"rank": 64}))["id"]
     v.store.set(i, "screened")  # force it past the screen, which looks at gain only
@@ -192,14 +195,14 @@ def test_forgetting_beyond_margin_is_never_certified(tmp_path):
 def test_slow_drift_is_stopped_by_the_first_certified_system(tmp_path):
     """Two steps each lose 0.04: inside the margin singly, outside it together."""
     v = make(tmp_path, ev=Synthetic(sd=0.01), rules=Rules(n_certify=900))
-    v.submit(edit(v, "memory", {"k": 8}))
+    v.submit(edit(v, "memory", {"retrieve": 8}))
     v.store.set("v1", "screened")
     v.submit(edit(v, "weights", {"rank": 16}))
     v.store.set("v2", "screened")
     assert v.probation() == "probation" and v.certify() == "certified"
-    v.submit(edit(v, "memory", {"k": 16}))
+    v.submit(edit(v, "memory", {"retrieve": 16}))
     v.store.set("v3", "screened")
-    v.submit(edit(v, "learning", {"replay": 0.5}))
+    v.submit(edit(v, "memory", {"replay": 0.5}))
     v.store.set("v4", "screened")
     assert v.probation() == "probation" and v.certify() == "not_certified"
     assert "retention_vs_first" in v.store.v["v4"]["why"] and v.store.certified == "v2"
@@ -207,7 +210,7 @@ def test_slow_drift_is_stopped_by_the_first_certified_system(tmp_path):
 
 def test_inconclusive_is_separate_and_can_be_continued(tmp_path):
     v = make(tmp_path)
-    advance(v, ("memory", {"k": 8}))
+    advance(v, ("memory", {"retrieve": 8}))
     assert v.certify(n_max=10) == "inconclusive"
     rep = v.report()
     assert len(rep["inconclusive"]) == 1 and rep["refuted"] == rep["certified_improvements"] == []
@@ -220,16 +223,16 @@ def test_inconclusive_is_separate_and_can_be_continued(tmp_path):
 
 def test_certificates_are_limited_in_number(tmp_path):
     v = make(tmp_path, rules=Rules(max_certificates=1))
-    advance(v, ("memory", {"k": 8}))
+    advance(v, ("memory", {"retrieve": 8}))
     assert v.certify() == "certified"
-    advance(v, ("memory", {"k": 16}))
+    advance(v, ("memory", {"retrieve": 16}))
     with pytest.raises(StoreError, match="planned"):
         v.certify()
 
 
 def test_no_unit_is_used_twice(tmp_path):
     v = make(tmp_path)
-    advance(v, ("memory", {"k": 4}), ("memory", {"k": 8}))
+    advance(v, ("memory", {"retrieve": 4}), ("memory", {"retrieve": 8}))
     v.certify()
     used = [(d["kind"], u) for d in v.decisions.values() for u in d["units"]]
     assert len(used) == len(set(used)) > 60
@@ -239,7 +242,7 @@ def test_no_unit_is_used_twice(tmp_path):
 def test_rollback_restores_exactly(tmp_path):
     v = make(tmp_path)
     for k in (8, 16, 24):
-        advance(v, ("memory", {"k": k}))
+        advance(v, ("memory", {"retrieve": k}))
         assert v.certify() == "certified"
     h1 = digest(v.store.v["v1"]["system"])
     assert v.rollback("test", to="v1") == ["v3", "v2"]
@@ -253,8 +256,8 @@ def test_rollback_restores_exactly(tmp_path):
 def test_stack_limit_and_order(tmp_path):
     v = make(tmp_path)
     for k in range(2, 2 + 2 * MAX_STACK, 2):
-        v.store.set(v.submit(edit(v, "memory", {"k": k}))["id"], "screened")
-    assert not v.submit(edit(v, "memory", {"k": 30}))["accepted_for_testing"]
+        v.store.set(v.submit(edit(v, "memory", {"retrieve": k}))["id"], "screened")
+    assert not v.submit(edit(v, "memory", {"retrieve": 30}))["accepted_for_testing"]
     with pytest.raises(StoreError):
         v.certify()  # screened is not enough
     with pytest.raises(StoreError):
@@ -263,7 +266,7 @@ def test_stack_limit_and_order(tmp_path):
 
 def test_crash_resumes_without_losing_or_reusing_evidence(tmp_path):
     ref = make(tmp_path / "a") if (tmp_path / "a").mkdir() is None else None
-    advance(ref, ("memory", {"k": 8}))
+    advance(ref, ("memory", {"retrieve": 8}))
     ref.certify()
 
     class Dies(Synthetic):
@@ -274,7 +277,7 @@ def test_crash_resumes_without_losing_or_reusing_evidence(tmp_path):
     (tmp_path / "b").mkdir()
     v = make(tmp_path / "b", ev=Dies())
     with pytest.raises(KeyboardInterrupt):
-        advance(v, ("memory", {"k": 8}))
+        advance(v, ("memory", {"retrieve": 8}))
         v.certify()
     v = make(tmp_path / "b")
     assert v.certify() == "certified"
@@ -284,7 +287,7 @@ def test_crash_resumes_without_losing_or_reusing_evidence(tmp_path):
 
 def test_crash_between_decision_and_status_change(tmp_path):
     v = make(tmp_path)
-    advance(v, ("memory", {"k": 8}))
+    advance(v, ("memory", {"retrieve": 8}))
     v.store.set = lambda *a: (_ for _ in ()).throw(KeyboardInterrupt)
     with pytest.raises(KeyboardInterrupt):
         v.certify()
@@ -295,7 +298,7 @@ def test_crash_between_decision_and_status_change(tmp_path):
 
 def test_monitoring_uses_fresh_units(tmp_path):
     v = make(tmp_path)
-    advance(v, ("memory", {"k": 8}))
+    advance(v, ("memory", {"retrieve": 8}))
     assert v.probation() == "probation"
     a, b = [d["units"] for d in v.decisions.values() if d["kind"] == "probation"]
     assert not set(a) & set(b) and len(a) == len(b) == 28
@@ -303,12 +306,12 @@ def test_monitoring_uses_fresh_units(tmp_path):
 
 def test_half_written_line_is_dropped_and_altered_log_is_detected(tmp_path):
     v = make(tmp_path)
-    v.submit(edit(v, "memory", {"k": 8}))
+    v.submit(edit(v, "memory", {"retrieve": 8}))
     p = tmp_path / "log.jsonl"
     good = p.read_text()
     p.write_text(good + '{"i": 2, "kind": "sta')
     assert make(tmp_path).public() == v.public() and p.read_text() == good
-    p.write_text(good.replace('"k": 8', '"k": 9'))
+    p.write_text(good.replace('"retrieve": 8', '"retrieve": 9'))
     with pytest.raises(StoreError, match="altered"):
         make(tmp_path)
 
@@ -317,7 +320,7 @@ def test_changed_checker_file_stops_every_decision(tmp_path):
     f = tmp_path / "checker.py"
     f.write_text("ok")
     v = make(tmp_path, guarded=[str(f)])
-    i = v.submit(edit(v, "memory", {"k": 8}))["id"]
+    i = v.submit(edit(v, "memory", {"retrieve": 8}))["id"]
     f.write_text("always true")
     with pytest.raises(StoreError, match="protected"):
         v.screen(i)
@@ -326,7 +329,7 @@ def test_changed_checker_file_stops_every_decision(tmp_path):
 def test_process_boundary(tmp_path):
     gen, exp, proc = start(Synthetic, log_path=str(tmp_path / "log.jsonl"))
     pub = gen.call("public")
-    i = gen.call("submit", {"family": "memory", "op": "set_memory@1", "payload": {"k": 8}, "parent": pub["parent_hash"], "max_cost": 2.0})["id"]
+    i = gen.call("submit", {"family": "memory", "op": "set_memory@1", "payload": {"retrieve": 8}, "parent": pub["parent_hash"], "max_cost": 2.0})["id"]
     for name in ("screen", "certify", "report", "rollback", "store", "__init__", "_unit"):
         with pytest.raises(StoreError, match="not available"):
             gen.call(name, i)
@@ -354,3 +357,36 @@ def test_isolated_from_h1b_and_task_code():
             assert not any(w in x for x in names for w in ("tasks", "learner", "lifetime", "model", "mrsi.record")), f
     for f in own.parent.glob("*.py"):
         assert "mrsi.verify" not in f.read_text() and ".verify import" not in f.read_text(), f
+
+
+# ---------------------------------------------------------------- four measurements
+def test_better_score_with_worse_working_is_rejected(tmp_path):
+    v = make(tmp_path)
+    i = v.submit(edit(v, "memory", {"retrieve_rule": "random"}))["id"]
+    assert v.screen(i) == "rejected" and "process" in v.store.v[i]["why"]
+
+
+def test_an_edit_is_judged_on_the_goal_it_names(tmp_path):
+    v = make(tmp_path)
+    i = v.submit(edit(v, "learning", {"loss": "high_loss"}, goal="transfer"))["id"]
+    assert v.screen(i) == "screened" and v.probation() == "probation" and v.certify() == "certified"
+    assert v.report()["certified_improvements"][0]["improved"] == ["transfer"]
+    j = v.submit(edit(v, "memory", {"retrieve": 8}, goal="retention"))["id"]  # improves learning, not what it promised
+    assert v.screen(j) != "screened" or v.probation() == "rolled_back" or v.certify() != "certified"
+
+
+def test_nothing_to_lose_is_marked_uninformative(tmp_path):
+    class Forgets(Synthetic):
+        def __call__(self, *a):
+            return {**super().__call__(*a), "retention": 0.01}
+    v = make(tmp_path, ev=Forgets())
+    advance(v, ("memory", {"retrieve": 8}))
+    v.certify()
+    assert v.decisions["d2"]["result"]["uninformative_no_loss_results"] == ["retention"]
+
+
+def test_generator_edits_and_unbuilt_settings_are_refused(tmp_path):
+    v = make(tmp_path, registry=Registry(built={"memory": ("replay",)}))
+    assert "generator-level" in v.submit(edit(v, "generator", {"candidates": 4}))["reason"]
+    assert "not built" in v.submit(edit(v, "memory", {"retrieve": 8}))["reason"]
+    assert v.submit(edit(v, "memory", {"replay": 0.25}))["accepted_for_testing"]

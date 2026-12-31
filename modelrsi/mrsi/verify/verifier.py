@@ -11,7 +11,7 @@ import os
 import statistics
 from dataclasses import dataclass
 
-from .spec import BASE, Edit, EditError, Registry, digest, validate_system
+from .spec import BASE, METRICS, Edit, EditError, Registry, digest, validate_system
 from .stats import INCONCLUSIVE, REFUTED, SUPPORTED, Requirement
 from .store import EventLog, StoreError, VersionStore
 
@@ -23,7 +23,8 @@ class Rules:
     n_certify: int = 300
     max_certificates: int = 4       # fixed in advance; each gets alpha / max_certificates
     alpha: float = 0.05
-    margin: float = 0.05            # largest acceptable loss of retention
+    margin: float = 0.05            # largest acceptable loss on any measurement
+    floor: float = 0.10             # a reference scoring below this has nothing to lose: its no-loss result is marked uninformative
     margin_secondary: float = 0.10  # reported only
     useful: float = 0.05            # gain worth having; "no useful gain" is refuted at this value
     cost_slack: float = 1.05
@@ -39,8 +40,9 @@ def bound(xs, side):
 
 
 class Verifier:
-    """evaluator(system, pool, unit) -> {"gain": [0,1], "retention": [0,1], "cost": > 0, "behaviour": str}. It must be
-    deterministic. Unit numbers only ever increase within a pool, so no unit serves two decisions."""
+    """evaluator(system, pool, unit) -> {"learning", "process", "transfer", "retention": each in [0,1], "cost": > 0, "behaviour": str}.
+    It must be deterministic. Scores count validly worked answers, not final answers alone (mrsi/measure.py).
+    An edit must improve the measurement it names, and may not lose more than the margin on any other. Unit numbers only ever increase within a pool, so no unit serves two decisions."""
 
     def __init__(self, log_path, evaluator, base=BASE, rules=Rules(), registry=None, guarded=()):
         validate_system(base)
@@ -75,6 +77,8 @@ class Verifier:
         """-> {"accepted_for_testing", "id" or "reason"}. Costs no evaluation evidence."""
         try:
             e = Edit.parse(d)
+            if e.family == "generator":  # judged by the edits it later produces, not by task scores
+                raise EditError("generator edits need the generator-level test, which is not built yet")
             system = self.reg.apply(self.store.system(self.store.exploratory), e)
             vid = self.store.propose(system, e.as_dict())
         except (EditError, StoreError) as x:
@@ -121,7 +125,7 @@ class Verifier:
             vals = {}
             for name, vid in d["ids"].items():
                 r = self.ev(self.store.system(vid), d["kind"], u)
-                if not all(isinstance(r[k], (int, float)) and 0 <= r[k] <= 1 for k in ("gain", "retention")) or not r["cost"] > 0:
+                if not all(isinstance(r[k], (int, float)) and 0 <= r[k] <= 1 for k in METRICS) or not r["cost"] > 0:
                     raise StoreError("evaluator returned an illegal score")
                 vals[name] = r
             self.log.append("score", decision=d["id"], unit=u, values=vals)
@@ -136,10 +140,20 @@ class Verifier:
     def _diff(v, key, ref):
         return v["new"][key] - v[ref][key]
 
+    def _means(self, vs):
+        return {k: statistics.mean(self._diff(v, k, "old") for v in vs) for k in METRICS}
+
     def _cost_ok(self, vs, vids):
         """Measured compute against the reference, limited by the product of what the edits declared."""
         lim = math.prod(self.store.v[i]["edit"]["max_cost"] for i in vids)
         return sum(v["new"]["cost"] for v in vs) <= lim * self.rules.cost_slack * sum(v["old"]["cost"] for v in vs)
+
+    def _goals(self, vids):
+        return sorted({self.store.v[i]["edit"]["goal"] for i in vids})
+
+    def _harmed(self, vs, goals):
+        """Measurements that look worse by more than the margin (approximate, no guarantee)."""
+        return [k for k in METRICS if k not in goals and bound([self._diff(v, k, "old") for v in vs], +1) < -self.rules.margin]
 
     # ---- experimenter port
     def screen(self, vid):
@@ -151,18 +165,21 @@ class Verifier:
             return "rejected"
         d = self._open("screen", {"new": vid, "old": s.v[vid]["parent"]})
         vs = [self._unit(d, j) for j in range(self.rules.n_screen)]
-        g = [self._diff(v, "gain", "old") for v in vs]
+        goal = s.v[vid]["edit"]["goal"]
+        g, harmed = [self._diff(v, goal, "old") for v in vs], self._harmed(vs, [goal])
         if all(v["new"]["behaviour"] == v["old"]["behaviour"] for v in vs):
             status, why = "rejected", "inert: the edit changed no behaviour"
         elif not self._cost_ok(vs, [vid]):
             status, why = "rejected", "cost above the declared limit"
+        elif harmed:
+            status, why = "rejected", ", ".join(harmed) + ": looks harmful"
         elif bound(g, -1) > 0:
             status, why = "screened", ""
         elif bound(g, +1) < 0:
-            status, why = "rejected", "gain: looks harmful"
+            status, why = "rejected", f"{goal}: looks harmful"
         else:
-            status, why = "inconclusive", "gain: no clear difference"
-        self._close(d, {"outcome": status, "why": why, "mean_gain": statistics.mean(g)})
+            status, why = "inconclusive", f"{goal}: no clear difference"
+        self._close(d, {"outcome": status, "why": why, "goal": goal, "mean_change": self._means(vs)})
         s.set(vid, status, why)
         return status
 
@@ -174,12 +191,12 @@ class Verifier:
         head = s.exploratory
         d = self._open("probation", {"new": head, "old": s.certified})
         vs = [self._unit(d, j) for j in range(self.rules.n_probation)]
-        g, r = [self._diff(v, "gain", "old") for v in vs], [self._diff(v, "retention", "old") for v in vs]
-        why = ("gain: no longer positive" if statistics.mean(g) <= 0 else
-               "retention: loss beyond the margin" if bound(r, +1) < -self.rules.margin else
+        mean, goals = self._means(vs), self._goals(s.stack())
+        flat, harmed = [k for k in goals if mean[k] <= 0], self._harmed(vs, goals)
+        why = (", ".join(flat) + ": no longer positive" if flat else
+               ", ".join(harmed) + ": loss beyond the margin" if harmed else
                "cost above the declared limit" if not self._cost_ok(vs, s.stack()) else "")
-        self._close(d, {"outcome": "rolled_back" if why else "probation", "why": why, "mean_gain": statistics.mean(g),
-                        "mean_retention": statistics.mean(r)})
+        self._close(d, {"outcome": "rolled_back" if why else "probation", "why": why, "goals": goals, "mean_change": mean})
         if why:
             s.rollback(why)
             return "rolled_back"
@@ -188,7 +205,8 @@ class Verifier:
         return "probation"
 
     def certify(self, n_max=None):
-        """Gain > 0, retention loss < margin against the previous AND the first certified system, cost within limit."""
+        """Every measurement the stack's edits aim at improves; no other loses more than the margin; nothing has lost more than the
+        margin against the FIRST certified system; cost within limit. All must hold, so testing several costs no extra error."""
         s, R = self.store, self.rules
         head = s.exploratory
         if s.v[head]["status"] != "probation":
@@ -197,20 +215,21 @@ class Verifier:
         if s.certified != "v0":
             ids["first"] = "v0"
         d, a = self._open("certify", ids), R.alpha / R.max_certificates
-        req = {"gain": Requirement("gain", 0.0, R.useful, a), "retention": Requirement("retention", -R.margin, -R.margin, a)}
+        goals = self._goals(s.stack())
+        keep = lambda n: Requirement(n, -R.margin, -R.margin, a)
+        req = {k: Requirement(k, 0.0, R.useful, a) if k in goals else keep(k) for k in METRICS}
         if "first" in ids:
-            req["retention_vs_first"] = Requirement("retention_vs_first", -R.margin, -R.margin, a)
+            req.update({f"{k}_vs_first": keep(f"{k}_vs_first") for k in METRICS})
         second = Requirement("secondary", -R.margin_secondary, -R.margin_secondary, a)
         vs, j, limit = [], 0, max(n_max or R.n_certify, len(d["units"]))
         while j < limit:
             v = self._unit(d, j)
             j += 1
             vs.append(v)
-            req["gain"].update(self._diff(v, "gain", "old"))
-            req["retention"].update(self._diff(v, "retention", "old"))
+            for name, q in req.items():
+                k, _, first = name.partition("_vs_")
+                q.update(self._diff(v, k, first or "old"))
             second.update(self._diff(v, "retention", "old"))
-            if "first" in ids:
-                req["retention_vs_first"].update(self._diff(v, "retention", "first"))
             o = [q.outcome for q in req.values()]
             if REFUTED in o or all(x == SUPPORTED for x in o):
                 break
@@ -223,7 +242,9 @@ class Verifier:
             outcome, why = "certified", ""
         else:
             outcome, why = INCONCLUSIVE, ", ".join(k for k, x in o.items() if x == INCONCLUSIVE) + ": inconclusive"
-        self._close(d, {"outcome": outcome, "why": why, "pairs": j, "requirements": {k: q.summary() for k, q in req.items()},
+        weak = [k for k in METRICS if k not in goals and statistics.mean(v["old"][k] for v in vs) < R.floor]
+        self._close(d, {"outcome": outcome, "why": why, "pairs": j, "improved": goals if outcome == "certified" else [],
+                        "uninformative_no_loss_results": weak, "mean_change": self._means(vs), "requirements": {k: q.summary() for k, q in req.items()},
                         "secondary_margin_0.10": second.summary()})
         if outcome == "certified":
             s.set(head, "certified")

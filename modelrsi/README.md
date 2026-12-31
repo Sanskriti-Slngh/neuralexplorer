@@ -7,9 +7,11 @@ This track is separate from `draftonrsi/` (own branch, data, ledger). Results: `
 | Order | Task | Content | Status |
 |---|---|---|---|
 | 1 | H1 | Task environment, weight-only learner, baseline learning curves | done: [fails C1](../results/modelrsi/h1/REPORT.md) (2 of 7 kinds reach 0.70) |
-| 2 | H1b | Hand-built weight-only, harness-only and combined systems | approved (lean); [preregistered](../results/modelrsi/h1b/PREREG.md); blocked, because H1 failed C1 |
-| 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) approved, non-GPU part in progress; certification uses [environment v2](../results/modelrsi/env_v2/PREREG.md) |
-| 4 | H2 | Typed generator: planted faults, then natural failures | after H3 |
+| 1b | Baselines | [More data or more updates](../results/modelrsi/h1_diag/REPORT.md); [execution checking](../results/modelrsi/exec_check/REPORT.md); [replay](../results/modelrsi/replay/REPORT.md) | done: inconclusive; not adopted (fails E2); passes, usable as retention baseline |
+| 1c | Audit | [Implementation audit](../results/modelrsi/audit/REPORT.md), [retention probe](../results/modelrsi/h1_probe/REPORT.md), [environment v2](../results/modelrsi/env_v2/REPORT.md) | done; v2 passes its 13 checks, no model has seen it |
+| 2 | H1b | Hand-built weight-only, harness-only and combined systems | needs a new preregistration and an approved cost; not started |
+| 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) approved, non-GPU part in progress; measures learning, process, transfer, retention |
+| 4 | H2 | Generator choosing among five categories: weights, memory, execution, learning procedure, itself | after H3; edit format and runtime built |
 | 5 | H4 | Six-arm recursive experiment | not started |
 | 6 | H5 | Transfer of the learned mechanism to a fresh model | not started |
 
@@ -22,6 +24,9 @@ Architecture and claim levels: [docs/TYPED_MODIFICATION_PROPOSAL.md](docs/TYPED_
 - `mrsi/lifetime.py`: one online learning lifetime, learning curves, retention
 - `mrsi/record.py`: full trace of every answer, update and end-of-concept adapter
 - `mrsi/verify/`: independent verifier (H3): typed edits, version store, sequential tests, separate process
+- `mrsi/system.py`: runs a system description, i.e. every setting the generator may change
+- `mrsi/measure.py`, `mrsi/grade1.py`: the four measurements; scoring by working
+- `mrsi/tasks2.py`: environment v2 (`tasks.py` is v1 and frozen)
 - `mrsi/ledger.py`: GPU ledger with hard cap, crash-safe results
 - `scripts/h1.py`: H1 stages; `scripts/audit_env.py`: shortcut audit
 

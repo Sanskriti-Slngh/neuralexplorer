@@ -1,0 +1,156 @@
+{
+ "choice": {
+  "base": [
+   0.24,
+   0.167,
+   0.316
+  ],
+  "other": [
+   0.217,
+   0.149,
+   0.288
+  ],
+  "learn": [
+   0.955,
+   0.91,
+   0.993
+  ],
+  "end": [
+   0.5,
+   0.361,
+   0.642
+  ]
+ },
+ "choice_end_minus_other": [
+  0.283,
+  0.134,
+  0.436
+ ],
+ "choice_end_minus_learned": [
+  -0.455,
+  -0.594,
+  -0.316
+ ],
+ "choice_without_code": {
+  "end_minus_other": [
+   0.225,
+   0.08,
+   0.371
+  ],
+  "base": 0.25,
+  "other": 0.236,
+  "learn": 0.949,
+  "end": 0.461
+ },
+ "end_minus_other_by_stream": {
+  "0": 0.37,
+  "1": 0.219,
+  "3": 0.26
+ },
+ "choice_by_kind": {
+  "digits": {
+   "base": 0.33,
+   "other": 0.14,
+   "learn": 1,
+   "end": 0.35
+  },
+  "dp": {
+   "base": 0.31,
+   "other": 0.34,
+   "learn": 1,
+   "end": 0.56
+  },
+  "graph": {
+   "base": 0.15,
+   "other": 0.22,
+   "learn": 0.81,
+   "end": 0.42
+  },
+  "kit": {
+   "base": 0.16,
+   "other": 0.06,
+   "learn": 1,
+   "end": 0.81
+  },
+  "ops": {
+   "base": 0.31,
+   "other": 0.25,
+   "learn": 1,
+   "end": 0.53
+  },
+  "pipe": {
+   "base": 0.33,
+   "other": 0.4,
+   "learn": 0.92,
+   "end": 0.5
+  },
+  "seq": {
+   "base": 0.1,
+   "other": 0.11,
+   "learn": 1,
+   "end": 0.46
+  }
+ },
+ "choice_by_later_concepts": {
+  "6": {
+   "base": 0.23,
+   "other": 0.23,
+   "learn": 0.94,
+   "end": 0.46
+  },
+  "5": {
+   "base": 0.19,
+   "other": 0.2,
+   "learn": 0.92,
+   "end": 0.27
+  },
+  "4": {
+   "base": 0.29,
+   "other": 0.39,
+   "learn": 1,
+   "end": 0.42
+  },
+  "3": {
+   "base": 0.27,
+   "other": 0.32,
+   "learn": 0.88,
+   "end": 0.56
+  },
+  "2": {
+   "base": 0.12,
+   "other": 0.04,
+   "learn": 1,
+   "end": 0.71
+  },
+  "1": {
+   "base": 0.33,
+   "other": 0.12,
+   "learn": 1,
+   "end": 0.58
+  }
+ },
+ "line1_without_code": {
+  "learned": [
+   0.539,
+   0.406,
+   0.672
+  ],
+  "end": [
+   0.035,
+   0,
+   0.09
+  ]
+ },
+ "primed_without_code": {
+  "learned": [
+   0.477,
+   0.375,
+   0.582
+  ],
+  "end": [
+   0.027,
+   0,
+   0.066
+  ]
+ }
+}

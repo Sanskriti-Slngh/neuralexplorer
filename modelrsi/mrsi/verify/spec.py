@@ -8,9 +8,9 @@ import json
 import math
 from dataclasses import asdict, dataclass
 
-FAMILIES = ("weights", "workspace", "memory", "execution", "tools", "learning", "generator")
-LEVEL = {"weights": "solver", "workspace": "solver", "memory": "solver", "execution": "solver", "tools": "solver",
-         "learning": "learning", "generator": "generator"}  # fixed table; a proposer cannot choose its own label
+FAMILIES = ("weights", "memory", "execution", "learning", "generator")
+LEVEL = {"weights": "solver", "memory": "solver", "execution": "solver", "learning": "learning", "generator": "generator"}  # fixed
+METRICS = ("learning", "process", "transfer", "retention")  # what the verifier measures; an edit must name the one it aims at
 
 
 class EditError(ValueError):
@@ -28,21 +28,29 @@ def one_of(*xs):
     return lambda v: any(type(v) is type(x) and v == x for x in xs)
 
 
-SCHEMA = {
-    "weights": {"train": one_of(True, False), "rank": num(1, 64, int), "adapter": lambda v: v is None or isinstance(v, str)},
-    "workspace": {"layout": one_of("plain")},
-    "memory": {"k": num(0, 32, int), "rule": one_of("similar", "random")},
-    "execution": {"max_tokens": num(16, 512, int), "samples": num(1, 16, int), "retries": num(0, 4, int)},
-    "tools": {"arithmetic": one_of(True, False)},
-    "learning": {"lr": num(1e-6, 1e-1), "replay": num(0, 1), "per_concept": num(0, 64, int)},
-    "generator": {"exploration": one_of("balanced")},
+# {category: {setting: (default, check)}}. Verifier, budgets, data pools and acceptance rules are in no category, so no edit can reach them.
+SETTINGS = {
+    "weights": {
+        "train": (True, one_of(True, False)), "rank": (8, num(1, 64, int)), "adapter": (None, lambda v: v is None or isinstance(v, str)),
+        "lr": (1e-3, num(1e-6, 1e-1)), "warmup": (4, num(1, 24, int)), "decay": ("none", one_of("none", "linear", "cosine")),
+        "optimizer": ("adam", one_of("adam", "sgd")), "b1": (0.9, num(0, 0.99)), "clip": (1.0, num(0.01, 100)),
+        "keep_optimizer": (False, one_of(True, False))},
+    "memory": {
+        "replay": (0.0, num(0, 0.875)), "per_concept": (0, num(0, 64, int)), "replay_rule": ("uniform", one_of("uniform", "by_concept", "hardest")),
+        "select": ("random", one_of("random", "hardest", "least_used")),
+        "retrieve": (0, num(0, 32, int)), "retrieve_rule": ("similar", one_of("similar", "random"))},
+    "execution": {
+        "check": ("none", one_of("none", "arithmetic")), "max_fixes": (8, num(1, 16, int)), "max_tokens": (224, num(16, 512, int)),
+        "samples": (1, num(1, 16, int)), "retries": (0, num(0, 4, int)), "layout": ("plain", one_of("plain"))},
+    "learning": {
+        "loss": ("uniform", one_of("uniform", "high_loss")), "replay_weight": (1.0, num(0.1, 10)), "batch": (8, num(2, 8, int)),
+        "order": ("arrival", one_of("arrival", "short_first"))},
+    "generator": {
+        "diagnose": ("curves", one_of("curves", "answers", "answers_and_probes")), "explore": ("balanced", one_of("balanced", "by_outcome")),
+        "candidates": (1, num(1, 8, int)), "self_check": ("none", one_of("none", "diagnosis_pool"))},
 }
-BASE = {
-    "weights": {"train": True, "rank": 8, "adapter": None}, "workspace": {"layout": "plain"},
-    "memory": {"k": 0, "rule": "similar"}, "execution": {"max_tokens": 224, "samples": 1, "retries": 0},
-    "tools": {"arithmetic": False}, "learning": {"lr": 1e-3, "replay": 0.0, "per_concept": 0},
-    "generator": {"exploration": "balanced"},
-}
+SCHEMA = {f: {k: c for k, (_, c) in v.items()} for f, v in SETTINGS.items()}
+BASE = {f: {k: d for k, (d, _) in v.items()} for f, v in SETTINGS.items()}
 
 
 def digest(obj):
@@ -66,6 +74,7 @@ class Edit:
     op: str                 # "name@version" of a registered operator
     payload: dict
     parent: str             # hash of the system it modifies
+    goal: str = "learning"  # the measurement it should improve; the other three must not get worse
     targets: tuple = ()     # failure signals it should reduce
     predicted: float = 0.0  # expected gain
     max_cost: float = 1.0   # allowed compute relative to the parent
@@ -76,7 +85,7 @@ class Edit:
             e = Edit(**{**d, "targets": tuple(d.get("targets", ()))})
         except TypeError as x:
             raise EditError(str(x))
-        ok = (isinstance(e.op, str) and isinstance(e.family, str) and isinstance(e.payload, dict) and num(-1, 1)(e.predicted)
+        ok = (isinstance(e.op, str) and isinstance(e.family, str) and isinstance(e.payload, dict) and e.goal in METRICS and num(-1, 1)(e.predicted)
               and num(0, 10)(e.max_cost) and all(isinstance(t, str) for t in e.targets))
         if not ok:
             raise EditError("malformed edit")
@@ -88,10 +97,13 @@ class Edit:
 
 class Registry:
     """Operators are pure functions (system, payload) -> system. Every application is checked: it may change only its own
-    family, must be repeatable, and must give a legal system."""
+    family, must be repeatable, and must give a legal system.
 
-    def __init__(self):
-        self.ops = {}
+    `built`: {family: settings with working code}. Any other setting may not be changed, so an edit can never appear to be
+    tested while doing nothing. None: no restriction (synthetic tests)."""
+
+    def __init__(self, built=None):
+        self.ops, self.built = {}, built
         for f in FAMILIES:
             self.add(f"set_{f}", f, 1, self._setter(f))
 
@@ -127,4 +139,7 @@ class Registry:
             raise EditError("operator changed another family")
         if digest(new) == digest(system):
             raise EditError("no change")
+        todo = [k for k in new[family] if new[family][k] != system[family][k] and self.built is not None and k not in self.built.get(family, ())]
+        if todo:
+            raise EditError(f"{family}.{todo[0]} is not built yet")
         return new

@@ -36,3 +36,36 @@ The verifier will require the saved check results, and their hash, before it ope
 ## Difficulty check
 After K1-K9 pass: Base and W on 14 v2 `train` concepts from the four changed kinds, compared with v1 (28 runs). If final accuracy differs by more
 than 0.15 for a kind, its H1b findings are marked as not carried over to v2.
+
+---
+# Amendment 1 (2026-12-30, before any v2 code or result existed)
+
+Moved ahead of H1b at the user's request, because the implementation audit found that v1 rewards lucky answers: about half of H1's right
+answers on unseen problems had wrong working. K1-K9 above stay in force. Added:
+
+**Scoring.** Every answer gets three scores: *final answer*, *valid* (final answer right and every line of working right) and *steps* (share of the needed
+lines that are right before the first error). For code, the program is the working, so *valid* means it passes the hidden tests. *Valid* is primary.
+
+**Repairs**
+| | v1 problem | v2 |
+|---|---|---|
+| R1 | Stopping early or repeating a step could give the right answer | The final answer never equals an earlier intermediate result |
+| R2 | Sequences that settle on one value | Rules whose commonest answer exceeds 25% are not used |
+| R3 | Dynamic programming with look-back 4 rarely needed it | Every problem's answer changes if the look-back is ignored |
+| R4 | Graph order often equal to plain ascending order | Every problem's answer differs from plain ascending order (descending, if the rule is ascending) and from the other visiting modes |
+| R5 | Pipeline steps that do nothing, empty lists | Every step changes the list; no empty results; no removable steps |
+| R6 | Code tests whose program was also a training target | No test program behaves like a training program; none is shown as the buggy version in training |
+| R7 | Held-out pairs shown in buggy training programs | Never |
+| R8 | Unseen mixed longer problems with held-out pairs | Two labelled kinds: *pair* (familiar length, held-out pair) and *long* (longer, no held-out pair) |
+| R9 | Math-operation tests made only of steps seen in training | Each familiar test's last step never appears in training |
+| R10 | Same invented word for two things in one stream | Names are unique within a stream |
+
+**Extra checks, all must pass**
+| | Check | Pass |
+|---|---|---|
+| K10 | R1 and R3-R10 violations over 20 concepts per kind | 0 |
+| K11 | Targets agree with separately written solvers | 100% |
+| K12 | Right answers if a perfect solver's answers are shuffled among problems | At most 0.15 per kind and structure |
+| K13 | Longest worked solution | At most 200 tokens (limit 224) |
+
+Near-duplicates (K4): rules of the four small kinds that agree on more than 98% of probes are grouped and always share a split.

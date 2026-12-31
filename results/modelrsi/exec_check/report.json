@@ -1,0 +1,95 @@
+{
+ "gain_both": [
+  0.113,
+  0.057,
+  0.175
+ ],
+ "gain_familiar": [
+  0.206,
+  0.099,
+  0.323
+ ],
+ "gain_unseen": [
+  0.02,
+  -0.01,
+  0.06
+ ],
+ "right_to_wrong": 16,
+ "wrong_to_right": 130,
+ "were_right": 452,
+ "seconds_per_round": 9.9,
+ "by_kind": {
+  "algo/dp": {
+   "familiar": [
+    0.71,
+    0.71
+   ],
+   "unseen": [
+    0.25,
+    0.24
+   ]
+  },
+  "algo/graph": {
+   "familiar": [
+    0.49,
+    0.49
+   ],
+   "unseen": [
+    0.01,
+    0.01
+   ]
+  },
+  "algo/pipe": {
+   "familiar": [
+    0.61,
+    0.61
+   ],
+   "unseen": [
+    0.29,
+    0.29
+   ]
+  },
+  "code/kit": {
+   "familiar": [
+    0.92,
+    0.92
+   ],
+   "unseen": [
+    0.86,
+    0.86
+   ]
+  },
+  "math/digits": {
+   "familiar": [
+    0.44,
+    0.99
+   ],
+   "unseen": [
+    0.12,
+    0.1
+   ]
+  },
+  "math/ops": {
+   "familiar": [
+    0.57,
+    0.89
+   ],
+   "unseen": [
+    0.24,
+    0.43
+   ]
+  },
+  "math/seq": {
+   "familiar": [
+    0.42,
+    1
+   ],
+   "unseen": [
+    0.35,
+    0.33
+   ]
+  }
+ },
+ "E1": true,
+ "E2": false
+}

@@ -7,6 +7,13 @@ Progress: V-M1 and V-M2 are done. V-M3 is partly done: the verifier process, att
 service and the contamination-check gate for environment v2 do not. All of it has run on synthetic systems only.
 Accumulating evidence across experiences and generations: [H3_ACCUMULATION.md](H3_ACCUMULATION.md).
 
+**Revised 2026-12-30: four measurements.** The verifier now tests learning, process, transfer and retention, counting only validly worked answers. Where this plan says "gain", read
+the goal named by the edit. The other three each get the 0.05 no-loss rule that was approved for retention, against the previous and the first certified system.
+- All requirements must hold together, so the extra ones do not raise the chance of a false certificate.
+- They cost more evidence: pairs for an 80% chance go from 139 to 153 at SD 0.10, and from 182 to 211 at SD 0.15 (300 simulated decisions each, a true gain of 0.10, no
+  true loss, independent noise). The cost tables below are about 10% to 16% too low.
+- Certification uses environment v2, now [built](../../results/modelrsi/env_v2/REPORT.md). The gate that makes the verifier require its audit file is still to be built.
+
 ## Purpose
 Decide whether a proposed system is really better, using evidence the proposer cannot see or influence, and always be able to
 return to an earlier version.

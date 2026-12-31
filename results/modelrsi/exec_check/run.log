@@ -1,1 +1,23 @@
 Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2967.17it/s]
+adapter reproduces H1 answers exactly
+0 graph plain 0.25/0.04 checked 0.25/0.04 fixes 0 11s
+0 digits plain 0.58/0.29 checked 0.96/0.29 fixes 19 5s
+0 ops plain 0.75/0.29 checked 0.88/0.42 fixes 13 13s
+0 pipe plain 0.83/0.75 checked 0.83/0.75 fixes 0 6s
+0 kit plain 0.96/0.79 checked 0.96/0.79 fixes 0 11s
+0 seq plain 0.29/0.08 checked 1.00/0.04 fixes 56 13s
+0 dp plain 0.46/0.04 checked 0.46/0.04 fixes 3 9s
+1 dp plain 0.92/0.58 checked 0.92/0.54 fixes 1 7s
+1 pipe plain 0.17/0.08 checked 0.17/0.08 fixes 0 5s
+1 seq plain 0.46/0.38 checked 1.00/0.33 fixes 44 27s
+1 graph plain 0.71/0.00 checked 0.71/0.00 fixes 0 7s
+1 kit plain 1.00/0.96 checked 1.00/0.96 fixes 0 5s
+1 digits plain 0.33/0.00 checked 1.00/0.00 fixes 42 6s
+1 ops plain 0.62/0.17 checked 1.00/0.46 fixes 32 12s
+3 ops plain 0.33/0.25 checked 0.79/0.42 fixes 84 26s
+3 dp plain 0.75/0.12 checked 0.75/0.12 fixes 9 11s
+3 pipe plain 0.83/0.04 checked 0.83/0.04 fixes 0 6s
+3 graph plain 0.50/0.00 checked 0.50/0.00 fixes 0 7s
+3 seq plain 0.50/0.58 checked 1.00/0.62 fixes 56 11s
+3 digits plain 0.42/0.08 checked 1.00/0.00 fixes 31 6s
+3 kit plain 0.79/0.83 checked 0.79/0.83 fixes 0 5s

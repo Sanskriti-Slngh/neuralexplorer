@@ -1,0 +1,74 @@
+{
+ "familiar answer": {
+  "plain": 0.593,
+  "checked": 0.8,
+  "change": [
+   0.206,
+   0.103,
+   0.321
+  ]
+ },
+ "familiar valid": {
+  "plain": 0.526,
+  "checked": 0.752,
+  "change": [
+   0.226,
+   0.105,
+   0.353
+  ]
+ },
+ "familiar steps": {
+  "plain": 0.598,
+  "checked": 0.815,
+  "change": [
+   0.218,
+   0.101,
+   0.346
+  ]
+ },
+ "unseen answer": {
+  "plain": 0.304,
+  "checked": 0.323,
+  "change": [
+   0.02,
+   -0.01,
+   0.058
+  ]
+ },
+ "unseen valid": {
+  "plain": 0.165,
+  "checked": 0.2,
+  "change": [
+   0.036,
+   0.002,
+   0.083
+  ]
+ },
+ "unseen steps": {
+  "plain": 0.34,
+  "checked": 0.413,
+  "change": [
+   0.073,
+   0.022,
+   0.133
+  ]
+ },
+ "before": {
+  "right answers": 452,
+  "valid answers": 348,
+  "lucky answers": 104
+ },
+ "changes": {
+  "right -> wrong": 16,
+  "valid -> not valid": 0,
+  "lucky -> wrong": 16,
+  "lucky -> valid": 10,
+  "wrong -> valid": 122,
+  "wrong -> lucky": 8
+ },
+ "harm_to_valid_answers": [
+  0,
+  348,
+  "95% upper bound 0.86%"
+ ]
+}

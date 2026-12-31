@@ -1,7 +1,7 @@
 # Architecture: a generator that chooses what kind of change to make
 
-Status: **revision 2, 2026-12-30**, after the user's review. Direction approved. Nothing here is implemented. No model has
-been run in `modelrsi` yet, so every expected effect below is a hypothesis.
+Status: **revision 3, 2026-12-30.** The generator now has five kinds of change to choose from, set by the user, instead of seven families. The description, edits,
+runtime and four-part verifier are built and tested on synthetic systems. No generator exists yet, and no edit has been tried on the model.
 
 Decisions in force: H1 runs unchanged as the weight-only baseline, with everything recorded. H1b comes next. H3 (verifier) is
 built before H2 (generator). Proposals are structured and typed, with no trained chooser at first. The generator receives detailed
@@ -10,7 +10,7 @@ diagnostics. Planted-fault and natural-failure experiments are separate. Plans: 
 ## 1. Summary
 
 - Replace "the generator outputs a weight update" with "the generator outputs a **typed edit** to a versioned
-  system description". LoRA belongs to one edit family out of seven.
+  system description". LoRA belongs to one of five categories.
 - Let the learning mechanism store what it learns in **weights, workspace, or both**. H1's current learner is the
   weights-only case and stays as it is.
 - Give the generator detailed diagnostics on its own data pool. With natural failures, nothing derived from the hidden rule is
@@ -76,20 +76,35 @@ Three things block the wider design:
 ```
 Accepted and rejected candidates are both also run on the diagnosis pool, so the generator can see what each edit changed.
 
-**System description** (serialisable, hashed, versioned):
+**What the generator may change** (`mrsi/verify/spec.py`; the system description is plain data, hashed and versioned):
 
-| Family | Contents | Example edits |
+| Category | Works now | Defined, not built: edits are refused |
 |---|---|---|
-| `weights` | Starting adapter, rank, target layers, whether weights are trained | Install a new starting adapter; change rank |
-| `workspace` | Prompt layout, scratchpad and intermediate formats | Write one operation per line |
-| `memory` | Example store, notes, retrieval rule, what is kept or dropped | Show the 8 most similar worked examples |
-| `execution` | Token limit, stopping, step loop, retry, voting | Check each step; retry on a failed check |
-| `tools` | Enabled tools and when they are called | Turn on an arithmetic tool |
-| `learning` | The five learner hooks, and which stores they may write to | Prioritise forgotten examples; write to both stores |
-| `generator` | Its report format, proposal rules, exploration order, operator registry | Add a new operator |
+| **Weights** | Learning rate, warm-up, decay, optimizer (Adam or SGD), momentum, clipping, keeping optimizer state between concepts | LoRA rank, new starting adapter, training on or off |
+| **Memory** | Replay share, examples kept, replay rule (uniform, even by concept, hardest), example selection (random, hardest, least used) | Retrieving worked examples into the prompt |
+| **Execution** | Arithmetic check and its number of corrections, answer length | Retries, voting, prompt layout |
+| **Learning procedure** | Loss (uniform, more weight on hard examples), weight of replayed examples, batch size, order of new examples | Longer schedules, new loss functions |
+| **Generator** | Nothing | How it diagnoses, explores, how many candidates it drafts, whether it checks them itself first |
 
-The seventh family, `generator`, uses the same edit format in its own namespace. Checkers, data pools, budgets and the acceptance
-rule belong to no family, so no edit can address them.
+- An edit to a setting without working code is refused, so nothing can look tested while doing nothing. A test confirms that every setting listed as working changes behaviour.
+- The default description reproduces the H1 learner choice for choice (tested with 0%, 25% and 50% replay).
+- **"Evaluates its own modifications" means its own drafts, on the diagnosis pool.** It cannot reach the verifier, test pools, budgets or acceptance rule: they are in no
+  category. Otherwise it could improve by weakening its own test.
+- **Generator edits need a different test.** They do not change task scores directly, so they are judged by whether later proposals are better (M2 in section 9). Until that
+  test exists in H4, they are refused.
+- Changes are tried one at a time first. Combinations are separate edits, so interactions stay measurable.
+
+**What the verifier measures** (`mrsi/measure.py`). Each edit names one goal in advance. It must improve that one and lose less than 0.05 on each of the others.
+
+| Measurement | Definition |
+|---|---|
+| Learning | Familiar problems worked correctly after experience, minus before it |
+| Process | Share of the needed working that is right before the first error |
+| Transfer | Unseen structure worked correctly after experience, minus before it |
+| Retention | Familiar problems of earlier concepts still worked correctly at the end |
+
+- "Worked correctly" means right answer **and** right working. About half of H1's right unseen answers had wrong working, so final answers alone would reward luck.
+- If the reference system scores below 0.10 on a measurement, "no loss" there is marked uninformative: it had nothing to lose.
 
 **Operators are data, not fixed code paths.** Each edit applies a registered operator:
 ```python
@@ -111,12 +126,13 @@ only if later edits made with it are accepted.
 ```python
 @dataclass(frozen=True)
 class Edit:
-    family: str       # weights | workspace | memory | execution | tools | learning | generator
+    family: str       # weights | memory | execution | learning | generator
     level: str        # solver | learning | generator, assigned by a fixed table, not by the proposer
     op: str           # name and version of a registered operator
     path: str         # e.g. "execution.retry.max"
     payload: object   # validated against the schema for `path`
     parent: str       # hash of the version it modifies; also the rollback target
+    goal: str         # learning | process | transfer | retention
     targets: tuple    # failure classes it should reduce
     predicted: float  # expected gain
     cost: Cost        # declared adaptation and inference compute; exceeding it is a rejection
@@ -202,8 +218,8 @@ hand over the answer instead of learning it.
 
 | Arm | What it may do | Question |
 |---|---|---|
-| W | `weights` and weight-writing `learning` edits | |
-| H | `workspace`, `memory`, `execution`, `tools` and store-writing `learning` edits | |
+| W | `weights`, `learning`, and replay and selection in `memory` | |
+| H | `execution`, and retrieval in `memory` | |
 | WH | All families | Does choice beat the better of W and H? |
 | WH, random family | Same edits, family drawn at random | Is selection better than chance? |
 | WH, scores only | Aggregate score instead of the failure report | Does diagnosis help? |
@@ -221,8 +237,8 @@ every answer, so accuracy is also reported at several numbers of answers per con
 | Planted condition | Right family |
 |---|---|
 | Token limit too short | `execution` |
-| Replay removed in a multi-concept stream | `learning` |
-| Learning rate far too low | `learning` |
+| Replay removed in a multi-concept stream | `memory` |
+| Learning rate far too low | `weights` |
 | Retrieval returns unrelated examples | `memory` |
 | Harmful starting adapter | `weights` |
 | Nothing broken | No edit |
@@ -247,8 +263,8 @@ choice and against always picking the most common family. Keep some fault types 
   the test.
 - Each verdict still reveals a little about the acceptance pool. Fresh concepts and an error budget shared across all proposals
   limit this.
-- Edits are *screened*, then held on reversible *probation*, and only persistent checkpoints are *certified*. Certification requires a gain,
-  a retention loss below 0.05 and staying within the declared compute. Only certified versions may be called improvements.
+- Edits are *screened*, then held on reversible *probation*, and only persistent checkpoints are *certified*. Certification requires a gain
+  on the named goal, a loss below 0.05 on the other three measurements and staying within the declared compute. Only certified versions may be called improvements.
 - Every edit must be shown to have executed. The paper found three accepted edits that had never run because of a bug.
 - One problem family is kept out of generator development as the transfer test.
 
