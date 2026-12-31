@@ -8,7 +8,6 @@ import random
 import re
 import statistics as st
 import sys
-import time
 
 from h2_diagnosis import CAT, DETAIL, FAULTS, HEALTHY, LEARNERS, OUT, REPLIES, UNITS, probes
 
@@ -84,10 +83,8 @@ def ask():
                 for i in range(REPLIES):
                     meta.append({"fault": n, "set": kind, "left_out": out, "i": i})
                     jobs.append(prompt(sys_, t, [], None, MENU, random.Random(f"{out}/{i}")))
-    led, B, t0 = Ledger(f"{OUT}/gpu_ledger.jsonl", 8000), 48, time.perf_counter()
-    led.check(300)
-    got = [t for r in LocalLLM().batch([{"prompts": jobs[a:a + B], "temperature": 0.7, "seed": 5000 + a} for a in range(0, len(jobs), B)]) for t in r]
-    led.charge("exploratory replies", time.perf_counter() - t0)
+    led, B = Ledger(f"{OUT}/gpu_ledger.jsonl", 8500), 48
+    got = LocalLLM().saved_batches([{"prompts": jobs[a:a + B], "temperature": 0.7, "seed": 5000 + a} for a in range(0, len(jobs), B)], f"{X}/replies_raw.jsonl", led, "exploratory replies")
     with open(f"{X}/replies.jsonl", "w") as f:
         for m, q, t in zip(meta, jobs, got):
             p = parse(t, HEALTHY if m["set"] == "report only" else LEARNERS[m["fault"]], MENU)
@@ -98,7 +95,8 @@ def ask():
 def analyse():
     R = json.load(open(f"{OUT}/runs.json"))
     Q = [json.loads(l) for l in open(f"{OUT}/replies.jsonl")]
-    E = [json.loads(l) for l in open(f"{X}/replies.jsonl")]
+    E = [json.loads(l) for l in open(f"{X}/replies.jsonl")] if os.path.exists(f"{X}/replies.jsonl") else []  # not run: the cap was reached
+    os.makedirs(X, exist_ok=True)
     src = {(n, d, out): t for n in LEARNERS for d in DETAIL for out, t in texts(R, n, d)}
     share = lambda v: {k: round(c / len(v), 2) for k, c in collections.Counter(v).most_common()}
     hit = lambda q: q["path"] == FAULTS[q["fault"]][0]
@@ -121,6 +119,9 @@ def analyse():
     o["random proposer"]["mean"] = {k: round(st.mean(o["random proposer"][n].get(k, 0) for n in FAULTS), 3) for k in "ABCD"}
     for s in ("report only", "settings only", "told the cause"):
         q = [x for x in E if x["set"] == s]
+        if not q:
+            o["extra sets"][s] = "not run"
+            continue
         o["extra sets"][s] = {**row(q), "right setting by fault": {n: round(st.mean(hit(x) for x in q if x["fault"] == n), 2) for n in FAULTS}}
     o["healthy learner, settings chosen"] = share([x["path"] for x in Q if x["fault"] == "healthy" and x["detail"] == DETAIL[2]])
     pos = []

@@ -1,0 +1,53 @@
+{
+ "replies": {
+  "own report": 192,
+  "no report": 64,
+  "swapped": 448
+ },
+ "category": {
+  "own report": 0.281,
+  "no report": 0.219,
+  "no report, by fault": {
+   "learning rate too low": 0,
+   "wrong optimizer": 0,
+   "no replay": 0.75,
+   "nothing kept to replay": 0.88,
+   "answers cut off": 0,
+   "no arithmetic check": 0,
+   "tiny batches": 0,
+   "replay hardly counts": 0.12
+  },
+  "same settings, another learner's report": 0.203,
+  "effect of the report, settings fixed": 0.0625,
+  "p report": 0.1784,
+  "effect of the settings, report fixed": -0.0045,
+  "p settings": 0.6048,
+  "when settings and report disagree": {
+   "follows settings": 0.18,
+   "follows report": 0.258
+  }
+ },
+ "setting": {
+  "own report": 0.115,
+  "no report": 0.141,
+  "no report, by fault": {
+   "learning rate too low": 0,
+   "wrong optimizer": 0,
+   "no replay": 0.25,
+   "nothing kept to replay": 0.75,
+   "answers cut off": 0,
+   "no arithmetic check": 0,
+   "tiny batches": 0,
+   "replay hardly counts": 0.12
+  },
+  "same settings, another learner's report": 0.049,
+  "effect of the report, settings fixed": 0.0446,
+  "p report": 0.1209,
+  "effect of the settings, report fixed": 0.0201,
+  "p settings": 0.2974,
+  "when settings and report disagree": {
+   "follows settings": 0.049,
+   "follows report": 0.074
+  }
+ }
+}

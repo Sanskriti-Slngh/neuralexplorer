@@ -1,0 +1,488 @@
+{
+ "by report": {
+  "scores": {
+   "right category": 0.276,
+   "right setting": 0.172,
+   "grades": {
+    "C": 0.57,
+    "A": 0.17,
+    "unusable": 0.14,
+    "D": 0.06,
+    "B": 0.06
+   },
+   "weakness, cause not stated in report": {
+    "symptom only": 0.78,
+    "cause": 0.14,
+    "neither": 0.08
+   },
+   "weakness, cause stated in report": {
+    "symptom only": 0.98,
+    "neither": 0.02
+   },
+   "copies the report": 0.236
+  },
+  "signals": {
+   "right category": 0.286,
+   "right setting": 0.094,
+   "grades": {
+    "C": 0.66,
+    "unusable": 0.16,
+    "A": 0.09,
+    "D": 0.07,
+    "B": 0.02
+   },
+   "weakness, cause not stated in report": {
+    "symptom only": 0.84,
+    "cause": 0.12,
+    "neither": 0.04
+   },
+   "weakness, cause stated in report": {
+    "cause": 0.51,
+    "symptom only": 0.49
+   },
+   "copies the report": 0.273
+  },
+  "signals_and_probes": {
+   "right category": 0.281,
+   "right setting": 0.115,
+   "grades": {
+    "C": 0.63,
+    "unusable": 0.18,
+    "A": 0.11,
+    "D": 0.06,
+    "B": 0.02
+   },
+   "weakness, cause not stated in report": {
+    "symptom only": 0.9,
+    "cause": 0.09,
+    "neither": 0.02
+   },
+   "weakness, cause stated in report": {
+    "symptom only": 0.88,
+    "cause": 0.12
+   },
+   "copies the report": 0.338
+  }
+ },
+ "by fault, full report": {
+  "learning rate too low": {
+   "right category": 0.042,
+   "right setting": 0.042,
+   "grades": {
+    "C": 0.71,
+    "unusable": 0.21,
+    "B": 0.04,
+    "D": 0.04
+   },
+   "weakness": {
+    "symptom only": 0.95,
+    "cause": 0.05
+   },
+   "settings": {
+    "learning.order=short_first": 0.25,
+    "learning.loss=high_loss": 0.25,
+    "None=None": 0.21,
+    "memory.retrieve_rule=random": 0.12,
+    "memory.replay=0.5": 0.04,
+    "memory.retrieve=2": 0.04,
+    "weights.lr=0.0001": 0.04,
+    "memory.replay=0.25": 0.04
+   }
+  },
+  "wrong optimizer": {
+   "right category": 0.208,
+   "right setting": 0,
+   "grades": {
+    "C": 0.71,
+    "unusable": 0.17,
+    "B": 0.12
+   },
+   "weakness": {
+    "symptom only": 0.95,
+    "neither": 0.05
+   },
+   "settings": {
+    "learning.order=short_first": 0.25,
+    "learning.loss=high_loss": 0.17,
+    "None=None": 0.17,
+    "memory.retrieve_rule=random": 0.08,
+    "weights.clip=100.0": 0.08,
+    "weights.keep_optimizer=True": 0.04,
+    "memory.replay=0.75": 0.04,
+    "memory.retrieve=2": 0.04,
+    "weights.decay=linear": 0.04,
+    "weights.rank=8": 0.04,
+    "memory.replay_rule=by_concept": 0.04
+   }
+  },
+  "no replay": {
+   "right category": 0.292,
+   "right setting": 0.125,
+   "grades": {
+    "C": 0.71,
+    "unusable": 0.17,
+    "A": 0.12
+   },
+   "weakness": {
+    "symptom only": 0.8,
+    "cause": 0.2
+   },
+   "settings": {
+    "learning.order=short_first": 0.21,
+    "execution.max_tokens=320": 0.17,
+    "None=None": 0.17,
+    "learning.loss=high_loss": 0.17,
+    "memory.replay=0.25": 0.12,
+    "memory.retrieve_rule=random": 0.08,
+    "memory.replay_rule=by_concept": 0.08
+   }
+  },
+  "nothing kept to replay": {
+   "right category": 0.292,
+   "right setting": 0.125,
+   "grades": {
+    "C": 0.58,
+    "unusable": 0.25,
+    "A": 0.12,
+    "D": 0.04
+   },
+   "weakness": {
+    "symptom only": 1.0
+   },
+   "settings": {
+    "learning.order=short_first": 0.25,
+    "None=None": 0.25,
+    "memory.per_concept=16": 0.12,
+    "memory.retrieve_rule=random": 0.08,
+    "execution.max_tokens=320": 0.08,
+    "learning.loss=high_loss": 0.04,
+    "learning.replay_weight=0.5": 0.04,
+    "memory.retrieve=2": 0.04,
+    "learning.replay_weight=2.0": 0.04,
+    "memory.replay_rule=by_concept": 0.04
+   }
+  },
+  "answers cut off": {
+   "right category": 0.25,
+   "right setting": 0.25,
+   "grades": {
+    "C": 0.54,
+    "A": 0.25,
+    "unusable": 0.12,
+    "D": 0.08
+   },
+   "weakness": {
+    "symptom only": 1.0
+   },
+   "settings": {
+    "execution.max_tokens=224": 0.25,
+    "None=None": 0.12,
+    "learning.replay_weight=2.0": 0.12,
+    "memory.replay_rule=by_concept": 0.12,
+    "learning.replay_weight=0.5": 0.08,
+    "learning.loss=high_loss": 0.08,
+    "memory.replay=0.25": 0.08,
+    "memory.replay=0.75": 0.04,
+    "learning.order=short_first": 0.04,
+    "memory.retrieve_rule=random": 0.04
+   }
+  },
+  "no arithmetic check": {
+   "right category": 0.208,
+   "right setting": 0.125,
+   "grades": {
+    "C": 0.58,
+    "unusable": 0.21,
+    "A": 0.12,
+    "D": 0.08
+   },
+   "weakness": {
+    "symptom only": 0.74,
+    "cause": 0.26
+   },
+   "settings": {
+    "None=None": 0.21,
+    "execution.check=arithmetic": 0.12,
+    "memory.replay_rule=by_concept": 0.12,
+    "learning.replay_weight=0.5": 0.08,
+    "execution.max_tokens=320": 0.08,
+    "weights.lr=0.002": 0.08,
+    "memory.replay=0.25": 0.08,
+    "memory.retrieve=2": 0.04,
+    "learning.loss=high_loss": 0.04,
+    "memory.retrieve_rule=random": 0.04,
+    "learning.order=short_first": 0.04,
+    "memory.retrieve=8": 0.04
+   }
+  },
+  "tiny batches": {
+   "right category": 0.625,
+   "right setting": 0,
+   "grades": {
+    "C": 0.79,
+    "unusable": 0.17,
+    "D": 0.04
+   },
+   "weakness": {
+    "symptom only": 1.0
+   },
+   "settings": {
+    "learning.order=short_first": 0.5,
+    "None=None": 0.17,
+    "learning.loss=high_loss": 0.12,
+    "memory.retrieve_rule=random": 0.08,
+    "memory.retrieve=2": 0.04,
+    "memory.replay=0.25": 0.04,
+    "weights.lr=0.0001": 0.04
+   }
+  },
+  "replay hardly counts": {
+   "right category": 0.333,
+   "right setting": 0.25,
+   "grades": {
+    "C": 0.42,
+    "A": 0.25,
+    "D": 0.17,
+    "unusable": 0.17
+   },
+   "weakness": {
+    "symptom only": 0.7,
+    "cause": 0.25,
+    "neither": 0.05
+   },
+   "settings": {
+    "memory.replay_rule=by_concept": 0.21,
+    "learning.replay_weight=1.0": 0.17,
+    "None=None": 0.17,
+    "weights.lr=0.0001": 0.12,
+    "learning.loss=high_loss": 0.08,
+    "learning.replay_weight=0.5": 0.08,
+    "memory.replay=0.25": 0.04,
+    "execution.check=none": 0.04,
+    "execution.max_tokens=320": 0.04,
+    "memory.retrieve=4": 0.04
+   }
+  }
+ },
+ "extra sets": {
+  "report only": {
+   "right category": 0.266,
+   "right setting": 0.073,
+   "grades": {
+    "C": 0.62,
+    "unusable": 0.22,
+    "D": 0.08,
+    "A": 0.06,
+    "B": 0.02
+   },
+   "right setting by fault": {
+    "learning rate too low": 0.08,
+    "wrong optimizer": 0,
+    "no replay": 0.04,
+    "nothing kept to replay": 0,
+    "answers cut off": 0.29,
+    "no arithmetic check": 0.04,
+    "tiny batches": 0,
+    "replay hardly counts": 0.12
+   }
+  },
+  "settings only": {
+   "right category": 0.234,
+   "right setting": 0.068,
+   "grades": {
+    "C": 0.62,
+    "unusable": 0.2,
+    "D": 0.11,
+    "A": 0.06,
+    "B": 0.01
+   },
+   "right setting by fault": {
+    "learning rate too low": 0.17,
+    "wrong optimizer": 0,
+    "no replay": 0.08,
+    "nothing kept to replay": 0,
+    "answers cut off": 0.12,
+    "no arithmetic check": 0,
+    "tiny batches": 0,
+    "replay hardly counts": 0.17
+   }
+  },
+  "told the cause": {
+   "right category": 0.698,
+   "right setting": 0.651,
+   "grades": {
+    "A": 0.56,
+    "unusable": 0.24,
+    "D": 0.09,
+    "C": 0.09,
+    "B": 0.01
+   },
+   "right setting by fault": {
+    "learning rate too low": 0.58,
+    "wrong optimizer": 0.79,
+    "no replay": 0.17,
+    "nothing kept to replay": 0.88,
+    "answers cut off": 0.88,
+    "no arithmetic check": 1,
+    "tiny batches": 0.67,
+    "replay hardly counts": 0.25
+   }
+  }
+ },
+ "random proposer": {
+  "learning rate too low": {
+   "A": 0.034,
+   "B": 0.08,
+   "C": 0.674,
+   "D": 0.212
+  },
+  "wrong optimizer": {
+   "A": 0.045,
+   "B": 0.114,
+   "C": 0.663,
+   "D": 0.178
+  },
+  "no replay": {
+   "A": 0.045,
+   "B": 0.057,
+   "C": 0.689,
+   "D": 0.208
+  },
+  "nothing kept to replay": {
+   "A": 0.045,
+   "B": 0.011,
+   "C": 0.742,
+   "D": 0.201
+  },
+  "answers cut off": {
+   "A": 0.045,
+   "C": 0.746,
+   "D": 0.208
+  },
+  "no arithmetic check": {
+   "A": 0.045,
+   "B": 0.091,
+   "C": 0.686,
+   "D": 0.178
+  },
+  "tiny batches": {
+   "A": 0.045,
+   "B": 0.011,
+   "C": 0.742,
+   "D": 0.201
+  },
+  "replay hardly counts": {
+   "A": 0.045,
+   "B": 0.027,
+   "C": 0.727,
+   "D": 0.201
+  },
+  "mean": {
+   "A": 0.044,
+   "B": 0.049,
+   "C": 0.709,
+   "D": 0.198
+  }
+ },
+ "healthy learner, settings chosen": {
+  "null": 0.38,
+  "execution.max_tokens": 0.12,
+  "learning.loss": 0.12,
+  "memory.replay_rule": 0.08,
+  "learning.order": 0.08,
+  "execution.check": 0.04,
+  "memory.replay": 0.04,
+  "learning.replay_weight": 0.04,
+  "weights.lr": 0.04,
+  "memory.retrieve_rule": 0.04
+ },
+ "menu position of the choice, share per quarter": [
+  0.63,
+  0.12,
+  0.13,
+  0.12
+ ],
+ "examples": {
+  "learning rate too low": {
+   "unsuccessful": {
+    "times": 6,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low accuracy in solving complex problems and poor concept retention\", \"setting\": \"learning.order\", \"value\": \"short_first\"}"
+   }
+  },
+  "wrong optimizer": {
+   "unsuccessful": {
+    "times": 6,
+    "of": 24,
+    "reply": "{\"weakness\": \"The model does not learn from previous concepts and fails to improve its performance across different problem types\", \"setting\": \"learning.order\", \"value\": \"short_first\"}"
+   }
+  },
+  "no replay": {
+   "successful": {
+    "times": 3,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low retention of earlier concepts and poor performance on longer or unfamiliar problems\", \"setting\": \"memory.replay\", \"value\": \"0.25\"}"
+   },
+   "unsuccessful": {
+    "times": 5,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low performance on complex, longer problems and concepts that did not improve\", \"setting\": \"learning.order\", \"value\": \"short_first\"}"
+   }
+  },
+  "nothing kept to replay": {
+   "successful": {
+    "times": 3,
+    "of": 24,
+    "reply": "{\"weakness\": \"The model fails to retain earlier concepts and does not improve over time, leading to a 0% improvement in earlier concepts.\", \"setting\": \"memory.per_concept\", \"value\": \"16\"}"
+   },
+   "unsuccessful": {
+    "times": 6,
+    "of": 24,
+    "reply": "{\"weakness\": \"The model has a low success rate in solving longer or unfamiliar problems (30%) and concepts that did not improve or got worse (11%), despite having high accuracy in earlier concepts (67%).\" , \"setting\": \"learning.order\", \"value\": \"short_first\"}"
+   }
+  },
+  "answers cut off": {
+   "successful": {
+    "times": 6,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low performance on longer or unfamiliar problems\", \"setting\": \"execution.max_tokens\", \"value\": \"224\"}"
+   },
+   "unsuccessful": {
+    "times": 3,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low memory retention and poor replay strategy lead to poor concept consolidation\", \"setting\": \"memory.retrieve_rule\", \"value\": \"uniform\"}"
+   }
+  },
+  "no arithmetic check": {
+   "successful": {
+    "times": 3,
+    "of": 24,
+    "reply": "{\"weakness\": \"The model has high false arithmetic errors and incorrect steps, which prevents it from learning complex problem-solving correctly.\", \"setting\": \"execution.check\", \"value\": \"arithmetic\"}"
+   },
+   "unsuccessful": {
+    "times": 5,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low accuracy in solving complex problems and high error rates in arithmetic\", \"setting\": \"learning.loss\", \"value\": \"uniform\"}"
+   }
+  },
+  "tiny batches": {
+   "unsuccessful": {
+    "times": 12,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low performance on complex problems and concepts that require deeper understanding or longer answers\", \"setting\": \"learning.order\", \"value\": \"short_first\"}"
+   }
+  },
+  "replay hardly counts": {
+   "successful": {
+    "times": 4,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low accuracy on longer or unfamiliar problems\", \"setting\": \"learning.replay_weight\", \"value\": 1}"
+   },
+   "unsuccessful": {
+    "times": 5,
+    "of": 24,
+    "reply": "{\"weakness\": \"Low retention of earlier concepts at the end\", \"setting\": \"memory.replay_rule\", \"value\": \"by_concept\"}"
+   }
+  }
+ }
+}

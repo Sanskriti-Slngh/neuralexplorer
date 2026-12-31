@@ -76,10 +76,8 @@ def ask():
                     jobs.append(prompt(s, text, [], None, MENU, random.Random(f"{left_out}/{i}")))  # same menu order for every fault
     B = 48
     from mrsi.ledger import Ledger
-    led, t0 = Ledger(f"{OUT}/gpu_ledger.jsonl", 8000), time.perf_counter()
-    led.check(300)
-    out = [t for r in LocalLLM().batch([{"prompts": jobs[a:a + B], "temperature": 0.7, "seed": a} for a in range(0, len(jobs), B)]) for t in r]
-    led.charge("replies", time.perf_counter() - t0)
+    led = Ledger(f"{OUT}/gpu_ledger.jsonl", 8000)
+    out = LocalLLM().saved_batches([{"prompts": jobs[a:a + B], "temperature": 0.7, "seed": a} for a in range(0, len(jobs), B)], f"{OUT}/replies_raw.jsonl", led, "replies")
     with open(f"{OUT}/replies.jsonl", "w") as f:
         for m, q, t in zip(meta, jobs, out):
             got = parse(t, LEARNERS[m["fault"]], MENU)
