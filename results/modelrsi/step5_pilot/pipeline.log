@@ -25,3 +25,4 @@ state 102 6 best 0.069 505 s
 Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 230.62it/s]
 G2 100 spent 247 gain {'gen_sealed': 0.104, 'gen_unfamiliar': 0.104} 286 s
 G2 101 spent 758 gain {'gen_sealed': 0.0, 'gen_unfamiliar': 0.0} 1954 s
+R-only 100 spent 539 gain {'gen_sealed': 0.0, 'gen_unfamiliar': 0.0} 300 s
