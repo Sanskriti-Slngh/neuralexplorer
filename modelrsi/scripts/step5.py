@@ -65,9 +65,121 @@ def d1(n=36, smoke=False):
     print("D1 spent", round(spent("D1")))
 
 
+def _d1_rows():
+    return [r for r in rows(f"{ROOT}/d1_zoo.jsonl") if r["pool"] == "gen_zoo"]
+
+
+def cached_record(row):
+    import glob
+    hits = [json.load(open(p)) for p in glob.glob(f"{ROOT}/cache/{row['pool']}_{row['unit']}_*.json")]
+    hits = [h for h in hits if h.get("system") == row["system_digest"]]
+    assert hits, f"no cached record for learner {row['learner']}"
+    return hits[0]
+
+
+def _record(ev, row):
+    return ev.run(row["system"], row["pool"], row["unit"])          # cached from D1: no training, no charge beyond reading
+
+
+def generator_version(registry, model="Qwen/Qwen3-1.7B", quant=0, extra=None):
+    import subprocess
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=os.path.dirname(__file__)).stdout.strip()
+    v = {"model": model, "quant_bits": quant, "code_commit": commit, "registry": sorted(d.digest() for d in registry.view()), **(extra or {})}
+    return {**v, "digest": digest(v)}
+
+
+def d2a(n=10, smoke=False):
+    """Generations for the first n gen_zoo learners (generator server only; no learner on the GPU at the same time)."""
+    from mrsi.gen.unified import UnifiedGenerator
+    from mrsi.llm import LLMServer
+    from mrsi.ops.builtin import default_registry
+    R, led, path = default_registry(), ledger(), f"{ROOT}/d2_generations.jsonl"
+    done = {r["learner"] for r in rows(path)}
+    todo = [r for r in _d1_rows()[:1 if smoke else n] if r["learner"] not in done]
+    if not todo:
+        return
+    recs = {r["learner"]: cached_record(r) for r in todo}          # read from the D1 cache files; no model loaded
+    check(led, "D2", 120)
+    t = time.perf_counter()
+    try:
+        with LLMServer(log=f"{ROOT}/d2_server.log") as llm:
+            gen = UnifiedGenerator(llm, R, K=6, explore=0.0)
+            for row in todo:
+                check(led, "D2", 60)
+                t1 = time.perf_counter()
+                x = gen.propose(row["system"], [recs[row["learner"]]], [], seed=f"d2/{row['learner']}")
+                append(path, {"learner": row["learner"], "seed": f"d2/{row['learner']}", "generator": generator_version(R), "prompt": x["prompt"], "thought": x["thought"],
+                              "replies": x["replies"], "refused": x["refused"], "gaps": x["gaps"], "tokens": x["generator_tokens"], "timing": x["timing"],
+                              "llm_timing": x["llm_timing"], "generator_cost": x["generator_cost"],
+                              "candidates": [{"changes": c["changes"], "source": c["source"], "rationale": c.get("rationale", "")} for c in x["ranked"] if c["changes"]],
+                              "gpu_s": round(time.perf_counter() - t1, 1)})
+                print("gen", row["learner"], round(time.perf_counter() - t1), len(x["ranked"]), flush=True)
+    finally:
+        led.charge(f"D2/{'smoke' if smoke else 'generate'}", time.perf_counter() - t)
+
+
+def d2b(smoke=False):
+    """Outcomes: every candidate probed (short run, charged); the generator's first two and one random candidate fully checked on the
+    learner's own D1 unit (paired with its D1 record). Practice pool gen_zoo only."""
+    import random as _r
+
+    from mrsi import tasks2
+    from mrsi.gen.policies import _legal, random_candidates
+    from mrsi.gen.probe import CostedProbe, ShortRunProbe
+    from mrsi.improve import utility
+    from mrsi.ops.builtin import default_registry
+    R, led, path = default_registry(), ledger(), f"{ROOT}/d2_outcomes.jsonl"
+    done = {(r["learner"], json.dumps(r["changes"], sort_keys=True)) for r in rows(path)}
+    gens = rows(f"{ROOT}/d2_generations.jsonl")[:1 if smoke else None]
+    d1 = {r["learner"]: r for r in _d1_rows()}
+    ev = evaluator()
+    probe = CostedProbe(ShortRunProbe(ev.R, tasks2))
+    for g in gens:
+        row = d1[g["learner"]]
+        base = _record(ev, row)
+        rng = _r.Random(f"d2b/{g['learner']}")
+        model = [c for c in g["candidates"] if _legal(R, row["system"], [tuple(x) for x in c["changes"]]) is not None]
+        extra = random_candidates(R, row["system"], rng, 2)
+        cands = [{"changes": [tuple(x) for x in c["changes"]], "source": c["source"], "rank": i} for i, c in enumerate(model)] + \
+                [{"changes": c["changes"], "source": c["source"], "rank": None} for c in extra]
+        full = {json.dumps(c["changes"], sort_keys=True) for c in cands[:2] if c["source"] == "model"}
+        rand = [c for c in cands if c["source"] != "model"]
+        if rand:
+            full.add(json.dumps(rng.choice(rand)["changes"], sort_keys=True))
+        for c in cands:
+            key = json.dumps(c["changes"], sort_keys=True)
+            if (g["learner"], key) in done:
+                continue
+            s = _legal(R, row["system"], c["changes"])
+            need = 30 + (230 if key in full else 0)
+            try:
+                check(led, "D2", need)
+            except OverBudget as e:
+                print("stopped:", e)
+                return
+            t = time.perf_counter()
+            try:
+                p = probe(s, row["system"])
+                out = {"learner": g["learner"], "changes": c["changes"], "source": c["source"], "rank": c["rank"], "system_digest": digest(s),
+                       "probe_score": p["score"], "probe_cost": p["cost"], "probe_same_answers": p["same_answers"]}
+                if key in full:
+                    got = ev.run(s, row["pool"], row["unit"])
+                    out.update(full_change=utility(got["scores"]) - utility(base["scores"]), full_scores=got["scores"], full_cost=got["cost"],
+                               by_measure={k: got["scores"][k] - base["scores"][k] for k in got["scores"]})
+                out["gpu_s"] = round(time.perf_counter() - t, 1)
+                append(path, out)
+                print("out", g["learner"], c["source"], round(p["score"], 4), out.get("full_change"), out["gpu_s"], flush=True)
+            finally:
+                led.charge(f"D2/{'smoke' if smoke else 'evaluate'}/{g['learner']}", time.perf_counter() - t)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "d1-smoke":
         d1(smoke=True)
     elif cmd == "d1":
         d1(int(sys.argv[2]) if len(sys.argv) > 2 else 36)
+    elif cmd in ("d2a", "d2a-smoke"):
+        d2a(smoke=cmd.endswith("smoke"))
+    elif cmd in ("d2b", "d2b-smoke"):
+        d2b(smoke=cmd.endswith("smoke"))

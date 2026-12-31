@@ -157,3 +157,53 @@ def self_prompt(cfg, text, log):
     return "\n".join(L + ["", "Choose the ONE change most likely to make your proposals better.",
                           'Reply with one line of JSON only, for example: {"weakness": "...", "setting": "generator.name", "value": ...}'])
 
+
+
+def improve_budget(system, gen, run, units, budget, seed, probe=None, checks=2, threshold=0.0, max_rounds=40, probe_first=False, n_probe=8, on_round=None):
+    """Equal TOTAL compute (Step 5 pilot). Every arm is charged in the evaluator's units: generator tokens (proposal['generator_cost']),
+    each probe (probe(...) -> {"score", "cost"}), and each practice evaluation (the record's nominal cost, cached or not), so a shared
+    cache makes no arm cheaper. The starting system's own measurement is common to all arms and not charged.
+    probe_first: probe the n_probe best-ranked candidates, then fully check the `checks` best by probe score (successive halving).
+    -> final system, log, compute spent"""
+    log, runs, spent, r = [], [run(system, u) for u in units], 0.0, 0
+    cost_of = lambda got: sum(g["cost"] for g in got)
+    while spent < budget and r < max_rounds:
+        x = gen.propose(system, runs, log, f"{seed}/{r}")
+        spent += x.get("generator_cost", 0.0)
+        e = {"round": r, "utility_before": st.mean(utility(a["scores"]) for a in runs), "kept": False, "generator_cost": x.get("generator_cost", 0.0),
+             "proposed": len([c for c in x["ranked"] if c["changes"]]), "checked": []}
+        none = next((c for c in x["ranked"] if not c["changes"]), None)
+        if none and hasattr(gen, "learn"):
+            gen.learn(none, 0.0, role="practice")
+        cands = [c for c in x["ranked"] if c["changes"]]
+        if probe_first and probe:
+            scored = []
+            for c in cands[:n_probe]:
+                p = probe(c["system"], system)
+                spent += p["cost"]
+                scored.append((p["score"], c))
+            cands = [c for _, c in sorted(scored, key=lambda t: -t[0])]
+        res = []
+        for c in cands[:checks]:
+            if spent >= budget:
+                break
+            got = [run(c["system"], u) for u in units]
+            spent += cost_of(got)
+            d = [utility(b["scores"]) - utility(a["scores"]) for a, b in zip(runs, got)]
+            if hasattr(gen, "learn"):
+                gen.learn(c, st.mean(d), role="practice")
+            res.append((c, got, d))
+            e["checked"].append({"changes": c["changes"], "source": c.get("source"), "change": st.mean(d), "changes_per_unit": d})
+        if res:
+            c, got, d = max(res, key=lambda t: _lower(t[2]))
+            e.update(ops=c["changes"], change=st.mean(d))
+            if st.mean(d) > threshold:
+                system, runs, e["kept"] = c["system"], got, True
+        e["spent"] = spent
+        log.append(e)
+        if on_round:
+            on_round(e)
+        r += 1
+        if not cands:
+            break
+    return system, log, spent

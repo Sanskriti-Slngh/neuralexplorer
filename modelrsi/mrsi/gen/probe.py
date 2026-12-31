@@ -16,7 +16,7 @@ from ..verify.spec import digest
 
 
 class ShortRunProbe:
-    def __init__(self, reasoner, env, concept=("math", "train", 70_001, "ops"), seed=70_001, budget=Budget(chunks=1, chunk=16, updates=6, batch=8, n_iid=8, n_ood=8),
+    def __init__(self, reasoner, env, concept=("math", "train", 99_001, "ops"), seed=99_001, budget=Budget(chunks=1, chunk=16, updates=6, batch=8, n_iid=8, n_ood=8),
                  n_answers=4):
         self.R, self.env, self.concept, self.seed, self.budget, self.n_answers = reasoner, env, concept, seed, budget, n_answers
         f, sp, cs, k = concept
@@ -35,3 +35,24 @@ class ShortRunProbe:
         self.R.set_adapter(adapter)
         outs = answer(self.R, [e.prompt for e in self.iid[:self.n_answers]], cand, (), seed=self.seed)
         return {"losses": per, "answers": json.dumps(outs)}
+
+
+class CostedProbe:
+    """ShortRunProbe as a scored, CHARGED measurement for improve_budget: score = mean drop in probe losses against the current system
+    (higher is better); cost in the evaluator's units from the reasoner's token counters (training and answering)."""
+
+    def __init__(self, probe):
+        self.p = probe
+        self._base = {}
+
+    def __call__(self, cand, base):
+        from ..evaluate import MS_GEN, MS_TRAIN
+        from ..verify.spec import digest
+        R = self.p.R
+        before = dict(R.counters)
+        k = digest(base)
+        if k not in self._base:
+            self._base[k] = self.p(base, base)
+        b, c = self._base[k], self.p(cand, base)
+        cost = (MS_TRAIN * (R.counters["train_tokens"] - before["train_tokens"]) + MS_GEN * (R.counters["gen_tokens"] - before["gen_tokens"])) / 1000
+        return {"score": float(np.mean(b["losses"]) - np.mean(c["losses"])), "cost": cost, "same_answers": b["answers"] == c["answers"]}
