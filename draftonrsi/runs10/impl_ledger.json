@@ -72,7 +72,13 @@
    "cpu_s": 9.0,
    "status": "ok",
    "pid": 78570
+  },
+  {
+   "name": "task10_impl:amend7_tests_smoke",
+   "cpu_s": 10.11,
+   "status": "ok",
+   "pid": 79736
   }
  ],
- "used_s": 85.15
+ "used_s": 95.26
 }

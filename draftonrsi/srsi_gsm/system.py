@@ -24,6 +24,35 @@ from srsi_meta import linear as L, selfmod as S  # noqa: E402
 from srsi_meta.adapt import adapt_core  # noqa: E402
 
 DEV = torch.device("cpu")
+
+# ---------------------------------------------------------------- discovery-cost meter (Amendment 7): CPU-s and FE by category
+import contextlib
+import time as _time
+COST = {"cat": None, "by": {}}
+
+
+@contextlib.contextmanager
+def cost(cat):
+    """Top-level discovery-cost category (not nested): every system_adapt inside adds its actual FE to this category."""
+    prev = COST["cat"]; COST["cat"] = cat; t0 = _time.process_time()
+    try:
+        yield
+    finally:
+        d = COST["by"].setdefault(cat, {"fe": 0.0, "cpu_s": 0.0, "calls": 0, "analytic_fe": 0.0})
+        d["cpu_s"] += _time.process_time() - t0; d["calls"] += 1; COST["cat"] = prev
+
+
+def cost_add(key, x):
+    if COST["cat"] is not None:
+        COST["by"].setdefault(COST["cat"], {"fe": 0.0, "cpu_s": 0.0, "calls": 0, "analytic_fe": 0.0})[key] += x
+
+
+def cost_snapshot():
+    return {k: dict(v) for k, v in COST["by"].items()}
+
+
+def cost_diff(a, b):
+    return {k: {m: b[k][m] - a.get(k, {}).get(m, 0.0) for m in b[k]} for k in b}
 LS_GRIDS = {"narrow": (0.5, 1.0, 2.0), "wide": (0.25, 1.0, 4.0), "extreme": (0.25, 4.0)}
 COMPONENTS = ("weights", "learning", "execution", "tools", "workspace")
 
@@ -312,6 +341,9 @@ def system_adapt(ctx, system, support, K, memory=None, acct=None, fe_budget=None
         st, lg = adapt_core(space, rule, K, DEV, forward, L.regression_stats, tau=ctx.tau, n_support=n)
     if fe_budget is not None:
         acct["budget_spent"] = rule.spent
+    if COST["cat"] is not None:
+        from srsi_gsm.compute import realised_fe
+        cost_add("fe", realised_fe(acct, c, n))
     return L.dense_of(space, st), lg, acct
 
 

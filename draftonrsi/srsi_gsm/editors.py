@@ -126,6 +126,9 @@ class WeightEditor:
         for bi, bt in enumerate(batches):
             S.set_editable(self.upd, th if self.recursive else list(ctx.theta_root), ctx.iface)
             d, lg = S.propose_learned(ctx.env, ctx.model, ctx.space, self.upd, self.obj, th, bt, self.k_self, self.ss)
+            # analytic FE of the meta-gradients (not measured by system_adapt): K_self gradients x tasks x K = 8 steps x
+            # (forward + backward = 3 FE) x 2 (first-order meta-backward through the trajectory)
+            SY.cost_add("analytic_fe", float(self.k_self * len(bt) * 8 * 3 * 2))
             chosen = sc if n >= len(sc) else [sc[i] for i in sorted(rng.choice(len(sc), size=n, replace=False))]
             for s in chosen:
                 dd = S.project_ball([s * x for x in d], self.radius)

@@ -51,18 +51,22 @@ def _compose_positive(head, cands):
 
 def run_generation_parallel(ctx, store, editors, predictors, verifier, data, gen, rng, log, choice="measured", view="Q",
                             n_per_editor=1, feature_kind="full"):
-    t0 = time.process_time()
+    t0 = time.process_time(); c0 = SY.cost_snapshot()
     gv = V.generator_view(data); head = store.system(store.head)
-    rep = DG.diagnose(ctx, head, gv["diag"], gv["experience"], version=2)
+    with SY.cost("diagnosis"):
+        rep = DG.diagnose(ctx, head, gv["diag"], gv["experience"], version=2)
     f = DG.vector(rep, feature_kind, head)
-    mem_h = SY.build_memory(ctx, head, gv["experience"]); m_head = verifier.metrics_view(view, ctx, head, gv["select"], mem_h)
+    with SY.cost("candidate_evaluation"):
+        mem_h = SY.build_memory(ctx, head, gv["experience"]); m_head = verifier.metrics_view(view, ctx, head, gv["select"], mem_h)
     cands, row = [], {"gen": gen, "head": store.head, "choice_rule": choice, "view": view, "candidates": [], "outcome": None}
     for s in SEL.STRATS:                                                  # 1 Generate (same head for every editor)
-        mods = editors[s].propose(gv, head, f, rng, n_per_editor)
+        with SY.cost("proposal"):
+            mods = editors[s].propose(gv, head, f, rng, n_per_editor)
         for mod in mods[:n_per_editor]:
             pred_mu, pred_sd = predictors[s].predict(f)                    # 2 Predict (recorded only)
             cand = M.apply(head, mod)
-            mc = verifier.metrics_view(view, ctx, cand, gv["select"], SY.build_memory(ctx, cand, gv["experience"]))
+            with SY.cost("candidate_evaluation"):
+                mc = verifier.metrics_view(view, ctx, cand, gv["select"], SY.build_memory(ctx, cand, gv["experience"]))
             g, gk = V.mean_gain(m_head, mc), V.mean_gain(m_head, mc, "k16")
             cands.append({"editor": s, "mod": mod, "cand": cand, "gain": g, "k16_gain": gk, "pred": (pred_mu, pred_sd)})
             row["candidates"].append({"editor": s, "describe": mod.describe(), "select_gain": g, "select_k16_gain": gk,
@@ -83,22 +87,25 @@ def run_generation_parallel(ctx, store, editors, predictors, verifier, data, gen
             c = ok[0]; leader = (c["mod"], c["cand"], c["editor"], c["gain"])
         else:
             cs, comp = _compose_positive(head, sorted(ok, key=lambda c: SEL.STRATS.index(c["editor"])))
-            mc = verifier.metrics_view(view, ctx, cs, gv["select"], SY.build_memory(ctx, cs, gv["experience"]))
+            with SY.cost("candidate_evaluation"):
+                mc = verifier.metrics_view(view, ctx, cs, gv["select"], SY.build_memory(ctx, cs, gv["experience"]))
             gc = V.mean_gain(m_head, mc); row["composite"] = {"members": [c["editor"] for c in ok], "select_gain": gc}
             if gc > 0:
                 leader = (comp, cs, "+".join(c["editor"] for c in ok), gc)
     row["process_select_evals"] = (len(cands) + (1 if "composite" in row else 0) + 1) * len(gv["select"])
     if leader is None:
-        row.update(outcome="no_candidate", cpu_s=time.process_time() - t0); log.add(row); return row
+        row.update(outcome="no_candidate", cpu_s=time.process_time() - t0, discovery_cost=SY.cost_diff(c0, SY.cost_snapshot())); log.add(row); return row
     mod, cand, who, g = leader
     desc = mod.describe() if hasattr(mod, "describe") else " + ".join(m.describe() for m in mod.mods)
     vid = store.propose(cand, gen, meta={"component": who, "describe": desc})
-    dec = verifier.decide(ctx, head, cand, data["accept"], data["retain"], gv["experience"], view=view)   # independent acceptance
+    with SY.cost("verification"):
+        dec = verifier.decide(ctx, head, cand, data["accept"], data["retain"], gv["experience"], view=view)   # independent acceptance
     if dec["accept"]:                                                     # 4 Commit (at most one)
         store.commit(vid, {"accepted": vid, **dec})
     else:
         store.reject(vid, "verifier: provisional criteria not met")
     row.update(outcome="committed" if dec["accept"] else "rejected", leader=who, leader_select_gain=g, decision=dec,
-               process_accept_evals=2 * (len(data["accept"]) + len(data["retain"])), cpu_s=time.process_time() - t0)
+               process_accept_evals=2 * (len(data["accept"]) + len(data["retain"])), cpu_s=time.process_time() - t0,
+               discovery_cost=SY.cost_diff(c0, SY.cost_snapshot()))
     log.add(row)
     return row

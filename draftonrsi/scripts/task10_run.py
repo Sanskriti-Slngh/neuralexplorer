@@ -327,6 +327,10 @@ def stage_PG(arm, seed, smoke=False):
     ctx = SY.Ctx("R2"); v = V.SystemVerifier(); t0 = time.process_time(); choice, view, frozen = PG_ARMS[arm]
     tag = f"{'smoke_' if smoke else ''}PG_{arm}_s{seed}"; d = OUT / "lifetimes" / tag; n_gen = 1 if smoke else N_GEN
     sizes = {k: 2 for k in SIZES_O} if smoke else SIZES_O
+    if not smoke:
+        est = N_GEN * (7.0 if view == "Ca" else 3.5)
+        if block_used("PG_lifetimes") + (time.process_time() - t0) + est > P["subcaps"]["PG_lifetimes"]:
+            jdump(d / "not_run.json", {"arm": arm, "seed": seed, "reason": "PG_lifetimes sub-cap would be exceeded"}); print(tag, "not run (budget)", flush=True); return
     eds = ED.make_editors(ctx, len(DG.FULL_NAMES), frozen=frozen); preds = {s_: PL.EditorPredictor(len(DG.FULL_NAMES)) for s_ in SEL.STRATS}
     store = V.SystemVersionStore(ctx.root_system(), d / "versions"); log = LP.ExperienceLog(d / "experience.jsonl")
     for g in range(1, n_gen + 1):
@@ -336,6 +340,45 @@ def stage_PG(arm, seed, smoke=False):
     store.save(); head = store.system(store.head)
     jdump(d / "head.json", {"arm": arm, "seed": seed, "head": store.head, "config": list(head.config), "cpu_s": time.process_time() - t0})
     torch.save({"config": list(head.config), "theta": [t.cpu() for t in head.theta]}, d / "head.pt")
+
+
+def stage_final2(smoke=False):
+    """Fresh sealed final set t10_final2 (never used before): in-family + retention, views Q, C (reserved), Ca (actual).
+    Heads: G1, G1 + LS, the earlier E / E-cm / B lifetimes, every PG lifetime, and the weights-only / config-only projections of
+    the PG-cm heads (non-weight / weight contribution tests)."""
+    from scripts import task9d as T9D
+    if not smoke and not (OUT / "PG_APPROVED").exists():
+        raise SystemExit("not authorised")
+    c2 = SY.Ctx("R2"); v = V.SystemVerifier(); n_in, n_ret = (2, 2) if smoke else (36, 16)
+    tasks = [c2.sampler(c2.env, ("t10_final2", "in"), i) for i in range(n_in)]
+    ret = [T9D.orig_task(c2.env, ("t10_final2_ret",), i) for i in range(n_ret)]
+    exp = [V.support_only(c2.sampler(c2.env, ("t10_final2", "exp"), i)) for i in range(2 if smoke else 8)]
+    H = {"G1": c2.root_system(), "G1_LS": BL.g1_ls(c2)}
+    old = {"E": "O_E", "E_cm": "O_E_cm", "B": "O_B"}
+    for new, oldp in old.items():
+        for p in sorted((OUT / "lifetimes").glob(f"{oldp}_s[0-9]/head.pt")):
+            H[f"{new}_s{p.parent.name[-1]}"] = load_head(p)
+    for p in sorted((OUT / "lifetimes").glob(("smoke_" if smoke else "") + "PG_*_s[0-9]/head.pt")):
+        arm = p.parent.name[len("smoke_PG_" if smoke else "PG_"):-3]; sd = p.parent.name[-1]; h = load_head(p); H[f"{arm}_s{sd}"] = h
+        if arm == "PG_cm":
+            H[f"PG_cm_weightsonly_s{sd}"] = c2.root_system().with_changes({}, theta=h.theta)
+            H[f"PG_cm_configonly_s{sd}"] = h.with_changes({}, theta=c2.theta_root)
+    path = OUT / f"{'smoke_' if smoke else ''}final2.json"; res = jload(path, {})
+    for name, h in H.items():
+        if name in res:
+            continue
+        mem = SY.build_memory(c2, h, exp); r = {}
+        cq = v.curve_sys(c2, h, tasks, mem); cc = v.curve_fe(c2, h, tasks, mem); ca = v.curve_fe(c2, h, tasks, mem, mode="actual")
+        for w, curves, agg in (("Q", cq, v.aulc), ("C", cc, v.aulc_fe), ("Ca", ca, v.aulc_fe)):
+            last = max(curves[0]); r[f"in_family|{w}"] = {"aulc": [agg(c) for c in curves], "k16": [c[last] for c in curves]}
+            r[f"retention|{w}"] = v.retention_view(w, c2, h, ret, mem)
+        r["in_family_curves|Ca"] = [[c[b] for b in sorted(c)] for c in ca]
+        a = SY.new_acct()
+        for t in tasks[:4]:
+            SY.system_adapt(c2, h, t["support"], 16, mem, a)
+        r["fe_per_step_actual"] = C.realised_fe(a, h.cfg, 32) / max(1, a["gen_steps"]); r["c_max"] = C.step_cost_max(h.cfg, 32)
+        r["config_non_default"] = {k: x for k, x in h.config if x != SY.DEFAULTS[k]}
+        res[name] = r; jdump(path, res); print("final2", name, flush=True)
 
 
 # ---------------------------------------------------------------- external search
@@ -554,6 +597,22 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     OUT.mkdir(parents=True, exist_ok=True)
     a = sys.argv[1:]
+    if a[0] in ("PG", "final2", "analyze_pg"):
+        if not (OUT / "PG_APPROVED").exists():
+            raise SystemExit("parallel-generation experiments are not authorised")
+        PGP = json.loads((ROOT / "reports" / "task10_pg_params.json").read_text())
+        FULL, FULL_CAP = OUT / "pg_ledger.json", float(PGP["cap"]); P = {"subcaps": PGP["subcaps"], "reserve": 0}
+        blk = {"PG": "PG_lifetimes", "final2": "final2", "analyze_pg": "analyze_pg"}[a[0]]
+        with CPUBudget(FULL, FULL_CAP, f"task10:{blk}:{':'.join(a)}"):
+            if a[0] == "PG":
+                for sd in [int(z) for z in a[2].split(",")]:
+                    stage_PG(a[1], sd)
+            elif a[0] == "final2":
+                stage_final2()
+            else:
+                from srsi_gsm import analysis_pg as APG
+                r = APG.main(OUT); print(json.dumps({"holm_primary": r["holm_primary"], "decision_table_inputs": r["decision_table_inputs"]}, indent=1))
+        sys.exit(0)
     if a[0] == "smoke":
         with CPUBudget(IMPL, IMPL_CAP, "task10_impl:smoke"):
             stage_smoke()

@@ -95,8 +95,12 @@ class SystemVerifier(S.FrozenVerifier):
         """Actual-compute view: mean FE actually spent per planned step, measured on SUPPORT data only (no labels)."""
         from srsi_gsm import compute as C
         tot, steps = 0.0, 0
+        fe_before = SY.COST["by"].get(SY.COST["cat"], {}).get("fe", 0.0) if SY.COST["cat"] else 0.0
         for sup in supports[:4]:
             a = SY.new_acct(); SY.system_adapt(ctx, system, sup, K, memory, a); tot += C.realised_fe(a, system.cfg, sup["X"].shape[0]); steps += a["gen_steps"]
+        if SY.COST["cat"]:
+            SY.cost_add("calibration_fe", 0.0) if "calibration_fe" in SY.COST["by"][SY.COST["cat"]] else SY.COST["by"][SY.COST["cat"]].update(calibration_fe=0.0)
+            SY.cost_add("calibration_fe", SY.COST["by"][SY.COST["cat"]]["fe"] - fe_before)
         return tot / max(1, steps)
 
     def _residual_at_budget(self, ctx, system, t, B, memory, spend=None, mode="reserved", kappa=None):

@@ -90,3 +90,22 @@ def test_choice_rules(ctx):
     row, _, _ = _run(ctx, "composite", fixed_editors())
     if "composite" in row:
         assert len(row["composite"]["members"]) >= 2 and (row.get("leader") is None or "+" in row["leader"] or row["composite"]["select_gain"] <= 0)
+
+
+def test_discovery_cost_is_recorded_by_category(ctx):
+    SY.COST["by"].clear()
+    row, _, _ = _run(ctx, "measured")
+    dc = row["discovery_cost"]
+    assert {"diagnosis", "proposal", "candidate_evaluation"} <= set(dc) and dc["diagnosis"]["fe"] > 0 and dc["candidate_evaluation"]["fe"] > 0
+    assert all(m["cpu_s"] >= 0 for m in dc.values())
+    if row["outcome"] != "no_candidate":
+        assert dc["verification"]["fe"] > 0
+    if "weights" in {c["editor"] for c in row["candidates"]}:
+        assert dc["proposal"]["analytic_fe"] > 0                                   # meta-gradient cost of the weight editor
+
+
+def test_fe_to_target_interpolation():
+    from srsi_gsm import analysis_pg as APG
+    assert APG.fe_to_target([0.9, 0.5, 0.2, 0.1, 0.05], 0.5) == pytest.approx(6.0)
+    assert APG.fe_to_target([0.9, 0.8, 0.7, 0.6, 0.5], 0.1) is None
+    assert APG.fe_to_target([0.05, 0.04, 0.03, 0.02, 0.01], 0.1) == 3.0

@@ -1,0 +1,19 @@
+{
+ "version": "Task 10 Amendment 7",
+ "cap": 1700,
+ "subcaps": {
+  "PG_lifetimes": 1190,
+  "final2": 480,
+  "analyze_pg": 30
+ },
+ "order": [
+  "PG 0-4",
+  "PG_cm 0-4",
+  "PG_fe 0-2",
+  "PG_rand 0-2",
+  "PG_fixed 0-2",
+  "PG_multi 0-2",
+  "final2",
+  "analyze_pg"
+ ]
+}
