@@ -12,3 +12,7 @@
 {"t": "2026-12-31T14:26:44", "stage": "tests", "s": 9, "note": "tests 18*"}
 {"t": "2026-12-31T14:28:37", "stage": "s0_demo", "s": 90.1}
 {"t": "2026-12-31T14:30:13", "stage": "tests", "s": 17, "note": "final full suite"}
+{"t": "2026-12-31T14:41:27", "stage": "arcagi1_dev_audit", "s": 12.7}
+{"t": "2026-12-31T14:43:25", "stage": "tests", "s": 31, "note": "closure: full suite"}
+{"t": "2026-12-31T14:44:20", "stage": "tests", "s": 34, "note": "closure: full suite"}
+{"t": "2026-12-31T14:45:06", "stage": "tests", "s": 29, "note": "closure: full suite"}

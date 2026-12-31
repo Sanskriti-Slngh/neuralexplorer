@@ -125,8 +125,10 @@ def unseal(phrase, prereg_path, data=DATA, allow=ALLOW):
 
 
 def verify(split_path=SPLIT, data=DATA):
+    """Check the non-sealed stores against the recorded split. The sealed store is NOT read here: its bytes are touched only by
+    `unseal`, after an approved preregistration. (Until 2026-12-31 this also hashed sealed/confirm.jsonl.gz; corrected.)"""
     rec = json.loads(Path(split_path).read_text())
-    bad = [k for k, h in rec["store_sha256"].items() if _sha((Path(data) / k).read_bytes()) != h]
+    bad = [k for k, h in rec["store_sha256"].items() if not k.startswith("sealed/") and _sha((Path(data) / k).read_bytes()) != h]
     if bad:
         raise RuntimeError(f"stores do not match the recorded split: {bad}")
     return rec

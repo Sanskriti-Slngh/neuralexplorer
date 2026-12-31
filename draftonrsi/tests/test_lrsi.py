@@ -90,6 +90,12 @@ def test_01_learner_never_sees_test_outputs(base_run):
                 and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
         consts = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs]
         uses = [c for c in consts if c in ("privileged", "sealed") or "privileged/" in c or "sealed/" in c]
+        if f.name == "audit.py":                                       # detection patterns only: every use must be inside a comparison
+            cmp_consts = {id(c) for n in ast.walk(tree) if isinstance(n, ast.Compare) for c in [n.left, *n.comparators] if isinstance(c, ast.Constant)}
+            bad = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs
+                   and (n.value in ("privileged", "sealed") or "privileged/" in n.value or "sealed/" in n.value) and id(n) not in cmp_consts]
+            assert not bad, ("audit.py may only compare against these patterns", bad)
+            continue
         assert not uses or f.name in allowed, (f.name, uses)
     assert not hasattr(EV.LearnerPort, "report") and not hasattr(EV.LearnerPort, "close")
 
@@ -655,3 +661,30 @@ def test_18d_audit_detects_the_original_leak_paths(base_run):
         finally:
             undo()
     assert audit() == ([], [])
+
+
+# ---------------------------------------------------------------- 22. ARC-AGI-1 development stream audit; sealed store untouched
+def test_22_arcagi1_dev_stream_audit_and_sealed_untouched(tmp_path):
+    if not (ING.DATA / "visible" / "dev.jsonl.gz").exists():
+        pytest.skip("ARC-AGI-1 stores not ingested")
+    import sys as _s
+    _s.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import lrsi_arcagi1_dev_audit as A
+    from srsi_lrsi import audit as AU
+    opened = []
+    ro = builtins.open
+
+    def rec_open(f, *a, **k):
+        opened.append(str(f)); return ro(f, *a, **k)
+    builtins.open = rec_open
+    try:
+        ING.verify()                                                                    # routine integrity check
+    finally:
+        builtins.open = ro
+    assert not any("/sealed/" in p for p in opened), opened                             # never reads the sealed store
+    S, vault, ctl, uids = A.build(tmp_path / "a1")
+    opened = AU.run_audited(S)
+    close(ctl)
+    res = AU.audit(S, vault, opened, AU.raw_counts_arcagi1("dev", set(uids), ING.DATA))
+    assert res["passed"], res
+    assert not (ING.DATA / "sealed_access.log").exists()

@@ -6,6 +6,10 @@ held-out target:
 - score h.
 They return only scalars and decisions to the stream runner.
 
+In-process (S0/S1): the role checks below are enforced by construction, not by a sandbox. From S2 on, these services move to a
+separate process that receives candidate snapshots and returns only approved discrete decisions
+(reports/LOOPED_RSI_VERIFIER_SERVICE_DESIGN.md).
+
 Every scored task is role-checked:
 - the verifier scores only role-V tasks other than the proposer;
 - the head evaluator scores only role-E tasks.

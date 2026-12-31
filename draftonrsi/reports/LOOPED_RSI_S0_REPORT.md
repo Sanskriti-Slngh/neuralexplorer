@@ -1,4 +1,4 @@
-# S0 report, revision 2: end-to-end prototype of the looped self-improvement architecture on ARC-Mini (2026-12-31)
+# S0 report, revision 3 (CLOSED): end-to-end prototype of the looped self-improvement architecture on ARC-Mini (2026-12-31)
 
 **Plan:** `reports/LOOPED_RSI_S0_PLAN.md` (approved, with the isolation correction).
 **Branch:** `impl/looped-rsi-s0`.
@@ -208,3 +208,40 @@ S2–S4 must be re-budgeted at the S1 review, for example with a 100-task develo
 | `runs_lrsi/s0/demo/` | the re-run |
 | `runs_lrsi/s0/demo_v1/` | the first run, moved |
 | `runs_lrsi/s0/verification_cost.json` | the cost breakdown |
+
+## 10. Closure (2026-12-31)
+
+**S0 is closed as an engineering milestone.** The user accepted in-process isolation for closing S0. It carries no scientific claim.
+
+**Isolation statement.**
+- The guarantees in §1–§2 are **in-process isolation**: enforced by construction and audited by tests 18–22 (`srsi_lrsi/audit.py`).
+- **It is not a security sandbox.** Code that deliberately reaches into the evidence services' private attributes could read reserved data.
+- **Separate-process isolation is required before S2**, when scientific claims about verified persistent self-improvement begin. Interface and test plan: `reports/LOOPED_RSI_VERIFIER_SERVICE_DESIGN.md`. The service receives candidate snapshots and returns only approved discrete decisions.
+- That design also flags a conflict for S4: the planned head self-update uses gradients from reserved data, so it needs a decision before S4.
+
+**ARC-AGI-1 development-stream audit** (required before S1; `runs_lrsi/s0/arcagi1_dev_audit.json`, also test 22):
+- **Stream:** the first 6 development tasks in sorted id order, roles V V E V V E; a tiny untrained model on CPU; no training.
+- **Result: passed.** All of the following were confirmed:
+  - no privileged or sealed opens by the learner process;
+  - vault accesses role-matched (30);
+  - verifier and head evidence in-role and disjoint;
+  - no proposer used as its own evidence;
+  - nothing reserved reachable from learner-side state;
+  - one demonstration fewer per role task than the file;
+  - the sealed access log does not exist.
+- It took 12.7 s.
+
+**Correction: the sealed store had been hashed.**
+- Until this closure, `ingest_arcagi1.verify()`, which test 10 calls, also **hashed the bytes** of `sealed/confirm.jsonl.gz` to check its integrity.
+- No task was parsed, decoded or inspected, and no unseal was attempted. But reading the bytes is access to the sealed store, so it is reported.
+- Routine verification now skips the sealed store. Its hash is checked only by an approved `unseal`. Test 22 asserts that `verify()` opens nothing under `sealed/`.
+
+**Final state:**
+- 23 tests pass.
+- Mac ledger 1,478.5 of 3,600 Mac-s.
+- No GPU rental, no S1 training, no ARC-AGI-2 download, no confirmation access since the correction.
+
+**Before S1** (to be approved separately):
+- the S1 plan, including about 10 minutes of 4090 profiling first;
+- re-budgeting S2–S4 with the measured verification ratio;
+- implementing the verifier service before S2.

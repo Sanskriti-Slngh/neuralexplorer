@@ -1,0 +1,41 @@
+{
+ "privileged_or_sealed_opens": [],
+ "vault_access_role_mismatch": [],
+ "verifier_non_V": [],
+ "head_eval_non_E": [],
+ "V_E_overlap": [],
+ "v1_uses_proposer": [],
+ "reachable_vault_or_capability": [],
+ "reachable_reserved_arrays": [],
+ "ingestion_count_mismatch": [],
+ "n_tasks": 6,
+ "n_vault_accesses": 30,
+ "passed": true,
+ "uids": [
+  "00dbd492",
+  "03560426",
+  "0a2355a6",
+  "103eff5b",
+  "12422b43",
+  "15663ba9"
+ ],
+ "roles": [
+  "V",
+  "V",
+  "E",
+  "V",
+  "V",
+  "E"
+ ],
+ "submitted": [
+  "00dbd492",
+  "03560426",
+  "0a2355a6",
+  "103eff5b",
+  "12422b43",
+  "15663ba9"
+ ],
+ "wall_s": 12.7,
+ "sealed_access_log_exists": false,
+ "note": "tiny untrained model; audit only, no claims"
+}

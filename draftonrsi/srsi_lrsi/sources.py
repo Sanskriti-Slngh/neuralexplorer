@@ -9,6 +9,9 @@ Isolation is enforced at INGESTION (revision after the S0 code review):
 - `ReservedVault.open(cap, uid)` returns h(sigma) only for a capability of the task's own role.
   - Exactly one capability per role is issued, to the Verifier (V) or the HeadEvaluator (E).
   - Every access is logged.
+- This is in-process isolation, enforced by construction and audited by tests (srsi_lrsi.audit, tests 18-22). It is NOT a
+  security sandbox: code that deliberately reaches into the evidence services' private attributes could read reserved data.
+  Separate-process verification is required before S2 (reports/LOOPED_RSI_VERIFIER_SERVICE_DESIGN.md).
 - Test OUTPUTS are never read here. Only the evaluator process (srsi_lrsi.evaluator) and, for training partitions only, the
   meta-trainer (srsi_lrsi.metatrain) open privileged files.
 """
