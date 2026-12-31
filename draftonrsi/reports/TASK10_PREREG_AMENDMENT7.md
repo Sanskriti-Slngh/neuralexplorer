@@ -103,4 +103,6 @@ A negative E4 is not evidence that recursion is impossible.
 - implementation ledger: 95.3 of 100 (Amendment 6–7 implementation, tests and smoke);
 - after this block the total stays ≤ 4,787.0 + 1,700 = 6,487 of 8,600.
 
-**Tests:** `tests/test_gsm_pg.py` now has 7 tests (cost meter by category, payback interpolation). The full suite (53) passes.
+**Tests:** `tests/test_gsm_pg.py` now has 7 tests (cost meter by category, payback interpolation), and they **pass after the Amendment-7 changes**.
+- **The other 46 tests were not rerun** after the cost-meter change. They last passed at commit `1304691`. The implementation ledger has 4.7 CPU-s left, less than one full run (about 8 CPU-s).
+- **Why the risk is low, but not tested:** the meter only acts inside an explicit `SY.cost(...)` context, which no earlier code path enters.
