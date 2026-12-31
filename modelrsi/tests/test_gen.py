@@ -161,3 +161,25 @@ def test_prompt_shows_current_values_and_candidates_get_structurally_different_s
     assert q.index("OPERATOR LIBRARY") < q.index("CURRENT SYSTEM") < q.index("EVIDENCE")            # static part first: prefix reuse
     starts = calls[0]["starts"]
     assert len(starts) == 4 and len(set(starts)) == 4 and starts[0] == '{"proposals": [{"rationale": "'
+
+
+def test_improve_budget_charges_everything_and_stops_at_the_budget():
+    from mrsi.gen.policies import NumericOnly, RandomSearch
+    from mrsi.improve import improve_budget
+    R = default_registry()
+    calls = []
+
+    def run(s, u):
+        calls.append(1)
+        return fake_run(s, u)                                                         # each record costs 10.0 units (fake_run)
+    sys_, log, spent = improve_budget(copy.deepcopy(BASE), RandomSearch(R, n=4), run, [0], budget=35.0, seed=0, checks=2)
+    assert 35.0 <= spent < 35.0 + 2 * 10.0 and all(len(e["checked"]) <= 2 for e in log)
+    probed = []
+    probe = lambda c, b: (probed.append(1), {"score": c["memory"]["replay"], "cost": 1.0})[1]
+    _, log2, spent2 = improve_budget(copy.deepcopy(BASE), RandomSearch(R, n=6), run, [0], budget=30.0, seed=1, probe=probe, probe_first=True, n_probe=6, checks=1)
+    assert probed and log2[0]["checked"] and spent2 >= 30.0
+    n = NumericOnly(R)
+    improve_budget(copy.deepcopy(BASE), n, run, [0], budget=25.0, seed=2)
+    assert n.value.n >= 2                                                              # learned from practice outcomes (and no change = 0)
+    with pytest.raises(ValueError):
+        n.learn({"features": [0.0] * 10, "changes": []}, 1.0, role="sealed")
