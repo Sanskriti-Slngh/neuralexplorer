@@ -1,0 +1,36 @@
+{
+ "rows": 25,
+ "learners": 10,
+ "v2": {
+  "loo_spearman": [
+   -0.5,
+   -1.0,
+   null,
+   1.0,
+   1.0,
+   null,
+   null,
+   null,
+   null,
+   1.0
+  ],
+  "mean": 0.3,
+  "learners_scored": 5
+ },
+ "v1-like": {
+  "loo_spearman": [
+   0.5,
+   -1.0,
+   null,
+   0.5,
+   1.0,
+   null,
+   null,
+   null,
+   null,
+   1.0
+  ],
+  "mean": 0.4,
+  "learners_scored": 5
+ }
+}

@@ -97,7 +97,8 @@ class NumericOnly:
             c["x"] = features(state.features, candidate_features(c["changes"], self.R, system))
             c["mean"], c["sd"] = self.value.predict(c["x"])
             c["lcb"], c["state_features"] = c["mean"] - c["sd"], state.features.tolist()
-        key = (lambda c: self.value.thompson(c["x"], nrng)) if nrng.random() < self.explore else (lambda c: c["lcb"])
+        w = self.value.sample(nrng) if nrng.random() < self.explore else None   # one posterior draw per decision
+        key = (lambda c: self.value.thompson(c["x"], nrng, w)) if w is not None else (lambda c: c["lcb"])
         ranked = sorted(cands, key=key, reverse=True)
         return {"ranked": [{k: v for k, v in c.items() if k != "x"} | {"features": c["x"].tolist()} for c in ranked], "generator_cost": 0.0}
 

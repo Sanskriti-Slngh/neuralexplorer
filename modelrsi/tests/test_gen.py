@@ -174,11 +174,11 @@ def test_improve_budget_charges_everything_and_stops_at_the_budget():
         calls.append(1)
         return fake_run(s, u)                                                         # each record costs 10.0 units (fake_run)
     sys_, log, spent = improve_budget(copy.deepcopy(BASE), RandomSearch(R, n=4), run, [0], budget=35.0, seed=0, checks=2)
-    assert 35.0 <= spent < 35.0 + 2 * 10.0 and all(len(e["checked"]) <= 2 for e in log)
+    assert 25.0 <= spent <= 35.0 and all(len(e["checked"]) <= 2 for e in log)        # fixed: never more than the budget
     probed = []
     probe = lambda c, b: (probed.append(1), {"score": c["memory"]["replay"], "cost": 1.0})[1]
     _, log2, spent2 = improve_budget(copy.deepcopy(BASE), RandomSearch(R, n=6), run, [0], budget=30.0, seed=1, probe=probe, probe_first=True, n_probe=6, checks=1)
-    assert probed and log2[0]["checked"] and spent2 >= 30.0
+    assert probed and log2[0]["checked"] and spent2 <= 30.0
     n = NumericOnly(R)
     improve_budget(copy.deepcopy(BASE), n, run, [0], budget=25.0, seed=2)
     assert n.value.n >= 2                                                              # learned from practice outcomes (and no change = 0)
@@ -240,3 +240,69 @@ def test_zoo_rows_find_their_evaluator_records_despite_two_digest_formats(tmp_pa
     row = {"learner": 7, "pool": "gen_zoo", "unit": 7, "system": s, "system_digest": full(s), "numeric_path": "/elsewhere/cache/adapters/d/numeric.npz"}
     open(tmp_path / "d1_zoo.jsonl", "w").write(json.dumps(row) + "\n")
     assert short(s) != full(s) and len(Q.load_streams(str(tmp_path))) == 1
+
+
+
+# ---- regression tests for the independent review of 636c66f
+
+def test_value_model_scoring_is_state_conditioned():
+    """Same two candidates, two learner states: the trained model must be able to prefer A in one state and B in the other."""
+    from mrsi.gen.value import candidate_features, features
+    R = default_registry()
+    A, B = [("memory.replay@1", {"value": 0.5})], [("execution.check@1", {"value": "arithmetic"})]
+    s1, s2 = np.zeros(N_FEATURES), np.zeros(N_FEATURES)
+    s1[4], s2[12] = 2.0, 2.0                                   # s1: retention signal high; s2: arithmetic slips high
+    x = lambda s, c: features(s, candidate_features(c, R, BASE))
+    m = BayesRidge()
+    for _ in range(30):
+        m.update(x(s1, A), 0.1); m.update(x(s1, B), -0.1); m.update(x(s2, A), -0.1); m.update(x(s2, B), 0.1)
+    assert m.predict(x(s1, A))[0] > m.predict(x(s1, B))[0] and m.predict(x(s2, B))[0] > m.predict(x(s2, A))[0]
+
+
+def test_distinct_interventions_have_distinct_features():
+    from mrsi.gen.value import candidate_features
+    R = default_registry()
+    base = {"direction": "adam", "scope": "all", "modules": "all", "eta": 1e-3, "opt_state": "keep"}
+    vs = [base] + [{**base, k: v} for k, v in (("direction", "grad"), ("direction", "proj"), ("scope", "late"), ("modules", "mlp"), ("opt_state", "advance"))]
+    F = [candidate_features([("weights.direction_step@1", a)], R, BASE).tobytes() for a in vs]
+    assert len(set(F)) == len(F)
+    c = lambda v: candidate_features([("memory.replay_rule@1", {"value": v})], R, BASE).tobytes()
+    assert c("hardest") != c("by_concept")
+
+
+def test_thompson_uses_one_posterior_draw_per_decision(monkeypatch):
+    g = UnifiedGenerator(StubLLM([REPLY] * 3), default_registry(), K=3, explore=1.0)
+    calls = []
+    real = g.value.sample
+    monkeypatch.setattr(g.value, "sample", lambda rng: (calls.append(1), real(rng))[1])
+    g.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0)
+    assert len(calls) == 1
+
+
+def test_an_empty_batch_does_not_end_improvement_and_rounds_are_fully_logged():
+    from mrsi.improve import improve_budget
+
+    class Late:
+        n = 0
+        def propose(self, system, runs, log, seed, probes=None):
+            self.n += 1
+            if self.n != 2:                                  # rounds 1 and 3+: nothing usable; round 2: one candidate
+                return {"ranked": [{"changes": [], "system": system, "source": "none"}], "generator_cost": 1.0, "refused": [{"reason": "x"}], "replies": ["r"]}
+            s2 = default_registry().apply(system, __import__("mrsi.ops.registry", fromlist=["x"]).edit_for(system, [("memory.replay@1", {"value": 0.5})]))
+            return {"ranked": [{"changes": [("memory.replay@1", {"value": 0.5})], "system": s2, "source": "model", "mean": 0.1, "sd": 0.05, "lcb": 0.05}], "generator_cost": 1.0}
+    _, log, _ = improve_budget(copy.deepcopy(BASE), Late(), fake_run, [0], budget=50.0, seed=0)
+    assert len(log) >= 2 and log[1]["checked"]                                       # the empty first round did not end it
+    assert log[0]["refused"] == [{"reason": "x"}] and log[0]["replies"] == ["r"] and log[1]["ranked"][0]["lcb"] == 0.05
+    assert {"cost", "scores", "prediction"} <= set(log[1]["checked"][0]) and "kept" in log[1]
+
+
+def test_ablation_curves_charge_the_actual_selected_costs():
+    import importlib.util, os
+    spec = importlib.util.spec_from_file_location("rc", os.path.join(os.path.dirname(__file__), "../scripts/step5_ablation_recompute.py"))
+    rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
+    cs = [{"gain": 0.1, "check_cost": 300.0, "gen_rank": 1, "probe_score": 0.0}, {"gain": 0.0, "check_cost": 100.0, "gen_rank": 0, "probe_score": 1.0}]
+    mean = 200.0
+    rec = {"candidates": cs, "curves": {"learned": [{"cost": mean + 5.0}], "probe": [{"cost": mean + 40.0}]}}
+    out, sc = rc.recompute(rec, n_perm=200)
+    assert out["learned"][0]["cost"] == 300.0 + 5.0 and out["generator"][0]["cost"] == 100.0 and out["probe"][0]["cost"] == 100.0 + 40.0
+    assert out["exhaustive"][0]["cost"] == 400.0 and abs(out["random"][0]["cost"] - 200.0) < 20

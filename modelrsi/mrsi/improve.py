@@ -167,11 +167,17 @@ def improve_budget(system, gen, run, units, budget, seed, probe=None, checks=2, 
     -> final system, log, compute spent"""
     log, runs, spent, r = [], [run(system, u) for u in units], 0.0, 0
     cost_of = lambda got: sum(g["cost"] for g in got)
+    est = lambda: max([cost_of(runs)] + [c["cost"] for e in log for c in e["checked"] if "cost" in c])   # an evaluation's expected cost
+    empty = 0
     while spent < budget and r < max_rounds:
         x = gen.propose(system, runs, log, f"{seed}/{r}")
         spent += x.get("generator_cost", 0.0)
+        keep = ("changes", "source", "rationale", "mean", "sd", "lcb", "gen_index", "tpe", "merged")
         e = {"round": r, "utility_before": st.mean(utility(a["scores"]) for a in runs), "kept": False, "generator_cost": x.get("generator_cost", 0.0),
-             "proposed": len([c for c in x["ranked"] if c["changes"]]), "checked": []}
+             "proposed": len([c for c in x["ranked"] if c["changes"]]), "checked": [],
+             # everything needed to audit the decision (review fix): ranked candidates with predictions, refusals, raw replies
+             "ranked": [{k: c[k] for k in keep if k in c} for c in x["ranked"]], "refused": x.get("refused", []), "replies": x.get("replies"),
+             "thought": x.get("thought"), "gaps": x.get("gaps", []), "diversity": x.get("diversity"), "generator_tokens": x.get("generator_tokens")}
         none = next((c for c in x["ranked"] if not c["changes"]), None)
         if none and hasattr(gen, "learn"):
             gen.learn(none, 0.0, role="practice")
@@ -179,13 +185,16 @@ def improve_budget(system, gen, run, units, budget, seed, probe=None, checks=2, 
         if probe_first and probe:
             scored = []
             for c in cands[:n_probe]:
+                if spent >= budget:
+                    break
                 p = probe(c["system"], system)
                 spent += p["cost"]
                 scored.append((p["score"], c))
             cands = [c for _, c in sorted(scored, key=lambda t: -t[0])]
         res = []
         for c in cands[:checks]:
-            if spent >= budget:
+            if spent + est() > budget:              # review fix: the evaluation must be EXPECTED to fit the remaining budget
+                e["stopped"] = f"next evaluation (about {est():.0f}) would not fit the remaining budget ({budget - spent:.0f})"
                 break
             got = [run(c["system"], u) for u in units]
             spent += cost_of(got)
@@ -193,7 +202,8 @@ def improve_budget(system, gen, run, units, budget, seed, probe=None, checks=2, 
             if hasattr(gen, "learn"):
                 gen.learn(c, st.mean(d), role="practice")
             res.append((c, got, d))
-            e["checked"].append({"changes": c["changes"], "source": c.get("source"), "change": st.mean(d), "changes_per_unit": d})
+            e["checked"].append({"changes": c["changes"], "source": c.get("source"), "change": st.mean(d), "changes_per_unit": d, "cost": cost_of(got),
+                                 "scores": [g["scores"] for g in got], "prediction": {k: c[k] for k in ("mean", "sd", "lcb") if k in c}})
         if res:
             c, got, d = max(res, key=lambda t: _lower(t[2]))
             e.update(ops=c["changes"], change=st.mean(d))
@@ -204,6 +214,7 @@ def improve_budget(system, gen, run, units, budget, seed, probe=None, checks=2, 
         if on_round:
             on_round(e)
         r += 1
-        if not cands:
+        empty = empty + 1 if not cands else 0       # review fix: one empty batch no longer ends improvement; three in a row do
+        if empty >= 3 or e.get("stopped"):
             break
     return system, log, spent

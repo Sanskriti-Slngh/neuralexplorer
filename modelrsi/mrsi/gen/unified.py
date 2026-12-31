@@ -155,7 +155,8 @@ class UnifiedGenerator:
         if self.rank == "model":                     # reasoning-only: keep the language model's order, no-change last
             ranked = [c for c in cands if c["changes"]] + [c for c in cands if not c["changes"]]
         else:
-            key = (lambda c: self.value.thompson(c["x"], rng)) if explore else (lambda c: c["lcb"])
+            w = self.value.sample(rng) if explore else None                 # one posterior draw per decision
+            key = (lambda c: self.value.thompson(c["x"], rng, w)) if explore else (lambda c: c["lcb"])
             ranked = sorted(cands, key=key, reverse=True)
         gen_tokens = out["tokens"]["thought"] + out["tokens"]["answers"]
         fwd_tokens = out["tokens"].get("prefill", 0) + emb_tokens            # computed prefill (reused prefix tokens cost nothing) + embeddings
