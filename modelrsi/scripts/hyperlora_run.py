@@ -21,6 +21,7 @@ Usage:
 import argparse
 import json
 import os
+import pickle
 import sys
 import time
 
@@ -79,20 +80,60 @@ def loss_only(R, exs):
     return float(l)
 
 
-def ctx_vector(G, feats, per, look_prev, dlook, p, k, u):
-    """Global context. Memory terms (previous lookahead loss, its change) only in Stage 2 states; zero in Stage 1."""
+def ctx_vector(G, feats, per, look_now, last_gain, p, k, u):
+    """Global context. Memory terms only in Stage 2 states (zero in Stage 1): the lookahead loss now, and the realised gain of the
+    previous edit (its lookahead loss before minus after: the observed consequence of the last transformation)."""
     if feats is None:
         return mx.zeros((H.N_CTX,))
     s = mx.concatenate([feats[t]["s"].reshape(-1, feats[t]["s"].shape[-1]) for t in feats], axis=0)   # [n, 2*kinds] log-RMS
     m = [float(x) for x in mx.mean(s, axis=0)[:4]]                                                    # P_A, P_B, G_A, G_B
     mem = G._prev
-    v = [float(np.mean(per)), look_prev if mem else 0.0, dlook if mem else 0.0, p / (BUD.chunks * BUD.updates), k / BUD.chunks,
+    v = [float(np.mean(per)), look_now if mem else 0.0, last_gain if mem else 0.0, p / (BUD.chunks * BUD.updates), k / BUD.chunks,
          float(u == 0), float(k == 0 and u == 0), m[2], m[3], m[0], m[1], 1.0]
     return mx.array(v, dtype=mx.float32)
 
 
+def momentum_fit(d, ng, pd):
+    """How the update relates to the current negative gradient and the previous update (no Adam assumption):
+    cosines, and the least-squares fit d ~ a * (-g) + b * d_prev (b: a momentum-like coefficient), with its R^2."""
+    nd = float(mx.linalg.norm(d))
+    out = {"cos_negg": float((d * ng).sum()) / (nd * float(mx.linalg.norm(ng)) + 1e-30)}
+    if pd is None or nd == 0:
+        return out
+    gg, pp, gp = float((ng * ng).sum()), float((pd * pd).sum()), float((ng * pd).sum())
+    dg, dp = float((d * ng).sum()), float((d * pd).sum())
+    out["cos_prev"] = dp / (nd * np.sqrt(pp) + 1e-30)
+    det = gg * pp - gp * gp
+    if det > 1e-30 * gg * pp and pp > 0:
+        a_, b_ = (dg * pp - dp * gp) / det, (dp * gg - dg * gp) / det
+        res = d - a_ * ng - b_ * pd
+        out.update(fit_a=a_, fit_b=b_, fit_r2=1 - float((res * res).sum()) / (nd * nd))
+    return out
+
+
 def flat(tree):
     return dict(tree_flatten(tree))
+
+
+def to_np(x):
+    """Nested dict/tuple/list of mx arrays -> numpy (for the boundary checkpoint)."""
+    if x is None or isinstance(x, (int, float, str)):
+        return x
+    if isinstance(x, dict):
+        return {k: to_np(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return type(x)(to_np(v) for v in x)
+    return np.array(x)
+
+
+def to_mx(x):
+    if x is None or isinstance(x, (int, float, str)):
+        return x
+    if isinstance(x, dict):
+        return {k: to_mx(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return type(x)(to_mx(v) for v in x)
+    return mx.array(x)
 
 
 def tiny_reasoner():
@@ -115,10 +156,12 @@ def tiny_reasoner():
 def main():
     global BUD
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["gen", "const", "adamw", "noedit"])
+    ap.add_argument("--arm", required=True, choices=["gen", "const", "adamw", "noedit", "normgrad"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--state", default="none", choices=list(H.STATES))
     ap.add_argument("--window", type=int, default=1)
+    ap.add_argument("--stride", type=int, default=0, help="meta-update every STRIDE passes over the last WINDOW passes (default = window: disjoint windows)")
+    ap.add_argument("--resume", action="store_true", help="continue from OUT/boundary.pkl (the train/eval boundary checkpoint)")
     ap.add_argument("--train-units", type=int, nargs="*", default=[300, 301, 302, 303])
     ap.add_argument("--eval-units", type=int, nargs="*", default=[300, 301])
     ap.add_argument("--meta-lr", type=float, default=1e-3)
@@ -131,6 +174,7 @@ def main():
     ap.add_argument("--updates", type=int, default=BUD.updates, help="updates per chunk; adamw with 12 = AdamW-2x, the equal-compute control "
                     "(the generator's training passes cost two learner forward+backward passes)")
     a = ap.parse_args()
+    a.stride = a.stride or a.window
     BUD = Budget(n_iid=E.N, n_ood=E.N, updates=a.updates)
     os.makedirs(a.out, exist_ok=True)
     ledger = Ledger(a.ledger or f"{a.out}/ledger.jsonl", a.cap_s)
@@ -154,19 +198,38 @@ def main():
                [("eval", u, c) for u in a.eval_units for c in E.concepts_for("gen_select", u)]
     if a.max_concepts:
         concepts = concepts[:a.max_concepts]
-    meta = {"arm": a.arm, "state": a.state, "window": a.window, "train_units": a.train_units, "eval_units": a.eval_units,
+    meta = {"arm": a.arm, "state": a.state, "window": a.window, "stride": a.stride, "train_units": a.train_units, "eval_units": a.eval_units,
             "meta_lr": a.meta_lr, "d": a.d, "updates": a.updates, "cap": a.cap, "tiny": a.tiny, "budget": BUD.__dict__,
             "gen_params": G.n_params() if G else 0, "lora_params": sum(v.size for v in flat(R.adapter()).values()),
             "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     json.dump(meta, open(f"{a.out}/meta.json", "w"), indent=1)
     rows_path, summ = f"{a.out}/passes.jsonl", {"concepts": [], "meta_steps": 0}
-    if os.path.exists(rows_path):
+    if os.path.exists(rows_path) and not a.resume:
         os.remove(rows_path)
     timing = {k: 0.0 for k in ("learner_grad", "gen_forward", "apply", "look_grad", "look_loss", "meta_backward", "scoring", "checks")}
+    TRAIN_KEYS = ("learner_grad", "gen_forward", "apply", "look_grad", "meta_backward")   # training compute (measured); the rest is measurement
     Z = G.initial_state() if G else None
-    Z_win, window, prev_edit = Z, [], None
-    look_prev, step, taken, done = 0.0, 0, set(), []
-    stash = None                                    # features of an earlier concept (input-dependence check)
+    window, since = [], 0
+    # Stage 2 inputs at a cold start: the previous edit is all zeros (there was none), never missing
+    prev_edit = tree_unflatten([(kk, mx.zeros_like(v)) for kk, v in tree_flatten(R.adapter())]) if G is not None and G._prev else None
+    last_gain, step, taken, done = 0.0, 0, set(), []
+    prev_delta = None                               # the previous applied update as one vector (momentum diagnostics; every arm)
+    stash, stash_now = None, None                   # features of an earlier concept (input-dependence check)
+    start_ci = 0
+    if a.resume:
+        b = pickle.load(open(f"{a.out}/boundary.pkl", "rb"))
+        R.set_adapter(tree_unflatten([(kk, mx.array(v)) for kk, v in b["adapter"].items()]))
+        if G is not None:
+            G.update(tree_unflatten([(kk, mx.array(v)) for kk, v in b["phi"].items()]))
+        Z = None if b["Z"] is None else mx.array(b["Z"])
+        prev_edit = None if b["prev_edit"] is None else tree_unflatten([(kk, mx.array(v)) for kk, v in b["prev_edit"].items()])
+        prev_delta = None if b["prev_delta"] is None else mx.array(b["prev_delta"])
+        stash = to_mx(b["stash"])
+        last_gain, step, taken, start_ci = b["last_gain"], b["step"], set(b["taken"]), b["next_ci"]
+        sel.rng.setstate(b["sel_rng"]); sel.memory = b["sel_memory"]
+        shadow, summ, timing = b["shadow"], b["summ"], b["timing"]
+        assert b["concepts"] == [list(map(str, x)) for x in concepts], "resume: different stream"
+        print(f"resumed at concept {start_ci}, step {step}", flush=True)
     mx.reset_peak_memory()
 
     def score(c, iid, ood):
@@ -176,6 +239,8 @@ def main():
         return sum(ok[:len(iid)]) / len(iid), sum(ok[len(iid):]) / len(ood)
 
     for ci, (phase, unit, (fam, split, cs, kind)) in enumerate(concepts):
+        if ci < start_ci:
+            continue
         ledger.check(30)
         t_c = time.perf_counter()
         c = T.make_concept(fam, split, cs, kind, tuple(sorted(taken)))
@@ -201,7 +266,14 @@ def main():
                     per, g = R.grads(exs, [1.0] * len(exs))
                     timing["learner_grad"] += time.perf_counter() - t0
                     theta = R.adapter()
-                    if a.arm == "adamw":
+                    if a.arm == "normgrad":                                                   # -lr * g / RMS(g), per LoRA tensor: the matrix-level
+                        t0 = time.perf_counter()                                              # normalisation the generator's inputs use, no learning
+                        lr = sel.adapt_learning_rate(step, losses)
+                        th = flat(theta)
+                        delta = {kk: -lr * v / mx.sqrt(mx.mean(v * v) + 1e-30) for kk, v in flat(g).items()}
+                        R.set_adapter(tree_unflatten(H.apply_edit(theta, delta)))
+                        timing["apply"] += time.perf_counter() - t0
+                    elif a.arm == "adamw":
                         t0 = time.perf_counter()
                         lr = sel.adapt_learning_rate(step, losses)
                         new, _ = sel.update_weights(theta, g, lr)
@@ -212,7 +284,7 @@ def main():
                     else:
                         t0 = time.perf_counter()
                         feats = H.features(G._lay, theta, g, prev_edit if G._prev else None)
-                        ctx = ctx_vector(G, feats, per, look_prev, look_prev - pre if G._prev else 0.0, p, k, u)
+                        ctx = ctx_vector(G, feats, per, pre, last_gain, p, k, u)
                         edit, Z_new, info = G(feats, ctx, Z)
                         mx.eval(edit, Z_new, info["bound"])
                         timing["gen_forward"] += time.perf_counter() - t0
@@ -228,9 +300,21 @@ def main():
                             cos = float((v1 * v2).sum() / (mx.linalg.norm(v1) * mx.linalg.norm(v2) + 1e-30))
                             row.update(look_mismatched=mis, cos_mismatched=cos)
                             timing["checks"] += time.perf_counter() - t0
+                        if phase == "eval" and u == 0 and G._prev:                          # what the memory contributes at this state
+                            t0 = time.perf_counter()
+                            zero_prev = tree_unflatten([(kk, mx.zeros_like(v)) for kk, v in tree_flatten(prev_edit)]) if prev_edit is not None else None
+                            probes = {"look_noprev": (H.features(G._lay, theta, g, zero_prev), ctx, Z)} if zero_prev is not None else {}
+                            if G._state == "persist":
+                                probes["look_resetstate"] = (feats, ctx, None)
+                            for name, (f2, c2, z2) in probes.items():
+                                e3, _, _ = G(f2, c2, z2)
+                                R.set_adapter(tree_unflatten(H.apply_edit(theta, e3)))
+                                row[name] = loss_only(R, lb)
+                            timing["checks"] += time.perf_counter() - t0
                         t0 = time.perf_counter()
                         R.set_adapter(tree_unflatten(H.apply_edit(theta, edit)))
                         timing["apply"] += time.perf_counter() - t0
+                        row["mix_diag"] = [round(float(x), 5) for x in info["mix_diag"]] if "mix_diag" in info else None
                         if step < 3 or step % 50 == 0:                                       # the learner really holds theta + edit
                             t0 = time.perf_counter()
                             now, th = flat(R.adapter()), flat(theta)
@@ -241,26 +325,27 @@ def main():
                                              for t in G._lay.types},
                                    bound_frac=float(mx.mean(info["bound"].astype(mx.float32))))
                         if G._state == "persist":
-                            row["state_change"] = float(mx.sqrt(mx.mean((Z_new - Z) ** 2)))
+                            row["state_change"] = float(mx.sqrt(mx.mean((Z_new - (G.Z0 if Z is None else Z)) ** 2)))
                         if phase == "train":
                             t0 = time.perf_counter()
                             lper, lg = R.grads(lb, [1.0] * len(lb))                          # lookahead gradient AT THE POST-EDIT WEIGHTS
                             timing["look_grad"] += time.perf_counter() - t0
                             post = float(np.mean(lper))
-                            window.append({"feats": feats, "ctx": ctx, "g_look": lg})
-                            if len(window) == a.window:
+                            window.append({"feats": feats, "ctx": ctx, "g_look": lg, "Z_in": Z})   # Z_in: the (detached) state this pass started from
+                            window = window[-a.window:]
+                            since += 1
+                            if len(window) == a.window and since >= a.stride:
                                 t0 = time.perf_counter()
                                 cots = H.cotangents([w["g_look"] for w in window])
                                 win = [{"feats": w["feats"], "ctx": w["ctx"], "cot": cc} for w, cc in zip(window, cots)]
-                                mloss, gphi = vg(win, Z_win)
+                                mloss, gphi = vg(win, window[0]["Z_in"])
                                 gphi, gnorm = optim.clip_grad_norm(gphi, 1.0)
                                 opt.update(G, gphi)
                                 mx.eval(G.parameters(), opt.state)
                                 timing["meta_backward"] += time.perf_counter() - t0
                                 row.update(meta_grad_norm=float(gnorm))
                                 summ["meta_steps"] += 1
-                                window = []
-                                Z_win = mx.stop_gradient(Z_new)
+                                since = 0
                         else:
                             t0 = time.perf_counter()
                             post = loss_only(R, lb)
@@ -268,17 +353,26 @@ def main():
                         Z = mx.stop_gradient(Z_new) if G._state == "persist" else Z
                         prev_edit = tree_unflatten(list(edit.items()))
                         stash_now = {"feats": feats, "ctx": ctx}
-                    if a.arm == "adamw":
+                    if a.arm in ("adamw", "normgrad"):
                         t0 = time.perf_counter()
                         post = loss_only(R, lb)
                         timing["look_loss"] += time.perf_counter() - t0
                     for kk, v in delta.items():
                         shadow[kk] += np.array(v, dtype=np.float64)
+                    t0 = time.perf_counter()
+                    keys = sorted(delta)
+                    dv = mx.concatenate([delta[kk].reshape(-1) for kk in keys]).astype(mx.float32)
+                    gf = flat(g)
+                    ng = -mx.concatenate([gf[kk].reshape(-1) for kk in keys]).astype(mx.float32)
+                    row.update(momentum_fit(dv, ng, prev_delta))
+                    prev_delta = dv
+                    timing["checks"] += time.perf_counter() - t0
                     row.update(train_loss=float(np.mean(per)), look_post=post)
                     losses.append(float(np.mean(per)))
                     for i, l in zip(idx, per):
                         history[i].append((step, l))
-                    look_prev, pre = post, post
+                    last_gain, pre = pre - post, post
+                row["t_train"] = round(sum(timing[x] for x in TRAIN_KEYS), 3)        # cumulative measured training compute
                 append(rows_path, row)
                 step += 1
                 p += 1
@@ -303,8 +397,17 @@ def main():
         done.append((c, iid, ood))
         ledger.charge(f"{a.arm}/{phase}/c{ci}", time.perf_counter() - t_c)
         print(f"[{a.arm} {phase} c{ci} {fam}/{kind}] curve {[(s, round(i, 2), round(o, 2)) for s, i, o in curve]} drift {drift:.2e} {rec['seconds']} s", flush=True)
-        if phase == "train" and ci + 1 < len(concepts) and concepts[ci + 1][0] == "eval" and G is not None:
-            mx.save_safetensors(f"{a.out}/phi_after_train.safetensors", dict(tree_flatten(G.parameters())))
+        if phase == "train" and ci + 1 < len(concepts) and concepts[ci + 1][0] == "eval":
+            if G is not None:
+                mx.save_safetensors(f"{a.out}/phi_after_train.safetensors", dict(tree_flatten(G.parameters())))
+            npd = lambda tr: None if tr is None else {kk: np.array(v) for kk, v in tree_flatten(tr)}
+            ck = {"adapter": npd(R.adapter()), "phi": npd(G.parameters()) if G is not None else None,
+                  "Z": None if Z is None else np.array(Z), "prev_edit": npd(prev_edit), "prev_delta": None if prev_delta is None else np.array(prev_delta),
+                  "stash": to_np(stash), "last_gain": last_gain, "step": step, "taken": sorted(taken), "next_ci": ci + 1,
+                  "sel_rng": sel.rng.getstate(), "sel_memory": sel.memory, "shadow": shadow, "summ": summ, "timing": dict(timing),
+                  "concepts": [list(map(str, x)) for x in concepts]}
+            pickle.dump(ck, open(f"{a.out}/boundary.pkl.tmp", "wb"))
+            os.replace(f"{a.out}/boundary.pkl.tmp", f"{a.out}/boundary.pkl")
     t0 = time.perf_counter()
     for rec, (c, iid, ood) in zip(summ["concepts"], done):                  # retention at the end of the stream (eval concepts)
         if rec["phase"] == "eval":

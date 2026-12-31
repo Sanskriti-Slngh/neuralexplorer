@@ -134,6 +134,8 @@ def _zero(lin):
 
 
 class HyperLoRA(nn.Module):
+    # per-type modules live in dicts keyed "t0", "t1", "t2" (not "0"...): MLX's tree_unflatten turns digit keys into list
+    # indices, which made a saved generator impossible to load back (boundary-checkpoint resume)
     def __init__(self, adapter, state="none", mode="full", d=128, heads=4, n_cross=2, cap=1e-2, step0=1e-3, seed=0):
         super().__init__()
         assert state in STATES and mode in ("full", "const")
@@ -152,9 +154,9 @@ class HyperLoRA(nn.Module):
             self.const_tok = mx.random.normal((n, 1, d)) * 0.02
         else:
             # input projections per type and side, one per value kind; log-RMS scalars per side and kind
-            self.proj = {str(t): [[nn.Linear(lay.dims[t][side], d, bias=False) for _ in range(nv)] for side in (0, 1)] for t in lay.types}
+            self.proj = {f"t{t}": [[nn.Linear(lay.dims[t][side], d, bias=False) for _ in range(nv)] for side in (0, 1)] for t in lay.types}
             self.scal = nn.Linear(2 * nv, d)
-            self.mix = {str(t): [_zero(nn.Linear(d, nv * r)) for side in (0, 1)] for t in lay.types}    # zero: no mixing at init
+            self.mix = {f"t{t}": [_zero(nn.Linear(d, nv * r)) for side in (0, 1)] for t in lay.types}    # zero: no mixing at init
         self.tok_ln = nn.LayerNorm(d)
         self.cross = [XAttn(d, heads) for _ in range(n_cross)]
         self.gate, self.upd = nn.Linear(2 * d, d), nn.Linear(d, d)
@@ -162,10 +164,10 @@ class HyperLoRA(nn.Module):
         self.sa_ln = nn.LayerNorm(d)
         self.sa = nn.MultiHeadAttention(d, heads)
         self.pre = [ResMLP(d), ResMLP(d)]
-        self.head = {str(t): [nn.Linear(d, lay.dims[t][side], bias=False) for side in (0, 1)] for t in lay.types}
+        self.head = {f"t{t}": [nn.Linear(d, lay.dims[t][side], bias=False) for side in (0, 1)] for t in lay.types}
         for t in lay.types:
             for side in (0, 1):                                            # 7H-B / D2L-style small head init
-                h = self.head[str(t)][side]
+                h = self.head[f"t{t}"][side]
                 h.weight = mx.random.normal(h.weight.shape) * (0.5 / math.sqrt(d + lay.dims[t][side] * r))
         self.s_free = mx.zeros((n, 2))                                     # free-head scales: zero at init (D2L scaler_B = 0, both sides)
         self.log_step = mx.full((n, 2), math.log(step0))
@@ -188,7 +190,7 @@ class HyperLoRA(nn.Module):
         c = self.ctx[1](nn.gelu(self.ctx[0](c)))
         parts, order = [], []
         for t in lay.types:
-            f, P = feats[t], self.proj[str(t)]
+            f, P = feats[t], self.proj[f"t{t}"]
             kinds = [f["P"], f["G"]] + ([f["E"]] if self._prev else [])
             side_tok = []
             for side in (0, 1):
@@ -231,20 +233,23 @@ class HyperLoRA(nn.Module):
             h = blk(h)
         h = h / (mx.linalg.norm(h, axis=-1, keepdims=True) + EPS)                         # [n, r, d]
         step = mx.exp(self.log_step + self.step_ro(mx.mean(h, axis=1)))                   # [n, 2]
-        edit, bound = {}, []
+        edit, bound, diag = {}, [], []
         for t in lay.types:
             idx = lay.by_type[t]
             ia = mx.array(idx)
             ht = h[ia]                                                                     # [n_t, r, d]
             for side in (0, 1):
-                free = self.head[str(t)][side](ht) * self.s_free[ia, side][:, None, None]   # [n_t, r, d_side]
+                free = self.head[f"t{t}"][side](ht) * self.s_free[ia, side][:, None, None]   # [n_t, r, d_side]
                 if self._mode == "const":
                     rows = free
                 else:
                     f = feats[t]
                     vals = mx.concatenate([f["P"][side], f["G"][side]] + ([f["E"][side]] if self._prev else []), axis=1)   # [n_t, nv*r, d_side]
-                    a = self.mix[str(t)][side](ht)                                                 # [n_t, r, nv*r]
+                    a = self.mix[f"t{t}"][side](ht)                                                 # [n_t, r, nv*r]
                     rows = a @ vals + free
+                    nvk = a.shape[-1] // r                                                         # diagnostics: each row's coefficient on its own
+                    ar = mx.arange(r)                                                              # parameter / gradient / previous-edit row
+                    diag.append(mx.stack([mx.mean(a[:, ar, q * r + ar]) for q in range(nvk)]))
                 rows = rows * step[ia, side][:, None, None]
                 rms = _rms(rows, (1, 2))
                 scale = mx.minimum(1.0, self._cap / (rms + EPS))                          # safety cap only; binding is logged
@@ -256,7 +261,10 @@ class HyperLoRA(nn.Module):
                         edit[p + ".lora_a"] = rows[j].T
                     else:
                         edit[p + ".lora_b"] = rows[j]
-        return edit, Z, {"bound": mx.concatenate([b.reshape(-1) for b in bound])}
+        info = {"bound": mx.concatenate([b.reshape(-1) for b in bound])}
+        if diag:
+            info["mix_diag"] = mx.stop_gradient(mx.mean(mx.stack(diag), axis=0))            # [kinds]: P, G (, E)
+        return edit, Z, info
 
 
 # ---------------------------------------------------------------- meta-gradient over a window of passes

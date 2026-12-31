@@ -253,3 +253,82 @@ def test_generator_learns_beneficial_edits_on_tiny(tiny):
         mx.eval(G.parameters())
     end = RUN.loss_only(tiny, lb)
     assert np.mean(gains[-20:]) > 0 and end < start - 0.05, (start, end, gains[-5:])
+
+
+# ---------------------------------------------------------------- Stage 2: cold-start integration (runner end to end, tiny model)
+def run_main(argv):
+    old = sys.argv
+    sys.argv = ["hyperlora_run.py"] + argv
+    try:
+        RUN.main()
+    finally:
+        sys.argv = old
+
+
+def read(d):
+    import json
+    return json.load(open(f"{d}/summary.json")), [json.loads(l) for l in open(f"{d}/passes.jsonl")]
+
+
+@pytest.mark.parametrize("state", ["reset", "persist"])
+def test_stage2_cold_start_two_eight_pass_windows_then_frozen_eval(tmp_path, state):
+    """From a fresh learner and generator: previous-edit input starts at zeros, >= 2 eight-pass meta-steps, the learned Z0 is
+    trained, persistent state changes (logged against Z0 at the first pass), the frozen eval phase runs with the memory probes."""
+    import mlx.core as mx2
+    out = str(tmp_path / state)
+    run_main(["--arm", "gen", "--state", state, "--window", "8", "--tiny", "--d", "32", "--out", out,
+              "--train-units", "300", "--eval-units", "300", "--max-concepts", "4"])
+    s, rows = read(out)
+    tr = [r for r in rows if r["phase"] == "train"]
+    assert len(tr) == 72 and s["meta_steps"] == 9 >= 2                       # 72 passes / disjoint 8-pass windows
+    assert all(np.isfinite(r["look_post"]) for r in rows)
+    assert all(np.isfinite(r["meta_grad_norm"]) for r in tr if "meta_grad_norm" in r)
+    ev = [r for r in rows if r["phase"] == "eval"]
+    assert ev and "look_noprev" in ev[0] and (("look_resetstate" in ev[0]) == (state == "persist"))
+    if state == "persist":
+        assert tr[0]["state_change"] > 0 and all(r["state_change"] > 0 for r in tr)
+    assert all("cos_negg" in r for r in tr) and all("fit_b" in r for r in tr[9:])     # edits are exactly zero until the first meta-step (pass 8)
+    phi0 = H.HyperLoRA(RUN.tiny_reasoner().adapter(), state=state, d=32)    # same seed: the untrained generator
+    trained = mx2.load(f"{out}/phi_after_train.safetensors")
+    moved = float(mx2.abs(trained["Z0"] - phi0.Z0).max()) > 0
+    # reset uses Z0 at every pass, so it is trained. persist uses Z0 only in the first window, where every edit is still exactly zero
+    # (zero-initialised heads), so Z0 gets no gradient there: correct truncated BPTT, not a cut path (see the warm-up test).
+    assert moved == (state == "reset")
+    assert any(float(mx2.abs(trained[k] - v).max()) > 0 for k, v in tree_flatten(phi0.parameters()) if k.startswith("mix"))
+    assert os.path.exists(f"{out}/boundary.pkl")
+
+
+def test_stage2_resume_from_boundary_reproduces_eval_phase(tmp_path):
+    import shutil
+    a, b = str(tmp_path / "a"), str(tmp_path / "b")
+    args = ["--arm", "gen", "--state", "persist", "--window", "8", "--tiny", "--d", "32", "--train-units", "300", "--eval-units", "300", "--max-concepts", "4"]
+    run_main(args + ["--out", a])
+    os.makedirs(b)
+    shutil.copy(f"{a}/boundary.pkl", f"{b}/boundary.pkl")
+    run_main(args + ["--out", b, "--resume"])
+    sa, ra = read(a)
+    sb, rb = read(b)
+    ea, eb = [r for r in ra if r["phase"] == "eval"], [r for r in rb if r["phase"] == "eval"]
+    assert len(ea) == len(eb) == 24
+    assert max(abs(x["look_post"] - y["look_post"]) for x, y in zip(ea, eb)) < 1e-4
+    assert sa["concepts"][-1]["curve"] == sb["concepts"][-1]["curve"]
+
+
+def test_sliding_windows_double_the_meta_updates(tmp_path):
+    out = str(tmp_path / "s")
+    run_main(["--arm", "gen", "--state", "persist", "--window", "8", "--stride", "4", "--tiny", "--d", "32", "--out", out,
+              "--train-units", "300", "--eval-units", "--max-concepts", "3"])
+    s, _ = read(out)
+    assert s["meta_steps"] == (72 - 8) // 4 + 1
+
+
+def test_normgrad_arm_and_momentum_fit(tmp_path):
+    out = str(tmp_path / "n")
+    run_main(["--arm", "normgrad", "--tiny", "--out", out, "--train-units", "300", "--eval-units", "--max-concepts", "1"])
+    s, rows = read(out)
+    # -lr * g / RMS(g) per tensor: every tensor moves along its own -g, so the whole update has positive cosine with -g (not 1:
+    # each tensor is rescaled separately)
+    assert len(rows) == 24 and all(r["cos_negg"] > 0.3 for r in rows)
+    ng, pd = mx.random.normal((1000,)), mx.random.normal((1000,))
+    f = RUN.momentum_fit(0.3 * ng + 0.7 * pd, ng, pd)
+    assert abs(f["fit_a"] - 0.3) < 1e-4 and abs(f["fit_b"] - 0.7) < 1e-4 and f["fit_r2"] > 0.9999

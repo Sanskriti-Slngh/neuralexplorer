@@ -1,3 +1,4 @@
 adapters/
 cache/
 gen_artifacts/
+boundary.pkl
