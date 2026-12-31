@@ -1,0 +1,49 @@
+{
+ "rows": 25,
+ "learners": 10,
+ "features": {
+  "loo_spearman": [
+   0.5,
+   -1.0,
+   null,
+   0.5,
+   1.0,
+   null,
+   null,
+   null,
+   null,
+   1.0
+  ],
+  "mean": 0.4
+ },
+ "hidden": {
+  "loo_spearman": [
+   -0.5,
+   -0.5,
+   null,
+   1.0,
+   1.0,
+   null,
+   null,
+   null,
+   null,
+   0.5
+  ],
+  "mean": 0.3
+ },
+ "probe_score": {
+  "loo_spearman": [
+   -0.5,
+   0.5,
+   null,
+   -1.0,
+   1.0,
+   null,
+   null,
+   null,
+   null,
+   0.5
+  ]
+ },
+ "outcome_sd": 0.10109584744375195
+}
