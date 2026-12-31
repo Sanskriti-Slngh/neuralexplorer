@@ -60,7 +60,13 @@
    "cpu_s": 0.88,
    "status": "ok",
    "pid": 72752
+  },
+  {
+   "name": "task10_impl:discovery_mode_check",
+   "cpu_s": 1.47,
+   "status": "ok",
+   "pid": 74369
   }
  ],
- "used_s": 74.68
+ "used_s": 76.15
 }

@@ -6,7 +6,19 @@
    "cpu_s": 1103.29,
    "status": "ok",
    "pid": 70028
+  },
+  {
+   "name": "task10:gate2b:gate2b",
+   "cpu_s": 1303.66,
+   "status": "error: SystemExit",
+   "pid": 72965
+  },
+  {
+   "name": "task10:gate2b_analysis:stored_records_only",
+   "cpu_s": 14.5,
+   "status": "ok",
+   "pid": 74300
   }
  ],
- "used_s": 1103.29
+ "used_s": 2421.45
 }

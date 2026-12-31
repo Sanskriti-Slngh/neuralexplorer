@@ -156,13 +156,20 @@ def main(out_dir, params):
     E = (res["discovery"] or {}).get("O_E", {})
     eq = E.get("Q", {}).get("vs_G1", {}); ls = E.get("Q", {}).get("vs_G1_LS") or {}
     disc = bool(eq.get("lower95") is not None and eq["lower95"] > 0)
+    g2b = json.loads((out_dir / "gate2b.json").read_text()) if (out_dir / "gate2b.json").exists() else None
+    res["B1prime"] = {k: g2b[k] for k in ("B1prime_pass", "best_fixed_strategy", "lambda_cv", "training_balance")} if g2b else None
+    if g2b:
+        res["B1prime"]["main"] = {k: g2b["main"][k] for k in ("comparisons", "learned_mean", "controls_mean", "reported_mean", "oracle_mean", "accuracy_vs_oracle", "binomial_p_vs_1_6")}
+    recursion_run = any((out_dir / f"Fmeasure_s{s}.json").exists() for s in range(5))
+    res["holm_discovery_family"] = holm({"A1-Q": pvals["A1-Q"], "A1-C": pvals["A1-C"]})
     res["capabilities"] = {
         "autonomous_discovery": {"demonstrated": disc, "E_gain_over_G1_Q": eq, "E_vs_G1_plus_line_search_Q": ls,
                                  "beyond_line_search": bool(ls.get("lower95") is not None and ls["lower95"] > 0),
                                  "note": "discovering line search and stopping there is discovery only, not recursion"},
-        "context_dependent_adaptation": {"demonstrated": bool(g2["B1"]["B1_pass"] and res["holm"]["B1"])},
-        "recursive_self_improvement": {"provisional": bool(res["holm"]["C1"] and res["holm"]["C2"]), "replication": res["replication"],
-                                       "certified": None,
+        "context_dependent_adaptation": {"B1_original": bool(g2["B1"]["B1_pass"]), "B1prime_redesigned": bool(g2b["B1prime_pass"]) if g2b else None,
+                                         "note": "B1 failed and stands; B1' is a separate, redesigned test (held-out severities / instances)"},
+        "recursive_self_improvement": ({"provisional": bool(res["holm"]["C1"] and res["holm"]["C2"]), "replication": res["replication"], "certified": None}
+                                       if recursion_run else {"status": "not run (not authorised)"}) | {
                                        "note": "modifying the selector without better subsequent discovery is not recursive improvement"}}
     (out_dir / "analysis.json").write_text(json.dumps(res, indent=1, default=float))
     print(json.dumps({"holm": res["holm"], "capabilities": {k: {kk: vv for kk, vv in v.items() if kk in ("demonstrated", "provisional")} for k, v in res["capabilities"].items()}}, indent=1))

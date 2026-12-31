@@ -1,0 +1,25 @@
+{
+ "version": "Task 10 Amendment 5 (discovery)",
+ "ledger": "runs10/discovery_ledger.json",
+ "cap": 3700,
+ "subcaps": {
+  "O_primary": 1170,
+  "xsearch": 450,
+  "ols": 500,
+  "ablations": 520,
+  "O_controls": 335,
+  "final": 665,
+  "analyze": 60
+ },
+ "reserve": 0,
+ "order": [
+  "O E,B",
+  "O A,A_prime,D_rr,D_best,E_cm",
+  "xsearch",
+  "ols E,E_fe,D_rr,E_cm",
+  "ablate weights,learning,execution,tools,workspace",
+  "O_controls C,E_fe,E_rand,E_score,E_shuf",
+  "final",
+  "analyze"
+ ]
+}

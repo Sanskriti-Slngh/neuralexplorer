@@ -34,7 +34,7 @@ def run_generation(ctx, store, selector, editors, verifier, data, gen, rng, log,
     t0 = time.process_time()
     gv = V.generator_view(data); vw = view
     head = store.system(store.head)
-    rep = DG.diagnose(ctx, head, gv["diag"], gv["experience"])
+    rep = DG.diagnose(ctx, head, gv["diag"], gv["experience"], version=2 if feature_kind in ("full", "behaviour_v2") else 1)
     f = DG.vector(rep, feature_kind, head)
     s = selector.choose(f, rng) if allowed is None else selector.choose_among(f, allowed, rng)
     row = {"gen": gen, "head": store.head, "diagnosis": rep, "strategy": s, "proposals": [], "decision": None}

@@ -82,7 +82,23 @@ def pool_mechanism(ctx, kind="behaviour", frozen_editors=False, tag=""):
     return m
 
 
+def pool_mechanism_b1p(ctx, kind="full", frozen_editors=False):
+    """Amendment 5: the selector that passed B1' (diagnosis v2 'full' features, or scores-only), fitted on the B1' TRAINING
+    records with the B1' cross-validated lambda."""
+    g = jload(OUT / "gate2b.json"); recs = list(jload(OUT / "gate2b_records.json")["train"].values())
+    F = np.array([r["f_full"] if kind == "full" else r["f_score"] for r in recs]); Y = RP.Y_of(recs)
+    lam = g["lambda_cv"]["full" if kind == "full" else "scores_only"]
+    m = MC.Mechanism(ctx, feature_kind=kind, frozen_editors=frozen_editors); m.fit_pool(F, Y, lam=lam)
+    return m
+
+
+def b1p_mode():
+    return (OUT / "DISCOVERY_APPROVED").exists() and jload(OUT / "gate2b.json", {}).get("B1prime_pass", False)
+
+
 def d_best_strategy(tag=""):
+    if not tag and b1p_mode():
+        return jload(OUT / "gate2b.json")["best_fixed_strategy"]
     return [k for k in jload(OUT / f"{tag}gate2.json")["B1"]["controls_mean_realised"] if k.startswith("D_best_")][0][len("D_best_"):]
 
 
@@ -178,14 +194,39 @@ def stage_gate2b(smoke=False):
     print("B1prime_pass", res["B1prime_pass"], json.dumps({k: (round(x["mean"], 4), round(x["lower95_one_sided"], 4)) for k, x in res["main"]["comparisons"].items()}))
 
 
-def require_b1():
+DISCOVERY_STAGES = ("O", "ablate", "xsearch", "final", "analyze")
+
+
+def require_b1(stage=None):
+    """Amendment 5: discovery stages may run only if B1' passed AND discovery is approved (runs10/DISCOVERY_APPROVED);
+    recursion (F, Fmeasure) and certification need their own approval files, which do not exist."""
+    if stage in ("F", "Fmeasure") and not (OUT / "RECURSION_APPROVED").exists():
+        raise SystemExit("recursion (F0/F1, C1/C2) is not authorised")
+    if stage in DISCOVERY_STAGES and b1p_mode():
+        return
     if (OUT / "STOP_B1_FAILED").exists() or not jload(OUT / "gate2.json", {}).get("B1", {}).get("B1_pass"):
-        raise SystemExit("gate: B1 has not passed; remaining stages wait for review")
+        raise SystemExit("gate: neither B1 nor (B1' + discovery approval) permits this stage")
 
 
 # ---------------------------------------------------------------- regime O / O-LS lifetimes
 def arm_objects(ctx, arm, seed, tag=""):
-    """(selector, editors, kwargs) for the new-loop arms."""
+    """(selector, editors, kwargs) for the new-loop arms. In discovery mode (Amendment 5) every E-family arm uses the B1'
+    selector on diagnosis v2 ('full'); E-score uses the B1' scores-only selector; E-shuf draws reports from B1' training."""
+    if not tag and b1p_mode() and (arm.startswith("E") or arm == "E_comp"):
+        if arm in ("E", "E_cm", "E_comp") or arm.startswith("E_minus_"):
+            m = pool_mechanism_b1p(ctx); kw = {"view": "C"} if arm == "E_cm" else ({"compose": True} if arm == "E_comp" else {})
+            if arm.startswith("E_minus_"):
+                kw["allowed"] = tuple(s for s in SEL.STRATS if s != arm[len("E_minus_"):])
+            kw["feature_kind"] = "full"; return m, m.editors, kw
+        if arm == "E_fe":
+            m = pool_mechanism_b1p(ctx, frozen_editors=True); return m, m.editors, {"feature_kind": "full"}
+        if arm == "E_score":
+            m = pool_mechanism_b1p(ctx, "scores_only"); return m, m.editors, {"feature_kind": "scores_only"}
+        if arm == "E_shuf":
+            m = pool_mechanism_b1p(ctx); bank = [np.array(r["f_full"]) for r in jload(OUT / "gate2b_records.json")["train"].values()]
+            return SEL.ShuffledReportSelector(m, bank, seed), m.editors, {"feature_kind": "full"}
+        if arm == "E_rand":
+            return SEL.RandomSelector(), ED.make_editors(ctx, len(DG.FULL_NAMES)), {"feature_kind": "full"}
     if arm == "B":
         return SEL.FixedSelector("weights"), ED.make_editors(ctx, len(DG.FEATURES)), {}
     if arm == "C":
@@ -222,6 +263,8 @@ def stage_O(arm, seed, ols=False, smoke=False, n_gen=None):
         return stage_A(ctx, v, seed, d, n_gen, sizes, smoke)
     if arm == "A_prime":
         return stage_Aprime(ctx, v, seed, d, smoke)
+    if not smoke and not within(block, t0, extra=3.0 * n_gen):               # the whole lifetime must fit, else not started
+        jdump(d / "not_run.json", {"arm": arm, "seed": seed, "reason": f"block {block} sub-cap would be exceeded"}); print(tag, "not run (budget)", flush=True); return
     sel, eds, kw = arm_objects(ctx, arm, seed, "smoke_" if smoke else "")
     store = V.SystemVersionStore(start, d / "versions"); log = LP.ExperienceLog(d / "experience.jsonl"); ran = 0
     for g in range(1, n_gen + 1):
@@ -406,6 +449,8 @@ def stage_final(smoke=False):
     # per-lifetime PSV of primary-arm heads vs G1 (FrozenVerifier.certify: provisional margins 0.005 / 0.01, verifier clip 1.5;
     # expected to stay open: >= 1,047 units needed even if every difference were 0). Reported separately; never a criterion.
     from scripts import task9d as T9D
+    if not smoke and b1p_mode():
+        return                                                               # Amendment 5: per-head PSV dropped (uninformative)
     nc, nr = (2, 2) if smoke else (P["final"]["psv_units"], P["final"]["psv_retention"])
     CT_ = [ctx.sampler(ctx.env, ("t10_final_cert",), i) for i in range(nc)]; CR = [T9D.orig_task(ctx.env, ("t10_final_cert_ret",), i) for i in range(nr)]
     g1 = heads["G1"]; mg, rg = v.metrics_sys(ctx, g1, CT_), v.retention_sys(ctx, g1, CR); psv = jload(OUT / f"{'smoke_' if smoke else ''}final_psv.json", {})
@@ -494,8 +539,12 @@ if __name__ == "__main__":
              "analyze": "analyze", "certify": "certification"}[a[0]]
     if a[0] == "certify":
         FULL, FULL_CAP = OUT / "certification_ledger.json", 2700.0              # separately approved block
+    elif a[0] in DISCOVERY_STAGES and b1p_mode():
+        FULL, FULL_CAP = OUT / "discovery_ledger.json", 3700.0                  # Amendment 5: authorised discovery block (kernel-enforced)
+        P = {**P, "subcaps": json.loads((ROOT / "reports" / "task10_discovery_params.json").read_text())["subcaps"],
+             "reserve": json.loads((ROOT / "reports" / "task10_discovery_params.json").read_text())["reserve"]}
     if a[0] not in ("gate2", "gate2b"):
-        require_b1()
+        require_b1(a[0])
     if a[0] == "O":
         ols = len(a) > 3 and a[3] == "ols"; arm = a[1]
         block = "ols" if ols else ("O_primary" if arm in PRIMARY else "O_controls")

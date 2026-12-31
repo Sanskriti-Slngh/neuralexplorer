@@ -1,0 +1,628 @@
+{
+ "B1prime_pass": true,
+ "main": {
+  "pass": true,
+  "comparisons": {
+   "random": {
+    "mean": 0.14073155291314168,
+    "lower95_one_sided": 0.10844996207745561,
+    "n": 60
+   },
+   "best_fixed_strategy_tools": {
+    "mean": 0.09009157689947053,
+    "lower95_one_sided": 0.05171536507238755,
+    "n": 60
+   },
+   "scores_only": {
+    "mean": 0.05725203115362609,
+    "lower95_one_sided": 0.037883570717259334,
+    "n": 60
+   },
+   "shuffled_diagnosis": {
+    "mean": 0.11309787867363733,
+    "lower95_one_sided": 0.0732270630222389,
+    "n": 60
+   },
+   "round_robin": {
+    "mean": 0.12228708384111478,
+    "lower95_one_sided": 0.0896898302245897,
+    "n": 60
+   }
+  },
+  "learned_mean": 0.22309574698182572,
+  "controls_mean": {
+   "random": 0.08236419406868403,
+   "best_fixed_strategy_tools": 0.13300417008235518,
+   "scores_only": 0.16584371582819965,
+   "shuffled_diagnosis": 0.10999786830818838,
+   "round_robin": 0.10080866314071096
+  },
+  "reported_mean": {
+   "always_line_search": 0.11960593424413939,
+   "learned_behaviour_v2_only (ablation)": 0.21728809447281466
+  },
+  "reported_vs_learned": {
+   "always_line_search": {
+    "mean": 0.10348981273768633,
+    "lower95_one_sided": 0.06576111249692387,
+    "n": 60
+   },
+   "learned_behaviour_v2_only (ablation)": {
+    "mean": 0.005807652509011088,
+    "lower95_one_sided": 0.00032065556679960534,
+    "n": 60
+   }
+  },
+  "oracle_mean": 0.2415359851834032,
+  "accuracy_vs_oracle": 0.6833333333333333,
+  "binomial_p_vs_1_6": 8.767542633628876e-19,
+  "per_family": {
+   "learning_low": {
+    "learned": 0.16169104242310436,
+    "oracle": 0.17768523941000022,
+    "choices": {
+     "tools": 6
+    },
+    "oracle_choices": {
+     "tools": 4,
+     "learning": 2
+    }
+   },
+   "learning_high": {
+    "learned": 0.7235147525299511,
+    "oracle": 0.8270388325415997,
+    "choices": {
+     "execution": 5,
+     "tools": 1
+    },
+    "oracle_choices": {
+     "execution": 3,
+     "learning": 2,
+     "tools": 1
+    }
+   },
+   "minibatch_small": {
+    "learned": 0.0543998882070856,
+    "oracle": 0.07226653131422371,
+    "choices": {
+     "learning": 5,
+     "tools": 1
+    },
+    "oracle_choices": {
+     "learning": 5,
+     "tools": 1
+    }
+   },
+   "workspace": {
+    "learned": 0.08632075261799159,
+    "oracle": 0.08673563267077332,
+    "choices": {
+     "workspace": 6
+    },
+    "oracle_choices": {
+     "workspace": 3,
+     "learning": 2,
+     "tools": 1
+    }
+   },
+   "execution": {
+    "learned": 0.3698986663569119,
+    "oracle": 0.37178106204184574,
+    "choices": {
+     "execution": 6
+    },
+    "oracle_choices": {
+     "execution": 5,
+     "weights": 1
+    }
+   },
+   "backtrack_aggressive": {
+    "learned": 0.027022324456417963,
+    "oracle": 0.05447217982522578,
+    "choices": {
+     "tools": 3,
+     "learning": 1,
+     "execution": 1,
+     "weights": 1
+    },
+    "oracle_choices": {
+     "execution": 2,
+     "weights": 2,
+     "learning": 2
+    }
+   },
+   "tools": {
+    "learned": 0.4429509744209525,
+    "oracle": 0.4429509744209525,
+    "choices": {
+     "tools": 6
+    },
+    "oracle_choices": {
+     "tools": 6
+    }
+   },
+   "weights": {
+    "learned": 0.23980789301227298,
+    "oracle": 0.25445353702160434,
+    "choices": {
+     "execution": 6
+    },
+    "oracle_choices": {
+     "execution": 5,
+     "learning": 1
+    }
+   },
+   "weights_small": {
+    "learned": 0.08049987590972946,
+    "oracle": 0.08312456270396684,
+    "choices": {
+     "weights": 6
+    },
+    "oracle_choices": {
+     "weights": 5,
+     "tools": 1
+    }
+   },
+   "none": {
+    "learned": 0.044851299883839846,
+    "oracle": 0.044851299883839846,
+    "choices": {
+     "tools": 6
+    },
+    "oracle_choices": {
+     "tools": 6
+    }
+   }
+  },
+  "n": 60
+ },
+ "by_holdout_kind": {
+  "b1p_test_sev": {
+   "pass": true,
+   "comparisons": {
+    "random": {
+     "mean": 0.14795539031703686,
+     "lower95_one_sided": 0.10163518876101245,
+     "n": 30
+    },
+    "best_fixed_strategy_tools": {
+     "mean": 0.13404303992252925,
+     "lower95_one_sided": 0.07928983589787862,
+     "n": 30
+    },
+    "scores_only": {
+     "mean": 0.05195765749586868,
+     "lower95_one_sided": 0.029445678071318808,
+     "n": 30
+    },
+    "shuffled_diagnosis": {
+     "mean": 0.13233379667108322,
+     "lower95_one_sided": 0.07982879969505316,
+     "n": 30
+    },
+    "round_robin": {
+     "mean": 0.1359676317798966,
+     "lower95_one_sided": 0.08774545615727056,
+     "n": 30
+    }
+   },
+   "learned_mean": 0.22862964226636132,
+   "controls_mean": {
+    "random": 0.08067425194932447,
+    "best_fixed_strategy_tools": 0.09458660234383205,
+    "scores_only": 0.17667198477049262,
+    "shuffled_diagnosis": 0.09629584559527811,
+    "round_robin": 0.09266201048646475
+   },
+   "reported_mean": {
+    "always_line_search": 0.1025612189017422,
+    "learned_behaviour_v2_only (ablation)": 0.22470872866495015
+   },
+   "reported_vs_learned": {
+    "always_line_search": {
+     "mean": 0.12606842336461915,
+     "lower95_one_sided": 0.07052445284486826,
+     "n": 30
+    },
+    "learned_behaviour_v2_only (ablation)": {
+     "mean": 0.003920913601411185,
+     "lower95_one_sided": -0.005406146496840069,
+     "n": 30
+    }
+   },
+   "oracle_mean": 0.24313705315457793,
+   "accuracy_vs_oracle": 0.7333333333333333,
+   "binomial_p_vs_1_6": 1.110527383104407e-11,
+   "per_family": {
+    "learning_low": {
+     "learned": 0.09833948383178148,
+     "oracle": 0.12871730079849078,
+     "choices": {
+      "tools": 3
+     },
+     "oracle_choices": {
+      "tools": 2,
+      "learning": 1
+     }
+    },
+    "learning_high": {
+     "learned": 0.9006905469192188,
+     "oracle": 0.9027586182326116,
+     "choices": {
+      "execution": 3
+     },
+     "oracle_choices": {
+      "execution": 2,
+      "learning": 1
+     }
+    },
+    "minibatch_small": {
+     "learned": 0.07857486482130754,
+     "oracle": 0.11190823578618984,
+     "choices": {
+      "learning": 2,
+      "tools": 1
+     },
+     "oracle_choices": {
+      "learning": 3
+     }
+    },
+    "workspace": {
+     "learned": 0.04936709512658228,
+     "oracle": 0.049636370922879404,
+     "choices": {
+      "workspace": 3
+     },
+     "oracle_choices": {
+      "workspace": 2,
+      "learning": 1
+     }
+    },
+    "execution": {
+     "learned": 0.44150922446715385,
+     "oracle": 0.44150922446715385,
+     "choices": {
+      "execution": 3
+     },
+     "oracle_choices": {
+      "execution": 3
+     }
+    },
+    "backtrack_aggressive": {
+     "learned": 0.0001977903343856266,
+     "oracle": 0.04993207615660755,
+     "choices": {
+      "tools": 2,
+      "learning": 1
+     },
+     "oracle_choices": {
+      "execution": 2,
+      "weights": 1
+     }
+    },
+    "tools": {
+     "learned": 0.37450174683427945,
+     "oracle": 0.37450174683427945,
+     "choices": {
+      "tools": 3
+     },
+     "oracle_choices": {
+      "tools": 3
+     }
+    },
+    "weights": {
+     "learned": 0.21825588434716736,
+     "oracle": 0.24754717236583013,
+     "choices": {
+      "execution": 3
+     },
+     "oracle_choices": {
+      "execution": 2,
+      "learning": 1
+     }
+    },
+    "weights_small": {
+     "learned": 0.07957166546073878,
+     "oracle": 0.07957166546073878,
+     "choices": {
+      "weights": 3
+     },
+     "oracle_choices": {
+      "weights": 3
+     }
+    },
+    "none": {
+     "learned": 0.04528812052099813,
+     "oracle": 0.04528812052099813,
+     "choices": {
+      "tools": 3
+     },
+     "oracle_choices": {
+      "tools": 3
+     }
+    }
+   },
+   "n": 30
+  },
+  "b1p_test_inst": {
+   "pass": false,
+   "comparisons": {
+    "random": {
+     "mean": 0.13350771550924653,
+     "lower95_one_sided": 0.09089045950392928,
+     "n": 30
+    },
+    "best_fixed_strategy_tools": {
+     "mean": 0.04614011387641177,
+     "lower95_one_sided": -0.004356258325758365,
+     "n": 30
+    },
+    "scores_only": {
+     "mean": 0.0625464048113835,
+     "lower95_one_sided": 0.03325907825487584,
+     "n": 30
+    },
+    "shuffled_diagnosis": {
+     "mean": 0.09497564176449522,
+     "lower95_one_sided": 0.0324103461416315,
+     "n": 30
+    },
+    "round_robin": {
+     "mean": 0.10860653590233295,
+     "lower95_one_sided": 0.06736209438585099,
+     "n": 30
+    }
+   },
+   "learned_mean": 0.21756185169729012,
+   "controls_mean": {
+    "random": 0.08405413618804358,
+    "best_fixed_strategy_tools": 0.17142173782087836,
+    "scores_only": 0.15501544688590663,
+    "shuffled_diagnosis": 0.12258620993279493,
+    "round_robin": 0.10895531579495717
+   },
+   "reported_mean": {
+    "always_line_search": 0.13665064958653658,
+    "learned_behaviour_v2_only (ablation)": 0.20986746028067912
+   },
+   "reported_vs_learned": {
+    "always_line_search": {
+     "mean": 0.0809112021107535,
+     "lower95_one_sided": 0.03383877536458177,
+     "n": 30
+    },
+    "learned_behaviour_v2_only (ablation)": {
+     "mean": 0.007694391416610989,
+     "lower95_one_sided": 0.003057289500609366,
+     "n": 30
+    }
+   },
+   "oracle_mean": 0.23993491721222843,
+   "accuracy_vs_oracle": 0.6333333333333333,
+   "binomial_p_vs_1_6": 1.353011574119432e-08,
+   "per_family": {
+    "learning_low": {
+     "learned": 0.2250426010144273,
+     "oracle": 0.2266531780215096,
+     "choices": {
+      "tools": 3
+     },
+     "oracle_choices": {
+      "tools": 2,
+      "learning": 1
+     }
+    },
+    "learning_high": {
+     "learned": 0.5463389581406836,
+     "oracle": 0.7513190468505879,
+     "choices": {
+      "tools": 1,
+      "execution": 2
+     },
+     "oracle_choices": {
+      "learning": 1,
+      "tools": 1,
+      "execution": 1
+     }
+    },
+    "minibatch_small": {
+     "learned": 0.03022491159286363,
+     "oracle": 0.032624826842257565,
+     "choices": {
+      "learning": 3
+     },
+     "oracle_choices": {
+      "learning": 2,
+      "tools": 1
+     }
+    },
+    "workspace": {
+     "learned": 0.12327441010940088,
+     "oracle": 0.12383489441866724,
+     "choices": {
+      "workspace": 3
+     },
+     "oracle_choices": {
+      "learning": 1,
+      "tools": 1,
+      "workspace": 1
+     }
+    },
+    "execution": {
+     "learned": 0.2982881082466698,
+     "oracle": 0.30205289961653764,
+     "choices": {
+      "execution": 3
+     },
+     "oracle_choices": {
+      "weights": 1,
+      "execution": 2
+     }
+    },
+    "backtrack_aggressive": {
+     "learned": 0.053846858578450306,
+     "oracle": 0.059012283493844,
+     "choices": {
+      "tools": 1,
+      "execution": 1,
+      "weights": 1
+     },
+     "oracle_choices": {
+      "learning": 2,
+      "weights": 1
+     }
+    },
+    "tools": {
+     "learned": 0.5114002020076255,
+     "oracle": 0.5114002020076255,
+     "choices": {
+      "tools": 3
+     },
+     "oracle_choices": {
+      "tools": 3
+     }
+    },
+    "weights": {
+     "learned": 0.2613599016773786,
+     "oracle": 0.2613599016773786,
+     "choices": {
+      "execution": 3
+     },
+     "oracle_choices": {
+      "execution": 3
+     }
+    },
+    "weights_small": {
+     "learned": 0.08142808635872016,
+     "oracle": 0.08667745994719489,
+     "choices": {
+      "weights": 3
+     },
+     "oracle_choices": {
+      "tools": 1,
+      "weights": 2
+     }
+    },
+    "none": {
+     "learned": 0.04441447924668157,
+     "oracle": 0.04441447924668157,
+     "choices": {
+      "tools": 3
+     },
+     "oracle_choices": {
+      "tools": 3
+     }
+    }
+   },
+   "n": 30
+  }
+ },
+ "exploratory_unseen_types": {
+  "pass": false,
+  "comparisons": {
+   "random": {
+    "mean": 0.11312486867818151,
+    "lower95_one_sided": 0.09545909948809865,
+    "n": 6
+   },
+   "best_fixed_strategy_tools": {
+    "mean": 0.0,
+    "lower95_one_sided": 0.0,
+    "n": 6
+   },
+   "scores_only": {
+    "mean": 0.08698340705630003,
+    "lower95_one_sided": 0.03172249196796168,
+    "n": 6
+   },
+   "shuffled_diagnosis": {
+    "mean": 0.0,
+    "lower95_one_sided": 0.0,
+    "n": 6
+   },
+   "round_robin": {
+    "mean": 0.1323814229925139,
+    "lower95_one_sided": 0.08498737859993366,
+    "n": 6
+   }
+  },
+  "learned_mean": 0.16793259273055136,
+  "controls_mean": {
+   "random": 0.05480772405236981,
+   "best_fixed_strategy_tools": 0.16793259273055136,
+   "scores_only": 0.08094918567425131,
+   "shuffled_diagnosis": 0.16793259273055136,
+   "round_robin": 0.03555116973803743
+  },
+  "reported_mean": {
+   "always_line_search": 0.15257572549321752,
+   "learned_behaviour_v2_only (ablation)": 0.16793259273055136
+  },
+  "reported_vs_learned": {
+   "always_line_search": {
+    "mean": 0.015356867237333807,
+    "lower95_one_sided": 0.005249164698758464,
+    "n": 6
+   },
+   "learned_behaviour_v2_only (ablation)": {
+    "mean": 0.0,
+    "lower95_one_sided": 0.0,
+    "n": 6
+   }
+  },
+  "oracle_mean": 0.18924778883057858,
+  "accuracy_vs_oracle": 0.8333333333333334,
+  "binomial_p_vs_1_6": 0.0006644375857338818,
+  "per_family": {
+   "lr_decay_strong": {
+    "learned": 0.16793259273055136,
+    "oracle": 0.18924778883057858,
+    "choices": {
+     "tools": 6
+    },
+    "oracle_choices": {
+     "tools": 5,
+     "learning": 1
+    }
+   }
+  },
+  "n": 6
+ },
+ "lambda_cv": {
+  "full": 10.0,
+  "full_scores": {
+   "0.1": 0.18328833383589657,
+   "1.0": 0.18994115181675858,
+   "10.0": 0.19123560986422197,
+   "100.0": 0.1894912940740266,
+   "1000.0": 0.1820459897301553
+  },
+  "scores_only": 0.1,
+  "behaviour_v2": 0.1
+ },
+ "best_fixed_strategy": "tools",
+ "training_balance": {
+  "oracle_counts": {
+   "tools": 85,
+   "learning": 25,
+   "execution": 34,
+   "weights": 21,
+   "workspace": 15
+  },
+  "families": {
+   "learning_low": 18,
+   "execution": 18,
+   "tools": 18,
+   "weights": 18,
+   "none": 18,
+   "learning_high": 18,
+   "minibatch_small": 18,
+   "workspace": 18,
+   "backtrack_aggressive": 18,
+   "weights_small": 18
+  },
+  "n_train": 180
+ },
+ "cpu_s_analysis": 13.462377,
+ "note": "episode stage stopped at the 1,300 CPU-s sub-cap after all 180 training and 60 test episodes; exploratory unseen test incomplete (6 / 24, one type)"
+}

@@ -78,7 +78,7 @@ def meta_editors(n_feat=1):
 class Mechanism:
     def __init__(self, ctx, meta=None, feature_kind="behaviour", frozen_editors=False, editors=None):
         self.ctx, self.feature_kind = ctx, feature_kind
-        self.n_feat = len(DG.FEATURES) if feature_kind == "behaviour" else 1
+        self.n_feat = {"behaviour": len(DG.FEATURES), "full": len(DG.FULL_NAMES), "scores_only": 1}[feature_kind]
         self.meta = meta or MetaConfig.make()
         self.selector = SEL.LearnedSelector(self.n_feat)
         self.editors = editors if editors is not None else ED.make_editors(ctx, self.n_feat, frozen=frozen_editors)
