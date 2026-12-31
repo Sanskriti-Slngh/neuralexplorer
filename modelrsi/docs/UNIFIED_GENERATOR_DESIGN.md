@@ -145,7 +145,9 @@ Z_t = Resampler_ψ( {tok_l = MLP_ψ([sketch(G_A,l), sketch(G_B,l), sketch(m_l), 
 - **Effect:** the model attends to gradient structure the way a vision–language model attends to an image, instead of reading rounded numbers.
 - **Untrained version 0 (§7, step 3):** the bridge is off, and numbers enter through the weight-edit head and the value model's checks (§4.4–4.5), *not* through the prompt.
 
-### 4.4 Outputs: one typed language for all five categories
+### 4.4 Outputs: one typed language, generated from the operator registry
+The output language is **compiled from the operator registry (§9)**, not written around five categories. Today's registry holds the initial library: every existing setting plus the weight-edit operators below. The five categories survive only as **tags** on operators.
+
 The backbone thinks within a budget b (a generator setting), then emits a **proposal set** P_t = {m_1 … m_K} under grammar-constrained decoding. Each m is a list of up to 3 typed changes, or `none`.
 
 **Settings** (memory/workspace, tools, execution, learning, weights' hyperparameters):
@@ -293,7 +295,8 @@ The plan refactors ModelRSI; it does not create another system. Each step has te
 |---|---|---|---|
 | **0. Consolidate** | Merge `impl/modelrsi-headroom` into `impl/modelrsi`, coordinated with the other session, which owns that checkout. Move the generator into a package `mrsi/gen/`. Keep `ModelGenerator.propose(system, runs, log, seed)` so `improve`, `imp_at_k` and the verifier are unchanged. Keep the current generator as `gen/legacy.py` for comparison | everything | – |
 | **1. State** | `gen/state.py`: curves per kind and per concept; failed answers next to targets with the first wrong line (from `grade`); retention; update statistics from the recorder; gradient sketches through a `lifetime` hook (the HR branch already has `observe`) | recorder, grade, Reasoner.grads | no |
-| **2. Typed output** | `gen/grammar.py`: proposal = up to 3 typed changes with any legal value, or `none`. Constrained decoding with a logits processor in mlx-lm, or parse plus one repair turn. Compiles to `spec.Edit` / `Registry`. Thinking budget b as a generator setting | spec.SETTINGS checks, Registry | no |
+| **2a. Operator registry v2** | `mrsi/ops/` (experimenter side, outside the generator's editable space): versioned, append-only descriptors (§9.2). One descriptor for each existing setting operator, `weights.delta@1` and `weights.adam_steps@1`. A wrapper so that `spec.Registry`, `spec.Edit` and the verifier keep working unchanged. System description v2 with a `components` list; every existing system maps to it one to one (§9.4) | spec.Registry, spec.SETTINGS checks | no |
+| **2b. Typed output** | `gen/grammar.py`: proposal grammar **generated from the registry view** (§9.5). Level 1 (Apply) enabled. Level 2 (Compose) and Level 3 (Extend) are parsed and logged but **refused** (Extend refused unconditionally). Gap notes are logged. Constrained decoding, or parse plus one repair turn. Thinking budget b as a generator setting | registry v2 | no |
 | **3. Proposal set + ranker** | `gen/propose.py`: K candidates from one cached prefix, plus no-change and the fixed default. `gen/value.py`: Bayesian ridge on [hidden state, check features] with Thompson sampling. `gen/memory.py`: append-only experience store with retrieval | Task 10 `selector.py` mathematics; 7SF candidate set | ω online only |
 | **4. Gradient-direction weight edits** | `gen/weights.py`: directions D_adam, D_grad, D_proj, D_rep; scope; η grid; trust region; Taylor check. Applied to the LoRA adapter as a typed edit that stores the actual delta and the parent hashes. **No learned residual yet** (s = 0) | Adam state in `Learner`, `Reasoner.grads`; G1/7SF ideas | no |
 | **5. Learned parts** (only after steps 1–4 have produced experience data) | Numeric bridge ψ; residual R_ψ (zero-initialised, structured decoding); generator adapter φ by DPO; offline value-head training | H1 resampler design; 7SF verifier losses; EvoTune | yes |
@@ -310,6 +313,10 @@ Steps 1–4 contain **no trained component except the online value model**. They
 - a stored delta re-applied to its parent adapter reproduces the candidate exactly;
 - merging of functional duplicates works;
 - no sealed verifier verdict reaches the value model's training data;
+- `mrsi/gen/` contains no category names except through descriptor tags (a lint test);
+- the grammar regenerates when an operator is added to a test registry;
+- Compose and Extend proposals are refused with a logged reason;
+- no descriptor may declare an output that touches the verifier, acceptance criteria, budgets, ledgers, data roles or the registry's status transitions;
 - trust region respected;
 - no verifier data reachable from `gen/` (import and data-role test).
 
@@ -323,3 +330,133 @@ Steps 1–4 contain **no trained component except the online value model**. They
 1. Accept the 7S-shaped single generator (backbone + bridge + three heads + memory), and the order of steps 0–4 before anything is trained.
 2. Branch consolidation (step 0) touches the other session's checkout, so it needs your go-ahead and coordination with it.
 3. Backbone: keep Qwen3-1.7B (post-trained) for steps 1–4, so that implementation is separated from capability. A larger local model can be swapped in later behind the same interface.
+4. Extensible modification space (§9): accept the three capability levels, the descriptor and lifecycle design, and that only Level 1 is enabled in the first implementation. Level 2 needs a separate review. Level 3 stays refused until its sandbox and verification gate have been designed and reviewed.
+
+---
+
+## 9. An extensible modification space
+
+**Principle.** The five categories are the **initial library**, not the definition of what can change. The generator never sees a category list. It sees an **operator registry**, and every proposal is expressed in a language compiled from it. New operators join the registry only through an independent gate, and the gate itself is outside the generator's reach.
+
+**Why the current code cannot do this.** ModelRSI closes the space in two places:
+- `Registry.add` refuses any operator whose family is not one of the five fixed `FAMILIES` (`modelrsi/mrsi/verify/spec.py:122`);
+- `validate_system` refuses any system description with keys outside the fixed settings schema (`spec.py:63–71`).
+
+So a new mechanism cannot even be represented today.
+
+### 9.1 Three capability levels
+
+| Level | What the generator does | Example | Meaning comes from | Status in the first implementation |
+|---|---|---|---|---|
+| **1. Select / parameterise** | Applies a registered operator with arguments | `memory.replay = 0.4`; `weights.delta(scope = layers 20–27 down_proj, direction = D_proj, η = 3e-4)` | The operator's own code | **Enabled** |
+| **2. Compose** | Writes a program over registered operators: sequence, conditional on observable signals, schedule | "if replayed-example loss rose by > 0.1 since last seen, then replay 0.75, else 0.25"; "every chunk: 2 real Adam steps, then a D_proj edit on the top 4 layers" | Entirely the existing operators. No new code runs | Represented and parsed, **refused** until reviewed |
+| **3. Create** | Proposes a new operator: a descriptor plus an implementation | A new loss weighting computed by a small network from per-example signals; a new learning rule for a subset of adapter matrices; a new numerical transform of gradients | New code or new neural parameters | Represented in the schema, **refused unconditionally**; gate designed later |
+
+**How a verified composite enters the library.** A verified Level-2 program can be registered as a **macro operator** with its own descriptor, so the library grows without new primitives (the DreamCoder idea). Level 3 is the only level that adds new behaviour to the runtime.
+
+### 9.2 Operator descriptors: what the generator reasons about
+
+Every operator, built-in or created, is registered as an immutable, content-addressed descriptor:
+
+```
+name@version          e.g. weights.delta@1, memory.replay@1, macro.cond_replay@1
+kind                  setting | weight_edit | composite | module | rule | transform
+acts_on               hook points: select | loss_weights | update | lr | memory | answer | state slot (named)
+reads (inputs)        typed observable signals, e.g. per_example_loss, grad_sketch[l], adam_moments, prompt_text,
+                      replay_loss_rise. Never verifier data, never evaluation instances.
+writes (outputs)      typed effects, e.g. system field, adapter delta (bounded), runtime component, answer procedure
+parameters            typed schema with ranges, the source of the grammar for this operator
+constraints           preconditions; invariants (deterministic given seed; trust region; no I/O; no access outside reads)
+cost model            declared training / inference cost per application (FE or GPU-s; memory), checked by the runner
+reversibility         exact inverse, or snapshot plus restore; the runner refuses operators without one
+tests                 hashes of unit / property tests the implementation passed
+provenance            author (human | generator), parent proposal, verification record, code / parameter hash
+status                built_in | sandboxed | practice_passed | certified | retired     (append-only history)
+tags                  weights | memory | tools | execution | learning | ...   (reporting only, not structure)
+```
+
+**Two descriptors per operator.** Descriptors are written for the generator (rendered compactly into its prompt and embedded for the value model) and for the runner (enforced). The generator's view is filtered to operators whose status is `built_in` or `certified`.
+
+### 9.3 The registry: versioned, append-only, and outside the editable space
+
+- **Content-addressed and immutable.** Entries are keyed by name@version and hash. An entry never changes; a change is a new version. Every system pins the versions it uses, so old results stay reproducible.
+- **Lifecycle,** with every transition made by the **experimenter-side registrar**, never by the generator:
+
+  ```
+  proposed → sandboxed (static checks, tests, resource limits) → practice_passed (generator's practice pool)
+           → certified (independent verifier, own process, sealed data) → available
+           → retired (rollback or supersession; history kept)
+  ```
+
+- **Admission requirements for any operator:**
+  - **independently evaluated:** certified by the verifier on its own data;
+  - **resource-bounded:** the declared cost is enforced by the runner, and exceeding it aborts and rejects;
+  - **reversible:** an exact inverse or a snapshot;
+  - **isolated:** it reads only the declared observation fields, through a narrow interface object, with no file system, network, verifier handles or evaluation data.
+- **Outside the editable space, structurally:**
+  - the verifier (code, pools, acceptance criteria, statistics);
+  - compute budgets and ledgers;
+  - data roles;
+  - the registry's status transitions and the sandbox limits.
+
+  These are not fields of the system description. No descriptor may declare them as outputs, and the registrar rejects any such descriptor. The verifier's code hash is checked at each verification, extending H3's process boundary.
+
+### 9.4 The system description becomes open
+
+The system description changes from five fixed families to:
+
+```
+system = { base:       today's settings (state of the built-in setting operators, exactly as now),
+           components: [ {op: name@version, args, position at its hook point} ... ],
+           adapter:    pinned adapter + list of stored weight deltas (with parent hashes) }
+```
+
+- **Validation** goes through the registry: each component's arguments are checked against its descriptor's parameter schema.
+- **Compatibility:** every existing system is `base` with no components. Old hashes, results and preregistrations are unaffected, because the new form is a superset that maps old systems one to one.
+- **Runtime:** the learner, `answer` and `lifetime` gain **extension points** at the existing hooks: select, loss, update, lr, memory and answer, plus the `observe` signal hook. Components run there in declared order, through the isolation interface, under the runner's resource limits. Built-in behaviour is the empty component list, so it is unchanged.
+
+### 9.5 Proposal representation: room for extensions to the space itself
+
+```
+Proposal := { rationale, changes: [Change] (≤ 3), expected_gain, declared_cost, gaps: [Gap] }
+Change   := Apply(op@version, args)                        -- level 1
+          | Compose(program over Apply, if(signal ⋈ θ), schedule) -- level 2
+          | Extend(OperatorSpec)                            -- level 3
+          | None
+OperatorSpec := { descriptor (as 9.2, status = proposed),
+                  implementation: macro(program)
+                                | module(family from a vetted list, e.g. small MLP / attention over declared
+                                  inputs, with parameter budget and init = identity / zero output)
+                                | code(restricted DSL, later),
+                  justification, tests }
+Gap      := { observed failure signal, needed capability (hook, reads, writes), why no registered operator suffices }
+```
+
+- **The grammar is generated from the registry view.** Adding an operator adds productions automatically, with no change to the generator's code.
+- **In the first implementation:** Apply is enabled. Compose and Extend are parsed, logged and refused with a reason. Gaps are logged.
+
+### 9.6 Reasoning about missing capabilities
+
+To find gaps, the generator receives, besides the descriptors:
+- a **coverage map:** which hook points and signals the registered operators read and write;
+- **unaddressed failure signals:** signals in the evidence that no operator declares as a target;
+- **past failures** whose rationale named a missing capability.
+
+It may emit `Gap` records, in any proposal or on its own.
+- **While Level 3 is refused,** gaps are research output: precise, human-readable requests for new operators, which we can implement and register through the same gate.
+- **Later,** gaps seed Level-3 proposals.
+- **Gap reasoning can be measured without creating anything:** withhold a known operator from the registry (for example conditional replay) and check whether the generator names the missing capability. This is the "reach test" idea in the other session's report.
+
+### 9.7 Consequences for the unified generator (§4)
+
+- **Typed-edit head → operator-application head.** It decodes `Apply` (and later `Compose`/`Extend`) over descriptors, not over categories.
+- **The weight-edit head is not special in the architecture.** Its outputs are arguments of the registered operators `weights.delta@1` and `weights.adam_steps@1`. A future generator-created learning rule is another operator at the `update` hook.
+- **The value model includes descriptor features:** an embedding of each descriptor, plus its declared cost. A newly certified operator then gets a prior from similar operators instead of starting from nothing.
+- **Experience memory and statistics** are keyed by name@version.
+- **Generator self-modification (step 6)** becomes operators whose descriptors `act_on` the generator's own configuration and adapter. They pass through the same lifecycle and are judged against a frozen copy.
+
+### 9.8 Not implemented, by your instruction
+- **No unrestricted operator creation:** Extend is refused unconditionally.
+- **No code execution of generator-written implementations.**
+- **No new neural modules from the generator.**
+- **Level 2 waits for its own review,** because conditional programs change runtime behaviour even though they add no new code.
