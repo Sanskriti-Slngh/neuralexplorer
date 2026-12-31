@@ -1,0 +1,49 @@
+{
+ "curve": [
+  {
+   "step": 10,
+   "train_loss": 2.642178773880005,
+   "heldout_rel_error": 11.921667297681173
+  },
+  {
+   "step": 20,
+   "train_loss": 27.571500778198242,
+   "heldout_rel_error": 17.622647788789536
+  }
+ ],
+ "best_step": 10,
+ "heldout": {
+  "learned": 11.921667297681173,
+  "constant": 0.8733688973718219,
+  "adam_oracle_scale": 0.6457753678162893,
+  "hindsight_ls (lower bound)": 0.6372380389107598
+ },
+ "train_refs": {
+  "constant": 1.4417656965252728,
+  "adam_oracle_scale": 0.38121112172357796,
+  "hindsight_ls (lower bound)": 0.37017400821287544
+ },
+ "report": {
+  "report": {
+   "learned": 16.927014509836834,
+   "constant": 1.1132036811775632,
+   "adam_oracle_scale": 0.6948663708236482,
+   "hindsight_ls (lower bound)": 0.6852910766998926
+  },
+  "cuda": {
+   "learned": 10.20195703153257,
+   "constant": 0.42116527452513025,
+   "adam_oracle_scale": 0.3989586554191731,
+   "hindsight_ls (lower bound)": 0.3884628750383854
+  }
+ },
+ "transitions": {
+  "train": 198,
+  "select": 18,
+  "report": 18,
+  "cuda": 54
+ },
+ "weights": "/root/modelrsi/scripts/../../results/modelrsi/gen_artifacts/residual_v1_smoke.safetensors",
+ "weights_sha256": "2c52e40b5f7fbfd4fb7d389b769eacc717510f248b3f6dfd85fda31b3e2034b9",
+ "passes": false
+}

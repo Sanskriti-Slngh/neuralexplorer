@@ -1,0 +1,30 @@
+=== resumed: training phase T
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+=== t-residual-smoke Thu Dec 31 11:42:23 UTC 2026
+{"step": 10, "train_loss": 2.642178773880005, "heldout_rel_error": 11.921667297681173}
+{"step": 20, "train_loss": 27.571500778198242, "heldout_rel_error": 17.622647788789536}
+{
+ "report": {
+  "report": {
+   "learned": 16.927014509836834,
+   "constant": 1.1132036811775632,
+   "adam_oracle_scale": 0.6948663708236482,
+   "hindsight_ls (lower bound)": 0.6852910766998926
+  },
+  "cuda": {
+   "learned": 10.20195703153257,
+   "constant": 0.42116527452513025,
+   "adam_oracle_scale": 0.3989586554191731,
+   "hindsight_ls (lower bound)": 0.3884628750383854
+  }
+ },
+ "passes": false
+}
+=== t-residual Thu Dec 31 11:42:35 UTC 2026
+{"step": 250, "train_loss": 0.5454633831977844, "heldout_rel_error": 0.8656992663939794}
+{"step": 500, "train_loss": 1.004341721534729, "heldout_rel_error": 1.0132595896720886}
+{"step": 750, "train_loss": 0.7400376200675964, "heldout_rel_error": 0.8750718898243375}
+{"step": 1000, "train_loss": 1.716315746307373, "heldout_rel_error": 0.937931701540947}
+{"step": 1250, "train_loss": 0.5978638529777527, "heldout_rel_error": 0.8617248452372022}
+{"step": 1500, "train_loss": 0.6975787878036499, "heldout_rel_error": 0.8877742422951592}
+{"step": 1750, "train_loss": 0.9235925674438477, "heldout_rel_error": 1.0477387474642859}
