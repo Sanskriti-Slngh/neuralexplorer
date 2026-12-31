@@ -38,3 +38,11 @@ G1 is the key test. A model that always answers "learning rate" is right for som
 **If G1 or G3 fails:** the main experiment does not start with this proposer. Options go to the user: a larger proposal model, a clearer report, or category-by-category testing.
 
 **Cap:** 6,000 GPU-seconds.
+
+---
+**Amendment 1 (2026-12-30, before any learner was run or any proposal made).** By the user's decision this is a **stand-alone component experiment**. It does not continue the v2 validation, which
+[failed](../../env_v2/difficulty/REPORT.md) and stays failed.
+- It uses v2 as it is, all 7 kinds. It asks whether Qwen reads a report correctly, which does not require a validated environment. Results say nothing about whether v2 is suitable for judging transfer.
+- Known from that check: unseen problems are near zero in 5 of 7 kinds, so transfer adds little to utility here. G0 measures whether each fault does harm on v2 regardless.
+- Criteria, faults, reports and analysis are unchanged. The verdict is recorded once and cannot be rewritten (`mrsi/gate.py`).
+- Whatever the result, no further experiment starts automatically.

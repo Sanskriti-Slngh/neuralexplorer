@@ -41,7 +41,9 @@ CAP = 7200
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
-        kinds = json.load(open(f"{OUT}/kinds.json"))
+        from mrsi.gate import open_experiment
+        open_experiment("h3/validation")
+        kinds = None
         led = Ledger(f"{OUT}/gpu_ledger.jsonl", CAP)
         led.check(600)
         t = time.perf_counter()

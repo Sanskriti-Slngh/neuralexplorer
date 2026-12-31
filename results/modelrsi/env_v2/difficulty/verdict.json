@@ -1,0 +1,11 @@
+{
+ "passed": false,
+ "criteria": {
+  "D0": true,
+  "D1": true,
+  "D2": true,
+  "D3": false,
+  "D4": false
+ },
+ "prereg_sha256": "a6fa9c440522596f95c43b782acb75a69d6c5bded02eb11e1b3d24df2bbdeade"
+}

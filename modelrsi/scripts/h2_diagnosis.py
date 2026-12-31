@@ -30,10 +30,12 @@ DETAIL = ("scores", "signals", "signals_and_probes")
 
 
 def runs():
+    from mrsi.gate import open_experiment
+    open_experiment("h2/diagnosis")
     from mrsi.evaluate import real_evaluator
     from mrsi.ledger import Ledger
     led = Ledger(f"{OUT}/gpu_ledger.jsonl", 6000)
-    ev = real_evaluator(f"{OUT}/cache", json.load(open(f"{OUT}/kinds.json")))
+    ev = real_evaluator(f"{OUT}/cache", None)
     todo = [(f"{n}|{u}", s, u) for u in UNITS for n, s in LEARNERS.items()] + [(f"{n}+{p}|{u}", changed(s, *e), u) for u in UNITS for n, s in LEARNERS.items() for p, e in PROBES.items()]
     slim = {}
     for key, s, u in todo:
@@ -52,6 +54,8 @@ def probes(R, name, units):
 
 
 def ask():
+    from mrsi.gate import open_experiment
+    open_experiment("h2/diagnosis")
     from mrsi.llm import LocalLLM
     R, jobs, meta = json.load(open(f"{OUT}/runs.json")), [], []
     for n, s in LEARNERS.items():
@@ -109,6 +113,9 @@ def analyse():
     o["criteria"] = {"G0": [len(real), len(real) >= 6], "G1": [f["right category"], f["same, reports swapped"], f["p category"], f["p category"] < .05],
                      "G2": [f["right category"], round(chance["category"], 3), f["right category"] >= chance["category"] + .10], "G3": [f["usable"], f["usable"] >= .8]}
     json.dump(o, open(f"{OUT}/report.json", "w"), indent=1)
+    if "--dry" not in sys.argv:
+        from mrsi.gate import record_verdict
+        record_verdict("h2/diagnosis", {k: bool(v[-1]) for k, v in o["criteria"].items()})
     for k, v in o.items():
         print(k, json.dumps(v))
 

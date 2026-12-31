@@ -17,6 +17,8 @@ JOBS = [(f, k, s) for s in range(1000, 1004) for f, k in KINDS]
 
 
 def run():
+    from mrsi.gate import open_experiment
+    open_experiment("env_v2/difficulty")
     from mrsi.checker import generate_checked
     from mrsi.learner import Learner
     from mrsi.ledger import Ledger, append, rows

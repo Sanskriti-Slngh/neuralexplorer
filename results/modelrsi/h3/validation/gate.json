@@ -1,0 +1,1 @@
+{"requires": ["env_v2/difficulty"], "why": "As written, this validation was to follow a passed difficulty check. It stays blocked until the user decides otherwise in a new preregistration."}
