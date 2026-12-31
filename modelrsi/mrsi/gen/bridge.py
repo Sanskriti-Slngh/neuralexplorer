@@ -44,6 +44,15 @@ class NumericBridge(nn.Module):
         return self.scale * self.out(z)
 
 
+BASE_TOKEN = "\n"        # soft tokens = this token's embedding + the bridge's output: never an all-zero input vector (at initialisation
+                         # they are exactly this token), which the CUDA backend's normalisation backward turns into NaN
+
+
+def soft_tokens(bridge, embed_tokens, tok, numeric, snapshot=0):
+    base = embed_tokens(mx.array(tok.encode(BASE_TOKEN, add_special_tokens=False)[:1]))       # [1, d]
+    return base + bridge(numeric, snapshot).astype(base.dtype)
+
+
 def with_soft_tokens(embed_tokens, ids, soft):
     """Input embeddings for generation: [soft tokens ; token embeddings of the prompt] (mlx-lm generate_step(input_embeddings=...))."""
     return mx.concatenate([soft.astype(embed_tokens.weight.dtype), embed_tokens(mx.array(ids))], axis=0)

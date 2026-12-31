@@ -244,7 +244,8 @@ def think(model, tok, j, prefix_cache=None):
     t0 = time.perf_counter()
     if after is not None and j.get("numeric"):
         num = {k: __import__("numpy").array(v, dtype="float32")[None] for k, v in j["numeric"].items()}
-        soft = BRIDGE[0](num, 0)
+        from mrsi.gen.bridge import soft_tokens
+        soft = soft_tokens(BRIDGE[0], model.model.embed_tokens, tok, num, 0)
         cache, reused = _prefill_soft(model, prefix_cache, ids, soft, after)
         T["soft_tokens"] = int(soft.shape[0])
         ids = list(ids) + [0] * int(soft.shape[0]) + list(after)          # positions only (for the accounting below)
@@ -303,7 +304,8 @@ def embed_job(model, tok, j):
     pre, after = _ids(tok, j["prefix"], False)
     if after is not None and j.get("numeric"):                         # the same numbers, through the bridge, as in the proposal
         num = {k: __import__("numpy").array(v, dtype="float32")[None] for k, v in j["numeric"].items()}
-        cache, _ = _prefill_soft(model, None, pre, BRIDGE[0](num, 0), after + [after[-1]])
+        from mrsi.gen.bridge import soft_tokens
+        cache, _ = _prefill_soft(model, None, pre, soft_tokens(BRIDGE[0], model.model.embed_tokens, tok, num, 0), after + [after[-1]])
     else:
         pre = list(pre) + list(after or [])
         cache = make_prompt_cache(model)

@@ -74,13 +74,18 @@ def _arrays(it):
     return (mx.array(n["hs_gram"][it["t"]].astype(np.float64).astype(np.float32)), mx.array(n["hs_b"][it["t"]]), mx.array(n["hs_dd"][it["t"]]))
 
 
-def references(items):
-    """Errors of: zero edit (=1), the constant mean coefficients, the best single-scale Adam step (oracle per tensor)."""
-    C = np.mean([it["num"]["hs_coef"][it["t"]] for it in items], axis=0)
-    out = {"constant": [], "adam_oracle_scale": [], "hindsight_ls (lower bound)": []}
+def references(items, C_train=None):
+    """Errors of: the CONSTANT edit = mean coefficients of the TRAINING transitions (the head's own c_const; the gate baseline), the
+    same constant fitted on the evaluated items themselves (an oracle constant; reported only), the best single-scale Adam step (oracle
+    per tensor), and the per-transition least-squares fit (lower bound). Fix (2026-12-31): the gate used to compare against the oracle
+    constant fitted on the test items, which leaks the evaluation data into the baseline."""
+    C_eval = np.mean([it["num"]["hs_coef"][it["t"]] for it in items], axis=0)
+    C = C_eval if C_train is None else C_train
+    out = {"constant": [], "constant_fitted_on_eval (oracle)": [], "adam_oracle_scale": [], "hindsight_ls (lower bound)": []}
     for it in items:
         G, b, dd = _arrays(it)
         out["constant"].append(float(rel_error(mx.array(C), G, b, dd)))
+        out["constant_fitted_on_eval (oracle)"].append(float(rel_error(mx.array(C_eval), G, b, dd)))
         a = mx.zeros_like(b)
         alpha = b[..., 0] / mx.maximum(G[..., 0, 0], 1e-30)
         a = mx.concatenate([alpha[..., None], mx.zeros_like(b[..., 1:])], axis=-1)
@@ -115,5 +120,6 @@ def train(train_items, test_items, steps=2000, lr=1e-3, bs=16, seed=0, eval_ever
                     head.save_weights(out_path)
     if out_path and best:
         head.load_weights(out_path)
-    ref_te, _ = references(test_items)
-    return head, {"curve": curve, "best_step": best[1] if best else None, "heldout": {"learned": best[0] if best else None, **ref_te}, "train_refs": ref_tr}
+    ref_te, _ = references(test_items, C)
+    return head, {"curve": curve, "best_step": best[1] if best else None, "heldout": {"learned": best[0] if best else None, **ref_te}, "train_refs": ref_tr,
+                  "c_const_train": C.tolist()}

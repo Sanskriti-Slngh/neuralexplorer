@@ -17,7 +17,7 @@ import mlx.nn as nn
 import mlx.optimizers as optim
 import numpy as np
 
-from .bridge import NumericBridge
+from .bridge import NumericBridge, soft_tokens
 from .numeric_qa import QUESTIONS, TEMPLATE, stats_features, text_of
 
 
@@ -51,12 +51,13 @@ def _batch(model, tok, bridge, items, nums, text=False, shuffle=None):
         parts = [emb(ids)]
         if not text:
             src = shuffle[id(it)] if shuffle else (it["stream"], s)
-            parts.insert(0, bridge(nums[src[0]], src[1]).astype(parts[0].dtype))
+            parts.insert(0, soft_tokens(bridge, emb, tok, nums[src[0]], src[1]).astype(parts[0].dtype))
         x = mx.concatenate(parts, axis=0)
         seqs.append(x)
         last.append(x.shape[0] - 1)
     L = max(x.shape[0] for x in seqs)
-    E = mx.stack([mx.concatenate([x, mx.zeros((L - x.shape[0], x.shape[1]), x.dtype)]) if x.shape[0] < L else x for x in seqs])
+    pad = emb(mx.array([tok.eos_token_id]))                              # padding = a real token embedding, never zeros (see bridge.BASE_TOKEN)
+    E = mx.stack([mx.concatenate([x, mx.repeat(pad, L - x.shape[0], axis=0).astype(x.dtype)]) if x.shape[0] < L else x for x in seqs])
     return E, mx.array(last)
 
 

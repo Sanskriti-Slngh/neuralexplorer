@@ -295,7 +295,8 @@ def t_residual(steps=2000, smoke=False):
         import mlx.core as mx
         import numpy as np
         err = lambda items: float(np.mean([float(RS.rel_error(head(RS.tokens_of(x["num"], x["s"])), *RS._arrays(x))) for x in items])) if items else None
-        rep["report"] = {k: {"learned": err(T[k]), **RS.references(T[k])[0]} for k in ("report", "cuda") if T[k]}
+        C = np.array(rep["c_const_train"], np.float32)
+        rep["report"] = {k: {"learned": err(T[k]), **RS.references(T[k], C)[0]} for k in ("report", "cuda") if T[k]}
     finally:
         led.charge(f"T/{'smoke' if smoke else 'residual'}", time.perf_counter() - t)
     cu = rep["report"].get("cuda")
