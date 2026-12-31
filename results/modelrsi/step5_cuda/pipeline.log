@@ -1,0 +1,7 @@
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+=== d2-base-smoke Thu Dec 31 10:23:13 UTC 2026
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 325.32it/s]
+base 0 64
+=== d2-base Thu Dec 31 10:24:23 UTC 2026
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 230.00it/s]
+base 0 0
