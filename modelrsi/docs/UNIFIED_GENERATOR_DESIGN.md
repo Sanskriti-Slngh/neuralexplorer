@@ -107,7 +107,7 @@ The failures come from how the generator was implemented, not from using a pretr
 
 ### 4.1 What it is
 **One generator, G = (backbone, bridge, heads, memory, configuration).**
-- **Backbone:** a frozen pretrained language model. Qwen3-1.7B (post-trained) now; swappable. It optionally carries a small trainable **generator adapter φ**.
+- **Backbone:** a frozen pretrained language model. Qwen3-1.7B (post-trained) now; swappable. It optionally carries a small trainable **generator adapter φ**. It is a **separate model** from the learner (Qwen3-1.7B-Base + LoRA). The two share an architecture, not weights.
 - **Numeric bridge ψ:** turns gradients and numbers into **soft tokens**, which the backbone attends to.
 - **Heads,** reading the backbone's hidden states:
   - **typed-edit head:** constrained decoding of typed changes;
@@ -115,7 +115,9 @@ The failures come from how the generator was implemented, not from using a pretr
   - **value head ω:** predicted verified gain with uncertainty.
 - **Experience memory:** past situations, proposals and outcomes.
 
-These are one model: one forward pass of the backbone serves every head. It is not two generators side by side.
+These are one generator, not two generators side by side.
+- **Not literally one forward pass.** The shared prompt (evidence, soft tokens, experience) is **prefilled once**. Each of the K candidates is then decoded, and scored by the value head, from that cached prefix. So the cost is one prefill plus K short cached decodes plus K short scoring passes.
+- **Not the learner's weights.** The generator's backbone is a separate model from the learner (see the backbone note in §4.1 and §6).
 
 ### 4.2 Inputs
 The state s_t = (E_t, N_t, σ_t, H_t):
@@ -161,14 +163,25 @@ The backbone thinks within a budget b (a generator setting), then emits a **prop
   ΔW_l = Π_τ( η_k · D_j,l + s_l · R_ψ(h_t, q_i)_l ),   l ∈ S.
 
   Here η_k sits on a log grid; Π_τ is the trust region ‖ΔW_l‖ ≤ τ‖W_l‖; and R_ψ is the **learned residual**. R_ψ is decoded H1-style: latent query q_i → one row of A and one column of B per module, with s_l initialised to **0**.
-- **At s = 0** the head is exactly "η more Adam-like steps along a chosen direction on a chosen scope". That is G1's identity-at-start property, without its per-coordinate cost.
-- Weight edits are **applied to the LoRA adapter and verified like any other change.** They are recorded as a typed edit whose payload is the direction, scope, scale and seed. Being reproducible, the payload stores no tensors.
+- **At s = 0**, `D_adam` with η = lr is **exactly one Adam step**. That holds only if its moments are the learner's moments *after* folding in the current gradient: m_t, v_t, bias correction 1 − β^t at the current t, and the same per-step clipping (`learner.py:45`).
+  - **Larger η is not "several Adam steps".** k real steps take k new gradients at k new points, update m and v each time, change the bias correction, clip at every step and follow the warm-up schedule. η·D_adam is one long step along frozen moments, so the two agree only to first order for small steps.
+  - **"k Adam steps" is therefore its own candidate type,** produced by actually running k steps on practice data. The fixed default is one such real continuation, not a scaled direction.
+  - **Optimiser state after an edit is part of the edit.** The edit says whether the moments are kept, reset, or updated as if the step had been taken. Otherwise the next Adam steps use moments that no longer match the weights.
+- Weight edits are **applied to the LoRA adapter and verified like any other change.** They are recorded as a typed edit that **stores the actual delta**: ΔA, ΔB per module in the scope, at most about one adapter's size (14 MB), together with hashes of the parent adapter, the optimiser state and the gradient-input batch.
+- Direction, scope, scale and seed alone do not reproduce an edit. The direction depends on the exact parent weights, the optimiser state (m, v, t) and the examples the gradient was taken on, and Metal floating-point reductions need not be bitwise repeatable across runs or library versions.
+- The verifier, rollback and audit must apply *the tensor that was proposed*, not a recomputation of it.
 
 **No-change and the fixed default** are always members of P_t. The default is the current system with one more Adam chunk. In 7SF a single constant edit (C1) beat every policy, including the oracle best-of-8 (TASK7SF:20), so:
 - a learned proposal must beat the default to be worth anything;
 - the default can later be a *learned constant* edit, C1's analogue, fitted across practice concepts.
 
-**Diversity is structural, not sampled.** 7SF's six hypothesis decoders produced nearly collinear edits (cosine 0.97, all at τ, TASK7SF:191) because every hypothesis went through the same frozen heads. Here candidates differ in direction operator D_j, scope S and scale η_k, which are orthogonal axes by construction.
+**Diversity is structural, not sampled.** 7SF's six hypothesis decoders produced nearly collinear edits (cosine 0.97, all at τ, TASK7SF:191) because every hypothesis went through the same frozen heads. Here candidates differ in direction operator D_j, scope S and scale η_k. **That does not guarantee they behave differently:**
+- D_adam and D_grad are nearly parallel when v is roughly uniform;
+- different scopes can change outputs in the same way;
+- scales inside the trust region can saturate to the same effect;
+- setting changes can be inert.
+
+So diversity is **measured, not assumed.** Each candidate's per-example loss change on a small probe batch (shared with the cheap checks) gives a behaviour vector. Candidates whose behaviour vectors correlate above a threshold with an earlier candidate are merged before any measured check, and the effective number of distinct candidates is logged per generation.
 
 **Explicit learning-rate grid.** 7SF's learned gradient-step size stayed near zero (|η| ≈ 0.007 ‖W‖). The η grid is explicit and chosen by the model or the ranker, not learned from zero.
 
@@ -194,7 +207,9 @@ For each candidate m_i:
   - The value model learns when to trust them.
 
 ### 4.6 Learning from experience
-After each outcome y (practice gain at equal compute, later the verifier's verdict on submitted edits):
+After each **practice** outcome y: the gain at equal compute measured on the generator's own practice pool.
+
+**Sealed verifier verdicts are never a training signal.** They are logged for the experimenter only. Learning from them repeatedly would make the verifier's pools and statistics an optimisation target: the generator would learn what passes this verifier rather than what improves learning, which is adaptive overfitting to the holdout. Fresh units per call reduce this risk but do not remove it, because the acceptance rule and its noise are fixed. Practice and sealed roles stay separate, as in Task 10 (`verify.py:53–69`) and the ModelRSI verifier's pools.
 1. **Online, every outcome:** a rank-1 Bayesian update of (ω_μ, Σ_ω), with Task 10's selector mathematics. It is cheap and calibrated, and it learns which kinds of proposal pay off in which states.
    - Learning online, from states along the whole trajectory, answers Task 8's failure: a proposer trained only at the starting weights passed 100% there and 0.5% after drift 0.05 (TASK8_REPORT:311).
 2. **Retrieval:** (s_t, m_i, y_i) is appended to the experience memory. Similar past cases are shown in later prompts, which is in-context learning from outcomes.
@@ -257,7 +272,8 @@ Let one generation cost C = C_prop + C_rank + C_check + C_verify. Today C_check 
   - execution-only re-scores on the cached adapter for answering changes, 22–43 GPU-s;
   - short practice runs only for training changes.
 - **Verification:** at most one submission per generation, as now.
-- **Model residency:** keep the backbone resident. Use a persistent server as in H2, or co-locate it with the learner: two 1.7B models in bf16 are about 7 GB, which fits in 16 GB. This removes per-call loading.
+- **Model residency:** keep the generator's backbone resident, as a persistent server as in H2 or in the learner's process. That removes per-call loading. These are **two separate models**, Qwen3-1.7B-Base (learner) and Qwen3-1.7B post-trained (generator), about 7 GB in bf16 together, which fits in 16 GB.
+- **Truly shared weights would be a different design.** The generator would run on the learner's own Base model with a separate generator adapter. That saves memory, lets the generator read the learner's activations directly, and would let the same learning machinery later improve the generator. It costs the post-trained model's instruction following, unless the generator adapter is trained first. This is not proposed for steps 1–4, and nothing in the design depends on sharing.
 - **Gradient tokens:**
   - built from gradients already computed in training;
   - sketched once per chunk, 84 modules × 8×8;
@@ -279,7 +295,7 @@ The plan refactors ModelRSI; it does not create another system. Each step has te
 | **1. State** | `gen/state.py`: curves per kind and per concept; failed answers next to targets with the first wrong line (from `grade`); retention; update statistics from the recorder; gradient sketches through a `lifetime` hook (the HR branch already has `observe`) | recorder, grade, Reasoner.grads | no |
 | **2. Typed output** | `gen/grammar.py`: proposal = up to 3 typed changes with any legal value, or `none`. Constrained decoding with a logits processor in mlx-lm, or parse plus one repair turn. Compiles to `spec.Edit` / `Registry`. Thinking budget b as a generator setting | spec.SETTINGS checks, Registry | no |
 | **3. Proposal set + ranker** | `gen/propose.py`: K candidates from one cached prefix, plus no-change and the fixed default. `gen/value.py`: Bayesian ridge on [hidden state, check features] with Thompson sampling. `gen/memory.py`: append-only experience store with retrieval | Task 10 `selector.py` mathematics; 7SF candidate set | ω online only |
-| **4. Gradient-direction weight edits** | `gen/weights.py`: directions D_adam, D_grad, D_proj, D_rep; scope; η grid; trust region; Taylor check. Applied to the LoRA adapter as a typed, reproducible edit. **No learned residual yet** (s = 0) | Adam state in `Learner`, `Reasoner.grads`; G1/7SF ideas | no |
+| **4. Gradient-direction weight edits** | `gen/weights.py`: directions D_adam, D_grad, D_proj, D_rep; scope; η grid; trust region; Taylor check. Applied to the LoRA adapter as a typed edit that stores the actual delta and the parent hashes. **No learned residual yet** (s = 0) | Adam state in `Learner`, `Reasoner.grads`; G1/7SF ideas | no |
 | **5. Learned parts** (only after steps 1–4 have produced experience data) | Numeric bridge ψ; residual R_ψ (zero-initialised, structured decoding); generator adapter φ by DPO; offline value-head training | H1 resampler design; 7SF verifier losses; EvoTune | yes |
 | **6. Self-modification** (later) | Generator family editable; verifier's generator-level test; imp@k against a frozen copy | Task 10 `mechanism.py` | – |
 
@@ -289,7 +305,11 @@ Steps 1–4 contain **no trained component except the online value model**. They
 - stub language model and tiny model (as `tests/conftest.py`);
 - grammar round-trips;
 - `none` and fixed-default members are always present;
-- weight edit with s = 0 equals a plain Adam continuation;
+- `D_adam` at η = lr with post-update moments equals one real Adam step, bit for bit;
+- the "k Adam steps" candidate equals k real `Learner.update_weights` calls;
+- a stored delta re-applied to its parent adapter reproduces the candidate exactly;
+- merging of functional duplicates works;
+- no sealed verifier verdict reaches the value model's training data;
 - trust region respected;
 - no verifier data reachable from `gen/` (import and data-role test).
 
