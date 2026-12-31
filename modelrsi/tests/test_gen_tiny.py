@@ -1,0 +1,138 @@
+"""Unified generator on the tiny random model (GPU, seconds): weight operators, learner hooks, numeric state, the model interface."""
+import copy
+import random
+
+import mlx.core as mx
+import pytest
+from mlx.utils import tree_flatten
+
+from mrsi import evaluate as E
+from mrsi.learner import Learner
+from mrsi.lifetime import Budget, run_lifetime
+from mrsi.ops import builtin as B
+from mrsi.ops.builtin import default_registry
+from mrsi.ops.registry import RegistryError, edit_for
+from mrsi.ops.runtime import Ctx, ResourceExceeded
+from mrsi.system import SystemLearner, numeric_snapshot
+from mrsi.tasks import Example
+from mrsi.verify.spec import BASE
+
+SMALL = Budget(chunks=2, chunk=8, updates=2, batch=4, n_iid=2, n_ood=2)
+CONCEPTS = [("math", "train", 1, "ops")]
+
+
+def with_component(op, args, base=None):
+    s = copy.deepcopy(base or BASE)
+    return default_registry().apply(s, edit_for(s, [(op, args)]))
+
+
+def exs(n=8):
+    return [Example(f"### Problem\nCompute {i} plus {i}.\n### Solution\n", f"{i} + {i} = {2 * i}\nAnswer: {2 * i}\n", str(2 * i), "iid", None) for i in range(n)]
+
+
+def same(a, b):
+    A, Bt = dict(tree_flatten(a)), dict(tree_flatten(b))
+    return set(A) == set(Bt) and all(bool(mx.array_equal(A[k], Bt[k])) for k in A)
+
+
+def test_numeric_state_is_observation_only(tiny, monkeypatch):
+    a = run_lifetime(tiny, SystemLearner(copy.deepcopy(BASE), 0), CONCEPTS, 0, SMALL, retention=False, log=lambda *_: None)
+    monkeypatch.setattr("mrsi.system.numeric_snapshot", lambda *x, **k: {})
+    b = run_lifetime(tiny, SystemLearner(copy.deepcopy(BASE), 0), CONCEPTS, 0, SMALL, retention=False, log=lambda *_: None)
+    assert a["concepts"][0]["losses"] == b["concepts"][0]["losses"] and a["concepts"][0]["curve"] == b["concepts"][0]["curve"]
+    monkeypatch.undo()
+    L = SystemLearner(copy.deepcopy(BASE), 0)
+    run_lifetime(tiny, L, CONCEPTS, 0, SMALL, retention=False, log=lambda *_: None, scoring=False)
+    assert len(L.numeric) == SMALL.chunks and L.numeric[-1]["sketch"].shape[1:] == (2, 64) and L.numeric[-1]["stats"][:, 0].max() > 0
+
+
+def test_direction_step_adam_advance_is_exactly_one_learner_adam_step(tiny):
+    s = with_component("weights.direction_step@1", {"direction": "adam", "scope": "all", "modules": "all", "eta": 1e-3, "opt_state": "advance"})
+    tiny.reset(0)
+    L, pool, hist = SystemLearner(s, 0), exs(), [[] for _ in range(8)]
+    per, g = tiny.grads(pool[:4], [1.0] * 4)
+    new, _ = L.update_weights(tiny.adapter(), g, 1e-3)
+    tiny.set_adapter(new)
+    start, opt = tiny.adapter(), copy.copy(L.opt)
+    t0 = opt["t"]
+    L.chunk_end(tiny, pool, hist, 0, 0, 1, None)                     # the component: one Adam step at eta on its own batch
+    after = tiny.adapter()
+    tiny.set_adapter(start)
+    L2 = SystemLearner(copy.deepcopy(BASE), 0)
+    L2.opt = opt
+    rng = random.Random("direction_step/0/0")
+    k = min(8, BASE["learning"]["batch"])                            # the component's batch: the system's batch size
+    batch = [pool[i] for i in sorted(rng.sample(range(8), k))]
+    _, g2 = tiny.grads(batch, [1.0] * k)
+    expect, _ = Learner.update_weights(L2, start, g2, 1e-3)
+    assert same(after, expect) and L.opt["t"] == t0 + 1
+    assert L.components.log[-1]["delta_sha256"] and L.components.log[-1]["direction"] == "adam"
+
+
+def test_direction_step_keeps_moments_and_respects_the_trust_region(tiny):
+    s = with_component("weights.direction_step@1", {"direction": "grad", "scope": "early", "modules": "mlp", "eta": 1e-2, "opt_state": "keep"})
+    tiny.reset(0)
+    L = SystemLearner(s, 0)
+    before = dict(tree_flatten(tiny.adapter()))
+    L.chunk_end(tiny, exs(), [[] for _ in range(8)], 0, 0, 0, None)
+    after = dict(tree_flatten(tiny.adapter()))
+    changed = [k for k in before if not bool(mx.array_equal(before[k], after[k]))]
+    assert changed and all("mlp" in k for k in changed) and L.opt is None        # only the chosen scope moved; moments untouched
+    for k in changed:
+        d, p = after[k] - before[k], before[k]
+        assert float(mx.sqrt((d * d).sum())) <= B.TAU * (float(mx.sqrt((p * p).sum())) + 1e-3 * p.size ** 0.5) * 1.0001
+
+
+def test_adam_steps_are_real_updates_and_resources_are_bounded(tiny):
+    n0 = tiny.counters["updates"]
+    run_lifetime(tiny, SystemLearner(copy.deepcopy(BASE), 0), CONCEPTS, 0, SMALL, retention=False, log=lambda *_: None, scoring=False)
+    plain = tiny.counters["updates"] - n0
+    n1 = tiny.counters["updates"]
+    run_lifetime(tiny, SystemLearner(with_component("weights.adam_steps@1", {"k": 2}), 0), CONCEPTS, 0, SMALL, retention=False, log=lambda *_: None, scoring=False)
+    assert tiny.counters["updates"] - n1 == plain + 2 * SMALL.chunks
+    d = default_registry().descriptor("weights.adam_steps@1")
+    ctx = Ctx(d, tiny, None, update=lambda: None)
+    for _ in range(d.cost["extra_updates"]):
+        ctx.update()
+    with pytest.raises(ResourceExceeded):
+        ctx.update()
+
+
+def test_init_from_starts_every_stream_from_the_stored_adapter(tiny, tmp_path, monkeypatch):
+    monkeypatch.setattr(B, "ARTIFACT_ROOTS", [str(tmp_path)])
+    tiny.reset(3)
+    stored = {k: v + 0.01 for k, v in tree_flatten(tiny.adapter())}
+    mx.save_safetensors(str(tmp_path / "a.safetensors"), stored)
+    ref = {"path": str(tmp_path / "a.safetensors"), "sha256": B.file_sha256(str(tmp_path / "a.safetensors"))}
+    s = with_component("weights.init_from@1", {"tensor": ref, "scale": 1.0})
+    tiny.reset(0)
+    L = SystemLearner(s, 0)
+    L.adapter_init(tiny)
+    assert same(tiny.adapter(), __import__("mlx.utils", fromlist=["x"]).tree_unflatten(list(stored.items())))
+    with pytest.raises(RegistryError):
+        with_component("weights.init_from@1", {"tensor": {**ref, "sha256": "0" * 64}, "scale": 1.0})
+    monkeypatch.setattr(B, "ARTIFACT_ROOTS", [str(tmp_path / "elsewhere")])
+    with pytest.raises(RegistryError):
+        with_component("weights.init_from@1", {"tensor": ref, "scale": 1.0})
+
+
+def test_evaluator_records_components_and_numeric_state(tiny, tmp_path, monkeypatch):
+    monkeypatch.setattr(E, "N", 2)
+    monkeypatch.setattr(E, "Budget", lambda **kw: Budget(chunks=2, chunk=8, updates=2, batch=8, n_iid=2, n_ood=2))
+    real = E.answer
+    monkeypatch.setattr(E, "answer", lambda r, p, s, st, seed, **kw: real(r, p, {**s, "execution": {**s["execution"], "max_tokens": 16}}, st, seed, **kw))
+    ev = E.Evaluator(tiny, str(tmp_path))
+    plain = ev.run(copy.deepcopy(BASE), "diagnosis", 0)
+    comp = ev.run(with_component("weights.adam_steps@1", {"k": 1}), "diagnosis", 0)
+    assert plain["applied"] == [] and comp["cost_train"] > plain["cost_train"]
+    num = E.load_numeric(comp["numeric_path"])
+    assert num["sketch"].shape[0] == 3 * 2 and num["where"][-1][0] == 2
+
+
+def test_model_interface_shared_prefill_and_hidden_states(tiny):
+    from mrsi.llm import embed_job, propose_job
+    m, tok = tiny.model, tiny.tok
+    r = propose_job(m, tok, {"prompt": "Improve the learner.", "n": 3, "temperature": 0.7, "seed": 0, "thinking": True, "think_tokens": 6, "answer_tokens": 5})
+    assert len(r["texts"]) == 3 and r["tokens"]["prefill"] > 0 and r["tokens"]["answers"] > 0
+    h = embed_job(m, tok, {"prefix": "Improve the learner.", "candidates": ["a", "bb"]})["hidden"]
+    assert len(h) == 2 and len(h[0]) == 64

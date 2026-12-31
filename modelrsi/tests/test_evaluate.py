@@ -23,7 +23,7 @@ def ev(tiny, tmp_path, monkeypatch):
     monkeypatch.setattr(E, "N", 2)
     monkeypatch.setattr(E, "Budget", lambda **kw: __import__("mrsi.lifetime", fromlist=["x"]).Budget(chunks=2, chunk=8, updates=2, batch=8, n_iid=2, n_ood=2))
     real = E.answer
-    monkeypatch.setattr(E, "answer", lambda r, p, s, st, seed: real(r, p, {**s, "execution": {**s["execution"], "max_tokens": 16}}, st, seed))
+    monkeypatch.setattr(E, "answer", lambda r, p, s, st, seed, **kw: real(r, p, {**s, "execution": {**s["execution"], "max_tokens": 16}}, st, seed, **kw))
     return E.Evaluator(tiny, str(tmp_path))
 
 
