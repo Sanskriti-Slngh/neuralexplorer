@@ -201,3 +201,86 @@ def default_registry():
     for d, impl in setting_descriptors() + WEIGHT_OPS:
         R.register(d, impl, "built_in")
     return R
+
+
+class ResidualStep:
+    """weights.residual_step@N: the learned structured correction (gen/residual.py) applied after each chunk. Head weights are a pinned
+    file (path + sha256 in the descriptor's provenance), so every version of the operator is one exact trained head."""
+
+    def __init__(self, weights_path, sha256):
+        self.path, self.sha, self._head = weights_path, sha256, None
+
+    def head(self):
+        if self._head is None:
+            from ..gen.residual import ResidualHead
+            if file_sha256(self.path) != self.sha:
+                raise ValueError("residual head weights do not match their pinned sha256")
+            import mlx.core as mx
+            w = mx.load(self.path)
+            h = ResidualHead(n_modules=w["emb.weight"].shape[0])
+            h.load_weights(list(w.items()))
+            self._head = h
+        return self._head
+
+    def validate(self, args, system):
+        if system["weights"]["optimizer"] != "adam":
+            raise ValueError("the residual step needs the adam optimizer (its basis uses Adam moments)")
+
+    def chunk_end(self, ctx, a):
+        import mlx.core as mx
+        from mlx.utils import tree_flatten, tree_unflatten
+        from ..gen.residual import tokens_of
+        from ..system import BASIS, conventional_basis, numeric_snapshot
+        from .runtime import delta_digest
+        L = ctx.learner
+        params = ctx.adapter()
+        basis = conventional_basis(params, L._last_grads, L.opt, L.spec["update"], ctx.concept)
+        if basis is None:
+            return
+        snap = numeric_snapshot(params, L._last_grads, L.opt, ctx.concept, ctx.chunk, ctx.step)
+        c = self.head()(tokens_of({"sketch": snap["sketch"][None], "stats": snap["stats"][None]}, 0))
+        P, new, d = dict(tree_flatten(params)), {}, []
+        idx = {n: i for i, n in enumerate(snap["names"])}
+        for n, p in P.items():
+            mod, part = n.rsplit(".", 1)
+            if not _in_scope(n, a["scope"], a["modules"]) or mod not in idx:
+                new[n] = p
+                continue
+            cj = c[idx[mod], 0 if part == "lora_a" else 1]
+            dn = a["gain"] * sum(cj[j] * basis["D"][n][j] for j in range(len(BASIS)))
+            cap = TAU * (float(mx.sqrt((p * p).sum())) + 1e-3 * math.sqrt(p.size))
+            size = float(mx.sqrt((dn * dn).sum()))
+            if size > cap:
+                dn = dn * (cap / size)
+            new[n] = (p + dn).astype(p.dtype)
+            d.append((n, dn))
+        mx.eval(list(new.values()))
+        ctx.set_adapter(tree_unflatten(list(new.items())), {"edit": "residual", "gain": a["gain"], "scope": a["scope"], "modules": a["modules"],
+                                                              "delta_sha256": delta_digest(d), "head_sha256": self.sha})
+
+
+def register_residual_step(registry, weights_path, version, note=""):
+    """Register a trained head as weights.residual_step@version (experimenter-side, built-in status: trained by us, not by the generator)."""
+    sha = file_sha256(weights_path)
+    d = Descriptor(name="weights.residual_step", version=version, kind="weight_edit", level=1, acts_on=("chunk_end",),
+                   reads=("gradients", "adam_state", "adapter"), writes=("adapter",),
+                   params={"gain": Param("float", lo=0.0, hi=2.0, doc="scale of the learned edit (1 = as trained)"),
+                           "scope": Param("choice", choices=("early", "middle", "late", "all")), "modules": Param("choice", choices=("attn", "mlp", "all"))},
+                   constraints=("per-tensor trust region 0.1", "needs the adam optimizer"), cost={}, reversible="remove_component", tags=("weights",),
+                   provenance={"author": "experimenter-trained", "weights_sha256": sha, "note": note},
+                   doc="After each chunk, a learned edit: a state-dependent mix of the Adam step, gradient, momentum and weights, trained to "
+                       "anticipate where training goes next.")
+    return registry.register(d, ResidualStep(weights_path, sha), "built_in")
+
+
+_ACTIVE = [None]
+
+
+def use_registry(registry):
+    """Experimenter-side: the registry learners resolve components through in this process (e.g. one that also holds trained operators).
+    None restores the built-in library."""
+    _ACTIVE[0] = registry
+
+
+def active_registry():
+    return _ACTIVE[0] or default_registry()

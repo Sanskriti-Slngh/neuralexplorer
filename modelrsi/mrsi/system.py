@@ -28,10 +28,11 @@ class SystemLearner(Learner):
         self.opt = None
         self.count, self._n_new = {}, 0  # replays per concept; new examples in the current batch
         self.components, self.numeric, self._last_grads = None, [], None
+        self.hindsight, self._basis = [], None     # Step 5: what the next chunk of real training did, in a basis of conventional directions
         if system.get("components"):     # operator instances at runtime hooks (mrsi/ops); none: exactly the behaviour as before
-            from .ops.builtin import default_registry
+            from .ops.builtin import active_registry
             from .ops.runtime import Components
-            self.components = Components(system, default_registry())
+            self.components = Components(system, active_registry())
 
     # ---- runtime hooks for components (mrsi/ops/runtime.py); called by lifetime.py
     def _run(self, hook, reasoner, **kw):
@@ -44,7 +45,11 @@ class SystemLearner(Learner):
 
     def chunk_end(self, reasoner, pool, history, concept, chunk, step, one_update):
         self._run("chunk_end", reasoner, update=one_update, pool=pool, history=history, concept=concept, chunk=chunk, step=step)
-        self.numeric.append(numeric_snapshot(reasoner.adapter(), self._last_grads, self.opt, concept, chunk, step))
+        params = reasoner.adapter()
+        self.numeric.append(numeric_snapshot(params, self._last_grads, self.opt, concept, chunk, step))
+        if self._basis is not None and self._basis["concept"] == concept:
+            self.hindsight.append(hindsight_coefficients(self._basis, params, concept, chunk))
+        self._basis = conventional_basis(params, self._last_grads, self.opt, self.spec["update"], concept)
 
     def begin_concept(self):
         if not self.s["weights"]["keep_optimizer"]:
@@ -164,6 +169,45 @@ def numeric_snapshot(params, grads, opt, concept, chunk, step):
         st[i] = [nrm(G.get(a)), nrm(G.get(b)), nrm(P[a]), nrm(P[b]), nrm(M.get(a)) + nrm(M.get(b)),
                  float(f(V[a]).mean() + f(V[b]).mean()) / 2 if a in V else 0.0]
     return {"concept": concept, "chunk": chunk, "step": step, "names": names, "sketch": sk, "stats": st}
+
+
+BASIS = ("adam", "grad", "momentum", "param")
+
+
+def conventional_basis(params, grads, opt, u, concept):
+    """Per adapter tensor, the conventional update directions available at a chunk end (Step 5): Adam step direction, last gradient,
+    momentum, the parameter itself. Kept in memory until the next chunk end. Observation only."""
+    import mlx.core as mx
+    from mlx.utils import tree_flatten
+    if grads is None or not opt or "v" not in opt:
+        return None
+    P, G, M, V, t = dict(tree_flatten(params)), dict(tree_flatten(grads)), dict(tree_flatten(opt["m"])), dict(tree_flatten(opt["v"])), opt["t"]
+    D = {n: [(M[n] / (1 - u["b1"] ** t)) / (mx.sqrt(V[n] / (1 - u["b2"] ** t)) + u["eps"]), G[n], M[n], P[n]] for n in P}
+    return {"concept": concept, "start": P, "D": D}
+
+
+def hindsight_coefficients(basis, params, concept, chunk):
+    """Least-squares coefficients c (per tensor) with  params_now - params_then ~= sum_j c_j D_j  over the conventional basis, and the
+    share of the change they explain (R^2). -> {"coef" [n_mod, 2, 4], "r2" [n_mod, 2], ...}: the imitation target for weights.residual_step."""
+    import mlx.core as mx
+    import numpy as np
+    from mlx.utils import tree_flatten
+    P = dict(tree_flatten(params))
+    names = sorted({k.rsplit(".", 1)[0] for k in P if k.endswith("lora_a")})
+    coef, r2 = np.zeros((len(names), 2, len(BASIS)), np.float32), np.zeros((len(names), 2), np.float32)
+    gram, bvec, dsq = np.zeros((len(names), 2, len(BASIS), len(BASIS)), np.float32), np.zeros((len(names), 2, len(BASIS)), np.float32), np.zeros((len(names), 2), np.float32)
+    for i, n in enumerate(names):
+        for j, part in enumerate(("lora_a", "lora_b")):
+            k = f"{n}.{part}"
+            d = (P[k] - basis["start"][k]).astype(mx.float32).reshape(-1)
+            B = mx.stack([x.astype(mx.float32).reshape(-1) for x in basis["D"][k]])
+            Gm = np.array(B @ B.T, np.float64); b = np.array(B @ d, np.float64); dd = float((d * d).sum())
+            gram[i, j], bvec[i, j], dsq[i, j] = Gm, b, dd      # exact delta-space loss for any coefficients c: (dd - 2 c.b + c G c) / dd
+            if dd == 0:
+                continue
+            c = np.linalg.solve(Gm + 1e-8 * (np.trace(Gm) / len(b) + 1e-12) * np.eye(len(b)), b)
+            coef[i, j], r2[i, j] = c, 1 - max(0.0, dd - 2 * c @ b + c @ Gm @ c) / dd
+    return {"concept": concept, "chunk": chunk, "names": names, "coef": coef, "r2": r2, "gram": gram, "b": bvec, "dd": dsq, "basis": BASIS}
 
 
 def limit_rank(reasoner, rank):

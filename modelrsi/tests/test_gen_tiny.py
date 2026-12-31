@@ -169,3 +169,62 @@ def test_cached_proposal_path_feeds_every_token_exactly_once(tiny, budget):
     r1 = propose_job(m, tok, j, pc)
     r2 = propose_job(m, tok, {**j, "prompt": j["prompt"] + " More evidence."}, pc)          # the shared beginning is reused
     assert len(r1["texts"]) == 2 and r2["tokens"]["prefill_reused"] > 0 and r2["timing"]["prefill_tokens"] < len(ids)
+
+
+def test_hindsight_coefficients_explain_the_next_chunk(tiny):
+    L = SystemLearner(copy.deepcopy(BASE), 0)
+    run_lifetime(tiny, L, CONCEPTS, 0, Budget(chunks=3, chunk=8, updates=2, batch=4, n_iid=2, n_ood=2), retention=False, log=lambda *_: None, scoring=False)
+    assert len(L.hindsight) == 2                                                    # transitions chunk 0->1 and 1->2 within the concept
+    h = L.hindsight[-1]
+    assert h["coef"].shape[1:] == (2, 4) and ((h["r2"] >= -1e-6) & (h["r2"] <= 1 + 1e-6)).all() and h["r2"].mean() > 0.3
+
+
+def test_bridge_training_runs_and_reports_every_control(tiny, tmp_path, monkeypatch):
+    from mrsi.gen import numeric_qa as Q
+    from mrsi.gen.train_bridge import controls, train
+    monkeypatch.setattr(E, "N", 2)
+    monkeypatch.setattr(E, "Budget", lambda **kw: Budget(chunks=4, chunk=4, updates=1, batch=4, n_iid=2, n_ood=2))
+    real = E.answer
+    monkeypatch.setattr(E, "answer", lambda r, p, s, st, seed, **kw: real(r, p, {**s, "execution": {**s["execution"], "max_tokens": 8}}, st, seed, **kw))
+    ev = E.Evaluator(tiny, str(tmp_path))
+    streams = []
+    for j, (pool, lr) in enumerate((("gen_zoo", 1e-3), ("gen_zoo", 5e-3), ("gen_select", 2e-3))):
+        s = copy.deepcopy(BASE); s["weights"]["lr"] = lr
+        r = ev.run(s, pool, j)
+        streams.append((j, pool, E.load_numeric(r["numeric_path"]), r))
+    tr, te, nums = Q.dataset(streams, 2)
+    assert tr and te and {x["question"] for x in tr} >= {"where", "part", "solves", "falls"}
+    bridge, curve, best = train(tiny.model, tiny.tok, tr, te, nums, steps=4, bs=4, eval_every=2, log=lambda *_: None, out_path=str(tmp_path / "b.safetensors"))
+    assert len(curve) == 2 and best in (2, 4) and float(mx.abs(bridge.scale).max()) > 0            # it trained: the zero scale moved
+    c = controls(tiny.model, tiny.tok, bridge, tr, te, nums)
+    assert set(c) == {"bridge", "shuffled", "text", "majority", "logreg"} and all(0 <= v <= 1 for v in c["bridge"].values())
+
+
+def test_residual_head_trains_and_runs_as_an_operator(tiny, tmp_path, monkeypatch):
+    from mrsi.gen import residual as RS
+    from mrsi.ops.registry import OperatorRegistry
+    from mrsi.system import BUILT
+    streams = []
+    for j, lr in enumerate((1e-3, 3e-3, 2e-3)):
+        s = copy.deepcopy(BASE); s["weights"]["lr"] = lr
+        L = SystemLearner(s, j)
+        run_lifetime(tiny, L, CONCEPTS, j, Budget(chunks=3, chunk=8, updates=2, batch=4, n_iid=2, n_ood=2), retention=False, log=lambda *_: None, scoring=False)
+        path = str(tmp_path / f"n{j}.npz"); E.save_numeric(path, L.numeric, L.hindsight)
+        streams.append((j, "gen_select" if j == 2 else "gen_zoo", E.load_numeric(path), None))
+    items = RS.transitions(streams)
+    tr, te = [x for x in items if x["pool"] == "gen_zoo"], [x for x in items if x["pool"] == "gen_select"]
+    head, rep = RS.train(tr, te, steps=6, eval_every=3, log=lambda *_: None, out_path=str(tmp_path / "head.safetensors"))
+    assert rep["heldout"]["constant"] > 0 and rep["heldout"]["hindsight_ls (lower bound)"] <= rep["heldout"]["constant"] + 1e-6
+    monkeypatch.setattr(B, "ARTIFACT_ROOTS", [str(tmp_path)])
+    R = OperatorRegistry(BUILT)
+    for d in default_registry().view():
+        R.register(d, default_registry().entries[d.key]["impl"], "built_in")
+    key = B.register_residual_step(R, str(tmp_path / "head.safetensors"), 1)
+    s = R.apply(copy.deepcopy(BASE), edit_for(BASE, [(key, {"gain": 1.0, "scope": "all", "modules": "all"})]))
+    B.use_registry(R)
+    try:
+        L = SystemLearner(s, 0)
+    finally:
+        B.use_registry(None)
+    run_lifetime(tiny, L, CONCEPTS, 0, Budget(chunks=2, chunk=8, updates=2, batch=4, n_iid=2, n_ood=2), retention=False, log=lambda *_: None, scoring=False)
+    assert [a["op"] for a in L.components.log] == [key] * 2 and L.components.log[-1]["head_sha256"]

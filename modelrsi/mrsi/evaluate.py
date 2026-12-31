@@ -21,7 +21,9 @@ from .reference import ShuffledTrainEnv, learner_for, training_part as ref_train
 from .system import RankLimited, SystemLearner, answer
 
 POOLS = {"diagnosis": ("train", 10_000), "practice": ("train", 20_000), "screen": ("train", 30_000), "probation": ("train", 40_000), "certify": ("selection", 0),
-         "headroom": ("train", 60_000)}  # H1b-headroom only (hand-designed systems; never seen by a generator)
+         "headroom": ("train", 60_000),  # H1b-headroom only (hand-designed systems; never seen by a generator)
+         # Step 5 (results/modelrsi/step5/README.md): training data, model selection, the generators' pilot practice, sealed unfamiliar
+         "gen_zoo": ("train", 70_000), "gen_select": ("train", 80_000), "gen_pilot": ("train", 90_000), "gen_unfamiliar": ("selection", 50_000)}
 PER_FAMILY = {"math": ("ops", "seq", "digits"), "algo": ("pipe", "graph", "dp"), "code": ("kit",)}
 N = 16                       # familiar tests and unseen tests per concept
 TRAINING = ("weights", "memory", "learning")
@@ -51,13 +53,18 @@ def training_part(system):
     return s
 
 
-def save_numeric(path, snaps):
-    """Numeric learner state per chunk (system.numeric_snapshot) as one compressed file next to the adapter."""
+def save_numeric(path, snaps, hindsight=()):
+    """Numeric learner state per chunk (system.numeric_snapshot) and hindsight coefficients (system.hindsight) as one compressed file."""
     if not snaps:
         return
     import numpy as np
+    extra = {}
+    if hindsight:
+        extra = {"hs_coef": np.stack([h["coef"] for h in hindsight]), "hs_r2": np.stack([h["r2"] for h in hindsight]),
+                 "hs_gram": np.stack([h["gram"] for h in hindsight]), "hs_b": np.stack([h["b"] for h in hindsight]), "hs_dd": np.stack([h["dd"] for h in hindsight]),
+                 "hs_where": np.array([[h["concept"], h["chunk"]] for h in hindsight]), "hs_basis": np.array(hindsight[0]["basis"])}
     np.savez_compressed(path, names=np.array(snaps[0]["names"]), sketch=np.stack([x["sketch"] for x in snaps]), stats=np.stack([x["stats"] for x in snaps]),
-                        where=np.array([[x["concept"], x["chunk"], x["step"]] for x in snaps]))
+                        where=np.array([[x["concept"], x["chunk"], x["step"]] for x in snaps]), **extra)
 
 
 def load_numeric(path):
@@ -96,7 +103,7 @@ class Evaluator:
             env = ShuffledTrainEnv(self.T) if rl and rl.get("train_shuffle") else self.T
             run_lifetime(RankLimited(self.R, system["weights"]["rank"]), L, concepts_for(pool, unit, self.kinds), unit, bud, retention=False, log=lambda *_: None,
                          recorder=Recorder(f"{d}/trace.jsonl.gz", d), env=env, scoring=False)
-            save_numeric(f"{d}/numeric.npz", getattr(L, "numeric", []))
+            save_numeric(f"{d}/numeric.npz", getattr(L, "numeric", []), getattr(L, "hindsight", []))
             json.dump({"train_tokens": self.R.counters["train_tokens"] - before["train_tokens"], "stores": stores,
                        "conditions": getattr(L, "trace", []), "applied": getattr(L.components, "log", []) if getattr(L, "components", None) else []},
                       open(f"{d}/done.json", "w"))
