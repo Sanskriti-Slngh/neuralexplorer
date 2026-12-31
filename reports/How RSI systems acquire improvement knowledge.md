@@ -213,7 +213,7 @@ No study compares the four routes on the same improvement tasks with equal compu
 
 In the last experiment, a direct test asked whether self-improved generators improve better. They did not: -0.0006 against the frozen route, with 3 of 9 pairs positive (`draftonrsi_9g/draftonrsi/reports/TASK9G_REPORT.md:31-35,152-163`). None of its 30 checkpoints was accepted, because all of them cost long-run accuracy, as outside training did.
 
-**ModelRSI** (`results/modelrsi/`) has not run a generator on a model it could improve. Its finished experiments test hand-made learners and changes. **It is not a failure of an autonomous generator, because none has been tested.** One experiment, in `results/modelrsi/h2/diagnosis`, is unfinished. It asks whether Qwen3-1.7B names the right kind of change for a learner with one planted fault, and whether it does so because of the report it is given (`results/modelrsi/h2/diagnosis/PREREG.md:3-48`).
+**ModelRSI** (`results/modelrsi/`) has not run a generator on a model it could improve. Its finished experiments test hand-made learners and changes. **It is not a failure of an autonomous generator, because none has been tested.** One component test has since finished (`results/modelrsi/h2/diagnosis/REPORT.md`). Shown a learner with one planted fault, Qwen3-1.7B chose the right kind of change in 27% of cases, against 26% for random choice. The test did not pass. Its answers depend on the prompt, but an effect of the report itself is unproven.
 
 ### 4.2 The six explanations
 

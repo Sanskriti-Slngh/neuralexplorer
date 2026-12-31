@@ -1,0 +1,194 @@
+{
+ "fault costs utility": {
+  "learning rate too low": [
+   0.543,
+   0.079,
+   0.464,
+   4
+  ],
+  "wrong optimizer": [
+   0.543,
+   0.0,
+   0.543,
+   4
+  ],
+  "no replay": [
+   0.543,
+   0.366,
+   0.176,
+   4
+  ],
+  "nothing kept to replay": [
+   0.543,
+   0.337,
+   0.206,
+   4
+  ],
+  "answers cut off": [
+   0.543,
+   0.477,
+   0.066,
+   3
+  ],
+  "no arithmetic check": [
+   0.543,
+   0.429,
+   0.114,
+   4
+  ],
+  "tiny batches": [
+   0.543,
+   0.266,
+   0.276,
+   4
+  ],
+  "replay hardly counts": [
+   0.543,
+   0.589,
+   -0.047,
+   1
+  ]
+ },
+ "faults that matter": [
+  "learning rate too low",
+  "wrong optimizer",
+  "no replay",
+  "nothing kept to replay",
+  "answers cut off",
+  "no arithmetic check",
+  "tiny batches"
+ ],
+ "random proposer": {
+  "category": 0.26,
+  "setting": 0.045
+ },
+ "scores": {
+  "usable": 0.859,
+  "right category": 0.274,
+  "same, reports swapped": 0.211,
+  "p category": 0.0492,
+  "right setting": 0.161,
+  "same setting, reports swapped": 0.04,
+  "p setting": 0.0038,
+  "exact fix": 0.03,
+  "best fixed category": 0.286,
+  "categories chosen": {
+   "memory": 0.56,
+   "learning": 0.25,
+   "unusable": 0.14,
+   "weights": 0.05,
+   "execution": 0.01
+  },
+  "settings chosen": {
+   "unusable": 0.14,
+   "memory.replay_rule": 0.14,
+   "memory.replay": 0.12,
+   "memory.per_concept": 0.12,
+   "memory.retrieve": 0.11,
+   "learning.replay_weight": 0.1
+  },
+  "right category by fault": {
+   "learning rate too low": 0.17,
+   "wrong optimizer": 0,
+   "no replay": 0.54,
+   "nothing kept to replay": 0.87,
+   "answers cut off": 0,
+   "no arithmetic check": 0,
+   "tiny batches": 0.33,
+   "replay hardly counts": 0.29
+  }
+ },
+ "signals": {
+  "usable": 0.839,
+  "right category": 0.25,
+  "same, reports swapped": 0.167,
+  "p category": 0.0046,
+  "right setting": 0.071,
+  "same setting, reports swapped": 0.023,
+  "p setting": 0.0141,
+  "exact fix": 0.012,
+  "best fixed category": 0.286,
+  "categories chosen": {
+   "learning": 0.48,
+   "memory": 0.21,
+   "unusable": 0.16,
+   "weights": 0.09,
+   "execution": 0.05
+  },
+  "settings chosen": {
+   "learning.order": 0.21,
+   "unusable": 0.16,
+   "learning.loss": 0.16,
+   "learning.replay_weight": 0.11,
+   "memory.replay": 0.06,
+   "memory.retrieve_rule": 0.05
+  },
+  "right category by fault": {
+   "learning rate too low": 0.12,
+   "wrong optimizer": 0.21,
+   "no replay": 0.29,
+   "nothing kept to replay": 0.38,
+   "answers cut off": 0.12,
+   "no arithmetic check": 0.08,
+   "tiny batches": 0.54,
+   "replay hardly counts": 0.54
+  }
+ },
+ "signals_and_probes": {
+  "usable": 0.818,
+  "right category": 0.274,
+  "same, reports swapped": 0.176,
+  "p category": 0.0033,
+  "right setting": 0.095,
+  "same setting, reports swapped": 0.031,
+  "p setting": 0.0006,
+  "exact fix": 0.054,
+  "best fixed category": 0.286,
+  "categories chosen": {
+   "learning": 0.39,
+   "memory": 0.27,
+   "unusable": 0.18,
+   "execution": 0.1,
+   "weights": 0.06
+  },
+  "settings chosen": {
+   "learning.order": 0.19,
+   "unusable": 0.18,
+   "learning.loss": 0.12,
+   "memory.replay_rule": 0.08,
+   "execution.max_tokens": 0.08,
+   "learning.replay_weight": 0.08
+  },
+  "right category by fault": {
+   "learning rate too low": 0.04,
+   "wrong optimizer": 0.21,
+   "no replay": 0.29,
+   "nothing kept to replay": 0.29,
+   "answers cut off": 0.25,
+   "no arithmetic check": 0.21,
+   "tiny batches": 0.62,
+   "replay hardly counts": 0.33
+  }
+ },
+ "criteria": {
+  "G0": [
+   7,
+   true
+  ],
+  "G1": [
+   0.274,
+   0.176,
+   0.0033,
+   true
+  ],
+  "G2": [
+   0.274,
+   0.26,
+   false
+  ],
+  "G3": [
+   0.818,
+   true
+  ]
+ }
+}

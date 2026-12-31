@@ -1,0 +1,180 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2214.52it/s]
+healthy|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 186 s
+learning rate too low|0 {'learning': 0.06, 'performance': 0.06, 'process': 0.08, 'transfer': 0.0, 'retention': 0.31} 194 s
+wrong optimizer|0 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 199 s
+no replay|0 {'learning': 0.75, 'performance': 0.83, 'process': 0.77, 'transfer': 0.54, 'retention': 0.06} 154 s
+nothing kept to replay|0 {'learning': 0.62, 'performance': 0.77, 'process': 0.73, 'transfer': 0.42, 'retention': 0.0} 135 s
+answers cut off|0 {'learning': 0.67, 'performance': 0.48, 'process': 0.61, 'transfer': 0.33, 'retention': 0.75} 43 s
+no arithmetic check|0 {'learning': 0.67, 'performance': 0.67, 'process': 0.61, 'transfer': 0.42, 'retention': 0.69} 23 s
+tiny batches|0 {'learning': 0.12, 'performance': 0.17, 'process': 0.2, 'transfer': 0.02, 'retention': 0.41} 80 s
+replay hardly counts|0 {'learning': 0.69, 'performance': 0.83, 'process': 0.79, 'transfer': 0.58, 'retention': 0.91} 157 s
+healthy|1 {'learning': 0.44, 'performance': 0.65, 'process': 0.54, 'transfer': 0.33, 'retention': 0.59} 176 s
+learning rate too low|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.03, 'transfer': 0.02, 'retention': 0.03} 174 s
+wrong optimizer|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 176 s
+no replay|1 {'learning': 0.4, 'performance': 0.62, 'process': 0.52, 'transfer': 0.27, 'retention': 0.0} 361 s
+nothing kept to replay|1 {'learning': 0.4, 'performance': 0.6, 'process': 0.48, 'transfer': 0.25, 'retention': 0.0} 156 s
+answers cut off|1 {'learning': 0.44, 'performance': 0.62, 'process': 0.53, 'transfer': 0.33, 'retention': 0.5} 37 s
+no arithmetic check|1 {'learning': 0.44, 'performance': 0.44, 'process': 0.43, 'transfer': 0.33, 'retention': 0.59} 23 s
+tiny batches|1 {'learning': 0.21, 'performance': 0.44, 'process': 0.37, 'transfer': 0.23, 'retention': 0.31} 67 s
+replay hardly counts|1 {'learning': 0.44, 'performance': 0.62, 'process': 0.59, 'transfer': 0.31, 'retention': 0.47} 176 s
+healthy|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 193 s
+learning rate too low|2 {'learning': 0.02, 'performance': 0.02, 'process': 0.04, 'transfer': 0.06, 'retention': 0.12} 178 s
+wrong optimizer|2 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 178 s
+no replay|2 {'learning': 0.44, 'performance': 0.67, 'process': 0.55, 'transfer': 0.23, 'retention': 0.0} 173 s
+nothing kept to replay|2 {'learning': 0.52, 'performance': 0.69, 'process': 0.63, 'transfer': 0.23, 'retention': 0.0} 187 s
+answers cut off|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 40 s
+no arithmetic check|2 {'learning': 0.42, 'performance': 0.42, 'process': 0.39, 'transfer': 0.23, 'retention': 0.44} 28 s
+tiny batches|2 {'learning': 0.17, 'performance': 0.44, 'process': 0.37, 'transfer': 0.12, 'retention': 0.31} 68 s
+replay hardly counts|2 {'learning': 0.52, 'performance': 0.62, 'process': 0.53, 'transfer': 0.23, 'retention': 0.5} 189 s
+healthy|3 {'learning': 0.23, 'performance': 0.5, 'process': 0.41, 'transfer': 0.19, 'retention': 0.88} 171 s
+learning rate too low|3 {'learning': 0.0, 'performance': 0.0, 'process': 0.02, 'transfer': 0.0, 'retention': 0.31} 161 s
+wrong optimizer|3 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 154 s
+no replay|3 {'learning': 0.4, 'performance': 0.67, 'process': 0.63, 'transfer': 0.44, 'retention': 0.06} 148 s
+nothing kept to replay|3 {'learning': 0.4, 'performance': 0.67, 'process': 0.63, 'transfer': 0.42, 'retention': 0.0} 150 s
+answers cut off|3 {'learning': 0.23, 'performance': 0.46, 'process': 0.38, 'transfer': 0.1, 'retention': 0.84} 41 s
+no arithmetic check|3 {'learning': 0.23, 'performance': 0.23, 'process': 0.2, 'transfer': 0.1, 'retention': 0.59} 22 s
+tiny batches|3 {'learning': 0.15, 'performance': 0.35, 'process': 0.29, 'transfer': 0.15, 'retention': 0.25} 75 s
+replay hardly counts|3 {'learning': 0.38, 'performance': 0.65, 'process': 0.62, 'transfer': 0.44, 'retention': 0.91} 142 s
+healthy+arithmetic corrected by a calculator|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 0 s
+healthy+longer answers allowed|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 50 s
+learning rate too low+arithmetic corrected by a calculator|0 {'learning': 0.06, 'performance': 0.06, 'process': 0.08, 'transfer': 0.0, 'retention': 0.31} 0 s
+learning rate too low+longer answers allowed|0 {'learning': 0.06, 'performance': 0.06, 'process': 0.08, 'transfer': 0.0, 'retention': 0.31} 145 s
+wrong optimizer+arithmetic corrected by a calculator|0 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+wrong optimizer+longer answers allowed|0 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 108 s
+no replay+arithmetic corrected by a calculator|0 {'learning': 0.75, 'performance': 0.83, 'process': 0.77, 'transfer': 0.54, 'retention': 0.06} 0 s
+no replay+longer answers allowed|0 {'learning': 0.75, 'performance': 0.83, 'process': 0.77, 'transfer': 0.54, 'retention': 0.06} 71 s
+nothing kept to replay+arithmetic corrected by a calculator|0 {'learning': 0.62, 'performance': 0.77, 'process': 0.73, 'transfer': 0.42, 'retention': 0.0} 0 s
+nothing kept to replay+longer answers allowed|0 {'learning': 0.62, 'performance': 0.77, 'process': 0.73, 'transfer': 0.42, 'retention': 0.0} 49 s
+answers cut off+arithmetic corrected by a calculator|0 {'learning': 0.67, 'performance': 0.48, 'process': 0.61, 'transfer': 0.33, 'retention': 0.75} 0 s
+answers cut off+longer answers allowed|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 0 s
+no arithmetic check+arithmetic corrected by a calculator|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 0 s
+no arithmetic check+longer answers allowed|0 {'learning': 0.67, 'performance': 0.67, 'process': 0.61, 'transfer': 0.42, 'retention': 0.69} 38 s
+tiny batches+arithmetic corrected by a calculator|0 {'learning': 0.12, 'performance': 0.17, 'process': 0.2, 'transfer': 0.02, 'retention': 0.41} 0 s
+tiny batches+longer answers allowed|0 {'learning': 0.12, 'performance': 0.17, 'process': 0.2, 'transfer': 0.02, 'retention': 0.41} 55 s
+replay hardly counts+arithmetic corrected by a calculator|0 {'learning': 0.69, 'performance': 0.83, 'process': 0.79, 'transfer': 0.58, 'retention': 0.91} 0 s
+replay hardly counts+longer answers allowed|0 {'learning': 0.69, 'performance': 0.83, 'process': 0.79, 'transfer': 0.58, 'retention': 0.91} 46 s
+healthy+arithmetic corrected by a calculator|1 {'learning': 0.44, 'performance': 0.65, 'process': 0.54, 'transfer': 0.33, 'retention': 0.59} 0 s
+healthy+longer answers allowed|1 {'learning': 0.44, 'performance': 0.65, 'process': 0.54, 'transfer': 0.33, 'retention': 0.59} 44 s
+learning rate too low+arithmetic corrected by a calculator|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.03, 'transfer': 0.02, 'retention': 0.03} 0 s
+learning rate too low+longer answers allowed|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.03, 'transfer': 0.02, 'retention': 0.03} 78 s
+wrong optimizer+arithmetic corrected by a calculator|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+wrong optimizer+longer answers allowed|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 89 s
+no replay+arithmetic corrected by a calculator|1 {'learning': 0.4, 'performance': 0.62, 'process': 0.52, 'transfer': 0.27, 'retention': 0.0} 0 s
+no replay+longer answers allowed|1 {'learning': 0.4, 'performance': 0.62, 'process': 0.52, 'transfer': 0.27, 'retention': 0.0} 364 s
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/scripts/h2_diagnosis.py", line 124, in <module>
+    {"runs": runs, "ask": ask, "report": analyse}[sys.argv[1]]()
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/scripts/h2_diagnosis.py", line 42, in runs
+    led.check(150)
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/mrsi/ledger.py", line 24, in check
+    raise OverBudget(f"spent {s:.0f}s + {need:.0f}s > cap {self.cap}s")
+mrsi.ledger.OverBudget: spent 5952s + 150s > cap 6000s
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3670.47it/s]
+healthy|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 0 s
+learning rate too low|0 {'learning': 0.06, 'performance': 0.06, 'process': 0.08, 'transfer': 0.0, 'retention': 0.31} 0 s
+wrong optimizer|0 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+no replay|0 {'learning': 0.75, 'performance': 0.83, 'process': 0.77, 'transfer': 0.54, 'retention': 0.06} 0 s
+nothing kept to replay|0 {'learning': 0.62, 'performance': 0.77, 'process': 0.73, 'transfer': 0.42, 'retention': 0.0} 0 s
+answers cut off|0 {'learning': 0.67, 'performance': 0.48, 'process': 0.61, 'transfer': 0.33, 'retention': 0.75} 0 s
+no arithmetic check|0 {'learning': 0.67, 'performance': 0.67, 'process': 0.61, 'transfer': 0.42, 'retention': 0.69} 0 s
+tiny batches|0 {'learning': 0.12, 'performance': 0.17, 'process': 0.2, 'transfer': 0.02, 'retention': 0.41} 0 s
+replay hardly counts|0 {'learning': 0.69, 'performance': 0.83, 'process': 0.79, 'transfer': 0.58, 'retention': 0.91} 0 s
+healthy|1 {'learning': 0.44, 'performance': 0.65, 'process': 0.54, 'transfer': 0.33, 'retention': 0.59} 0 s
+learning rate too low|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.03, 'transfer': 0.02, 'retention': 0.03} 0 s
+wrong optimizer|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+no replay|1 {'learning': 0.4, 'performance': 0.62, 'process': 0.52, 'transfer': 0.27, 'retention': 0.0} 0 s
+nothing kept to replay|1 {'learning': 0.4, 'performance': 0.6, 'process': 0.48, 'transfer': 0.25, 'retention': 0.0} 0 s
+answers cut off|1 {'learning': 0.44, 'performance': 0.62, 'process': 0.53, 'transfer': 0.33, 'retention': 0.5} 0 s
+no arithmetic check|1 {'learning': 0.44, 'performance': 0.44, 'process': 0.43, 'transfer': 0.33, 'retention': 0.59} 0 s
+tiny batches|1 {'learning': 0.21, 'performance': 0.44, 'process': 0.37, 'transfer': 0.23, 'retention': 0.31} 0 s
+replay hardly counts|1 {'learning': 0.44, 'performance': 0.62, 'process': 0.59, 'transfer': 0.31, 'retention': 0.47} 0 s
+healthy|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 0 s
+learning rate too low|2 {'learning': 0.02, 'performance': 0.02, 'process': 0.04, 'transfer': 0.06, 'retention': 0.12} 0 s
+wrong optimizer|2 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+no replay|2 {'learning': 0.44, 'performance': 0.67, 'process': 0.55, 'transfer': 0.23, 'retention': 0.0} 0 s
+nothing kept to replay|2 {'learning': 0.52, 'performance': 0.69, 'process': 0.63, 'transfer': 0.23, 'retention': 0.0} 0 s
+answers cut off|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 0 s
+no arithmetic check|2 {'learning': 0.42, 'performance': 0.42, 'process': 0.39, 'transfer': 0.23, 'retention': 0.44} 0 s
+tiny batches|2 {'learning': 0.17, 'performance': 0.44, 'process': 0.37, 'transfer': 0.12, 'retention': 0.31} 0 s
+replay hardly counts|2 {'learning': 0.52, 'performance': 0.62, 'process': 0.53, 'transfer': 0.23, 'retention': 0.5} 0 s
+healthy|3 {'learning': 0.23, 'performance': 0.5, 'process': 0.41, 'transfer': 0.19, 'retention': 0.88} 0 s
+learning rate too low|3 {'learning': 0.0, 'performance': 0.0, 'process': 0.02, 'transfer': 0.0, 'retention': 0.31} 0 s
+wrong optimizer|3 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+no replay|3 {'learning': 0.4, 'performance': 0.67, 'process': 0.63, 'transfer': 0.44, 'retention': 0.06} 0 s
+nothing kept to replay|3 {'learning': 0.4, 'performance': 0.67, 'process': 0.63, 'transfer': 0.42, 'retention': 0.0} 0 s
+answers cut off|3 {'learning': 0.23, 'performance': 0.46, 'process': 0.38, 'transfer': 0.1, 'retention': 0.84} 0 s
+no arithmetic check|3 {'learning': 0.23, 'performance': 0.23, 'process': 0.2, 'transfer': 0.1, 'retention': 0.59} 0 s
+tiny batches|3 {'learning': 0.15, 'performance': 0.35, 'process': 0.29, 'transfer': 0.15, 'retention': 0.25} 0 s
+replay hardly counts|3 {'learning': 0.38, 'performance': 0.65, 'process': 0.62, 'transfer': 0.44, 'retention': 0.91} 0 s
+healthy+arithmetic corrected by a calculator|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 0 s
+healthy+longer answers allowed|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 0 s
+learning rate too low+arithmetic corrected by a calculator|0 {'learning': 0.06, 'performance': 0.06, 'process': 0.08, 'transfer': 0.0, 'retention': 0.31} 0 s
+learning rate too low+longer answers allowed|0 {'learning': 0.06, 'performance': 0.06, 'process': 0.08, 'transfer': 0.0, 'retention': 0.31} 0 s
+wrong optimizer+arithmetic corrected by a calculator|0 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+wrong optimizer+longer answers allowed|0 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+no replay+arithmetic corrected by a calculator|0 {'learning': 0.75, 'performance': 0.83, 'process': 0.77, 'transfer': 0.54, 'retention': 0.06} 0 s
+no replay+longer answers allowed|0 {'learning': 0.75, 'performance': 0.83, 'process': 0.77, 'transfer': 0.54, 'retention': 0.06} 0 s
+nothing kept to replay+arithmetic corrected by a calculator|0 {'learning': 0.62, 'performance': 0.77, 'process': 0.73, 'transfer': 0.42, 'retention': 0.0} 0 s
+nothing kept to replay+longer answers allowed|0 {'learning': 0.62, 'performance': 0.77, 'process': 0.73, 'transfer': 0.42, 'retention': 0.0} 0 s
+answers cut off+arithmetic corrected by a calculator|0 {'learning': 0.67, 'performance': 0.48, 'process': 0.61, 'transfer': 0.33, 'retention': 0.75} 0 s
+answers cut off+longer answers allowed|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 0 s
+no arithmetic check+arithmetic corrected by a calculator|0 {'learning': 0.67, 'performance': 0.73, 'process': 0.66, 'transfer': 0.42, 'retention': 0.94} 0 s
+no arithmetic check+longer answers allowed|0 {'learning': 0.67, 'performance': 0.67, 'process': 0.61, 'transfer': 0.42, 'retention': 0.69} 0 s
+tiny batches+arithmetic corrected by a calculator|0 {'learning': 0.12, 'performance': 0.17, 'process': 0.2, 'transfer': 0.02, 'retention': 0.41} 0 s
+tiny batches+longer answers allowed|0 {'learning': 0.12, 'performance': 0.17, 'process': 0.2, 'transfer': 0.02, 'retention': 0.41} 0 s
+replay hardly counts+arithmetic corrected by a calculator|0 {'learning': 0.69, 'performance': 0.83, 'process': 0.79, 'transfer': 0.58, 'retention': 0.91} 0 s
+replay hardly counts+longer answers allowed|0 {'learning': 0.69, 'performance': 0.83, 'process': 0.79, 'transfer': 0.58, 'retention': 0.91} 0 s
+healthy+arithmetic corrected by a calculator|1 {'learning': 0.44, 'performance': 0.65, 'process': 0.54, 'transfer': 0.33, 'retention': 0.59} 0 s
+healthy+longer answers allowed|1 {'learning': 0.44, 'performance': 0.65, 'process': 0.54, 'transfer': 0.33, 'retention': 0.59} 0 s
+learning rate too low+arithmetic corrected by a calculator|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.03, 'transfer': 0.02, 'retention': 0.03} 0 s
+learning rate too low+longer answers allowed|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.03, 'transfer': 0.02, 'retention': 0.03} 0 s
+wrong optimizer+arithmetic corrected by a calculator|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+wrong optimizer+longer answers allowed|1 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+no replay+arithmetic corrected by a calculator|1 {'learning': 0.4, 'performance': 0.62, 'process': 0.52, 'transfer': 0.27, 'retention': 0.0} 0 s
+no replay+longer answers allowed|1 {'learning': 0.4, 'performance': 0.62, 'process': 0.52, 'transfer': 0.27, 'retention': 0.0} 0 s
+nothing kept to replay+arithmetic corrected by a calculator|1 {'learning': 0.4, 'performance': 0.6, 'process': 0.48, 'transfer': 0.25, 'retention': 0.0} 0 s
+nothing kept to replay+longer answers allowed|1 {'learning': 0.4, 'performance': 0.6, 'process': 0.48, 'transfer': 0.25, 'retention': 0.0} 72 s
+answers cut off+arithmetic corrected by a calculator|1 {'learning': 0.44, 'performance': 0.62, 'process': 0.53, 'transfer': 0.33, 'retention': 0.5} 0 s
+answers cut off+longer answers allowed|1 {'learning': 0.44, 'performance': 0.65, 'process': 0.54, 'transfer': 0.33, 'retention': 0.59} 0 s
+no arithmetic check+arithmetic corrected by a calculator|1 {'learning': 0.44, 'performance': 0.65, 'process': 0.54, 'transfer': 0.33, 'retention': 0.59} 0 s
+no arithmetic check+longer answers allowed|1 {'learning': 0.44, 'performance': 0.44, 'process': 0.43, 'transfer': 0.33, 'retention': 0.59} 39 s
+tiny batches+arithmetic corrected by a calculator|1 {'learning': 0.21, 'performance': 0.44, 'process': 0.37, 'transfer': 0.23, 'retention': 0.31} 0 s
+tiny batches+longer answers allowed|1 {'learning': 0.21, 'performance': 0.44, 'process': 0.37, 'transfer': 0.23, 'retention': 0.31} 42 s
+replay hardly counts+arithmetic corrected by a calculator|1 {'learning': 0.44, 'performance': 0.62, 'process': 0.59, 'transfer': 0.31, 'retention': 0.47} 0 s
+replay hardly counts+longer answers allowed|1 {'learning': 0.44, 'performance': 0.62, 'process': 0.59, 'transfer': 0.31, 'retention': 0.47} 76 s
+healthy+arithmetic corrected by a calculator|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 0 s
+healthy+longer answers allowed|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 56 s
+learning rate too low+arithmetic corrected by a calculator|2 {'learning': 0.02, 'performance': 0.02, 'process': 0.04, 'transfer': 0.06, 'retention': 0.12} 0 s
+learning rate too low+longer answers allowed|2 {'learning': 0.02, 'performance': 0.02, 'process': 0.04, 'transfer': 0.06, 'retention': 0.12} 69 s
+wrong optimizer+arithmetic corrected by a calculator|2 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+wrong optimizer+longer answers allowed|2 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 80 s
+no replay+arithmetic corrected by a calculator|2 {'learning': 0.44, 'performance': 0.67, 'process': 0.55, 'transfer': 0.23, 'retention': 0.0} 0 s
+no replay+longer answers allowed|2 {'learning': 0.44, 'performance': 0.67, 'process': 0.55, 'transfer': 0.23, 'retention': 0.0} 111 s
+nothing kept to replay+arithmetic corrected by a calculator|2 {'learning': 0.52, 'performance': 0.69, 'process': 0.63, 'transfer': 0.23, 'retention': 0.0} 0 s
+nothing kept to replay+longer answers allowed|2 {'learning': 0.52, 'performance': 0.69, 'process': 0.63, 'transfer': 0.23, 'retention': 0.0} 125 s
+answers cut off+arithmetic corrected by a calculator|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 0 s
+answers cut off+longer answers allowed|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 0 s
+no arithmetic check+arithmetic corrected by a calculator|2 {'learning': 0.42, 'performance': 0.62, 'process': 0.55, 'transfer': 0.23, 'retention': 0.44} 0 s
+no arithmetic check+longer answers allowed|2 {'learning': 0.42, 'performance': 0.42, 'process': 0.39, 'transfer': 0.23, 'retention': 0.44} 52 s
+tiny batches+arithmetic corrected by a calculator|2 {'learning': 0.17, 'performance': 0.44, 'process': 0.37, 'transfer': 0.12, 'retention': 0.31} 0 s
+tiny batches+longer answers allowed|2 {'learning': 0.17, 'performance': 0.44, 'process': 0.37, 'transfer': 0.12, 'retention': 0.31} 38 s
+replay hardly counts+arithmetic corrected by a calculator|2 {'learning': 0.52, 'performance': 0.62, 'process': 0.53, 'transfer': 0.23, 'retention': 0.5} 0 s
+replay hardly counts+longer answers allowed|2 {'learning': 0.52, 'performance': 0.62, 'process': 0.53, 'transfer': 0.23, 'retention': 0.5} 81 s
+healthy+arithmetic corrected by a calculator|3 {'learning': 0.23, 'performance': 0.5, 'process': 0.41, 'transfer': 0.19, 'retention': 0.88} 0 s
+healthy+longer answers allowed|3 {'learning': 0.23, 'performance': 0.5, 'process': 0.41, 'transfer': 0.19, 'retention': 0.88} 47 s
+learning rate too low+arithmetic corrected by a calculator|3 {'learning': 0.0, 'performance': 0.0, 'process': 0.02, 'transfer': 0.0, 'retention': 0.31} 0 s
+learning rate too low+longer answers allowed|3 {'learning': 0.0, 'performance': 0.0, 'process': 0.02, 'transfer': 0.0, 'retention': 0.31} 81 s
+wrong optimizer+arithmetic corrected by a calculator|3 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 0 s
+wrong optimizer+longer answers allowed|3 {'learning': 0.0, 'performance': 0.0, 'process': 0.0, 'transfer': 0.0, 'retention': 0.0} 78 s
+no replay+arithmetic corrected by a calculator|3 {'learning': 0.4, 'performance': 0.67, 'process': 0.63, 'transfer': 0.44, 'retention': 0.06} 0 s
+no replay+longer answers allowed|3 {'learning': 0.4, 'performance': 0.67, 'process': 0.63, 'transfer': 0.44, 'retention': 0.06} 64 s
+nothing kept to replay+arithmetic corrected by a calculator|3 {'learning': 0.4, 'performance': 0.67, 'process': 0.63, 'transfer': 0.42, 'retention': 0.0} 0 s
+nothing kept to replay+longer answers allowed|3 {'learning': 0.4, 'performance': 0.67, 'process': 0.63, 'transfer': 0.42, 'retention': 0.0} 66 s
+answers cut off+arithmetic corrected by a calculator|3 {'learning': 0.23, 'performance': 0.46, 'process': 0.38, 'transfer': 0.1, 'retention': 0.84} 0 s
+answers cut off+longer answers allowed|3 {'learning': 0.23, 'performance': 0.5, 'process': 0.41, 'transfer': 0.19, 'retention': 0.88} 0 s
+no arithmetic check+arithmetic corrected by a calculator|3 {'learning': 0.23, 'performance': 0.5, 'process': 0.41, 'transfer': 0.19, 'retention': 0.88} 0 s
+no arithmetic check+longer answers allowed|3 {'learning': 0.23, 'performance': 0.23, 'process': 0.2, 'transfer': 0.1, 'retention': 0.59} 38 s
+tiny batches+arithmetic corrected by a calculator|3 {'learning': 0.15, 'performance': 0.35, 'process': 0.29, 'transfer': 0.15, 'retention': 0.25} 0 s
+tiny batches+longer answers allowed|3 {'learning': 0.15, 'performance': 0.35, 'process': 0.29, 'transfer': 0.15, 'retention': 0.25} 58 s
+replay hardly counts+arithmetic corrected by a calculator|3 {'learning': 0.38, 'performance': 0.65, 'process': 0.62, 'transfer': 0.44, 'retention': 0.91} 0 s
+replay hardly counts+longer answers allowed|3 {'learning': 0.38, 'performance': 0.65, 'process': 0.62, 'transfer': 0.44, 'retention': 0.91} 54 s
