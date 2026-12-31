@@ -201,17 +201,17 @@ If a cap is hit, the run stops, exports and reports the steps actually done.
 **On the Mac, after you start the instance:**
 ```bash
 cd /Users/sanskritisingh/experiments/exp2/draftonrsi_lrsi/draftonrsi
-H="ssh -o BatchMode=yes -p 32548 root@38.146.30.19"; R="-e ssh -o BatchMode=yes -p 32548"
+H="ssh -o BatchMode=yes -p 32548 root@38.146.30.19"; S="ssh -o BatchMode=yes -p 32548"
 M=../../draftonrsi_arc/draftonrsi/data/arcmini_v3
 $H 'mkdir -p /root/lrsi/data/{reference,arcagi1/visible,arcagi1/privileged,arcmini_v3/visible,arcmini_v3/privileged} /root/lrsi/runs_lrsi/s1'
-rsync -a --exclude __pycache__ "$R" srsi_lrsi srsi_persist scripts tests root@38.146.30.19:/root/lrsi/
-rsync -a "$R" data/reference/arcagi1_eval_split.json root@38.146.30.19:/root/lrsi/data/reference/
-rsync -a "$R" data/arcagi1/visible/training.jsonl.gz data/arcagi1/visible/dev.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcagi1/visible/
-rsync -a "$R" data/arcagi1/privileged/training.jsonl.gz data/arcagi1/privileged/dev.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcagi1/privileged/
-rsync -a "$R" $M/manifest.json root@38.146.30.19:/root/lrsi/data/arcmini_v3/
-rsync -a "$R" $M/visible/base.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcmini_v3/visible/
-rsync -a "$R" $M/privileged/base.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcmini_v3/privileged/
-rsync -a "$R" runs_lrsi/s1/gpu_ledger.jsonl root@38.146.30.19:/root/lrsi/runs_lrsi/s1/
+rsync -a --exclude __pycache__ -e "$S" srsi_lrsi srsi_persist scripts tests root@38.146.30.19:/root/lrsi/
+rsync -a -e "$S" data/reference/arcagi1_eval_split.json root@38.146.30.19:/root/lrsi/data/reference/
+rsync -a -e "$S" data/arcagi1/visible/training.jsonl.gz data/arcagi1/visible/dev.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcagi1/visible/
+rsync -a -e "$S" data/arcagi1/privileged/training.jsonl.gz data/arcagi1/privileged/dev.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcagi1/privileged/
+rsync -a -e "$S" $M/manifest.json root@38.146.30.19:/root/lrsi/data/arcmini_v3/
+rsync -a -e "$S" $M/visible/base.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcmini_v3/visible/
+rsync -a -e "$S" $M/privileged/base.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcmini_v3/privileged/
+rsync -a -e "$S" runs_lrsi/s1/gpu_ledger.jsonl root@38.146.30.19:/root/lrsi/runs_lrsi/s1/
 ```
 The sealed confirmation store is **not** copied. Only the training and development stores go.
 
@@ -222,7 +222,7 @@ $H 'cd /root/lrsi && (STAGE=pretrain PRE_S=15200 CAP_S=19000 setsid nohup bash s
 
 **While it runs:** sync checkpoints and logs to the Mac every 30 minutes:
 ```bash
-rsync -a "$R" root@38.146.30.19:/root/lrsi/runs_lrsi/s1/ runs_lrsi/s1/
+rsync -a -e "$S" root@38.146.30.19:/root/lrsi/runs_lrsi/s1/ runs_lrsi/s1/
 ```
 
 **Stage 2, Gate B** (after `runs_lrsi/s1/base.pt` exists):
@@ -233,7 +233,7 @@ Add `SECONDARY=1` for the all-demonstrations arm.
 
 **Final sync, then stop the instance:**
 ```bash
-rsync -a "$R" root@38.146.30.19:/root/lrsi/runs_lrsi/s1/ runs_lrsi/s1/
+rsync -a -e "$S" root@38.146.30.19:/root/lrsi/runs_lrsi/s1/ runs_lrsi/s1/
 $H 'vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY'
 ```
 
