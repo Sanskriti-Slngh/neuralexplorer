@@ -12,7 +12,7 @@ The coefficients are per row, not per coordinate, so elementwise rescaling (e.g.
 
 AdamW (the evaluator baseline) trains one concept. At every pass, each matrix side of its update is projected onto the span, and the
 norm-weighted fraction of the update's squared norm inside the span is reported.
-- Rank detection: SVD (singular values > 1e-10 x the largest).
+- Rank detection: SVD (singular values > 1e-10 x the largest; also 1e-6, on the same trajectory, for threshold sensitivity).
 - The unpivoted-QR version used first is reported alongside, on the same data, for comparison.
 Span sets: stage1 (P, G); stage2_prev_own (P, G, AdamW's previous update); stage2_momentum (P, G, AdamW's first moment m).
 """
@@ -39,7 +39,7 @@ def rows(x, key):
     return np.array(x).T if key.endswith("lora_a") else np.array(x)          # [r, d]
 
 
-def in_span(D, V, method="svd"):
+def in_span(D, V, method="svd", tol=1e-10):
     """(fraction of ||D||^2 inside the row span of V, ||D||^2). svd: orthonormal basis from the right singular vectors with
     singular value > 1e-10 x the largest; qr: unpivoted QR with |diag R| > 1e-10 x max |R| (the first version; kept for comparison)."""
     D, V = D.astype(np.float64), V.astype(np.float64)
@@ -47,7 +47,7 @@ def in_span(D, V, method="svd"):
         return None
     if method == "svd":
         _, S, Vt = np.linalg.svd(V, full_matrices=False)
-        Q = Vt[S > 1e-10 * max(S.max(), 1e-300)].T                               # [d, rank]
+        Q = Vt[S > tol * max(S.max(), 1e-300)].T                                  # [d, rank]
     else:
         Q, Rr = np.linalg.qr(V.T)
         Q = Q[:, np.abs(np.diag(Rr)) > 1e-10 * max(1e-30, float(np.abs(Rr).max()))]
@@ -74,15 +74,15 @@ def main(out):
             new, _ = L.update_weights(R.adapter(), g, lr)
             nw, gf = dict(tree_flatten(new)), dict(tree_flatten(g))
             m = dict(tree_flatten(L.opt["m"]))
-            acc = {f"{n}_{m}": [] for n in ("stage1", "stage2_prev_own", "stage2_momentum") for m in ("svd", "qr")}
+            acc = {f"{n}_{m}": [] for n in ("stage1", "stage2_prev_own", "stage2_momentum") for m in ("svd", "svd1e-6", "qr")}
             for key in th:
                 D = rows(nw[key] - th[key], key)
                 P, G = rows(th[key], key), rows(gf[key], key)
                 for name, V in (("stage1", np.concatenate([P, G])),
                                 ("stage2_prev_own", np.concatenate([P, G] + ([rows(prev[key], key)] if prev else []))),
                                 ("stage2_momentum", np.concatenate([P, G, rows(m[key], key)]))):
-                    for meth in ("svd", "qr"):
-                        r = in_span(D, V, meth)
+                    for meth, tol in (("svd", 1e-10), ("svd1e-6", 1e-6), ("qr", 1e-10)):     # threshold sensitivity on the same trajectory
+                        r = in_span(D, V, meth[:3] if meth != "qr" else "qr", tol)
                         if r:
                             acc[f"{name}_{meth}"].append(r)
             res.append({"step": step, **{n: (sum(f * w for f, w in v) / sum(w for _, w in v)) if v else None for n, v in acc.items()}})
