@@ -1,0 +1,20 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 208.94it/s]
+[adamw train c0 code/kit] curve [(48, 0.94, 1.0)] drift 8.73e-11 66.7 s
+[adamw train c1 algo/graph] curve [(96, 0.5, 0.0)] drift 1.31e-10 63.4 s
+[adamw train c2 math/ops] curve [(144, 0.69, 0.31)] drift 1.78e-10 64.4 s
+[adamw train c3 algo/dp] curve [(192, 0.5, 0.06)] drift 1.89e-10 66.1 s
+[adamw train c4 code/kit] curve [(240, 1.0, 0.75)] drift 2.04e-10 71.9 s
+[adamw train c5 math/seq] curve [(288, 0.56, 0.12)] drift 2.33e-10 57.3 s
+[adamw train c6 algo/pipe] curve [(336, 0.75, 0.12)] drift 2.33e-10 52.6 s
+[adamw train c7 code/kit] curve [(384, 0.88, 0.62)] drift 2.33e-10 40.5 s
+[adamw train c8 math/digits] curve [(432, 0.75, 0.0)] drift 2.33e-10 31.5 s
+[adamw train c9 code/kit] curve [(480, 1.0, 1.0)] drift 2.36e-10 33.9 s
+[adamw train c10 algo/dp] curve [(528, 0.12, 0.0)] drift 2.47e-10 35.3 s
+[adamw train c11 math/ops] curve [(576, 0.31, 0.31)] drift 2.62e-10 37.3 s
+[adamw eval c12 math/ops] curve [(0, 0.06, 0.06), (588, 0.12, 0.0), (600, 0.12, 0.0), (612, 0.0, 0.0), (624, 0.12, 0.12)] drift 2.62e-10 54.5 s
+[adamw eval c13 algo/graph] curve [(0, 0.0, 0.0), (636, 0.12, 0.0), (648, 0.19, 0.0), (660, 0.06, 0.0), (672, 0.12, 0.0)] drift 3.09e-10 56.0 s
+[adamw eval c14 code/kit] curve [(0, 0.0, 0.0), (684, 0.5, 0.75), (696, 0.94, 0.56), (708, 0.56, 0.62), (720, 1.0, 1.0)] drift 3.09e-10 47.9 s
+[adamw eval c15 code/kit] curve [(0, 0.0, 0.0), (732, 1.0, 1.0), (744, 1.0, 0.94), (756, 1.0, 0.88), (768, 1.0, 0.88)] drift 3.09e-10 43.8 s
+[adamw eval c16 algo/dp] curve [(0, 0.0, 0.0), (780, 0.25, 0.0), (792, 0.25, 0.06), (804, 0.38, 0.06), (816, 0.19, 0.06)] drift 3.09e-10 49.8 s
+[adamw eval c17 math/seq] curve [(0, 0.0, 0.0), (828, 0.12, 0.0), (840, 0.19, 0.06), (852, 0.25, 0.0), (864, 0.19, 0.0)] drift 3.09e-10 47.1 s
+{"timing": {"learner_grad": 219.76, "gen_forward": 0.0, "apply": 51.04, "look_grad": 0.0, "look_loss": 75.84, "meta_backward": 0.0, "scoring": 202.39, "checks": 0.0}, "wall_s": 948.0, "peak_gb": 6.165}

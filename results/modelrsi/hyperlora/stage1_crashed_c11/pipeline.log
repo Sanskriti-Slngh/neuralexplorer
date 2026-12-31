@@ -1,0 +1,12 @@
+=== timing Thu Dec 31 15:39:47 UTC 2026
+[gen train c0 code/kit] curve [(24, 0.0, 0.06)] drift 3.91e-08 20.0 s
+{"timing": {"learner_grad": 4.09, "gen_forward": 0.66, "apply": 0.11, "look_grad": 3.74, "look_loss": 0.69, "meta_backward": 1.35, "scoring": 5.69, "checks": 0.04}, "wall_s": 24.4, "peak_gb": 6.015}
+=== arms Thu Dec 31 15:40:13 UTC 2026
+pid 1442 exit 1
+pid 1443 exit 1
+pid 1444 exit 1
+pid 1445 exit 1
+pid 1446 exit 1
+memory.used [MiB]
+1 MiB
+=== done Thu Dec 31 15:48:39 UTC 2026

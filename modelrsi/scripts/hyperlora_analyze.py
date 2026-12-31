@@ -11,7 +11,7 @@ import sys
 
 import numpy as np
 
-ARMS = ["gen", "const", "adamw", "adamw2x", "noedit"]
+ARMS = ["gen", "const", "adamw", "adamw2x", "noedit", "const_crashed_c7"]
 
 
 def load(d, arm):
@@ -65,11 +65,12 @@ def main(d):
             "eval_aulc": [round((c["aulc_iid"] + c["aulc_ood"]) / 2, 4) for c in ev],
             "eval_final": [round((c["final_iid"] + c["final_ood"]) / 2, 4) for c in ev],
             "eval_final_iid": [round(c["final_iid"], 4) for c in ev], "eval_final_ood": [round(c["final_ood"], 4) for c in ev],
-            "eval_retention_end": [round((c.get("end_iid", 0) + c.get("end_ood", 0)) / 2, 4) for c in ev],
+            "eval_retention_end": [round((c["end_iid"] + c["end_ood"]) / 2, 4) for c in ev if "end_iid" in c],
+            "complete": not A[a]["s"].get("partial", False), "n_concepts": len(cs),
             "eval_mean_look": [round(float(x), 4) for x in look("eval")],
             "eval_concepts": [f"{c['family']}/{c['kind']}" for c in ev],
             "train_compute_lfb": ctr[0], "train_compute_s": round(ctr[1], 1), "eval_compute_lfb": cev[0], "eval_compute_s": round(cev[1], 1),
-            "passes": A[a]["s"]["passes"], "wall_s_concurrent": A[a]["s"]["wall_s"], "peak_memory_gb": A[a]["s"]["peak_memory_gb"],
+            "passes": len(rows), "wall_s_concurrent": A[a]["s"].get("wall_s"), "peak_memory_gb": A[a]["s"].get("peak_memory_gb"),
             "max_shadow_drift": max(c["shadow_drift"] for c in cs), "all_finite": all(c["finite"] for c in cs),
         }
         if a in ("gen", "const"):
@@ -83,15 +84,33 @@ def main(d):
             per[a][f"{ph}_mean_onepass_gain"] = round(float(np.mean(g)), 5) if g else None
     out["arms"] = per
 
-    # paired comparisons over evaluation concepts (equal steps: every arm except adamw2x took the same 144 passes on the same batches)
-    def diff(a, b, key):
-        if a not in per or b not in per:
-            return None
-        return boot(np.array(per[a][key]) - np.array(per[b][key]))
+    # paired comparisons over the concepts both arms completed (equal steps: gen, const, adamw and noedit took the same passes on the
+    # same batches; adamw2x took twice the updates, i.e. the generator's training-phase learner compute)
+    byci = {x: {c["ci"]: c for c in A[x]["s"]["concepts"]} for x in A}
+    looks = {x: {} for x in A}
+    for x in A:
+        for r in A[x]["rows"]:
+            looks[x].setdefault(r["ci"], []).append(r["look_post"])
+    def metric(x, ci, key):
+        c = byci[x][ci]
+        if key == "end_acc":
+            return (c["final_iid"] + c["final_ood"]) / 2
+        if key == "aulc":
+            return (c["aulc_iid"] + c["aulc_ood"]) / 2
+        if key == "look":
+            return float(np.mean(looks[x][ci]))
     cmp = {}
-    for a, b in (("gen", "const"), ("gen", "adamw"), ("gen", "noedit"), ("const", "noedit"), ("adamw", "noedit"), ("gen", "adamw2x"), ("adamw2x", "adamw")):
-        cmp[f"{a}-{b}"] = {k: diff(a, b, k) for k in ("eval_aulc", "eval_final", "eval_retention_end", "eval_mean_look")}
-    out["paired_eval_concepts"] = cmp
+    for a_, b_ in (("gen", "const"), ("gen", "adamw"), ("gen", "noedit"), ("const", "noedit"), ("adamw", "noedit"), ("gen", "adamw2x"), ("adamw2x", "adamw"), ("const", "adamw")):
+        if a_ not in A or b_ not in A:
+            continue
+        for ph in ("train", "eval"):
+            common = sorted(ci for ci in byci[a_] if ci in byci[b_] and byci[a_][ci]["phase"] == ph)
+            if not common:
+                continue
+            keys = ("end_acc", "look") + (("aulc",) if ph == "eval" else ())
+            cmp[f"{a_}-{b_}/{ph}"] = {"n": len(common), **{k: boot([metric(a_, ci, k) - metric(b_, ci, k) for ci in common]) for k in keys},
+                                       "means": {k: [round(float(np.mean([metric(a_, ci, k) for ci in common])), 4), round(float(np.mean([metric(b_, ci, k) for ci in common])), 4)] for k in keys}}
+    out["paired"] = cmp
 
     # state dependence: own edit vs an edit generated from an earlier concept's inputs, at the same learner state
     if "gen" in A:

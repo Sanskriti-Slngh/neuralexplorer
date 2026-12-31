@@ -1,0 +1,24 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 206.43it/s]
+[gen train c0 code/kit] curve [(24, 0.0, 0.0)] drift 3.04e-08 45.8 s
+[gen train c1 algo/graph] curve [(48, 0.06, 0.0)] drift 8.78e-08 44.4 s
+[gen train c2 math/ops] curve [(72, 0.19, 0.06)] drift 1.24e-07 40.5 s
+[gen train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 1.34e-07 47.9 s
+[gen train c4 code/kit] curve [(120, 0.19, 0.0)] drift 1.61e-07 45.2 s
+[gen train c5 math/seq] curve [(144, 0.31, 0.12)] drift 2.70e-07 39.1 s
+[gen train c6 algo/pipe] curve [(168, 0.12, 0.0)] drift 2.96e-07 44.6 s
+[gen train c7 code/kit] curve [(192, 0.06, 0.06)] drift 3.24e-07 46.5 s
+[gen train c8 math/digits] curve [(216, 0.19, 0.0)] drift 3.31e-07 31.0 s
+[gen train c9 code/kit] curve [(240, 0.69, 0.56)] drift 5.41e-07 35.3 s
+[gen train c10 algo/dp] curve [(264, 0.0, 0.0)] drift 5.78e-07 31.1 s
+[gen train c11 math/ops] curve [(288, 0.19, 0.25)] drift 6.54e-07 25.1 s
+[gen eval c12 math/ops] curve [(0, 0.0, 0.0), (294, 0.06, 0.06), (300, 0.12, 0.19), (306, 0.06, 0.0), (312, 0.19, 0.06)] drift 6.12e-07 38.9 s
+Traceback (most recent call last):
+  File "/root/modelrsi/scripts/hyperlora_run.py", line 322, in <module>
+    main()
+  File "/root/modelrsi/scripts/hyperlora_run.py", line 201, in main
+    per, g = R.grads(exs, [1.0] * len(exs))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modelrsi/mrsi/model.py", line 90, in grads
+    mx.eval(per, g)
+RuntimeError: cudaMallocAsync(&data, size, stream) failed: an illegal memory access was encountered
+malloc(): unsorted double linked list corrupted

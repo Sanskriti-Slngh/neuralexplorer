@@ -1,0 +1,22 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 235.03it/s]
+[noedit train c0 code/kit] curve [(24, 0.0, 0.0)] drift 0.00e+00 12.5 s
+[noedit train c1 algo/graph] curve [(48, 0.0, 0.0)] drift 0.00e+00 8.8 s
+[noedit train c2 math/ops] curve [(72, 0.0, 0.0)] drift 0.00e+00 9.7 s
+[noedit train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 0.00e+00 10.0 s
+[noedit train c4 code/kit] curve [(120, 0.0, 0.0)] drift 0.00e+00 11.7 s
+[noedit train c5 math/seq] curve [(144, 0.0, 0.0)] drift 0.00e+00 10.5 s
+[noedit train c6 algo/pipe] curve [(168, 0.0, 0.0)] drift 0.00e+00 10.3 s
+[noedit train c7 code/kit] curve [(192, 0.0, 0.0)] drift 0.00e+00 12.5 s
+[noedit train c8 math/digits] curve [(216, 0.0, 0.0)] drift 0.00e+00 9.5 s
+[noedit train c9 code/kit] curve [(240, 0.0, 0.0)] drift 0.00e+00 11.3 s
+[noedit train c10 algo/dp] curve [(264, 0.0, 0.0)] drift 0.00e+00 9.5 s
+Traceback (most recent call last):
+  File "/root/modelrsi/scripts/hyperlora_run.py", line 319, in <module>
+    main()
+  File "/root/modelrsi/scripts/hyperlora_run.py", line 181, in main
+    train, look, iid, ood = concept_data(c, unit)
+                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modelrsi/scripts/hyperlora_run.py", line 64, in concept_data
+    assert not {e.prompt for e in look} & {e.prompt for e in base}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

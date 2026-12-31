@@ -1,0 +1,39 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 424.47it/s]
+[const train c0 code/kit] curve [(24, 0.0, 0.0)] drift 7.29e-09 53.4 s
+[const train c1 algo/graph] curve [(48, 0.0, 0.0)] drift 1.57e-08 45.2 s
+[const train c2 math/ops] curve [(72, 0.0, 0.0)] drift 6.81e-08 39.8 s
+[const train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 1.67e-07 46.0 s
+[const train c4 code/kit] curve [(120, 0.0, 0.0)] drift 2.56e-07 49.6 s
+[const train c5 math/seq] curve [(144, 0.0, 0.0)] drift 2.83e-07 36.6 s
+[const train c6 algo/pipe] curve [(168, 0.0, 0.0)] drift 3.82e-07 43.5 s
+Traceback (most recent call last):
+  File "/root/modelrsi/scripts/hyperlora_run.py", line 322, in <module>
+    main()
+  File "/root/modelrsi/scripts/hyperlora_run.py", line 289, in main
+    curve.append((step, *score(c, iid, ood)))
+                         ^^^^^^^^^^^^^^^^^^
+  File "/root/modelrsi/scripts/hyperlora_run.py", line 174, in score
+    _, ok, _ = R.accuracy(c, iid + ood)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modelrsi/mrsi/model.py", line 119, in accuracy
+    outs = self.generate([prefix + e.prompt for e in examples], max_tokens, batch=12 if prefix else 48)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modelrsi/mrsi/model.py", line 107, in generate
+    r = batch_generate(self.model, self.tok, ids[i:i + batch], max_tokens=max_tokens,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/mlx_lm/generate.py", line 1819, in _next
+    generation_responses = self._generation_batch.next()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/mlx_lm/generate.py", line 1478, in next
+    tokens, logprobs = self._step()
+                       ^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/mlx_lm/generate.py", line 1434, in _step
+    mx.async_eval(self._next_tokens, self._next_logprobs, token_context)
+RuntimeError: cudaGraphAddKernelNode(&node, graph_, NULL, 0, &params) failed: an illegal memory access was encountered
+corrupted double-linked list

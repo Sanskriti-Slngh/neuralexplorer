@@ -1,0 +1,17 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 207.38it/s]
+[const train c0 code/kit] curve [(24, 0.0, 0.0)] drift 8.05e-09 30.2 s
+[const train c1 algo/graph] curve [(48, 0.0, 0.0)] drift 1.60e-08 27.4 s
+[const train c2 math/ops] curve [(72, 0.0, 0.0)] drift 5.27e-08 22.1 s
+[const train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 8.98e-08 25.2 s
+[const train c4 code/kit] curve [(120, 0.0, 0.0)] drift 1.24e-07 32.0 s
+[const train c5 math/seq] curve [(144, 0.0, 0.0)] drift 1.48e-07 19.4 s
+[const train c6 algo/pipe] curve [(168, 0.0, 0.0)] drift 1.81e-07 21.6 s
+[const train c7 code/kit] curve [(192, 0.0, 0.0)] drift 1.90e-07 27.1 s
+[const train c8 math/digits] curve [(216, 0.0, 0.0)] drift 2.01e-07 14.2 s
+[const train c9 code/kit] curve [(240, 0.0, 0.0)] drift 2.57e-07 25.0 s
+[const train c10 algo/dp] curve [(264, 0.0, 0.0)] drift 3.42e-07 21.8 s
+[const train c11 math/ops] curve [(288, 0.0, 0.0)] drift 4.33e-07 19.6 s
+[const eval c12 math/ops] curve [(0, 0.0, 0.0), (294, 0.0, 0.0), (300, 0.0, 0.0), (306, 0.0, 0.0), (312, 0.0, 0.0)] drift 1.35e-06 40.0 s
+[const eval c13 algo/graph] curve [(0, 0.0, 0.0), (318, 0.0, 0.0), (324, 0.0, 0.0), (330, 0.0, 0.0), (336, 0.0, 0.0)] drift 2.54e-06 40.7 s
+[const eval c14 code/kit] curve [(0, 0.0, 0.0), (342, 0.0, 0.0), (348, 0.0, 0.0), (354, 0.0, 0.0), (360, 0.0, 0.0)] drift 3.72e-06 41.2 s
+[const eval c15 code/kit] curve [(0, 0.0, 0.0), (366, 0.0, 0.0), (372, 0.0, 0.0), (378, 0.0, 0.0), (384, 0.0, 0.0)] drift 4.91e-06 40.4 s

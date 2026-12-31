@@ -1,0 +1,170 @@
+{
+ "concepts": [
+  {
+   "ci": 0,
+   "phase": "train",
+   "unit": 300,
+   "family": "code",
+   "kind": "kit",
+   "curve": [
+    [
+     24,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 7.2893111685568e-09,
+   "param_rms_max": 0.012879277795700089,
+   "finite": true,
+   "seconds": 53.4
+  },
+  {
+   "ci": 1,
+   "phase": "train",
+   "unit": 300,
+   "family": "algo",
+   "kind": "graph",
+   "curve": [
+    [
+     48,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 1.567547802672209e-08,
+   "param_rms_max": 0.04580935804590475,
+   "finite": true,
+   "seconds": 45.2
+  },
+  {
+   "ci": 2,
+   "phase": "train",
+   "unit": 300,
+   "family": "math",
+   "kind": "ops",
+   "curve": [
+    [
+     72,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 6.81293891302559e-08,
+   "param_rms_max": 0.11558739772060601,
+   "finite": true,
+   "seconds": 39.8
+  },
+  {
+   "ci": 3,
+   "phase": "train",
+   "unit": 301,
+   "family": "algo",
+   "kind": "dp",
+   "curve": [
+    [
+     96,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 1.6696337856725307e-07,
+   "param_rms_max": 0.1244596229362206,
+   "finite": true,
+   "seconds": 46.0
+  },
+  {
+   "ci": 4,
+   "phase": "train",
+   "unit": 301,
+   "family": "code",
+   "kind": "kit",
+   "curve": [
+    [
+     120,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 2.5578216966692935e-07,
+   "param_rms_max": 0.15080384360642257,
+   "finite": true,
+   "seconds": 49.6
+  },
+  {
+   "ci": 5,
+   "phase": "train",
+   "unit": 301,
+   "family": "math",
+   "kind": "seq",
+   "curve": [
+    [
+     144,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 2.8348901626173983e-07,
+   "param_rms_max": 0.2230409942792606,
+   "finite": true,
+   "seconds": 36.6
+  },
+  {
+   "ci": 6,
+   "phase": "train",
+   "unit": 302,
+   "family": "algo",
+   "kind": "pipe",
+   "curve": [
+    [
+     168,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 3.821562224448627e-07,
+   "param_rms_max": 0.2442603573052282,
+   "finite": true,
+   "seconds": 43.5
+  }
+ ],
+ "meta_steps": 168,
+ "partial": true,
+ "timing": {
+  "learner_grad": 58.97443963959813,
+  "gen_forward": 5.236559437122196,
+  "apply": 2.4848528592847288,
+  "look_grad": 58.47637793561444,
+  "look_loss": 3.657375581562519,
+  "meta_backward": 11.743298170156777,
+  "scoring": 54.63728956785053,
+  "checks": 1.5381317394785583
+ }
+}

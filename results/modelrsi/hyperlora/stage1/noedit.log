@@ -1,0 +1,20 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 284.04it/s]
+[noedit train c0 code/kit] curve [(24, 0.0, 0.0)] drift 0.00e+00 13.8 s
+[noedit train c1 algo/graph] curve [(48, 0.0, 0.0)] drift 0.00e+00 9.8 s
+[noedit train c2 math/ops] curve [(72, 0.0, 0.0)] drift 0.00e+00 10.6 s
+[noedit train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 0.00e+00 10.0 s
+[noedit train c4 code/kit] curve [(120, 0.0, 0.0)] drift 0.00e+00 12.0 s
+[noedit train c5 math/seq] curve [(144, 0.0, 0.0)] drift 0.00e+00 10.8 s
+[noedit train c6 algo/pipe] curve [(168, 0.0, 0.0)] drift 0.00e+00 10.1 s
+[noedit train c7 code/kit] curve [(192, 0.0, 0.0)] drift 0.00e+00 12.0 s
+[noedit train c8 math/digits] curve [(216, 0.0, 0.0)] drift 0.00e+00 9.4 s
+[noedit train c9 code/kit] curve [(240, 0.0, 0.0)] drift 0.00e+00 11.4 s
+[noedit train c10 algo/dp] curve [(264, 0.0, 0.0)] drift 0.00e+00 9.6 s
+[noedit train c11 math/ops] curve [(288, 0.0, 0.0)] drift 0.00e+00 8.8 s
+[noedit eval c12 math/ops] curve [(0, 0.0, 0.0), (294, 0.0, 0.0), (300, 0.0, 0.0), (306, 0.0, 0.0), (312, 0.0, 0.0)] drift 0.00e+00 39.9 s
+[noedit eval c13 algo/graph] curve [(0, 0.0, 0.0), (318, 0.0, 0.0), (324, 0.0, 0.0), (330, 0.0, 0.0), (336, 0.0, 0.0)] drift 0.00e+00 39.7 s
+[noedit eval c14 code/kit] curve [(0, 0.0, 0.0), (342, 0.0, 0.0), (348, 0.0, 0.0), (354, 0.0, 0.0), (360, 0.0, 0.0)] drift 0.00e+00 47.6 s
+[noedit eval c15 code/kit] curve [(0, 0.0, 0.0), (366, 0.0, 0.0), (372, 0.0, 0.0), (378, 0.0, 0.0), (384, 0.0, 0.0)] drift 0.00e+00 51.0 s
+[noedit eval c16 algo/dp] curve [(0, 0.0, 0.0), (390, 0.0, 0.0), (396, 0.0, 0.0), (402, 0.0, 0.0), (408, 0.0, 0.0)] drift 0.00e+00 45.0 s
+[noedit eval c17 math/seq] curve [(0, 0.0, 0.0), (414, 0.0, 0.0), (420, 0.0, 0.0), (426, 0.0, 0.0), (432, 0.0, 0.0)] drift 0.00e+00 39.9 s
+{"timing": {"learner_grad": 0.0, "gen_forward": 0.0, "apply": 0.0, "look_grad": 0.0, "look_loss": 8.7, "meta_backward": 0.0, "scoring": 419.12, "checks": 0.0}, "wall_s": 443.7, "peak_gb": 7.107}
