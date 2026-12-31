@@ -1,0 +1,115 @@
+{
+ "ops": {
+  "concepts": 20,
+  "with one explanation": 20,
+  "most explanations": 1,
+  "undetermined tests": {
+   "iid": [
+    0,
+    480
+   ],
+   "long": [
+    0,
+    480
+   ]
+  }
+ },
+ "seq": {
+  "concepts": 20,
+  "with one explanation": 20,
+  "most explanations": 1,
+  "undetermined tests": {
+   "iid": [
+    0,
+    480
+   ],
+   "long": [
+    0,
+    480
+   ]
+  }
+ },
+ "digits": {
+  "concepts": 20,
+  "with one explanation": 20,
+  "most explanations": 1,
+  "undetermined tests": {
+   "iid": [
+    0,
+    480
+   ],
+   "long": [
+    0,
+    480
+   ]
+  }
+ },
+ "pipe": {
+  "concepts": 20,
+  "with one explanation": 20,
+  "most explanations": 1,
+  "undetermined tests": {
+   "iid": [
+    0,
+    480
+   ],
+   "pair": [
+    0,
+    240
+   ],
+   "long": [
+    0,
+    240
+   ]
+  }
+ },
+ "graph": {
+  "concepts": 20,
+  "with one explanation": 2,
+  "most explanations": 12,
+  "undetermined tests": {
+   "iid": [
+    1,
+    480
+   ],
+   "long": [
+    3,
+    480
+   ]
+  }
+ },
+ "dp": {
+  "concepts": 20,
+  "with one explanation": 20,
+  "most explanations": 1,
+  "undetermined tests": {
+   "iid": [
+    0,
+    480
+   ],
+   "long": [
+    0,
+    480
+   ]
+  }
+ },
+ "kit": {
+  "concepts": 20,
+  "with one explanation": 20,
+  "most explanations": 1,
+  "undetermined tests": {
+   "iid": [
+    0,
+    480
+   ],
+   "pair": [
+    0,
+    240
+   ],
+   "long": [
+    0,
+    240
+   ]
+  }
+ }
+}
