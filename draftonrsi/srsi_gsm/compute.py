@@ -56,6 +56,16 @@ def realised_fe(acct, cfg, n_support):
     return active * (1.0 + 2.0 * q) + acct.get("ls_fwd_fe", 0.0) + acct.get("cmp_fwd", 0) + acct.get("retries", 0) + acct.get("pre_fwd", 0)
 
 
+def plan_steps_actual(budget, kappa_hat, c_max, k_max=K_MAX):
+    """Actual-compute view (Amendment 6): horizon planned from the measured mean FE per step (support-only calibration),
+    never fewer than the reserved allocation; the in-loop hard budget (system_adapt fe_budget) guarantees spend <= budget."""
+    k_res = allocate_steps(budget, c_max, k_max)
+    if k_res == 0:
+        return 0
+    k = int(budget // max(kappa_hat, 1e-9))
+    return int(min(max(k, k_res), k_max))
+
+
 def check_budget(spent, budget):
     if spent > budget + 1e-9:
         raise BudgetExceeded(f"spent {spent} FE > budget {budget} FE")

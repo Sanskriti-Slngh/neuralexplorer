@@ -191,17 +191,32 @@ class SystemRule:
         self.bt = c["execution.backtrack_retries"] > 0
         self.es = c["execution.early_stop_tol"] > 0.0
         self.any = self.lr_mod or self.ls or self.proj or self.bt or self.es
+        # Amendment 6: hard FE budget enforced INSIDE the loop (actual-compute view). None = no budget (reserved view / step view).
+        self.budget, self.spent = None, 0.0
+        q = cfg["learning.minibatch_frac"]; self.base_fe = 1.0 + 2.0 * q
+        sub = cfg["tools.ls_subset"]; self.ls_fe = (len(LS_GRIDS[cfg["tools.ls_grid"]]) * ((min(sub, n_support) / n_support) if sub else 1.0)) if self.ls else 0.0
+        self.cmp_min = (1.0 + (0.0 if self.reusable else 1.0)) if (self.bt or self.es) else 0.0
+
+    def step_min_fe(self):
+        return self.base_fe + self.ls_fe + self.cmp_min
 
     def init(self, ts):
         return self.gen.init(ts)
 
+    def _halt_if_next_step_cannot_fit(self):
+        if self.budget is not None and self.spent + self.step_min_fe() > self.budget + 1e-12:
+            self.stopped = True; self.acct["budget_halts"] = self.acct.get("budget_halts", 0) + 1
+
     def step(self, ts, grads, state, feats=None, k=1, K=1, space=None, st=None, layout=None, fo=True):
         self.acct["gen_steps"] += 1
-        if not self.any:
-            return self.gen.step(ts, grads, state, feats=feats, k=k, K=K, space=space, st=st, layout=layout, fo=fo)
         if self.stopped:
             self.acct["stopped_steps"] += 1
             return [t.detach() for t in ts], state
+        if self.budget is not None:
+            self.spent += self.base_fe
+        if not self.any:
+            out = self.gen.step(ts, grads, state, feats=feats, k=k, K=K, space=space, st=st, layout=layout, fo=fo)
+            self._halt_if_next_step_cannot_fit(); return out
         c = self.cfg_s
         if self.proj:                                         # tool: blend A-factor gradients toward the workspace subspace
             P = self.basis.T @ self.basis; b = c["tools.grad_project"]; n = len(ts) // 2
@@ -215,6 +230,8 @@ class SystemRule:
                 s = math.exp(c["learning.log_lr_scale"]) * (1.0 - c["learning.lr_decay"]) ** (k - 1)
                 delta = [s * d for d in delta]
             at = lambda dl, sub=0: self.sup_loss(space.project(space.from_tensors(st, [t + d for t, d in zip(ts_d, dl)]), self.tau), sub)
+            if self.budget is not None:
+                self.spent += self.ls_fe + self.cmp_min                     # fixed extras of this step (guaranteed to fit)
             if self.ls:
                 grid = LS_GRIDS[c["tools.ls_grid"]]; sub = c["tools.ls_subset"]
                 vals = [at([a * d for d in delta], sub) for a in grid]; self.acct["extra_fwd"] += len(grid)
@@ -226,7 +243,11 @@ class SystemRule:
                 self.acct["l0_fwd"] += 1; self.acct["cmp_fwd"] += 1; self.acct["pre_fwd"] += 0 if self.reusable else 1
                 r = 0
                 while self.bt and L1 > L0 and r < c["execution.backtrack_retries"]:
+                    if self.budget is not None and self.spent + 1.0 > self.budget + 1e-12:
+                        break                                                # a retry only if it fits (never exceed)
                     delta = [c["execution.backtrack_shrink"] * d for d in delta]; L1 = at(delta); r += 1; self.acct["extra_fwd"] += 1
+                    if self.budget is not None:
+                        self.spent += 1.0
                 self.acct["retries"] += r; self.acct["increases"] += int(L1 > L0)
                 if self.es and (L0 - L1) / max(L0, 1e-30) < c["execution.early_stop_tol"]:
                     self.stopped = True; self.acct["early_stops"] += 1
@@ -234,6 +255,7 @@ class SystemRule:
                         delta = [torch.zeros_like(d) for d in delta]
             out = [t + d for t, d in zip(ts_d, delta)]
         st2["du"] = [d.clone() for d in delta]                    # the increment actually applied (9D in-trajectory convention)
+        self._halt_if_next_step_cannot_fit()
         return out, st2
 
 
@@ -246,7 +268,7 @@ def new_acct():
             "ls_fwd_fe": 0.0, "l0_fwd": 0, "cmp_fwd": 0, "pre_fwd": 0}
 
 
-def system_adapt(ctx, system, support, K, memory=None, acct=None):
+def system_adapt(ctx, system, support, K, memory=None, acct=None, fe_budget=None):
     """K-step adaptation of the solver edit on `support` under `system`. Returns (dense dW, adapt_core log, accounting)."""
     c = system.cfg; acct = acct if acct is not None else new_acct()
     S.set_editable(ctx.gen, list(system.theta), ctx.iface)
@@ -282,8 +304,14 @@ def system_adapt(ctx, system, support, K, memory=None, acct=None):
         return v
 
     rule = SystemRule(ctx.gen, c, sup_loss, basis, acct, n); rule.tau = ctx.tau
+    if fe_budget is not None:
+        rule.budget = float(fe_budget)
+        if rule.step_min_fe() > rule.budget + 1e-12:
+            raise ValueError("fe_budget below one step: allocate K = 0 instead")
     with torch.enable_grad():
         st, lg = adapt_core(space, rule, K, DEV, forward, L.regression_stats, tau=ctx.tau, n_support=n)
+    if fe_budget is not None:
+        acct["budget_spent"] = rule.spent
     return L.dense_of(space, st), lg, acct
 
 

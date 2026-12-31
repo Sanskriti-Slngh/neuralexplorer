@@ -315,6 +315,29 @@ def stage_Aprime(ctx, v, seed, d, smoke):
     torch.save({"config": list(head.config), "theta": [t.cpu() for t in head.theta]}, d / "head.pt")
 
 
+# ---------------------------------------------------------------- Amendment 6: parallel generation (PG) lifetimes
+PG_ARMS = {"PG": ("measured", "Q", False), "PG_rand": ("random", "Q", False), "PG_fixed": ("fixed:tools", "Q", False),
+           "PG_multi": ("composite", "Q", False), "PG_fe": ("measured", "Q", True), "PG_cm": ("measured", "Ca", False)}
+
+
+def stage_PG(arm, seed, smoke=False):
+    from srsi_gsm import parallel as PL
+    if not smoke and not (OUT / "PG_APPROVED").exists():
+        raise SystemExit("parallel-generation experiments (Amendment 6) are not authorised")
+    ctx = SY.Ctx("R2"); v = V.SystemVerifier(); t0 = time.process_time(); choice, view, frozen = PG_ARMS[arm]
+    tag = f"{'smoke_' if smoke else ''}PG_{arm}_s{seed}"; d = OUT / "lifetimes" / tag; n_gen = 1 if smoke else N_GEN
+    sizes = {k: 2 for k in SIZES_O} if smoke else SIZES_O
+    eds = ED.make_editors(ctx, len(DG.FULL_NAMES), frozen=frozen); preds = {s_: PL.EditorPredictor(len(DG.FULL_NAMES)) for s_ in SEL.STRATS}
+    store = V.SystemVersionStore(ctx.root_system(), d / "versions"); log = LP.ExperienceLog(d / "experience.jsonl")
+    for g in range(1, n_gen + 1):
+        data = V.roles(ctx, seed, g, sizes, prefix=f"t10PG_{arm}")
+        row = PL.run_generation_parallel(ctx, store, eds, preds, v, data, g, np.random.default_rng([seed, g, 11, MC._key_int(arm) % 2 ** 31]), log, choice=choice, view=view)
+        print(tag, g, row["outcome"], row.get("leader"), flush=True)
+    store.save(); head = store.system(store.head)
+    jdump(d / "head.json", {"arm": arm, "seed": seed, "head": store.head, "config": list(head.config), "cpu_s": time.process_time() - t0})
+    torch.save({"config": list(head.config), "theta": [t.cpu() for t in head.theta]}, d / "head.pt")
+
+
 # ---------------------------------------------------------------- external search
 def stage_xsearch(seed, smoke=False):
     ctx = SY.Ctx("R2"); v = V.SystemVerifier()
@@ -502,6 +525,8 @@ def stage_smoke():
         timed(f"{arm}_tiny", lambda arm=arm: stage_F(arm, 0, smoke=True))
     timed("E_comp_tiny", lambda: stage_O("E_comp", 0, smoke=True))
     timed("Fmeasure_tiny", lambda: stage_Fmeasure(0, smoke=True))
+    for arm in PG_ARMS:
+        timed(f"PG_{arm}_tiny", lambda arm=arm: stage_PG(arm, 0, smoke=True))
     timed("certify_tiny", lambda: stage_certify(0, smoke=True))
     timed("final_tiny", lambda: stage_final(smoke=True))
     # measured unit costs at FULL size (one unit each)

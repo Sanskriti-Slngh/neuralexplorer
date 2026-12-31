@@ -91,40 +91,63 @@ class SystemVerifier(S.FrozenVerifier):
         return out
 
     # ---------------------------------------------------------------- view C: compute-matched (Amendment 2 section 2)
-    def _residual_at_budget(self, ctx, system, t, B, memory, spend=None):
+    def calibrate_kappa(self, ctx, system, supports, memory=None, K=16):
+        """Actual-compute view: mean FE actually spent per planned step, measured on SUPPORT data only (no labels)."""
         from srsi_gsm import compute as C
-        cfg = system.cfg; n = t["support"]["X"].shape[0]
-        K = C.allocate_steps(B, C.step_cost_max(cfg, n))
+        tot, steps = 0.0, 0
+        for sup in supports[:4]:
+            a = SY.new_acct(); SY.system_adapt(ctx, system, sup, K, memory, a); tot += C.realised_fe(a, system.cfg, sup["X"].shape[0]); steps += a["gen_steps"]
+        return tot / max(1, steps)
+
+    def _residual_at_budget(self, ctx, system, t, B, memory, spend=None, mode="reserved", kappa=None):
+        from srsi_gsm import compute as C
+        cfg = system.cfg; n = t["support"]["X"].shape[0]; c_max = C.step_cost_max(cfg, n)
+        K = C.allocate_steps(B, c_max) if mode == "reserved" else C.plan_steps_actual(B, kappa, c_max)
         if K == 0:
             dW, spent = torch.zeros_like(ctx.env.W0), 0.0                # no step fits: the unadapted model
         else:
-            acct = SY.new_acct(); dW, _, acct = SY.system_adapt(ctx, system, t["support"], K, memory, acct)
+            acct = SY.new_acct()
+            dW, _, acct = SY.system_adapt(ctx, system, t["support"], K, memory, acct, fe_budget=(B if mode == "actual" else None))
             spent = C.realised_fe(acct, cfg, n)
         C.check_budget(spent, B)                                         # raises on any overspend
         if spend is not None:
             spend.append({"B": B, "K": K, "fe": spent})
         return min(max(L.edit_metrics(ctx.env, t, dW)["normalised_residual"], 0.0), self.cfg.clip_hi)
 
-    def curve_fe(self, ctx, system, tasks, memory=None, spend=None):
+    def curve_fe(self, ctx, system, tasks, memory=None, spend=None, mode="reserved", kappa=None):
         from srsi_gsm import compute as C
-        return [{B: self._residual_at_budget(ctx, system, t, B, memory, spend) for B in C.BUDGETS} for t in tasks]
+        if mode == "actual" and kappa is None:
+            kappa = self.calibrate_kappa(ctx, system, [t["support"] for t in tasks], memory)
+        return [{B: self._residual_at_budget(ctx, system, t, B, memory, spend, mode, kappa) for B in C.BUDGETS} for t in tasks]
 
     def aulc_fe(self, c):
         from srsi_gsm import compute as C
         xs = np.log2(C.BUDGETS); ys = [c[b] for b in C.BUDGETS]
         return float(np.trapezoid(ys, xs) / (xs[-1] - xs[0]))
 
-    def metrics_fe(self, ctx, system, tasks, memory=None, spend=None):
-        return [{"aulc": self.aulc_fe(c), "k8": c[24], "k16": c[48], "k1": c[3]} for c in self.curve_fe(ctx, system, tasks, memory, spend)]
+    def metrics_fe(self, ctx, system, tasks, memory=None, spend=None, mode="reserved", kappa=None):
+        return [{"aulc": self.aulc_fe(c), "k8": c[24], "k16": c[48], "k1": c[3]} for c in self.curve_fe(ctx, system, tasks, memory, spend, mode, kappa)]
 
-    def retention_fe(self, ctx, system, tasks, memory=None):
-        return [self._residual_at_budget(ctx, system, t, 24, memory) for t in tasks]
+    def retention_fe(self, ctx, system, tasks, memory=None, mode="reserved", kappa=None):
+        if mode == "actual" and kappa is None:
+            kappa = self.calibrate_kappa(ctx, system, [t["support"] for t in tasks], memory)
+        return [self._residual_at_budget(ctx, system, t, 24, memory, None, mode, kappa) for t in tasks]
 
     def metrics_view(self, view, ctx, system, tasks, memory=None):
-        return self.metrics_fe(ctx, system, tasks, memory) if view == "C" else self.metrics_sys(ctx, system, tasks, memory)
+        """Q: equal generator steps. C: compute-matched, steps RESERVED at worst-case cost. Ca: compute-matched, ACTUAL
+        compute (horizon from support-only calibration, hard in-loop budget). All never exceed their budget."""
+        if view == "C":
+            return self.metrics_fe(ctx, system, tasks, memory)
+        if view == "Ca":
+            return self.metrics_fe(ctx, system, tasks, memory, mode="actual")
+        return self.metrics_sys(ctx, system, tasks, memory)
 
     def retention_view(self, view, ctx, system, tasks, memory=None):
-        return self.retention_fe(ctx, system, tasks, memory) if view == "C" else self.retention_sys(ctx, system, tasks, memory)
+        if view == "C":
+            return self.retention_fe(ctx, system, tasks, memory)
+        if view == "Ca":
+            return self.retention_fe(ctx, system, tasks, memory, mode="actual")
+        return self.retention_sys(ctx, system, tasks, memory)
 
     def decide(self, ctx, incumbent, candidate, accept, retain, experience, certify_window=None, view="Q"):
         """Independent decision on SEALED acceptance / retention data. Each system is evaluated with the memory its own
