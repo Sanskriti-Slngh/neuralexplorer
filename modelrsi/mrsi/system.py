@@ -1,16 +1,19 @@
 """Runs a system description (mrsi/verify/spec.py): turns its settings into a learner and an answering procedure.
 BUILT lists the settings that have working code. The registry refuses edits to anything else."""
 import math
+import random
+import re
+from collections import Counter
 
-from .checker import generate_checked
+from .checker import first_slip, generate_checked
 from .learner import BASELINE, Learner
 
 BUILT = {
-    "weights": ("lr", "warmup", "decay", "optimizer", "b1", "clip", "keep_optimizer"),
-    "memory": ("replay", "per_concept", "replay_rule", "select"),
-    "execution": ("check", "max_fixes", "max_tokens"),
+    "weights": ("train", "rank", "lr", "warmup", "decay", "optimizer", "b1", "clip", "keep_optimizer"),
+    "memory": ("replay", "per_concept", "replay_rule", "select", "retrieve", "retrieve_rule"),
+    "execution": ("check", "max_fixes", "max_tokens", "samples", "retries"),
     "learning": ("loss", "replay_weight", "batch", "order"),
-    "generator": (),
+    "generator": ("diagnose", "explore", "candidates", "history", "temperature", "notes"),  # used by mrsi/generator.py
 }
 
 
@@ -95,6 +98,8 @@ class SystemLearner(Learner):
         return lr * (1 - f if w["decay"] == "linear" else 0.5 * (1 + math.cos(math.pi * f)))
 
     def update_weights(self, params, grads, lr):
+        if not self.s["weights"]["train"]:
+            return params, 0.0
         if self.s["weights"]["optimizer"] == "adam":
             return super().update_weights(params, grads, lr)
         import mlx.core as mx
@@ -108,20 +113,79 @@ class SystemLearner(Learner):
         return new, norm.item()
 
 
-class SystemReasoner:
-    """A reasoner that answers the way the system description says. Everything else is passed through."""
+def limit_rank(reasoner, rank):
+    """Use only the first `rank` LoRA directions. With A's other columns at zero, their gradients stay exactly zero."""
+    import mlx.core as mx
+    from mlx.utils import tree_flatten, tree_unflatten
+    cut = lambda k, v: v * (mx.arange(v.shape[1]) < rank) if k.endswith("lora_a") else v
+    reasoner.set_adapter(tree_unflatten([(k, cut(k, v)) for k, v in tree_flatten(reasoner.adapter())]))
 
-    def __init__(self, reasoner, system):
-        self._r, self._x = reasoner, system["execution"]
+
+class RankLimited:
+    """Reasoner whose fresh adapters have the described rank."""
+
+    def __init__(self, reasoner, rank):
+        self._r, self._rank = reasoner, rank
 
     def __getattr__(self, name):
         return getattr(self._r, name)
 
-    def accuracy(self, concept, examples, prefix="", max_tokens=None):
-        n, prompts = max_tokens or self._x["max_tokens"], [prefix + e.prompt for e in examples]
-        if self._x["check"] == "arithmetic":
-            outs, _ = generate_checked(self._r, prompts, self._x["max_fixes"], max_tokens=n)
-        else:
-            outs = self._r.generate(prompts, n)
-        ok = [bool(concept.verify(e, o)) for e, o in zip(examples, outs)]
-        return sum(ok) / len(ok), ok, outs
+    def reset(self, seed):
+        self._r.reset(seed)
+        if self._rank < 8:
+            limit_rank(self._r, self._rank)
+
+
+# ------------------------------------------------------------------ answering
+WORD = re.compile(r"\w+")
+
+
+def retrieve(prompt, store, k, rule, rng):
+    """k worked examples the learner has already seen. similar: rarest shared words count most; the best match comes last."""
+    if rule == "random":
+        return rng.sample(store, min(k, len(store)))
+    bags = [set(WORD.findall(e.prompt)) for e in store]
+    df = Counter(w for b in bags for w in b)
+    q = set(WORD.findall(prompt))
+    score = [sum(1 / df[w] for w in q & b) / math.sqrt(1 + len(b)) for b in bags]
+    return [store[i] for i in sorted(sorted(range(len(store)), key=lambda i: (-score[i], i))[:k], reverse=True, key=lambda i: (-score[i], i))]
+
+
+def final(text):
+    """What voting compares: the final answer, or the whole program."""
+    return text.rsplit("Answer:", 1)[1].strip().split("\n")[0].strip() if "Answer:" in text else text.split("###")[0].strip()
+
+
+def looks_broken(text):
+    """Signs of failure the system can see for itself: no answer, or arithmetic that is false."""
+    return ("Answer:" not in text and "return" not in text) or first_slip(text) is not None
+
+
+def answer(reasoner, prompts, system, store=(), seed=0):
+    """Answers the way the system description says. `store`: worked examples the learner has seen and may look up."""
+    x, m, rng = system["execution"], system["memory"], random.Random(f"answer/{seed}")
+    shown = list(prompts)
+    if m["retrieve"] and store:
+        shown = ["".join(f"{e.prompt}{e.target}\n\n" for e in retrieve(p, list(store), m["retrieve"], m["retrieve_rule"], rng)) + p for p in prompts]
+    kw = {"max_tokens": x["max_tokens"], "batch": 12 if shown != list(prompts) else 48}
+
+    def go(ps, **more):
+        out = generate_checked(reasoner, ps, x["max_fixes"], **kw, **more)[0] if x["check"] == "arithmetic" else reasoner.generate(ps, **kw, **more)
+        return [o.split("### Problem")[0] for o in out] if shown != list(prompts) else out
+    outs = go(shown)
+    for t in range(x["retries"]):
+        bad = [i for i, o in enumerate(outs) if looks_broken(o)]
+        if not bad:
+            break
+        for i, o in zip(bad, go([shown[i] for i in bad], temperature=0.7, seed=100 + t)):
+            if not looks_broken(o):
+                outs[i] = o
+    if x["samples"] > 1:
+        votes = [[o] for o in outs]
+        for t in range(x["samples"] - 1):
+            for v, o in zip(votes, go(shown, temperature=0.7, seed=1000 + t)):
+                v.append(o)
+        for i, v in enumerate(votes):  # most common answer; ties go to the earliest
+            c = Counter(map(final, v))
+            outs[i] = next(o for o in v if c[final(o)] == max(c.values()))
+    return outs

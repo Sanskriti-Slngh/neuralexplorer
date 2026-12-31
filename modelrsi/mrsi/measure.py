@@ -1,18 +1,19 @@
-"""The verifier's four measurements, from graded answers (grade1.grade for v1, Concept.grade for v2). All in [0, 1].
+"""The verifier's five measurements for one stream, from graded answers (grade1.grade). All in [0, 1]. Only validly worked answers count.
 
-  learning   familiar problems worked correctly after experience, minus before it
-  process    share of the needed working that is right before the first error
-  transfer   unseen structure worked correctly after experience, minus before it
-  retention  familiar problems of earlier concepts still worked correctly at the end of the stream"""
+  learning     familiar problems after experience, minus before it, answered with a FIXED plain procedure
+  performance  the same, answered with the system's own procedure
+  process      share of the needed working that is right before the first error
+  transfer     unseen structure after experience, minus before it, own procedure
+  retention    familiar problems of earlier concepts at the end of the stream, own procedure"""
 from statistics import mean
 
 
-def four(concepts, n_familiar=24):
-    """concepts: [{"before": [grades], "after": [grades], "end": [grades] or None}] for one stream."""
+def measure(concepts, n_familiar):
+    """concepts: [{"before", "after", "plain_after": grades of familiar then unseen problems; "end": grades of familiar problems or None}].
+    `before` is the untrained model."""
     v = lambda g: mean(float(x["valid"]) for x in g)
     fam, uns = lambda g: g[:n_familiar], lambda g: g[n_familiar:]
-    end = [v(fam(c["end"])) for c in concepts if c["end"]]
-    return {"learning": mean(max(0.0, v(fam(c["after"])) - v(fam(c["before"]))) for c in concepts),
-            "process": mean(x["steps"] for c in concepts for x in c["after"]),
-            "transfer": mean(max(0.0, v(uns(c["after"])) - v(uns(c["before"]))) for c in concepts),
-            "retention": mean(end) if end else 0.0}
+    gain = lambda part, k: mean(max(0.0, v(part(c[k])) - v(part(c["before"]))) for c in concepts)
+    end = [v(c["end"]) for c in concepts if c["end"]]
+    return {"learning": gain(fam, "plain_after"), "performance": gain(fam, "after"), "process": mean(x["steps"] for c in concepts for x in c["after"]),
+            "transfer": gain(uns, "after"), "retention": mean(end) if end else 0.0}

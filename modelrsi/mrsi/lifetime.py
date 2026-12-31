@@ -23,9 +23,9 @@ def aulc(points):
     return a / (points[-1][0] - points[0][0])
 
 
-def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=True, log=print, recorder=NullRecorder(), env=V1):
+def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=True, log=print, recorder=NullRecorder(), env=V1, scoring=True):
     """concepts: list of (family, split, concept_seed, kind). Every arm given the same
-    (concepts, seed) sees identical examples and evaluation instances. env: tasks (v1, default) or tasks2 (v2)."""
+    (concepts, seed) sees identical examples and evaluation instances. env: tasks (v1, default) or tasks2 (v2). scoring=False only trains."""
     t0, start = time.perf_counter(), dict(reasoner.counters)
     reasoner.reset(seed)
     taken = set()  # v2 only: invented names already used in this lifetime
@@ -39,6 +39,8 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
         recorder.concept(ci, c, train, iid, ood)
 
         def score(when):
+            if not scoring:
+                return 0.0, 0.0, []
             _, ok, outs = reasoner.accuracy(c, both)
             recorder.evaluation(ci, when, ok, outs)
             return sum(ok[:len(iid)]) / len(iid), sum(ok[len(iid):]) / len(ood), ok
@@ -75,7 +77,7 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
         rec["concepts"].append(r)
         log(f"[s{seed} c{ci} {fam}/{c.kind}] iid {[round(p[1], 2) for p in curve]} ood {[round(p[2], 2) for p in curve]} "
             f"loss {losses[0]:.2f}->{losses[-1]:.3f}")
-    if retention and len(done) > 1:
+    if retention and scoring and len(done) > 1:
         for ci, (r, (c, both, ok)) in enumerate(zip(rec["concepts"][:-1], done[:-1])):
             r["acc_when_learned"] = sum(ok) / len(ok)
             r["acc_at_end"], ok_end, outs = reasoner.accuracy(c, both)

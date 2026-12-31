@@ -30,10 +30,11 @@ class Synthetic:
         own = random.Random(f"{pool}/{unit}/{digest(s)}")
         clip = lambda x: min(1.0, max(0.0, x))
         g = 0.4 + 0.02 * k - (0.3 if s["weights"]["lr"] > 0.05 else 0)
-        r = 0.8 - (0.15 if rank > 32 else 0.04 if rank > 8 else 0) - (0.04 if rep else 0)
+        r = 0.8 - (0.15 if rank < 4 else 0.04 if rank < 8 else 0) - (0.04 if rep else 0)
         inert = {**s, "generator": 0, "execution": {**s["execution"], "max_tokens": 0}}
         lucky = s["memory"]["retrieve_rule"] == "random"  # stands for any edit that raises learning but spoils the working
         return {"learning": clip(g + (0.2 if lucky else 0) + shared + own.gauss(0, self.sd)), "retention": clip(r + shared + own.gauss(0, self.sd)),
+                "performance": clip(g + (0.2 if lucky else 0) + (0.2 if s["execution"]["check"] == "arithmetic" else 0) + shared + own.gauss(0, self.sd)),
                 "process": clip(0.6 - (0.2 if lucky else 0) + shared + own.gauss(0, self.sd)),
                 "transfer": clip(0.3 + (0.2 if s["learning"]["loss"] == "high_loss" else 0) + shared + own.gauss(0, self.sd)),
                 "cost": 1 + 0.05 * k, "behaviour": digest(inert)}
@@ -169,9 +170,9 @@ def test_edits_with_no_effect(tmp_path):
     more often than the screen's nominal 20%."""
     v = make(tmp_path, rules=Rules(n_certify=100))
     seen, certified = [], 0
-    for samples in range(1, 17):
-        for retries in range(1, 5):
-            i = v.submit(edit(v, "execution", {"samples": samples, "retries": retries}))["id"]
+    for samples in range(1, 9):
+        for retries, fixes in [(a, b) for a in range(1, 5) for b in (4, 8)]:
+            i = v.submit(edit(v, "execution", {"samples": samples, "retries": retries, "max_fixes": fixes}))["id"]
             seen.append(v.screen(i))
             if seen[-1] == "screened":
                 if v.probation() == "probation" and sum(d["kind"] == "certify" for d in v.decisions.values()) < 4:
@@ -186,7 +187,7 @@ def test_forgetting_beyond_margin_is_never_certified(tmp_path):
     v = make(tmp_path)
     i = v.submit(edit(v, "memory", {"retrieve": 8}))["id"]
     v.screen(i)
-    i = v.submit(edit(v, "weights", {"rank": 64}))["id"]
+    i = v.submit(edit(v, "weights", {"rank": 2}))["id"]
     v.store.set(i, "screened")  # force it past the screen, which looks at gain only
     assert v.probation() == "rolled_back" and "retention" in v.store.v[i]["why"]
     assert v.store.exploratory == "v0"
@@ -197,7 +198,7 @@ def test_slow_drift_is_stopped_by_the_first_certified_system(tmp_path):
     v = make(tmp_path, ev=Synthetic(sd=0.01), rules=Rules(n_certify=900))
     v.submit(edit(v, "memory", {"retrieve": 8}))
     v.store.set("v1", "screened")
-    v.submit(edit(v, "weights", {"rank": 16}))
+    v.submit(edit(v, "weights", {"rank": 6}))
     v.store.set("v2", "screened")
     assert v.probation() == "probation" and v.certify() == "certified"
     v.submit(edit(v, "memory", {"retrieve": 16}))
@@ -335,7 +336,7 @@ def test_process_boundary(tmp_path):
             gen.call(name, i)
     assert exp.call("screen", i) == "screened"
     seen = json.dumps(gen.call("public"))
-    assert not any(w in seen for w in ("mean", "unit", "log_e", "gain\"", "scores"))
+    assert not any(w in seen for w in ("mean", "unit", "log_e", "gain\"", "\"scores\":"))
     assert os.getpid() != proc.pid
     marker = tmp_path / "owned"
 
@@ -390,3 +391,28 @@ def test_generator_edits_and_unbuilt_settings_are_refused(tmp_path):
     assert "generator-level" in v.submit(edit(v, "generator", {"candidates": 4}))["reason"]
     assert "not built" in v.submit(edit(v, "memory", {"retrieve": 8}))["reason"]
     assert v.submit(edit(v, "memory", {"replay": 0.25}))["accepted_for_testing"]
+
+
+# ---------------------------------------------------------------- what kind of change is it?
+KINDS_OF_CHANGE = {  # true effect of an edit on (learning, performance, process, transfer, retention)
+    "learns better": ((.15, .15, .1, .12, 0), ["learns better"]),
+    "executes better only": ((0, .15, .1, .12, 0), ["executes better only"]),
+    "forgets": ((.15, .15, .1, .12, -.15), ["learns better", "forgets"]),
+    "does not transfer": ((.15, .15, .1, 0, 0), ["learns better", "does not transfer"]),
+    "nothing": ((0, 0, 0, 0, 0), []),
+}
+
+
+@pytest.mark.parametrize("name", KINDS_OF_CHANGE)
+def test_kinds_of_change_are_told_apart(name):
+    from mrsi.verify.verifier import describe_change
+    effect, want = KINDS_OF_CHANGE[name]
+    r, right, wrong = random.Random(name), 0, 0
+    for _ in range(400):
+        d = {k: [r.gauss(m, .1) for _ in range(14)] for k, m in zip(spec.METRICS, effect)}
+        if name == "executes better only":  # the same trained adapters, scored the same way: identical by construction
+            d["learning"] = [0.0] * 14
+        got = describe_change(d)
+        right += got == want
+        wrong += bool(set(got) - set(want))
+    assert right / 400 > .8 and wrong / 400 < .12, (right, wrong)

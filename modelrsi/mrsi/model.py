@@ -94,13 +94,18 @@ class Reasoner:
         return per.tolist(), g
 
     # ---- evaluation
-    def generate(self, prompts, max_tokens=224, batch=48):
+    def generate(self, prompts, max_tokens=224, batch=48, temperature=0.0, seed=0):
+        """Greedy unless a temperature is given."""
         t0, out = time.perf_counter(), []
         order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
         ids = [self.tok.encode(prompts[i]) for i in order]
+        more = {}
+        if temperature:
+            mx.random.seed(seed)
+            more["fallback_sampler"] = lambda lp: mx.random.categorical(lp / temperature)
         for i in range(0, len(ids), batch):
             r = batch_generate(self.model, self.tok, ids[i:i + batch], max_tokens=max_tokens,
-                               completion_batch_size=batch, prefill_batch_size=min(batch, 16))
+                               completion_batch_size=batch, prefill_batch_size=min(batch, 16), **more)
             out += r.texts
             self.counters["gen_tokens"] += r.stats.generation_tokens
         res = [None] * len(prompts)

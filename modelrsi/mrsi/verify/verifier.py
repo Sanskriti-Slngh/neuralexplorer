@@ -30,17 +30,40 @@ class Rules:
     cost_slack: float = 1.05
 
 
-T80 = {13: 0.870, 27: 0.855}  # one-sided 80% t quantiles
+def _t(q, df):
+    """Student t quantile (Cornish-Fisher expansion; within 0.01 for df >= 5 and the levels used here)."""
+    z = statistics.NormalDist().inv_cdf(q)
+    return z + (z ** 3 + z) / (4 * df) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df ** 2) + (3 * z ** 7 + 19 * z ** 5 + 17 * z ** 3 - 15 * z) / (384 * df ** 3)
 
 
-def bound(xs, side):
-    """Approximate one-sided 80% bound on the mean."""
+def bound(xs, side, level=0.80):
+    """Approximate one-sided bound on the mean."""
     n = len(xs)
-    return statistics.mean(xs) + side * T80.get(n - 1, 0.87) * statistics.stdev(xs) / math.sqrt(n)
+    return statistics.mean(xs) + side * _t(level, n - 1) * statistics.stdev(xs) / math.sqrt(n)
+
+
+def describe_change(diffs, margin=0.05, level=0.975):
+    """What kind of change is this? diffs: {metric: paired differences}. Approximate one-sided 97.5% bounds; a description, not a certificate.
+      learns better          familiar problems, scored with the FIXED answering procedure, improve
+      executes better only   the system's own answers improve, but nothing more was learned (within the margin; exact if training is untouched)
+      performs better, learning unclear   as above, but the learning difference is too uncertain to call
+      forgets                retention falls
+      does not transfer      it improves, but shows no gain on unseen structure, and a gain as large as the familiar one is excluded"""
+    up = {k: bound(v, -1, level) > 0 for k, v in diffs.items()}
+    out, gain = [], "learning" if up["learning"] else "performance"
+    if up["learning"]:
+        out.append("learns better")
+    elif up["performance"]:
+        out.append("executes better only" if bound(diffs["learning"], +1, level) < margin else "performs better, learning unclear")
+    if bound(diffs["retention"], +1, level) < 0:
+        out.append("forgets")
+    if up[gain] and not up["transfer"] and bound([t - g for t, g in zip(diffs["transfer"], diffs[gain])], +1, level) < 0:
+        out.append("does not transfer")
+    return out
 
 
 class Verifier:
-    """evaluator(system, pool, unit) -> {"learning", "process", "transfer", "retention": each in [0,1], "cost": > 0, "behaviour": str}.
+    """evaluator(system, pool, unit) -> {each of METRICS: in [0,1], "cost": > 0, "behaviour": str}.
     It must be deterministic. Scores count validly worked answers, not final answers alone (mrsi/measure.py).
     An edit must improve the measurement it names, and may not lose more than the margin on any other. Unit numbers only ever increase within a pool, so no unit serves two decisions."""
 
@@ -179,7 +202,8 @@ class Verifier:
             status, why = "rejected", f"{goal}: looks harmful"
         else:
             status, why = "inconclusive", f"{goal}: no clear difference"
-        self._close(d, {"outcome": status, "why": why, "goal": goal, "mean_change": self._means(vs)})
+        self._close(d, {"outcome": status, "why": why, "goal": goal, "mean_change": self._means(vs),
+                        "kind_of_change": describe_change({k: [self._diff(v, k, "old") for v in vs] for k in METRICS}, self.rules.margin)})
         s.set(vid, status, why)
         return status
 
@@ -196,7 +220,8 @@ class Verifier:
         why = (", ".join(flat) + ": no longer positive" if flat else
                ", ".join(harmed) + ": loss beyond the margin" if harmed else
                "cost above the declared limit" if not self._cost_ok(vs, s.stack()) else "")
-        self._close(d, {"outcome": "rolled_back" if why else "probation", "why": why, "goals": goals, "mean_change": mean})
+        self._close(d, {"outcome": "rolled_back" if why else "probation", "why": why, "goals": goals, "mean_change": mean,
+                        "kind_of_change": describe_change({k: [self._diff(v, k, "old") for v in vs] for k in METRICS}, self.rules.margin)})
         if why:
             s.rollback(why)
             return "rolled_back"

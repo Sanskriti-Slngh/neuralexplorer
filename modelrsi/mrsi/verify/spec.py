@@ -10,7 +10,9 @@ from dataclasses import asdict, dataclass
 
 FAMILIES = ("weights", "memory", "execution", "learning", "generator")
 LEVEL = {"weights": "solver", "memory": "solver", "execution": "solver", "learning": "learning", "generator": "generator"}  # fixed
-METRICS = ("learning", "process", "transfer", "retention")  # what the verifier measures; an edit must name the one it aims at
+# What the verifier measures; an edit must name the one it aims at. `learning` is scored with a fixed answering procedure, `performance` with
+# the system's own, so better execution cannot pass for better learning.
+METRICS = ("learning", "performance", "process", "transfer", "retention")
 
 
 class EditError(ValueError):
@@ -31,7 +33,7 @@ def one_of(*xs):
 # {category: {setting: (default, check)}}. Verifier, budgets, data pools and acceptance rules are in no category, so no edit can reach them.
 SETTINGS = {
     "weights": {
-        "train": (True, one_of(True, False)), "rank": (8, num(1, 64, int)), "adapter": (None, lambda v: v is None or isinstance(v, str)),
+        "train": (True, one_of(True, False)), "rank": (8, num(1, 8, int)), "adapter": (None, lambda v: v is None or isinstance(v, str)),
         "lr": (1e-3, num(1e-6, 1e-1)), "warmup": (4, num(1, 24, int)), "decay": ("none", one_of("none", "linear", "cosine")),
         "optimizer": ("adam", one_of("adam", "sgd")), "b1": (0.9, num(0, 0.99)), "clip": (1.0, num(0.01, 100)),
         "keep_optimizer": (False, one_of(True, False))},
@@ -41,13 +43,14 @@ SETTINGS = {
         "retrieve": (0, num(0, 32, int)), "retrieve_rule": ("similar", one_of("similar", "random"))},
     "execution": {
         "check": ("none", one_of("none", "arithmetic")), "max_fixes": (8, num(1, 16, int)), "max_tokens": (224, num(16, 512, int)),
-        "samples": (1, num(1, 16, int)), "retries": (0, num(0, 4, int)), "layout": ("plain", one_of("plain"))},
+        "samples": (1, num(1, 8, int)), "retries": (0, num(0, 4, int))},
     "learning": {
         "loss": ("uniform", one_of("uniform", "high_loss")), "replay_weight": (1.0, num(0.1, 10)), "batch": (8, num(2, 8, int)),
         "order": ("arrival", one_of("arrival", "short_first"))},
     "generator": {
-        "diagnose": ("curves", one_of("curves", "answers", "answers_and_probes")), "explore": ("balanced", one_of("balanced", "by_outcome")),
-        "candidates": (1, num(1, 8, int)), "self_check": ("none", one_of("none", "diagnosis_pool"))},
+        "diagnose": ("scores", one_of("scores", "signals", "signals_and_probes")), "explore": ("free", one_of("free", "balanced", "by_outcome")),
+        "candidates": (1, num(1, 8, int)), "history": (0, num(0, 16, int)), "temperature": (0.7, num(0, 1.5)),
+        "notes": ("", lambda v: isinstance(v, str) and len(v) <= 300 and v.isprintable())},
 }
 SCHEMA = {f: {k: c for k, (_, c) in v.items()} for f, v in SETTINGS.items()}
 BASE = {f: {k: d for k, (d, _) in v.items()} for f, v in SETTINGS.items()}
@@ -74,7 +77,7 @@ class Edit:
     op: str                 # "name@version" of a registered operator
     payload: dict
     parent: str             # hash of the system it modifies
-    goal: str = "learning"  # the measurement it should improve; the other three must not get worse
+    goal: str = "learning"  # the measurement it should improve; the others must not get worse
     targets: tuple = ()     # failure signals it should reduce
     predicted: float = 0.0  # expected gain
     max_cost: float = 1.0   # allowed compute relative to the parent
