@@ -7,7 +7,7 @@
 **Budget:** `runs10/audit_ledger.json`, cap **300 CPU-s**, kernel-enforced, inside the approved 8,600 total (3,083.4 remaining before the audit).
 
 **Method:**
-1. **Sweep** from G1: 56 single-setting changes covering every non-weight setting over its domain grid. This includes the compute-cheaper variants: line search on 4 / 8 / 16 of 32 support examples, minibatching, early stopping. Then **pairs** of the 6 best feasible singles by view-Ca gain.
+1. **Sweep** from G1: **51** single-setting changes covering every non-weight setting over its domain grid. This includes the compute-cheaper variants: line search on 4 / 8 / 16 of 32 support examples, minibatching, early stopping. Then **pairs** of the 6 best feasible singles by view-Ca gain.
    - Views Q, C (reserved) and Ca (actual), on the fresh audit set `t10_audit` (24 in-family tasks, 12 retention tasks, 8 experience supports).
    - **Feasible** means K16 gain ≥ −0.005 and retention gain ≥ −0.01, as point estimates in that view.
 2. **Confirmation** on a fresh set, `t10_audit_confirm` (32 in-family, 16 retention). The top 5 feasible configurations by Ca and the top 5 by Q are re-evaluated.
