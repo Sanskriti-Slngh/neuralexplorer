@@ -17,6 +17,7 @@ from .grade1 import grade
 from .lifetime import Budget, run_lifetime
 from .measure import measure
 from .record import Recorder, read
+from .reference import learner_for, ref_learner_part
 from .system import RankLimited, SystemLearner, answer
 
 POOLS = {"diagnosis": ("train", 10_000), "practice": ("train", 20_000), "screen": ("train", 30_000), "probation": ("train", 40_000), "certify": ("selection", 0)}
@@ -24,6 +25,7 @@ PER_FAMILY = {"math": ("ops", "seq", "digits"), "algo": ("pipe", "graph", "dp"),
 N = 16                       # familiar tests and unseen tests per concept
 TRAINING = ("weights", "memory", "learning")
 MS_TRAIN, MS_GEN = 1.05, 2.1  # measured in H1 per token; a fixed price keeps cost identical on every rerun
+EVAL_VERSION = 2              # v2: attribution (weights-only learning, retrieval, execution), cost split, out-of-menu references
 
 
 def digest(x):
@@ -54,12 +56,12 @@ class Evaluator:
         os.makedirs(f"{cache_dir}/adapters", exist_ok=True)
 
     # ---- training, once per distinct training description
-    def _train(self, system, pool, unit):
-        part = training_part(system)
-        d = f"{self.dir}/adapters/{digest([part, pool, unit, self.kinds])}"
+    def _train(self, system, pool, unit, ref=None):
+        part = training_part(system); rl = ref_learner_part(ref)
+        d = f"{self.dir}/adapters/{digest([part, pool, unit, self.kinds] + ([rl] if rl else []))}"
         if not os.path.exists(f"{d}/done.json"):
             shutil.rmtree(d, ignore_errors=True)
-            L = SystemLearner({**system, **part}, seed=unit)
+            L = learner_for({**system, **part}, rl, unit)
             before, stores = dict(self.R.counters), []
             keep_memory = L.update_memory
 
@@ -69,7 +71,8 @@ class Evaluator:
             L.update_memory = note
             run_lifetime(RankLimited(self.R, system["weights"]["rank"]), L, concepts_for(pool, unit, self.kinds), unit, Budget(n_iid=N, n_ood=N), retention=False, log=lambda *_: None,
                          recorder=Recorder(f"{d}/trace.jsonl.gz", d), env=T, scoring=False)
-            json.dump({"train_tokens": self.R.counters["train_tokens"] - before["train_tokens"], "stores": stores}, open(f"{d}/done.json", "w"))
+            json.dump({"train_tokens": self.R.counters["train_tokens"] - before["train_tokens"], "stores": stores,
+                       "conditions": getattr(L, "trace", [])}, open(f"{d}/done.json", "w"))
             self._trim()
         os.utime(d)
         return d, json.load(open(f"{d}/done.json"))
@@ -86,13 +89,15 @@ class Evaluator:
         self.R.set_adapter(tree_unflatten(list(mx.load(path).items())))
 
     # ---- scoring
-    def run(self, system, pool, unit):
-        """-> everything about one stream, including answers. Callers outside the diagnosis pool must not pass this on."""
-        key = digest([{f: system[f] for f in (*TRAINING, "execution")}, pool, unit, self.kinds])
+    def run(self, system, pool, unit, ref=None):
+        """-> everything about one stream, including answers. Callers outside the diagnosis pool must not pass this on.
+        ref: out-of-menu reference mechanism (mrsi/reference.py), or None for the system exactly as described."""
+        key = digest([{f: system[f] for f in (*TRAINING, "execution")}, pool, unit, self.kinds, EVAL_VERSION] + ([ref] if ref else []))
         path = f"{self.dir}/{pool}_{unit}_{key}.json"
         if os.path.exists(path):
             return json.load(open(path))
-        d, info = self._train(system, pool, unit)
+        d, info = self._train(system, pool, unit, ref)
+        gate = (ref or {}).get("answer", {}).get("gate")
         trace = read(f"{d}/trace.jsonl.gz")
         C = [x for x in trace if x["type"] == "concept"]
         ex = lambda e: T.Example(e["prompt"], e["target"], e["answer"], e["structure"], e["check"])
@@ -104,12 +109,15 @@ class Evaluator:
         tests = [x["eval"] for x in C]
         plain_x = {"check": "none", "max_fixes": 8, "max_tokens": 224, "samples": 1, "retries": 0}
         plain, same = {**system, "execution": plain_x}, system["execution"] == plain_x
+        # weights only: the fixed plain procedure AND no retrieval, so neither better execution nor looked-up examples count
+        bare = {**plain, "memory": {**system["memory"], "retrieve": 0}}
+        retrieves = bool(system["memory"]["retrieve"])
         spent = 0
 
-        def ask(sys_, exs, store, own):
+        def ask(sys_, exs, store, own, g_=None):
             nonlocal spent
             g = self.R.counters["gen_tokens"]
-            out = answer(self.R, [e["prompt"] for e in exs], sys_, store, seed=unit)
+            out = answer(self.R, [e["prompt"] for e in exs], sys_, store, seed=unit, gate=g_)
             spent += (self.R.counters["gen_tokens"] - g) * own
             return out
         judge = lambda i, exs, outs: [grade(e, o, cons[i].verify(ex(e), o)) for e, o in zip(exs, outs)]
@@ -117,17 +125,23 @@ class Evaluator:
         for i, x in enumerate(C):
             self._load(f"{d}/c{i}.safetensors")
             store = [by_prompt[e["prompt"]] for e in x["train"]] + [by_prompt[p] for p in (info["stores"][i - 1] if i else [])]
-            out = ask(system, tests[i], store, True)
-            po = out if same else ask(plain, tests[i], store, False)
-            rows.append({"kind": cons[i].kind, "outputs": out, "after": judge(i, tests[i], out), "plain_after": judge(i, tests[i], po), "end": None, "before": self._before(pool, unit, i, tests[i], judge)})
+            out = ask(system, tests[i], store, True, gate)
+            po = out if same else ask(plain, tests[i], store, False, gate)
+            bo = po if not retrieves else ask(bare, tests[i], store, False)
+            rows.append({"kind": cons[i].kind, "outputs": out, "after": judge(i, tests[i], out), "plain_after": judge(i, tests[i], po),
+                         "bare_after": judge(i, tests[i], bo), "end": None, "before": self._before(pool, unit, i, tests[i], judge)})
         self._load(f"{d}/c{len(C) - 1}.safetensors")
         store = [by_prompt[p] for p in info["stores"][-1]]
         for i in range(len(C) - 1):
-            out = ask(system, tests[i][:N], store, True)
+            out = ask(system, tests[i][:N], store, True, gate)
             rows[i].update(end=judge(i, tests[i][:N], out), end_outputs=out)
         ups = [x for x in trace if x["type"] == "update"]
         scores, each = measure(rows, N)
+        from .measure import attribution
+        attr = attribution(rows, N)
         r = {"system": digest(system), "pool": pool, "unit": unit, "scores": scores, "by_concept": [{"kind": x["kind"], **e} for x, e in zip(rows, each)], "cost": (MS_TRAIN * info["train_tokens"] + MS_GEN * spent) / 1000,
+             "cost_train": MS_TRAIN * info["train_tokens"] / 1000, "cost_inference": MS_GEN * spent / 1000, "attribution": attr, "ref": ref,
+             "conditions": info.get("conditions", []),
              "behaviour": digest([[x["outputs"], x.get("end_outputs")] for x in rows]), "concepts": rows,
              "losses": [[round(sum(u["losses"]) / len(u["losses"]), 4) for u in ups if u["c"] == i] for i in range(len(C))], "tests": tests}
         with open(path + ".tmp", "w") as f:
@@ -146,9 +160,10 @@ class Evaluator:
             self.R.set_adapter(tree_unflatten(list(now.items())))
         return json.load(open(path))
 
-    def __call__(self, system, pool, unit):
-        r = self.run(system, pool, unit)
-        return {**r["scores"], "cost": r["cost"], "behaviour": r["behaviour"], "by_concept": r["by_concept"]}
+    def __call__(self, system, pool, unit, ref=None):
+        r = self.run(system, pool, unit, ref)
+        return {**r["scores"], "cost": r["cost"], "cost_train": r["cost_train"], "cost_inference": r["cost_inference"],
+                "attribution": r["attribution"], "behaviour": r["behaviour"], "by_concept": r["by_concept"]}
 
 
 def real_evaluator(cache_dir=None, kinds=None):

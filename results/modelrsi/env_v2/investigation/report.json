@@ -1,0 +1,153 @@
+{
+ "by_kind": {
+  "digits": {
+   "iid": 0.51,
+   "iid_answer": 0.51,
+   "iid_steps": 0.51,
+   "long": 0.0,
+   "long_answer": 0.021,
+   "long_steps": 0.25
+  },
+  "dp": {
+   "iid": 0.021,
+   "iid_answer": 0.167,
+   "iid_steps": 0.377,
+   "long": 0.0,
+   "long_answer": 0.135,
+   "long_steps": 0.222
+  },
+  "graph": {
+   "iid": 0.208,
+   "iid_answer": 0.281,
+   "iid_steps": 0.289,
+   "long": 0.0,
+   "long_answer": 0.062,
+   "long_steps": 0.096
+  },
+  "kit": {
+   "iid": 0.812,
+   "iid_answer": 0.812,
+   "iid_steps": 0.812,
+   "long": 0.75,
+   "long_answer": 0.75,
+   "long_steps": 0.75,
+   "pair": 0.75,
+   "pair_answer": 0.75,
+   "pair_steps": 0.75
+  },
+  "ops": {
+   "iid": 0.323,
+   "iid_answer": 0.354,
+   "iid_steps": 0.391,
+   "long": 0.021,
+   "long_answer": 0.083,
+   "long_steps": 0.146
+  },
+  "pipe": {
+   "iid": 0.604,
+   "iid_answer": 0.615,
+   "iid_steps": 0.712,
+   "long": 0.354,
+   "long_answer": 0.375,
+   "long_steps": 0.62,
+   "pair": 0.375,
+   "pair_answer": 0.375,
+   "pair_steps": 0.608
+  },
+  "seq": {
+   "iid": 0.281,
+   "iid_answer": 0.323,
+   "iid_steps": 0.297,
+   "long": 0.042,
+   "long_answer": 0.146,
+   "long_steps": 0.142
+  }
+ },
+ "lucky": {
+  "by_kind": {
+   "digits": [
+    2,
+    51
+   ],
+   "dp": [
+    27,
+    29
+   ],
+   "graph": [
+    13,
+    33
+   ],
+   "kit": [
+    0,
+    150
+   ],
+   "ops": [
+    9,
+    42
+   ],
+   "pipe": [
+    2,
+    95
+   ],
+   "seq": [
+    14,
+    45
+   ]
+  },
+  "total": [
+   67,
+   445
+  ],
+  "share": 0.15056179775280898,
+  "share_without_dp": 0.09615384615384616,
+  "share_without_dp_graph": 0.07049608355091384
+ },
+ "unseen_failure_modes": {
+  "digits": {
+   "stopped early (fewer lines than the reference)": 48,
+   "arithmetic slip": 48
+  },
+  "dp": {
+   "stopped early (fewer lines than the reference)": 15,
+   "wrong working, no slip": 77,
+   "arithmetic slip": 3,
+   "no answer": 1
+  },
+  "graph": {
+   "wrong working, no slip": 46,
+   "no answer": 1,
+   "stopped early (fewer lines than the reference)": 49
+  },
+  "kit": {
+   "wrong working, no slip": 18,
+   "stopped early (fewer lines than the reference)": 6
+  },
+  "ops": {
+   "arithmetic slip": 73,
+   "wrong working, no slip": 8,
+   "stopped early (fewer lines than the reference)": 13
+  },
+  "pipe": {
+   "wrong working, no slip": 55,
+   "stopped early (fewer lines than the reference)": 6
+  },
+  "seq": {
+   "arithmetic slip": 87,
+   "stopped early (fewer lines than the reference)": 3,
+   "wrong working, no slip": 2
+  }
+ },
+ "D3_unseen_valid_by_kind": {
+  "digits": 0.0,
+  "dp": 0.0,
+  "graph": 0.0,
+  "kit": 0.75,
+  "ops": 0.021,
+  "pipe": 0.365,
+  "seq": 0.042
+ },
+ "D3_kinds_at_least_0.05": [
+  "kit",
+  "pipe"
+ ]
+}

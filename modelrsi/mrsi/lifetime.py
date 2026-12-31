@@ -57,6 +57,8 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
                 assert len(exs) <= budget.batch and max(idx, default=0) < len(pool)
                 w = learner.compute_loss_weights(exs, [history[i] for i in idx] + [[]] * len(mem))
                 per, g = reasoner.grads(exs, w)
+                if hasattr(learner, "observe"):  # optional signal hook: per-example losses (new examples first, then replayed); no effect on learners without it
+                    learner.observe(exs, per, len(idx))
                 lr = learner.adapt_learning_rate(step, losses)
                 new, norm = learner.update_weights(reasoner.adapter(), g, lr)
                 reasoner.set_adapter(new)

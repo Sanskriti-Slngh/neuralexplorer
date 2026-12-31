@@ -62,6 +62,23 @@ def describe_change(diffs, margin=0.05, level=0.975):
     return out
 
 
+def attribute(att, diffs, compute, margin=0.05, level=0.975):
+    """Where an improvement comes from (approximate one-sided bounds; a description, not a certificate)."""
+    up = lambda x: bound(x, -1, level) > 0
+    out = []
+    if up(att["weights_learning"]):
+        out.append("weights learn better")
+    if up(att["retrieval_gain"]):
+        out.append("retrieval adds")
+    if up(att["execution_gain"]):
+        out.append("execution adds")
+    if up(diffs["learning"]) and not up(att["weights_learning"]):
+        out.append("learning gain not in the weights")
+    if out and not compute["equal_compute"]:
+        out.append(f"uses {compute['total']:.2f}x compute: compare with a compute-matched reference")
+    return out
+
+
 def by_kind(pairs, margin):
     """pairs: [(new, old)] evaluator results. -> per kind: number of concepts, mean change, how many concepts got worse or better by more than the
     margin; and every concept separately. Averages can hide a loss; this cannot."""
@@ -310,15 +327,19 @@ class Verifier:
             s.rollback(why)
         return outcome  # inconclusive: stays on probation, may be continued later
 
-    def compare(self, systems, pairs, n):
+    def compare(self, systems, pairs, n, refs=None):
         """Frozen systems, all on the same n fresh streams. pairs: [[new, old], ...]. Certifies nothing. Asking again for the same systems
-        returns to the same streams, so a comparison cannot be redrawn until it looks good."""
+        returns to the same streams, so a comparison cannot be redrawn until it looks good.
+        refs: {name: out-of-menu reference mechanism (mrsi/reference.py)} for systems that are run with one; part of the comparison key.
+        Each pair also reports compute (training / inference / total ratio, equal-compute or not) and attribution (weights-only learning,
+        retrieval, execution), so that a retrieval or execution gain, or one bought with extra compute, is not read as better learning."""
+        refs = refs or {}
         for s in systems.values():
             validate_system(s)
         pairs = [list(p) for p in pairs]
         if n < 5 or not pairs or any(len(p) != 2 or set(p) - set(systems) for p in pairs):
             raise StoreError("a comparison needs known systems and at least 5 streams")
-        key = digest([systems, pairs, n])
+        key = digest([systems, pairs, n] + ([refs] if refs else []))
         if key not in self.comparisons:
             a = self.next["probation"]
             self.log.append("compare", id=key, systems=systems, pairs=pairs, units=list(range(a, a + n)))
@@ -327,7 +348,7 @@ class Verifier:
         rows = []
         for u in self.comparisons[key]["units"]:
             self._guard()
-            rows.append({k: self._legal(self.ev(s, "probation", u)) for k, s in systems.items()})
+            rows.append({k: self._legal(self.ev(s, "probation", u, ref=refs[k]) if k in refs else self.ev(s, "probation", u)) for k, s in systems.items()})
         out = {"units": self.comparisons[key]["units"], "scores": {k: {m: [r[k][m] for r in rows] for m in (*METRICS, "cost")} for k in systems}, "pairs": {}}
         for k, reference in pairs:
             d = {m: [r[k][m] - r[reference][m] for r in rows] for m in METRICS}
@@ -337,6 +358,13 @@ class Verifier:
                 "kind_of_change": "inert" if all(r[k]["behaviour"] == r[reference]["behaviour"] for r in rows) else describe_change(d, self.rules.margin),
                 "by_kind": kinds, "by_concept": each, "kinds_that_lose": losers(kinds, self.rules.margin),
                 "cost_ratio": round(sum(r[k]["cost"] for r in rows) / sum(r[reference]["cost"] for r in rows), 3)}
+            from .compute import ratios
+            cr = ratios([r[k] for r in rows], [r[reference] for r in rows])
+            out["pairs"][f"{k} vs {reference}"]["compute"] = {a: (round(b, 3) if isinstance(b, float) else b) for a, b in cr.items()}
+            if all("attribution" in r[k] and "attribution" in r[reference] for r in rows):
+                att = {m: [r[k]["attribution"][m] - r[reference]["attribution"][m] for r in rows] for m in rows[0][k]["attribution"]}
+                out["pairs"][f"{k} vs {reference}"]["attribution_change"] = {m: [round(f, 4) for f in (statistics.mean(x), bound(x, -1, .975), bound(x, 1, .975))] for m, x in att.items()}
+                out["pairs"][f"{k} vs {reference}"]["source_of_gain"] = attribute(att, d, cr, self.rules.margin)
         self.log.append("compared", id=key, result=out["pairs"])
         return out
 

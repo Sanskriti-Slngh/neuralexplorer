@@ -24,6 +24,21 @@ def per_concept(c, n_familiar):
     return r
 
 
+def attribution(concepts, n_familiar):
+    """Where a learning gain comes from (stream averages; reported beside the five measurements, which are unchanged):
+      weights_learning   familiar after - before, FIXED plain procedure and NO retrieval: what the trained weights alone do
+      retrieval_gain     learning - weights_learning: what looking up stored worked examples adds
+      execution_gain     performance - learning: what the system's own answering procedure (checking, voting, retries) adds"""
+    v = lambda g: mean(float(x["valid"]) for x in g)
+    rows = []
+    for c in concepts:
+        fam = lambda g: g[:n_familiar]
+        learn = v(fam(c["plain_after"])) - v(fam(c["before"])); perf = v(fam(c["after"])) - v(fam(c["before"]))
+        wl = v(fam(c.get("bare_after", c["plain_after"]))) - v(fam(c["before"]))
+        rows.append({"weights_learning": wl, "retrieval_gain": learn - wl, "execution_gain": perf - learn})
+    return {k: mean(r[k] for r in rows) for k in ("weights_learning", "retrieval_gain", "execution_gain")}
+
+
 def measure(concepts, n_familiar):
     """-> stream averages, and the same per concept"""
     P = [per_concept(c, n_familiar) for c in concepts]

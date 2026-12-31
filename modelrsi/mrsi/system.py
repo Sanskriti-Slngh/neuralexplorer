@@ -140,15 +140,26 @@ class RankLimited:
 WORD = re.compile(r"\w+")
 
 
-def retrieve(prompt, store, k, rule, rng):
-    """k worked examples the learner has already seen. similar: rarest shared words count most; the best match comes last."""
+def retrieve(prompt, store, k, rule, rng, gate=None):
+    """k worked examples the learner has already seen. similar: rarest shared words count most; the best match comes last.
+    gate (out-of-menu reference mechanism, mrsi/reference.py; None = the menu's behaviour, unchanged): (rel, max_frac). Retrieve only
+    if the query shares a DISTINCTIVE word (one in at most max_frac of the stored examples) with some example, and then only examples
+    scoring at least rel x the best score. Otherwise nothing is retrieved and the prompt is left as it is."""
     if rule == "random":
         return rng.sample(store, min(k, len(store)))
     bags = [set(WORD.findall(e.prompt)) for e in store]
     df = Counter(w for b in bags for w in b)
     q = set(WORD.findall(prompt))
     score = [sum(1 / df[w] for w in q & b) / math.sqrt(1 + len(b)) for b in bags]
-    return [store[i] for i in sorted(sorted(range(len(store)), key=lambda i: (-score[i], i))[:k], reverse=True, key=lambda i: (-score[i], i))]
+    top = sorted(sorted(range(len(store)), key=lambda i: (-score[i], i))[:k], reverse=True, key=lambda i: (-score[i], i))
+    if gate is not None:
+        rel, max_frac = gate
+        distinctive = {w for w in q if df[w] <= max_frac * len(store)}
+        if not any(distinctive & b for b in bags):
+            return []
+        best = max(score)
+        top = [i for i in top if score[i] >= rel * best and distinctive & bags[i]]
+    return [store[i] for i in top]
 
 
 def final(text):
@@ -161,12 +172,13 @@ def looks_broken(text):
     return ("Answer:" not in text and "return" not in text) or first_slip(text) is not None
 
 
-def answer(reasoner, prompts, system, store=(), seed=0):
-    """Answers the way the system description says. `store`: worked examples the learner has seen and may look up."""
+def answer(reasoner, prompts, system, store=(), seed=0, gate=None):
+    """Answers the way the system description says. `store`: worked examples the learner has seen and may look up.
+    gate: gated retrieval (out-of-menu reference, see retrieve); None leaves the behaviour exactly as before."""
     x, m, rng = system["execution"], system["memory"], random.Random(f"answer/{seed}")
     shown = list(prompts)
     if m["retrieve"] and store:
-        shown = ["".join(f"{e.prompt}{e.target}\n\n" for e in retrieve(p, list(store), m["retrieve"], m["retrieve_rule"], rng)) + p for p in prompts]
+        shown = ["".join(f"{e.prompt}{e.target}\n\n" for e in retrieve(p, list(store), m["retrieve"], m["retrieve_rule"], rng, gate)) + p for p in prompts]
     kw = {"max_tokens": x["max_tokens"], "batch": 12 if shown != list(prompts) else 48}
 
     def go(ps, **more):
