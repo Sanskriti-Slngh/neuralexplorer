@@ -1,0 +1,389 @@
+{
+ "checks": {
+  "K1 same behaviour in two splits": [
+   0,
+   true
+  ],
+  "K2 same, 2,000 new probes": [
+   0,
+   true
+  ],
+  "K3 v1 rules outside train": [
+   0,
+   true
+  ],
+  "K4 highest agreement across splits": [
+   0.978,
+   true
+  ],
+  "K5 components shared (reported)": [
+   {
+    "ops": "77 of 255 selection components also in train (150 concepts each)",
+    "pipe": "28 of 28 selection components also in train (150 concepts each)",
+    "kit": "28 of 28 selection components also in train (150 concepts each)"
+   },
+   true
+  ],
+  "K6 test problems in training": [
+   0,
+   true
+  ],
+  "K7 always giving the commonest answer": [
+   {
+    "ops": 0.216,
+    "seq": 0.191,
+    "digits": 0.174,
+    "pipe": 0.102,
+    "graph": 0.042,
+    "dp": 0.193,
+    "kit": 0.256
+   },
+   true
+  ],
+  "K8 reference refused / false accepts": [
+   [
+    0,
+    0,
+    12419
+   ],
+   true
+  ],
+  "K9 v1 unchanged": [
+   null,
+   true
+  ],
+  "K10 repairs violated": [
+   {
+    "R10 repeated words": 0
+   },
+   true
+  ],
+  "K11 wrong targets": [
+   0,
+   true
+  ],
+  "K12 shuffled answers right": [
+   {
+    "ops": 0.101,
+    "seq": 0.088,
+    "digits": 0.068,
+    "pipe": 0.007,
+    "graph": 0,
+    "dp": 0.077,
+    "kit": 0.098
+   },
+   true
+  ],
+  "K13 longest solution, tokens": [
+   {
+    "ops": 119,
+    "seq": 154,
+    "digits": 167,
+    "pipe": 157,
+    "graph": 131,
+    "dp": 141,
+    "kit": 60
+   },
+   true
+  ],
+  "Target: behaviours in selection and evaluation (400; dp 25)": [
+   {
+    "digits": {
+     "evaluation": 449,
+     "selection": 977,
+     "train": 954
+    },
+    "dp": {
+     "evaluation": 75,
+     "selection": 170,
+     "train": 187
+    },
+    "graph": {
+     "evaluation": 463,
+     "selection": 991,
+     "train": 1025
+    },
+    "seq": {
+     "evaluation": 437,
+     "selection": 850,
+     "train": 963
+    }
+   },
+   true
+  ],
+  "K14 v2 unchanged": [
+   null,
+   true
+  ]
+ },
+ "kinds": {
+  "ops": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 119,
+   "false_accepts": [
+    0,
+    1687
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.216,
+     0.333
+    ],
+    "long": [
+     0.2,
+     0.417
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.101,
+    "long": 0.093
+   }
+  },
+  "seq": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 154,
+   "false_accepts": [
+    0,
+    1733
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.189,
+     0.292
+    ],
+    "long": [
+     0.191,
+     0.375
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.085,
+    "long": 0.088
+   }
+  },
+  "digits": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 167,
+   "false_accepts": [
+    0,
+    1789
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.134,
+     0.208
+    ],
+    "long": [
+     0.174,
+     0.458
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.035,
+    "long": 0.068
+   }
+  },
+  "pipe": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 157,
+   "false_accepts": [
+    0,
+    1876
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.047,
+     0.083
+    ],
+    "pair": [
+     0.102,
+     0.333
+    ],
+    "long": [
+     0.098,
+     0.25
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.0,
+    "pair": 0.007,
+    "long": 0.003
+   }
+  },
+  "graph": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 131,
+   "false_accepts": [
+    0,
+    1880
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.042,
+     0.042
+    ],
+    "long": [
+     0.042,
+     0.042
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0,
+    "long": 0
+   }
+  },
+  "dp": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 141,
+   "false_accepts": [
+    0,
+    1740
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.193,
+     0.333
+    ],
+    "long": [
+     0.188,
+     0.333
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.077,
+    "long": 0.072
+   }
+  },
+  "kit": {
+   "examples": 7040,
+   "violations": {},
+   "longest_solution_tokens": 60,
+   "false_accepts": [
+    0,
+    1714
+   ],
+   "most_common_answer_share": {
+    "iid": [
+     0.18,
+     0.292
+    ],
+    "pair": [
+     0.256,
+     0.417
+    ],
+    "long": [
+     0.148,
+     0.333
+    ]
+   },
+   "shuffled_answers_right": {
+    "iid": 0.083,
+    "pair": 0.098,
+    "long": 0.018
+   }
+  }
+ },
+ "cross_split": {
+  "seq": {
+   "identical_across_splits": 0,
+   "rules_with_a_90%_twin_in_another_split": 0,
+   "rules": 2250,
+   "highest_agreement": 0.836,
+   "example": [
+    {
+     "m": 8,
+     "p": 2,
+     "q": 1,
+     "r": 4
+    },
+    {
+     "m": 8,
+     "p": 2,
+     "q": 5,
+     "r": 4
+    }
+   ]
+  },
+  "digits": {
+   "identical_across_splits": 0,
+   "rules_with_a_90%_twin_in_another_split": 0,
+   "rules": 2380,
+   "highest_agreement": 0.657,
+   "example": [
+    {
+     "k": 9,
+     "p": 6,
+     "q": 1,
+     "r": 1
+    },
+    {
+     "k": 9,
+     "p": 5,
+     "q": 2,
+     "r": 10
+    }
+   ]
+  },
+  "graph": {
+   "identical_across_splits": 0,
+   "rules_with_a_90%_twin_in_another_split": 5081,
+   "rules": 6191,
+   "highest_agreement": 0.978,
+   "example": [
+    {
+     "dir": -1,
+     "k": 10,
+     "mode": "dfs",
+     "rot": 3,
+     "then": [
+      "dist",
+      7
+     ]
+    },
+    {
+     "dir": -1,
+     "k": 10,
+     "mode": "dfs",
+     "rot": 3,
+     "then": [
+      "desc",
+      0
+     ]
+    }
+   ]
+  },
+  "dp": {
+   "identical_across_splits": 0,
+   "rules_with_a_90%_twin_in_another_split": 0,
+   "rules": 432,
+   "highest_agreement": 0.757,
+   "example": [
+    {
+     "agg": "min",
+     "c": 2,
+     "d": 1,
+     "gap": 3,
+     "w": 3
+    },
+    {
+     "agg": "min",
+     "c": 2,
+     "d": 1,
+     "gap": 3,
+     "w": 4
+    }
+   ]
+  }
+ },
+ "module_sha256": {
+  "mrsi/tasks3.py": "9a653fff4122a08ff6c91a6a7f4a17fb2b1942901b0a4ac704bade7e30d284eb",
+  "mrsi/splits_v3.json": "b2e2d9d00a9d86aa5c5e272e1e8f6c55725afdb417f810cdbd433177322b89a1"
+ },
+ "all_passed": true
+}
