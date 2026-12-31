@@ -27,6 +27,24 @@ class SystemLearner(Learner):
         self.s, self.total, self.info, self.n_concepts = system, total_updates, {}, 0
         self.opt = None
         self.count, self._n_new = {}, 0  # replays per concept; new examples in the current batch
+        self.components, self.numeric, self._last_grads = None, [], None
+        if system.get("components"):     # operator instances at runtime hooks (mrsi/ops); none: exactly the behaviour as before
+            from .ops.builtin import default_registry
+            from .ops.runtime import Components
+            self.components = Components(system, default_registry())
+
+    # ---- runtime hooks for components (mrsi/ops/runtime.py); called by lifetime.py
+    def _run(self, hook, reasoner, **kw):
+        from .ops.runtime import Ctx
+        for d, impl, a in self.components.at(hook) if self.components else ():
+            getattr(impl, hook)(Ctx(d, reasoner, self, log=self.components.log, **kw), a)
+
+    def adapter_init(self, reasoner):
+        self._run("adapter_init", reasoner)
+
+    def chunk_end(self, reasoner, pool, history, concept, chunk, step, one_update):
+        self._run("chunk_end", reasoner, update=one_update, pool=pool, history=history, concept=concept, chunk=chunk, step=step)
+        self.numeric.append(numeric_snapshot(reasoner.adapter(), self._last_grads, self.opt, concept, chunk, step))
 
     def begin_concept(self):
         if not self.s["weights"]["keep_optimizer"]:
@@ -98,6 +116,7 @@ class SystemLearner(Learner):
         return lr * (1 - f if w["decay"] == "linear" else 0.5 * (1 + math.cos(math.pi * f)))
 
     def update_weights(self, params, grads, lr):
+        self._last_grads = grads              # observation only (numeric state for the generator); changes nothing
         if not self.s["weights"]["train"]:
             return params, 0.0
         if self.s["weights"]["optimizer"] == "adam":
@@ -111,6 +130,40 @@ class SystemLearner(Learner):
         new = tree_map(lambda p, m: p - lr * m, params, self.opt["m"])
         mx.eval(new, self.opt["m"], norm)
         return new, norm.item()
+
+
+_PROJ = {}
+
+
+def _proj(n):
+    """Fixed random projection R in R^{n x 8} (numpy, seeded by n): sketches never touch the model's random state."""
+    if n not in _PROJ:
+        import numpy as np
+        _PROJ[n] = (np.random.default_rng(n).standard_normal((n, 8)) / np.sqrt(n)).astype(np.float32)
+    return _PROJ[n]
+
+
+def numeric_snapshot(params, grads, opt, concept, chunk, step):
+    """Numeric state of the learner after a chunk, per LoRA module: 8x8 sketches of the A and B gradients (R^T G_A, G_B R; 7SF-style),
+    and statistics [|G_A|, |G_B|, |A|, |B|, |m|, mean v]. -> {"concept","chunk","step","names","sketch" [n,2,64],"stats" [n,6]} (numpy)"""
+    import numpy as np
+    from mlx.utils import tree_flatten
+    P, G = dict(tree_flatten(params)), dict(tree_flatten(grads)) if grads is not None else {}
+    M = dict(tree_flatten(opt["m"])) if opt and "m" in opt else {}
+    V = dict(tree_flatten(opt["v"])) if opt and "v" in opt else {}
+    f = lambda x: np.asarray(x, dtype=np.float32)
+    nrm = lambda x: float(np.sqrt((f(x) ** 2).sum())) if x is not None else 0.0
+    names = sorted({k.rsplit(".", 1)[0] for k in P if k.endswith("lora_a")})
+    sk, st = np.zeros((len(names), 2, 64), np.float32), np.zeros((len(names), 6), np.float32)
+    for i, n in enumerate(names):
+        a, b = n + ".lora_a", n + ".lora_b"
+        if a in G:
+            ga, gb = f(G[a]), f(G[b])                      # ga: (d_in, r), gb: (r, d_out)
+            sk[i, 0] = (_proj(ga.shape[0]).T @ ga).reshape(-1)[:64]
+            sk[i, 1] = (gb @ _proj(gb.shape[1])).reshape(-1)[:64]
+        st[i] = [nrm(G.get(a)), nrm(G.get(b)), nrm(P[a]), nrm(P[b]), nrm(M.get(a)) + nrm(M.get(b)),
+                 float(f(V[a]).mean() + f(V[b]).mean()) / 2 if a in V else 0.0]
+    return {"concept": concept, "chunk": chunk, "step": step, "names": names, "sketch": sk, "stats": st}
 
 
 def limit_rank(reasoner, rank):

@@ -46,7 +46,26 @@ def training_part(system):
     """The settings that change training. Systems that agree on them share trained adapters."""
     s = {f: dict(system[f]) for f in TRAINING}
     s["memory"] = {k: v for k, v in s["memory"].items() if not k.startswith("retrieve")}
+    if system.get("components"):          # mrsi/ops components act on training hooks; absent: the same description (and keys) as before
+        s["components"] = system["components"]
     return s
+
+
+def save_numeric(path, snaps):
+    """Numeric learner state per chunk (system.numeric_snapshot) as one compressed file next to the adapter."""
+    if not snaps:
+        return
+    import numpy as np
+    np.savez_compressed(path, names=np.array(snaps[0]["names"]), sketch=np.stack([x["sketch"] for x in snaps]), stats=np.stack([x["stats"] for x in snaps]),
+                        where=np.array([[x["concept"], x["chunk"], x["step"]] for x in snaps]))
+
+
+def load_numeric(path):
+    import numpy as np
+    if not path or not os.path.exists(path):
+        return None
+    z = np.load(path)
+    return {k: z[k] for k in z.files}
 
 
 class Evaluator:
@@ -77,8 +96,10 @@ class Evaluator:
             env = ShuffledTrainEnv(self.T) if rl and rl.get("train_shuffle") else self.T
             run_lifetime(RankLimited(self.R, system["weights"]["rank"]), L, concepts_for(pool, unit, self.kinds), unit, bud, retention=False, log=lambda *_: None,
                          recorder=Recorder(f"{d}/trace.jsonl.gz", d), env=env, scoring=False)
+            save_numeric(f"{d}/numeric.npz", getattr(L, "numeric", []))
             json.dump({"train_tokens": self.R.counters["train_tokens"] - before["train_tokens"], "stores": stores,
-                       "conditions": getattr(L, "trace", [])}, open(f"{d}/done.json", "w"))
+                       "conditions": getattr(L, "trace", []), "applied": getattr(L.components, "log", []) if getattr(L, "components", None) else []},
+                      open(f"{d}/done.json", "w"))
             self._trim()
         os.utime(d)
         return d, json.load(open(f"{d}/done.json"))
@@ -98,7 +119,8 @@ class Evaluator:
     def run(self, system, pool, unit, ref=None):
         """-> everything about one stream, including answers. Callers outside the diagnosis pool must not pass this on.
         ref: out-of-menu reference mechanism (mrsi/reference.py), or None for the system exactly as described."""
-        key = digest([{f: system[f] for f in (*TRAINING, "execution")}, pool, unit, self.kinds, EVAL_VERSION] + ([ref] if ref else []) + self.env_tag)
+        key = digest([{f: system[f] for f in (*TRAINING, "execution", *(("components",) if system.get("components") else ()))}, pool, unit, self.kinds, EVAL_VERSION]
+                     + ([ref] if ref else []) + self.env_tag)
         path = f"{self.dir}/{pool}_{unit}_{key}.json"
         if os.path.exists(path):
             return json.load(open(path))
@@ -148,7 +170,8 @@ class Evaluator:
         attr = attribution(rows, N)
         r = {"system": digest(system), "pool": pool, "unit": unit, "scores": scores, "by_concept": [{"kind": x["kind"], **e} for x, e in zip(rows, each)], "cost": (MS_TRAIN * info["train_tokens"] + MS_GEN * spent) / 1000,
              "cost_train": MS_TRAIN * info["train_tokens"] / 1000, "cost_inference": MS_GEN * spent / 1000, "attribution": attr, "ref": ref,
-             "conditions": info.get("conditions", []),
+             "conditions": info.get("conditions", []), "applied": info.get("applied", []),
+             "numeric_path": f"{d}/numeric.npz" if os.path.exists(f"{d}/numeric.npz") else None,
              "behaviour": digest([[x["outputs"], x.get("end_outputs")] for x in rows]), "concepts": rows,
              "losses": [[round(sum(u["losses"]) / len(u["losses"]), 4) for u in ups if u["c"] == i] for i in range(len(C))], "tests": tests}
         with open(path + ".tmp", "w") as f:

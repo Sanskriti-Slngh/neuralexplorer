@@ -24,12 +24,50 @@ def changed(system, path, value):
     return s
 
 
-def improve(system, gen, run, units, rounds, seed, threshold=0.02, on_round=None):
+def _lower(d):
+    return st.mean(d) - (st.stdev(d) / len(d) ** 0.5 if len(d) > 1 else 0.0)
+
+
+def improve_ranked(system, gen, run, units, runs, x, checks, e):
+    """Unified generator (mrsi/gen/unified.py): measure the top `checks` candidates on the PRACTICE units, let the generator learn from
+    every measured outcome (and from 'no change' = 0 by definition), keep the best by its lower bound."""
+    none = next((c for c in x["ranked"] if not c["changes"]), None)
+    if none:
+        gen.learn(none, 0.0, role="practice")
+    res = []
+    for c in [c for c in x["ranked"] if c["changes"]][:checks]:
+        got = [run(c["system"], u) for u in units]
+        d = [utility(b["scores"]) - utility(a["scores"]) for a, b in zip(runs, got)]
+        gen.learn(c, st.mean(d), role="practice")
+        res.append((c, got, d))
+    if not res:
+        return None
+    c, got, d = max(res, key=lambda t: _lower(t[2]))
+    e.update(ops=c["changes"], change=st.mean(d), changes=d, checked=len(res), generator_cost=x.get("generator_cost"),
+             by_measure={k: st.mean(b["scores"][k] - a["scores"][k] for a, b in zip(runs, got)) for k in got[0]["scores"]},
+             refused=len(x.get("refused", [])), gaps=x.get("gaps", []), diversity=x.get("diversity"))
+    return c["system"], got
+
+
+def improve(system, gen, run, units, rounds, seed, threshold=0.02, on_round=None, checks=1):
     """run(system, unit) -> full record of a diagnosis stream. A change is kept if it raises mean utility by more than `threshold`.
-    -> final system and a log of every round."""
+    -> final system and a log of every round. A unified-generator proposal (it carries "ranked") is handled by improve_ranked;
+    legacy proposals (path, value) exactly as before."""
     log, runs = [], [run(system, u) for u in units]
     for r in range(rounds):
         x = gen.propose(system, runs, log, f"{seed}/{r}")
+        if "ranked" in x:
+            e = {"round": r, "path": x.get("path"), "weakness": x.get("weakness"), "utility_before": st.mean(utility(a["scores"]) for a in runs),
+                 "base": "same", "kept": False}
+            got = improve_ranked(system, gen, run, units, runs, x, checks, e)
+            if got and e["change"] > threshold:
+                system, runs, e["kept"] = got[0], got[1], True
+                for y in log:
+                    y["base"] = "old"
+            log.append(e)
+            if on_round:
+                on_round(e)
+            continue
         e = {"round": r, "path": x.get("path"), "value": x.get("value"), "weakness": x.get("weakness"), "category_offered": x.get("category_offered"), "replies": x.get("replies"),
              "utility_before": st.mean(utility(a["scores"]) for a in runs), "base": "same", "kept": False}
         if e["path"]:

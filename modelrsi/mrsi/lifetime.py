@@ -28,6 +28,8 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
     (concepts, seed) sees identical examples and evaluation instances. env: tasks (v1, default) or tasks2 (v2). scoring=False only trains."""
     t0, start = time.perf_counter(), dict(reasoner.counters)
     reasoner.reset(seed)
+    if hasattr(learner, "adapter_init"):  # optional hook (mrsi/ops components at adapter_init); absent: behaviour unchanged
+        learner.adapter_init(reasoner)
     taken = set()  # v2 only: invented names already used in this lifetime
     rec, done = {"seed": seed, "spec": learner.spec, "budget": asdict(budget), "concepts": []}, []
     for ci, (fam, split, cs, kind) in enumerate(concepts):
@@ -51,7 +53,10 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
         history = [[] for _ in train]
         for k in range(budget.chunks):
             pool = train[:(k + 1) * budget.chunk]
-            for _ in range(budget.updates):
+
+            def one_update():
+                """One training update. Also what an extra-update component calls (mrsi/ops), so its steps are real updates."""
+                nonlocal step
                 idx, mem = learner.select_examples(pool, history, budget.batch)
                 exs = [pool[i] for i in idx] + mem
                 assert len(exs) <= budget.batch and max(idx, default=0) < len(pool)
@@ -68,6 +73,11 @@ def run_lifetime(reasoner, learner, concepts, seed, budget=Budget(), retention=T
                 losses.append(sum(per) / len(per))
                 norms.append(norm)
                 step += 1
+
+            for _ in range(budget.updates):
+                one_update()
+            if hasattr(learner, "chunk_end"):  # optional hook (mrsi/ops components at chunk_end); absent: behaviour unchanged
+                learner.chunk_end(reasoner, pool, history, ci, k, step, one_update)
             a, b, ok = score(step)
             curve.append((step, a, b))
         learner.update_memory(train, history)

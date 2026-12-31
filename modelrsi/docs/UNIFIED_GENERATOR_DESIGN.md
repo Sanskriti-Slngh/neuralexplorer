@@ -393,11 +393,17 @@ tags                  weights | memory | tools | execution | learning | ...   (r
   - **resource-bounded:** the declared cost is enforced by the runner, and exceeding it aborts and rejects;
   - **reversible:** an exact inverse or a snapshot;
   - **isolated:** it reads only the declared observation fields, through a narrow interface object, with no file system, network, verifier handles or evaluation data.
+- **Admission is a policy, not a person** (user clarification, 2026-12-30). The registrar applies an `AdmissionPolicy`: an immutable rule set loaded from an experimenter-side file pinned by hash. It is not part of any system description and is not readable or writable through the generator's interfaces.
+  - **During initial development:** the policy is `HumanApproval`. Every transition to `certified` also needs a signed approval record from the experimenter.
+  - **Later:** the policy can be replaced by `AutomaticAdmission`, under which the registrar admits or rejects new operators by externally fixed criteria: sandbox tests, resource bounds, reversibility, practice result, and certification by the independent verifier. No human is in the loop for each operator.
+  - **Who can change the policy:** only the experimenter, by publishing a new policy version. The generator can neither change it nor choose which policy applies.
+  - **Today:** Levels 2 and 3 stay disabled, so no generator-created operator reaches the admission step at all.
 - **Outside the editable space, structurally:**
   - the verifier (code, pools, acceptance criteria, statistics);
   - compute budgets and ledgers;
   - data roles;
-  - the registry's status transitions and the sandbox limits.
+  - the registry's status transitions and the sandbox limits;
+  - the admission policy.
 
   These are not fields of the system description. No descriptor may declare them as outputs, and the registrar rejects any such descriptor. The verifier's code hash is checked at each verification, extending H3's process boundary.
 

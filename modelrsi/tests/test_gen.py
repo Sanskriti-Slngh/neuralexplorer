@@ -1,0 +1,136 @@
+"""Unified generator (mrsi/gen): grammar, value model, experience memory, state, one full generation with a stub language model, and
+the improve loop with practice-only learning. CPU only (no model)."""
+import copy
+import json
+import random
+
+import numpy as np
+import pytest
+
+from mrsi.evaluate import N
+from mrsi.gen.grammar import parse
+from mrsi.gen.memory import ExperienceMemory, MemoryError_
+from mrsi.gen.state import N_FEATURES, build_state
+from mrsi.gen.unified import UnifiedGenerator
+from mrsi.gen.value import DIM, BayesRidge
+from mrsi.improve import improve
+from mrsi.measure import measure
+from mrsi.ops.builtin import default_registry
+from mrsi.verify.spec import BASE
+
+KINDS = ("ops", "pipe", "kit")
+
+
+def g(v):
+    return {"answer": v, "valid": v, "steps": float(v)}
+
+
+def fake_run(system, unit):
+    """An evaluator-shaped record whose quality depends on two settings, so improvement is possible."""
+    rng = random.Random(f"{unit}/{json.dumps(system, sort_keys=True)}")
+    p = 0.25 + 0.4 * system["memory"]["replay"] + (0.1 if system.get("components") else 0)
+    rows, tests = [], []
+    for i, kind in enumerate(KINDS):
+        t = [{"prompt": f"### Problem\nCompute {kind} {j}.\n### Solution\n", "target": f"{kind}: {j} = {j}\nAnswer: {j}\n", "structure": "iid" if j < N else "long"}
+             for j in range(2 * N)]
+        after = [g(rng.random() < p) for _ in range(2 * N)]
+        outs = [e["target"] if a["valid"] else e["target"].replace("=", "= 1 +") for e, a in zip(t, after)]
+        rows.append({"kind": kind, "outputs": outs, "after": after, "plain_after": after, "bare_after": after,
+                     "end": [g(rng.random() < p) for _ in range(N)] if i < 2 else None, "before": [g(False)] * (2 * N)})
+        tests.append(t)
+    scores, each = measure(rows, N)
+    return {"scores": scores, "by_concept": [{"kind": r["kind"], **e} for r, e in zip(rows, each)], "concepts": rows, "tests": tests,
+            "losses": [[1.0 - 0.03 * k for k in range(24)] for _ in KINDS], "cost": 10.0, "cost_train": 8.0, "cost_inference": 2.0, "applied": [], "numeric_path": None}
+
+
+class StubLLM:
+    def __init__(self, replies):
+        self.replies, self.prompts = replies, []
+
+    def propose(self, prompt, n, temperature, seed, thinking, think_tokens, answer_tokens):
+        self.prompts.append(prompt)
+        return {"thought": "replay is low and earlier concepts are forgotten", "texts": self.replies[:n], "tokens": {"prefill": 900, "thought": 120, "answers": 300}}
+
+    def embed(self, prefix, candidates):
+        return [[float(len(c) % 7)] * 8 for c in candidates]
+
+
+REPLY = json.dumps({"proposals": [
+    {"rationale": "forgetting: retention low", "changes": [{"op": "memory.replay@1", "args": {"value": 0.5}}], "expected_gain": 0.1},
+    {"rationale": "more steps", "changes": [{"op": "weights.adam_steps@1", "args": {"k": 2}}, {"op": "memory.per_concept@1", "args": {"value": 32}}]},
+    {"rationale": "level 2", "changes": [{"compose": {"if": "x", "then": []}}]},
+    {"rationale": "level 3", "changes": [{"extend": {"descriptor": {}}}]}],
+    "gaps": [{"signal": "ops answers slip in arithmetic", "needed": "a check that recomputes each line", "why": "no listed operator verifies lines"}]})
+
+
+def test_grammar_accepts_level_1_and_refuses_levels_2_and_3_with_reasons():
+    props, refused, gaps = parse("<think>hmm</think> ```json\n" + REPLY + "\n```", default_registry(), copy.deepcopy(BASE))
+    assert [p["changes"] for p in props] == [[("memory.replay@1", {"value": 0.5})], [("weights.adam_steps@1", {"k": 2}), ("memory.per_concept@1", {"value": 32})]]
+    assert sorted(r["reason"] for r in refused) == ["level 2 (compose) is not enabled", "level 3 (create a new operator) is not enabled"]
+    assert gaps[0]["needed"].startswith("a check")
+    too_many = json.dumps({"proposals": [{"changes": [{"op": "memory.replay@1", "args": {"value": 0.25}}] * 4}]})
+    assert parse(too_many, default_registry(), BASE)[1][0]["reason"].startswith("needs 1 to 3")
+
+
+def test_value_model_learns_and_ranks_by_lower_bound():
+    m, rng = BayesRidge(), np.random.default_rng(0)
+    a, b = np.zeros(DIM), np.zeros(DIM)
+    a[0] = b[0] = 1.0; a[5] = 1.0; b[6] = 1.0
+    for _ in range(20):
+        m.update(a, 0.05 + rng.normal(0, 0.01)); m.update(b, -0.02 + rng.normal(0, 0.01))
+    assert m.predict(a)[0] > 0.03 > m.predict(b)[0] and m.lcb(a) < m.predict(a)[0]
+
+
+def test_memory_learns_from_practice_only(tmp_path):
+    M = ExperienceMemory(str(tmp_path / "exp.jsonl"))
+    M.add(np.ones(N_FEATURES), [("memory.replay@1", {"value": 0.5})], 0.04, "practice")
+    M.add(np.ones(N_FEATURES), [("memory.replay@1", {"value": 0.5})], 0.02, "practice")
+    with pytest.raises(MemoryError_):
+        M.add(np.ones(N_FEATURES), [], 1.0, "sealed")
+    assert M.best_change() == [("memory.replay@1", {"value": 0.5})]
+    assert len(ExperienceMemory(str(tmp_path / "exp.jsonl")).rows) == 2           # persisted, append-only
+
+
+def test_state_is_rich_and_per_concept():
+    s = build_state([fake_run(BASE, u) for u in range(2)], BASE)
+    assert s.features.shape == (N_FEATURES,) and "first wrong line" in s.text and "pipe (stream 1, concept 1)" in s.text and s.numeric is None
+
+
+def test_one_generation_with_a_stub_model():
+    R = default_registry()
+    gen = UnifiedGenerator(StubLLM([REPLY] * 3), R, K=3)
+    runs = [fake_run(BASE, u) for u in range(2)]
+    x = gen.propose(copy.deepcopy(BASE), runs, [], seed=0)
+    srcs = [c["source"] for c in x["ranked"]]
+    assert "none" in srcs and srcs.count("model") == 2                               # duplicates across the 3 replies merged
+    assert len(x["refused"]) == 6 and x["gaps"] and x["generator_cost"] > 0
+    assert "OPERATOR LIBRARY" in gen.llm.prompts[0] and "weights.direction_step@1" in gen.llm.prompts[0]
+    for c in x["ranked"]:
+        assert c["lcb"] <= c["mean"]
+        if c["changes"]:
+            assert c["system"] != BASE and "edit" in c
+
+
+def test_improve_with_the_unified_generator_learns_from_practice_outcomes():
+    gen = UnifiedGenerator(StubLLM([REPLY] * 3), default_registry(), K=3, explore=0.0)
+    system, log = improve(copy.deepcopy(BASE), gen, fake_run, [0, 1], rounds=2, seed=1, checks=2)
+    assert log[0]["checked"] == 2 and log[0]["ops"] and gen.value.n >= 3 and len(gen.memory.rows) >= 3
+    assert all(r["role"] == "practice" for r in gen.memory.rows)
+    assert system["memory"]["replay"] >= 0.5 or "components" in system                # a kept change came from a measured candidate
+    assert "Changes tried on this learner so far" in gen.llm.prompts[1]
+
+
+def test_bridge_is_exactly_zero_until_trained():
+    import mlx.core as mx
+    from mlx.utils import tree_flatten
+    before = mx.default_device()
+    mx.set_default_device(mx.cpu)
+    try:
+        from mrsi.gen.bridge import NumericBridge
+        b = NumericBridge(d_model=32, n_queries=4, d=16, n_modules=6)
+        num = {"sketch": np.random.default_rng(0).normal(size=(2, 6, 2, 64)).astype(np.float32), "stats": np.abs(np.random.default_rng(1).normal(size=(2, 6, 6))).astype(np.float32)}
+        z = b(num)
+        assert z.shape == (4, 32) and float(mx.abs(z).max()) == 0.0 and not b.enabled
+        assert sum(v.size for _, v in tree_flatten(b.trainable_parameters())) > 0
+    finally:
+        mx.set_default_device(before)

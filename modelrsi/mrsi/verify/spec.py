@@ -61,8 +61,15 @@ def digest(obj):
 
 
 def validate_system(s):
-    if not isinstance(s, dict) or set(s) != set(SCHEMA):
+    """The settings families exactly as before, plus an optional `components` list (mrsi/ops: operator instances at runtime hooks).
+    A system without components has the same form and the same hash as before."""
+    if not isinstance(s, dict) or set(s) - {"components"} != set(SCHEMA):
         raise EditError("wrong families")
+    if "components" in s:
+        c = s["components"]
+        if not (isinstance(c, list) and c and all(isinstance(x, dict) and set(x) == {"op", "args"} and isinstance(x["op"], str) and "@" in x["op"]
+                                                  and isinstance(x["args"], dict) for x in c) and len({x["op"] for x in c}) == len(c)):
+            raise EditError("malformed components")
     for f, fields in SCHEMA.items():
         if not isinstance(s[f], dict) or set(s[f]) != set(fields):
             raise EditError(f"{f}: wrong settings")
