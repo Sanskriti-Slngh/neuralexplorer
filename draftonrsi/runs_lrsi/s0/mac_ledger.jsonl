@@ -16,3 +16,14 @@
 {"t": "2026-12-31T14:43:25", "stage": "tests", "s": 31, "note": "closure: full suite"}
 {"t": "2026-12-31T14:44:20", "stage": "tests", "s": 34, "note": "closure: full suite"}
 {"t": "2026-12-31T14:45:06", "stage": "tests", "s": 29, "note": "closure: full suite"}
+{"t": "2026-12-31T15:32:21", "stage": "tests", "s": 42, "note": "S1 implementation: S1 + S0 suites"}
+{"t": "2026-12-31T15:33:24", "stage": "tests", "s": 41, "note": "S1 implementation: S1 + S0 suites"}
+{"t": "2026-12-31T15:36:08", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t98%; discharging; 6:23 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2026-12-31T15:36:57", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t97%; discharging; 6:03 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2026-12-31T15:37:32", "stage": "s1_synthetic_e2e", "s": 34.9}
+{"t": "2026-12-31T15:37:44", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t97%; discharging; 5:53 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2026-12-31T15:38:23", "stage": "s1_synthetic_e2e", "s": 39.1}
+{"t": "2026-12-31T15:38:24", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t96%; discharging; 5:43 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2026-12-31T15:38:52", "stage": "s1_measure_overheads", "s": 27.9}
+{"t": "2026-12-31T15:39:47", "stage": "s1_synthetic_e2e_failed", "s": 49.0, "note": "first attempt crashed in Gate B score (spawn without __main__ guard); duration estimated from ledger timestamps"}
+{"t": "2026-12-31T15:40:29", "stage": "tests", "s": 42, "note": "S1 + S0 suites after launch fixes (on battery, user-approved)"}

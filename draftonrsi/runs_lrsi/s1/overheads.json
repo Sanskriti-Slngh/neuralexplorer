@@ -1,0 +1,16 @@
+{
+ "data_build_s": 5.6,
+ "data_rss_gb": 0.48,
+ "n_examples": {
+  "arcagi1": 171800,
+  "arcmini": 736000
+ },
+ "n_pids": 224000,
+ "sampler_ms_per_4_examples": 0.26,
+ "cpu_step_full_s": 1.933,
+ "cpu_step_bare_model_s": 1.91,
+ "loop_overhead_fraction_cpu": 0.012,
+ "checkpoint_write_s": 0.44,
+ "checkpoint_mb": 273.0,
+ "wall_s": 27.9
+}

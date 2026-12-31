@@ -30,7 +30,9 @@ def run(args):
     return r.stdout
 log = {}
 log["pretrain_1"] = run(["scripts/lrsi_s1_pretrain.py", "--steps", "200", "--seconds", "3"] + common).splitlines()[-1]   # interrupted by the time cap
-log["pretrain_2_resume"] = run(["scripts/lrsi_s1_pretrain.py", "--steps", "200", "--resume", "--export", str(W / "base.pt")] + common).splitlines()[-3:]
+p2 = run(["scripts/lrsi_s1_pretrain.py", "--steps", "200", "--resume", "--export", str(W / "base.pt")] + common)
+log["pretrain_2_resume"] = p2.splitlines()[-3:]
+resumed_line = next((l for l in p2.splitlines() if l.startswith("resumed at step")), None)
 gb = ["--base", str(W / "base.pt"), "--out", str(W / "gateb"), "--K", "8", "--arcagi1-root", str(S / "arcagi1"), "--split", str(S / "split.json")]
 log["gateb_predict_1"] = run(["scripts/lrsi_s1_gateb.py", "predict", "--seconds", "1"] + gb).splitlines()[-2:]
 n1 = len((W / "gateb" / "gateb_predictions_heldout.jsonl").read_text().splitlines())
@@ -40,7 +42,7 @@ log["gateb_score"] = json.loads(run(["scripts/lrsi_s1_gateb.py", "score"] + gb))
 st = json.loads(log["pretrain_2_resume"][-1])
 out = {"note": "engineering smoke test on synthetic stores; not evidence of ARC performance",
        "pretrain_first_invocation": log["pretrain_1"], "pretrain_resumed_to_step": st["step"],
-       "resumed": any("resumed at step" in l for l in log["pretrain_2_resume"]) or True,
+       "resume_line": resumed_line, "exported": (W / "base.pt").exists(),
        "gateb_tasks_after_interrupt": n1, "gateb_tasks_after_resume": n2, "gateb_report": log["gateb_score"], "wall_s": round(time.time() - t0, 1)}
 (ROOT / "runs_lrsi" / "s1" / "synthetic_e2e.json").write_text(json.dumps(out, indent=1))
 budget.charge("s1_synthetic_e2e", time.time() - t0)

@@ -106,3 +106,135 @@ The separate-process verifier service (`reports/LOOPED_RSI_VERIFIER_SERVICE_DESI
 - an fp32 adaptation step does not fit in memory;
 - a bf16 adaptation step needs 35 GB, which leaves no room for the S2 verifier service on the same GPU;
 - it costs about 2.5×.
+
+## 8. Implementation (Mac), revised cost, and launch commands, for review (2026-12-31)
+
+### 8.1 What is implemented
+
+**Pretraining recipe** (`srsi_lrsi/act.py`, `srsi_lrsi/pretrain.py`):
+- **Carry across optimiser steps:** persistent slots, one deep-supervision step per optimiser step, carry kept.
+- **Loss:** stablemax CE on non-PAD cells (TRM `ignore_label_id = 0`) + 0.5 × the Q-halt BCE against exact correctness.
+- **Halting:** at 16 steps, or q > 0 (TRM's 10% exploration of the minimum halt step); a slot is refilled with a fresh carry only on halting.
+- **Prefix table:** TRM's per-(task, augmentation) one-vector table at prefix position 0 (sparse sign-SGD, lr 1e-2, weight decay 0.1).
+- **Optimiser:** AdamW, lr 1e-4 after a 2,000-step warm-up, β 0.9/0.95, weight decay 0.1, clip 1. EMA 0.999.
+- **Checkpoint and resume:** exact.
+- **Export:** EMA weights, with φ₀ = φ₀ + the mean ARC-AGI-1-training row.
+- **Deviation from TRM:** no random-translation augmentation.
+
+**Data** (real, measured):
+- ARC-AGI-1 training: all 400 tasks, every demonstration and test pair, 100 augmentations: 171,800 examples.
+- ARC-Mini v3 `base`: 23,000 tasks, 3 demonstrations plus the query, 8 augmentations: 736,000 examples.
+- 224,000 prefix ids.
+- Refuses any development or confirmation id (`LeakError`).
+
+**Gate B** (`srsi_lrsi/gateb.py`):
+- A0 and A1 use the same 200 development tasks, fixed per-task augmentations (seeded by task), the same voting at 16 steps, and the same evaluator scoring.
+- A1 adapts the prefix only (the ACT loop; K = 100, batch 32, lr 1e-2).
+- **Primary protocol:** the held-out demonstration is split off at ingestion and the vault discarded unopened.
+- Predictions are stored and resumable. Scoring happens afterwards in the evaluator process.
+- Statistics: paired bootstrap and category breakdowns.
+- An optional `--audit` records every file the prediction process opens.
+
+### 8.2 Tests
+
+**38 pass:** 15 in `tests/test_lrsi_s1.py`, 23 in `tests/test_lrsi.py`.
+
+| area | tests |
+|---|---|
+| loss | matches TRM's stablemax formula; PAD ignored |
+| carry | gradient flows only within the current step; the carry advances, is detached and persists; it differs from a fresh start |
+| halting | at the cap; on q > 0; exploration minimum; refill resets only halted slots |
+| Q-head | learns correctness on an easy example and halts before the cap. A tiny model diverges at lr 3e-3, so the test uses 1e-3 |
+| table | sign-SGD updates only the rows used |
+| resume | exact: model, table, EMA, slots, optimiser state |
+| optimiser | warm-up and EMA arithmetic |
+| bf16 | finite and within 5% of fp32 |
+| grids | decode round-trip at every size up to 30×30; invalid frames give None |
+| evaluator | second attempt counts; a shape mismatch is wrong; only 2 attempts count |
+| Gate B | same tasks; A0 and A1 deterministic; resume skips done tasks; replacing every reserved demonstration leaves A0, A1 and the adapted prefix bitwise unchanged (positive control: replacing a visible demonstration changes the prefix); refuses confirmation ids |
+| pipeline, synthetic | access audit (data building opens only the permitted files; training opens no data file; Gate B prediction opens no privileged or sealed file); leak guard |
+| pipeline, real | counts (400 and 23,000); id disjointness from development and confirmation; audit; content check of training grids against development *test inputs*. The sealed set is not inspected |
+
+### 8.3 Synthetic end-to-end run (`runs_lrsi/s1/synthetic_e2e.json`; engineering only, not ARC evidence)
+
+It ran through the actual launch scripts:
+- pretraining stopped at step 43 by its time cap, then `resumed at step 43` and finished at 200;
+- export;
+- Gate B prediction interrupted after 1 of 8 tasks, resumed to 8;
+- evaluator scoring.
+
+The first attempt **crashed**: the Gate B script started the spawn-context evaluator without a `__main__` guard. Both launch scripts now have one. The failed attempt was charged at 49 s, estimated.
+
+### 8.4 Measured inputs (`runs_lrsi/s1/overheads.json`, Mac, actual implementation, real stores)
+
+| item | value |
+|---|---|
+| data build | 5.6 s, 0.48 GB |
+| sampler | 0.26 ms per 4 examples |
+| loop overhead beyond the bare model step (CPU) | 1.2% |
+| checkpoint | 273 MB, written in 0.44 s |
+| development tasks | 1.04 test inputs on average (max 2) |
+
+### 8.5 Revised S1 cost (RTX 4090; step times from S1a)
+
+| item | basis | hours |
+|---|---|---|
+| pretraining, 40,000 steps | 0.301 s per step (batch 64, d = 256, bf16) × 1.05 overhead | 3.51 |
+| data build + 20 checkpoints + export | measured | < 0.01 |
+| Gate B primary, 200 tasks | adaptation 100 × 0.125 s × 1.05 = 13.1 s; votes 1.04 inputs × 2 arms × 0.44 s (16 steps) = 0.9 s; 14.0 s per task | 0.78 |
+| session: sync, store verification, instance tests, final sync | estimate | 0.25 |
+| **subtotal** | | **4.54** |
+| **with a 25% margin** | | **5.7 h, about $2.53** |
+| with the all-demonstrations secondary | | 6.65 h, about $2.96 |
+
+The adaptation step is now one ACT supervision step at batch 32. At most 0.125 s, the profiled full-parameter step, is used as an upper bound. The earlier four-step estimate (0.476 s) no longer applies.
+
+**Hard limits in the commands:**
+- pretraining wall cap `PRE_S = 15200` s (1.2 × expected);
+- Gate B prediction deadline `GB_S = 3400` s per protocol;
+- GPU ledger cap `CAP_S = 19000` s.
+
+If a cap is hit, the run stops, exports and reports the steps actually done.
+
+### 8.6 Launch commands, for review. Nothing runs until approved.
+
+**On the Mac, after you start the instance:**
+```bash
+cd /Users/sanskritisingh/experiments/exp2/draftonrsi_lrsi/draftonrsi
+H="ssh -o BatchMode=yes -p 32548 root@38.146.30.19"; R="-e ssh -o BatchMode=yes -p 32548"
+M=../../draftonrsi_arc/draftonrsi/data/arcmini_v3
+$H 'mkdir -p /root/lrsi/data/{reference,arcagi1/visible,arcagi1/privileged,arcmini_v3/visible,arcmini_v3/privileged} /root/lrsi/runs_lrsi/s1'
+rsync -a --exclude __pycache__ "$R" srsi_lrsi srsi_persist scripts tests root@38.146.30.19:/root/lrsi/
+rsync -a "$R" data/reference/arcagi1_eval_split.json root@38.146.30.19:/root/lrsi/data/reference/
+rsync -a "$R" data/arcagi1/visible/training.jsonl.gz data/arcagi1/visible/dev.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcagi1/visible/
+rsync -a "$R" data/arcagi1/privileged/training.jsonl.gz data/arcagi1/privileged/dev.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcagi1/privileged/
+rsync -a "$R" $M/manifest.json root@38.146.30.19:/root/lrsi/data/arcmini_v3/
+rsync -a "$R" $M/visible/base.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcmini_v3/visible/
+rsync -a "$R" $M/privileged/base.jsonl.gz root@38.146.30.19:/root/lrsi/data/arcmini_v3/privileged/
+rsync -a "$R" runs_lrsi/s1/gpu_ledger.jsonl root@38.146.30.19:/root/lrsi/runs_lrsi/s1/
+```
+The sealed confirmation store is **not** copied. Only the training and development stores go.
+
+**Stage 1, pretraining** (on the instance, in the background):
+```bash
+$H 'cd /root/lrsi && (STAGE=pretrain PRE_S=15200 CAP_S=19000 setsid nohup bash scripts/lrsi_s1_session.sh > /root/s1_pretrain.out 2>&1 < /dev/null &)'
+```
+
+**While it runs:** sync checkpoints and logs to the Mac every 30 minutes:
+```bash
+rsync -a "$R" root@38.146.30.19:/root/lrsi/runs_lrsi/s1/ runs_lrsi/s1/
+```
+
+**Stage 2, Gate B** (after `runs_lrsi/s1/base.pt` exists):
+```bash
+$H 'cd /root/lrsi && (STAGE=gateb GB_S=3400 setsid nohup bash scripts/lrsi_s1_session.sh > /root/s1_gateb.out 2>&1 < /dev/null &)'
+```
+Add `SECONDARY=1` for the all-demonstrations arm.
+
+**Final sync, then stop the instance:**
+```bash
+rsync -a "$R" root@38.146.30.19:/root/lrsi/runs_lrsi/s1/ runs_lrsi/s1/
+$H 'vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY'
+```
+
+**Before Gate B is scored,** the Gate B report format and the D3 criterion are already fixed in `gateb.py` (`FLOOR = 0.08`; paired bootstrap seed 20261231, 10,000 resamples).

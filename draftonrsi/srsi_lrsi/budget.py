@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -24,8 +25,13 @@ def check(need, path=LEDGER, cap=CAP_S):
     s = spent(path)
     if s + need > cap:
         raise OverBudget(f"S0 Mac ledger: spent {s:.0f} s + {need:.0f} s > cap {cap:.0f} s")
-    if sys.platform == "darwin" and "AC Power" not in subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout:
-        raise RuntimeError("not on AC power")
+    if sys.platform == "darwin":
+        batt = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
+        if "AC Power" not in batt:
+            # one-time user exceptions only: LRSI_BATTERY_APPROVED=1, recorded in the ledger with the battery state
+            if os.environ.get("LRSI_BATTERY_APPROVED") != "1":
+                raise RuntimeError("not on AC power")
+            charge("battery_exception", 0.0, path=path, battery=batt.strip().splitlines()[-1].strip(), note="user-approved run on battery")
     return s
 
 

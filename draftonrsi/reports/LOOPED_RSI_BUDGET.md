@@ -107,3 +107,11 @@
 1. **A programme ceiling.** The full design is about $110; the reduced programme about $24–26; S1 alone about $2.80. About $1.29 of rental credit remains, so S1 does not fit without more credit.
 2. **S1b and S1c approval at d = 256 bf16** (§2), with or without the secondary all-demonstrations arm.
 3. Whether the S2–S4 cuts of §4 are acceptable. They can be decided at the S1 review; S1 is the same either way.
+
+## 6. S1 revised with the implementation (2026-12-31)
+
+See `LOOPED_RSI_S1_PLAN.md` §8.5.
+- **S1 is about 5.7 h with a 25% margin, about $2.53** (primary Gate B only), or about $2.96 with the secondary arm.
+- Gate B is cheaper than §2 assumed: the implemented adaptation is one ACT supervision step per optimiser step, not four.
+- §3–§4 (S2–S4) used the four-step adaptation cost of 0.476 s per step. At the implemented one-step cost (≤ 0.125 s), per-task adaptation is about 3.8× cheaper.
+- The S2–S4 figures will be recomputed with it before S2 is proposed. Verification overhead (r) is unchanged.

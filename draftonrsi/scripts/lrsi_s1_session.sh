@@ -19,10 +19,10 @@ case "${STAGE:?set STAGE=pretrain|gateb}" in
   gateb)
     test -f runs_lrsi/s1/base.pt || { echo "no exported base"; exit 1; }
     python scripts/lrsi_s1_gateb.py predict --base runs_lrsi/s1/base.pt --out runs_lrsi/s1/gateb --device cuda --bf16 --K 100 \
-        --audit --ledger $L 2>&1 | tee -a runs_lrsi/s1/gateb.log
+        --seconds "${GB_S:-3400}" --audit --ledger $L 2>&1 | tee -a runs_lrsi/s1/gateb.log
     python scripts/lrsi_s1_gateb.py score --base runs_lrsi/s1/base.pt --out runs_lrsi/s1/gateb --ledger $L 2>&1 | tee -a runs_lrsi/s1/gateb.log
     if [ "${SECONDARY:-0}" = "1" ]; then
-      python scripts/lrsi_s1_gateb.py predict --base runs_lrsi/s1/base.pt --out runs_lrsi/s1/gateb --protocol all --device cuda --bf16 --K 100 --audit --ledger $L 2>&1 | tee -a runs_lrsi/s1/gateb.log
+      python scripts/lrsi_s1_gateb.py predict --base runs_lrsi/s1/base.pt --out runs_lrsi/s1/gateb --protocol all --device cuda --bf16 --K 100 --seconds "${GB_S:-3400}" --audit --ledger $L 2>&1 | tee -a runs_lrsi/s1/gateb.log
       python scripts/lrsi_s1_gateb.py score --base runs_lrsi/s1/base.pt --out runs_lrsi/s1/gateb --protocol all --ledger $L 2>&1 | tee -a runs_lrsi/s1/gateb.log
     fi ;;
 esac

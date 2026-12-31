@@ -1,0 +1,32 @@
+{
+ "note": "engineering smoke test on synthetic stores; not evidence of ARC performance",
+ "pretrain_first_invocation": "{\"step\": 43, \"wall_s\": 3.6, \"data_s\": 0.0, \"compute_s\": 3.0}",
+ "pretrain_resumed_to_step": 200,
+ "resume_line": "resumed at step 43",
+ "exported": true,
+ "gateb_tasks_after_interrupt": 1,
+ "gateb_tasks_after_resume": 8,
+ "gateb_report": {
+  "protocol": "heldout",
+  "n_tasks": 8,
+  "pass2": {
+   "A0": 0.0,
+   "A1": 0.0
+  },
+  "A1_ci95": [
+   0.0,
+   0.0
+  ],
+  "A1_minus_A0": 0.0,
+  "A1_minus_A0_ci95": [
+   0.0,
+   0.0
+  ],
+  "discordant": {
+   "A1_only": 0,
+   "A0_only": 0
+  },
+  "gate_pass": false
+ },
+ "wall_s": 39.1
+}
