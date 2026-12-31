@@ -105,7 +105,10 @@ def build_state(runs, system, n_examples=2, n_weak=3):
     applied = [a for r in runs for a in r.get("applied", [])]
     if applied:
         L.append(f"Components ran {len(applied)} times (" + ", ".join(sorted({a['op'] for a in applied})) + ").")
-    L.append(f"Compute per stream: training {mean(r['cost_train'] for r in runs):.1f}, answering {mean(r['cost_inference'] for r in runs):.1f} (same units as the verifier).")
+    if all("cost_train" in r for r in runs):          # older evaluator records (EVAL_VERSION 1) have only the total
+        L.append(f"Compute per stream: training {mean(r['cost_train'] for r in runs):.1f}, answering {mean(r['cost_inference'] for r in runs):.1f} (same units as the verifier).")
+    else:
+        L.append(f"Compute per stream: {mean(r['cost'] for r in runs):.1f} in total (same units as the verifier).")
 
     numeric = next((load_numeric(r.get("numeric_path")) for r in runs if r.get("numeric_path")), None)
     kv = [mean(m[MEASURES[0]] for xs in [kinds.get(k, [])] for _, _, _, m, _ in xs) if kinds.get(k) else 0.0 for k in KIND_ORDER]

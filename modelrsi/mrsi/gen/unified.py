@@ -119,12 +119,14 @@ class UnifiedGenerator:
         one. Without a probe, only identical changes are merged and diversity is reported as unmeasured."""
         if not self.probe:
             return {"measured": False, "candidates": len(cands)}
-        keep, vecs = [], []
+        keep, vecs, answers = [], [], []
+        same = lambda v, w: (np.std(v) == 0 and np.std(w) == 0 and np.allclose(v, w)) or (np.std(v) > 0 and np.std(w) > 0 and np.corrcoef(v, w)[0, 1] > self.merge_corr)
         for c in cands:
-            v = np.asarray(self.probe(c["system"], system), np.float64)
-            dup = next((j for j, w in enumerate(vecs) if np.std(v) > 0 and np.std(w) > 0 and np.corrcoef(v, w)[0, 1] > self.merge_corr), None)
+            b = self.probe(c["system"], system)
+            v, a = (np.asarray(b["losses"], np.float64), b.get("answers")) if isinstance(b, dict) else (np.asarray(b, np.float64), None)
+            dup = next((j for j, w in enumerate(vecs) if same(v, w) and answers[j] == a), None)
             if dup is None:
-                keep.append(c); vecs.append(v)
+                keep.append(c); vecs.append(v); answers.append(a)
             else:
                 keep[dup].setdefault("merged", []).append(c["changes"])
         n = len(keep)

@@ -136,3 +136,15 @@ def test_model_interface_shared_prefill_and_hidden_states(tiny):
     assert len(r["texts"]) == 3 and r["tokens"]["prefill"] > 0 and r["tokens"]["answers"] > 0
     h = embed_job(m, tok, {"prefix": "Improve the learner.", "candidates": ["a", "bb"]})["hidden"]
     assert len(h) == 2 and len(h[0]) == 64
+
+
+def test_short_run_probe_separates_training_from_answering(tiny):
+    from mrsi import tasks2
+    from mrsi.gen.probe import ShortRunProbe
+    p = ShortRunProbe(tiny, tasks2, budget=Budget(chunks=1, chunk=8, updates=2, batch=4, n_iid=4, n_ood=2), n_answers=2)
+    base = copy.deepcopy(BASE); base["execution"]["max_tokens"] = 8
+    lr = copy.deepcopy(base); lr["weights"]["lr"] = 5e-3
+    short = copy.deepcopy(base); short["execution"]["max_tokens"] = 16
+    a, b, c = p(base, base), p(lr, base), p(short, base)
+    assert len(a["losses"]) == 4 and list(a["losses"]) != list(b["losses"])          # training change: different losses
+    assert list(a["losses"]) == list(c["losses"]) and len(p._train) == 2             # answering-only change: same training, cached

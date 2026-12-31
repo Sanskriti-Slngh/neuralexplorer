@@ -134,3 +134,16 @@ def test_bridge_is_exactly_zero_until_trained():
         assert sum(v.size for _, v in tree_flatten(b.trainable_parameters())) > 0
     finally:
         mx.set_default_device(before)
+
+
+def test_functional_duplicates_are_merged_only_when_training_and_answering_behaviour_agree():
+    beh = {0.5: ([1, 2, 3, 4], "a"), 0.25: ([1, 2, 3, 4.0001], "a"), 0.75: ([1, 2, 3, 4], "b")}
+
+    def probe(cand, base):
+        v = beh.get(cand["memory"]["replay"], ([4, 3, 2, 1], "base"))
+        return {"losses": v[0], "answers": v[1]}
+    reply = json.dumps({"proposals": [{"changes": [{"op": "memory.replay@1", "args": {"value": r}}]} for r in (0.5, 0.25, 0.75)]})
+    gen = UnifiedGenerator(StubLLM([reply]), default_registry(), K=1, probe=probe)
+    x = gen.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0)
+    kept = [c["changes"][0][1]["value"] for c in x["ranked"] if c["changes"]]
+    assert sorted(kept) == [0.5, 0.75] and x["diversity"]["measured"] and x["diversity"]["candidates"] == 3   # 0.25 behaves like 0.5
