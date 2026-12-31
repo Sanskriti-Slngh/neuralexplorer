@@ -2,3 +2,15 @@
 [32mActivated conda/uv virtual environment at [36m/venv/main[0m
 === pilot-smoke Thu Dec 31 12:11:53 UTC 2026
 Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 314.96it/s]
+B-default 100 spent 124 gain {'gen_sealed': 0.122, 'gen_unfamiliar': 0.0} 479 s
+=== ablation Thu Dec 31 12:19:58 UTC 2026
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 188.48it/s]
+Traceback (most recent call last):
+  File "/root/modelrsi/scripts/step5_ablation.py", line 97, in <module>
+    run()
+  File "/root/modelrsi/scripts/step5_ablation.py", line 77, in run
+    x = gen.propose(start, [base], [], seed=f"ablation/{i}", extra=extra)  # every candidate scored the same way
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modelrsi/scripts/../mrsi/gen/unified.py", line 146, in propose
+    raise ValueError("use_hidden with a trained value model needs its fitted value_proj; refusing a random substitute")
+ValueError: use_hidden with a trained value model needs its fitted value_proj; refusing a random substitute
