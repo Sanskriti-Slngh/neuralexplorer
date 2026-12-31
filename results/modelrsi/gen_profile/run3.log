@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/gen_profile.py", line 73, in <module>
+    main()
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/gen_profile.py", line 50, in main
+    run_one(llm, name, fault, kw, path, out)
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/gen_profile.py", line 59, in run_one
+    x = gen.propose(system, runs, [], seed=0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/gen/unified.py", line 93, in propose
+    out = self.llm.propose(q, self.K, self.T, _seed("llm", seed), self.thinking, self.think_tokens, self.answer_tokens, **kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 80, in propose
+    return self.request({"mode": mode, "prompt": prompt, "n": n, "temperature": temperature, "seed": seed, "thinking": thinking,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 75, in request
+    raise RuntimeError(f"the model process stopped (exit {self.p.poll()}); its log ends with:\n{tail}")
+RuntimeError: the model process stopped (exit 1); its log ends with:
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3685.68it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 297, in <module>
+    r = f[j["mode"]]()
+        ^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 295, in <lambda>
+    f = {"propose": lambda: propose_job(model, tok, j, prefix), "propose_v0": lambda: propose_job_v0(model, tok, j), "embed": lambda: embed_job(model, tok, j)}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 244, in propose_job
+    toks, _, _, _ = _generate(model, tok, [nxt + tok.encode(s0, add_special_tokens=False) for s0 in starts], [cache] * j["n"], j["answer_tokens"],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 193, in _generate
+    while rs := g.next_generated():
+                ^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1819, in _next
+    generation_responses = self._generation_batch.next()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1478, in next
+    tokens, logprobs = self._step()
+                       ^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1434, in _step
+    mx.async_eval(self._next_tokens, self._next_logprobs, token_context)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+

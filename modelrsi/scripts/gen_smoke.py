@@ -19,7 +19,8 @@ CACHE = "/Users/sanskritisingh/experiments/exp2/results/modelrsi/h2/diagnosis/ca
 OUT = os.path.join(os.path.dirname(__file__), "../../results/modelrsi/gen_smoke")
 
 
-def main(fault="learning rate too low"):
+def recorded_runs(fault):
+    """(system, the two recorded practice-run records of this H2 learner), read-only."""
     system = LEARNERS[fault]
     slim = json.load(open(os.path.join(os.path.dirname(CACHE), "runs.json")))      # H2's record per "learner|unit"
     full = [json.load(open(f)) for f in glob.glob(f"{CACHE}/diagnosis_*.json")]
@@ -30,6 +31,11 @@ def main(fault="learning rate too low"):
         hit = sorted((r for r in full if r["unit"] == u and r["scores"] == want and [c["outputs"] for c in r["concepts"]] == outs), key=lambda r: json.dumps(r["scores"]) + str(len(r["tests"])))
         assert hit, f"no cached record for {fault}|{u}"
         runs.append(hit[0])                           # identical evidence whichever of the matching records is used
+    return system, runs
+
+
+def main(fault="learning rate too low"):
+    system, runs = recorded_runs(fault)
     os.makedirs(OUT, exist_ok=True)
     led = Ledger(f"{OUT}/gpu_ledger.jsonl", 300)
     led.check(120)

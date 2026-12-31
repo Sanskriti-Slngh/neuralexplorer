@@ -25,7 +25,8 @@ def render_library(view):
 FORMAT = """Reply with JSON only, in this form (no comments):
 {"proposals": [{"rationale": "<cause you found and why this fixes it>", "changes": [{"op": "<operator@version>", "args": {<arguments>}}], "expected_gain": <number>}],
  "gaps": [{"signal": "<observed failure>", "needed": "<capability no listed operator provides>", "why": "<why the listed operators cannot do it>"}]}
-Each proposal has 1 to 3 changes using ONLY the listed operators and legal arguments. "gaps" may be empty."""
+Each proposal has 1 to 3 changes using ONLY the listed operators and legal arguments. If the reply starts with a "focus", propose a
+change to operators with that tag. "gaps" may be empty."""
 
 
 def _json_blocks(text):

@@ -148,3 +148,24 @@ def test_short_run_probe_separates_training_from_answering(tiny):
     a, b, c = p(base, base), p(lr, base), p(short, base)
     assert len(a["losses"]) == 4 and list(a["losses"]) != list(b["losses"])          # training change: different losses
     assert list(a["losses"]) == list(c["losses"]) and len(p._train) == 2             # answering-only change: same training, cached
+
+
+@pytest.mark.parametrize("budget", [3, 40])
+def test_cached_proposal_path_feeds_every_token_exactly_once(tiny, budget):
+    """Nothing is computed twice and nothing is lost: after thinking, the cache holds exactly the tokens fed so far and `nxt` the rest,
+    and the next-token distribution equals that of a fresh prefill of the identical sequence (up to floating-point order)."""
+    import copy as _copy
+    from mrsi.llm import PrefixCache, propose_job, think
+    m, tok = tiny.model, tiny.tok
+    j = {"prompt": "Improve the learner. Evidence: loss stays flat.", "n": 2, "temperature": 0.0, "seed": 0, "thinking": True, "think_tokens": budget, "answer_tokens": 6}
+    cache, nxt, ids, thought, T = think(m, tok, j, PrefixCache())
+    end = tok.convert_tokens_to_ids("</think>")
+    full = list(ids) + thought + [end] + tok.encode("\n\n", add_special_tokens=False)
+    assert cache[0].offset + len(nxt) == len(full)
+    a = m(mx.array(nxt)[None], cache=_copy.deepcopy(cache))[0, -1].astype(mx.float32)
+    b = m(mx.array(full)[None])[0, -1].astype(mx.float32)
+    assert float(mx.abs(a - b).max()) < 1e-2 * float(mx.abs(b).max()) and int(a.argmax()) == int(b.argmax())
+    pc = PrefixCache()
+    r1 = propose_job(m, tok, j, pc)
+    r2 = propose_job(m, tok, {**j, "prompt": j["prompt"] + " More evidence."}, pc)          # the shared beginning is reused
+    assert len(r1["texts"]) == 2 and r2["tokens"]["prefill_reused"] > 0 and r2["timing"]["prefill_tokens"] < len(ids)

@@ -14,6 +14,7 @@ One generation:
 Nothing here can reach the verifier, its data, the admission policy or budgets: it holds a registry for apply/view only."""
 import hashlib
 import json
+import time
 
 import numpy as np
 
@@ -36,18 +37,40 @@ MS_GEN = 2.1   # the evaluator's fixed price per generated token (evaluate.MS_GE
 
 class UnifiedGenerator:
     def __init__(self, llm, registry, memory=None, value=None, K=6, temperature=0.8, thinking=True, think_tokens=768, answer_tokens=384,
-                 explore=0.25, probe=None, merge_corr=0.98, use_hidden=False, history=8):
+                 explore=0.25, probe=None, merge_corr=0.98, use_hidden=False, history=8, per_reply=1, llm_mode="propose", diverse=True):
         self.llm, self.R, self.K, self.T = llm, registry, K, temperature
         self.thinking, self.think_tokens, self.answer_tokens = thinking, think_tokens, answer_tokens
         self.memory = memory or ExperienceMemory()
         self.value = value or BayesRidge()
         self.explore, self.probe, self.merge_corr, self.use_hidden, self.history = explore, probe, merge_corr, use_hidden, history
+        self.per_reply, self.llm_mode, self.diverse = per_reply, llm_mode, diverse
         self._proj = None
         self.last = None
 
     # ---- prompt
-    def prompt(self, state, log):
-        L = [INTRO, "", "EVIDENCE", state.text, "", "OPERATOR LIBRARY (the only changes you may propose)", render_library(self.R.view())]
+    def current(self, system):
+        """Current value of every setting operator, and the components in use: what the model needs to propose real changes."""
+        L = []
+        for d in self.R.view():
+            if d.kind == "setting":
+                _, impl = self.R.runtime(d.key)
+                L.append(f"{d.key} = {json.dumps(system[impl['family']][impl['setting']])}")
+        comps = system.get("components", [])
+        L.append("components: " + ("; ".join(f"{c['op']} {json.dumps(c['args'])}" for c in comps) if comps else "none"))
+        return "\n".join(L)
+
+    def starts(self):
+        """Per-candidate beginning of the answer: one candidate is free, the others each focus on a different TAG of the registry's
+        operators (tags come from the descriptors, so no category is written here). Diversity is structural, after one shared thought."""
+        tags = sorted({t for d in self.R.view() for t in d.tags})
+        focus = [None] + tags
+        return ['{"proposals": [{"rationale": "' if f is None else f'{{"focus": "{f}", "proposals": [{{"rationale": "' for f in (focus * self.K)[:self.K]]
+
+    def prompt(self, state, log, system):
+        """Static parts first (instructions, operator library, reply format), so consecutive prompts share their beginning and the
+        model server reuses its prefill (llm.PrefixCache); then the evidence and history of this generation."""
+        L = [INTRO, "", "OPERATOR LIBRARY (the only changes you may propose)", render_library(self.R.view()), "", FORMAT, "",
+             "CURRENT SYSTEM (a change must differ from these values)", self.current(system), "", "EVIDENCE", state.text]
         past = self.memory.render(self.memory.similar(state.features))
         if past:
             L += ["", past]
@@ -55,19 +78,25 @@ class UnifiedGenerator:
         if mine:
             L += ["", "Changes tried on this learner so far and their measured practice effect:"]
             L += [f"- {'; '.join(f'{k} {json.dumps(a)}' for k, a in x['ops'])}: {100 * x.get('change', 0):+.1f} points" for x in mine]
-        L += ["", f"Give {min(3, self.K)} different proposals, most promising first. If no operator can address a failure, say so under \"gaps\".", FORMAT]
+        n = "one proposal" if self.per_reply == 1 else f"{self.per_reply} different proposals, most promising first"
+        L += ["", f"Give {n}. If no operator can address a failure, say so under \"gaps\"."]
         return "\n".join(L)
 
     # ---- one generation
     def propose(self, system, runs, log, seed, probes=None):
-        rng = np.random.default_rng(_seed("rank", seed))
+        rng, tm, t0 = np.random.default_rng(_seed("rank", seed)), {}, time.perf_counter()
         state = build_state(runs, system)
-        q = self.prompt(state, log)
-        out = self.llm.propose(q, self.K, self.T, _seed("llm", seed), self.thinking, self.think_tokens, self.answer_tokens)
+        tm["state_s"], t0 = time.perf_counter() - t0, time.perf_counter()
+        q = self.prompt(state, log, system)
+        tm["prompt_s"], t0 = time.perf_counter() - t0, time.perf_counter()
+        kw = {"mode": self.llm_mode} if self.llm_mode != "propose" else {"starts": self.starts()} if self.diverse else {}
+        out = self.llm.propose(q, self.K, self.T, _seed("llm", seed), self.thinking, self.think_tokens, self.answer_tokens, **kw)
+        tm["llm_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         props, refused, gaps = [], [], []
         for t in out["texts"]:
             p, r, g = parse(t, self.R, system)
             props += p; refused += r; gaps += g
+        tm["parse_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         cands, seen = [], set()
         default = self.memory.best_change()
         pool = [{"changes": [], "rationale": "no change", "source": "none"}] + \
@@ -89,7 +118,9 @@ class UnifiedGenerator:
             else:
                 c["system"] = system
             cands.append(c)
+        tm["registry_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         diversity = self._merge_functional(cands, system)
+        tm["probe_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         hid = None
         if self.use_hidden and len(cands) > 1:
             hid = self.llm.embed(q, [json.dumps(c["changes"]) for c in cands])
@@ -99,13 +130,15 @@ class UnifiedGenerator:
             c["mean"], c["sd"] = self.value.predict(c["x"])
             c["lcb"] = c["mean"] - c["sd"]
             c["state_features"] = state.features.tolist()
+        tm["embed_and_score_s"], t0 = time.perf_counter() - t0, time.perf_counter()
         explore = rng.random() < self.explore
         key = (lambda c: self.value.thompson(c["x"], rng)) if explore else (lambda c: c["lcb"])
         ranked = sorted(cands, key=key, reverse=True)
         gen_tokens = out["tokens"]["thought"] + out["tokens"]["answers"]
         top = next((c for c in ranked if c["changes"]), None)
         self.last = {"state": state, "prompt": q}
-        r = {"prompt": q, "thought": out.get("thought", ""), "replies": out["texts"], "valid_drafts": len(props), "refused": refused, "gaps": gaps,
+        tm["rank_s"] = time.perf_counter() - t0
+        r = {"timing": tm, "llm_timing": out.get("timing", {}), "prompt": q, "thought": out.get("thought", ""), "replies": out["texts"], "valid_drafts": len(props), "refused": refused, "gaps": gaps,
              "diversity": diversity, "explored": explore, "generator_tokens": out["tokens"], "generator_cost": MS_GEN * gen_tokens / 1000,
              "ranked": [{k: v for k, v in c.items() if k != "x"} | {"features": c["x"].tolist()} for c in ranked],
              "state_features": state.features.tolist(), "category_offered": None}

@@ -118,10 +118,12 @@ class Descriptor:
         return hashlib.sha256(json.dumps(self.as_dict(), sort_keys=True, default=list).encode()).hexdigest()
 
     def render(self):
-        """One compact entry for the generator's prompt."""
+        """One compact entry for the generator's prompt: what it does, where it acts, its arguments and extra cost. (What it reads and
+        writes is for the runner; it stays in the descriptor.)"""
         ps = "; ".join(f"{k}: {p.render()}" + (f" ({p.doc})" if p.doc else "") for k, p in self.params.items())
-        cost = ", ".join(f"{k} {v:g}" for k, v in self.cost.items()) or "no extra compute"
-        return f"- {self.key} [{self.kind}; acts on {', '.join(self.acts_on)}; reads {', '.join(self.reads) or 'nothing'}; cost: {cost}] {self.doc} Arguments: {ps or 'none'}"
+        where = "" if self.acts_on == ("system.setting",) else f" [acts at {', '.join(self.acts_on)}]"
+        cost = "; extra cost " + ", ".join(f"{k} {v:g}" for k, v in self.cost.items()) if self.cost else ""
+        return f"- {self.key}{where}: {self.doc} Args: {ps or 'none'}{cost}"
 
     def args_ok(self, args):
         if set(args) != set(self.params):

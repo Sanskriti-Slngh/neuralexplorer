@@ -57,24 +57,31 @@ class LLMServer:
     """One resident model process for many requests (no reload per call). Requests with "mode" use the functions below; requests
     without it are the original batch format, unchanged."""
 
-    def __init__(self, model=None):
-        env = None
-        if model:
-            import os
-            env = {**os.environ, "MRSI_LLM_MODEL": model}
-        self.p = subprocess.Popen([sys.executable, "-m", "mrsi.llm"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)
+    def __init__(self, model=None, log=None, quant_bits=0):
+        import os
+        import tempfile
+        env = {**os.environ, **({"MRSI_LLM_MODEL": model} if model else {}), **({"MRSI_LLM_QUANT": str(quant_bits)} if quant_bits else {})}
+        self.log = log or tempfile.mktemp(prefix="mrsi_llm_", suffix=".log")
+        self._err = open(self.log, "w")
+        self.p = subprocess.Popen([sys.executable, "-m", "mrsi.llm"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._err, text=True, env=env)
 
     def request(self, job):
         self.p.stdin.write(json.dumps(job) + "\n")
         self.p.stdin.flush()
         line = self.p.stdout.readline()
         if not line:
-            raise RuntimeError("the model process stopped")
+            self._err.flush()
+            tail = open(self.log).read()[-3000:]
+            raise RuntimeError(f"the model process stopped (exit {self.p.poll()}); its log ends with:\n{tail}")
         return json.loads(line)
 
-    def propose(self, prompt, n, temperature, seed, thinking=True, think_tokens=768, answer_tokens=384):
-        return self.request({"mode": "propose", "prompt": prompt, "n": n, "temperature": temperature, "seed": seed, "thinking": thinking,
-                             "think_tokens": think_tokens, "answer_tokens": answer_tokens})
+    def propose(self, prompt, n, temperature, seed, thinking=True, think_tokens=768, answer_tokens=384, mode="propose", starts=None):
+        """starts: optional per-candidate beginnings of the answer (structural diversity after one shared thought)."""
+        return self.request({"mode": mode, "prompt": prompt, "n": n, "temperature": temperature, "seed": seed, "thinking": thinking,
+                             "think_tokens": think_tokens, "answer_tokens": answer_tokens, "starts": starts})
+
+    def info(self):
+        return self.request({"mode": "info"})
 
     def embed(self, prefix, candidates):
         return self.request({"mode": "embed", "prefix": prefix, "candidates": candidates})["hidden"]
@@ -84,6 +91,7 @@ class LLMServer:
             self.p.stdin.close()
             self.p.terminate()
             self.p.wait()
+        self._err.close()
 
     def __enter__(self):
         return self
@@ -97,33 +105,152 @@ def _sampler(t):
     return {"sampler": lambda lp: mx.random.categorical(lp / t)} if t else {}
 
 
-def propose_job(model, tok, j):
-    """Think once (optional), then decode n candidate answers in ONE batch from ONE shared prefilled cache.
-    -> {"thought", "texts", "tokens": {"prefill", "thought", "answers"}}"""
+def _sync_time(t0):
+    import mlx.core as mx
+    mx.synchronize()
+    return time.perf_counter() - t0
+
+
+def propose_job_v0(model, tok, j):
+    """The first implementation, kept (instrumented) only to measure it: thinking generated from scratch, then the WHOLE prefix
+    (prompt + thought) prefilled AGAIN, then K deep copies of that cache."""
     import copy as _copy
 
     import mlx.core as mx
     from mlx_lm.generate import batch_generate
     from mlx_lm.models.cache import make_prompt_cache
+    T, t0 = {}, time.perf_counter()
     ids = tok.apply_chat_template([{"role": "user", "content": j["prompt"]}], add_generation_prompt=True, enable_thinking=bool(j.get("thinking")))
+    T["template_s"] = _sync_time(t0)
     mx.random.seed(j["seed"])
     thought, n_thought = "", 0
     if j.get("thinking"):
+        t0 = time.perf_counter()
         r = batch_generate(model, tok, [ids], max_tokens=j["think_tokens"], return_token_ids=True, **_sampler(j["temperature"]))
+        T["thinking_s"], T["thinking_prompt_tokens"], T["thinking_prompt_s"] = _sync_time(t0), r.stats.prompt_tokens, r.stats.prompt_time
         thought = r.texts[0].split("</think>")[0]
-        n_thought = len(r.token_ids[0]) if getattr(r, "token_ids", None) else len(tok.encode(thought))
+        n_thought = len(r.token_ids[0])
         thought = thought.replace("<think>", "").strip()
         suffix = tok.encode(("" if "<think>" in tok.decode(ids[-3:]) else "<think>\n") + thought + "\n</think>\n\n", add_special_tokens=False)
         prefix = list(ids) + suffix
     else:
         prefix = list(ids)
+    t0 = time.perf_counter()
     cache = make_prompt_cache(model)
     model(mx.array(prefix[:-1])[None], cache=cache)
     mx.eval([c.state for c in cache])
-    r = batch_generate(model, tok, [[prefix[-1]]] * j["n"], prompt_caches=[_copy.deepcopy(cache) for _ in range(j["n"])], max_tokens=j["answer_tokens"],
-                       return_token_ids=True, **_sampler(j["temperature"]))
-    n_ans = sum(len(t) for t in r.token_ids) if getattr(r, "token_ids", None) else sum(len(tok.encode(t)) for t in r.texts)
-    return {"thought": thought, "texts": list(r.texts), "tokens": {"prefill": len(prefix), "thought": n_thought, "answers": n_ans}}
+    T["second_prefill_s"], T["second_prefill_tokens"] = _sync_time(t0), len(prefix) - 1
+    t0 = time.perf_counter()
+    caches = [_copy.deepcopy(cache) for _ in range(j["n"])]
+    T["cache_copies_s"] = _sync_time(t0)
+    t0 = time.perf_counter()
+    r = batch_generate(model, tok, [[prefix[-1]]] * j["n"], prompt_caches=caches, max_tokens=j["answer_tokens"], return_token_ids=True, **_sampler(j["temperature"]))
+    T["candidates_s"] = _sync_time(t0)
+    n_ans = sum(len(t) for t in r.token_ids)
+    return {"thought": thought, "texts": list(r.texts), "tokens": {"prefill": len(prefix), "thought": n_thought, "answers": n_ans}, "timing": T}
+
+
+class PrefixCache:
+    """KV cache of the previous prompt, so the next prompt prefills only what differs after their common beginning (the generator puts
+    its static parts, i.e. instructions and the operator library, first). One cache is kept; it is never modified, only copied and trimmed."""
+
+    def __init__(self):
+        self.tokens, self.cache = [], None
+
+    def prefill(self, model, ids):
+        """-> (cache holding ids, number of tokens reused)."""
+        import copy as _copy
+
+        import mlx.core as mx
+        from mlx_lm.models.cache import make_prompt_cache, trim_prompt_cache
+        n = 0
+        while n < min(len(ids), len(self.tokens)) and ids[n] == self.tokens[n]:
+            n += 1
+        n = min(n, len(ids) - 1)                       # always compute at least the last token
+        if self.cache is not None and n > 0:
+            cache = _copy.deepcopy(self.cache)
+            trim_prompt_cache(cache, len(self.tokens) - n)
+        else:
+            cache, n = make_prompt_cache(model), 0
+        model.model(mx.array(ids[n:])[None], cache=cache)     # the transformer body only: no vocabulary projection for every prompt token
+        mx.eval([c.state for c in cache])
+        self.tokens, self.cache = list(ids), _copy.deepcopy(cache)
+        return cache, n
+
+
+BATCH = int(__import__("os").environ.get("MRSI_LLM_BATCH", "4"))   # at most this many sequences decode at once: each carries its own
+                                                                  # copy of the (~4k-token) prompt cache, so memory grows with the batch
+
+
+def _generate(model, tok, prompts, caches, max_tokens, temperature, stop):
+    """Batched generation continuing from given caches; stops at any of `stop` (token ids) or max_tokens.
+    -> (token lists, finish reasons, final caches, stats)"""
+    from mlx_lm.generate import BatchGenerator
+    g = BatchGenerator(model, stop_tokens=[[t] for t in stop], completion_batch_size=BATCH, prefill_batch_size=BATCH, **_sampler(temperature))
+    uids = g.insert(prompts, [max_tokens] * len(prompts), caches=caches)
+    out, why, fin = {u: [] for u in uids}, {}, {}
+    with g.stats() as stats:
+        while rs := g.next_generated():
+            for r in rs:
+                if r.finish_reason != "stop":
+                    out[r.uid].append(r.token)
+                if r.finish_reason is not None:
+                    why[r.uid], fin[r.uid] = r.finish_reason, r.prompt_cache
+    g.close()
+    return [out[u] for u in uids], [why[u] for u in uids], [fin[u] for u in uids], stats
+
+
+def think(model, tok, j, prefix_cache=None):
+    """Prefill (reusing the common beginning with the previous prompt), then think from that cache until </think>.
+    -> (cache, nxt, ids, thought_tokens, info): `cache` holds exactly the tokens fed so far and `nxt` the tokens still to feed before
+    the answer, so cache offset + len(nxt) == len(prompt + thought + "</think>\n\n")."""
+    import mlx.core as mx
+    T, t0 = {}, time.perf_counter()
+    ids = tok.apply_chat_template([{"role": "user", "content": j["prompt"]}], add_generation_prompt=True, enable_thinking=bool(j.get("thinking")))
+    T["template_s"] = _sync_time(t0)
+    mx.random.seed(j["seed"])
+    t0 = time.perf_counter()
+    cache, reused = (prefix_cache or PrefixCache()).prefill(model, ids[:-1])
+    T["prefill_s"], T["prefill_tokens"], T["prefill_reused_tokens"] = _sync_time(t0), len(ids) - 1 - reused, reused
+    nxt, thought = [ids[-1]], []
+    if j.get("thinking"):
+        end = tok.convert_tokens_to_ids("</think>")
+        t0 = time.perf_counter()
+        toks, why, fin, _ = _generate(model, tok, [nxt], [cache], j["think_tokens"], j["temperature"], list(tok.eos_token_ids) + [end])
+        T["thinking_s"], thought, cache = _sync_time(t0), toks[0], fin[0]
+        # Do not rely on the generator's internal pipelining: the cache must hold exactly prompt + thought. Generation may already
+        # have fed the last sampled token (and, at a stop, the stop token itself), so trim whatever lies beyond, then continue with
+        # the closing tag and the blank line in every case.
+        from mlx_lm.models.cache import trim_prompt_cache
+        extra = cache[0].offset - (len(ids) + len(thought))
+        if extra < 0:
+            raise RuntimeError(f"thinking cache is missing {-extra} tokens")
+        if extra:
+            trim_prompt_cache(cache, extra)
+        nxt = [end] + tok.encode("\n\n", add_special_tokens=False)
+        T["thinking_trimmed_tokens"] = extra
+        T["thinking_closed_by_model"] = why[0] == "stop"
+    return cache, nxt, ids, thought, T
+
+
+def propose_job(model, tok, j, prefix_cache=None):
+    """One prefill, thinking continued from that cache, then n candidate answers decoded in one batch from the thinking's own final
+    cache: nothing is computed twice and no cache is deep-copied per candidate (batching merges caches without modifying them).
+    -> {"thought", "texts", "tokens": {"prefill", "prefill_reused", "thought", "answers"}, "timing"}"""
+    import mlx.core as mx
+    cache, nxt, ids, thought, T = think(model, tok, j, prefix_cache)
+    starts = (j.get("starts") or [""] * j["n"])[:j["n"]]
+    starts += [""] * (j["n"] - len(starts))
+    t0 = time.perf_counter()
+    prompts, toks = [nxt + tok.encode(s0, add_special_tokens=False) for s0 in starts], []
+    for i in range(0, len(prompts), BATCH):      # separate groups: a running batch is never extended (that copies every cache in it)
+        g, _, _, _ = _generate(model, tok, prompts[i:i + BATCH], [cache] * len(prompts[i:i + BATCH]), j["answer_tokens"], j["temperature"], list(tok.eos_token_ids))
+        toks += g
+        mx.clear_cache()
+    T["candidates_s"] = _sync_time(t0)
+    return {"thought": tok.decode(thought).replace("<think>", "").strip(), "texts": [s0 + tok.decode(t) for s0, t in zip(starts, toks)],
+            "tokens": {"prefill": T["prefill_tokens"], "prefill_reused": T["prefill_reused_tokens"], "thought": len(thought), "answers": sum(len(t) for t in toks)},
+            "timing": T}
 
 
 def embed_job(model, tok, j):
@@ -152,12 +279,29 @@ if __name__ == "__main__":
     from mlx_lm import load
     from mlx_lm.generate import batch_generate
     import os
+    t_load = time.perf_counter()
     model, tok = load(os.environ.get("MRSI_LLM_MODEL", MODEL))
+    bits = int(os.environ.get("MRSI_LLM_QUANT", "0"))      # optional in-memory weight quantization of the GENERATOR (never the learner)
+    if bits:
+        import mlx.nn as nn
+        nn.quantize(model, group_size=64, bits=bits)
+        mx.eval(model.parameters())
     mx.set_cache_limit(512 << 20)
+    t_load = time.perf_counter() - t_load
+    prefix = PrefixCache()
     for line in sys.stdin:
         j = json.loads(line)
-        if j.get("mode") in ("propose", "embed"):
-            print(json.dumps((propose_job if j["mode"] == "propose" else embed_job)(model, tok, j)), flush=True)
+        if j.get("mode") == "info":
+            print(json.dumps({"load_s": round(t_load, 2), "model": os.environ.get("MRSI_LLM_MODEL", MODEL), "quant_bits": bits, "batch": BATCH,
+                              "peak_memory_gb": round(mx.get_peak_memory() / 2 ** 30, 2)}), flush=True)
+            continue
+        if j.get("mode") in ("propose", "propose_v0", "embed"):
+            f = {"propose": lambda: propose_job(model, tok, j, prefix), "propose_v0": lambda: propose_job_v0(model, tok, j), "embed": lambda: embed_job(model, tok, j)}
+            mx.reset_peak_memory()
+            r = f[j["mode"]]()
+            r.setdefault("timing", {})["peak_memory_gb"] = round(mx.get_peak_memory() / 2 ** 30, 2)
+            mx.clear_cache()
+            print(json.dumps(r), flush=True)
             continue
         ids = [tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True, enable_thinking=False) for p in j["prompts"]]
         mx.random.seed(j["seed"])

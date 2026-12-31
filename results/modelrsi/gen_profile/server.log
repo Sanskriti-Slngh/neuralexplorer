@@ -1,0 +1,28 @@
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3839.77it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 282, in <module>
+    print(json.dumps(f[j["mode"]]()), flush=True)
+                     ^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 281, in <lambda>
+    f = {"propose": lambda: propose_job(model, tok, j, prefix), "propose_v0": lambda: propose_job_v0(model, tok, j), "embed": lambda: embed_job(model, tok, j)}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 237, in propose_job
+    toks, _, _, _ = _generate(model, tok, [nxt] * j["n"], [cache] * j["n"], j["answer_tokens"], j["temperature"], list(tok.eos_token_ids))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 188, in _generate
+    while rs := g.next_generated():
+                ^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1819, in _next
+    generation_responses = self._generation_batch.next()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1478, in next
+    tokens, logprobs = self._step()
+                       ^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1434, in _step
+    mx.async_eval(self._next_tokens, self._next_logprobs, token_context)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).

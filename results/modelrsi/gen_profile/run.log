@@ -1,0 +1,49 @@
+A {"fault": "learning rate too low", "K": 4, "per_reply": 3, "llm_mode": "propose_v0", "wall_s": 45.39, "outer": {"state_s": 0.005, "prompt_s": 0.0, "llm_s": 45.366, "parse_s": 0.001, "registry_s": 0.0, "probe_s": 0.0, "embed_and_score_s": 0.003, "rank_s": 0.0}, "model": {"template_s": 0.01, "thinking_s": 26.358, "thinking_prompt_tokens": 3162, "thinking_prompt_s": 0.917, "second_prefill_s": 1.021, "second_prefill_tokens": 3933, "cache_copies_s": 0.0, "candidates_s": 17.968}, "tokens": {"prefill": 3934, "thought": 768, "answers": 1536}, "valid_proposals": 0, "refused": 0, "refused_reasons": [], "approx_tokens_in_refused": 0, "candidates_ranked": 1, "chosen": null}
+B {"fault": "learning rate too low", "K": 4, "per_reply": 3, "wall_s": 43.82, "outer": {"state_s": 0.001, "prompt_s": 0.0, "llm_s": 43.798, "parse_s": 0.001, "registry_s": 0.002, "probe_s": 0.0, "embed_and_score_s": 0.011, "rank_s": 0.001}, "model": {"template_s": 0.003, "prefill_s": 0.804, "prefill_tokens": 3162, "prefill_reused_tokens": 0, "thinking_s": 25.438, "thinking_trimmed_tokens": 0, "thinking_closed_by_model": false, "candidates_s": 17.537}, "tokens": {"prefill": 3162, "prefill_reused": 0, "thought": 768, "answers": 1192}, "valid_proposals": 1, "refused": 6, "refused_reasons": ["execution.check@1: value is already 'arithmetic'", "illegal value 'hardest'", "memory.per_concept@1: value is already 64"], "approx_tokens_in_refused": 437, "candidates_ranked": 2, "chosen": [["memory.replay@1", {"value": 0.875}]]}
+C {"fault": "wrong optimizer", "K": 4, "per_reply": 3, "wall_s": 43.53, "outer": {"state_s": 0.002, "prompt_s": 0.0, "llm_s": 43.525, "parse_s": 0.001, "registry_s": 0.001, "probe_s": 0.0, "embed_and_score_s": 0.001, "rank_s": 0.0}, "model": {"template_s": 0.017, "prefill_s": 0.406, "prefill_tokens": 1468, "prefill_reused_tokens": 1619, "thinking_s": 25.118, "thinking_trimmed_tokens": 0, "thinking_closed_by_model": false, "candidates_s": 17.968}, "tokens": {"prefill": 1468, "prefill_reused": 1619, "thought": 768, "answers": 1534}, "valid_proposals": 2, "refused": 1, "refused_reasons": ["execution.check@1: value is already 'arithmetic'"], "approx_tokens_in_refused": 82, "candidates_ranked": 3, "chosen": [["memory.replay@1", {"value": 0.875}]]}
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/gen_profile.py", line 62, in <module>
+    main()
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/gen_profile.py", line 45, in main
+    x = gen.propose(system, runs, [], seed=0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/gen/unified.py", line 73, in propose
+    out = self.llm.propose(q, self.K, self.T, _seed("llm", seed), self.thinking, self.think_tokens, self.answer_tokens,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 79, in propose
+    return self.request({"mode": mode, "prompt": prompt, "n": n, "temperature": temperature, "seed": seed, "thinking": thinking,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 75, in request
+    raise RuntimeError(f"the model process stopped (exit {self.p.poll()}); its log ends with:\n{tail}")
+RuntimeError: the model process stopped (exit 1); its log ends with:
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3839.77it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 282, in <module>
+    print(json.dumps(f[j["mode"]]()), flush=True)
+                     ^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 281, in <lambda>
+    f = {"propose": lambda: propose_job(model, tok, j, prefix), "propose_v0": lambda: propose_job_v0(model, tok, j), "embed": lambda: embed_job(model, tok, j)}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 237, in propose_job
+    toks, _, _, _ = _generate(model, tok, [nxt] * j["n"], [cache] * j["n"], j["answer_tokens"], j["temperature"], list(tok.eos_token_ids))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/llm.py", line 188, in _generate
+    while rs := g.next_generated():
+                ^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1819, in _next
+    generation_responses = self._generation_batch.next()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1478, in next
+    tokens, logprobs = self._step()
+                       ^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1434, in _step
+    mx.async_eval(self._next_tokens, self._next_logprobs, token_context)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+

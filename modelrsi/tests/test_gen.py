@@ -47,7 +47,7 @@ class StubLLM:
     def __init__(self, replies):
         self.replies, self.prompts = replies, []
 
-    def propose(self, prompt, n, temperature, seed, thinking, think_tokens, answer_tokens):
+    def propose(self, prompt, n, temperature, seed, thinking, think_tokens, answer_tokens, **kw):
         self.prompts.append(prompt)
         return {"thought": "replay is low and earlier concepts are forgotten", "texts": self.replies[:n], "tokens": {"prefill": 900, "thought": 120, "answers": 300}}
 
@@ -147,3 +147,17 @@ def test_functional_duplicates_are_merged_only_when_training_and_answering_behav
     x = gen.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0)
     kept = [c["changes"][0][1]["value"] for c in x["ranked"] if c["changes"]]
     assert sorted(kept) == [0.5, 0.75] and x["diversity"]["measured"] and x["diversity"]["candidates"] == 3   # 0.25 behaves like 0.5
+
+
+def test_prompt_shows_current_values_and_candidates_get_structurally_different_starts():
+    llm = StubLLM([REPLY] * 4)
+    calls = []
+    real = llm.propose
+    llm.propose = lambda *a, **kw: (calls.append(kw), real(*a, **kw))[1]
+    gen = UnifiedGenerator(llm, default_registry(), K=4)
+    gen.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0)
+    q = llm.prompts[0]
+    assert "CURRENT SYSTEM" in q and 'execution.check@1 = "none"' in q and "components: none" in q
+    assert q.index("OPERATOR LIBRARY") < q.index("CURRENT SYSTEM") < q.index("EVIDENCE")            # static part first: prefix reuse
+    starts = calls[0]["starts"]
+    assert len(starts) == 4 and len(set(starts)) == 4 and starts[0] == '{"proposals": [{"rationale": "'
