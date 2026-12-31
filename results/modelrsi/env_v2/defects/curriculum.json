@@ -1,0 +1,135 @@
+{
+ "ops": {
+  "tokens per solution [mean, max]": {
+   "familiar": [
+    55,
+    81
+   ],
+   "asked for": [
+    109,
+    122
+   ],
+   "far": [
+    143,
+    154
+   ]
+  },
+  "concepts without enough problems": 0,
+  "leaks": 0,
+  "commonest far answer": 0.38
+ },
+ "seq": {
+  "tokens per solution [mean, max]": {
+   "familiar": [
+    54,
+    80
+   ],
+   "asked for": [
+    135,
+    181
+   ],
+   "far": [
+    200,
+    213
+   ]
+  },
+  "concepts without enough problems": 0,
+  "leaks": 0,
+  "commonest far answer": 0.31
+ },
+ "digits": {
+  "tokens per solution [mean, max]": {
+   "familiar": [
+    55,
+    61
+   ],
+   "asked for": [
+    101,
+    113
+   ],
+   "far": [
+    146,
+    161
+   ]
+  },
+  "concepts without enough problems": 0,
+  "leaks": 0,
+  "commonest far answer": 0.31
+ },
+ "pipe": {
+  "tokens per solution [mean, max]": {
+   "familiar": [
+    54,
+    111
+   ],
+   "asked for": [
+    87,
+    144
+   ],
+   "far": [
+    105,
+    171
+   ]
+  },
+  "concepts without enough problems": 0,
+  "leaks": 0,
+  "commonest far answer": 0.12
+ },
+ "graph": {
+  "tokens per solution [mean, max]": {
+   "familiar": [
+    83,
+    110
+   ],
+   "asked for": [
+    116,
+    160
+   ],
+   "far": [
+    147,
+    180
+   ]
+  },
+  "concepts without enough problems": 0,
+  "leaks": 0,
+  "commonest far answer": 0.06
+ },
+ "dp": {
+  "tokens per solution [mean, max]": {
+   "familiar": [
+    94,
+    112
+   ],
+   "asked for": [
+    134,
+    168
+   ],
+   "far": [
+    170,
+    189
+   ]
+  },
+  "concepts without enough problems": 0,
+  "leaks": 0,
+  "commonest far answer": 0.25
+ },
+ "kit": {
+  "tokens per solution [mean, max]": {
+   "familiar": [
+    33,
+    41
+   ],
+   "asked for": [
+    47,
+    52
+   ],
+   "far": [
+    57,
+    63
+   ]
+  },
+  "concepts without enough problems": 0,
+  "leaks": 0,
+  "commonest far answer": 0.19
+ }
+}

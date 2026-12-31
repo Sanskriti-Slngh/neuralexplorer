@@ -13,6 +13,7 @@ import random
 import shutil
 
 from . import tasks2 as T
+from .curriculum import Env
 from .grade1 import grade
 from .lifetime import Budget, run_lifetime
 from .measure import measure
@@ -49,14 +50,18 @@ def training_part(system):
 class Evaluator:
     """evaluator(system, pool, unit) -> five measurements (stream averages and per concept), cost and a hash of all answers. Deterministic; results and adapters are cached."""
 
-    def __init__(self, reasoner, cache_dir, kinds=None, keep=400):
+    def __init__(self, reasoner, cache_dir, kinds=None, keep=400, pilot=False):
+        """pilot: transfer is judged on FAR problems and the learner may ask for longer examples (mrsi/curriculum.py)."""
+        self.pilot = pilot
         self.R, self.dir, self.kinds, self.keep, self.last = reasoner, cache_dir, kinds, keep, None
         os.makedirs(f"{cache_dir}/adapters", exist_ok=True)
 
     # ---- training, once per distinct training description
     def _train(self, system, pool, unit):
         part = training_part(system)
-        d = f"{self.dir}/adapters/{digest([part, pool, unit, self.kinds])}"
+        if system["learning"]["harder"] and not self.pilot:
+            raise ValueError("longer examples would spoil the transfer tests of plain v2")
+        d = f"{self.dir}/adapters/{digest([part, pool, unit, self.kinds] + ["pilot"] * self.pilot)}"
         if not os.path.exists(f"{d}/done.json"):
             shutil.rmtree(d, ignore_errors=True)
             L = SystemLearner({**system, **part}, seed=unit)
@@ -68,7 +73,7 @@ class Evaluator:
                 stores.append([e.prompt for e in L.memory])
             L.update_memory = note
             run_lifetime(RankLimited(self.R, system["weights"]["rank"]), L, concepts_for(pool, unit, self.kinds), unit, Budget(n_iid=N, n_ood=N), retention=False, log=lambda *_: None,
-                         recorder=Recorder(f"{d}/trace.jsonl.gz", d), env=T, scoring=False)
+                         recorder=Recorder(f"{d}/trace.jsonl.gz", d), env=Env(system["learning"]) if self.pilot else T, scoring=False)
             json.dump({"train_tokens": self.R.counters["train_tokens"] - before["train_tokens"], "stores": stores}, open(f"{d}/done.json", "w"))
             self._trim()
         os.utime(d)
@@ -88,7 +93,7 @@ class Evaluator:
     # ---- scoring
     def run(self, system, pool, unit):
         """-> everything about one stream, including answers. Callers outside the diagnosis pool must not pass this on."""
-        key = digest([{f: system[f] for f in (*TRAINING, "execution")}, pool, unit, self.kinds])
+        key = digest([{f: system[f] for f in (*TRAINING, "execution")}, pool, unit, self.kinds] + ["pilot"] * self.pilot)
         path = f"{self.dir}/{pool}_{unit}_{key}.json"
         if os.path.exists(path):
             return json.load(open(path))
@@ -136,7 +141,7 @@ class Evaluator:
         return r
 
     def _before(self, pool, unit, i, exs, judge):
-        path = f"{self.dir}/before_{pool}_{unit}_{i}_{digest(self.kinds)}.json"
+        path = f"{self.dir}/before_{pool}_{unit}_{i}_{digest([self.kinds] + ["pilot"] * self.pilot)}.json"
         if not os.path.exists(path):
             import mlx.core as mx
             from mlx.utils import tree_flatten, tree_unflatten
@@ -151,7 +156,7 @@ class Evaluator:
         return {**r["scores"], "cost": r["cost"], "behaviour": r["behaviour"], "by_concept": r["by_concept"]}
 
 
-def real_evaluator(cache_dir=None, kinds=None):
+def real_evaluator(cache_dir=None, kinds=None, pilot=False):
     """Built inside the process that uses it."""
     from .model import Reasoner
-    return Evaluator(Reasoner(), cache_dir, kinds)
+    return Evaluator(Reasoner(), cache_dir, kinds, pilot=pilot)

@@ -46,7 +46,8 @@ SETTINGS = {
         "samples": (1, num(1, 8, int)), "retries": (0, num(0, 4, int))},
     "learning": {
         "loss": ("uniform", one_of("uniform", "high_loss")), "replay_weight": (1.0, num(0.1, 10)), "batch": (8, num(2, 8, int)),
-        "order": ("arrival", one_of("arrival", "short_first"))},
+        "order": ("arrival", one_of("arrival", "short_first")),
+        "harder": (0.0, num(0, 0.5)), "harder_when": ("spread", one_of("spread", "late"))},  # mrsi/curriculum.py; pilot tests only
     "generator": {
         "diagnose": ("scores", one_of("scores", "signals", "signals_and_probes")), "explore": ("free", one_of("free", "balanced", "by_outcome")),
         "candidates": (1, num(1, 8, int)), "history": (0, num(0, 16, int)), "temperature": (0.7, num(0, 1.5)),

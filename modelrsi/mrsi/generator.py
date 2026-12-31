@@ -27,6 +27,7 @@ MENU = {
 }
 SELF_MENU = {"generator.diagnose": ("scores", "signals", "signals_and_probes"), "generator.explore": ("free", "balanced", "by_outcome"), "generator.candidates": (1, 3, 5),
              "generator.history": (0, 4, 12), "generator.temperature": (0.3, 0.7, 1.0)}
+PILOT_MENU = {**MENU, "learning.harder": (0.0, 0.25, 0.5), "learning.harder_when": ("spread", "late")}  # needs Evaluator(pilot=True)
 MEANING = {
     "weights.lr": "learning rate", "weights.warmup": "updates until the full learning rate is reached", "weights.decay": "how the learning rate falls afterwards", "weights.optimizer": "optimizer",
     "weights.b1": "momentum", "weights.clip": "largest gradient norm", "weights.rank": "size of the trainable adapter", "weights.keep_optimizer": "keep optimizer state between concepts",
@@ -36,10 +37,11 @@ MEANING = {
     "execution.check": "correct false arithmetic while answering", "execution.max_tokens": "longest allowed answer", "execution.samples": "answers drawn per problem, majority wins",
     "execution.retries": "new attempts when an answer looks broken", "learning.loss": "weight of hard examples in the loss", "learning.replay_weight": "weight of replayed examples in the loss",
     "learning.batch": "examples per update", "learning.order": "order in which new examples are trained on",
+    "learning.harder": "share of new worked examples that are longer than usual", "learning.harder_when": "when the longer examples arrive",
     "generator.diagnose": "how much detail the report gives", "generator.explore": "how the category of the next change is chosen", "generator.candidates": "drafts per proposal, most frequent wins",
     "generator.history": "earlier attempts shown", "generator.temperature": "randomness of drafts",
 }
-assert set(MEANING) == set(MENU) | set(SELF_MENU)
+assert set(MEANING) == set(PILOT_MENU) | set(SELF_MENU)
 
 
 def get(system, path):

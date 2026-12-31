@@ -12,7 +12,7 @@ BUILT = {
     "weights": ("train", "rank", "lr", "warmup", "decay", "optimizer", "b1", "clip", "keep_optimizer"),
     "memory": ("replay", "per_concept", "replay_rule", "select", "retrieve", "retrieve_rule"),
     "execution": ("check", "max_fixes", "max_tokens", "samples", "retries"),
-    "learning": ("loss", "replay_weight", "batch", "order"),
+    "learning": ("loss", "replay_weight", "batch", "order", "harder", "harder_when"),
     "generator": ("diagnose", "explore", "candidates", "history", "temperature", "notes"),  # used by mrsi/generator.py
 }
 
