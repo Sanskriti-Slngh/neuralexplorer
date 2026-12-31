@@ -33,5 +33,5 @@ if __name__ == "__main__":
         ids = [tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True, enable_thinking=False) for p in j["prompts"]]
         mx.random.seed(j["seed"])
         t = j["temperature"]
-        kw = {"fallback_sampler": lambda lp: mx.random.categorical(lp / t)} if t else {}
+        kw = {"sampler": lambda lp: mx.random.categorical(lp / t)} if t else {}
         print(json.dumps(batch_generate(model, tok, ids, max_tokens=j["max_tokens"], completion_batch_size=16, prefill_batch_size=8, **kw).texts), flush=True)

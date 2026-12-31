@@ -65,3 +65,5 @@ G1 is the key test. A model that always answers "learning rate" is right for som
 | Example replies | For each fault, the most frequent reply with a grade A choice and the most frequent one without |
 
 **Known limits.** Qwen answers with thinking switched off, in at most 160 tokens, with a short `weakness` field. That field is the only visible reasoning and may not reflect how the choice was made. Grades A-D are our judgement, not measured effects.
+
+**Note to Amendment 2 (2026-12-30, still before any Qwen response).** The first attempt to ask Qwen stopped with a programming error before a reply was generated: the sampling option had the wrong name for the installed library. Only that name was changed, and it was tested on prompts unrelated to this experiment.

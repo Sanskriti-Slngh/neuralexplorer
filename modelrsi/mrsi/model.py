@@ -102,7 +102,7 @@ class Reasoner:
         more = {}
         if temperature:
             mx.random.seed(seed)
-            more["fallback_sampler"] = lambda lp: mx.random.categorical(lp / temperature)
+            more["sampler"] = lambda lp: mx.random.categorical(lp / temperature)
         for i in range(0, len(ids), batch):
             r = batch_generate(self.model, self.tok, ids[i:i + batch], max_tokens=max_tokens,
                                completion_batch_size=batch, prefill_batch_size=min(batch, 16), **more)
