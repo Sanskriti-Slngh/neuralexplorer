@@ -44,8 +44,11 @@ def test_imp_at_k_ranks_proposers_and_gives_no_credit_for_luck():
     L = {"a": WEAK, "b": changed(WEAK, "weights.lr", 1e-3)}
     good, rand = imp_at_k(Expert(), CFG, L, run, range(3), 3, range(10)), imp_at_k(RandomGenerator(), CFG, L, run, range(3), 3, range(10))
     assert st.mean(good) > st.mean(rand) + .05
-    flat = lambda s, u: {"scores": {k: .3 + random.Random(f"{u}{json.dumps(s, sort_keys=True)}").gauss(0, .05) for k in ("performance", "transfer", "retention", "learning", "process")}}
-    assert abs(st.mean(imp_at_k(RandomGenerator(), CFG, L, flat, range(4), 4, range(60)))) < .01
+    vals = []  # nothing helps: the value must average zero over many independent worlds, although the best of 4 looks good in each
+    for w in range(150):
+        flat = lambda s, u: {"scores": {k: .3 + random.Random(f"{w}/{u}{json.dumps(s, sort_keys=True)}").gauss(0, .05) for k in ("performance", "transfer", "retention", "learning", "process")}}
+        vals += [st.mean(imp_at_k(RandomGenerator(), CFG, L, flat, range(4), 4, range(4)))]
+    assert abs(st.mean(vals)) < 3 * st.stdev(vals) / len(vals) ** .5 and st.stdev(vals) / len(vals) ** .5 < .002
 
 
 def test_evolution_keeps_only_better_generators():
