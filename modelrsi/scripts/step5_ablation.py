@@ -73,7 +73,8 @@ def run():
             rng = random.Random(f"ablation/{i}")
             extra = [c["changes"] for c in random_candidates(R, start, rng, 2)]       # 2 random + 2 weight-operator candidates
             llm = TransientLLM(**({"bridge": G["bridge"]} if use3 else {}))
-            gen = UnifiedGenerator(llm, R, K=6, explore=0.0, numeric_tokens=use3, use_hidden=True, value=v, value_proj=proj)
+            # the learned ranker is the gated generator's own value model: G3's (hidden states + projection) if G3 passed, else G2's (features)
+            gen = UnifiedGenerator(llm, R, K=6, explore=0.0, numeric_tokens=use3, use_hidden=use3, value=v, value_proj=proj)
             x = gen.propose(start, [base], [], seed=f"ablation/{i}", extra=extra)  # every candidate scored the same way
             llm.release()
             cands = [{"changes": c["changes"], "source": c["source"], "gen_rank": c.get("gen_index", 2000), "lcb": c["lcb"]} for c in x["ranked"] if c["changes"]]
