@@ -14,3 +14,7 @@ Traceback (most recent call last):
   File "/root/modelrsi/scripts/../mrsi/gen/unified.py", line 146, in propose
     raise ValueError("use_hidden with a trained value model needs its fitted value_proj; refusing a random substitute")
 ValueError: use_hidden with a trained value model needs its fitted value_proj; refusing a random substitute
+=== resumed: pilot after the ablation fix (smoke done: B-default/100)
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+=== ablation Thu Dec 31 12:23:06 UTC 2026
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 198.91it/s]
