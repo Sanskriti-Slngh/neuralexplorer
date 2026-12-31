@@ -34,8 +34,16 @@ def runs():
     open_experiment("h2/diagnosis")
     from mrsi.evaluate import real_evaluator
     from mrsi.ledger import Ledger
-    led = Ledger(f"{OUT}/gpu_ledger.jsonl", 6000)
+    led = Ledger(f"{OUT}/gpu_ledger.jsonl", 8000)  # Amendment 2
     ev = real_evaluator(f"{OUT}/cache", None)
+    saved = ev._train
+
+    def no_training(system, pool, unit):  # Amendment 2
+        from mrsi.evaluate import digest, training_part
+        if not os.path.exists(f"{ev.dir}/adapters/{digest([training_part(system), pool, unit, None])}/done.json"):
+            raise SystemExit("STOPPED: this step would train a learner")
+        return saved(system, pool, unit)
+    ev._train = no_training
     todo = [(f"{n}|{u}", s, u) for u in UNITS for n, s in LEARNERS.items()] + [(f"{n}+{p}|{u}", changed(s, *e), u) for u in UNITS for n, s in LEARNERS.items() for p, e in PROBES.items()]
     slim = {}
     for key, s, u in todo:
@@ -67,7 +75,11 @@ def ask():
                     meta.append({"fault": n, "detail": d, "left_out": left_out, "i": i})
                     jobs.append(prompt(s, text, [], None, MENU, random.Random(f"{left_out}/{i}")))  # same menu order for every fault
     B = 48
+    from mrsi.ledger import Ledger
+    led, t0 = Ledger(f"{OUT}/gpu_ledger.jsonl", 8000), time.perf_counter()
+    led.check(300)
     out = [t for r in LocalLLM().batch([{"prompts": jobs[a:a + B], "temperature": 0.7, "seed": a} for a in range(0, len(jobs), B)]) for t in r]
+    led.charge("replies", time.perf_counter() - t0)
     with open(f"{OUT}/replies.jsonl", "w") as f:
         for m, q, t in zip(meta, jobs, out):
             got = parse(t, LEARNERS[m["fault"]], MENU)

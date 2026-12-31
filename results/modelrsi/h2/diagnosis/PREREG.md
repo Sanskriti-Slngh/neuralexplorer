@@ -46,3 +46,22 @@ G1 is the key test. A model that always answers "learning rate" is right for som
 - Known from that check: unseen problems are near zero in 5 of 7 kinds, so transfer adds little to utility here. G0 measures whether each fault does harm on v2 regardless.
 - Criteria, faults, reports and analysis are unchanged. The verdict is recorded once and cannot be rewritten (`mrsi/gate.py`).
 - Whatever the result, no further experiment starts automatically.
+
+---
+**Amendment 2 (2026-12-30, 62 of 108 measurements done, before any Qwen response existed).** Approved by the user.
+- **Cap: 8,000 GPU-seconds instead of 6,000.** The first run stopped at 5,952 s. The original estimate was too low. The time Qwen needs to answer is now charged to the same ledger.
+- **No training.** Saved measurements and trained learners are reused. The script stops if any step would train.
+- **Unchanged:** faults, reports, prompts, number of replies, hypotheses G0-G3, pass criteria and analysis. They alone decide the verdict, which is recorded before anything below is run.
+- Seen before this amendment: scores of the learners. Not seen: any Qwen output.
+
+**Exploratory questions, asked by the user. Descriptive, no pass criteria, cannot change the verdict.** Scoring rules are fixed here and in `modelrsi/scripts/h2_explore.py`, committed before any response.
+
+| Question | How it is answered |
+|---|---|
+| Cause or symptom? | The `weakness` text of every reply is coded by fixed word lists: names the planted cause; names only a symptom; neither. For "answers cut off" and "no arithmetic check" the report itself states the cause, so they are shown apart |
+| Does more information help? | Right category, right setting, exact fix, cause named, and appropriateness across the three reports, per fault |
+| Are proposals technically appropriate? | Every (fault, option) pair is graded in advance: A repairs the fault; B could plausibly reduce the damage; C no clear effect; D likely harmful. Compared with a random proposer |
+| Knowledge or surface pattern? | (1) How often the weakness copies four or more words in a row from the report. (2) Whether the choice depends on the position in the menu. (3) Three extra question sets, inference only: *report only* (a faulty learner's report with healthy settings shown), *settings only* (the healthy report with the faulty setting shown), and *told the cause* (one plain sentence naming the fault, no report). If Qwen fixes the fault when told the cause but not from the report, it lacks diagnosis and not remedies. If it fixes it from the settings alone, it recognises unusual values and does not read the report |
+| Example replies | For each fault, the most frequent reply with a grade A choice and the most frequent one without |
+
+**Known limits.** Qwen answers with thinking switched off, in at most 160 tokens, with a short `weakness` field. That field is the only visible reasoning and may not reflect how the choice was made. Grades A-D are our judgement, not measured effects.

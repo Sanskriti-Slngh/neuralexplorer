@@ -1,0 +1,62 @@
+{"t": "2026-12-30T18:06:49", "stage": "healthy|0", "s": 186.4}
+{"t": "2026-12-30T18:10:04", "stage": "learning rate too low|0", "s": 194.3}
+{"t": "2026-12-30T18:13:22", "stage": "wrong optimizer|0", "s": 198.7}
+{"t": "2026-12-30T18:15:56", "stage": "no replay|0", "s": 153.6}
+{"t": "2026-12-30T18:18:11", "stage": "nothing kept to replay|0", "s": 135.4}
+{"t": "2026-12-30T18:18:54", "stage": "answers cut off|0", "s": 42.9}
+{"t": "2026-12-30T18:19:17", "stage": "no arithmetic check|0", "s": 22.7}
+{"t": "2026-12-30T18:20:37", "stage": "tiny batches|0", "s": 80.1}
+{"t": "2026-12-30T18:23:14", "stage": "replay hardly counts|0", "s": 157.5}
+{"t": "2026-12-30T18:26:10", "stage": "healthy|1", "s": 176.0}
+{"t": "2026-12-30T18:29:05", "stage": "learning rate too low|1", "s": 174.2}
+{"t": "2026-12-30T18:32:01", "stage": "wrong optimizer|1", "s": 176.3}
+{"t": "2026-12-30T18:38:02", "stage": "no replay|1", "s": 360.8}
+{"t": "2026-12-30T18:40:38", "stage": "nothing kept to replay|1", "s": 155.8}
+{"t": "2026-12-30T18:41:15", "stage": "answers cut off|1", "s": 37.2}
+{"t": "2026-12-30T18:41:37", "stage": "no arithmetic check|1", "s": 22.7}
+{"t": "2026-12-30T18:42:44", "stage": "tiny batches|1", "s": 66.5}
+{"t": "2026-12-30T18:45:40", "stage": "replay hardly counts|1", "s": 176.3}
+{"t": "2026-12-30T18:48:53", "stage": "healthy|2", "s": 192.9}
+{"t": "2026-12-30T18:51:52", "stage": "learning rate too low|2", "s": 178.3}
+{"t": "2026-12-30T18:54:50", "stage": "wrong optimizer|2", "s": 178.4}
+{"t": "2026-12-30T18:57:43", "stage": "no replay|2", "s": 173.1}
+{"t": "2026-12-30T19:00:50", "stage": "nothing kept to replay|2", "s": 186.6}
+{"t": "2026-12-30T19:01:30", "stage": "answers cut off|2", "s": 40.3}
+{"t": "2026-12-30T19:01:58", "stage": "no arithmetic check|2", "s": 28.2}
+{"t": "2026-12-30T19:03:06", "stage": "tiny batches|2", "s": 67.7}
+{"t": "2026-12-30T19:06:15", "stage": "replay hardly counts|2", "s": 189.4}
+{"t": "2026-12-30T19:09:06", "stage": "healthy|3", "s": 170.6}
+{"t": "2026-12-30T19:11:47", "stage": "learning rate too low|3", "s": 160.9}
+{"t": "2026-12-30T19:14:21", "stage": "wrong optimizer|3", "s": 154.0}
+{"t": "2026-12-30T19:16:49", "stage": "no replay|3", "s": 147.9}
+{"t": "2026-12-30T19:19:19", "stage": "nothing kept to replay|3", "s": 150.2}
+{"t": "2026-12-30T19:20:00", "stage": "answers cut off|3", "s": 40.8}
+{"t": "2026-12-30T19:20:21", "stage": "no arithmetic check|3", "s": 21.7}
+{"t": "2026-12-30T19:21:36", "stage": "tiny batches|3", "s": 74.6}
+{"t": "2026-12-30T19:23:58", "stage": "replay hardly counts|3", "s": 142.4}
+{"t": "2026-12-30T19:23:58", "stage": "healthy+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:24:49", "stage": "healthy+longer answers allowed|0", "s": 50.3}
+{"t": "2026-12-30T19:24:49", "stage": "learning rate too low+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:27:13", "stage": "learning rate too low+longer answers allowed|0", "s": 144.6}
+{"t": "2026-12-30T19:27:13", "stage": "wrong optimizer+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:29:02", "stage": "wrong optimizer+longer answers allowed|0", "s": 108.2}
+{"t": "2026-12-30T19:29:02", "stage": "no replay+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:30:13", "stage": "no replay+longer answers allowed|0", "s": 70.9}
+{"t": "2026-12-30T19:30:13", "stage": "nothing kept to replay+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:31:01", "stage": "nothing kept to replay+longer answers allowed|0", "s": 48.6}
+{"t": "2026-12-30T19:31:01", "stage": "answers cut off+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:31:01", "stage": "answers cut off+longer answers allowed|0", "s": 0.0}
+{"t": "2026-12-30T19:31:01", "stage": "no arithmetic check+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:31:39", "stage": "no arithmetic check+longer answers allowed|0", "s": 37.8}
+{"t": "2026-12-30T19:31:39", "stage": "tiny batches+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:32:34", "stage": "tiny batches+longer answers allowed|0", "s": 55.0}
+{"t": "2026-12-30T19:32:34", "stage": "replay hardly counts+arithmetic corrected by a calculator|0", "s": 0.0}
+{"t": "2026-12-30T19:33:21", "stage": "replay hardly counts+longer answers allowed|0", "s": 46.5}
+{"t": "2026-12-30T19:33:21", "stage": "healthy+arithmetic corrected by a calculator|1", "s": 0.0}
+{"t": "2026-12-30T19:34:04", "stage": "healthy+longer answers allowed|1", "s": 43.7}
+{"t": "2026-12-30T19:34:04", "stage": "learning rate too low+arithmetic corrected by a calculator|1", "s": 0.0}
+{"t": "2026-12-30T19:35:22", "stage": "learning rate too low+longer answers allowed|1", "s": 78.0}
+{"t": "2026-12-30T19:35:22", "stage": "wrong optimizer+arithmetic corrected by a calculator|1", "s": 0.0}
+{"t": "2026-12-30T19:36:52", "stage": "wrong optimizer+longer answers allowed|1", "s": 89.3}
+{"t": "2026-12-30T19:36:52", "stage": "no replay+arithmetic corrected by a calculator|1", "s": 0.0}
+{"t": "2026-12-30T19:42:56", "stage": "no replay+longer answers allowed|1", "s": 364.2}
