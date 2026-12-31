@@ -73,7 +73,8 @@ def _d1_rows():
 def cached_record(row, root=None):
     import glob
     hits = [json.load(open(p)) for p in glob.glob(f"{root or D1ROOT}/cache/{row['pool']}_{row['unit']}_*.json")]
-    hits = [h for h in hits if h.get("system") == row["system_digest"]]
+    from mrsi.evaluate import digest as record_digest   # evaluator records store the evaluator's own (short) digest of the system
+    hits = [h for h in hits if h.get("system") == record_digest(row["system"])]
     assert hits, f"no cached record for learner {row['learner']}"
     return hits[0]
 

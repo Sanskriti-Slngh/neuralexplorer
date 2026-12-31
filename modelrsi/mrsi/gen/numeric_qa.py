@@ -85,7 +85,7 @@ def stats_features(numeric, s):
 
 def load_streams(root, jsonl="d1_zoo.jsonl"):
     """D1 records -> [(learner, pool, numeric dict, run record)] for streams that have numeric state."""
-    from ..evaluate import load_numeric
+    from ..evaluate import digest as record_digest, load_numeric
     out = []
     for r in (json.loads(l) for l in open(os.path.join(root, jsonl))):
         p = r.get("numeric_path")
@@ -93,7 +93,7 @@ def load_streams(root, jsonl="d1_zoo.jsonl"):
             p = os.path.join(root, "cache", "adapters", os.path.basename(os.path.dirname(p)), "numeric.npz")
         num = load_numeric(p)
         recs = glob.glob(os.path.join(root, "cache", f"{r['pool']}_{r['unit']}_*.json"))
-        recs = [p for p in recs if json.load(open(p)).get("system") == r["system_digest"]]
+        recs = [p for p in recs if json.load(open(p)).get("system") == record_digest(r["system"])]   # the evaluator's own digest
         if num is not None and recs:
             out.append((r["learner"], r["pool"], num, json.load(open(recs[0]))))
     return out

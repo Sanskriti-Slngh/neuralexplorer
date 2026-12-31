@@ -226,3 +226,17 @@ def test_extra_candidates_are_scored_like_the_models_own():
     x = g.propose(copy.deepcopy(BASE), [fake_run(BASE, 0)], [], seed=0, extra=[[("memory.retrieve@1", {"value": 4})]])
     ex = [c for c in x["ranked"] if c.get("source") == "extra"]
     assert len(ex) == 1 and "lcb" in ex[0] and ex[0]["gen_index"] == 1000 and len(ex[0]["features"]) == len(x["ranked"][0]["features"])
+
+
+def test_zoo_rows_find_their_evaluator_records_despite_two_digest_formats(tmp_path):
+    """Regression: evaluator records store the evaluator's short digest, zoo rows the full spec digest."""
+    from mrsi.evaluate import digest as short
+    from mrsi.gen import numeric_qa as Q
+    from mrsi.verify.spec import digest as full
+    s = copy.deepcopy(BASE)
+    (tmp_path / "cache" / "adapters" / "d").mkdir(parents=True)
+    np.savez(tmp_path / "cache" / "adapters" / "d" / "numeric.npz", names=np.array(["m"]), sketch=np.zeros((1, 1, 2, 64)), stats=np.zeros((1, 1, 6)), where=np.zeros((1, 3)))
+    json.dump({"system": short(s), "unit": 7}, open(tmp_path / "cache" / "gen_zoo_7_abc.json", "w"))
+    row = {"learner": 7, "pool": "gen_zoo", "unit": 7, "system": s, "system_digest": full(s), "numeric_path": "/elsewhere/cache/adapters/d/numeric.npz"}
+    open(tmp_path / "d1_zoo.jsonl", "w").write(json.dumps(row) + "\n")
+    assert short(s) != full(s) and len(Q.load_streams(str(tmp_path))) == 1
