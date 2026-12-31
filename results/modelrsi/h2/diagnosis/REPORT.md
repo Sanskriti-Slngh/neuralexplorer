@@ -115,3 +115,20 @@ loudest symptom; a correct fix does not show a correct diagnosis; extra facts ad
 - **Added after the verdict,** with the user's approval: the second swapped-report block (224 replies) and the three question sets of Amendment 2 (576 replies). They were designed before any reply was seen, but run after the first results were known.
 - **A flaw in our parser,** found after the verdict: if Qwen writes the current value as text ("0.0001"), it counts as a legal change. This concerns 9 of 648 replies. Excluding them changes no criterion (G3 .802, G2 .262; `supplement/noop_check.py`). The verdict stands as recorded. In the *told the cause* set it matters more: 21 of 192 replies, so those are excluded there.
 - Eight faults, one model, one prompt wording. The `weakness` field is short and may not show how the choice was made. Causes and symptoms were coded by fixed word lists.
+
+## 6. Later check: was the information in the report? (exploratory, CPU only, after the verdict)
+
+A nearest-average classifier learns the 8 faults from three streams and names the fault on the fourth ([script](exploratory/classifier_check.py)). Chance is .12.
+
+| Input | Names the right fault |
+|---|---|
+| Five scores | .62 |
+| Report with signals | .81 |
+| Full report | .84 |
+| Average loss curve only | .59 |
+| Everything | .88 |
+
+- **The full report does contain the cause for these faults.** Qwen's failure is in reading it, not in missing information.
+- Not a fair contest: the classifier saw labelled examples of the same faults, and Qwen saw none. It says nothing about faults it was not trained on. 32 cases; differences of a few points mean nothing.
+- Its confusions are mostly "no replay" and "nothing kept to replay", which cause the same behaviour.
+- Loss curves are identical to the healthy learner's for both execution faults, because those faults do not change training.
