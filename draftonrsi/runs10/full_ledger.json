@@ -1,0 +1,12 @@
+{
+ "cap_s": 8600.0,
+ "runs": [
+  {
+   "name": "task10:gate2:gate2",
+   "cpu_s": 1103.29,
+   "status": "ok",
+   "pid": 70028
+  }
+ ],
+ "used_s": 1103.29
+}
