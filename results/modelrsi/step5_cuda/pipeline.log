@@ -107,3 +107,11 @@ out 7 model 0.0 -0.02083333333333337 261.1
 out 7 random 0.0 None 6.8
 out 7 random 0.0 None 5.7
 out 7 weight_operator -0.1543 None 7.2
+out 7 weight_operator 0.0254 -0.05902777777777779 214.6
+out 8 model 0.0 0.07638888888888887 50.6
+out 8 random -0.5296 None 8.3
+out 8 random 0.0 0.013888888888888867 66.0
+out 8 weight_operator 0.4506 None 10.8
+out 8 weight_operator 0.0032 None 8.5
+out 9 model 0.0 -0.2777777777777778 83.7
+out 9 random 0.0179 None 8.3
