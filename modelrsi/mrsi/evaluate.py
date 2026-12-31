@@ -79,8 +79,9 @@ def load_numeric(path):
 class Evaluator:
     """evaluator(system, pool, unit) -> five measurements (stream averages and per concept), cost and a hash of all answers. Deterministic; results and adapters are cached."""
 
-    def __init__(self, reasoner, cache_dir, kinds=None, keep=400, env=None):
+    def __init__(self, reasoner, cache_dir, kinds=None, keep=None, env=None):
         """env: the task environment module (default tasks2, as before; H1b-headroom uses tasks3)."""
+        keep = keep if keep is not None else int(os.environ.get("MRSI_KEEP_ADAPTERS", "400"))   # rebuildable cache only (disk), not results
         self.R, self.dir, self.kinds, self.keep, self.last = reasoner, cache_dir, kinds, keep, None
         self.T = env or T
         self.env_tag = [] if self.T is T else [self.T.__name__]
