@@ -8,10 +8,10 @@ This track is separate from `draftonrsi/` (own branch, data, ledger). Results: `
 |---|---|---|---|
 | 1 | H1 | Task environment, weight-only learner, baseline learning curves | done: [fails C1](../results/modelrsi/h1/REPORT.md) (2 of 7 kinds reach 0.70) |
 | 1b | Baselines | [More data or more updates](../results/modelrsi/h1_diag/REPORT.md); [execution checking](../results/modelrsi/exec_check/REPORT.md); [replay](../results/modelrsi/replay/REPORT.md) | done: inconclusive; not adopted (fails E2); passes, usable as retention baseline |
-| 1c | Audit | [Implementation audit](../results/modelrsi/audit/REPORT.md), [retention probe](../results/modelrsi/h1_probe/REPORT.md), [environment v2](../results/modelrsi/env_v2/REPORT.md) | done; v2 passes its 13 checks, no model has seen it |
+| 1c | Audit | [Implementation audit](../results/modelrsi/audit/REPORT.md), [retention probe](../results/modelrsi/h1_probe/REPORT.md), [environment v2](../results/modelrsi/env_v2/REPORT.md) | done; v2 passes its 13 checks but [failed its difficulty check](../results/modelrsi/env_v2/difficulty/REPORT.md) |
 | 2 | H1b | Hand-built weight-only, harness-only and combined systems | needs a new preregistration and an approved cost; not started |
 | 3 | H3 | Independent verifier, versioning, rollback | [plan](docs/H3_PLAN.md) approved, non-GPU part in progress; measures learning, process, transfer, retention |
-| 4 | H2 | Generator choosing among five categories: weights, memory, execution, learning procedure, itself | after H3; edit format and runtime built |
+| 4 | H2 | Generator choosing among five categories: weights, memory, execution, learning procedure, itself | built, not run as a loop; Qwen3-1.7B [did not pass the diagnosis test](../results/modelrsi/h2/diagnosis/REPORT.md) |
 | 5 | H4 | Main experiment: random, model, fixed and recursive proposers; learner, generator and recursive improvement reported separately | [draft design](docs/H4_PLAN.md) |
 | 6 | H5 | Transfer of the learned mechanism to a fresh model | not started |
 
