@@ -1,0 +1,4 @@
+=== resumed: pilot
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+=== pilot-smoke Thu Dec 31 12:11:53 UTC 2026
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 314.96it/s]
