@@ -83,3 +83,26 @@ It will be reviewed before any S2 work.
 ## 6. Before S2 (step 4)
 
 The separate-process verifier service (`reports/LOOPED_RSI_VERIFIER_SERVICE_DESIGN.md`) is implemented and tested on the Mac, with its 8 required tests. S2 does not start without it.
+
+## 7. S1a results (2026-12-31) and the S1b/S1c request
+
+**S1a ran:** 170.8 GPU-s in the ledger, including an 85-second segment that crashed on out-of-memory and is charged; about 6 minutes of rental, about $0.04.
+- Results: `runs_lrsi/s1/profile_4090.json`.
+- The full budget, S1 and S2–S4: `reports/LOOPED_RSI_BUDGET.md`.
+
+**Deviations:**
+- **Script fix:** the first profiling run kept the pretraining model alive during the d = 512 adaptation measurement and crashed on out-of-memory. The script now frees it first and records out-of-memory as a result. The d = 256 numbers are transcribed from that first run's log.
+- **Test suite not run on the instance.** It needs the ARC-Mini data paths, which are absent there. It passes on the Mac.
+
+**Proposed for approval:**
+- **S1b:** d = 256, bf16, 40k steps at batch 64: 3.3 h, $1.49.
+- **S1c:** Gate B, A0 and A1, primary protocol, K = 100: 2.7 h, $1.18.
+- **Optional:** the all-demonstrations secondary arm, +2.7 h.
+- **Total:** about 6.3 h, about **$2.80**.
+
+**Constraint:** this exceeds the remaining credit (about $1.29).
+
+**Why d = 512 is not proposed:**
+- an fp32 adaptation step does not fit in memory;
+- a bf16 adaptation step needs 35 GB, which leaves no room for the S2 verifier service on the same GPU;
+- it costs about 2.5×.

@@ -1,0 +1,2 @@
+{"t": "2026-12-31T23:12:51", "stage": "S1a_profile_crashed", "s": 85.0, "note": "d512 fp32 adapt OOM; d256 + d512 fp32 pretrain measured; duration from log timestamps 23:11:26-23:12:51"}
+{"t": "2026-12-31T23:14:49", "stage": "S1a_profile", "s": 85.8}

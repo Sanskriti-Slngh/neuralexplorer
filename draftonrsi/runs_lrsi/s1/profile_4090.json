@@ -1,0 +1,196 @@
+{
+ "device": "NVIDIA GeForce RTX 4090",
+ "torch": "2.14.1+cu132",
+ "runs": [
+  {
+   "kind": "pretrain_step",
+   "d": 256,
+   "prec": "fp32",
+   "batch": 16,
+   "s": 0.1340770125389099,
+   "peak_gb": 5.177507328,
+   "tokens": 15632
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 256,
+   "prec": "fp32",
+   "batch": 32,
+   "s": 0.2891269028186798,
+   "peak_gb": 10.16749824,
+   "tokens": 31264
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 256,
+   "prec": "fp32",
+   "batch": 64,
+   "s": 0.6210683882236481,
+   "peak_gb": 20.327315968,
+   "tokens": 62528
+  },
+  {
+   "kind": "adapt_step",
+   "d": 256,
+   "prec": "fp32",
+   "batch": 32,
+   "n_sup": 4,
+   "s": 1.1145966351032257,
+   "peak_gb": 31.036763136
+  },
+  {
+   "kind": "inference",
+   "d": 256,
+   "prec": "fp32",
+   "batch": 8,
+   "n_sup": 4,
+   "s": 0.14108490943908691,
+   "peak_gb": 0.268024832
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 256,
+   "prec": "bf16",
+   "batch": 16,
+   "s": 0.08960053324699402,
+   "peak_gb": 2.94858496,
+   "tokens": 15632
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 256,
+   "prec": "bf16",
+   "batch": 32,
+   "s": 0.12498560547828674,
+   "peak_gb": 5.816985088,
+   "tokens": 31264
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 256,
+   "prec": "bf16",
+   "batch": 64,
+   "s": 0.3013399839401245,
+   "peak_gb": 11.52908544,
+   "tokens": 62528
+  },
+  {
+   "kind": "adapt_step",
+   "d": 256,
+   "prec": "bf16",
+   "batch": 32,
+   "n_sup": 4,
+   "s": 0.4761554002761841,
+   "peak_gb": 17.669782528
+  },
+  {
+   "kind": "inference",
+   "d": 256,
+   "prec": "bf16",
+   "batch": 8,
+   "n_sup": 4,
+   "s": 0.10870867967605591,
+   "peak_gb": 0.202198016
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 512,
+   "prec": "fp32",
+   "batch": 16,
+   "s": 0.33715197443962097,
+   "peak_gb": 10.197147136,
+   "tokens": 15632
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 512,
+   "prec": "fp32",
+   "batch": 32,
+   "s": 0.7084373235702515,
+   "peak_gb": 20.291509248,
+   "tokens": 31264
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 512,
+   "prec": "fp32",
+   "batch": 64,
+   "s": 1.4179872274398804,
+   "peak_gb": 40.480233984,
+   "tokens": 62528
+  },
+  {
+   "kind": "adapt_step",
+   "d": 512,
+   "prec": "fp32",
+   "batch": 32,
+   "n_sup": 4,
+   "oom": true
+  },
+  {
+   "kind": "inference",
+   "d": 512,
+   "prec": "fp32",
+   "batch": 8,
+   "n_sup": 4,
+   "s": 0.34672579169273376,
+   "peak_gb": 0.462878208
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 512,
+   "prec": "bf16",
+   "batch": 16,
+   "s": 0.14757680892944336,
+   "peak_gb": 5.8482048,
+   "tokens": 15632
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 512,
+   "prec": "bf16",
+   "batch": 32,
+   "s": 0.3453930616378784,
+   "peak_gb": 11.555754496,
+   "tokens": 31264
+  },
+  {
+   "kind": "pretrain_step",
+   "d": 512,
+   "prec": "bf16",
+   "batch": 64,
+   "s": 0.7123640477657318,
+   "peak_gb": 22.970853888,
+   "tokens": 62528
+  },
+  {
+   "kind": "adapt_step",
+   "d": 512,
+   "prec": "bf16",
+   "batch": 32,
+   "n_sup": 4,
+   "s": 1.3044732213020325,
+   "peak_gb": 35.20358912
+  },
+  {
+   "kind": "inference",
+   "d": 512,
+   "prec": "bf16",
+   "batch": 8,
+   "n_sup": 4,
+   "s": 0.16233262419700623,
+   "peak_gb": 0.334366208
+  }
+ ],
+ "numerics": {
+  "loss_cpu_fp32": 2.788652181625366,
+  "loss_cuda_fp32": 2.788652181625366,
+  "loss_cuda_bf16": 2.7848098278045654,
+  "rel_cuda_vs_cpu": 0.0,
+  "rel_bf16_vs_fp32": 0.0013778533752320681
+ },
+ "provenance": {
+  "d256": "first run, stdout (crashed at d512 fp32 adapt OOM before writing)",
+  "d512_and_numerics": "profile_4090_d512.json"
+ }
+}

@@ -23,6 +23,8 @@ from srsi_lrsi.trm_lite import VOCAB, TRMConfig, TRMLite  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--cap-s", type=float, default=480)
+ap.add_argument("--dims", type=int, nargs="*", default=[256, 512])
+ap.add_argument("--out", default="profile_4090.json")
 a = ap.parse_args()
 R = Path(__file__).resolve().parents[1] / "runs_lrsi" / "s1"
 R.mkdir(parents=True, exist_ok=True)
@@ -52,7 +54,7 @@ def over():
     return time.time() - t_start > a.cap_s
 
 
-for d, heads in ((256, 4), (512, 8)):
+for d, heads in [(x, 4 if x == 256 else 8) for x in a.dims]:
     for prec in ("fp32", "bf16"):
         if over():
             break
@@ -80,7 +82,8 @@ for d, heads in ((256, 4), (512, 8)):
             print(out["runs"][-1], flush=True)
         if over():
             break
-        # adaptation step: prefix only, deep supervision over 4 steps, batch 32
+        # adaptation step: prefix only, deep supervision over 4 steps, batch 32 (pretraining model freed first)
+        del m, opt; torch.cuda.empty_cache()
         c4 = TRMConfig(side=31, d=d, heads=heads, H_cycles=3, L_cycles=6, n_sup=4)
         m4 = TRMLite(c4).to(dev)
         for p in m4.parameters():
@@ -99,11 +102,15 @@ for d, heads in ((256, 4), (512, 8)):
         def infer():
             with ctx():
                 m4.run(x[:8], e.detach())
-        s, mem = timed(adapt_step)
-        out["runs"].append({"kind": "adapt_step", "d": d, "prec": prec, "batch": 32, "n_sup": 4, "s": s, "peak_gb": mem}); print(out["runs"][-1], flush=True)
+        try:
+            s, mem = timed(adapt_step)
+            out["runs"].append({"kind": "adapt_step", "d": d, "prec": prec, "batch": 32, "n_sup": 4, "s": s, "peak_gb": mem})
+        except torch.cuda.OutOfMemoryError:
+            out["runs"].append({"kind": "adapt_step", "d": d, "prec": prec, "batch": 32, "n_sup": 4, "oom": True}); aopt.zero_grad(); torch.cuda.empty_cache()
+        print(out["runs"][-1], flush=True)
         s, mem = timed(infer)
         out["runs"].append({"kind": "inference", "d": d, "prec": prec, "batch": 8, "n_sup": 4, "s": s, "peak_gb": mem}); print(out["runs"][-1], flush=True)
-        del m, m4, opt, aopt; torch.cuda.empty_cache()
+        del m4, aopt; torch.cuda.empty_cache()
 
 # numerics: bf16 vs fp32 and CUDA vs CPU (fp32, TF32 off)
 torch.backends.cuda.matmul.allow_tf32 = False
@@ -120,7 +127,7 @@ out["numerics"] = {"loss_cpu_fp32": lc, "loss_cuda_fp32": lg, "loss_cuda_bf16": 
                    "rel_bf16_vs_fp32": abs(lb - lg) / abs(lg)}
 used = time.time() - t_start
 out["measured_s"] = round(used, 1)
-(R / "profile_4090.json").write_text(json.dumps(out, indent=1))
+(R / a.out).write_text(json.dumps(out, indent=1))
 with open(LED, "a") as f:
     f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "stage": "S1a_profile", "s": round(used, 1)}) + "\n")
 print(json.dumps(out["numerics"]), f"measured {used:.0f} s", flush=True)
