@@ -2,3 +2,6 @@ third_party/arc_tgi/
 .venv/
 .pytest_cache/
 __pycache__/
+data/arcagi1/visible/
+data/arcagi1/privileged/
+data/arcagi1/sealed/
