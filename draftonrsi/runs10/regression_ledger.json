@@ -1,0 +1,12 @@
+{
+ "cap_s": 15.0,
+ "runs": [
+  {
+   "name": "task10_regression:all_53_tests",
+   "cpu_s": 6.94,
+   "status": "ok",
+   "pid": 82838
+  }
+ ],
+ "used_s": 6.94
+}

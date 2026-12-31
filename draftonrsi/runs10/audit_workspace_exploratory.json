@@ -1,0 +1,86 @@
+{
+ "{\"workspace.enabled\": true, \"workspace.init_mix\": 1.0, \"workspace.rank\": 4, \"workspace.retrieval\": \"nearest\"}": {
+  "changes": {
+   "workspace.enabled": true,
+   "workspace.init_mix": 1.0,
+   "workspace.retrieval": "nearest",
+   "workspace.rank": 4
+  },
+  "gains_bonferroni_over_2": {
+   "Q": {
+    "aulc_gain": 0.017045147569919296,
+    "lower": -0.004130529891582788,
+    "k16_gain": 0.0011898816920424317,
+    "k16_lower": -0.002344455766377916,
+    "ret_gain": -0.012643221256696077,
+    "ret_lower": -0.022890889707531312,
+    "feasible": false
+   },
+   "C": {
+    "aulc_gain": 0.017045147569919296,
+    "lower": -0.004130529891582788,
+    "k16_gain": 0.0011898816920424317,
+    "k16_lower": -0.002344455766377916,
+    "ret_gain": -0.012643221256696077,
+    "ret_lower": -0.022890889707531312,
+    "feasible": false
+   },
+   "Ca": {
+    "aulc_gain": 0.017045147569919296,
+    "lower": -0.004130529891582788,
+    "k16_gain": 0.0011898816920424317,
+    "k16_lower": -0.002344455766377916,
+    "ret_gain": -0.012643221256696077,
+    "ret_lower": -0.022890889707531312,
+    "feasible": false
+   }
+  },
+  "generalisation_Ca": {
+   "held_out_subspaces": -0.016198397785520482,
+   "R3": 0.044399248285951286
+  },
+  "label": "EXPLORATORY (infeasible on the audit set; not a preregistered confirmation)"
+ },
+ "{\"workspace.enabled\": true, \"workspace.init_mix\": 1.0, \"workspace.rank\": 4, \"workspace.retrieval\": \"global\"}": {
+  "changes": {
+   "workspace.enabled": true,
+   "workspace.init_mix": 1.0,
+   "workspace.retrieval": "global",
+   "workspace.rank": 4
+  },
+  "gains_bonferroni_over_2": {
+   "Q": {
+    "aulc_gain": 0.00916214375469725,
+    "lower": -0.012681827852779038,
+    "k16_gain": 0.00025420121551910296,
+    "k16_lower": -0.004446359271832231,
+    "ret_gain": -0.007017708241096852,
+    "ret_lower": -0.018639992828342226,
+    "feasible": true
+   },
+   "C": {
+    "aulc_gain": 0.00916214375469725,
+    "lower": -0.012681827852779038,
+    "k16_gain": 0.00025420121551910296,
+    "k16_lower": -0.004446359271832231,
+    "ret_gain": -0.007017708241096852,
+    "ret_lower": -0.018639992828342226,
+    "feasible": true
+   },
+   "Ca": {
+    "aulc_gain": 0.00916214375469725,
+    "lower": -0.012681827852779038,
+    "k16_gain": 0.00025420121551910296,
+    "k16_lower": -0.004446359271832231,
+    "ret_gain": -0.007017708241096852,
+    "ret_lower": -0.018639992828342226,
+    "feasible": true
+   }
+  },
+  "generalisation_Ca": {
+   "held_out_subspaces": -0.016465900074298982,
+   "R3": 0.022787049782899686
+  },
+  "label": "EXPLORATORY (infeasible on the audit set; not a preregistered confirmation)"
+ }
+}

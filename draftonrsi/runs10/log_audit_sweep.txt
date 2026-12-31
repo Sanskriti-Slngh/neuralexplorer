@@ -1,0 +1,56 @@
+single {"learning.log_lr_scale": -1.0} {'Q': -0.2422, 'C': -0.2422, 'Ca': -0.2422}
+single {"learning.log_lr_scale": -0.5} {'Q': -0.1087, 'C': -0.1087, 'Ca': -0.1087}
+single {"learning.log_lr_scale": -0.25} {'Q': -0.0498, 'C': -0.0498, 'Ca': -0.0498}
+single {"learning.log_lr_scale": 0.25} {'Q': 0.0314, 'C': 0.0314, 'Ca': 0.0314}
+single {"learning.log_lr_scale": 0.5} {'Q': 0.0404, 'C': 0.0404, 'Ca': 0.0404}
+single {"learning.log_lr_scale": 1.0} {'Q': -0.1088, 'C': -0.1088, 'Ca': -0.1088}
+single {"learning.lr_decay": 0.05} {'Q': -0.0153, 'C': -0.0153, 'Ca': -0.0153}
+single {"learning.lr_decay": 0.1} {'Q': -0.0415, 'C': -0.0415, 'Ca': -0.0415}
+single {"learning.lr_decay": 0.2} {'Q': -0.1234, 'C': -0.1234, 'Ca': -0.1234}
+single {"learning.lr_decay": 0.35} {'Q': -0.262, 'C': -0.262, 'Ca': -0.262}
+single {"learning.lr_decay": 0.5} {'Q': -0.3533, 'C': -0.3533, 'Ca': -0.3533}
+single {"learning.example_power": 0.25} {'Q': 0.0007, 'C': 0.0007, 'Ca': 0.0007}
+single {"learning.example_power": 0.5} {'Q': -0.0006, 'C': -0.0006, 'Ca': -0.0006}
+single {"learning.example_power": 1.0} {'Q': -0.0029, 'C': -0.0029, 'Ca': -0.0029}
+single {"learning.example_power": 1.5} {'Q': -0.0086, 'C': -0.0086, 'Ca': -0.0086}
+single {"learning.example_power": 2.0} {'Q': -0.0133, 'C': -0.0133, 'Ca': -0.0133}
+single {"learning.minibatch_frac": 0.25} {'Q': -0.1265, 'C': 0.0749, 'Ca': 0.0749}
+single {"learning.minibatch_frac": 0.5} {'Q': -0.0516, 'C': 0.0711, 'Ca': 0.0711}
+single {"learning.minibatch_frac": 0.75} {'Q': -0.0144, 'C': -0.0058, 'Ca': -0.0058}
+single {"execution.backtrack_retries": 1} {'Q': 0.0014, 'C': -0.2201, 'Ca': -0.182}
+single {"execution.backtrack_retries": 2} {'Q': 0.0016, 'C': -0.2238, 'Ca': -0.182}
+single {"execution.backtrack_retries": 3} {'Q': 0.0016, 'C': -0.3329, 'Ca': -0.2007}
+single {"execution.backtrack_retries": 1, "execution.backtrack_shrink": 0.25} {'Q': 0.0011, 'C': -0.2203, 'Ca': -0.1822}
+single {"execution.backtrack_retries": 1, "execution.backtrack_shrink": 0.75} {'Q': 0.0008, 'C': -0.2202, 'Ca': -0.182}
+single {"execution.early_stop_tol": 0.01} {'Q': -0.0026, 'C': -0.1152, 'Ca': -0.1152}
+single {"execution.early_stop_tol": 0.02} {'Q': -0.0026, 'C': -0.1152, 'Ca': -0.1152}
+single {"execution.early_stop_tol": 0.05} {'Q': -0.0194, 'C': -0.1278, 'Ca': -0.1278}
+single {"execution.early_stop_tol": 0.1} {'Q': -0.0819, 'C': -0.1774, 'Ca': -0.1774}
+single {"tools.linesearch": true, "tools.ls_grid": "narrow", "tools.ls_subset": 0} {'Q': 0.0446, 'C': -0.1828, 'Ca': -0.1828}
+single {"tools.linesearch": true, "tools.ls_grid": "narrow", "tools.ls_subset": 4} {'Q': 0.0257, 'C': -0.0871, 'Ca': -0.0871}
+single {"tools.linesearch": true, "tools.ls_grid": "narrow", "tools.ls_subset": 8} {'Q': 0.0388, 'C': -0.0887, 'Ca': -0.0887}
+single {"tools.linesearch": true, "tools.ls_grid": "narrow", "tools.ls_subset": 16} {'Q': 0.0445, 'C': -0.1518, 'Ca': -0.1518}
+single {"tools.linesearch": true, "tools.ls_grid": "wide", "tools.ls_subset": 0} {'Q': 0.0036, 'C': -0.2204, 'Ca': -0.2204}
+single {"tools.linesearch": true, "tools.ls_grid": "wide", "tools.ls_subset": 4} {'Q': -0.0735, 'C': -0.1572, 'Ca': -0.1572}
+single {"tools.linesearch": true, "tools.ls_grid": "wide", "tools.ls_subset": 8} {'Q': -0.0216, 'C': -0.1336, 'Ca': -0.1336}
+single {"tools.linesearch": true, "tools.ls_grid": "wide", "tools.ls_subset": 16} {'Q': 0.0003, 'C': -0.1837, 'Ca': -0.1837}
+single {"tools.linesearch": true, "tools.ls_grid": "extreme", "tools.ls_subset": 0} {'Q': -0.279, 'C': -0.4107, 'Ca': -0.4107}
+single {"tools.linesearch": true, "tools.ls_grid": "extreme", "tools.ls_subset": 4} {'Q': -0.3332, 'C': -0.3749, 'Ca': -0.3749}
+single {"tools.linesearch": true, "tools.ls_grid": "extreme", "tools.ls_subset": 8} {'Q': -0.2979, 'C': -0.3669, 'Ca': -0.3669}
+single {"tools.linesearch": true, "tools.ls_grid": "extreme", "tools.ls_subset": 16} {'Q': -0.294, 'C': -0.3688, 'Ca': -0.3688}
+single {"workspace.enabled": true, "workspace.init_mix": 0.5, "workspace.rank": 4, "workspace.retrieval": "nearest"} {'Q': 0.0202, 'C': 0.0202, 'Ca': 0.0202}
+single {"workspace.enabled": true, "workspace.init_mix": 0.5, "workspace.rank": 2, "workspace.retrieval": "nearest"} {'Q': 0.0092, 'C': 0.0092, 'Ca': 0.0092}
+single {"workspace.enabled": true, "workspace.init_mix": 0.5, "workspace.rank": 4, "workspace.retrieval": "global"} {'Q': 0.0111, 'C': 0.0111, 'Ca': 0.0111}
+single {"workspace.enabled": true, "workspace.init_mix": 0.5, "workspace.rank": 2, "workspace.retrieval": "global"} {'Q': -0.0088, 'C': -0.0088, 'Ca': -0.0088}
+single {"workspace.enabled": true, "workspace.init_mix": 1.0, "workspace.rank": 4, "workspace.retrieval": "nearest"} {'Q': 0.0513, 'C': 0.0513, 'Ca': 0.0513}
+single {"workspace.enabled": true, "workspace.init_mix": 1.0, "workspace.rank": 2, "workspace.retrieval": "nearest"} {'Q': -0.0113, 'C': -0.0113, 'Ca': -0.0113}
+single {"workspace.enabled": true, "workspace.init_mix": 1.0, "workspace.rank": 4, "workspace.retrieval": "global"} {'Q': 0.043, 'C': 0.043, 'Ca': 0.043}
+single {"workspace.enabled": true, "workspace.init_mix": 1.0, "workspace.rank": 2, "workspace.retrieval": "global"} {'Q': -0.0089, 'C': -0.0089, 'Ca': -0.0089}
+single {"tools.grad_project": 0.25, "workspace.enabled": true} {'Q': -0.0018, 'C': -0.0018, 'Ca': -0.0018}
+single {"tools.grad_project": 0.5, "workspace.enabled": true} {'Q': -0.0113, 'C': -0.0113, 'Ca': -0.0113}
+single {"learning.write_policy": "improved", "workspace.enabled": true, "workspace.init_mix": 1.0} {'Q': 0.0513, 'C': 0.0513, 'Ca': 0.0513}
+pair {"learning.example_power": 0.25, "tools.grad_project": 0.25, "workspace.enabled": true} {'Q': 0.0002, 'C': 0.0002, 'Ca': 0.0002}
+pair {"learning.example_power": 0.25, "learning.lr_decay": 0.05} {'Q': -0.0141, 'C': -0.0141, 'Ca': -0.0141}
+pair {"learning.example_power": 0.5, "tools.grad_project": 0.25, "workspace.enabled": true} {'Q': -0.0022, 'C': -0.0022, 'Ca': -0.0022}
+pair {"learning.example_power": 0.5, "learning.lr_decay": 0.05} {'Q': -0.016, 'C': -0.016, 'Ca': -0.016}
+pair {"learning.lr_decay": 0.05, "tools.grad_project": 0.25, "workspace.enabled": true} {'Q': -0.0165, 'C': -0.0165, 'Ca': -0.0165}

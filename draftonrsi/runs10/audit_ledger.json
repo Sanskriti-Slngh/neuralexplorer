@@ -1,0 +1,24 @@
+{
+ "cap_s": 300.0,
+ "runs": [
+  {
+   "name": "task10_audit:sweep",
+   "cpu_s": 107.82,
+   "status": "ok",
+   "pid": 82707
+  },
+  {
+   "name": "task10_audit:confirm",
+   "cpu_s": 59.21,
+   "status": "ok",
+   "pid": 82768
+  },
+  {
+   "name": "task10_audit:exploratory_workspace_confirmation",
+   "cpu_s": 7.85,
+   "status": "ok",
+   "pid": 83348
+  }
+ ],
+ "used_s": 174.88
+}

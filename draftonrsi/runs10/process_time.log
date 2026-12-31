@@ -38,3 +38,5 @@
 == PG PG_multi 0,1,2
 == final2
 == analyze_pg
+== audit sweep
+== audit confirm
