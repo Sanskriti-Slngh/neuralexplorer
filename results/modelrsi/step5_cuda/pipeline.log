@@ -115,3 +115,13 @@ out 8 weight_operator 0.4506 None 10.8
 out 8 weight_operator 0.0032 None 8.5
 out 9 model 0.0 -0.2777777777777778 83.7
 out 9 random 0.0179 None 8.3
+out 9 random 0.037 0.00347222222222221 85.1
+out 9 weight_operator 0.1807 None 7.4
+out 9 weight_operator 0.0059 None 7.3
+out 10 model 0.0 0.08333333333333337 57.3
+out 10 model 0.0 0.0 64.3
+out 10 random -0.0286 -0.22916666666666663 63.0
+out 10 random 0.0 None 9.2
+out 10 weight_operator 0.4746 None 9.2
+out 10 weight_operator -0.0019 None 9.3
+=== done Thu Dec 31 11:41:14 UTC 2026
