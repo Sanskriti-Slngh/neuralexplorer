@@ -1,0 +1,81 @@
+{
+ "seed": 20261231,
+ "partition": "arcmini_v3/lifetime",
+ "uids": [
+  "58e0a515fc8184e3",
+  "bfdc0458f1d11a88",
+  "f89a34d25a480660",
+  "04a25ef567183176",
+  "ea041cb6d1670340",
+  "58f5950cca8e95f0",
+  "2fdc7633723411c9",
+  "5614e2aa0a93b525",
+  "19305f9adec9f2b5",
+  "3b2f2e528dcce351",
+  "2daf0cd76736f989",
+  "793433e92bd6e18c"
+ ],
+ "roles": {
+  "58e0a515fc8184e3": "V",
+  "bfdc0458f1d11a88": "V",
+  "f89a34d25a480660": "E",
+  "04a25ef567183176": "V",
+  "ea041cb6d1670340": "V",
+  "58f5950cca8e95f0": "E",
+  "2fdc7633723411c9": "V",
+  "5614e2aa0a93b525": "E",
+  "19305f9adec9f2b5": "V",
+  "3b2f2e528dcce351": "V",
+  "2daf0cd76736f989": "E",
+  "793433e92bd6e18c": "V"
+ },
+ "role_sequence": [
+  "V",
+  "V",
+  "E",
+  "V",
+  "V",
+  "E",
+  "V",
+  "E",
+  "V",
+  "V",
+  "E",
+  "V"
+ ],
+ "families_experimenter_only": {
+  "58e0a515fc8184e3": "cond_recolor",
+  "bfdc0458f1d11a88": "param_panel",
+  "f89a34d25a480660": "repeat_k",
+  "04a25ef567183176": "sym_complete",
+  "ea041cb6d1670340": "cond_recolor",
+  "58f5950cca8e95f0": "param_panel",
+  "2fdc7633723411c9": "repeat_k",
+  "5614e2aa0a93b525": "sym_complete",
+  "19305f9adec9f2b5": "cond_recolor",
+  "3b2f2e528dcce351": "param_panel",
+  "2daf0cd76736f989": "repeat_k",
+  "793433e92bd6e18c": "sym_complete"
+ },
+ "config": {
+  "K": 16,
+  "batch": 8,
+  "n_aug": 8,
+  "buffer": 4,
+  "k_prob": 2,
+  "e_window": 2,
+  "delta_r": 0.02,
+  "head_lr": 0.001,
+  "retention_every": 6,
+  "retention_tasks": 2,
+  "swap_test": true,
+  "head_update": true,
+  "d_max": 0.3
+ },
+ "rules": {
+  "V1": "retention: min loss gain >= -delta_r and no held-out exact lost; mean loss gain > 0 -> provisional",
+  "V2": "probation on the next k_prob=2 V tasks: mean gain >= 0 and no exact lost -> commit, else revert",
+  "head": "E window 2: window 1 -> one J_dep update; window 2 keeps it iff mean gain >= window 1",
+  "probation_limit": "at most one open probation; proposals during probation are rejected (probation busy)"
+ }
+}
