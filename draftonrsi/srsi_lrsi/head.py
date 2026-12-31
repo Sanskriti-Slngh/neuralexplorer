@@ -201,4 +201,4 @@ class ImprovementHead(nn.Module):
 
 def flat_edit(A, B):
     """The dense edit as one vector (diversity metrics)."""
-    return torch.cat([(b.detach().double() @ a.detach().double()).reshape(-1) for a, b in zip(A, B)])
+    return torch.cat([(b.detach().cpu().double() @ a.detach().cpu().double()).reshape(-1) for a, b in zip(A, B)])   # CPU: MPS has no float64

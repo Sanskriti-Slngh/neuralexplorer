@@ -152,4 +152,9 @@ def _js(o):
 
 
 if __name__ == "__main__":
-    main()
+    _t = time.time()
+    try:
+        main()
+    except BaseException:
+        budget.charge("s0_demo_failed", time.time() - _t)      # a failed attempt is charged too
+        raise

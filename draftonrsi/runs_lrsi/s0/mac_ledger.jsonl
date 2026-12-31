@@ -1,0 +1,9 @@
+{"t": "2026-12-31T14:02:12", "stage": "tests", "s": 9, "note": "pytest tests/test_lrsi.py (first run)"}
+{"t": "2026-12-31T14:02:41", "stage": "tests", "s": 18, "note": "pytest tests/test_lrsi.py"}
+{"t": "2026-12-31T14:03:13", "stage": "tests", "s": 12, "note": "test 18 + 18b"}
+{"t": "2026-12-31T14:11:33", "stage": "pretrain_smoke", "s": 870.4, "steps": 3806, "tasks": 2000}
+{"t": "2026-12-31T14:13:26", "stage": "metatrain_smoke", "s": 101.6, "steps": {"traj": 20, "notraj": 5, "final": 5, "const": 5}}
+{"t": "2026-12-31T14:13:49", "stage": "s0_demo_failed", "s": 30, "note": "first attempt crashed at task 0 (float64 on MPS); duration estimated"}
+{"t": "2026-12-31T14:15:15", "stage": "s0_demo", "s": 85.7}
+{"t": "2026-12-31T14:15:47", "stage": "tests", "s": 16, "note": "full suite after demo"}
+{"t": "2026-12-31T14:17:37", "stage": "profile_s1", "s": 91.0}

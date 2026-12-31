@@ -1,0 +1,20 @@
+[
+ {
+  "d": 256,
+  "params": 1714690,
+  "batch": 16,
+  "tokens_per_step": 15632,
+  "s_per_step_mean": 1.6968717694282531,
+  "s_per_step_min": 1.6852829456329346,
+  "mps_driver_gb": 6.512377856
+ },
+ {
+  "d": 512,
+  "params": 6837250,
+  "batch": 8,
+  "tokens_per_step": 7816,
+  "s_per_step_mean": 2.359875297546387,
+  "s_per_step_min": 2.2313759326934814,
+  "mps_driver_gb": 6.501892096
+ }
+]

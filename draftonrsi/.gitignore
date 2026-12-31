@@ -5,3 +5,4 @@ __pycache__/
 data/arcagi1/visible/
 data/arcagi1/privileged/
 data/arcagi1/sealed/
+runs_lrsi/**/state.pt

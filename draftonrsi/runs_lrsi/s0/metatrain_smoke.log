@@ -1,0 +1,39 @@
+  U, S, Vh = torch.linalg.svd(G.float(), full_matrices=False)
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(loss), [t.detach() for t in g]
+traj meta 0: future test loss 0.935 edit norm 0.00e+00 grad 3.27e-03
+traj meta 1: future test loss 0.152 edit norm 3.44e-04 grad 4.44e-04
+traj meta 2: future test loss 0.303 edit norm 6.66e-04 grad 4.34e-04
+traj meta 3: future test loss 0.178 edit norm 6.96e-04 grad 2.47e-03
+traj meta 4: future test loss 0.159 edit norm 1.26e-03 grad 1.15e-03
+traj meta 5: future test loss 0.531 edit norm 1.84e-03 grad 1.63e-02
+traj meta 6: future test loss 0.236 edit norm 2.22e-03 grad 9.00e-04
+traj meta 7: future test loss 0.526 edit norm 2.60e-03 grad 2.18e-03
+traj meta 8: future test loss 1.206 edit norm 2.88e-03 grad 2.87e-03
+traj meta 9: future test loss 1.137 edit norm 3.80e-03 grad 8.23e-03
+traj meta 10: future test loss 0.800 edit norm 4.92e-03 grad 7.14e-03
+traj meta 11: future test loss 0.175 edit norm 5.06e-03 grad 1.79e-03
+traj meta 12: future test loss 0.980 edit norm 5.47e-03 grad 7.46e-03
+traj meta 13: future test loss 0.478 edit norm 5.53e-03 grad 1.76e-02
+traj meta 14: future test loss 0.227 edit norm 6.73e-03 grad 7.68e-04
+traj meta 15: future test loss 0.895 edit norm 7.24e-03 grad 5.38e-03
+traj meta 16: future test loss 0.541 edit norm 7.84e-03 grad 3.34e-02
+traj meta 17: future test loss 0.250 edit norm 8.40e-03 grad 5.37e-03
+traj meta 18: future test loss 0.771 edit norm 9.15e-03 grad 5.79e-03
+traj meta 19: future test loss 0.554 edit norm 1.07e-02 grad 4.10e-03
+notraj meta 0: future test loss 0.935 edit norm 0.00e+00 grad 3.23e-03
+notraj meta 1: future test loss 0.153 edit norm 2.57e-04 grad 2.35e-04
+notraj meta 2: future test loss 0.302 edit norm 6.65e-04 grad 4.60e-04
+notraj meta 3: future test loss 0.177 edit norm 8.16e-04 grad 2.22e-03
+notraj meta 4: future test loss 0.158 edit norm 1.39e-03 grad 1.15e-03
+final meta 0: future test loss 0.935 edit norm 0.00e+00 grad 3.70e-03
+final meta 1: future test loss 0.152 edit norm 3.29e-04 grad 3.51e-04
+final meta 2: future test loss 0.301 edit norm 7.23e-04 grad 4.67e-04
+final meta 3: future test loss 0.177 edit norm 8.45e-04 grad 2.28e-03
+final meta 4: future test loss 0.159 edit norm 1.39e-03 grad 1.11e-03
+const meta 0: future test loss 0.935 edit norm 0.00e+00 grad 1.62e-05
+const meta 1: future test loss 0.152 edit norm 6.66e-06 grad 3.02e-06
+const meta 2: future test loss 0.304 edit norm 1.12e-05 grad 5.29e-06
+const meta 3: future test loss 0.177 edit norm 1.53e-05 grad 1.30e-05
+const meta 4: future test loss 0.159 edit norm 1.87e-05 grad 1.76e-05
+saved head_smoke.pt in 102 s
