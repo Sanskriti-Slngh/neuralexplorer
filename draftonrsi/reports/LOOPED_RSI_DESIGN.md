@@ -1,6 +1,22 @@
-# Looped recursive self-improvement on ARC: proposed design (for review; nothing implemented, no GPU used)
+# Looped recursive self-improvement on ARC: design, revision 2 (for review; nothing implemented, no GPU used)
 
-Date: 2026-12-31. Branch `design/looped-rsi`.
+Date: 2026-12-31. Branch `design/looped-rsi`. Revision 1 is commit e4afc37; this file is revision 2.
+
+**Revision 2: the user's decisions and requested changes (review of revision 1)**
+
+| item | decision or change | where |
+|---|---|---|
+| D1 | Option II: ARC-AGI-1 *training* split for base pretraining and head meta-training. ARC-AGI-1 *evaluation* split into 200 development and 200 untouched confirmation tasks; the exact split is recorded and confirmation leakage prevented | §12, §9 |
+| D2 | Port TRM's MIT-licensed model behind our instrumentation; no checkpoint trained on evaluation demonstrations | §3.1, §8 |
+| D3 | Gate B floor pass@2 ≥ 8% with A1 > A0, reported with uncertainty and breakdowns by task category | §9 |
+| D4 | Approval stage by stage; no GPU spend beyond S0 without approval | §10 |
+| D5 | Pseudo-labels disabled | §5 |
+| R1 | Investigate the mismatch between meta-training (future test-output loss) and deployment (future held-out-demonstration loss), and show that the deployment signal predicts real improvement on unknown outputs: gate G-align | §4.1, §9 |
+| R2 | Separate the data used for proposing, verifying, and evaluating or updating the head: roles P, V and E | §3.3, §4, §6 |
+| R3 | Primary metrics are future-task accuracy and retention. Loops and confidence are secondary | §7 |
+| R4 | Measure proposal diversity and support dependence (collapse to a universal edit), with a universal-edit control U | §7.1 |
+| R5 | H-traj, H-notraj and H-final are required ablations | §3.2, §7 |
+| S0 | The S0 implementation plan is `reports/LOOPED_RSI_S0_PLAN.md`: an end-to-end prototype on ARC-Mini, Mac only. Awaiting approval | §9 |
 
 **Sources:**
 - the user's research-direction reset of 2026-12-31;
@@ -19,10 +35,12 @@ Date: 2026-12-31. Branch `design/looped-rsi`.
 
 **The proposal.** A **TRM-style looped reasoner** with a *slow* trunk θ and a *fast*, per-problem task state, plus three parts:
 1. **Conventional test-time adaptation** of the fast state on each new problem's demonstrations. We don't try to beat this.
-2. **An improvement head H_ψ.** It reads the model's own reasoning trajectories on the demonstrations, before and after adaptation, and proposes a **persistent** edit Δθ to the trunk. The edit is chosen so that **future, different** problems become easier.
-3. **A verifier.** It accepts the edit, keeps it on probation, or reverts it, using only demonstrations (the current problem's held-out demonstrations, earlier problems' demonstrations, and probation on the next problems). It never sees a test output.
+2. **An improvement head H_ψ.** It reads the model's own reasoning trajectories on the demonstrations (before and after adaptation) and on the test input (no output), and proposes a **persistent** edit Δθ to the trunk. The edit is chosen so that **future, different** problems become easier.
+3. **A verifier.** It accepts the edit, keeps it on probation, or reverts it, using only held-out demonstrations of *other* problems assigned the verification role: a buffer of past ones, and probation on the next ones. It never sees a test output. It never uses the current problem's own demonstrations as evidence, because those were the head's input (R2).
 
-**Learning that persists.** The persistent edits accumulate as the model meets unseen problems one at a time. The head is first trained with ground truth on training-split streams. At deployment it keeps training itself on the same objective, with test-answer losses replaced by losses on held-out demonstrations. That deployment-time self-update is the recursive step.
+**Learning that persists.** The persistent edits accumulate as the model meets unseen problems one at a time. The head is first trained with ground truth on training-split streams. At deployment it keeps training itself on the same objective. Test-answer losses are replaced by held-out demonstration losses of a *third*, disjoint set of problems (the head-evaluation role). That deployment-time self-update is the recursive step. It runs only if the demonstration signal is shown to predict real improvement on unknown outputs (gate G-align, §4.1).
+
+**Primary metrics:** accuracy on each new problem before its own edit, and retention. Loops and confidence are secondary.
 
 **Why this shape** (§1–2):
 - On ARC, small looped models work through massive *per-task gradient adaptation on the demonstrations*, not through rule induction in context [F]. Our own in-context rule induction failed on unfamiliar rules [E].
@@ -216,8 +234,10 @@ Then a preregistered confirmation on held-out ARC-AGI-1 tasks and transfer to AR
      - pooled z_t and y_t;
      - the halting logit.
 
-     These are computed in LOO form, so the token for demonstration i comes from a model adapted without demonstration i.
-  2. **Gradient tokens:** MEND-style (u, δ) factors of the LOO demonstration loss at the adapted state, for each trunk matrix (reusing `Capture`).
+     Revision 2 drops LOO folds as head inputs: they would cost one extra adaptation per demonstration. Leave-one-out stays only where the verifier needs held-out evidence (§3.3).
+
+     **1b. Test-input trajectory tokens:** the same per-loop statistics on the current test input, *without* an error map: predictions, confidence, the change in the answer between loops, and the halting logit. The output is unknown.
+  2. **Gradient tokens:** MEND-style (u, δ) factors of the demonstration loss at the adapted state, for each trunk matrix (reusing `Capture`).
   3. **Adaptation-result tokens:** the achieved fast-state change φ_τ − φ_0 and the loss reduction.
   4. **History tokens:** a memory of the last M edit outcomes (proposed norm, accepted or not, probation gain), plus statistics of the current accumulated drift ‖θ − θ_0‖.
 - **Network:**
@@ -225,33 +245,53 @@ Then a preregistered confirmation on held-out ARC-AGI-1 tasks and transfer to AR
   - Plus the Stage-1 mixing head, which combines the edit from gradient rows, parameter rows and previous-edit rows. This addresses the 39%-span limit: an AdamW update is only 39% inside the span of gradient and parameter rows [E].
   - The output is initialised to zero, and edits are capped (a safety cap whose binding rate is logged).
   - About 1–3M parameters.
-- **Ablations, all on the same network:**
+- **Required ablations (R5), all on the same network, meta-training and verifier:**
   - **H-traj:** all inputs.
-  - **H-notraj:** token types 2–4 only.
-  - **H-final:** final-loop state only, instead of the whole trajectory.
+  - **H-notraj:** token types 2–4 only, with no trajectory tokens of either kind.
+  - **H-final:** the final-loop state only, instead of the whole trajectory.
 
   These test the central hypothesis directly.
+- **Universal-edit control (R4):**
+  - **U:** the same network in `const` mode, which reads no task input. It is meta-trained with the same objective J.
+  - This repeats the lesson of C1 (7-PoC, 7SF), where a single constant edit beat every adaptive method [E].
+  - If H-traj does not beat U, any gain is generic, not task-conditioned.
 
 ### 3.3 Verifier V [D]
 
 The verifier starts **rule-based**: no learned verifier until we know which signals are reliable.
 
+**Data roles (R2).** Every task in a stream gets one fixed role for *evidence*, by sha256(uid ‖ stream seed): **V** (verification) or **E** (head evaluation), in proportion 1:1. The assignment is recorded with the stream.
+
+| data | used for | never used for |
+|---|---|---|
+| **P(τ)**: task τ's demonstrations and test input (no output) | proposing Δθ_τ (head inputs) and task τ's own adaptation | verifying Δθ_τ; evaluating or updating the head |
+| **V**: held-out demonstrations of role-V tasks other than τ (a buffer of past V tasks, and probation on the next V tasks) | accepting, rejecting or reverting Δθ_τ | head inputs for Δθ_τ; the head's self-update J_dep |
+| **E**: held-out demonstrations of role-E tasks | the head's self-update J_dep (S4) and head-level gating | accepting or rejecting individual edits |
+| **test outputs** of every task | evaluator only: the primary metrics and the alignment analysis (§4.1) | anything the system computes |
+
+**Held-out demonstration protocol** for a task used as V or E evidence:
+- One fixed demonstration h(σ) is held out: the last one, recorded.
+- The fast state is adapted on the other demonstrations, then demonstration h(σ) is scored: exact match and loss.
+- This uses no test output, and the held-out demonstration is never shown to the head while proposing Δθ_σ.
+
+Roles only decide which tasks may serve as *evidence* for which decision. Every task is still solved, submitted and used to propose.
+
 **Signals.** All are computable without test outputs.
 
-| id | signal | evidence | use |
-|---|---|---|---|
-| S1 | LOO demonstration exact and loss for the current task, with vs without Δθ (paired) | demonstration accuracy works for SOAR [F]; LOO is the TTT objective [F] | necessary condition |
-| S2 | adapt-and-LOO on a **buffer of previous tasks' demonstrations** (retention plus transfer to other tasks), paired with vs without Δθ | CoTTA forgetting [F]; our 4A/8 forgetting [E] | necessary: non-inferiority (retention) and the main acceptance evidence (gain) |
-| S3 | probation: the paired LOO-demonstration gain of the next k problems with vs without Δθ (a shadow model); revert if negative | PSV probation [E] | provisional acceptance becomes permanent |
-| S4 | agreement of the test answer across augmentations | product of experts / voting [F] | answer selection and filtering pseudo-labels, **not** edit acceptance |
-| S5 | loops to a stable correct LOO answer; compute cost of the edit | – | efficiency criterion (secondary) |
-| (logged only) | confidence, halting logit, stability | unsafe in 7V [E]; McGovern halting [F] | never used to accept |
+| id | signal | data | evidence | use |
+|---|---|---|---|---|
+| V1 | held-out demonstration score of a buffer of *past* V tasks, adapted with vs without Δθ_τ (paired); mean gain and the worst-task drop | V | CoTTA forgetting [F]; our 4A/8 forgetting [E] | necessary: retention not worse (margin δ_r), and gain > 0 |
+| V2 | probation: paired held-out demonstration gain on the *next* k V tasks, with vs without Δθ_τ (shadow model); revert if negative | V | PSV probation [E] | provisional acceptance becomes permanent |
+| V3 | agreement of the test answer across augmentations | P (test input only) | product of experts / voting [F] | answer selection only, **not** edit acceptance |
+| V4 | loops to a stable correct held-out answer; compute cost of the edit | V | – | secondary efficiency criterion |
+| (logged only) | current-task demonstration fit with vs without Δθ_τ | P | – | diagnostic only: it is proposal data, so never acceptance evidence (R2) |
+| (logged only) | confidence, halting logit, stability | P | unsafe in 7V [E]; McGovern halting [F] | never used to accept |
 
-**Acceptance rule:** accept provisionally if S1 is not worse, S2 retention is not worse (margin δ_r), and S2 gain is greater than 0. Make it permanent after S3.
+**Acceptance rule:** accept provisionally if V1 shows retention not worse (margin δ_r) and mean gain > 0. Make it permanent after V2; otherwise revert exactly.
 
 **Which signals to trust is measured, not assumed.** In S2 of the path (§9), every signal is logged on streams where the evaluator, and only the evaluator, holds test outputs. Its reliability is then measured: AUC for "the edit really helps later test accuracy" and for "the test answer is correct". Thresholds are frozen before the confirmation stream.
 
-**No reward for premature halting.** Loops enter only through S5 and only *given* correctness on LOO demonstrations.
+**No reward for premature halting.** Loops enter only through V4, and only *given* correctness on held-out demonstrations.
 
 ---
 
@@ -277,7 +317,7 @@ The verifier starts **rule-based**: no learned verifier until we know which sign
 
 **Update with the verifier:**
 
-  θ_{τ+1} = θ_τ + a_τ Δθ_τ,  a_τ = V(S1…S3) ∈ {0, 1}
+  θ_{τ+1} = θ_τ + a_τ Δθ_τ,  a_τ = V(V1, V2) ∈ {0, 1}, computed on role-V data only
 
 Probation can set a_τ back to 0 within k problems; the edits are recorded in the edit ledger.
 
@@ -297,13 +337,40 @@ An optional loop term rewards fewer loops to a correct answer, conditional on co
 
 This is the cotangent method already implemented and tested in HyperLoRA Stage 1 (exact for one step on the tiny model, with cosine 0.996 to the exact two-step gradient) [E].
 
-**Deployment objective: the recursive step.** This is the same J with every test loss L* replaced by the LOO demonstration loss L^LOO of the future problems:
+**Deployment objective: the recursive step.** This is the same J with every test loss L* replaced by the held-out demonstration loss L^hd of future **role-E** problems:
 
-  J_dep(ψ) = Σ_τ Σ_{σ=τ+1}^{τ+k} (L^LOO_σ(θ_τ + Δθ_τ) − L^LOO_σ(θ_τ)) + …
+  J_dep(ψ) = Σ_τ Σ_{σ ∈ E, τ<σ≤τ+k} (L^hd_σ(θ_τ + Δθ_τ) − L^hd_σ(θ_τ)) + …
 
-- It is computable at deployment once problems τ+1…τ+k have arrived. Its gradients come from the shadow and probation runs the verifier already performs.
-- ψ is updated online by first-order steps on J_dep, gated by the same verifier at the level of the head: a head update is kept only if it raises the next window's probation gains.
+Here L^hd_σ is the loss on σ's fixed held-out demonstration h(σ), after adapting on σ's other demonstrations.
+- It is computable at deployment once those role-E problems have arrived.
+- ψ is updated online by first-order steps on J_dep, gated at the level of the head on the *next* window of role-E tasks.
+- Role-V data, which accepts individual edits, never enters J_dep. Proposal data P never enters either (R2).
 - This makes ψ's learning rule a target of evaluation, not of hand design. Whether the improvement mechanism improves is then the measurable question N2.
+
+### 4.1 The objective mismatch, and how it is checked (R1)
+
+**The mismatch.** The head is meta-trained on L* (test-output loss of future tasks) but must operate on L^hd (held-out demonstration loss). Three things can go wrong [H]:
+1. **Different inputs:** test inputs in ARC are often larger or harder than the demonstrations.
+2. **Noise:** one held-out demonstration per task is a noisy unit.
+3. **Goodhart:** optimising L^hd, through acceptance and through J_dep, can raise it while L* falls. This is the failure "The Self-Improvement Problem" (2610.21646) argues is generic [F].
+
+**Measurements.** Logged on every stream where the evaluator holds test outputs: ARC-Mini, the ARC-AGI-1 training split, and the 200 development tasks. Never on confirmation tasks.
+- **M1, edit level.** For every proposed edit (accepted or not), against its matched shadow on the same future tasks:
+  - the demonstration-based gain ΔL^hd and the exact-match gain on held-out demonstrations;
+  - the evaluator-only true gain ΔL* and Δpass@2.
+  - Report: Spearman ρ, sign agreement, and precision and recall of "V1/V2 accept" for "true gain > 0".
+- **M2, head level.** The same comparison for head updates: J_dep vs J.
+- **M3, optimisation pressure** (stage S4). Track J (test-output) while ψ is optimised on J_dep. A rising J_dep with a flat or falling J is a detected Goodhart failure.
+- **M4, objective ablation** (stage S3; requires approval). One extra head meta-trained on J_dep (demonstrations only), compared with the head trained on J, both judged by test outputs. If they match, the mismatch is benign. If the J_dep head is worse, the gap is quantified.
+
+**Gate G-align** (preregistered before stage S2 runs):
+- On the development stream at stage S2 (conventional edits) and again at stage S3 (head edits):
+  - ρ(ΔL^hd, ΔL*) ≥ 0.3;
+  - the precision of acceptance for "true pass@2 gain ≥ 0" ≥ 0.7.
+- **If it fails:**
+  - the deployment-time self-update (stage S4, N2) is not run, because its only signal would not predict real improvement;
+  - the verifier rule is reported as not validated, and we return for a decision.
+- The thresholds are proposals for your review.
 
 ---
 
@@ -321,7 +388,7 @@ This is the cotangent method already implemented and tested in HyperLoRA Stage 1
    - Task-local AdamW adaptation, then the head's persistent proposals under the verifier and probation.
    - Optionally, the ψ self-update on J_dep (Stage S4 only).
    - Optionally, pseudo-labels:
-     - (x*_τ, ŷ*_τ) enters the replay buffer **only** if S4 agreement ≥ a threshold and the adapted model reproduces every held-out demonstration exactly;
+     - (x*_τ, ŷ*_τ) enters the replay buffer **only** if V3 agreement ≥ a threshold and the adapted model reproduces every held-out demonstration exactly;
      - it is weighted by agreement;
      - its precision is measured by the evaluator on the development stream and switched on only if precision ≥ a preregistered floor. It is off by default.
 
@@ -335,10 +402,12 @@ for each new problem τ in the stream (order fixed per seed):
                   ŷ*_τ = Vote_aug(R_θ,φ_τ(x*_τ))       # submitted to the evaluator (one submission per uid)
     2. observe:   Γ_τ, G_τ (trajectories and gradient factors on LOO demonstrations, before and after)
     3. propose:   Δθ_τ, Δφ0_τ = H_ψ(Γ_τ, G_τ, φ_τ−φ_0, M)
-    4. verify:    S1 (current LOO), S2 (buffer of earlier tasks: retention and transfer), cost
-                  → reject, or apply provisionally (θ ← θ+Δθ_τ) and open probation for k problems (S3, shadow without Δθ_τ)
+    4. verify:    V1 on the buffer of PAST role-V tasks (held-out demonstrations; retention and transfer), cost
+                  → reject, or apply provisionally (θ ← θ+Δθ_τ) and open probation for the next k role-V tasks (V2, shadow without Δθ_τ)
+                  (task τ's own demonstrations are proposal data: logged, never evidence)
     5. settle:    for open probations whose window has closed: make permanent if the paired gain is ≥ 0, otherwise revert exactly
-    6. (S4 only)  update ψ on J_dep from closed windows; keep the update only if the next window's probation gains do not fall
+    6. (stage S4 only) update ψ on J_dep from closed windows of role-E tasks; keep the update only if the next window's
+                  role-E gains do not fall (head evidence never comes from role-V tasks or from P)
     7. log:       compute spent on reasoning, adaptation, verification and the head; versions; every signal
 ```
 
@@ -359,21 +428,53 @@ for each new problem τ in the stream (order fixed per seed):
 | A2 continual-TTT | keep the task-local adaptation in the trunk, ungated | continual adaptation (expected to forget) |
 | A3 consolidation + verifier | Reptile step ε(θ_adapted − θ), verifier-gated | conventional persistence with the same verifier |
 | H-traj (frozen ψ) | head proposal, verifier-gated | N1 |
-| H-notraj / H-final | as H-traj, inputs ablated | the trajectory hypothesis |
+| H-notraj / H-final | as H-traj, inputs ablated (required, R5) | the trajectory hypothesis |
+| U | the same network in `const` mode (no task input), same objective and verifier | universal-edit control (R4) |
 | H-self | H-traj plus the ψ self-update on J_dep | N2 (recursion) |
 | (reference) offline multi-task TTT | batch training on all stream demonstrations at equal total compute | the upper reference for cross-task transfer; not a deployable arm |
 
-**Measures.** All are per position in the stream, in windows of 25 problems.
+**Primary metrics (R3).** Measured by the evaluator from test outputs the system never sees.
+- **P1, future-task accuracy.** pass@2 on each new problem τ, submitted *before* any edit derived from τ is applied:
+  - reported per stream position, in windows of 25, and for the second half of the stream;
+  - paired by task against A1 (reset-TTT) and A3 (conventional verified persistence);
+  - broken down by task category. ARC-AGI-1 has no official families, so the proxies are same-size vs size-changing output, grid-size bin, and number of demonstrations. ARC-Mini uses its families and levels.
+- **P2, retention.** Every 25 tasks, a fixed sample of earlier problems is re-solved with the current θ (fresh fast state). It is scored by the evaluator as *checkpoint receipts*: the system gets no feedback, and scores appear only in the final report. Retention = the score now minus the score when first solved.
+- **Claim condition:** primary differences are reported with 95% paired-bootstrap intervals over tasks and 3 stream orders. They are claimed only at **equal total compute** (reasoning + adaptation + verification + head).
+
+**Secondary metrics:**
+- loops to a stable correct answer;
+- confidence and calibration;
+- demonstration-based gains;
+- compute by component;
+- the alignment measures M1–M4 (§4.1);
+- the diversity measures (§7.1).
+
+Loops and confidence are never claims on their own.
 
 | criterion | measure |
 |---|---|
-| improves on unseen problems | pass@2 on problem τ (answered before τ's own edit) against position |
-| persists | the same, relative to A1 at matched positions; gain on problems after an edit |
-| fewer loops | loops to a stable correct answer (LOO and test) |
-| no test answer used | by construction: the evaluator holds y*; the system sees only the receipt |
-| retention | fixed anchor problems from earlier in the stream, re-scored at checkpoints |
-| the head improves itself | H-self − H-traj in later-window gains; the quality of later edits (probation-gain distribution) |
-| compute | totals for reasoning, adaptation, verification and the head; results at equal total compute |
+| improves on unseen problems | P1 against stream position |
+| persists | P1 relative to A1/A3, on problems after an accepted edit |
+| no test answer used | by construction: the evaluator holds y*; the system sees receipts only (tests in S0) |
+| retention | P2 |
+| fewer loops | secondary: loops to a stable correct answer |
+| the head improves itself | H-self − H-traj on P1 in later windows; quality of later edits (V2 gain distribution); M3 |
+| compute | the claim condition above |
+
+### 7.1 Proposal diversity and support dependence (R4)
+
+Logged for every proposal, accepted or not:
+- **Diversity:**
+  - pairwise cosine between proposed Δθ across tasks, overall and per matrix (distribution, mean);
+  - cosine between successive *accepted* edits;
+  - participation ratio (effective rank) of the stacked proposals over windows of 25.
+- **Support dependence (swap test).** At every role-V task, the head also produces Δθ' from an earlier task's inputs, which is mismatched. Both are scored on the same V1 buffer. Reported:
+  - the own-minus-mismatched gain;
+  - cos(Δθ, Δθ').
+- **Universal-edit control:**
+  - the U arm (§3.2);
+  - a post-hoc "mean proposal" edit applied with the same verifier.
+- **Collapse flag.** Raised if mean pairwise cosine > 0.95, participation ratio < 2, or own − mismatched gain ≤ 0 (CI includes 0). It is reported, not hidden. A collapsed head cannot support N1, whatever its P1.
 
 **Statistics:** paired by problem, 3 seeds of stream order. Every report states "not demonstrated under the tested conditions" where a result is negative.
 
@@ -415,12 +516,12 @@ It runs end to end on ARC-Mini v3 streams first, which are cheap, small and have
 
 | stage | what | gate / stop rule | compute (§10) |
 |---|---|---|---|
-| **S0** setup | download ARC-AGI-1/2 JSON into the evaluator; port TRM-lite; tests (overfit one task; exact LOO accounting; revert is exact; the system never sees y*); profile on Mac and on the 4090 | all tests pass; measured step times replace the estimates in §10 | Mac only; about 0 GPU |
-| **S1** base | pretrain the base (§5.1) | **gate B:** A1 (reset-TTT) on the development stream reaches pass@2 ≥ a floor fixed now (proposal: ≥ 8% on ARC-AGI-1 development tasks), with A1 − A0 > 0. **If it fails: stop and report; no open-ended base work** | 8–12 GPU-h |
-| **S2** persistence premise and signals | A1, A2 and A3 on the development stream, with every verifier signal logged | report: does verified conventional persistence (A3) beat A1 on later problems? which signals predict a real gain (AUC)? Freeze the verifier rule | 6–8 GPU-h |
-| **S3** improvement head | meta-train ψ (J) on training-split streams; deploy frozen H-traj, H-notraj and H-final on the development stream | **first scientific result:** N1 = H-traj − A3 on later problems at equal compute (paired); trajectory ablation | 8–12 GPU-h |
-| **S4** recursion | H-self vs H-traj, same stream and compute | N2 = H-self − H-traj | 3–5 GPU-h |
-| **confirmation** | preregistered: the best arm vs A1/A3 on the confirmation stream (run once); ARC-AGI-2 public evaluation transfer (run once) | as preregistered | 4–6 GPU-h |
+| **S0** end-to-end prototype | the full architecture working end to end on ARC-Mini, plus ARC-AGI-1 ingestion and the recorded development/confirmation split: `reports/LOOPED_RSI_S0_PLAN.md` | every S0 acceptance test passes (that plan, §5); measured Mac step times; no rental | Mac only; 0 rental |
+| **S1** base | pretrain the base (§5.1) on the ARC-AGI-1 training split + ARC-Mini v3 base. ConceptARC only if separately approved; it is not part of D1 | **gate B (D3):** A1 (reset-TTT) on the 200 development tasks reaches pass@2 ≥ 8%, with A1 > A0 (paired, 95% bootstrap CI over tasks), reported with the category breakdown (§7). **If it fails: stop and report; no open-ended base work** | 8–12 GPU-h |
+| **S2** persistence premise and signals | A1, A2 and A3 on the development stream, with every verifier signal and M1 logged | report: does verified conventional persistence (A3) beat A1 on P1/P2? **gate G-align** (§4.1) on conventional edits. Freeze the verifier rule | 6–8 GPU-h |
+| **S3** improvement head | meta-train ψ (J) on ARC-AGI-1-training-split streams (disjoint meta-train and meta-validation streams); deploy frozen H-traj, H-notraj, H-final and U on the development stream; M4 if approved | **first scientific result:** N1 = H-traj − A3 on P1/P2 at equal compute (paired); trajectory ablations; U control; diversity and support dependence (§7.1); G-align on head edits | 8–12 GPU-h |
+| **S4** recursion | H-self vs H-traj, same stream and compute; runs only if G-align passed | N2 = H-self − H-traj on P1/P2; M3 (Goodhart check) | 3–5 GPU-h |
+| **confirmation** | preregistered: the best arm vs A1/A3 on the 200 sealed confirmation tasks (run once); ARC-AGI-2 public evaluation transfer (run once; downloaded only at this stage) | as preregistered | 4–6 GPU-h |
 
 **The earliest result that settles anything is the end of S3.** S2 is required anyway: it supplies the conventional persistent control and the verifier, and it answers whether *any* persistence helps on ARC. Akyürek's shared adapter suggests it may not [F].
 
@@ -438,7 +539,7 @@ These are estimates [H]; S0 replaces them with measurements.
 | item | estimate |
 |---|---|
 | base, d = 256, about 600 pretraining tasks (D1) × 100 augmentations, deep supervision | about 1/40 of TRM's FLOPs → about 4–7 H100-h → **8–12 RTX 4090-h**. On the M5 alone, about 1–2 weeks: impractical |
-| per-task adaptation | K = 100 AdamW steps, batch 32 augmented LOO samples of 900 tokens, n = 6, T = 3: about 0.3 s per step on the 4090 → about 30 s per problem. Verification (S1 + S2 on 4 buffer tasks × 20 steps, plus probation shadows) adds about ×1.5 → **about 45 s per problem** |
+| per-task adaptation | K = 100 AdamW steps, batch 32 augmented demonstration samples of 900 tokens, n = 6, T = 3: about 0.3 s per step on the 4090 → about 30 s per problem. Verification (V1 on 4 buffer tasks × 20 steps, plus V2 probation shadows) adds about ×1.5 → **about 45 s per problem** |
 | one 200-problem development stream per arm | about 2.5 h on the 4090 (the ARC-Mini stream is about 4× cheaper: grids of 15×15 or smaller) |
 | S2 (3 arms), S3 (meta-training about 4 h + 3 arms), S4 (1–2 arms), confirmation (3 arms on 200 + ARC-AGI-2 120) | see §9; **about 30–45 RTX 4090-h in total, about $14–20** |
 
@@ -455,7 +556,7 @@ These are estimates [H]; S0 replaces them with measurements.
 
 1. **Base capability under our leakage rule.** There is no published result for a TRM-style model trained without evaluation demonstrations and then adapted per task. ARC Prize's guess of about 21% is speculative [F]. Gate B guards against an indefinite detour [H].
 2. **Persistence may hurt on ARC.** The shared adapter cost 5 points [F], and our HyperLoRA interference points the same way [E]. If A3 cannot beat A1 at S2, N1 has strong headwinds. That would be a publishable negative under the stated conditions, not a reason to change the objective.
-3. **LOO with 2–3 demonstrations is a weak signal.** Many ARC tasks have 2–4 pairs. S1 can be noisy; S2 and S3 carry the acceptance evidence.
+3. **One held-out demonstration per task is a weak signal.** Many ARC tasks have 2–4 pairs. Each V/E task contributes one noisy unit, so evidence must pool over many tasks (V1 buffer, V2 probation). Gate G-align (§4.1) tests whether this signal tracks real improvement.
 4. **The head may collapse to one direction,** as H1, Task 8 and 9E did [E]. Monitor: cosine between successive accepted edits, and support-dependence (a shuffled-task control).
 5. **Recursion (N2)** inherits the collapse modes of self-reward [F]. It is gated at head level by later probation gains, and D − C has been ≈ 0 before [E].
 6. **The test answer must never leak** through pseudo-labels or answer submission. Pseudo-labels stay off unless their measured precision passes.
@@ -463,31 +564,21 @@ These are estimates [H]; S0 replaces them with measurements.
 
 ---
 
-## 12. Decisions needed from the user
+## 12. Decisions (recorded 2026-12-31) and open items
 
-- **D1. Data rule.** The frozen v2 rule keeps ARC-AGI-1 out of pretraining and meta-training.
-  - **Option I (rule kept):**
-    - pretraining: ARC-Mini v3 base (+ ConceptARC, if allowed);
-    - head meta-training: ARC-Mini v3 streams;
-    - development stream: ARC-AGI-1 *training* split;
-    - confirmation: ARC-AGI-1 *evaluation* split;
-    - transfer: ARC-AGI-2 public evaluation.
-    - Clean, but the base will probably be weak (our ARC-Mini → unfamiliar transfer was 0.3% [E]).
-  - **Option II (rule revised):**
-    - pretraining and head meta-training: ARC-AGI-1 *training* split (+ ConceptARC + ARC-Mini v3);
-    - deployment: ARC-AGI-1 *evaluation* split, divided now into development (200) and confirmation (200), with the seed recorded;
-    - transfer: ARC-AGI-2 public evaluation.
-    - ARC-AGI-2 *training* is not used in either option: it contains ARC-AGI-1 evaluation tasks [F].
-    - This is the standard practice (TRM/HRM minus evaluation demonstrations) and gives a far stronger base. **Recommended**, but it is your rule to change.
-- **D2. Base implementation.**
-  - **(a) Port TRM's model file** (MIT) behind our interfaces (instrumentation, `AdaptableLinear`, evaluator). **Recommended.**
-  - **(b) Extend `LoopedReasoner`.**
-- **D3. Gate B floor.** Proposed: pass@2 ≥ 8% for A1 on the development stream, with A1 > A0. A failure stops the programme for review.
-- **D4. Compute.** About 30–45 RTX 4090-h (about $14–20) for the full path, against about $1.33 of rental credit left. S0 is free (Mac).
-  - Approval could be per stage:
-    - S1 about $4–6;
-    - S2 about $3;
-    - S3 about $4–6;
-    - S4 about $2;
-    - confirmation about $2–3.
-- **D5. Pseudo-labels.** Off by default; on only if measured precision passes (proposal: ≥ 0.9 on the development stream).
+**Decided by the user:**
+- **D1, Option II.** ARC-AGI-1 *training* split for base pretraining and head meta-training. ARC-AGI-1 *evaluation* split into 200 development and 200 untouched confirmation tasks:
+  - The split is made at ingestion: sort the task ids, shuffle with a fixed seed, recorded with sha256 of every file.
+  - Confirmation tasks are sealed, including their visible parts.
+  - ARC-AGI-2 *training* is never used, because it contains ARC-AGI-1 evaluation tasks. ARC-AGI-2 public evaluation is used once, for transfer.
+- **D2, Option A.** Port TRM's MIT-licensed model behind our instrumentation, keeping its licence notice. No checkpoint trained on evaluation demonstrations is reused.
+- **D3.** Gate B: pass@2 ≥ 8% with A1 > A0, reported with uncertainty and the category breakdown.
+- **D4.** Stage-by-stage approval; no GPU spending beyond S0 without approval.
+- **D5.** Pseudo-labels disabled.
+
+**Open items, to be decided when the relevant stage is proposed:**
+- the G-align thresholds (§4.1);
+- the M4 objective ablation (one extra meta-training run at S3);
+- whether ConceptARC may be added to base pretraining.
+
+The original option texts are in revision 1 (commit e4afc37).
