@@ -1,0 +1,26 @@
+{
+ "arm": "adamw",
+ "state": "none",
+ "window": 1,
+ "stride": 1,
+ "train_units": [
+  300
+ ],
+ "eval_units": [],
+ "meta_lr": 0.001,
+ "d": 128,
+ "updates": 6,
+ "cap": 0.01,
+ "tiny": false,
+ "budget": {
+  "chunks": 4,
+  "chunk": 16,
+  "updates": 6,
+  "batch": 8,
+  "n_iid": 16,
+  "n_ood": 16
+ },
+ "gen_params": 0,
+ "lora_params": 3440640,
+ "started": "2026-12-31T20:03:23"
+}

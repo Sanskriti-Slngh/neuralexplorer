@@ -1,0 +1,47 @@
+{
+ "concepts": [
+  {
+   "ci": 0,
+   "phase": "train",
+   "unit": 300,
+   "family": "code",
+   "kind": "kit",
+   "curve": [
+    [
+     24,
+     0.0,
+     0.0
+    ]
+   ],
+   "final_iid": 0.0,
+   "final_ood": 0.0,
+   "aulc_iid": null,
+   "aulc_ood": null,
+   "shadow_drift": 4.272442311048508e-08,
+   "param_rms_max": 0.013838448420381481,
+   "finite": true,
+   "seconds": 14.5
+  }
+ ],
+ "meta_steps": 0,
+ "timing": {
+  "learner_grad": 3.84,
+  "gen_forward": 0.0,
+  "apply": 0.55,
+  "look_grad": 0.0,
+  "look_loss": 1.8,
+  "meta_backward": 0.0,
+  "scoring": 5.77,
+  "checks": 0.56
+ },
+ "wall_s": 19.2,
+ "peak_memory_gb": 5.839,
+ "counters": {
+  "train_tokens": 33536,
+  "updates": 24,
+  "gen_tokens": 1770,
+  "train_s": 3.8328394033014774,
+  "eval_s": 5.76824825303629
+ },
+ "passes": 24
+}

@@ -1,0 +1,3 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 170.32it/s]
+[normgrad train c0 code/kit] curve [(24, 0.0, 0.0)] drift 4.27e-08 14.5 s
+{"timing": {"learner_grad": 3.84, "gen_forward": 0.0, "apply": 0.55, "look_grad": 0.0, "look_loss": 1.8, "meta_backward": 0.0, "scoring": 5.77, "checks": 0.56}, "wall_s": 19.2, "peak_gb": 5.839}

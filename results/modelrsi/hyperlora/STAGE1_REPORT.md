@@ -177,3 +177,88 @@ End-of-concept accuracy (iid+ood mean) / mean post-update lookahead loss:
 - no momentum in Stage 1 (no state and no previous-edit input).
 
 The last two are what Stage 2's state and previous-edit inputs add.
+
+---
+
+## Addendum (2026-12-31, GPU session 2): completed Stage 1 evaluation, span probe, measured Stage 2 timing
+
+**Runs:**
+- **Stage 1 completion:** the generator and constant-edit arms were rerun **one process at a time**, using the exact Stage 1 code (commit 25ca447). The runs are `stage1/gen_seq` and `stage1/const_seq`.
+  - Both finished all 18 concepts with no faults.
+  - The AdamW, AdamW-2× and no-edit runs from session 1 were already complete; they are combined in `stage1_completed/` (symlinks; `analysis.json`).
+  - The crashed partial runs stay as recorded.
+- **Rental:** 11:42–12:15 PST, about 33 min, about $0.25. The span probe's CPU linear algebra took 11 min of it. Experiment total about $0.51; overall rental about $3.46.
+
+### A. Frozen generator on the 6 held-out `gen_select` concepts (equal steps)
+
+| arm | final accuracy (mean) | AULC | retention at stream end | mean lookahead loss |
+|---|---|---|---|---|
+| **gen (frozen)** | **0.00** (0 on all 6) | 0.015 | 0.00 | **1.24** (0.46 → 2.22 across concepts) |
+| constant edit | 0.00 | 0.000 | 0.00 | 11.3 |
+| AdamW | 0.44 | 0.180 | 0.19 | 0.098 |
+| AdamW-2× | 0.39 | 0.175 | 0.18 | 0.088 |
+| no edit | 0.00 | 0.000 | 0.00 | 1.00 |
+
+**Paired over the 6 concepts:**
+
+| comparison | result |
+|---|---|
+| gen − constant, lookahead loss | −10.1 [−12.6, −7.6] |
+| gen − no edit, lookahead loss | +0.24 [−0.21, +0.63]: no better than no edit; on average worse |
+| gen − AdamW, accuracy | −0.44 [−0.74, −0.15] |
+| gen − AdamW, AULC | −0.16 [−0.33, −0.02] |
+
+**Why the loss is no better than no edit** (measured; the cause is a hypothesis):
+- **Each pass helps:** the frozen generator's per-pass gain on unseen training examples is positive in every concept, 0.01–0.14 per pass (AdamW about 0.05).
+- **Each new concept starts badly:** first-chunk lookahead loss is 2.2–3.6, against about 1.0 for the untrained model.
+- **The edits are small and fixed in size:** RMS about 1.5e-4 throughout, so 24 passes don't recover.
+- **Hypothesis:** the adapter the generator carries forward harms new concepts (interference), and the generator's learned step scale is too small to overcome it. Not established.
+
+**Input dependence** (24 checks, the first pass of every evaluation chunk):
+- the learner's own edit gains +0.167 [+0.06, +0.31];
+- an edit built from an earlier concept's inputs *loses* 0.143 [−0.21, −0.08];
+- the two edits have cosine 0.92: mostly a shared direction, plus an input-specific part that decides whether the step helps or hurts.
+
+**Loss vs accuracy:** Spearman −0.66 across (arm, concept) pairs. Lower loss goes with higher accuracy, but the generator's loss never got low enough for any held-out accuracy.
+
+**Run-to-run variation:** the sequential gen training phase gave accuracy 0.112 and loss 0.52, against 0.128 and 0.37 in the concurrent session-1 run on the same stream.
+
+**Equal compute:**
+- **Training phase:** gen's training compute was 123 s at isolated per-pass costs, against AdamW-2×'s 100 s. AdamW-2× is far ahead: 0.51 vs 0.11 accuracy.
+- **Evaluation phase:** frozen gen costs about AdamW's per pass (about 0.20 s), so the equal-steps comparison above is also equal-compute.
+
+**Stage 1 conclusion:**
+- **Implementation milestone met:** generation is beneficial and input-dependent at the one-step level.
+- **A frozen one-shot generator does not transfer** to new concepts within a continuing learner. Its held-out performance is no better than no training, and far below AdamW.
+
+### B. Mixing-span probe (RTX 4090; AdamW on gen_zoo 300 math/ops; 24 passes; same trajectory for every threshold)
+
+This is the share of an AdamW update inside the row span the **mixing head** can combine. It excludes the free head and uses AdamW's *own* previous update or first moment, so it measures the mixing span, not full generator capacity.
+
+| span | SVD, rel. threshold 1e-10 | SVD, 1e-6 | unpivoted QR | Mac (first run, QR) |
+|---|---|---|---|---|
+| Stage 1: parameter + gradient rows | **0.398** | 0.398 | 0.398 | 0.389 |
+| + AdamW's own previous update | **0.881** | 0.881 | 0.880 | 0.869 |
+| + AdamW's first moment m | **0.572** | 0.571 | 0.572 | 0.569 |
+
+- **Not sensitive to the threshold.**
+- **QR and SVD agree:** they differ by < 1e-3 on this data.
+- **Mac vs CUDA:** the Mac figures (39%, 87%) differ from CUDA by about 0.01 (backend numerics).
+
+### C. Measured Stage 2 cost (isolated, RTX 4090; `stage2_timing/`)
+
+| per pass (s) | persist | reset | AdamW | normalised gradient |
+|---|---|---|---|---|
+| learner forward+backward | 0.171 | 0.158 | 0.159 | 0.160 |
+| lookahead forward+backward (training only) | 0.163 | 0.147 | – | – |
+| generator forward | 0.028 | 0.026 | – | – |
+| meta-backward (0.55 s per 8-pass window) | 0.069 | 0.066 | – | – |
+| optimizer / apply | 0.005 | 0.004 | 0.042 | 0.023 |
+| **training compute per pass** | **0.435** | **0.401** | **0.201** | **0.183** |
+| wall per training concept (24 passes, 1 score) | 17.4 s | 18.3 s | 11.4 s | 14.5 s |
+| peak memory | 7.1 GB | 7.2 GB | 5.9 GB | 5.8 GB |
+
+**Equal measured compute:**
+- **Training phase:** the generator's training compute is about 2.2× AdamW's per pass, so the equal-compute AdamW arm takes **13 updates per chunk**. Its training-phase compute is 1,152 × 13/6 × 0.201 ≈ 502 s, against persist's 1,152 × 0.435 ≈ 501 s.
+- **Evaluation phase:** a frozen generator pass (about 0.20 s) costs about the same as an AdamW pass, so plain AdamW is the equal-compute reference there.
+- **Curves:** the per-pass cumulative measured training seconds (`t_train`) give loss and accuracy against compute.

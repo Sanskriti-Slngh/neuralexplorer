@@ -1,0 +1,4 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 189.25it/s]
+[gen train c0 code/kit] curve [(24, 0.0, 0.0)] drift 1.38e-08 18.8 s
+[gen train c1 algo/graph] curve [(48, 0.0, 0.0)] drift 3.38e-08 17.8 s
+{"timing": {"learner_grad": 7.56, "gen_forward": 1.26, "apply": 0.21, "look_grad": 7.04, "look_loss": 0.94, "meta_backward": 3.17, "scoring": 10.49, "checks": 1.16}, "wall_s": 41.3, "peak_gb": 7.246}

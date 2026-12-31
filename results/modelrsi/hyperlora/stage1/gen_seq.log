@@ -1,0 +1,20 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 193.17it/s]
+[gen train c0 code/kit] curve [(24, 0.06, 0.0)] drift 2.44e-08 24.8 s
+[gen train c1 algo/graph] curve [(48, 0.0, 0.0)] drift 5.80e-08 25.4 s
+[gen train c2 math/ops] curve [(72, 0.06, 0.0)] drift 1.58e-07 20.5 s
+[gen train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 3.39e-07 19.8 s
+[gen train c4 code/kit] curve [(120, 0.0, 0.0)] drift 5.68e-07 25.2 s
+[gen train c5 math/seq] curve [(144, 0.06, 0.12)] drift 5.77e-07 16.3 s
+[gen train c6 algo/pipe] curve [(168, 0.0, 0.0)] drift 8.36e-07 22.3 s
+[gen train c7 code/kit] curve [(192, 0.12, 0.0)] drift 1.02e-06 19.1 s
+[gen train c8 math/digits] curve [(216, 0.62, 0.0)] drift 1.05e-06 14.5 s
+[gen train c9 code/kit] curve [(240, 0.81, 0.56)] drift 1.22e-06 17.9 s
+[gen train c10 algo/dp] curve [(264, 0.0, 0.06)] drift 1.86e-06 17.8 s
+[gen train c11 math/ops] curve [(288, 0.19, 0.0)] drift 2.13e-06 15.3 s
+[gen eval c12 math/ops] curve [(0, 0.06, 0.06), (294, 0.19, 0.06), (300, 0.0, 0.0), (306, 0.0, 0.0), (312, 0.0, 0.0)] drift 2.40e-06 37.6 s
+[gen eval c13 algo/graph] curve [(0, 0.0, 0.0), (318, 0.0, 0.0), (324, 0.0, 0.0), (330, 0.0, 0.0), (336, 0.0, 0.0)] drift 2.28e-06 39.1 s
+[gen eval c14 code/kit] curve [(0, 0.0, 0.0), (342, 0.0, 0.0), (348, 0.0, 0.0), (354, 0.0, 0.0), (360, 0.0, 0.0)] drift 2.72e-06 42.7 s
+[gen eval c15 code/kit] curve [(0, 0.0, 0.0), (366, 0.0, 0.0), (372, 0.0, 0.0), (378, 0.0, 0.0), (384, 0.0, 0.0)] drift 2.43e-06 43.0 s
+[gen eval c16 algo/dp] curve [(0, 0.0, 0.0), (390, 0.0, 0.0), (396, 0.0, 0.0), (402, 0.0, 0.0), (408, 0.0, 0.0)] drift 2.79e-06 39.3 s
+[gen eval c17 math/seq] curve [(0, 0.0, 0.0), (414, 0.0, 0.0), (420, 0.0, 0.0), (426, 0.0, 0.0), (432, 0.0, 0.0)] drift 2.93e-06 38.7 s
+{"timing": {"learner_grad": 68.43, "gen_forward": 9.17, "apply": 2.13, "look_grad": 41.35, "look_loss": 11.77, "meta_backward": 14.89, "scoring": 237.58, "checks": 1.79}, "wall_s": 515.3, "peak_gb": 6.946}

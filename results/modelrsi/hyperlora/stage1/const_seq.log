@@ -1,0 +1,20 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 375.07it/s]
+[const train c0 code/kit] curve [(24, 0.0, 0.0)] drift 8.00e-09 19.7 s
+[const train c1 algo/graph] curve [(48, 0.0, 0.0)] drift 1.45e-08 20.0 s
+[const train c2 math/ops] curve [(72, 0.0, 0.0)] drift 4.65e-08 17.3 s
+[const train c3 algo/dp] curve [(96, 0.0, 0.0)] drift 8.76e-08 19.1 s
+[const train c4 code/kit] curve [(120, 0.0, 0.0)] drift 1.49e-07 20.9 s
+[const train c5 math/seq] curve [(144, 0.0, 0.0)] drift 1.89e-07 18.0 s
+[const train c6 algo/pipe] curve [(168, 0.0, 0.0)] drift 3.05e-07 18.9 s
+[const train c7 code/kit] curve [(192, 0.0, 0.0)] drift 3.81e-07 21.4 s
+[const train c8 math/digits] curve [(216, 0.0, 0.0)] drift 4.15e-07 17.5 s
+[const train c9 code/kit] curve [(240, 0.0, 0.0)] drift 4.61e-07 20.5 s
+[const train c10 algo/dp] curve [(264, 0.0, 0.0)] drift 5.52e-07 18.5 s
+[const train c11 math/ops] curve [(288, 0.0, 0.0)] drift 7.39e-07 18.3 s
+[const eval c12 math/ops] curve [(0, 0.0, 0.0), (294, 0.0, 0.0), (300, 0.0, 0.0), (306, 0.0, 0.0), (312, 0.0, 0.0)] drift 1.95e-06 38.6 s
+[const eval c13 algo/graph] curve [(0, 0.0, 0.0), (318, 0.0, 0.0), (324, 0.0, 0.0), (330, 0.0, 0.0), (336, 0.0, 0.0)] drift 3.31e-06 39.6 s
+[const eval c14 code/kit] curve [(0, 0.0, 0.0), (342, 0.0, 0.0), (348, 0.0, 0.0), (354, 0.0, 0.0), (360, 0.0, 0.0)] drift 4.74e-06 40.7 s
+[const eval c15 code/kit] curve [(0, 0.0, 0.0), (366, 0.0, 0.0), (372, 0.0, 0.0), (378, 0.0, 0.0), (384, 0.0, 0.0)] drift 6.37e-06 41.4 s
+[const eval c16 algo/dp] curve [(0, 0.0, 0.0), (390, 0.0, 0.0), (396, 0.0, 0.0), (402, 0.0, 0.0), (408, 0.0, 0.0)] drift 9.06e-06 38.6 s
+[const eval c17 math/seq] curve [(0, 0.0, 0.0), (414, 0.0, 0.0), (420, 0.0, 0.0), (426, 0.0, 0.0), (432, 0.0, 0.0)] drift 1.18e-05 38.3 s
+{"timing": {"learner_grad": 68.03, "gen_forward": 7.74, "apply": 2.03, "look_grad": 40.81, "look_loss": 10.91, "meta_backward": 12.69, "scoring": 252.6, "checks": 1.73}, "wall_s": 503.2, "peak_gb": 6.584}

@@ -1,0 +1,15 @@
+=== stage2 timing persist gen Thu Dec 31 20:01:34 UTC 2026
+exit 0 Thu Dec 31 20:02:15 UTC 2026
+{"timing": {"learner_grad": 8.19, "gen_forward": 1.34, "apply": 0.22, "look_grad": 7.83, "look_loss": 0.97, "meta_backward": 3.29, "scoring": 6.45, "checks": 1.22}, "wall_s": 39.1, "peak_gb": 7.14}
+=== stage2 timing reset gen Thu Dec 31 20:02:15 UTC 2026
+exit 0 Thu Dec 31 20:02:58 UTC 2026
+{"timing": {"learner_grad": 7.56, "gen_forward": 1.26, "apply": 0.21, "look_grad": 7.04, "look_loss": 0.94, "meta_backward": 3.17, "scoring": 10.49, "checks": 1.16}, "wall_s": 41.3, "peak_gb": 7.246}
+=== stage2 timing none normgrad Thu Dec 31 20:02:58 UTC 2026
+exit 0 Thu Dec 31 20:03:18 UTC 2026
+{"timing": {"learner_grad": 3.84, "gen_forward": 0.0, "apply": 0.55, "look_grad": 0.0, "look_loss": 1.8, "meta_backward": 0.0, "scoring": 5.77, "checks": 0.56}, "wall_s": 19.2, "peak_gb": 5.839}
+=== stage2 timing none adamw Thu Dec 31 20:03:18 UTC 2026
+exit 0 Thu Dec 31 20:03:35 UTC 2026
+{"timing": {"learner_grad": 3.81, "gen_forward": 0.0, "apply": 1.01, "look_grad": 0.0, "look_loss": 1.78, "meta_backward": 0.0, "scoring": 2.19, "checks": 0.4}, "wall_s": 15.9, "peak_gb": 5.866}
+=== span probe (SVD, with the QR version alongside) Thu Dec 31 20:03:35 UTC 2026
+{"stage1_svd": 0.397741626970512, "stage1_svd1e-6": 0.397741626970512, "stage1_qr": 0.3976488994303476, "stage2_prev_own_svd": 0.8805685614669597, "stage2_prev_own_svd1e-6": 0.8805685614669597, "stage2_prev_own_qr": 0.8804758339267952, "stage2_momentum_svd": 0.5718299938212857, "stage2_momentum_svd1e-6": 0.5713335828069782, "stage2_momentum_qr": 0.571728722100252}
+=== done Thu Dec 31 20:14:42 UTC 2026
