@@ -31,7 +31,7 @@ from srsi_lrsi.fast_state import _batch, adapt, ds_loss
 from srsi_lrsi.trajectory import N_SCAL, featurise
 
 MODES = ("traj", "notraj", "final", "const")
-N_HIST, HIST_DIM = 8, 4
+N_HIST, HIST_DIM = 8, 4   # history row: log proposal norm, V1 provisional flag, probation commit(+1)/revert(-1), position
 
 
 def _grads(model, task, e_tau, device):

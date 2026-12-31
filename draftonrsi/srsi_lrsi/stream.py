@@ -94,7 +94,7 @@ class Stream:
 
     def _decide(self, key, computed):
         """Replay hook: the isolation test substitutes earlier decisions (a sanctioned channel from h)."""
-        if self.replay is not None:
+        if self.replay is not None and key in self.replay.get("decisions", {}):
             return self.replay["decisions"][key]
         return computed
 
@@ -103,34 +103,40 @@ class Stream:
 
     # ------------------------------------------------------------ one task
     def step(self, pos):
+        t_step = time.perf_counter()
         uid = self.uids[pos]
-        task = self.source.load(uid)
+        with self.timer("load"):
+            task = self.source.load(uid)
         self.tasks[uid] = task
         role = self.role(uid)
         rec = {"pos": pos, "uid": uid, "role": role, "order": []}
         dep = self.deployed()
-        self.ledger.materialise(dep)
-        rec.update(deployed_vid=dep, deployed_hash=self.ledger.weight_hash())
+        with self.timer("ledger"):
+            self.ledger.materialise(dep)
+            rec.update(deployed_vid=dep, deployed_hash=self.ledger.weight_hash())
 
         # 3-4: learner side
         with self.timer("adaptation"):
             e_tau, alog, obs = observe(self.model, task, K=self.cfg["K"], seed=FS.seed_of("task", uid), device=self.device)
         with self.timer("reasoning"):
             att = FS.solve(self.model, e_tau, task.test_inputs, n_aug=self.cfg["n_aug"], seed=FS.seed_of("solve", uid), device=self.device)
-        self.port.submit(uid, att)
+            self.port.submit(uid, att)
         rec["order"].append("submitted")
-        rec.update(adapt_loss=[alog["loss"][0], alog["loss"][-1]], e_digest=_h(e_tau), attempts_digest=_att_digest(att),
-                   head_input_digest=digest_inputs(obs, self.hist))
+        with self.timer("bookkeeping"):
+            rec.update(adapt_loss=[alog["loss"][0], alog["loss"][-1]], e_digest=_h(e_tau), attempts_digest=_att_digest(att),
+                       head_input_digest=digest_inputs(obs, self.hist))
 
         # 5: propose
         with self.timer("head"):
             self.head.set_weight_norms(self.model)
             with torch.no_grad():
                 A, B, info = self.head(obs, self.hist)
-        vid = self.ledger.propose(A, B, step=pos, meta={"uid": uid, "pos": pos})
-        self.ledger.materialise(dep)
-        fe = flat_edit(A, B)
-        self.edits.append(fe.cpu())
+        with self.timer("ledger"):
+            vid = self.ledger.propose(A, B, step=pos, meta={"uid": uid, "pos": pos})
+            self.ledger.materialise(dep)
+        with self.timer("bookkeeping"):
+            fe = flat_edit(A, B)
+            self.edits.append(fe.cpu())
         rec["order"].append("proposed")
         rec.update(proposal_vid=vid, proposal_norm=float(fe.norm()), proposal_digest=_h(fe), cap_bound=sum(info["bound"]))
         self.props[pos] = {"obs": obs, "vid": vid, "uid": uid, "hist": self.hist.clone()}
@@ -192,15 +198,21 @@ class Stream:
             self.ledger.materialise(self.deployed())
 
         # 8-10
+        t_book = time.perf_counter()
         if role == "V":
             self.verifier.add(task)
+        # history tokens carry DECISIONS only (the sanctioned channel), never gains or scores computed from reserved targets
         acc = 1.0 if (rec["v1"]["decision"] == "provisional") else 0.0
-        self._push_hist([math.log10(rec["proposal_norm"] + 1e-12) / 10, acc, float(rec["v1"].get("mean_gain", 0.0)), pos / max(1, len(self.uids))])
+        settled = (1.0 if rec["settle"]["commit"] else -1.0) if "settle" in rec else 0.0
+        self._push_hist([math.log10(rec["proposal_norm"] + 1e-12) / 10, acc, settled, pos / max(1, len(self.uids))])
+        self.timer.t["bookkeeping"] = self.timer.t.get("bookkeeping", 0.0) + time.perf_counter() - t_book
         if (pos + 1) % self.cfg["retention_every"] == 0:
-            rec["retention"] = self._retention(pos)
-        rec["timing"] = dict(self.timer.t)
+            with self.timer("retention"):
+                rec["retention"] = self._retention(pos)
         rec["ledger_head"] = self.ledger.head
         self.records.append(rec)
+        self.timer.t["step_total"] = self.timer.t.get("step_total", 0.0) + time.perf_counter() - t_step
+        rec["timing"] = dict(self.timer.t)
         return rec
 
     def _swap_test(self, pos, obs, units):

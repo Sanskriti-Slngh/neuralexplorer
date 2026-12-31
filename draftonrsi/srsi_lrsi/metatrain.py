@@ -94,7 +94,7 @@ def surrogate_step(head, opt, obs, history, cot, clip=1.0):
     opt.zero_grad(); s.backward()
     gn = torch.nn.utils.clip_grad_norm_(head.parameters(), clip)
     opt.step()
-    return float(s), float(gn)
+    return float(s.detach()), float(gn)
 
 
 def meta_train_smoke(model, head, source, targets, uids, steps, k=2, K=16, batch=8, lr=1e-3, device="cpu", log=print, deadline=None):

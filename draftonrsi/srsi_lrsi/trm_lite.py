@@ -208,6 +208,9 @@ class TRMLite(nn.Module):
                          zH=zH[:, E:].mean(1), zL=zL[:, E:].mean(1))
         return (zH.detach(), zL.detach()), rec
 
+    def forward(self, tokens, prefix, n_steps=None):
+        return self.run(tokens, prefix, n_steps)
+
     def run(self, tokens, prefix, n_steps=None):
         """All deep-supervision steps -> [StepRecord]. Gradients flow within each step (carry detached), as in TRM."""
         inj = self.embed_inputs(tokens, prefix)
