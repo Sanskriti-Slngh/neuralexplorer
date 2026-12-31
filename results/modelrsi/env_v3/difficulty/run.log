@@ -1,0 +1,36 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3763.64it/s]
+[s1000 c0 math/ops] iid [0.0, 0.12, 0.29, 0.38, 0.5] ood [0.0, 0.08, 0.12, 0.25, 0.33] loss 1.15->0.024
+[s1000 c0 math/seq] iid [0.0, 0.08, 0.38, 0.46, 0.42] ood [0.0, 0.08, 0.38, 0.21, 0.12] loss 1.15->0.014
+[s1000 c0 math/digits] iid [0.0, 0.12, 0.38, 0.21, 0.33] ood [0.0, 0.04, 0.0, 0.0, 0.0] loss 1.30->0.023
+[s1000 c0 algo/pipe] iid [0.0, 0.21, 0.88, 0.92, 0.88] ood [0.0, 0.12, 0.38, 0.75, 0.83] loss 0.50->0.009
+[s1000 c0 algo/graph] iid [0.0, 0.08, 0.08, 0.12, 0.25] ood [0.0, 0.0, 0.0, 0.0, 0.17] loss 0.71->0.050
+[s1000 c0 algo/dp] iid [0.0, 0.08, 0.29, 0.29, 0.67] ood [0.0, 0.04, 0.04, 0.17, 0.38] loss 0.79->0.022
+[s1000 c0 code/kit] iid [0.0, 0.04, 0.29, 0.83, 1.0] ood [0.0, 0.04, 0.5, 0.88, 1.0] loss 1.31->0.000
+[s1001 c0 math/ops] iid [0.0, 0.17, 0.21, 0.21, 0.21] ood [0.0, 0.04, 0.08, 0.12, 0.04] loss 1.38->0.057
+[s1001 c0 math/seq] iid [0.0, 0.12, 0.12, 0.5, 0.42] ood [0.0, 0.17, 0.08, 0.21, 0.33] loss 1.05->0.050
+[s1001 c0 math/digits] iid [0.0, 0.04, 0.5, 0.38, 0.38] ood [0.0, 0.0, 0.04, 0.12, 0.21] loss 1.05->0.019
+[s1001 c0 algo/pipe] iid [0.0, 0.12, 0.38, 0.46, 0.38] ood [0.0, 0.0, 0.04, 0.17, 0.17] loss 0.81->0.043
+[s1001 c0 algo/graph] iid [0.0, 0.04, 0.08, 0.17, 0.21] ood [0.0, 0.04, 0.17, 0.17, 0.17] loss 0.73->0.026
+[s1001 c0 algo/dp] iid [0.0, 0.21, 0.08, 0.33, 0.42] ood [0.0, 0.04, 0.25, 0.21, 0.38] loss 0.77->0.026
+[s1001 c0 code/kit] iid [0.0, 0.12, 0.71, 0.96, 1.0] ood [0.0, 0.0, 0.46, 0.96, 1.0] loss 1.85->0.084
+[s1002 c0 math/ops] iid [0.0, 0.04, 0.12, 0.21, 0.12] ood [0.0, 0.0, 0.04, 0.04, 0.21] loss 1.05->0.046
+[s1002 c0 math/seq] iid [0.0, 0.12, 0.38, 0.38, 0.29] ood [0.0, 0.04, 0.46, 0.38, 0.29] loss 1.09->0.044
+[s1002 c0 math/digits] iid [0.0, 0.0, 0.58, 0.54, 0.58] ood [0.0, 0.0, 0.0, 0.0, 0.0] loss 1.29->0.013
+[s1002 c0 algo/pipe] iid [0.0, 0.21, 0.67, 0.62, 0.58] ood [0.0, 0.17, 0.21, 0.46, 0.46] loss 0.89->0.015
+[s1002 c0 algo/graph] iid [0.0, 0.04, 0.12, 0.12, 0.21] ood [0.0, 0.0, 0.0, 0.17, 0.08] loss 0.74->0.033
+[s1002 c0 algo/dp] iid [0.0, 0.08, 0.25, 0.42, 0.58] ood [0.0, 0.12, 0.04, 0.21, 0.25] loss 0.83->0.016
+[s1002 c0 code/kit] iid [0.0, 0.0, 0.12, 0.21, 0.88] ood [0.0, 0.08, 0.17, 0.29, 0.83] loss 1.14->0.051
+[s1003 c0 math/ops] iid [0.0, 0.29, 0.25, 0.17, 0.29] ood [0.0, 0.08, 0.04, 0.08, 0.08] loss 1.29->0.071
+[s1003 c0 math/seq] iid [0.0, 0.04, 0.25, 0.29, 0.25] ood [0.0, 0.25, 0.04, 0.17, 0.0] loss 1.18->0.043
+[s1003 c0 math/digits] iid [0.0, 0.04, 0.17, 0.17, 0.04] ood [0.0, 0.0, 0.04, 0.12, 0.04] loss 1.30->0.042
+[s1003 c0 algo/pipe] iid [0.0, 0.04, 0.54, 0.5, 0.67] ood [0.0, 0.0, 0.04, 0.33, 0.25] loss 0.89->0.015
+[s1003 c0 algo/graph] iid [0.0, 0.04, 0.0, 0.04, 0.04] ood [0.0, 0.0, 0.0, 0.0, 0.0] loss 0.83->0.064
+[s1003 c0 algo/dp] iid [0.0, 0.04, 0.54, 0.5, 0.67] ood [0.0, 0.0, 0.21, 0.21, 0.17] loss 0.94->0.078
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/env3_difficulty.py", line 110, in <module>
+    {"run": run, "report": report}[sys.argv[1]]()
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/scripts/env3_difficulty.py", line 37, in run
+    led.check(130)
+  File "/Users/sanskritisingh/experiments/exp2/modelrsi_hr/modelrsi/mrsi/ledger.py", line 24, in check
+    raise OverBudget(f"spent {s:.0f}s + {need:.0f}s > cap {self.cap}s")
+mrsi.ledger.OverBudget: spent 2227s + 130s > cap 2300s
