@@ -466,3 +466,26 @@ It may emit `Gap` records, in any proposal or on its own.
 - **No code execution of generator-written implementations.**
 - **No new neural modules from the generator.**
 - **Level 2 waits for its own review,** because conditional programs change runtime behaviour even though they add no new code.
+
+---
+
+## 10. Implementation status (2026-12-31, branch `impl/modelrsi-headroom`)
+
+| Step | Status | Where |
+|---|---|---|
+| 0. Consolidate | `impl/modelrsi` (3d7c202) merged into `impl/modelrsi-headroom` (012dfe6), with no module changed on both sides. `impl/modelrsi` itself is **not moved**: the other session will ask the user before merging it | git |
+| 1. State | Done: per-concept evidence, failed answers next to references, retention, execution signals, compute; numeric snapshots per chunk (observation only, tested) | `mrsi/gen/state.py`, `system.numeric_snapshot`, `evaluate.save_numeric` |
+| 2a. Registry v2 | Done: descriptors (no category in structure; tags only); versioned, append-only; admission policies (`HumanApproval` now, `AutomaticAdmission` defined); protected outputs refused; level 1 only; open system description with `components`; verifier works unchanged with it | `mrsi/ops/` |
+| 2b. Typed output | Done: grammar generated from the registry view; strict values (fixes the current-value flaw in the new path; the legacy parser is unchanged); Compose/Extend refused with reasons; gaps recorded | `mrsi/gen/grammar.py` |
+| 3. Proposal set + ranker + memory | Done: think once, K candidates from one shared prefilled cache; no-change and data-driven default always present; registry-checked; lower-bound ranking with Thompson exploration; practice-only experience memory; `improve(..., checks=c)` measures the top c and learns from each outcome | `mrsi/gen/unified.py`, `value.py`, `memory.py`, `llm.py` (propose/embed modes), `improve.py` |
+| Functional diversity | Done: optional short-run probe (losses after one chunk + answers); merge only when both agree; reported as unmeasured without a probe | `mrsi/gen/probe.py` |
+| 4. Weight operators | Done: `weights.adam_steps@1` (real updates); `weights.direction_step@1` (adam / grad / proj, scope, step size, trust region, moments keep/advance; exact one-step Adam equivalence tested); `weights.init_from@1` (stored adapter by sha256 under artifact roots) | `mrsi/ops/builtin.py`, `lifetime.py` hooks |
+| 5. Learned parts | **Interface only.** The numeric bridge exists with zero output and is off. The hidden-state value features exist and are off by default. The generator adapter (DPO) and residual weight head are not implemented | `mrsi/gen/bridge.py` |
+| 6. Self-modification | Not started; generator-family edits are still refused by the verifier | — |
+
+**Tests:** 217 pass (`tests/`), including the tiny-model tests.
+
+**Real-model smoke check** (`scripts/gen_smoke.py`, `results/modelrsi/gen_smoke/`, 46.5 GPU-s):
+- What ran: one generation on recorded H2 practice runs, with no training and no evaluation.
+- The pipeline works end to end: 6 valid proposals; refusals of "already set" values; gap notes.
+- Not evidence of quality: n = 1. On this case the proposal (more replay) does not address the planted fault (learning rate too low). The 768-token thinking budget was used up, and one gap note names an operator that exists.
