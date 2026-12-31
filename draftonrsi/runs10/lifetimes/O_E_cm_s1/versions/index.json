@@ -1,0 +1,78 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_9f39ac8c3af4": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "9f39ac8c3af489a518d02f5160760036f60a9eb22af247fff7ceab5857b9fc06",
+   "gen": 1,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.log_lr_scale: 0.0 -> 0.5070586824725885",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v9_b597a0942c1b": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "b597a0942c1b09109009f442fa5ade767d703df7ca6f27e54d4be069d122de98",
+   "gen": 9,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.09096)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v11_02cdf56361da": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "02cdf56361da1c3738a013958c0fe22b78b3a475f11e72e925a02d6d887718e6",
+   "gen": 11,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.0229)",
+    "rationale": "learned self-modification step x0.03, batch 0 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v11_02cdf56361da",
+    "aulc_gain": 0.002070989710944731,
+    "k8_gain": 0.0008290522351309145,
+    "k16_gain": 0.0014960492159257985,
+    "retention_gain": -0.0003387641606712851,
+    "accept": true
+   }
+  },
+  "v12_eeb038aa266d": {
+   "parent": "v11_02cdf56361da",
+   "status": "committed",
+   "hash": "eeb038aa266d0c564486e20186c02a804a7422f2854bef16779193430aae6b06",
+   "gen": 12,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.02839)",
+    "rationale": "learned self-modification step x0.03, batch 0 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v12_eeb038aa266d",
+    "aulc_gain": 0.0009308534577371214,
+    "k8_gain": 0.00014011883820957567,
+    "k16_gain": 0.0006394680069738496,
+    "retention_gain": 0.0015769314290796823,
+    "accept": true
+   }
+  }
+ },
+ "head": "v12_eeb038aa266d"
+}

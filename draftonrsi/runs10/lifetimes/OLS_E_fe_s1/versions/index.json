@@ -1,0 +1,92 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 0,
+   "meta": {}
+  },
+  "v3_735c098918d3": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "735c098918d37524967111d3c5e3d7d6e9300a3972ebafbac96a5280dd75a69a",
+   "gen": 3,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.09487)",
+    "rationale": "learned self-modification step x0.1, batch 1 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v3_735c098918d3",
+    "aulc_gain": 0.001992765924019778,
+    "k8_gain": 0.009108361313445251,
+    "k16_gain": 0.0010266862940802846,
+    "retention_gain": 0.002173166880878201,
+    "accept": true
+   }
+  },
+  "v7_9193c7febd26": {
+   "parent": "v3_735c098918d3",
+   "status": "committed",
+   "hash": "9193c7febd26c35971119e2732a81a7a00378b91b8a163f4f12578bbb9dd1c0b",
+   "gen": 7,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.00952)",
+    "rationale": "learned self-modification step x0.01, batch 0 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v7_9193c7febd26",
+    "aulc_gain": 0.0005573295140801071,
+    "k8_gain": 0.0016087190630024919,
+    "k16_gain": 1.8353675257593363e-05,
+    "retention_gain": 0.0014927424027336496,
+    "accept": true
+   }
+  },
+  "v9_f193719195c2": {
+   "parent": "v7_9193c7febd26",
+   "status": "committed",
+   "hash": "f193719195c246172042b67f34bc6218ee1774e6407e5fca3f348f48a43ff402",
+   "gen": 9,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.lr_decay: 0.0 -> 0.025182368154578486; learning.write_policy: 'all' -> 'none'",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v9_f193719195c2",
+    "aulc_gain": 1.9496938675326914e-05,
+    "k8_gain": 0.006794294072809008,
+    "k16_gain": 0.0010484746725886436,
+    "retention_gain": 0.0023483912291689135,
+    "accept": true
+   }
+  },
+  "v11_b69dc8ae80d1": {
+   "parent": "v9_f193719195c2",
+   "status": "committed",
+   "hash": "b69dc8ae80d1bc00916926666f7d381dad425f4aed98df88dbaa9128a6354952",
+   "gen": 11,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 2",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v11_b69dc8ae80d1",
+    "aulc_gain": 1.1296781955482763e-05,
+    "k8_gain": 0.0,
+    "k16_gain": 9.037425564385091e-05,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  }
+ },
+ "head": "v11_b69dc8ae80d1"
+}

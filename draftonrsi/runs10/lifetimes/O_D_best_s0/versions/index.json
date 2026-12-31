@@ -1,0 +1,71 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_c588b5ab1e55": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "c588b5ab1e5521284db6f82400313a4e76c4fbffd5600304a63083f8d05d79d6",
+   "gen": 1,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.1625968861127854; tools.linesearch: False -> True",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v1_c588b5ab1e55",
+    "aulc_gain": 0.041171059739100575,
+    "k8_gain": 0.03679519964120128,
+    "k16_gain": 0.011969244564324619,
+    "retention_gain": 0.005482923454636757,
+    "accept": true
+   }
+  },
+  "v8_5b4b0fa66498": {
+   "parent": "v1_c588b5ab1e55",
+   "status": "rejected",
+   "hash": "5b4b0fa664983fb2463e155ff63c7ac69f4267423ffb7759b382f27fc632fb98",
+   "gen": 8,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.ls_subset: 0 -> 24",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_78f3e638f4d1": {
+   "parent": "v1_c588b5ab1e55",
+   "status": "rejected",
+   "hash": "78f3e638f4d163f589c3364c40547d9ef5c695dc89dbddcec415f7eeb07410ba",
+   "gen": 10,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.1625968861127854 -> 0.0; tools.ls_subset: 0 -> 30",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v12_38677711fe25": {
+   "parent": "v1_c588b5ab1e55",
+   "status": "rejected",
+   "hash": "38677711fe25cf9ca9eb9823c6a533363f03f7fe9987f13eef5fcc226e6f7ff1",
+   "gen": 12,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.ls_subset: 0 -> 16",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v1_c588b5ab1e55"
+}

@@ -1,0 +1,71 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 0,
+   "meta": {}
+  },
+  "v6_64e7629d500e": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "64e7629d500e77a4e27a9ef00e6ddbfbe10ef930e1cd1b244f9e299988e5d6d4",
+   "gen": 6,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.7884750413185951",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v8_268668ffe683": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "268668ffe68363d4b181e0651dbf6128808c52ef205ea206c0b6d942d43c0195",
+   "gen": 8,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.ls_subset: 0 -> 24",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v9_2ff65a34cc15": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "2ff65a34cc1542e6056acc5d6d014cfa81e4c4f817d421a30ce5aa41afbc3093",
+   "gen": 9,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 2; execution.backtrack_shrink: 0.5 -> 0.18437433852450533",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_fde9ef76f1c1": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "fde9ef76f1c1ac64b1581aba6c13b049f0617b97683b615f86879c3c2a63c300",
+   "gen": 10,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 3",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v10_fde9ef76f1c1",
+    "aulc_gain": 9.884588489356833e-05,
+    "k8_gain": 0.0,
+    "k16_gain": 0.0007907670791485567,
+    "retention_gain": -3.0948695848205993e-07,
+    "accept": true
+   }
+  }
+ },
+ "head": "v10_fde9ef76f1c1"
+}

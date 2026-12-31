@@ -1,0 +1,142 @@
+{
+ "arm": "A",
+ "seed": 2,
+ "regime": "O",
+ "head": "v8_d9b9c86a5d48",
+ "history": [
+  {
+   "gen": 0,
+   "selected": "b0_x0.1",
+   "decision": "accepted_provisional_not_certified"
+  },
+  {
+   "gen": 1,
+   "selected": "b1_x0.1",
+   "decision": "accepted_provisional_not_certified"
+  },
+  {
+   "gen": 2,
+   "selected": "b1_x0.1",
+   "decision": "rejected"
+  },
+  {
+   "gen": 3,
+   "selected": "b1_x0.1",
+   "decision": "rejected"
+  },
+  {
+   "gen": 4,
+   "selected": "b0_x0.03",
+   "decision": "accepted_provisional_not_certified"
+  },
+  {
+   "gen": 5,
+   "selected": "no_change",
+   "decision": "no_change_selected"
+  },
+  {
+   "gen": 6,
+   "selected": "b0_x0.03",
+   "decision": "accepted_provisional_not_certified"
+  },
+  {
+   "gen": 7,
+   "selected": "no_change",
+   "decision": "no_change_selected"
+  },
+  {
+   "gen": 8,
+   "selected": "b0_x0.03",
+   "decision": "accepted_provisional_not_certified"
+  },
+  {
+   "gen": 9,
+   "selected": "no_change",
+   "decision": "no_change_selected"
+  },
+  {
+   "gen": 10,
+   "selected": "no_change",
+   "decision": "no_change_selected"
+  },
+  {
+   "gen": 11,
+   "selected": "no_change",
+   "decision": "no_change_selected"
+  }
+ ],
+ "config": [
+  [
+   "execution.backtrack_retries",
+   0
+  ],
+  [
+   "execution.backtrack_shrink",
+   0.5
+  ],
+  [
+   "execution.early_stop_tol",
+   0.0
+  ],
+  [
+   "learning.example_power",
+   0.0
+  ],
+  [
+   "learning.log_lr_scale",
+   0.0
+  ],
+  [
+   "learning.lr_decay",
+   0.0
+  ],
+  [
+   "learning.minibatch_frac",
+   1.0
+  ],
+  [
+   "learning.write_policy",
+   "all"
+  ],
+  [
+   "tools.grad_project",
+   0.0
+  ],
+  [
+   "tools.linesearch",
+   false
+  ],
+  [
+   "tools.ls_grid",
+   "narrow"
+  ],
+  [
+   "tools.ls_subset",
+   0
+  ],
+  [
+   "workspace.capacity",
+   16
+  ],
+  [
+   "workspace.enabled",
+   false
+  ],
+  [
+   "workspace.init_mix",
+   0.0
+  ],
+  [
+   "workspace.organization",
+   "svd"
+  ],
+  [
+   "workspace.rank",
+   4
+  ],
+  [
+   "workspace.retrieval",
+   "nearest"
+  ]
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_e54f8974affb": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "e54f8974affba79726f693f7bb8060880ab49f651c345a78d52b20b96e2468b0",
+   "gen": 1,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 2; execution.backtrack_shrink: 0.5 -> 0.32107531612505347",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v2_2860e3564949": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "2860e35649496763313e784dd8f4b5de8578ce07706bf696dd37a6fe266bd6a1",
+   "gen": 2,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 2; execution.backtrack_shrink: 0.5 -> 0.6466814269820766",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 11"
+   },
+   "decision": {
+    "accepted": "v2_2860e3564949",
+    "aulc_gain": 0.0010977658623494795,
+    "k8_gain": 0.0003802300880152082,
+    "k16_gain": 0.008021666722765467,
+    "retention_gain": 0.0009980592148230909,
+    "accept": true
+   }
+  },
+  "v3_0fba721d5ff2": {
+   "parent": "v2_2860e3564949",
+   "status": "committed",
+   "hash": "0fba721d5ff281c901722800c32ac1775b81f90263a8835bb051d08b33885573",
+   "gen": 3,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 2 -> 3",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 36"
+   },
+   "decision": {
+    "accepted": "v3_0fba721d5ff2",
+    "aulc_gain": 4.897945654405017e-05,
+    "k8_gain": 0.0,
+    "k16_gain": 0.00039183565235238375,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  },
+  "v5_ce49f7dbb1c5": {
+   "parent": "v3_0fba721d5ff2",
+   "status": "committed",
+   "hash": "ce49f7dbb1c569b69ac9ffe4cd76270c27249eb04a81367860ebe06c6cc7297a",
+   "gen": 5,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.1048)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v5_ce49f7dbb1c5",
+    "aulc_gain": 0.010473631769826198,
+    "k8_gain": 0.004616720381291968,
+    "k16_gain": -0.004556881009266863,
+    "retention_gain": 4.67470336148248e-05,
+    "accept": true
+   }
+  },
+  "v6_5c0c42a6bdb5": {
+   "parent": "v5_ce49f7dbb1c5",
+   "status": "rejected",
+   "hash": "5c0c42a6bdb56ebaa9a5f85496379a9f590656ab4b4189f5796b71c2e9a5d639",
+   "gen": 6,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.minibatch_frac: 1.0 -> 0.9566501452747856; learning.write_policy: 'all' -> 'none'",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v7_4932c2b71820": {
+   "parent": "v5_ce49f7dbb1c5",
+   "status": "committed",
+   "hash": "4932c2b7182025450bdd39ed37b0dc70f5c2aaa2a1cd2fc13d8534a7181ce7df",
+   "gen": 7,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.02749)",
+    "rationale": "learned self-modification step x0.03, batch 1 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v7_4932c2b71820",
+    "aulc_gain": 0.001416259687486469,
+    "k8_gain": 0.004417137844719606,
+    "k16_gain": 0.005852439407020234,
+    "retention_gain": 0.009921512159212562,
+    "accept": true
+   }
+  },
+  "v8_79dff42940c8": {
+   "parent": "v7_4932c2b71820",
+   "status": "committed",
+   "hash": "79dff42940c87e8c28d631c9de14f5772b3350d963c48050984ff5c7c4f559d8",
+   "gen": 8,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.linesearch: False -> True",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v8_79dff42940c8",
+    "aulc_gain": 0.04055296178398098,
+    "k8_gain": 0.018207971503752612,
+    "k16_gain": -0.002838594087173223,
+    "retention_gain": 0.00916984161617955,
+    "accept": true
+   }
+  }
+ },
+ "head": "v8_79dff42940c8"
+}

@@ -1,0 +1,150 @@
+{
+ "cap_s": 3700.0,
+ "runs": [
+  {
+   "name": "task10:O_primary:O:E:0,1,2,3,4",
+   "cpu_s": 178.13,
+   "status": "ok",
+   "pid": 74510
+  },
+  {
+   "name": "task10:O_primary:O:B:0,1,2,3,4",
+   "cpu_s": 156.19,
+   "status": "ok",
+   "pid": 74793
+  },
+  {
+   "name": "task10:O_primary:O:A:0,1,2,3,4",
+   "cpu_s": 130.4,
+   "status": "ok",
+   "pid": 74922
+  },
+  {
+   "name": "task10:O_primary:O:A_prime:0,1,2,3,4",
+   "cpu_s": 90.71,
+   "status": "ok",
+   "pid": 74997
+  },
+  {
+   "name": "task10:O_primary:O:D_rr:0,1,2,3,4",
+   "cpu_s": 154.3,
+   "status": "ok",
+   "pid": 75149
+  },
+  {
+   "name": "task10:O_primary:O:D_best:0,1,2,3,4",
+   "cpu_s": 121.52,
+   "status": "ok",
+   "pid": 75252
+  },
+  {
+   "name": "task10:O_primary:O:E_cm:0,1,2,3,4",
+   "cpu_s": 105.35,
+   "status": "ok",
+   "pid": 75359
+  },
+  {
+   "name": "task10:xsearch:xsearch:0,1",
+   "cpu_s": 105.7,
+   "status": "ok",
+   "pid": 75444
+  },
+  {
+   "name": "task10:ols:O:E:0,1,2:ols",
+   "cpu_s": 77.19,
+   "status": "ok",
+   "pid": 75469
+  },
+  {
+   "name": "task10:ols:O:E_fe:0,1,2:ols",
+   "cpu_s": 77.43,
+   "status": "ok",
+   "pid": 75501
+  },
+  {
+   "name": "task10:ols:O:D_rr:0,1,2:ols",
+   "cpu_s": 87.3,
+   "status": "ok",
+   "pid": 75522
+  },
+  {
+   "name": "task10:ols:O:E_cm:0,1,2:ols",
+   "cpu_s": 64.63,
+   "status": "ok",
+   "pid": 75581
+  },
+  {
+   "name": "task10:ablations:ablate:weights:0,1,2",
+   "cpu_s": 82.07,
+   "status": "ok",
+   "pid": 75603
+  },
+  {
+   "name": "task10:ablations:ablate:learning:0,1,2",
+   "cpu_s": 82.65,
+   "status": "ok",
+   "pid": 75647
+  },
+  {
+   "name": "task10:ablations:ablate:execution:0,1,2",
+   "cpu_s": 70.3,
+   "status": "ok",
+   "pid": 75697
+  },
+  {
+   "name": "task10:ablations:ablate:tools:0,1,2",
+   "cpu_s": 72.48,
+   "status": "ok",
+   "pid": 75726
+  },
+  {
+   "name": "task10:ablations:ablate:workspace:0,1,2",
+   "cpu_s": 72.64,
+   "status": "ok",
+   "pid": 75744
+  },
+  {
+   "name": "task10:O_controls:O:C:0,1,2",
+   "cpu_s": 68.3,
+   "status": "ok",
+   "pid": 75763
+  },
+  {
+   "name": "task10:O_controls:O:E_fe:0,1,2",
+   "cpu_s": 92.27,
+   "status": "ok",
+   "pid": 75911
+  },
+  {
+   "name": "task10:O_controls:O:E_rand:0,1,2",
+   "cpu_s": 89.74,
+   "status": "ok",
+   "pid": 76074
+  },
+  {
+   "name": "task10:O_controls:O:E_score:0,1,2",
+   "cpu_s": 75.98,
+   "status": "ok",
+   "pid": 76227
+  },
+  {
+   "name": "task10:O_controls:O:E_shuf:0,1,2",
+   "cpu_s": 0.03,
+   "status": "ok",
+   "pid": 76513
+  },
+  {
+   "name": "task10:final:final",
+   "cpu_s": 277.06,
+   "status": "ok",
+   "pid": 76523
+  },
+  {
+   "name": "task10:analyze:analyze",
+   "cpu_s": 33.2,
+   "status": "ok",
+   "pid": 77179
+  }
+ ],
+ "used_s": 2365.57
+}

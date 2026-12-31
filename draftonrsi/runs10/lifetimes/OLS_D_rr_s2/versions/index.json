@@ -1,0 +1,117 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_c0277916f5cf": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "c0277916f5cf0ed3b1adc1594b23bf7401c791a27131b4ea1b304903b9542aad",
+   "gen": 1,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.07863)",
+    "rationale": "learned self-modification step x0.1, batch 1 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v3_a64b8cb1663c": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "a64b8cb1663c04745ec497c6bbda6ccb55956464731c684fdf4d87827d7d636a",
+   "gen": 3,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 2",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v3_a64b8cb1663c",
+    "aulc_gain": 0.00020994919629897107,
+    "k8_gain": 2.089985013216042e-05,
+    "k16_gain": 0.0016377938701274321,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  },
+  "v6_b702aa180fc0": {
+   "parent": "v3_a64b8cb1663c",
+   "status": "committed",
+   "hash": "b702aa180fc04cad404b4c529213a2706813e3e5c1fd95d72d3c10a7bf8e4d68",
+   "gen": 6,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.02355)",
+    "rationale": "learned self-modification step x0.03, batch 1 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v6_b702aa180fc0",
+    "aulc_gain": 0.005803759088598028,
+    "k8_gain": 0.0048725996597339515,
+    "k16_gain": 0.0024024543946948884,
+    "retention_gain": -0.0034356273424834033,
+    "accept": true
+   }
+  },
+  "v7_d4dc275cf112": {
+   "parent": "v6_b702aa180fc0",
+   "status": "rejected",
+   "hash": "d4dc275cf112c3f748ac7ee585b5ee9229d3354520cfe08ac857af7e023a42b1",
+   "gen": 7,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.0870924064197065",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_f92d4683e4cd": {
+   "parent": "v6_b702aa180fc0",
+   "status": "rejected",
+   "hash": "f92d4683e4cd0b7c84bab73545c00d304bfdfb9a52dc3782e3ebb3ff6d0d1118",
+   "gen": 10,
+   "meta": {
+    "component": "workspace",
+    "editor": "workspace_editor",
+    "describe": "workspace.enabled: False -> True; workspace.init_mix: 0.0 -> 0.4887299538035189",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v11_906a8ffe24c7": {
+   "parent": "v6_b702aa180fc0",
+   "status": "rejected",
+   "hash": "906a8ffe24c78b57c508f9e2f8479fb5e94af7eaabc5d97f95f0ecbd914de872",
+   "gen": 11,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.009542)",
+    "rationale": "learned self-modification step x0.01, batch 0 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v12_4a3b5f606b17": {
+   "parent": "v6_b702aa180fc0",
+   "status": "rejected",
+   "hash": "4a3b5f606b17e8c9cd4712e91ff8b9cf9bdc3b3caf95be6c9580cd1b9058fdb6",
+   "gen": 12,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.minibatch_frac: 1.0 -> 0.8749288334411818; learning.write_policy: 'all' -> 'none'",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v6_b702aa180fc0"
+}

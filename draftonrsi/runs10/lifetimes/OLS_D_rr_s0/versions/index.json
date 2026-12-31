@@ -1,0 +1,91 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 0,
+   "meta": {}
+  },
+  "v3_fde9ef76f1c1": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "fde9ef76f1c1ac64b1581aba6c13b049f0617b97683b615f86879c3c2a63c300",
+   "gen": 3,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 3",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v3_fde9ef76f1c1",
+    "aulc_gain": 5.442796228721791e-05,
+    "k8_gain": 0.0,
+    "k16_gain": 0.00043542369829772926,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  },
+  "v5_3af903175c5e": {
+   "parent": "v3_fde9ef76f1c1",
+   "status": "rejected",
+   "hash": "3af903175c5e548aefa9d86427e0b10f358f949caccfc7ef8b3af6c548947b8b",
+   "gen": 5,
+   "meta": {
+    "component": "workspace",
+    "editor": "workspace_editor",
+    "describe": "workspace.enabled: False -> True; workspace.init_mix: 0.0 -> 0.5408431428667168",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v6_c7081998e567": {
+   "parent": "v3_fde9ef76f1c1",
+   "status": "rejected",
+   "hash": "c7081998e56714b3b7e8a5c051de225a589b13620a9ba1ae9b8a81e53b9697d1",
+   "gen": 6,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.08849)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v11_b1db7f857810": {
+   "parent": "v3_fde9ef76f1c1",
+   "status": "committed",
+   "hash": "b1db7f8578105e22711b4671f66c334e0621e1c653e84e55532e07274e8c00a7",
+   "gen": 11,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.1023)",
+    "rationale": "learned self-modification step x0.1, batch 1 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v11_b1db7f857810",
+    "aulc_gain": 0.013407220565652236,
+    "k8_gain": 0.003974333249737842,
+    "k16_gain": -0.0035589624566508475,
+    "retention_gain": -0.002402081984185346,
+    "accept": true
+   }
+  },
+  "v12_118b0c2bfe4e": {
+   "parent": "v11_b1db7f857810",
+   "status": "rejected",
+   "hash": "118b0c2bfe4ee02b706a755c220c99147c79e879127427b0ce83d647f4c5bab9",
+   "gen": 12,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.7003483631894891",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v11_b1db7f857810"
+}

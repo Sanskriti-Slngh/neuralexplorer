@@ -1,0 +1,90 @@
+{
+ "arm": "E",
+ "seed": 4,
+ "regime": "O",
+ "head": "v8_79dff42940c8",
+ "config": [
+  [
+   "execution.backtrack_retries",
+   3
+  ],
+  [
+   "execution.backtrack_shrink",
+   0.6466814269820766
+  ],
+  [
+   "execution.early_stop_tol",
+   0.0
+  ],
+  [
+   "learning.example_power",
+   0.0
+  ],
+  [
+   "learning.log_lr_scale",
+   0.0
+  ],
+  [
+   "learning.lr_decay",
+   0.0
+  ],
+  [
+   "learning.minibatch_frac",
+   1.0
+  ],
+  [
+   "learning.write_policy",
+   "all"
+  ],
+  [
+   "tools.grad_project",
+   0.0
+  ],
+  [
+   "tools.linesearch",
+   true
+  ],
+  [
+   "tools.ls_grid",
+   "narrow"
+  ],
+  [
+   "tools.ls_subset",
+   0
+  ],
+  [
+   "workspace.capacity",
+   16
+  ],
+  [
+   "workspace.enabled",
+   false
+  ],
+  [
+   "workspace.init_mix",
+   0.0
+  ],
+  [
+   "workspace.organization",
+   "svd"
+  ],
+  [
+   "workspace.rank",
+   4
+  ],
+  [
+   "workspace.retrieval",
+   "nearest"
+  ]
+ ],
+ "generations_run": 12,
+ "commits": [
+  "S0",
+  "v2_2860e3564949",
+  "v3_0fba721d5ff2",
+  "v5_ce49f7dbb1c5",
+  "v7_4932c2b71820",
+  "v8_79dff42940c8"
+ ],
+ "cpu_s": 39.30744099999998
+}

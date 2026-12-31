@@ -1,0 +1,5 @@
+{
+ "arm": "E_shuf",
+ "seed": 1,
+ "reason": "block O_controls sub-cap would be exceeded"
+}

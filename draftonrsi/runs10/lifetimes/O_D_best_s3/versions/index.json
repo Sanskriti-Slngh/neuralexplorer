@@ -1,0 +1,97 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_20e821484903": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "20e821484903354d19a460d773fcfdee21e07b5cc4b0d3a29265b1dbe7a11b45",
+   "gen": 1,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.linesearch: False -> True; tools.ls_subset: 0 -> 32",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v1_20e821484903",
+    "aulc_gain": 0.038254041707466664,
+    "k8_gain": 0.008865219011876976,
+    "k16_gain": 0.004890677244519073,
+    "retention_gain": 0.001917578374262897,
+    "accept": true
+   }
+  },
+  "v3_11cbda324eb5": {
+   "parent": "v1_20e821484903",
+   "status": "rejected",
+   "hash": "11cbda324eb5003d1cfa79f2296e853efe4fe041d90380d266663647df85a7bd",
+   "gen": 3,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.ls_subset: 32 -> 27",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v6_f05f3ab6ac9d": {
+   "parent": "v1_20e821484903",
+   "status": "rejected",
+   "hash": "f05f3ab6ac9d6bfed9168e681ab93ba05fe29aacc5e8bce65750bee0aef5a4dc",
+   "gen": 6,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.ls_subset: 32 -> 23",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v9_060041a1c28f": {
+   "parent": "v1_20e821484903",
+   "status": "rejected",
+   "hash": "060041a1c28f4eaf22d3e77d1a3f03c40a5d9be6e4f7483c61aa99c8a66eb0f1",
+   "gen": 9,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.07684989642584104; tools.ls_subset: 32 -> 13",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_30670bdd4663": {
+   "parent": "v1_20e821484903",
+   "status": "rejected",
+   "hash": "30670bdd46632d17ab653ba12213475e4b218bd2b8a91a3ebdf22937cbd52821",
+   "gen": 10,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.5376545706533492; tools.ls_subset: 32 -> 20",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v12_daa7d67e5b35": {
+   "parent": "v1_20e821484903",
+   "status": "rejected",
+   "hash": "daa7d67e5b35b4b822bda09f21368d58d49bd379aad791110b3cfae2ec4f387f",
+   "gen": 12,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.2919290151398528; tools.ls_subset: 32 -> 21",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v1_20e821484903"
+}

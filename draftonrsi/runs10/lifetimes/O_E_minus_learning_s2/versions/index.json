@@ -1,0 +1,72 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v2_8d7cb389bd70": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "8d7cb389bd70922c0757b6af76b947a246d663870452c1126af57c9cd6be8757",
+   "gen": 2,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.06633)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v2_8d7cb389bd70",
+    "aulc_gain": 0.008456062526953674,
+    "k8_gain": 0.009908145085694889,
+    "k16_gain": -0.0008867709627668951,
+    "retention_gain": 0.006504353442631999,
+    "accept": true
+   }
+  },
+  "v3_d5590e69fe31": {
+   "parent": "v2_8d7cb389bd70",
+   "status": "committed",
+   "hash": "d5590e69fe3165965189e5d8e7ca6f47324182675e136876e536c976ff329631",
+   "gen": 3,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.1261)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v3_d5590e69fe31",
+    "aulc_gain": 0.009137557632215592,
+    "k8_gain": 0.005578627802228508,
+    "k16_gain": -0.004692416106259997,
+    "retention_gain": 0.002989949684171458,
+    "accept": true
+   }
+  },
+  "v7_fb080ef121f1": {
+   "parent": "v3_d5590e69fe31",
+   "status": "committed",
+   "hash": "fb080ef121f15d62a597c169cf56e87da219ab60b30b956a0b79f8755d756d2e",
+   "gen": 7,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 3; execution.backtrack_shrink: 0.5 -> 0.5626673761699756",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v7_fb080ef121f1",
+    "aulc_gain": 0.0017959908857730033,
+    "k8_gain": 0.0003754379627832754,
+    "k16_gain": 0.013617051160617469,
+    "retention_gain": 0.00435984281341461,
+    "accept": true
+   }
+  }
+ },
+ "head": "v7_fb080ef121f1"
+}

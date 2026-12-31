@@ -1,0 +1,71 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v2_5620e4372bec": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "5620e4372beca76b6095584349906375ba64d0115443dbe7a775d8bc9bdc7986",
+   "gen": 2,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.minibatch_frac: 1.0 -> 0.3055053875010094",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v8_48c22d9a88b6": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "48c22d9a88b627401d6c6e66e0963f527fea34e2a35bb7d2fea66c85094a318b",
+   "gen": 8,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.08901)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_80313dea4c54": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "80313dea4c543fcff97e1e1d535b5a455f8c63c75023389fe381694ad44d5215",
+   "gen": 10,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.02931)",
+    "rationale": "learned self-modification step x0.03, batch 1 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v10_80313dea4c54",
+    "aulc_gain": 0.003772674424032912,
+    "k8_gain": 0.0023485660508007797,
+    "k16_gain": -0.0015873985313749055,
+    "retention_gain": 0.00046852270075017764,
+    "accept": true
+   }
+  },
+  "v11_f323e8d0688a": {
+   "parent": "v10_80313dea4c54",
+   "status": "rejected",
+   "hash": "f323e8d0688a6c6056c2cfb90bce84dac7046abcf863a19366dd06820e2f4b76",
+   "gen": 11,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.02681)",
+    "rationale": "learned self-modification step x0.03, batch 1 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v10_80313dea4c54"
+}

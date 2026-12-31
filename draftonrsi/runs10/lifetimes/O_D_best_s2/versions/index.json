@@ -1,0 +1,97 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_7e647525b807": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 1,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.linesearch: False -> True",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v1_7e647525b807",
+    "aulc_gain": 0.042260797699291815,
+    "k8_gain": 0.026799912472787114,
+    "k16_gain": 0.009243425846696239,
+    "retention_gain": -0.0072609158398920515,
+    "accept": true
+   }
+  },
+  "v2_6ba6cf111b58": {
+   "parent": "v1_7e647525b807",
+   "status": "rejected",
+   "hash": "6ba6cf111b5822a23361991bae2b8c2fbbb9c3aef63789ed1a6e135f4d3663ae",
+   "gen": 2,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.24722164736250277; tools.ls_subset: 0 -> 25",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v3_3d262a7cadac": {
+   "parent": "v1_7e647525b807",
+   "status": "rejected",
+   "hash": "3d262a7cadac8cbe3c22561133af280091ccc77da2d4b8c76c3bea54bbc5da84",
+   "gen": 3,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.6448731910006632; tools.ls_subset: 0 -> 11",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v6_cc88e6d2bf16": {
+   "parent": "v1_7e647525b807",
+   "status": "rejected",
+   "hash": "cc88e6d2bf161bb7fb0b05c1fca7e14b064cd9a5ff5fe67883764c89927c1b81",
+   "gen": 6,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.4515055144618487; tools.ls_subset: 0 -> 21",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v9_b16afa525d3b": {
+   "parent": "v1_7e647525b807",
+   "status": "rejected",
+   "hash": "b16afa525d3b5873de773b6afe6241979b41e5a0dabbe85911d0944e6016c712",
+   "gen": 9,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 1.0; tools.ls_subset: 0 -> 22",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v12_5f8f3af7d062": {
+   "parent": "v1_7e647525b807",
+   "status": "rejected",
+   "hash": "5f8f3af7d0625076867aea5323d9c18fec5168449f8340fa1ce802fbece2e40f",
+   "gen": 12,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.5556159751774554; tools.ls_subset: 0 -> 19",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 11"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v1_7e647525b807"
+}

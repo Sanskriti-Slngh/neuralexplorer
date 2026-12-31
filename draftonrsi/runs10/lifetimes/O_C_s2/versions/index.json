@@ -1,0 +1,91 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_c0847f3e1403": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "c0847f3e1403cc2bea184a941be5af52bccf22aec345e6e42d7668c4b127cbf2",
+   "gen": 1,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.7581273961800392",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v3_3f563e08064f": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "3f563e08064fc95c58c316f4d08c53bd0dc05804fb3c20c5a9bcae5814b88b7e",
+   "gen": 3,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.03539127469191781; learning.write_policy: 'all' -> 'improved'",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v3_3f563e08064f",
+    "aulc_gain": 0.0004635664435782815,
+    "k8_gain": 0.00038472075540566035,
+    "k16_gain": 0.0009129852265279226,
+    "retention_gain": -0.0005312624988984684,
+    "accept": true
+   }
+  },
+  "v8_abde6fd1c2d0": {
+   "parent": "v3_3f563e08064f",
+   "status": "committed",
+   "hash": "abde6fd1c2d0fbe56d318c6a4bbdd5e4ae002d9e51192ad5235db709b9427568",
+   "gen": 8,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.03539127469191781 -> 0.08374930413460047",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v8_abde6fd1c2d0",
+    "aulc_gain": 0.001310405573311813,
+    "k8_gain": 0.002914254774398682,
+    "k16_gain": 0.0010881093907306675,
+    "retention_gain": -0.0016429900217673858,
+    "accept": true
+   }
+  },
+  "v10_758def5006ec": {
+   "parent": "v8_abde6fd1c2d0",
+   "status": "rejected",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 10,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.08374930413460047 -> 0.0; learning.write_policy: 'improved' -> 'all'",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 11"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v12_758def5006ec": {
+   "parent": "v8_abde6fd1c2d0",
+   "status": "rejected",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 12,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.08374930413460047 -> 0.0; learning.write_policy: 'improved' -> 'all'",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 11"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v8_abde6fd1c2d0"
+}

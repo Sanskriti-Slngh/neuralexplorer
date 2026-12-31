@@ -1,0 +1,131 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_66605b087e1f": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "66605b087e1f10b6902779719561ed5f694b60b2405b2546f3ce46ae3b03e8d2",
+   "gen": 1,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.09315)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v3_fde9ef76f1c1": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "fde9ef76f1c1ac64b1581aba6c13b049f0617b97683b615f86879c3c2a63c300",
+   "gen": 3,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 3",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v3_fde9ef76f1c1",
+    "aulc_gain": 0.00011742327665378051,
+    "k8_gain": 2.429354105197322e-05,
+    "k16_gain": 0.0008907991311262967,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  },
+  "v4_6799136c0407": {
+   "parent": "v3_fde9ef76f1c1",
+   "status": "rejected",
+   "hash": "6799136c0407cd7a50801f0330fb583311debef6d34c98036c0b08a9b708a788",
+   "gen": 4,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.3985129253246361; tools.ls_subset: 0 -> 10",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v6_0c94df86d967": {
+   "parent": "v3_fde9ef76f1c1",
+   "status": "committed",
+   "hash": "0c94df86d9675cfb0c93fb5ec81897fec2955f56c0319fa010877c1dada32a48",
+   "gen": 6,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.06642)",
+    "rationale": "learned self-modification step x0.1, batch 1 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v6_0c94df86d967",
+    "aulc_gain": 0.010620038074509333,
+    "k8_gain": 0.004583920984346928,
+    "k16_gain": -0.002577555419549667,
+    "retention_gain": -0.00010437937583034883,
+    "accept": true
+   }
+  },
+  "v8_f035f41df856": {
+   "parent": "v6_0c94df86d967",
+   "status": "committed",
+   "hash": "f035f41df8569a87fdc6e664b2f4f1dee358d6ca9d8b9c5cf8ed73ff10b69e43",
+   "gen": 8,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 3 -> 1",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 2"
+   },
+   "decision": {
+    "accepted": "v8_f035f41df856",
+    "aulc_gain": 1.72631889708517e-06,
+    "k8_gain": 0.0,
+    "k16_gain": 1.3810551176678468e-05,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  },
+  "v11_c50f5225838a": {
+   "parent": "v8_f035f41df856",
+   "status": "rejected",
+   "hash": "c50f5225838aac1d9319c6641c581398ac66607c4cfb21a9c73ba5b12f7012ae",
+   "gen": 11,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.009033)",
+    "rationale": "learned self-modification step x0.01, batch 1 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v12_8cb93e0157bf": {
+   "parent": "v8_f035f41df856",
+   "status": "committed",
+   "hash": "8cb93e0157bfcfe69972a7f8528f7f0b67d7cac59e9ed543b43d0d80cdc95180",
+   "gen": 12,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.lr_decay: 0.0 -> 0.011429550113761233; learning.write_policy: 'all' -> 'improved'",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v12_8cb93e0157bf",
+    "aulc_gain": 0.0020577874168374796,
+    "k8_gain": 0.006242834870478789,
+    "k16_gain": 0.0013034360214677328,
+    "retention_gain": -0.00025427605742751473,
+    "accept": true
+   }
+  }
+ },
+ "head": "v12_8cb93e0157bf"
+}

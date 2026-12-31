@@ -1,0 +1,131 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_00e42a358da8": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "00e42a358da883403ec4d545dea354f71ba47a0d59ccf1aac476b8d98bdca986",
+   "gen": 1,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.02942)",
+    "rationale": "learned self-modification step x0.03, batch 0 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v1_00e42a358da8",
+    "aulc_gain": 0.0019909391560733367,
+    "k8_gain": 0.003824340011818771,
+    "k16_gain": -0.0015178297905005472,
+    "retention_gain": 0.0011334982771591048,
+    "accept": true
+   }
+  },
+  "v2_5fd7c3844310": {
+   "parent": "v1_00e42a358da8",
+   "status": "committed",
+   "hash": "5fd7c38443103bc657f329ae24b190f2293e60ae522ed4669e20b673d04618be",
+   "gen": 2,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 3",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v2_5fd7c3844310",
+    "aulc_gain": 0.00015281659885085785,
+    "k8_gain": 0.0,
+    "k16_gain": 0.0012225327908069346,
+    "retention_gain": 0.00026443436568391,
+    "accept": true
+   }
+  },
+  "v5_1f0ccc517a1c": {
+   "parent": "v2_5fd7c3844310",
+   "status": "rejected",
+   "hash": "1f0ccc517a1ca28b0d7527c044afb7d4ba32125a04fdad9d96bcfce2046eca4c",
+   "gen": 5,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 1.1751974602495197; learning.write_policy: 'all' -> 'none'",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v7_f57165fb609f": {
+   "parent": "v2_5fd7c3844310",
+   "status": "committed",
+   "hash": "f57165fb609ffe3ae9fea1cab42b67ca6504ed28dfea94dc7687b9be740fb458",
+   "gen": 7,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.105)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v7_f57165fb609f",
+    "aulc_gain": 0.0059219316563674665,
+    "k8_gain": 0.006764662709940816,
+    "k16_gain": 0.0015286509463556558,
+    "retention_gain": 0.0003709260229486217,
+    "accept": true
+   }
+  },
+  "v10_e1fd0f7abf8d": {
+   "parent": "v7_f57165fb609f",
+   "status": "rejected",
+   "hash": "e1fd0f7abf8d0e5d793991cf482e8a7c525320559ebd48fa02142ee837e5eba6",
+   "gen": 10,
+   "meta": {
+    "component": "workspace",
+    "editor": "workspace_editor",
+    "describe": "workspace.enabled: False -> True; workspace.init_mix: 0.0 -> 0.7228041423738212",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v11_fa44f049e35f": {
+   "parent": "v7_f57165fb609f",
+   "status": "committed",
+   "hash": "fa44f049e35fb144452d1e4bb5e25c41951f240b4519af795849204048072b67",
+   "gen": 11,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 3 -> 1",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 25"
+   },
+   "decision": {
+    "accepted": "v11_fa44f049e35f",
+    "aulc_gain": 1.36864686585067e-05,
+    "k8_gain": 0.0,
+    "k16_gain": 0.0001094917492680373,
+    "retention_gain": 0.0,
+    "accept": true
+   }
+  },
+  "v12_f57165fb609f": {
+   "parent": "v11_fa44f049e35f",
+   "status": "rejected",
+   "hash": "f57165fb609ffe3ae9fea1cab42b67ca6504ed28dfea94dc7687b9be740fb458",
+   "gen": 12,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 1 -> 3",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 36"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v11_fa44f049e35f"
+}

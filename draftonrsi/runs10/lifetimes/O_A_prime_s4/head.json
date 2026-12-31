@@ -1,0 +1,122 @@
+{
+ "arm": "A_prime",
+ "seed": 4,
+ "regime": "O",
+ "checkpoints": [
+  {
+   "step": 2,
+   "aulc_gain": -0.0024093825651982453,
+   "k8_gain": -0.0071717584183574705,
+   "k16_gain": -0.006449581547523837,
+   "retention_gain": -0.0029337180348593963,
+   "accept": false
+  },
+  {
+   "step": 5,
+   "aulc_gain": 0.01665121979140524,
+   "k8_gain": 0.014765449485419394,
+   "k16_gain": -0.00836440823167767,
+   "retention_gain": 0.005638830939855655,
+   "accept": false
+  },
+  {
+   "step": 10,
+   "aulc_gain": -0.0010103267474754155,
+   "k8_gain": -0.018069224444276482,
+   "k16_gain": -0.021622577371124368,
+   "retention_gain": -0.005386158978569175,
+   "accept": false
+  },
+  {
+   "step": 20,
+   "aulc_gain": 0.013767115534928756,
+   "k8_gain": -0.008979535138395065,
+   "k16_gain": -0.022530379974135744,
+   "retention_gain": -0.0004967818363090849,
+   "accept": false
+  },
+  {
+   "step": 40,
+   "aulc_gain": 0.05246295524576266,
+   "k8_gain": 0.023198467862481777,
+   "k16_gain": -0.011755911861748384,
+   "retention_gain": 0.006809073791705567,
+   "accept": false
+  }
+ ],
+ "best_verified_step": 0,
+ "config": [
+  [
+   "execution.backtrack_retries",
+   0
+  ],
+  [
+   "execution.backtrack_shrink",
+   0.5
+  ],
+  [
+   "execution.early_stop_tol",
+   0.0
+  ],
+  [
+   "learning.example_power",
+   0.0
+  ],
+  [
+   "learning.log_lr_scale",
+   0.0
+  ],
+  [
+   "learning.lr_decay",
+   0.0
+  ],
+  [
+   "learning.minibatch_frac",
+   1.0
+  ],
+  [
+   "learning.write_policy",
+   "all"
+  ],
+  [
+   "tools.grad_project",
+   0.0
+  ],
+  [
+   "tools.linesearch",
+   false
+  ],
+  [
+   "tools.ls_grid",
+   "narrow"
+  ],
+  [
+   "tools.ls_subset",
+   0
+  ],
+  [
+   "workspace.capacity",
+   16
+  ],
+  [
+   "workspace.enabled",
+   false
+  ],
+  [
+   "workspace.init_mix",
+   0.0
+  ],
+  [
+   "workspace.organization",
+   "svd"
+  ],
+  [
+   "workspace.rank",
+   4
+  ],
+  [
+   "workspace.retrieval",
+   "nearest"
+  ]
+ ]
+}

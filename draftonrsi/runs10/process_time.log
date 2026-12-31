@@ -6,3 +6,27 @@
 == explore (exploratory)
 == gate2
 == gate2b
+== O E 0,1,2,3,4
+== O B 0,1,2,3,4
+== O A 0,1,2,3,4
+== O A_prime 0,1,2,3,4
+== O D_rr 0,1,2,3,4
+== O D_best 0,1,2,3,4
+== O E_cm 0,1,2,3,4
+== xsearch 0,1
+== O E 0,1,2 ols
+== O E_fe 0,1,2 ols
+== O D_rr 0,1,2 ols
+== O E_cm 0,1,2 ols
+== ablate weights 0,1,2
+== ablate learning 0,1,2
+== ablate execution 0,1,2
+== ablate tools 0,1,2
+== ablate workspace 0,1,2
+== O C 0,1,2
+== O E_fe 0,1,2
+== O E_rand 0,1,2
+== O E_score 0,1,2
+== O E_shuf 0,1,2
+== final
+== analyze

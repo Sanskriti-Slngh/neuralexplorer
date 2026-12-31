@@ -1,0 +1,58 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_975a3277bbb7": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "975a3277bbb7f195f081b78f2e9835a7637b4a76409997dd0774e3001003799d",
+   "gen": 1,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 1.0; tools.linesearch: False -> True",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v1_975a3277bbb7",
+    "aulc_gain": 0.05779498015179732,
+    "k8_gain": 0.02809330856868437,
+    "k16_gain": 0.00035144887298474485,
+    "retention_gain": 0.010447241786670107,
+    "accept": true
+   }
+  },
+  "v9_8370a528ff30": {
+   "parent": "v1_975a3277bbb7",
+   "status": "rejected",
+   "hash": "8370a528ff304b9616e08738e18840aabd4d042061b153dda37cfb3ff3119857",
+   "gen": 9,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 1.0 -> 0.05569214340804263; tools.ls_subset: 0 -> 26",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_3b18b4d14b2a": {
+   "parent": "v1_975a3277bbb7",
+   "status": "rejected",
+   "hash": "3b18b4d14b2ab47d7917e55bbdcaceb51940b9664d74f103d8318b44959fe52c",
+   "gen": 10,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 1.0 -> 0.03671050920525476; tools.ls_subset: 0 -> 21",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v1_975a3277bbb7"
+}

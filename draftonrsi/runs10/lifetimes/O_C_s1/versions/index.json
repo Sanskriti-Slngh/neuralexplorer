@@ -1,0 +1,25 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v3_b02a73359bb9": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "b02a73359bb97d423735dc8cba03880d8279c09bc126c134bc13acbafa4caea9",
+   "gen": 3,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.8909965093793875; learning.log_lr_scale: 0.0 -> 0.115830163847356",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "S0"
+}

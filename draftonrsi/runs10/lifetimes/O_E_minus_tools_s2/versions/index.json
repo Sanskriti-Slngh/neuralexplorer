@@ -1,0 +1,78 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v2_2c84fc983a50": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "2c84fc983a50754db4b4f4fbb9096d59cee1ccd44d711db7aebd0d4b674ec3eb",
+   "gen": 2,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 3",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v2_2c84fc983a50",
+    "aulc_gain": 0.0023514285221546785,
+    "k8_gain": 0.002889383534767606,
+    "k16_gain": 0.012997611807180988,
+    "retention_gain": 0.0004124010433219109,
+    "accept": true
+   }
+  },
+  "v4_09d3bf1fcb30": {
+   "parent": "v2_2c84fc983a50",
+   "status": "rejected",
+   "hash": "09d3bf1fcb309774c377146d611f2de020be9e2e52b0db48636629dcdfac9ad3",
+   "gen": 4,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_shrink: 0.5 -> 0.690591329982684",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v8_326132efa440": {
+   "parent": "v2_2c84fc983a50",
+   "status": "committed",
+   "hash": "326132efa440611341b111ec2a0ed9595f1c8cb902821cb9b92ac6f909f911c9",
+   "gen": 8,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.07415)",
+    "rationale": "learned self-modification step x0.1, batch 1 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v8_326132efa440",
+    "aulc_gain": 0.009488127347748692,
+    "k8_gain": 0.010899311740792422,
+    "k16_gain": -0.0013808273436968898,
+    "retention_gain": 0.000750758277059008,
+    "accept": true
+   }
+  },
+  "v10_486d8e66c77c": {
+   "parent": "v8_326132efa440",
+   "status": "rejected",
+   "hash": "486d8e66c77c6247cc16eb675ab36145662151078016839bca67c0c06fe22e46",
+   "gen": 10,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.8372940952449925; learning.write_policy: 'all' -> 'none'",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v8_326132efa440"
+}

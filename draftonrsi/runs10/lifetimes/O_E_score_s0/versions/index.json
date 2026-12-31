@@ -1,0 +1,78 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_20e821484903": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "20e821484903354d19a460d773fcfdee21e07b5cc4b0d3a29265b1dbe7a11b45",
+   "gen": 1,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.linesearch: False -> True; tools.ls_subset: 0 -> 32",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "decision": {
+    "accepted": "v1_20e821484903",
+    "aulc_gain": 0.040795608361134904,
+    "k8_gain": 0.021179557321927427,
+    "k16_gain": 0.002673443582829098,
+    "retention_gain": 0.0022226576548575413,
+    "accept": true
+   }
+  },
+  "v2_f5412fee9d8a": {
+   "parent": "v1_20e821484903",
+   "status": "committed",
+   "hash": "f5412fee9d8a34354483630b0b3622016f5bffd3e021d6aed6a67dbda2ca5ce9",
+   "gen": 2,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.08157)",
+    "rationale": "learned self-modification step x0.1, batch 1 (recursive updater)"
+   },
+   "decision": {
+    "accepted": "v2_f5412fee9d8a",
+    "aulc_gain": 0.009090428561354313,
+    "k8_gain": 0.0046042163325441254,
+    "k16_gain": -0.0022662397200992747,
+    "retention_gain": 0.007813716010922359,
+    "accept": true
+   }
+  },
+  "v5_253e7439d05a": {
+   "parent": "v2_f5412fee9d8a",
+   "status": "rejected",
+   "hash": "253e7439d05acdac1d12905e205b61310c395977d798500e2eac1cbdb75d72c7",
+   "gen": 5,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 2.0; learning.write_policy: 'all' -> 'none'",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_e775dd34a460": {
+   "parent": "v2_f5412fee9d8a",
+   "status": "rejected",
+   "hash": "e775dd34a460e10d11cd548fd388938903caf698b192180fb36d86d5f43f3a07",
+   "gen": 10,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.grad_project: 0.0 -> 0.7652470590798998; tools.ls_subset: 32 -> 9",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v2_f5412fee9d8a"
+}

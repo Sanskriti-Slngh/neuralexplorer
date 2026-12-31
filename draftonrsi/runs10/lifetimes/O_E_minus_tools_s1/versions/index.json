@@ -1,0 +1,110 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "758def5006ece33870d0c53b7eab4d6901b2af917b8f5ad3b460ba148c30071c",
+   "gen": 0,
+   "meta": {}
+  },
+  "v1_8524cdc54430": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "8524cdc544308627665e64fdc0f28287dc411456388bd848965996d2a4317664",
+   "gen": 1,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.6504994480141888",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v2_2c84fc983a50": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "2c84fc983a50754db4b4f4fbb9096d59cee1ccd44d711db7aebd0d4b674ec3eb",
+   "gen": 2,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 3",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v3_f463d3e1663e": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "f463d3e1663e16f6f706ac1b5276111f467974aa4c5c27f5d7956fa7b4868372",
+   "gen": 3,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.09331)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v4_a4a7eecd550f": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "a4a7eecd550fce0b7b96cfb730511b7818f24e30f5575f02a26641b92262deb5",
+   "gen": 4,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.02319945461946471",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v6_f2b4871b2525": {
+   "parent": "S0",
+   "status": "committed",
+   "hash": "f2b4871b25253a1e936f20946157fab1f4e99f2fc5c199d7eaf42e25b4e0b1ec",
+   "gen": 6,
+   "meta": {
+    "component": "execution",
+    "editor": "execution_editor",
+    "describe": "execution.backtrack_retries: 0 -> 2",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 35"
+   },
+   "decision": {
+    "accepted": "v6_f2b4871b2525",
+    "aulc_gain": 0.0011520572929345659,
+    "k8_gain": 0.0005416458082288315,
+    "k16_gain": 0.008133166727018934,
+    "retention_gain": 0.004895386123096223,
+    "accept": true
+   }
+  },
+  "v8_6510d492b4bb": {
+   "parent": "v6_f2b4871b2525",
+   "status": "rejected",
+   "hash": "6510d492b4bb9061d2aa292926f612f0cb1dfbcdd4700d40b6671fa09edbf944",
+   "gen": 8,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.6893144592354065",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v12_2afa295cd85b": {
+   "parent": "v6_f2b4871b2525",
+   "status": "rejected",
+   "hash": "2afa295cd85b7082a9a370eabadc67605b96e454e61a7e5b153cf14322d97296",
+   "gen": 12,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.example_power: 0.0 -> 0.2083033881436348; learning.write_policy: 'all' -> 'improved'",
+    "rationale": "policy step conditioned on diagnosis features 4, 3, 35"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "v6_f2b4871b2525"
+}

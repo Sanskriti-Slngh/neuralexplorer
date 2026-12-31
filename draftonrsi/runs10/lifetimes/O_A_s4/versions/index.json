@@ -1,0 +1,163 @@
+{
+ "versions": {
+  "G1": {
+   "parent": null,
+   "status": "committed",
+   "hash": "37ba733d5265c8afef2249da6b2ca386e05e2ace92fac55dc7d0e30aa1c60c8e",
+   "gen": 0,
+   "meta": {}
+  },
+  "v0_0db24467b747": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "0db24467b74724b6274761797302617861ce76ce772ce0044f6ca3ade3190d7b",
+   "gen": 0,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.1"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v1_6be7b4774079": {
+   "parent": "G1",
+   "status": "rejected",
+   "hash": "6be7b477407918a99c0174b351489f270699fc66501d16166cd5137bb7a89946",
+   "gen": 1,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.01"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v2_165ebc6c6f01": {
+   "parent": "G1",
+   "status": "committed",
+   "hash": "165ebc6c6f01510f13bf0eb97c277722d5f2b9f8d4ee4d52a245757669cb05eb",
+   "gen": 2,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.03"
+   },
+   "decision": {
+    "accepted": "v2_165ebc6c6f01",
+    "incumbent": "G1",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v3_449ce3838c71": {
+   "parent": "v2_165ebc6c6f01",
+   "status": "committed",
+   "hash": "449ce3838c71499dc67958285c02f55b634b3227f5789235dec5ffb61456c9fb",
+   "gen": 3,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.01"
+   },
+   "decision": {
+    "accepted": "v3_449ce3838c71",
+    "incumbent": "v2_165ebc6c6f01",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v4_85655758020e": {
+   "parent": "v3_449ce3838c71",
+   "status": "rejected",
+   "hash": "85655758020ee59e029bcd302e923514854a5753dd0396a842d6270baff5155a",
+   "gen": 4,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.01"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v5_88eb2ee0f2a2": {
+   "parent": "v3_449ce3838c71",
+   "status": "committed",
+   "hash": "88eb2ee0f2a26fd2fb6f19cca980a15f6c7bece1c7ef575d0d10547e3463d717",
+   "gen": 5,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.03"
+   },
+   "decision": {
+    "accepted": "v5_88eb2ee0f2a2",
+    "incumbent": "v3_449ce3838c71",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v6_79b1667fadc3": {
+   "parent": "v5_88eb2ee0f2a2",
+   "status": "committed",
+   "hash": "79b1667fadc369c67db138bf1e268fc9286abc0cf34b98a1908cd1bd6fd14d30",
+   "gen": 6,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.1"
+   },
+   "decision": {
+    "accepted": "v6_79b1667fadc3",
+    "incumbent": "v5_88eb2ee0f2a2",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v7_3d0d686c1ac3": {
+   "parent": "v6_79b1667fadc3",
+   "status": "committed",
+   "hash": "3d0d686c1ac38f2aed62e781716ad49eb3bee34ae9f0914ff09e41b2b06cdddc",
+   "gen": 7,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.01"
+   },
+   "decision": {
+    "accepted": "v7_3d0d686c1ac3",
+    "incumbent": "v6_79b1667fadc3",
+    "kind": "provisional_experimental",
+    "certified": false,
+    "verifier": "26ab934485abf61e"
+   }
+  },
+  "v8_229b66bab68f": {
+   "parent": "v7_3d0d686c1ac3",
+   "status": "rejected",
+   "hash": "229b66bab68f5af17460ea015ea665077c9bc7900e32740614d064e862609533",
+   "gen": 8,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.1"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v10_b3cd44c705e7": {
+   "parent": "v7_3d0d686c1ac3",
+   "status": "rejected",
+   "hash": "b3cd44c705e7af94d0949dd8567b4c5c58f8644ddb56a9e5f44a2df0c823dbfb",
+   "gen": 10,
+   "meta": {
+    "arm": "D",
+    "candidate": "b0_x0.03"
+   },
+   "reason": "provisional verification failed"
+  },
+  "v11_87b222bddcd0": {
+   "parent": "v7_3d0d686c1ac3",
+   "status": "rejected",
+   "hash": "87b222bddcd0e68ed764553cd4d8336ad6d9cc869e44ef48b958a8a0243d815c",
+   "gen": 11,
+   "meta": {
+    "arm": "D",
+    "candidate": "b1_x0.01"
+   },
+   "reason": "provisional verification failed"
+  }
+ },
+ "head": "v7_3d0d686c1ac3"
+}

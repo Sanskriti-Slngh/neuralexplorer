@@ -1,0 +1,51 @@
+{
+ "versions": {
+  "S0": {
+   "parent": null,
+   "status": "committed",
+   "hash": "7e647525b8072abc376ec86cd1d53f18889ced418ae6db3d5bdc58dc231070b5",
+   "gen": 0,
+   "meta": {}
+  },
+  "v7_292894c53d70": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "292894c53d70ed16fb1c4ce86b722f0eea2916285bfa24d056d889a01d7b4044",
+   "gen": 7,
+   "meta": {
+    "component": "tools",
+    "editor": "tools_editor",
+    "describe": "tools.ls_subset: 0 -> 29",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v10_76717da42ca9": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "76717da42ca98eb601eb558020d67e4dd829328d82b3f4f1e42ecd751503cf95",
+   "gen": 10,
+   "meta": {
+    "component": "weights",
+    "editor": "weights_editor",
+    "describe": "theta (|delta| = 0.07828)",
+    "rationale": "learned self-modification step x0.1, batch 0 (recursive updater)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  },
+  "v12_67c901c595f6": {
+   "parent": "S0",
+   "status": "rejected",
+   "hash": "67c901c595f652c68a73b4d88f0d9ba43475907b5d182c215ad68ef88fd74481",
+   "gen": 12,
+   "meta": {
+    "component": "learning",
+    "editor": "learning_editor",
+    "describe": "learning.minibatch_frac: 1.0 -> 0.9526935811567332",
+    "rationale": "exploratory proposal (uninformed policy)"
+   },
+   "reason": "verifier: provisional criteria not met"
+  }
+ },
+ "head": "S0"
+}
