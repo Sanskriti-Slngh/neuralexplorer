@@ -76,3 +76,20 @@ With 8 tasks and about 16 held-out examples, the results are descriptive: no sig
 - **Ledger:** `runs_lrsi/s0/mac_ledger.jsonl` (cap 3,600 s; 1,802 s remaining after the fix tests). AC power is required.
 - **Units:** each run unit (check 1 per task, the pre-adaptation state per task, each condition per task) goes through `budget.guarded`, which refuses before the cap would be exceeded.
 - **Pilot:** 1 task, all units. After it, the measured runtime for the remaining 7 tasks is reported, and budget is requested before any unit past the cap.
+
+## Addendum (2027-01-01, written before these runs): two extra checks, approved by the user
+
+Both follow from the open questions after 3 of 8 tasks: (i) is the answer right at an earlier step and then drifting? (ii) does the backbone solve the easier ARC-Mini puzzles it also trained on? Script: `scripts/lrsi_s1_diag_extra.py`. They run after the main 8-task run finishes.
+
+- **X1, per-step check 1:** the same 8 ARC-AGI-1 tasks, the same 8 pretraining augmentations and the same three prefixes.
+  - Scored at every supervision step 1–16, and at the model's own halting step: the first step whose Q-head logit is above 0, else 16. That is how training counted exactness.
+  - Reported: exact accuracy per step, the best step, exactness at the halting step, the mean halting step, and the share exact at any step.
+  - Step 16 must reproduce check 1's numbers; a test checks this in code.
+- **X2, ARC-Mini check 1:** 8 fixed ARC-Mini v3 base tasks, the first 8 of `np.random.default_rng(seed_of("lrsi-s1-diag-arcmini")).permutation(23000)` in base-store order. Each uses its 8 pretraining augmentations (rows 40,000 + 8k + j) and every pair (the demonstrations plus the query and target), scored as X1.
+  - These are pretraining data: the base store, verified against the manifest. No other ARC-Mini split is read.
+  - 58% of ARC-Mini rows were never updated in pretraining; their rows are reported.
+- **Interpretation:**
+  - If the best-step or halting-step exactness is well above step 16 (≥ 0.1 above it), the step-16 evaluation understated the backbone, and "drift after the answer" is a finding.
+  - If ARC-Mini own-row exactness is ≥ 0.5 while ARC-AGI-1 stays < 0.1, the backbone learned the easier puzzles but not ARC-AGI-1.
+  - If both stay < 0.1, the evidence for "no meaningful puzzle-solving skill learned in pretraining" is strong under these conditions.
+- **Budget:** 16 units at about 60–125 s each, about 1,300–1,600 s. Each unit is under `budget.guarded` with a 300 s reserve. This needs Mac budget beyond the current 12,600 s cap, requested separately.

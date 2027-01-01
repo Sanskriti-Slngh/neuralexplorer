@@ -72,3 +72,20 @@ def test_stablemax_cpu_path_unchanged():
     lg, lab = torch.randn(2, 5, 12), torch.randint(0, 12, (2, 5))
     ce, mask = stablemax_ce(lg, lab)
     assert ce.dtype == torch.float64 and mask.dtype == torch.bool
+
+
+def test_evaluate_steps_final_step_matches_evaluate_and_halting_is_first_positive_q():
+    from srsi_lrsi.diag import evaluate_steps, summarise_steps
+    m, d, augs = _model(), _demos(2), augmentations(3, 7)
+    pref = [m.phi0.value.detach()] * 3
+    a = evaluate(m, pref, d, augs, 3)
+    b = evaluate_steps(m, pref, d, augs, 3)
+    for ra, rb in zip(a, b):
+        last = rb["steps"][-1]
+        assert ra["exact"] == last["exact"] and ra["valid"] == last["valid"] and np.allclose(ra["loss"], last["loss"])
+        for j, h in enumerate(rb["halt"]):
+            qs = [st["q"][j] for st in rb["steps"]]
+            want = next((i + 1 for i, q in enumerate(qs) if q > 0), 3)
+            assert h["step"] == want and h["exact"] == rb["steps"][want - 1]["exact"][j]
+    s = summarise_steps(b)
+    assert len(s["per_step"]) == 3 and s["n_seq"] == 6 and s["any_step_exact"] >= s["per_step"][-1]["exact"]

@@ -44,3 +44,27 @@
 {"t": "2027-01-01T00:10:21", "stage": "s1_diag_d_start", "s": 0.0, "open": "s1_diag_d@1798791021029371000", "reserve": 500.0, "uid": "a740d043", "device": "mps"}
 {"t": "2027-01-01T00:13:39", "stage": "s1_diag_d", "s": 198.9, "closes": "s1_diag_d@1798791021029371000", "status": "ok", "unit_s": 198.9}
 {"t": "2027-01-01T00:15:09", "stage": "cap_raised", "s": 0.0, "note": "user approved +8,000 s for the S1 diagnostic (remaining 7 tasks): Mac cap 3,600 -> 11,600 s", "new_cap": 11600}
+{"t": "2027-01-01T00:15:11", "stage": "s1_diag_e1_start", "s": 0.0, "open": "s1_diag_e1@1798791311674968000", "reserve": 300.0, "uid": "41e4d17e", "device": "mps"}
+{"t": "2027-01-01T00:16:13", "stage": "s1_diag_e1", "s": 61.5, "closes": "s1_diag_e1@1798791311674968000", "status": "ok", "unit_s": 61.5}
+{"t": "2027-01-01T00:16:13", "stage": "s1_diag_pre_start", "s": 0.0, "open": "s1_diag_pre@1798791373155777000", "reserve": 120.0, "uid": "41e4d17e", "device": "mps"}
+{"t": "2027-01-01T00:16:41", "stage": "s1_diag_pre", "s": 28.2, "closes": "s1_diag_pre@1798791373155777000", "status": "ok", "unit_s": 28.2}
+{"t": "2027-01-01T00:16:41", "stage": "s1_diag_a_start", "s": 0.0, "open": "s1_diag_a@1798791401325341000", "reserve": 500.0, "uid": "41e4d17e", "device": "mps"}
+{"t": "2027-01-01T00:18:34", "stage": "s1_diag_a", "s": 113.5, "closes": "s1_diag_a@1798791401325341000", "status": "ok", "unit_s": 113.5}
+{"t": "2027-01-01T00:18:34", "stage": "s1_diag_b_start", "s": 0.0, "open": "s1_diag_b@1798791514824686000", "reserve": 500.0, "uid": "41e4d17e", "device": "mps"}
+{"t": "2027-01-01T00:20:26", "stage": "s1_diag_b", "s": 111.9, "closes": "s1_diag_b@1798791514824686000", "status": "ok", "unit_s": 111.9}
+{"t": "2027-01-01T00:20:26", "stage": "s1_diag_c_start", "s": 0.0, "open": "s1_diag_c@1798791626767299000", "reserve": 500.0, "uid": "41e4d17e", "device": "mps"}
+{"t": "2027-01-01T00:22:07", "stage": "s1_diag_c", "s": 100.5, "closes": "s1_diag_c@1798791626767299000", "status": "ok", "unit_s": 100.5}
+{"t": "2027-01-01T00:22:07", "stage": "s1_diag_d_start", "s": 0.0, "open": "s1_diag_d@1798791727258471000", "reserve": 500.0, "uid": "41e4d17e", "device": "mps"}
+{"t": "2027-01-01T00:23:46", "stage": "s1_diag_d", "s": 99.5, "closes": "s1_diag_d@1798791727258471000", "status": "ok", "unit_s": 99.5}
+{"t": "2027-01-01T00:23:46", "stage": "s1_diag_e1_start", "s": 0.0, "open": "s1_diag_e1@1798791826816172000", "reserve": 300.0, "uid": "a9f96cdd", "device": "mps"}
+{"t": "2027-01-01T00:25:26", "stage": "s1_diag_e1", "s": 100.0, "closes": "s1_diag_e1@1798791826816172000", "status": "ok", "unit_s": 100.0}
+{"t": "2027-01-01T00:25:26", "stage": "s1_diag_pre_start", "s": 0.0, "open": "s1_diag_pre@1798791926794387000", "reserve": 120.0, "uid": "a9f96cdd", "device": "mps"}
+{"t": "2027-01-01T00:26:20", "stage": "s1_diag_pre", "s": 53.4, "closes": "s1_diag_pre@1798791926794387000", "status": "ok", "unit_s": 53.4}
+{"t": "2027-01-01T00:26:20", "stage": "s1_diag_a_start", "s": 0.0, "open": "s1_diag_a@1798791980185478000", "reserve": 500.0, "uid": "a9f96cdd", "device": "mps"}
+{"t": "2027-01-01T00:31:38", "stage": "s1_diag_a", "s": 318.2, "closes": "s1_diag_a@1798791980185478000", "status": "ok", "unit_s": 318.2}
+{"t": "2027-01-01T00:31:38", "stage": "s1_diag_b_start", "s": 0.0, "open": "s1_diag_b@1798792298414181000", "reserve": 500.0, "uid": "a9f96cdd", "device": "mps"}
+{"t": "2027-01-01T00:35:33", "stage": "cap_raised", "s": 0.0, "note": "user approved +1,000 s so the last task can finish (batch-size underestimate): Mac cap 11,600 -> 12,600 s", "new_cap": 12600}
+{"t": "2027-01-01T00:36:32", "stage": "s1_diag_extra_tests_start", "s": 0.0, "open": "s1_diag_extra_tests@1798792592767377000", "reserve": 60.0, "note": "diag tests incl. per-step evaluation"}
+{"t": "2027-01-01T00:36:35", "stage": "s1_diag_extra_tests", "s": 2.7, "closes": "s1_diag_extra_tests@1798792592767377000", "status": "ok", "result": "7 passed in 2.18s"}
+{"t": "2027-01-01T00:36:43", "stage": "s1_diag_extra_dryload_start", "s": 0.0, "open": "s1_diag_extra_dryload@1798792603607945000", "reserve": 60.0, "note": "ARC-Mini store verification only, no model"}
+{"t": "2027-01-01T00:36:45", "stage": "s1_diag_extra_dryload", "s": 1.5, "closes": "s1_diag_extra_dryload@1798792603607945000", "status": "ok"}

@@ -116,3 +116,54 @@ def summarise(recs):
     ex = [e for r in recs for e in r["exact"]]; va = [v for r in recs for v in r["valid"]]; lo = [l for r in recs for l in r["loss"]]
     return {"n_examples": len(recs), "n_seq": len(ex), "exact": float(np.mean(ex)), "valid": float(np.mean(va)),
             "loss": float(np.mean(lo)), "pass2": float(np.mean([r["pass2"] for r in recs])), "pass2_count": int(sum(r["pass2"] for r in recs))}
+
+
+@torch.no_grad()
+def evaluate_steps(model, prefixes, pairs, augs, n_eval, device="cpu", bf16=False):
+    """Like evaluate, but scored at EVERY supervision step 1..n_eval, plus at the model's own halting step (the first step whose
+    Q-head logit is > 0, else n_eval) -- training counted exactness where slots halted. Per pair: per-step lists over augs."""
+    s = model.c.side
+    P = torch.stack([q.to(device) for q in prefixes])
+    yy_all = []
+    out = []
+    for x, y in pairs:
+        X = torch.tensor(np.stack([encode_grid(apply_aug(x, a), s) for a in augs]), device=device)
+        Yt = torch.tensor(np.stack([encode_grid(apply_aug(y, a), s) for a in augs]), device=device)
+        with autocast_ctx(device, bf16):
+            recs = model.run(X, P, n_steps=n_eval)
+        yy = np.asarray(y, np.int8)
+        steps = []
+        for rec in recs:
+            ce, mask = stablemax_ce(rec.logits.float(), Yt)
+            loss = (ce.sum(-1) / mask.sum(-1).clamp_min(1)).float().cpu().numpy()
+            toks = rec.logits.float().argmax(-1).cpu().numpy()
+            ex, va = [], []
+            for t, a in zip(toks, augs):
+                g = decode_grid(t, s)
+                va.append(g is not None)
+                ex.append(bool(g is not None and (gg := invert_aug(g, a)).shape == yy.shape and (gg == yy).all()))
+            steps.append({"exact": ex, "valid": va, "loss": loss.tolist(), "q": rec.q_halt.float().cpu().numpy().tolist()})
+        halt = []
+        for j in range(len(augs)):
+            k = next((i for i, st in enumerate(steps) if st["q"][j] > 0), len(steps) - 1)
+            halt.append({"step": k + 1, "exact": steps[k]["exact"][j], "valid": steps[k]["valid"][j]})
+        out.append({"steps": steps, "halt": halt,
+                    "any_step_exact": [any(st["exact"][j] for st in steps) for j in range(len(augs))]})
+    return out
+
+
+def summarise_steps(recs):
+    """Per-step exact/valid/loss rates, exactness at the model's own halting step, and 'exact at any step'."""
+    if not recs:
+        return None
+    n = len(recs[0]["steps"])
+    per = []
+    for i in range(n):
+        ex = [e for r in recs for e in r["steps"][i]["exact"]]
+        per.append({"step": i + 1, "exact": float(np.mean(ex)), "valid": float(np.mean([v for r in recs for v in r["steps"][i]["valid"]])),
+                    "loss": float(np.mean([l for r in recs for l in r["steps"][i]["loss"]]))})
+    h = [x for r in recs for x in r["halt"]]
+    return {"n_seq": len(h), "per_step": per, "best_step_exact": max(p["exact"] for p in per),
+            "halt_exact": float(np.mean([x["exact"] for x in h])), "halt_valid": float(np.mean([x["valid"] for x in h])),
+            "halt_step_mean": float(np.mean([x["step"] for x in h])),
+            "any_step_exact": float(np.mean([e for r in recs for e in r["any_step_exact"]]))}
