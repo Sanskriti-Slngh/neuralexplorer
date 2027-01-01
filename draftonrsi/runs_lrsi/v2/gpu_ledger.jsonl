@@ -2,3 +2,4 @@
 {"t": "2027-01-01T11:11:39", "stage": "v2_v1_profile", "s": 101.8, "closes": "v2_v1_profile@1798801797251744600", "status": "ok", "chosen_batch": 256}
 {"t": "2027-01-01T11:12:32", "stage": "v2_v1_instance_tests", "s": 6.5, "note": "19 passed 1 skipped, before the profile (ran outside the guard; charged by its measured time)"}
 {"t": "2027-01-01T11:12:34", "stage": "v2_train_arcmini_start", "s": 0.0, "open": "v2_train_arcmini@1798801954768079953", "reserve": 2532.0}
+{"t": "2027-01-01T11:38:30", "stage": "v2_train_arcmini", "s": 1556.1, "closes": "v2_train_arcmini@1798801954768079953", "status": "ok", "steps_done": 6000, "compute_s": 1176.5, "examples_drawn": 110696, "passes": 1.2032}

@@ -1,0 +1,5 @@
+{"batch": 64, "s_per_step": 0.0934, "examples_per_s": 44.4, "examples_per_step": 4.15, "passes_per_hour": 1.739, "peak_gb": 2.35}
+{"batch": 128, "s_per_step": 0.1048, "examples_per_s": 79.0, "examples_per_step": 8.28, "passes_per_hour": 3.091, "peak_gb": 4.64}
+{"batch": 256, "s_per_step": 0.1949, "examples_per_s": 82.9, "examples_per_step": 16.15, "passes_per_hour": 3.242, "peak_gb": 9.13}
+{"batch": 512, "s_per_step": 0.4421, "examples_per_s": 73.6, "examples_per_step": 32.55, "passes_per_hour": 2.881, "peak_gb": 18.09}
+{"chosen_batch": 256, "probe_s_per_16_items_each_3_modes": 33.3}

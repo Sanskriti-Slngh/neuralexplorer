@@ -1,0 +1,12 @@
+{
+ "data": "arcmini",
+ "n_train_tasks": 23000,
+ "by_source": {
+  "arcmini": 23000
+ },
+ "by_bucket": {
+  "11": 23000
+ },
+ "n_base_val": 1380,
+ "init": "s1"
+}
