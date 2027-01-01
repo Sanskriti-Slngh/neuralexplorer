@@ -112,3 +112,11 @@ Both follow from the open questions after 3 of 8 tasks: (i) is the answer right 
 - **Watchdog:** a unit is stopped, with no relaunch, if it runs past its limit (700 s for an adaptation unit, 300 s for any other) or the process stays above 12 GB for three checks in a row. A crashed unit also stops the chain.
 - **No automatic budget increases.**
 - **Stochastic deviation, restated:** on task 6e02f1e3 only, exploration draws are taken per half-batch. Halting therefore follows a different random stream from an unsplit run, while the per-step loss and gradient are unchanged.
+
+**Deviation: early termination of the adaptation comparison (2027-01-01, user decision).**
+- **Stopped:** after 4 of the 8 preregistered tasks had all four conditions (a740d043, 41e4d17e, a9f96cdd, 6e02f1e3), the user stopped the remaining adaptation units, citing diminishing information gain and compute constraints.
+- **Task 5 (29ec7d0e):** check 1 and the pre-adaptation state are complete. Condition a was terminated after 132 s and charged with no result (ledger `s1_diag_a`, crashed: SystemExit: 143, plus a `user_stop` note).
+- **Not run:** 29ec7d0e a–d, and 56ff96f3, a1570a43 and 5ad4f10b pre and a–d.
+- **Consequence:** the adaptation comparison covers 4 tasks (16 held-out examples), not 8. Its conclusions are stated for those 4 only.
+- **Check 1 on the remaining tasks:** for 56ff96f3, a1570a43 and 5ad4f10b it comes from X1 at step 16. That is the same computation: the same rows, augmentations, prefixes, 16 steps and metrics, and the step-16 equivalence is tested in code. It is also checked on the real data for the 5 tasks that have both.
+- **Unchanged:** all completed results are preserved, and the evaluation criteria are unchanged.

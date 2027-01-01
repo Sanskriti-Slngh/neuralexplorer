@@ -86,3 +86,15 @@
 {"t": "2027-01-01T01:43:51", "stage": "s1_diag_a", "s": 407.4, "closes": "s1_diag_a@1798796224433333000", "status": "ok", "unit_s": 407.4}
 {"t": "2027-01-01T01:43:51", "stage": "s1_diag_b_start", "s": 0.0, "open": "s1_diag_b@1798796631865979000", "reserve": 500.0, "uid": "6e02f1e3", "device": "mps"}
 {"t": "2027-01-01T01:45:59", "stage": "cap_raised", "s": 0.0, "note": "user approved total Mac cap 16,500 s; main run capped at 14,700 s so X1/X2 keep 1,800 s; X1/X2 take priority over unfinished adaptation units", "new_cap": 16500, "main_run_cap": 14700}
+{"t": "2027-01-01T01:50:38", "stage": "s1_diag_b", "s": 406.7, "closes": "s1_diag_b@1798796631865979000", "status": "ok", "unit_s": 406.7}
+{"t": "2027-01-01T01:50:38", "stage": "s1_diag_c_start", "s": 0.0, "open": "s1_diag_c@1798797038666804000", "reserve": 500.0, "uid": "6e02f1e3", "device": "mps"}
+{"t": "2027-01-01T01:56:48", "stage": "s1_diag_c", "s": 370.1, "closes": "s1_diag_c@1798797038666804000", "status": "ok", "unit_s": 370.1}
+{"t": "2027-01-01T01:56:48", "stage": "s1_diag_d_start", "s": 0.0, "open": "s1_diag_d@1798797408797116000", "reserve": 500.0, "uid": "6e02f1e3", "device": "mps"}
+{"t": "2027-01-01T02:02:59", "stage": "s1_diag_d", "s": 370.8, "closes": "s1_diag_d@1798797408797116000", "status": "ok", "unit_s": 370.8}
+{"t": "2027-01-01T02:02:59", "stage": "s1_diag_e1_start", "s": 0.0, "open": "s1_diag_e1@1798797779642688000", "reserve": 300.0, "uid": "29ec7d0e", "device": "mps"}
+{"t": "2027-01-01T02:04:41", "stage": "s1_diag_e1", "s": 101.5, "closes": "s1_diag_e1@1798797779642688000", "status": "ok", "unit_s": 101.5}
+{"t": "2027-01-01T02:04:41", "stage": "s1_diag_pre_start", "s": 0.0, "open": "s1_diag_pre@1798797881172929000", "reserve": 120.0, "uid": "29ec7d0e", "device": "mps"}
+{"t": "2027-01-01T02:05:35", "stage": "s1_diag_pre", "s": 54.3, "closes": "s1_diag_pre@1798797881172929000", "status": "ok", "unit_s": 54.3}
+{"t": "2027-01-01T02:05:35", "stage": "s1_diag_a_start", "s": 0.0, "open": "s1_diag_a@1798797935498402000", "reserve": 500.0, "uid": "29ec7d0e", "device": "mps"}
+{"t": "2027-01-01T02:07:47", "stage": "s1_diag_a", "s": 132.0, "closes": "s1_diag_a@1798797935498402000", "status": "crashed: SystemExit: 143"}
+{"t": "2027-01-01T02:07:51", "stage": "user_stop", "s": 0.0, "note": "user stopped the remaining adaptation units (diminishing information gain, compute); the unit in progress (29ec7d0e a) was terminated by the user request and produced no result"}
