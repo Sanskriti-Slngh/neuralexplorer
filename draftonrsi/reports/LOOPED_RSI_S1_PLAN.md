@@ -238,3 +238,40 @@ $H 'vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY'
 ```
 
 **Before Gate B is scored,** the Gate B report format and the D3 criterion are already fixed in `gateb.py` (`FLOOR = 0.08`; paired bootstrap seed 20261231, 10,000 resamples).
+
+## 9. S1b/S1c results (2026-12-31): Gate B NOT passed
+
+**Verdict.** Gate B (pass@2 ≥ 0.08 with A1 > A0, paired CI) is **not passed**. Under the tested conditions, a base capability adequate for S2 was not demonstrated. Per the plan, work stops here: no further base training, no S2, no re-tuning of the Gate B protocol. The next step is the user's decision.
+
+**S1b pretraining** (`runs_lrsi/s1/pretrain.log`, `s1_pretrain.out`): it completed all 40,000 steps at d = 256 in bf16, batch 64, in 12,516.6 s wall time (data 36.7 s, compute 12,414.8 s, 0.313 s per step). Before it ran, `verify()` passed (no sealed store on the instance) and the S1 tests passed (14 passed, 1 skipped). The training loss fell from 1.85 (step 200) to about 0.23–0.27. By the end, halted training slots were mostly exact (for example 4 of 4 at step 40,000): the model fits its training tasks. It was exported as `runs_lrsi/s1/base.pt` (EMA, with phi0 set to the mean of the training-table rows). `pretrain/last.pt` (368 MB) is kept on the Mac and is not committed.
+
+**S1c Gate B, primary held-out-demonstration protocol** (`runs_lrsi/s1/gateb/gateb_report_heldout.json`): 200 development tasks, K = 100, batch 32, lr 1e-2, 8 augmentations for adaptation and 8 for voting, 16 supervision steps.
+
+| arm | pass@2 | 95% CI |
+|---|---|---|
+| A0 (frozen phi0) | 0.000 (0/200) | — |
+| A1 (prefix adaptation) | 0.010 (2/200: 1a2e2828, e872b94a) | [0.000, 0.025] |
+| A1 − A0 | 0.010 | [0.000, 0.025] |
+
+- The discordant pairs are 2 where only A1 solved the task and 0 where only A0 did. The paired CI includes 0, and A1 is far below the 0.08 floor.
+- Adaptation reduced the adaptation-set loss on all 200 tasks, with a median from 0.886 to 0.348. So the prefix fits the remaining demonstrations but does not produce the exact held-out test output.
+- By category:
+  - different-size tasks: A1 0.034 (n = 59);
+  - same-size tasks: 0.000 (n = 141);
+  - by side: ≤ 10 gives 0.000 (n = 41), 11–20 gives 0.019 (n = 103), 21–30 gives 0.000 (n = 56).
+- The access audit opened 1 file (its own predictions file) with 0 violations. Scoring ran in the out-of-process evaluator. The confirmation set was not accessed.
+- The all-demonstrations secondary was not run, because `SECONDARY` was not set.
+
+**Stated differences from the TRM reference, relevant when reading the result.** These are descriptive. None of them is tested here.
+1. Under D1, no development-task demonstrations enter pretraining. TRM's published ARC-AGI-1 numbers come from training with the evaluation tasks' demonstrations as puzzle ids.
+2. This run used 40,000 steps, against TRM's much longer schedule.
+3. A1 adapts only the prefix vector, for K = 100 steps.
+4. There is no translation augmentation.
+
+**Compute and cost.**
+- GPU ledger (`runs_lrsi/s1/gpu_ledger.jsonl`):
+  - S1a: 85.0 s (crashed) + 85.8 s;
+  - S1b: 12,516.6 s;
+  - S1c: 1,975.9 s for prediction and 8.2 s for scoring;
+  - about 4.1 h measured in total.
+- The instance was billed from about 15:58 to 21:53 PST, about 5.9 h at $0.445/h, or about $2.63, against the $2.53 estimate. The overrun is mostly an idle gap of about 1 h 50 min (about $0.81) after pretraining: the first monitor's process check matched its own command line. The replacement monitor synced the results and stopped the instance at 21:53 PST.
