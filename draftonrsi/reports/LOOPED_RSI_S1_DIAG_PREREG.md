@@ -98,3 +98,10 @@ Both follow from the open questions after 3 of 8 tasks: (i) is the answer right 
 - **X1:** the *retrospective best step*, chosen with the answers known, is an oracle number and not deployable. The *model's own halting step*, selected independently through the Q-head, is the deployable number. They are reported separately, and only the halting-step number counts as deployable performance. Per-step exact accuracy, valid-grid rate and loss are reported for steps 1–16.
 - **X2:** embedding exposure is reported beside accuracy: per task, the rows never updated and the row norms. Draw counts per row were not logged in pretraining; the only exposure figure is the pretraining-wide mean of about 3 draws per ARC-AGI-1 row and about 0.65 per ARC-Mini row, from `pretrain.log`.
 - After X1 and X2: no further experiments and no retraining. The combined results go to the user for the next architectural or training decision.
+
+**Deviation (2027-01-01, user-approved): gradient accumulation for batch 32.**
+- **Why:** task 6e02f1e3 is the only one of the 8 that adapts at batch 32 (4 adaptation demonstrations × 8 augmentations). On the 16 GB Mac, batch 32 used 15 GB of memory plus about 15 GB of swap, and condition a thrashed.
+- **Charged:** the unit was stopped after 2,719.7 s and charged as crashed (`s1_diag_a`, status `crashed: SystemExit: 143`). It produced no result.
+- **Change, for every batch above 24 (only this task):** the 32 slots are processed as 2 × 16. Each half's loss is scaled by 16/32 and backpropagated, then one optimiser step is taken. The loss and gradient equal the full batch's, as tested (`test_micro_batch_accumulation_gives_the_full_batch_step`).
+- **What differs:** only the exploration random draws are taken per half, so the halting stream differs from an unsplit run. For this task, condition a runs through `diag.adapt_prefix(mode="full")` with accumulation, not `act.adapt_act`, so it is not bit-identical to Gate B's code.
+- **Recorded:** `batch` and `micro_batch` in each result.

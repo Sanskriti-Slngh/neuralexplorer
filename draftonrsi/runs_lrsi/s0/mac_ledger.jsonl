@@ -77,3 +77,8 @@
 {"t": "2027-01-01T00:49:13", "stage": "cap_raised", "s": 0.0, "note": "user approved +1,600 s for X1 and X2 after the main run: Mac cap 12,600 -> 14,200 s", "new_cap": 14200}
 {"t": "2027-01-01T00:49:29", "stage": "s1_diag_e1", "s": 122.2, "closes": "s1_diag_e1@1798793247280498000", "status": "ok", "unit_s": 122.2}
 {"t": "2027-01-01T00:49:29", "stage": "s1_diag_pre_start", "s": 0.0, "open": "s1_diag_pre@1798793369570944000", "reserve": 120.0, "uid": "6e02f1e3", "device": "mps"}
+{"t": "2027-01-01T00:50:36", "stage": "s1_diag_pre", "s": 67.1, "closes": "s1_diag_pre@1798793369570944000", "status": "ok", "unit_s": 67.1}
+{"t": "2027-01-01T00:50:36", "stage": "s1_diag_a_start", "s": 0.0, "open": "s1_diag_a@1798793436703062000", "reserve": 500.0, "uid": "6e02f1e3", "device": "mps"}
+{"t": "2027-01-01T01:35:56", "stage": "s1_diag_a", "s": 2719.7, "closes": "s1_diag_a@1798793436703062000", "status": "crashed: SystemExit: 143"}
+{"t": "2027-01-01T01:36:33", "stage": "s1_diag_micro_tests_start", "s": 0.0, "open": "s1_diag_micro_tests@1798796193790328000", "reserve": 60.0, "note": "gradient-accumulation test"}
+{"t": "2027-01-01T01:36:36", "stage": "s1_diag_micro_tests", "s": 2.4, "closes": "s1_diag_micro_tests@1798796193790328000", "status": "ok", "result": "8 passed in 2.06s"}

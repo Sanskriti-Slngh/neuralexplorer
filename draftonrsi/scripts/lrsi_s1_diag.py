@@ -35,6 +35,7 @@ UNITS = ["e1", "pre", "a", "b", "c", "d"]
 RESERVE = {"e1": 300.0, "pre": 120.0, "a": 500.0, "b": 500.0, "c": 500.0, "d": 500.0}
 COND = {"a": ("full", False, "A"), "b": ("first", False, "A"), "c": ("first", False, "V"), "d": ("first", True, "V")}
 G = dict(K=100, batch=32, lr=1e-2, n_max=16, n_eval=16, n_aug=8)
+MICRO, MICRO_ABOVE = 16, 24   # user-approved deviation (2027-01-01): batches > 24 run as 2 x 16 with gradient accumulation
 
 
 def _jl(p):
@@ -122,10 +123,14 @@ def run_unit(unit, t, M, dev):
     augs = A if which == "A" else V
     seed = seed_of("gateb-sampler", uid)
     t0 = time.perf_counter()
-    if unit == "a":                                         # Gate B's A1 procedure itself, unchanged
+    B = min(G["batch"], len(adapt_demos) * len(augs))
+    micro = MICRO if B > MICRO_ABOVE else None                # memory: batch 32 thrashes this Mac (6e02f1e3 only)
+    rec["batch"], rec["micro_batch"] = B, micro
+    if unit == "a" and micro is None:                       # Gate B's A1 procedure itself, unchanged
         p, log = adapt_act(base, adapt_demos, augs, G["K"], G["batch"], G["lr"], G["n_max"], seed, dev)
-    else:
-        p, log = adapt_prefix(base, adapt_demos, augs, G["K"], G["batch"], G["lr"], G["n_max"], seed, dev, mode=mode, separate=sep)
+    else:                                                   # a with micro: the same objective via adapt_prefix(full) + accumulation
+        p, log = adapt_prefix(base, adapt_demos, augs, G["K"], G["batch"], G["lr"], G["n_max"], seed, dev, mode=mode, separate=sep,
+                              micro=micro)
     rec["adapt_s"] = time.perf_counter() - t0
     rec["adapt_lm_first_last"] = [log["lm"][0], log["lm"][-1]]
     rec["param_sha256"] = hashlib.sha256(p.cpu().numpy().tobytes()).hexdigest()

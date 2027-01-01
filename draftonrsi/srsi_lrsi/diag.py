@@ -13,7 +13,7 @@ from collections import Counter
 import numpy as np
 import torch
 
-from srsi_lrsi.act import act_step, autocast_ctx, init_slots, refill, stablemax_ce
+from srsi_lrsi.act import Slots, act_step, autocast_ctx, init_slots, refill, stablemax_ce
 from srsi_lrsi.fast_state import apply_aug, invert_aug
 from srsi_lrsi.trm_lite import decode_grid, encode_grid
 
@@ -24,8 +24,21 @@ def first_prefix(phi0, v):
     return phi0[None] + torch.cat([v[:, None], pad], 1)
 
 
-def adapt_prefix(model, demos, augs, K, batch, lr, n_max, seed, device="cpu", mode="full", separate=False, bf16=False):
-    """-> (params, log). full: params [E, d] (the prefix itself); first: params [n_vec, d] (deltas at position 0)."""
+def _sub(slots, sl):
+    return Slots(slots.zH[sl], slots.zL[sl], slots.steps[sl], slots.halted[sl], slots.x[sl], slots.y[sl], slots.pid[sl])
+
+
+@torch.no_grad()
+def _put(slots, sl, sub):
+    for k in ("zH", "zL", "steps", "halted", "x", "y", "pid"):
+        getattr(slots, k)[sl] = getattr(sub, k)
+
+
+def adapt_prefix(model, demos, augs, K, batch, lr, n_max, seed, device="cpu", mode="full", separate=False, bf16=False, micro=None):
+    """-> (params, log). full: params [E, d] (the prefix itself); first: params [n_vec, d] (deltas at position 0).
+    micro: gradient accumulation (S1 diagnostic, task 6e02f1e3 only, user-approved): the B slots are processed in chunks of
+    `micro`, each chunk's loss scaled by chunk/B and backpropagated, then ONE optimiser step -- the same loss and gradient as the
+    full batch. Only the exploration random draws are taken per chunk, so the halting stream differs from the unsplit run."""
     if mode == "full" and separate:
         raise ValueError("separate vectors are defined for the first-position parametrisation only")
     pairs = [(apply_aug(x, a), apply_aug(y, a), j) for x, y in demos for j, a in enumerate(augs)]
@@ -55,14 +68,29 @@ def adapt_prefix(model, demos, augs, K, batch, lr, n_max, seed, device="cpu", mo
         for _ in range(K):
             refill(model, slots, draw)
             B = len(slots.x)
-            if mode == "full":
-                prefix = p[None].expand(B, -1, -1)
+
+            def pref(sl_slots):
+                n = len(sl_slots.x)
+                if mode == "full":
+                    return p[None].expand(n, -1, -1)
+                idx = sl_slots.pid if separate else torch.zeros(n, dtype=torch.long, device=sl_slots.pid.device)
+                return first_prefix(phi0, p[idx.to(p.device)])
+            opt.zero_grad()
+            if micro is None or micro >= B:
+                loss, m = act_step(model, slots, pref(slots), n_max, train=True, gen=g, bf16=bf16)
+                loss.backward()
+                lm = m["lm"]
             else:
-                idx = slots.pid if separate else torch.zeros(B, dtype=torch.long, device=slots.pid.device)
-                prefix = first_prefix(phi0, p[idx.to(p.device)])
-            loss, m = act_step(model, slots, prefix, n_max, train=True, gen=g, bf16=bf16)
-            opt.zero_grad(); loss.backward(); opt.step()
-            log.append(m["lm"])
+                lm = 0.0
+                for a0 in range(0, B, micro):
+                    sl = slice(a0, min(B, a0 + micro))
+                    sub = _sub(slots, sl)
+                    loss, m = act_step(model, sub, pref(sub), n_max, train=True, gen=g, bf16=bf16)
+                    (loss * (len(sub.x) / B)).backward()
+                    _put(slots, sl, sub)
+                    lm += m["lm"] * len(sub.x) / B
+            opt.step()
+            log.append(lm)
     finally:
         for q, r in zip(model.parameters(), req):
             q.requires_grad_(r)

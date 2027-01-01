@@ -89,3 +89,15 @@ def test_evaluate_steps_final_step_matches_evaluate_and_halting_is_first_positiv
             assert h["step"] == want and h["exact"] == rb["steps"][want - 1]["exact"][j]
     s = summarise_steps(b)
     assert len(s["per_step"]) == 3 and s["n_seq"] == 6 and s["any_step_exact"] >= s["per_step"][-1]["exact"]
+
+
+def test_micro_batch_accumulation_gives_the_full_batch_step():
+    """One optimiser step from the same state: 2 x 4 accumulated == one batch of 8 (the first step's loss and gradient do not
+    depend on the exploration draws, which only affect halting afterwards)."""
+    m, d, augs = _model(), _demos(), augmentations(3, 7)
+    for mode, sep in (("full", False), ("first", False), ("first", True)):
+        p1, l1 = adapt_prefix(m, d, augs, 1, 8, 1e-2, 4, 11, mode=mode, separate=sep)
+        p2, l2 = adapt_prefix(m, d, augs, 1, 8, 1e-2, 4, 11, mode=mode, separate=sep, micro=4)
+        assert torch.allclose(p1, p2, atol=1e-6) and abs(l1["lm"][0] - l2["lm"][0]) < 1e-6
+        p3, _ = adapt_prefix(m, d, augs, 6, 8, 1e-2, 4, 11, mode=mode, separate=sep, micro=4)      # multi-step runs and moves
+        assert torch.isfinite(p3).all() and not torch.equal(p3, p2)
