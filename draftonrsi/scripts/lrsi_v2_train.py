@@ -51,6 +51,8 @@ def main():
     ap.add_argument("--pilot-passes", type=float, default=None, help="minimum exposure (passes over the training pairs) before the kill rule")
     ap.add_argument("--pilot-seconds", type=float, default=None, help="... or this much training wall time, whichever first")
     ap.add_argument("--n-probe", type=int, default=64)
+    ap.add_argument("--final-n-probe", type=int, default=None, help="probe size for the final verdict (default: --n-probe)")
+    ap.add_argument("--final-reserve-s", type=float, default=60.0, help="wall time kept for the final probe and export")
     ap.add_argument("--probe-n-eval", type=int, default=16)
     ap.add_argument("--ckpt-every", type=int, default=1000)
     ap.add_argument("--log-every", type=int, default=100)
@@ -83,9 +85,13 @@ def main():
         print(f"tasks {len(tasks)} (buckets {dict(Counter(t.bucket for t in tasks))}), base_val {len(val)}, init {tr.init}, "
               f"bucket weights {tr.weights}", flush=True)
         probe_fn = V.make_probe_fn(fam, hv, tasks, a.probe_n_eval)
-        left = None if a.seconds is None else max(0.0, a.seconds - (time.time() - t0) - 60.0)
+        left = None if a.seconds is None else max(0.0, a.seconds - (time.time() - t0) - a.final_reserve_s)
         tr.run(a.steps, seconds=left, ckpt_every=a.ckpt_every, log_every=a.log_every, probe_every=a.probe_every, probe_fn=probe_fn,
                gate=V.v1_gate(a.pilot_step, min_passes=a.pilot_passes, min_elapsed_s=a.pilot_seconds))
+        if a.final_n_probe and a.final_n_probe != a.n_probe:
+            fam_f = V.probe_items([t for t in tasks if t.source == ("arcagi1" if a.data == "mixed" else "arcmini")], a.final_n_probe, 20270101)
+            hv_f = V.probe_items(val, a.final_n_probe, 20270102)
+            probe_fn = V.make_probe_fn(fam_f, hv_f, tasks, a.probe_n_eval)
         final = probe_fn(tr); final.update(step=tr.step, examples_drawn=tr.n_drawn, passes=round(tr.n_drawn / max(1, tr.n_pairs), 4))
         verdict = V.v1_verdict(final)
         (out / "final_probe.json").write_text(json.dumps({"probe": final, "verdict": verdict, "targets": V.V1_TARGETS}, indent=1))

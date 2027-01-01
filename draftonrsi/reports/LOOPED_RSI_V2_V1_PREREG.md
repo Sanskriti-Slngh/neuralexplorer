@@ -43,3 +43,22 @@
 - Run the v2 tests on the instance, then the profile, then training.
 - A Mac-side monitor syncs at each probe and stops the instance (`vastai stop instance`) when training ends, when the GPU ledger cap is reached, or at 2.1 h of instance time, whichever comes first.
 - No new instance, and no automatic billing.
+
+## Step 1 result and the settings it fixes (2027-01-01, before training started)
+- **Profile** (`runs_lrsi/v2/v1/profile.json`): RTX 4090 (the card reports 48 GB; the 16 GB rule was kept as written), bf16, S1-initialised, real ARC-Mini workload.
+
+  | batch | s per step | examples/s | passes/h | peak GB |
+  |---|---|---|---|---|
+  | 64 | 0.093 | 44.4 | 1.74 | 2.35 |
+  | 128 | 0.105 | 79.0 | 3.09 | 4.64 |
+  | 256 | 0.195 | 82.9 | 3.24 | 9.13 |
+  | 512 | 0.442 | 73.6 | 2.88 | 18.09 |
+
+  **Chosen: batch 256.**
+- **Probe cost:** 0.35 s per item per mode, so a 64 + 64 item probe with 3 modes takes about 133 s. At one probe per 5 minutes that is about 40% of training, above the 20% limit. So, per the rule, the periodic probes use **28 items each**. The **final verdict probe keeps 64 items each**, inside the 220 s final reserve.
+- **Ledger:** profile 101.8 s, plus the on-instance tests 6.5 s (19 passed, 1 skipped; they ran outside the guard and are charged by their measured time): 108.3 s.
+- **Training:**
+  - wall cap 2,532 s, so the ledger total stays ≤ 2,700;
+  - probes and checkpoints every 1,500 steps (about 5 minutes);
+  - kill-rule exposure floor: 1.0 pass, or 1,375 s (60% of the training wall time);
+  - step upper bound 20,000 (the wall cap is expected to bind first).

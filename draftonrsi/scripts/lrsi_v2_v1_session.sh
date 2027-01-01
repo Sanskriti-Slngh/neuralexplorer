@@ -16,7 +16,7 @@ case "${STAGE:?set STAGE=profile|train}" in
   train)
     python scripts/lrsi_v2_train.py --out $O --data arcmini --init s1 --init-path runs_lrsi/s1/base.pt --device cuda --bf16 true \
         --batch31 "${BATCH:?}" --max-batch "${BATCH:?}" --steps "${STEPS:?}" --seconds "${SECONDS_CAP:?}" \
-        --probe-every "${PROBE_EVERY:?}" --ckpt-every "${PROBE_EVERY:?}" --n-probe "${N_PROBE:-64}" --pilot-passes 1.0 \
+        --probe-every "${PROBE_EVERY:?}" --ckpt-every "${PROBE_EVERY:?}" --n-probe "${N_PROBE:-64}" --final-n-probe 64 --final-reserve-s 220 --pilot-passes 1.0 \
         --pilot-seconds "${PILOT_S:?}" --log-every 100 --arcmini-root data/arcmini_v3 \
         --ledger $L --cap-s $CAP --export $O/base_v2.pt 2>&1 | tee -a $O/train.log ;;
 esac
