@@ -382,12 +382,15 @@ class V2Trainer:
         os.replace(tmp, self.out / name)
 
     def load(self, path):
-        st = torch.load(path, map_location=self.device, weights_only=False)
+        # load on the CPU, then place each piece explicitly: RNG states must stay CPU ByteTensors (a CUDA map_location broke the
+        # first continuation resume), and the EMA must live on the training device like the parameters it tracks
+        st = torch.load(path, map_location="cpu", weights_only=False)
         if st["data_sha256"] != self.data_sha:
             raise RuntimeError("checkpoint was trained on a different task set")
-        self.step = st["step"]; self.model.load_state_dict(st["model"]); self.enc.load_state_dict(st["enc"]); self.ema = st["ema"]
+        self.step = st["step"]; self.model.load_state_dict(st["model"]); self.enc.load_state_dict(st["enc"])
+        self.ema = {name: {k: v.to(self.device) for k, v in d.items()} for name, d in st["ema"].items()}
         self.opt.load_state_dict(st["opt"]); self.sampler.set_state(st["sampler"]); self.brng.bit_generator.state = st["brng"]
-        self.gen.set_state(st["gen"]); torch.set_rng_state(st["torch_rng"]); self.init = st["init"]
+        self.gen.set_state(st["gen"].cpu()); torch.set_rng_state(st["torch_rng"].cpu()); self.init = st["init"]
         self.groups = {}
         for s, g in st["groups"].items():
             self.groups[int(s)] = {"slots": Slots.from_state(g["slots"], self.device), "ctx": g["ctx"].to(self.device),

@@ -30,3 +30,9 @@
 - **GPU ledger** `runs_lrsi/v2/gpu_ledger.jsonl`: 1,664.4 s already used by V1. The cumulative cap for this run is 1,664.4 + 5,400 = **7,064 s**.
 - **Stage:** `--seconds 5300`, of which 220 s are reserved for the final probe and export.
 - **Rental:** the Mac monitor syncs at each probe and stops the instance when training ends, or at 2.15 h of instance time (about $0.96), whichever comes first. No new instance, and no automatic billing.
+
+## Launch notes (2027-01-01, 14:16 PST onward)
+- **Rental started at 14:16:09 PST.** The checkpoint on the instance matched the Mac copy by hash (28a0cc8a…). The v2 tests passed on the instance (21 passed, 1 skipped; 7.1 s charged).
+- **The first launch failed at resume.** Loading the checkpoint straight onto the GPU moved the saved CPU random-number states there (`TypeError: RNG state must be a torch.ByteTensor`). The guard charged it as crashed (9.3 s); no training happened.
+- **Fix in `V2Trainer.load`:** load on the CPU, keep the RNG states on the CPU, and move the EMA to the training device. It was verified on the GPU by loading and taking one step on a throwaway copy that was not saved (8.8 s charged).
+- **Relaunched;** it resumed at step 6,000 with 110,696 examples drawn. The ledger stood at 1,689.6 s before the relaunch, inside the cumulative cap of 7,064 s.
