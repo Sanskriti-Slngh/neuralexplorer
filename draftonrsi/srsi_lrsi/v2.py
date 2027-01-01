@@ -399,11 +399,19 @@ class V2Trainer:
         torch.save({"cfg": asdict(self.cfg), "init": self.init, "step": self.step, "data_sha256": self.data_sha,
                     "model": {k: v.cpu() for k, v in self.ema["model"].items()}, "enc": {k: v.cpu() for k, v in self.ema["enc"].items()}}, path)
 
-    def run(self, steps, seconds=None, ckpt_every=1000, log_every=100, probe_every=None, probe_fn=None, gate=None, log=print):
+    def run(self, steps, seconds=None, ckpt_every=1000, log_every=100, probe_every=None, probe_fn=None, gate=None, log=print,
+            max_draws=None, probe_at_start=False):
         """Train to `steps` or the wall cap. probe_fn(trainer) -> dict, every probe_every steps; gate(step, probes) -> 'continue'
         or 'stop' (the V1 kill rule) ends training early, recorded in the log."""
         t0 = time.time()
+        if probe_at_start and probe_fn is not None:        # the resumed checkpoint itself, on the same fixed items (baseline)
+            tp = time.time(); pr = probe_fn(self)
+            pr.update(step=self.step, examples_drawn=self.n_drawn, passes=round(self.n_drawn / max(1, self.n_pairs), 4), elapsed_s=0.0,
+                      probe_s=round(time.time() - tp, 1), at_start=True)
+            self.log.append({"probe": pr}); log(json.dumps({"probe": pr}))
         while self.step < steps:
+            if max_draws is not None and self.n_drawn >= max_draws:
+                log(f"exposure target reached at step {self.step} ({self.n_drawn} examples drawn)"); break
             m = self.train_step()
             if self.step % log_every == 0:
                 self.log.append(m); log(json.dumps(m))
@@ -586,9 +594,11 @@ def probe(model, enc, items, all_tasks, n_eval=16, device="cpu", modes=("correct
     out = {}
     for mode in modes:
         ex_steps, va_steps, lo_steps, halt_ex, n = None, None, None, [], 0
+        per_item = []
         for t, j in items:
             ctx = _context(t, j, mode, rng, all_tasks)
             if ctx is None:
+                per_item.append(None)
                 continue
             x, y = t.pairs[j]
             r = predict_steps(model, enc, ctx, [x], augs, t.bucket, n_eval, device)[0]
@@ -601,6 +611,7 @@ def probe(model, enc, items, all_tasks, n_eval=16, device="cpu", modes=("correct
                 lo.append(float((ce.sum(-1) / mask.sum(-1).clamp_min(1)).mean()))
             h = halting_index(r["q"])
             halt_ex += [e[h[k]][k] for k in range(len(augs))]
+            per_item.append(float(np.mean([e[h[k]][k] for k in range(len(augs))])))
             ex_steps = np.zeros(n_eval) if ex_steps is None else ex_steps
             va_steps = np.zeros(n_eval) if va_steps is None else va_steps
             lo_steps = np.zeros(n_eval) if lo_steps is None else lo_steps
@@ -609,7 +620,8 @@ def probe(model, enc, items, all_tasks, n_eval=16, device="cpu", modes=("correct
         if n == 0:
             out[mode] = None; continue
         out[mode] = {"n_items": n, "exact_per_step": (ex_steps / n).round(4).tolist(), "valid_per_step": (va_steps / n).round(4).tolist(),
-                     "loss_per_step": (lo_steps / n).round(4).tolist(), "exact_at_halt": float(np.mean(halt_ex))}
+                     "loss_per_step": (lo_steps / n).round(4).tolist(), "exact_at_halt": float(np.mean(halt_ex)),
+                     "halt_exact_per_item": per_item}
     c = out.get("correct")
     if c:
         out["loop_benefit"] = {"exact_last_minus_first": c["exact_per_step"][-1] - c["exact_per_step"][0],
@@ -685,3 +697,28 @@ def make_probe_fn(familiar_items, val_items, train_tasks, n_eval=16, modes=("cor
         return {"familiar": probe(m, e, familiar_items, train_tasks, n_eval, tr.device, modes),
                 "heldout_familiar_rule": probe(m, e, val_items, train_tasks, n_eval, tr.device, modes)}
     return fn
+
+
+
+def continuation_gate(min_passes=3.0, floor=0.20):
+    """Stopping rule of the V1 continuation (reports/LOOPED_RSI_V2_V1C_PREREG.md): at a probe with cumulative passes >= min_passes,
+    stop if BOTH probes are below `floor` exact at the halting step ("substantially below 30% after sufficient exposure");
+    otherwise continue to the exposure target. The V1 one-pass kill rule is not used."""
+    def gate(step, pr):
+        if pr.get("passes", 0.0) < min_passes:
+            return "continue"
+        f = (pr.get("familiar") or {}).get("correct") or {}
+        h = (pr.get("heldout_familiar_rule") or {}).get("correct") or {}
+        return "stop" if (f.get("exact_at_halt", 0.0) < floor and h.get("exact_at_halt", 0.0) < floor) else "continue"
+    return gate
+
+
+def paired_change(before, after):
+    """Same fixed items at two checkpoints (halting-step exact per item, 0/1): gained, lost, and the exact two-sided McNemar
+    (binomial) p-value on the discordant items -- distinguishes a real change from sampling noise."""
+    from math import comb
+    g = sum(1 for a, b in zip(before, after) if a is not None and b is not None and a < 0.5 <= b)
+    l = sum(1 for a, b in zip(before, after) if a is not None and b is not None and b < 0.5 <= a)
+    n = g + l
+    p = 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, k) for k in range(0, min(g, l) + 1)) / 2 ** n)
+    return {"gained": g, "lost": l, "p_mcnemar": round(p, 4)}

@@ -50,6 +50,11 @@ def main():
     ap.add_argument("--pilot-step", type=int, default=0)
     ap.add_argument("--pilot-passes", type=float, default=None, help="minimum exposure (passes over the training pairs) before the kill rule")
     ap.add_argument("--pilot-seconds", type=float, default=None, help="... or this much training wall time, whichever first")
+    ap.add_argument("--gate", choices=["v1", "continuation"], default="v1")
+    ap.add_argument("--cont-min-passes", type=float, default=3.0)
+    ap.add_argument("--cont-floor", type=float, default=0.20)
+    ap.add_argument("--target-passes", type=float, default=None, help="stop when cumulative examples drawn reach this many passes")
+    ap.add_argument("--probe-at-start", action="store_true", help="probe the (resumed) checkpoint before training")
     ap.add_argument("--n-probe", type=int, default=64)
     ap.add_argument("--final-n-probe", type=int, default=None, help="probe size for the final verdict (default: --n-probe)")
     ap.add_argument("--final-reserve-s", type=float, default=60.0, help="wall time kept for the final probe and export")
@@ -87,7 +92,9 @@ def main():
         probe_fn = V.make_probe_fn(fam, hv, tasks, a.probe_n_eval)
         left = None if a.seconds is None else max(0.0, a.seconds - (time.time() - t0) - a.final_reserve_s)
         tr.run(a.steps, seconds=left, ckpt_every=a.ckpt_every, log_every=a.log_every, probe_every=a.probe_every, probe_fn=probe_fn,
-               gate=V.v1_gate(a.pilot_step, min_passes=a.pilot_passes, min_elapsed_s=a.pilot_seconds))
+               gate=(V.v1_gate(a.pilot_step, min_passes=a.pilot_passes, min_elapsed_s=a.pilot_seconds) if a.gate == "v1"
+                     else V.continuation_gate(a.cont_min_passes, a.cont_floor)),
+               max_draws=None if a.target_passes is None else int(a.target_passes * tr.n_pairs), probe_at_start=a.probe_at_start)
         if a.final_n_probe and a.final_n_probe != a.n_probe:
             fam_f = V.probe_items([t for t in tasks if t.source == ("arcagi1" if a.data == "mixed" else "arcmini")], a.final_n_probe, 20270101)
             hv_f = V.probe_items(val, a.final_n_probe, 20270102)

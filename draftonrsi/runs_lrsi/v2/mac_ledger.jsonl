@@ -13,3 +13,5 @@
 {"t": "2027-01-01T02:49:03", "stage": "v0_real_checks", "s": 31.0, "closes": "v0_real_checks@1798800512119208000", "status": "ok", "rc": 0}
 {"t": "2027-01-01T03:03:58", "stage": "v1_prep_tests_start", "s": 0.0, "open": "v1_prep_tests@1798801438108537000", "reserve": 200.0, "note": "V1 prep: v2 tests incl. exposure gate; profiler dry run on CPU with tiny settings"}
 {"t": "2027-01-01T03:04:43", "stage": "v1_prep_tests", "s": 45.5, "closes": "v1_prep_tests@1798801438108537000", "status": "ok", "result": "21 passed, 22 deselected in 4.81s", "profile_dry_rc": 0}
+{"t": "2027-01-01T04:00:25", "stage": "v1c_prep_tests_start", "s": 0.0, "open": "v1c_prep_tests@1798804825710114000", "reserve": 120.0, "note": "continuation prep: v2 tests incl. continuation gate, exposure target, per-item probes"}
+{"t": "2027-01-01T04:00:29", "stage": "v1c_prep_tests", "s": 4.1, "closes": "v1c_prep_tests@1798804825710114000", "status": "ok", "result": "22 passed in 3.75s"}

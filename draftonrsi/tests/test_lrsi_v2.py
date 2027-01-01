@@ -263,3 +263,23 @@ def test_exposure_is_counted(tasks, tmp_path):
     m = tr.train_step()
     assert tr.n_drawn == sum(batch for batch in [len(g["slots"].x) for g in tr.groups.values()]) and m["examples_drawn"] == tr.n_drawn
     assert tr.n_pairs == sum(len(t.pairs) for t in tasks[0])
+
+
+def test_continuation_gate_and_paired_change():
+    g = V.continuation_gate(3.0, 0.20)
+    mk = lambda f, h, p: {"familiar": {"correct": {"exact_at_halt": f}}, "heldout_familiar_rule": {"correct": {"exact_at_halt": h}}, "passes": p}
+    assert g(1, mk(0.0, 0.0, 1.2)) == "continue"                 # the resumed run is not stopped by exposure it already had
+    assert g(1, mk(0.15, 0.19, 3.0)) == "stop" and g(1, mk(0.21, 0.05, 3.5)) == "continue"
+    pc = V.paired_change([0, 0, 1, 1, 0, None], [1, 1, 1, 0, 0, 1])
+    assert pc["gained"] == 2 and pc["lost"] == 1 and 0 < pc["p_mcnemar"] <= 1
+    assert V.paired_change([0] * 5, [1] * 5)["p_mcnemar"] < 0.1
+
+
+def test_exposure_target_stops_training_and_probe_at_start(tasks, tmp_path):
+    tr = _tr(tasks, tmp_path)
+    fam = V.probe_items(tasks[0], 2, 0); val = V.probe_items(tasks[1], 2, 0)
+    tr.run(1000, max_draws=15, probe_every=10**6, probe_fn=V.make_probe_fn(fam, val, tasks[0], n_eval=2, modes=("correct",)),
+           probe_at_start=True, log_every=10**6, log=lambda *_: None)
+    assert tr.n_drawn >= 15 and tr.step < 1000
+    first = tr.log[0]["probe"]
+    assert first["at_start"] and len(first["familiar"]["correct"]["halt_exact_per_item"]) == 2
