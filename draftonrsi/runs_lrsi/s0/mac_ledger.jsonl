@@ -43,3 +43,4 @@
 {"t": "2027-01-01T00:10:20", "stage": "s1_diag_c", "s": 200.2, "closes": "s1_diag_c@1798790820773641000", "status": "ok", "unit_s": 200.2}
 {"t": "2027-01-01T00:10:21", "stage": "s1_diag_d_start", "s": 0.0, "open": "s1_diag_d@1798791021029371000", "reserve": 500.0, "uid": "a740d043", "device": "mps"}
 {"t": "2027-01-01T00:13:39", "stage": "s1_diag_d", "s": 198.9, "closes": "s1_diag_d@1798791021029371000", "status": "ok", "unit_s": 198.9}
+{"t": "2027-01-01T00:15:09", "stage": "cap_raised", "s": 0.0, "note": "user approved +8,000 s for the S1 diagnostic (remaining 7 tasks): Mac cap 3,600 -> 11,600 s", "new_cap": 11600}

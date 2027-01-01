@@ -31,3 +31,5 @@ About the task: 3 demonstrations and 1 test pair; outputs differ in size from th
 - **Mismatch criterion not met:** the preregistered test requires exact accuracy and valid-grid rate to improve together, and neither did on this task.
 
 **Mac compute:** 931 s of units plus 17.5 s of tests and verification. The ledger now stands at 2,746 of 3,600 s.
+
+**Budget (2027-01-01):** the user approved 8,000 s more for the remaining 7 tasks, raising the Mac cap from 3,600 to 11,600 s (ledger entry `cap_raised`). The run uses `--cap-s 11600`.
