@@ -31,3 +31,15 @@
 {"t": "2026-12-31T23:54:10", "stage": "s1_fix_tests", "s": 43.2, "closes": "s1_fix_tests@1798790007598136000", "status": "ok", "result": "47 passed, 1 warning in 42.75s"}
 {"t": "2026-12-31T23:57:37", "stage": "s1_diag_tests_verify_start", "s": 0.0, "open": "s1_diag_tests_verify@1798790257868501000", "reserve": 150.0, "note": "diag tests + S1 suite + S0 test_01 + verify-only"}
 {"t": "2026-12-31T23:57:55", "stage": "s1_diag_tests_verify", "s": 17.5, "closes": "s1_diag_tests_verify@1798790257868501000", "status": "ok", "result": "22 passed, 22 deselected, 1 warning in 16.01s", "verify": 0}
+{"t": "2026-12-31T23:58:08", "stage": "s1_diag_e1_start", "s": 0.0, "open": "s1_diag_e1@1798790288837066000", "reserve": 300.0, "uid": "a740d043", "device": "mps"}
+{"t": "2026-12-31T23:59:25", "stage": "s1_diag_e1", "s": 76.5, "closes": "s1_diag_e1@1798790288837066000", "status": "ok", "unit_s": 76.5}
+{"t": "2026-12-31T23:59:25", "stage": "s1_diag_pre_start", "s": 0.0, "open": "s1_diag_pre@1798790365354285000", "reserve": 120.0, "uid": "a740d043", "device": "mps"}
+{"t": "2027-01-01T00:00:04", "stage": "s1_diag_pre", "s": 39.5, "closes": "s1_diag_pre@1798790365354285000", "status": "ok", "unit_s": 39.5}
+{"t": "2027-01-01T00:00:04", "stage": "s1_diag_a_start", "s": 0.0, "open": "s1_diag_a@1798790404878142000", "reserve": 500.0, "uid": "a740d043", "device": "mps"}
+{"t": "2027-01-01T00:03:30", "stage": "s1_diag_a", "s": 205.2, "closes": "s1_diag_a@1798790404878142000", "status": "ok", "unit_s": 205.2}
+{"t": "2027-01-01T00:03:30", "stage": "s1_diag_b_start", "s": 0.0, "open": "s1_diag_b@1798790610117897000", "reserve": 500.0, "uid": "a740d043", "device": "mps"}
+{"t": "2027-01-01T00:07:00", "stage": "s1_diag_b", "s": 210.6, "closes": "s1_diag_b@1798790610117897000", "status": "ok", "unit_s": 210.6}
+{"t": "2027-01-01T00:07:00", "stage": "s1_diag_c_start", "s": 0.0, "open": "s1_diag_c@1798790820773641000", "reserve": 500.0, "uid": "a740d043", "device": "mps"}
+{"t": "2027-01-01T00:10:20", "stage": "s1_diag_c", "s": 200.2, "closes": "s1_diag_c@1798790820773641000", "status": "ok", "unit_s": 200.2}
+{"t": "2027-01-01T00:10:21", "stage": "s1_diag_d_start", "s": 0.0, "open": "s1_diag_d@1798791021029371000", "reserve": 500.0, "uid": "a740d043", "device": "mps"}
+{"t": "2027-01-01T00:13:39", "stage": "s1_diag_d", "s": 198.9, "closes": "s1_diag_d@1798791021029371000", "status": "ok", "unit_s": 198.9}
