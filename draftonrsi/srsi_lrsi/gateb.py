@@ -91,6 +91,10 @@ class GateB:
         """A0 and A1 predictions for every task not yet done. Resumable."""
         done = self._done()
         c, m, dev = self.cfg, self.model, self.device
+        run_cfg = self.prediction_cfg()
+        mixed = {u for u, r in done.items() if "cfg" in r and r["cfg"] != run_cfg}
+        if mixed:                                                        # a resumed run must not mix prediction configurations
+            raise RuntimeError(f"{len(mixed)} stored predictions were made with a different configuration than {run_cfg}")
         m.eval()
         for i, uid in enumerate(self.uids):
             if uid in done:
@@ -108,7 +112,7 @@ class GateB:
             t2 = time.perf_counter()
             a1 = solve_act(m, e, t.test_inputs, vote, c["n_eval"], dev, c["bf16"])
             t3 = time.perf_counter()
-            rec = {"uid": uid, "protocol": self.protocol, "task_digest": _digest(t), "n_demos_used": len(t.demos),
+            rec = {"uid": uid, "protocol": self.protocol, "cfg": run_cfg, "task_digest": _digest(t), "n_demos_used": len(t.demos),
                    "categories": categories(t, self.n_demos_file[uid]), "A0": _enc(a0), "A1": _enc(a1),
                    "adapt_lm_first_last": [alog["lm"][0], alog["lm"][-1]], "e_sha256": hashlib.sha256(e.cpu().numpy().tobytes()).hexdigest(),
                    "seconds": {"A0": t1 - t0, "adapt": t2 - t1, "A1_solve": t3 - t2}}
@@ -117,6 +121,10 @@ class GateB:
             log(f"[{i + 1}/{len(self.uids)} {uid}] demos used {len(t.demos)} adapt {alog['lm'][0]:.3f}->{alog['lm'][-1]:.3f} "
                 f"({t2 - t1:.1f}s)")
         return self._done()
+
+    def prediction_cfg(self):
+        """The configuration predictions are made with (stored in every prediction record; the report takes its config from these)."""
+        return {**self.cfg, "device": str(self.device), "torch": torch.__version__}
 
     def score(self, privileged=None, seed=20261231, n_boot=10000):
         """Score the stored predictions in the evaluator process; statistics and the gate decision."""
@@ -138,7 +146,14 @@ class GateB:
         rng = np.random.default_rng(seed)
         idx = rng.integers(len(a0), size=(n_boot, len(a0)))
         diff = (a1 - a0)[idx].mean(1)
-        out = {"protocol": self.protocol, "n_tasks": len(self.uids), "config": self.cfg,
+        # The config reported is the one the PREDICTIONS were made with (recorded per record), never this scoring process's own
+        # (S1c erratum: the first report showed the scorer's default bf16=False although prediction ran with --bf16).
+        cfgs = {json.dumps(recs[u].get("cfg"), sort_keys=True) for u in self.uids}
+        if len(cfgs) > 1:
+            raise RuntimeError("stored predictions were made with more than one configuration")
+        pred_cfg = json.loads(cfgs.pop())
+        out = {"protocol": self.protocol, "n_tasks": len(self.uids), "config": pred_cfg,
+               "config_source": "prediction records" if pred_cfg is not None else "not recorded by the prediction run (pre-fix)",
                "pass2": {"A0": float(a0.mean()), "A1": float(a1.mean())},
                "A1_ci95": [float(np.quantile(a1[idx].mean(1), q)) for q in (0.025, 0.975)],
                "A1_minus_A0": float((a1 - a0).mean()), "A1_minus_A0_ci95": [float(np.quantile(diff, q)) for q in (0.025, 0.975)],
