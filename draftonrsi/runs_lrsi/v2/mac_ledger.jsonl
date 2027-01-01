@@ -3,3 +3,11 @@
 {"t": "2027-01-01T02:44:44", "stage": "v0_tests", "s": 21.5, "closes": "v0_tests@1798800263128532000", "status": "ok", "result": "1 failed, 50 passed, 1 warning in 21.06s"}
 {"t": "2027-01-01T02:44:56", "stage": "v0_tests_start", "s": 0.0, "open": "v0_tests@1798800296869957000", "reserve": 240.0, "note": "rerun after the static allow-list entry for v2.py"}
 {"t": "2027-01-01T02:45:42", "stage": "v0_tests", "s": 45.5, "closes": "v0_tests@1798800296869957000", "status": "ok", "result": "73 passed, 1 warning in 45.14s"}
+{"t": "2027-01-01T02:47:08", "stage": "v0_synthetic_e2e_start", "s": 0.0, "open": "v0_synthetic_e2e@1798800428572270000", "reserve": 300.0, "note": "synthetic end-to-end through the launch scripts"}
+{"t": "2027-01-01T02:47:09", "stage": "v0_synthetic_e2e", "s": 1.1, "closes": "v0_synthetic_e2e@1798800428572270000", "status": "ok", "rc": 1}
+{"t": "2027-01-01T02:47:15", "stage": "v0_synthetic_e2e_start", "s": 0.0, "open": "v0_synthetic_e2e@1798800435854629000", "reserve": 300.0, "note": "synthetic end-to-end through the launch scripts (rerun)"}
+{"t": "2027-01-01T02:47:23", "stage": "v0_synthetic_e2e", "s": 7.9, "closes": "v0_synthetic_e2e@1798800435854629000", "status": "ok", "rc": 0}
+{"t": "2027-01-01T02:47:43", "stage": "v0_synthetic_e2e_start", "s": 0.0, "open": "v0_synthetic_e2e@1798800463456435000", "reserve": 300.0, "note": "synthetic end-to-end, cap path exercised"}
+{"t": "2027-01-01T02:47:53", "stage": "v0_synthetic_e2e", "s": 10.2, "closes": "v0_synthetic_e2e@1798800463456435000", "status": "ok", "rc": 0}
+{"t": "2027-01-01T02:48:32", "stage": "v0_real_checks_start", "s": 0.0, "open": "v0_real_checks@1798800512119208000", "reserve": 400.0, "note": "real-data checks, S1-trunk init, timing (no training run)"}
+{"t": "2027-01-01T02:49:03", "stage": "v0_real_checks", "s": 31.0, "closes": "v0_real_checks@1798800512119208000", "status": "ok", "rc": 0}

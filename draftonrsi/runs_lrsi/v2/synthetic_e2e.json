@@ -1,0 +1,146 @@
+{
+ "note": "engineering smoke test on synthetic stores; not evidence of capability",
+ "cap_line": "time cap reached at step 174",
+ "resume_line": "resumed at step 174",
+ "gate_stop": "stopped by gate at step 20",
+ "final_verdict": {
+  "final_verdict": {
+   "familiar_exact_at_halt": 0.0,
+   "heldout_familiar_rule_exact_at_halt": 0.0,
+   "familiar_target_met": false,
+   "heldout_target_met": false
+  },
+  "step": 20
+ },
+ "s1_init_line": "tasks 40 (buckets {11: 40}), base_val 10, init {'from': 's1', 'path': '/Users/sanskritisingh/experiments/exp2/draftonrsi_lrsi/draftonrsi/runs_lrsi/v2/synthetic_e2e/fake_s1_base.pt', 'which': 'state', 'step': 1}, bucket weights {11: 1.0}",
+ "gateb_predict": "access audit: 2 files opened, violations: []",
+ "gateb_score": {
+  "protocol": "heldout",
+  "n_tasks": 6,
+  "pass2": {
+   "A0": 0.0,
+   "A1": 0.0
+  },
+  "A1_ci95": [
+   0.0,
+   0.0
+  ],
+  "A1_minus_A0": 0.0,
+  "A1_minus_A0_ci95": [
+   0.0,
+   0.0
+  ],
+  "discordant": {
+   "A1_only": 0,
+   "A0_only": 0
+  },
+  "gate_pass": false,
+  "config": {
+   "K": 2,
+   "batch": 32,
+   "bf16": false,
+   "device": "cpu",
+   "lr": 0.01,
+   "n_aug_adapt": 8,
+   "n_aug_vote": 2,
+   "n_eval": 2,
+   "n_max": 16,
+   "solver": "v2:K=2,n_aug=2,n_eval=2",
+   "torch": "2.16.0"
+  }
+ },
+ "ledger": [
+  {
+   "t": "2027-01-01T02:47:44",
+   "stage": "v2_train_mixed_start",
+   "s": 0.0,
+   "open": "v2_train_mixed@1798800464332880000",
+   "reserve": 63.0
+  },
+  {
+   "t": "2027-01-01T02:47:47",
+   "stage": "v2_train_mixed",
+   "s": 3.1,
+   "closes": "v2_train_mixed@1798800464332880000",
+   "status": "ok",
+   "steps_done": 174,
+   "compute_s": 2.5
+  },
+  {
+   "t": "2027-01-01T02:47:48",
+   "stage": "v2_train_mixed_start",
+   "s": 0.0,
+   "open": "v2_train_mixed@1798800468037908000",
+   "reserve": 0.0
+  },
+  {
+   "t": "2027-01-01T02:47:48",
+   "stage": "v2_train_mixed",
+   "s": 0.6,
+   "closes": "v2_train_mixed@1798800468037908000",
+   "status": "ok",
+   "steps_done": 184,
+   "compute_s": 2.6
+  },
+  {
+   "t": "2027-01-01T02:47:49",
+   "stage": "v2_train_mixed_start",
+   "s": 0.0,
+   "open": "v2_train_mixed@1798800469189554000",
+   "reserve": 0.0
+  },
+  {
+   "t": "2027-01-01T02:47:50",
+   "stage": "v2_train_mixed",
+   "s": 0.8,
+   "closes": "v2_train_mixed@1798800469189554000",
+   "status": "ok",
+   "steps_done": 20,
+   "compute_s": 0.3
+  },
+  {
+   "t": "2027-01-01T02:47:50",
+   "stage": "v2_train_arcmini_start",
+   "s": 0.0,
+   "open": "v2_train_arcmini@1798800470614553000",
+   "reserve": 0.0
+  },
+  {
+   "t": "2027-01-01T02:47:51",
+   "stage": "v2_train_arcmini",
+   "s": 0.5,
+   "closes": "v2_train_arcmini@1798800470614553000",
+   "status": "ok",
+   "steps_done": 5,
+   "compute_s": 0.1
+  },
+  {
+   "t": "2027-01-01T02:47:51",
+   "stage": "v2_gateb_predict_heldout_start",
+   "s": 0.0,
+   "open": "v2_gateb_predict_heldout@1798800471694273000",
+   "reserve": 600.0
+  },
+  {
+   "t": "2027-01-01T02:47:52",
+   "stage": "v2_gateb_predict_heldout",
+   "s": 0.5,
+   "closes": "v2_gateb_predict_heldout@1798800471694273000",
+   "status": "ok"
+  },
+  {
+   "t": "2027-01-01T02:47:52",
+   "stage": "v2_gateb_score_heldout_start",
+   "s": 0.0,
+   "open": "v2_gateb_score_heldout@1798800472800477000",
+   "reserve": 600.0
+  },
+  {
+   "t": "2027-01-01T02:47:53",
+   "stage": "v2_gateb_score_heldout",
+   "s": 0.7,
+   "closes": "v2_gateb_score_heldout@1798800472800477000",
+   "status": "ok"
+  }
+ ]
+}

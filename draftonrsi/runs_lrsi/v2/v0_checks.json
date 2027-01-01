@@ -1,0 +1,51 @@
+{
+ "device": "mps",
+ "data": {
+  "arcagi1_training": 400,
+  "arcmini_base": 23000,
+  "arcmini_base_val": 1380,
+  "arcagi1_buckets": {
+   "11": 178,
+   "21": 76,
+   "16": 88,
+   "31": 58
+  },
+  "arcmini_buckets": {
+   "11": 24380
+  },
+  "arcagi1_last_output_fits_visible_bucket": 0.99,
+  "sequence_tokens_vs_canvas": {
+   "11": 0.14,
+   "16": 0.278,
+   "21": 0.468,
+   "31": 1.0
+  }
+ },
+ "init_base_pt": {
+  "path": "/Users/sanskritisingh/experiments/exp2/draftonrsi_lrsi/draftonrsi/runs_lrsi/s1/base.pt",
+  "which": "state",
+  "step": 40000
+ },
+ "init_last_pt_ema": {
+  "path": "/Users/sanskritisingh/experiments/exp2/draftonrsi_lrsi/draftonrsi/runs_lrsi/s1/pretrain/last.pt",
+  "which": "ema",
+  "step": 40000
+ },
+ "s1_trunk_bucketed_vs_canvas": {
+  "n_items": 16,
+  "token_agreement_in_bucket": 0.7386363636363635,
+  "exact_bucketed": 0.0,
+  "exact_full_canvas": 0.0,
+  "note": "S1 trunk + zero encoder (= A0 prefix), base_val items, step 16; informational"
+ },
+ "v1_timing_bucket11": {
+  "64": {
+   "s_per_step": 0.847,
+   "mps_driver_gb": 6.19
+  },
+  "128": {
+   "s_per_step": 1.928,
+   "mps_driver_gb": 11.18
+  }
+ }
+}
