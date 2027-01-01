@@ -33,3 +33,7 @@ About the task: 3 demonstrations and 1 test pair; outputs differ in size from th
 **Mac compute:** 931 s of units plus 17.5 s of tests and verification. The ledger now stands at 2,746 of 3,600 s.
 
 **Budget (2027-01-01):** the user approved 8,000 s more for the remaining 7 tasks, raising the Mac cap from 3,600 to 11,600 s (ledger entry `cap_raised`). The run uses `--cap-s 11600`.
+
+**Correction (2027-01-01):** an update sent during the run said held-out loss ordered a > b > c on all three of the first tasks. That is wrong: on task 2 (41e4d17e), b (1.15) was worse than a (1.10). The ordering held on 2 of the 3 tasks.
+
+**Cap (2027-01-01):** raised to 14,200 s for X1 and X2 (ledger `cap_raised`). The main run was launched with the 11,600 s cap, so a chain script relaunches it at the approved 12,600 s to finish any refused units (done units are skipped), then runs X1 and X2 at 14,200 s.

@@ -68,3 +68,12 @@
 {"t": "2027-01-01T00:36:35", "stage": "s1_diag_extra_tests", "s": 2.7, "closes": "s1_diag_extra_tests@1798792592767377000", "status": "ok", "result": "7 passed in 2.18s"}
 {"t": "2027-01-01T00:36:43", "stage": "s1_diag_extra_dryload_start", "s": 0.0, "open": "s1_diag_extra_dryload@1798792603607945000", "reserve": 60.0, "note": "ARC-Mini store verification only, no model"}
 {"t": "2027-01-01T00:36:45", "stage": "s1_diag_extra_dryload", "s": 1.5, "closes": "s1_diag_extra_dryload@1798792603607945000", "status": "ok"}
+{"t": "2027-01-01T00:37:04", "stage": "s1_diag_b", "s": 325.7, "closes": "s1_diag_b@1798792298414181000", "status": "ok", "unit_s": 325.7}
+{"t": "2027-01-01T00:37:04", "stage": "s1_diag_c_start", "s": 0.0, "open": "s1_diag_c@1798792624121212000", "reserve": 500.0, "uid": "a9f96cdd", "device": "mps"}
+{"t": "2027-01-01T00:42:16", "stage": "s1_diag_c", "s": 312.8, "closes": "s1_diag_c@1798792624121212000", "status": "ok", "unit_s": 312.8}
+{"t": "2027-01-01T00:42:16", "stage": "s1_diag_d_start", "s": 0.0, "open": "s1_diag_d@1798792936996229000", "reserve": 500.0, "uid": "a9f96cdd", "device": "mps"}
+{"t": "2027-01-01T00:47:27", "stage": "s1_diag_d", "s": 310.2, "closes": "s1_diag_d@1798792936996229000", "status": "ok", "unit_s": 310.2}
+{"t": "2027-01-01T00:47:27", "stage": "s1_diag_e1_start", "s": 0.0, "open": "s1_diag_e1@1798793247280498000", "reserve": 300.0, "uid": "6e02f1e3", "device": "mps"}
+{"t": "2027-01-01T00:49:13", "stage": "cap_raised", "s": 0.0, "note": "user approved +1,600 s for X1 and X2 after the main run: Mac cap 12,600 -> 14,200 s", "new_cap": 14200}
+{"t": "2027-01-01T00:49:29", "stage": "s1_diag_e1", "s": 122.2, "closes": "s1_diag_e1@1798793247280498000", "status": "ok", "unit_s": 122.2}
+{"t": "2027-01-01T00:49:29", "stage": "s1_diag_pre_start", "s": 0.0, "open": "s1_diag_pre@1798793369570944000", "reserve": 120.0, "uid": "6e02f1e3", "device": "mps"}

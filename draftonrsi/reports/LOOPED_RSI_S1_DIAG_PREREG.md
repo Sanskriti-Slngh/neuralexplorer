@@ -93,3 +93,8 @@ Both follow from the open questions after 3 of 8 tasks: (i) is the answer right 
   - If ARC-Mini own-row exactness is ≥ 0.5 while ARC-AGI-1 stays < 0.1, the backbone learned the easier puzzles but not ARC-AGI-1.
   - If both stay < 0.1, the evidence for "no meaningful puzzle-solving skill learned in pretraining" is strong under these conditions.
 - **Budget:** 16 units at about 60–125 s each, about 1,300–1,600 s. Each unit is under `budget.guarded` with a 300 s reserve. This needs Mac budget beyond the current 12,600 s cap, requested separately.
+
+**Approval (2027-01-01):** the Mac cap is raised to 14,200 s for X1 and X2, which run after the main run. The preregistered thresholds above are unchanged. Reporting requirements set by the user:
+- **X1:** the *retrospective best step*, chosen with the answers known, is an oracle number and not deployable. The *model's own halting step*, selected independently through the Q-head, is the deployable number. They are reported separately, and only the halting-step number counts as deployable performance. Per-step exact accuracy, valid-grid rate and loss are reported for steps 1–16.
+- **X2:** embedding exposure is reported beside accuracy: per task, the rows never updated and the row norms. Draw counts per row were not logged in pretraining; the only exposure figure is the pretraining-wide mean of about 3 draws per ARC-AGI-1 row and about 0.65 per ARC-Mini row, from `pretrain.log`.
+- After X1 and X2: no further experiments and no retraining. The combined results go to the user for the next architectural or training decision.
