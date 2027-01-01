@@ -95,3 +95,22 @@ All arms fine-tune from the preserved 5-pass checkpoint on ARC-Mini `base`, with
 - Per-step cost: A0 and A2 about 0.85 s, A1 about 1.7 s.
 - **Total: about 1.5 h of Mac time** (A0 and A2 about 23 minutes each, A1 about 45 minutes, plus about 6 minutes of probes). On AC power unless you approve battery again.
 - Exposure is about 0.08 passes per arm. This tests whether the objective **changes the loop dynamics**; it is not a final accuracy test.
+
+## Addendum: implementation as approved (2027-01-01, written before any pilot run)
+
+**Approved by the user:** implement A0–A2 and run the Mac pilot (about 1.5 h) on AC power. A1 is primary and A2 secondary; the correction/regression criterion and all guards are kept; per-loop predictions, hidden-state changes, gradient flow and accuracy are recorded; the pilot stops afterwards, with no further training and no architecture change based on its results.
+
+**Implementation details that affect interpretation:**
+- **A1 needs a straight-through gradient.** Every TRM step begins with no-gradient cycles, so a carry that is simply *not detached* between two steps would still receive no gradient from step 2: the no-gradient cycles cut the path, as tested. A1 therefore passes step 2's gradient across its no-gradient cycles to the incoming carry as the identity, with forward values unchanged. This is the one-step gradient approximation TRM already relies on within a step. It is the minimal way to give credit across loops without backpropagating through all cycles (about 4× the memory).
+- **A1's halting and loss:** a slot that halted after step 1 contributes no step-2 loss. The loss is the mean of the two steps' (normalised) losses.
+- **A1's batch:** run as 2 × 32 micro-batches, with the same update as one batch (tested, with exploration off).
+- **A2:** per-slot loss weight min(1, 0.25 t) for loop t, normalised by the batch's weight sum. The Q term is weighted the same way.
+- **Matched exposure:** every arm runs **1,500 supervision steps**. That is 1,500 optimiser updates for A0 and A2, and 750 for A1 (two steps each), so the arms see about the same number of examples and the same amount of forward compute. A1 gets fewer optimiser updates, which is reported.
+- **EMA lag:** because the update counts differ, the preregistered EMA probes lag more in A1 (about 0.53 of its fine-tuning reflected, against about 0.78 in A0 and A2, at EMA 0.999). So **live weights are also analysed at the final probe**, and both are reported. The success criterion is applied to the EMA (as preregistered) and, separately flagged, to live weights.
+- **Identical starts:** each arm loads the same checkpoint state (weights, EMA, optimiser, sampler and RNG), then starts fresh batch-64 slot groups, identical in every arm. The data ordering is identical until the arms' halting decisions diverge.
+- **Probes:** at 750 and 1,500 supervision steps. Each runs the full read-only loop analysis on the same 128 items. The final probe adds live weights and the pairing controls. Training metrics every 50 optimiser steps: losses, gradient norms of the trunk and the encoder, and A1's cross-loop gradient norm (the gradient reaching step 1's carry from step 2's loss).
+- **Guards at each probe against A0 (same items):**
+  - early stop if halting-step exact falls more than 5 items below A0, or on non-finite values;
+  - for success, the preregistered guards: not more than 3 items below A0; pairing gaps ≥ 0.10; valid ≥ 0.95; Q AUROC ≥ 0.85.
+- **Outputs:** `runs_lrsi/v2/loop_pilot/<arm>/`. The baseline (`runs_lrsi/v2/v1/`) is only read; its hashes are recorded (`base_v2_c.pt` cd6a8a0c…, `last.pt` 70b739db…) and are rechecked after the pilot.
+- **Budget:** v2 Mac ledger, cumulative cap = ledger total at launch + 5,700 s (1.5 h plus 10 minutes of margin). Each arm runs under `budget.guarded` with AC power required.

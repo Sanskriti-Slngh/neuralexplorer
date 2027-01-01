@@ -96,12 +96,15 @@ def autocast_ctx(device, bf16):
     return torch.autocast(device_type="cuda" if str(device).startswith("cuda") else "cpu", dtype=torch.bfloat16)
 
 
-def act_step(model, slots, prefix, n_max, train=True, explore=0.1, gen=None, bf16=False, cs=None):
+def act_step(model, slots, prefix, n_max, train=True, explore=0.1, gen=None, bf16=False, cs=None, detach=True, weight=None,
+             straight_through=False):
     """One deep-supervision step for all slots. prefix: [B, emb_len, d] (differentiable). Returns (loss, metrics); updates slots
-    in place (carry detached, steps, halted). cs: optional (cos, sin) at explicit positions (bucketed sequences, srsi_lrsi.v2)."""
+    in place (carry detached, steps, halted). cs: optional (cos, sin) at explicit positions (bucketed sequences, srsi_lrsi.v2).
+    Loop-pilot options (defaults = unchanged behaviour): detach=False keeps the carry's graph; straight_through passes gradient
+    across the step's no-gradient cycles (model.step); weight [B] weights each slot's loss (LM and Q terms), normalised by its sum."""
     with autocast_ctx(slots.x.device, bf16):
         inj = model.embed_inputs(slots.x, prefix)
-        (zH, zL), rec = model.step((slots.zH, slots.zL), inj, cs)
+        (zH, zL), rec = model.step((slots.zH, slots.zL), inj, cs, detach=detach, straight_through=straight_through)
         ce, mask = stablemax_ce(rec.logits.float(), slots.y)
     count = mask.sum(-1).clamp_min(1)
     lm = (ce.sum(-1) / count)                                            # per sequence
@@ -110,10 +113,14 @@ def act_step(model, slots, prefix, n_max, train=True, explore=0.1, gen=None, bf1
         correct = ((pred == slots.y) | ~mask).all(-1)
     q = rec.q_halt.float()
     qloss = F.binary_cross_entropy_with_logits(q, correct.to(q.dtype), reduction="none")
-    loss = (lm.sum() + 0.5 * qloss.sum()) / len(lm)
+    if weight is None:
+        loss = (lm.sum() + 0.5 * qloss.sum()) / len(lm)
+    else:
+        w = weight.to(lm.dtype)
+        loss = ((lm * w).sum() + 0.5 * (qloss * w.to(qloss.dtype)).sum()) / w.sum().clamp_min(1e-9)
     with torch.no_grad():
         was_running = ~slots.halted
-        slots.zH, slots.zL = zH.detach(), zL.detach()
+        slots.zH, slots.zL = (zH.detach(), zL.detach()) if detach else (zH, zL)
         slots.steps = slots.steps + 1
         halted = slots.steps >= n_max
         if train and n_max > 1:

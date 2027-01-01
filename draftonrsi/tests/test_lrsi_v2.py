@@ -283,3 +283,65 @@ def test_exposure_target_stops_training_and_probe_at_start(tasks, tmp_path):
     assert tr.n_drawn >= 15 and tr.step < 1000
     first = tr.log[0]["probe"]
     assert first["at_start"] and len(first["familiar"]["correct"]["halt_exact_per_item"]) == 2
+
+
+# ---------------------------------------------------------------- loop pilot objectives (A0 / A1 / A2)
+def test_straight_through_keeps_forward_values_and_is_needed_for_cross_loop_gradient():
+    c = TRMConfig(side=11, d=32, heads=2, H_cycles=3, L_cycles=2, n_sup=1)
+    m = TRMLite(c, seed=0)
+    x = torch.randint(0, 12, (2, 121)); inj = m.embed_inputs(x, m.phi0.value)
+    zH, zL = m.init_carry(2, "cpu")
+    zH = zH.clone().requires_grad_(True); zL = zL.clone().requires_grad_(True)
+    (a, _), ra = m.step((zH, zL), inj)
+    (b, _), rb = m.step((zH, zL), inj, straight_through=True)
+    assert torch.allclose(ra.logits, rb.logits, atol=1e-6)                       # forward unchanged
+    ra.logits.sum().backward(retain_graph=True)
+    assert zH.grad is None or float(zH.grad.abs().sum()) == 0.0                  # no-gradient cycles cut the path
+    rb.logits.sum().backward()
+    assert zH.grad is not None and float(zH.grad.abs().sum()) > 0               # straight-through restores it
+    (k1, _), _ = m.step((zH, zL), inj, detach=False)
+    assert k1.requires_grad
+
+
+def test_act_step_slot_weights():
+    c = TRMConfig(side=11, d=32, heads=2, H_cycles=2, L_cycles=2, n_sup=1)
+    m = TRMLite(c, seed=0)
+    def slots():
+        zH, zL = m.init_carry(3, "cpu")
+        return Slots(zH, zL, torch.zeros(3, dtype=torch.long), torch.zeros(3, dtype=torch.bool), torch.randint(2, 12, (3, 121), generator=torch.Generator().manual_seed(1)),
+                     torch.randint(2, 12, (3, 121), generator=torch.Generator().manual_seed(2)), torch.zeros(3, dtype=torch.long))
+    p = m.phi0.value[None].expand(3, -1, -1)
+    l0, _ = act_step(m, slots(), p, 4, train=False)
+    l1, _ = act_step(m, slots(), p, 4, train=False, weight=torch.ones(3))
+    assert torch.allclose(l0, l1)
+    s = slots(); s.y[2] = 1
+    l2, _ = act_step(m, s, p, 4, train=False, weight=torch.tensor([1.0, 1.0, 0.0]))
+    s3 = slots(); l3, _ = act_step(m, s3, p, 4, train=False, weight=torch.tensor([1.0, 1.0, 0.0]))
+    assert torch.allclose(l2, l3)                                                 # a zero-weight slot does not affect the loss
+
+
+@pytest.mark.parametrize("objective", ["base", "two_loop", "late_weight"])
+def test_pilot_objectives_run_and_only_two_loop_sends_gradient_across_loops(tasks, tmp_path, objective):
+    tr = _tr(tasks, tmp_path, objective=objective, H_cycles=3, n_max=6)
+    for _ in range(3):
+        m = tr.train_step()
+    assert all(np.isfinite(m[k]) for k in ("loss", "grad_norm_trunk", "grad_norm_encoder"))
+    if objective == "two_loop":
+        assert m["cross_loop_grad"] > 0
+        assert int(max(g["slots"].steps.max() for g in tr.groups.values())) >= 4          # two supervision steps per optimiser step
+    else:
+        assert m["cross_loop_grad"] == 0.0
+
+
+def test_two_loop_micro_batches_give_the_same_update(tasks, tmp_path):
+    kw = dict(objective="two_loop", H_cycles=3, n_max=16, explore=0.0, max_batch=6, batch31=6)
+    a = _tr(tasks, tmp_path / "a", **kw); b = _tr(tasks, tmp_path / "b", micro=3, **kw)
+    s = max(a.weights, key=a.weights.get); a.weights = b.weights = {s: 1.0}
+    a.train_step(); b.train_step()
+    for (k, x), (_, y) in zip(a.model.state_dict().items(), b.model.state_dict().items()):
+        assert torch.allclose(x, y, atol=1e-5), k
+
+
+def test_late_weight_schedule():
+    st = torch.tensor([0, 1, 2, 3, 9])
+    assert torch.allclose(torch.clamp(0.25 * (st.float() + 1), max=1.0), torch.tensor([0.25, 0.5, 0.75, 1.0, 1.0]))

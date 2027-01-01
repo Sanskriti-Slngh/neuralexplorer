@@ -267,6 +267,8 @@ class V2Config:
     explore: float = 0.1
     bf16: bool = False
     seed: int = 0
+    objective: str = "base"             # loop pilot: "base" (A0), "two_loop" (A1), "late_weight" (A2)
+    micro: int = 0                      # two_loop: slots per micro-batch (0 = whole batch); same loss and gradient
 
     def trm(self):
         return TRMConfig(side=CANVAS, d=self.d, heads=self.heads, H_cycles=self.H_cycles, L_cycles=self.L_cycles, n_sup=1)
@@ -336,21 +338,75 @@ class V2Trainer:
     def lr_at(self, step):
         return self.cfg.lr * min(1.0, (step + 1) / self.cfg.warmup)
 
+    def _loss_base(self, g, s, cs, weighted):
+        with autocast_ctx(self.device, self.cfg.bf16):
+            v = self.enc(self.model, g["ctx"], g["mask"], s)
+        prefix = prefix_from(self.model, v.float())
+        w = None
+        if weighted:                                             # A2: loop t (1-based) weighted min(1, 0.25 t), normalised
+            w = torch.clamp(0.25 * (g["slots"].steps.float() + 1), max=1.0)
+        loss, m = act_step(self.model, g["slots"], prefix, self.cfg.n_max, train=True, explore=self.cfg.explore, gen=self.gen,
+                           bf16=self.cfg.bf16, cs=cs, weight=w)
+        loss.backward()
+        m["cross_loop_grad"] = 0.0
+        return m
+
+    def _loss_two_loop(self, g, s, cs):
+        """A1: two consecutive supervision steps per optimiser step; step 1's carry keeps its graph and step 2 passes gradient
+        across its no-gradient cycles (straight-through), so step 2's loss trains step 1's computation. A slot that halted after
+        step 1 contributes no step-2 loss (its example is finished). Loss = mean of the two steps' (normalised) losses."""
+        sl = g["slots"]; B = len(sl.x)
+        chunk = self.cfg.micro if self.cfg.micro and self.cfg.micro < B else B
+        ms, cross = [], 0.0
+        for a0 in range(0, B, chunk):
+            idx = slice(a0, min(B, a0 + chunk)); n = idx.stop - idx.start
+            sub = Slots(sl.zH[idx], sl.zL[idx], sl.steps[idx], sl.halted[idx], sl.x[idx], sl.y[idx], sl.pid[idx])
+            with autocast_ctx(self.device, self.cfg.bf16):
+                v = self.enc(self.model, g["ctx"][idx], g["mask"][idx], s)
+            prefix = prefix_from(self.model, v.float())
+            l1, m1 = act_step(self.model, sub, prefix, self.cfg.n_max, train=True, explore=self.cfg.explore, gen=self.gen,
+                              bf16=self.cfg.bf16, cs=cs, detach=False)
+            zH_in = sub.zH + 0.0                                  # a separate node: its gradient comes from step 2 only
+            zH_in.retain_grad(); sub.zH = zH_in
+            alive = (~sub.halted).float()
+            if alive.sum() > 0:
+                l2, m2 = act_step(self.model, sub, prefix, self.cfg.n_max, train=True, explore=self.cfg.explore, gen=self.gen,
+                                  bf16=self.cfg.bf16, cs=cs, detach=True, weight=alive, straight_through=True)
+                loss = 0.5 * (l1 + l2)
+            else:
+                m2 = None; loss = l1
+            (loss * (n / B)).backward()
+            if zH_in.grad is not None:
+                cross += float(zH_in.grad.norm()) * n / B
+            with torch.no_grad():
+                sub.zH, sub.zL = sub.zH.detach(), sub.zL.detach()
+                for k in ("zH", "zL", "steps", "halted", "x", "y", "pid"):
+                    getattr(sl, k)[idx] = getattr(sub, k)
+            ms.append((n, m1, m2))
+        m = {k: sum(x[1][k] * x[0] for x in ms) / B for k in ("lm", "q_loss")}
+        for k in ("n_halted", "exact_halted", "q_acc_halted", "steps_halted"):
+            m[k] = sum(x[1][k] + (x[2][k] if x[2] else 0) for x in ms)
+        m["cross_loop_grad"] = cross
+        return m
+
     def train_step(self):
         t0 = time.perf_counter()
         ss = list(self.weights); s = int(ss[self.brng.choice(len(ss), p=[self.weights[k] for k in ss])])
         g = self._group(s)
         self._refill(s, g)
-        with autocast_ctx(self.device, self.cfg.bf16):
-            v = self.enc(self.model, g["ctx"], g["mask"], s)
-        prefix = prefix_from(self.model, v.float())
         cs = self.model.rope_at(seq_positions(s, self.cfg.trm().emb_len).to(self.device))
         for gr in self.opt.param_groups:
             gr["lr"] = self.lr_at(self.step)
-        loss, m = act_step(self.model, g["slots"], prefix, self.cfg.n_max, train=True, explore=self.cfg.explore, gen=self.gen,
-                           bf16=self.cfg.bf16, cs=cs)
         self.opt.zero_grad(set_to_none=True)
-        loss.backward()
+        if self.cfg.objective == "two_loop":
+            m = self._loss_two_loop(g, s, cs)
+        elif self.cfg.objective in ("base", "late_weight"):
+            m = self._loss_base(g, s, cs, self.cfg.objective == "late_weight")
+        else:
+            raise ValueError(self.cfg.objective)
+        loss = torch.tensor(m["lm"] + 0.5 * m["q_loss"])
+        m["grad_norm_trunk"] = float(torch.nn.utils.clip_grad_norm_(list(self.model.parameters()), float("inf")))
+        m["grad_norm_encoder"] = float(torch.nn.utils.clip_grad_norm_(list(self.enc.parameters()), float("inf")))
         torch.nn.utils.clip_grad_norm_(self.params, 1.0)
         self.opt.step()
         with torch.no_grad():

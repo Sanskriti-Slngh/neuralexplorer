@@ -197,22 +197,29 @@ class TRMLite(nn.Module):
             prefix = prefix.expand(tokens.shape[0], -1, -1)
         return math.sqrt(self.c.d) * torch.cat([prefix, e], dim=1)
 
-    def step(self, carry, inj, cs=None):
+    def step(self, carry, inj, cs=None, detach=True, straight_through=False):
         """One deep-supervision step (TRM inner forward): H_cycles - 1 cycles without gradient, then one with gradient.
-        cs: optional (cos, sin) from rope_at (bucketed sequences); None = positions 0..L-1 (unchanged behaviour)."""
+        cs: optional (cos, sin) from rope_at (bucketed sequences); None = positions 0..L-1 (unchanged behaviour).
+        detach=False returns the carry with its graph (the loop-pilot arm A1 backpropagates across two steps).
+        straight_through=True passes the gradient across this step's no-gradient cycles to the incoming carry as the identity
+        (the one-step gradient approximation TRM already uses within a step); forward values are unchanged."""
         zH, zL = carry
+        zH_in, zL_in = zH, zL
         with torch.no_grad():
             for _ in range(self.c.H_cycles - 1):
                 for _ in range(self.c.L_cycles):
                     zL = self._level(zL, zH + inj, cs)
                 zH = self._level(zH, zL, cs)
+        if straight_through and (zH_in.requires_grad or zL_in.requires_grad):
+            zH = zH + (zH_in - zH_in.detach())
+            zL = zL + (zL_in - zL_in.detach())
         for _ in range(self.c.L_cycles):
             zL = self._level(zL, zH + inj, cs)
         zH = self._level(zH, zL, cs)
         E = self.c.emb_len
         rec = StepRecord(logits=self.lm_head(zH[:, E:]), q_halt=self.q_head(zH[:, 0])[:, 0],
                          zH=zH[:, E:].mean(1), zL=zL[:, E:].mean(1))
-        return (zH.detach(), zL.detach()), rec
+        return ((zH.detach(), zL.detach()) if detach else (zH, zL)), rec
 
     def forward(self, tokens, prefix, n_steps=None):
         return self.run(tokens, prefix, n_steps)
