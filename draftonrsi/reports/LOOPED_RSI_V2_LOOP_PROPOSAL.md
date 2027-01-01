@@ -85,7 +85,7 @@ All arms fine-tune from the preserved 5-pass checkpoint on ARC-Mini `base`, with
   - Q AUROC ≥ 0.85.
 
 ## Stopping and decision criteria (fixed before any run)
-- **An arm succeeds if,** over the 128 fixed items, **corrections − regressions ≥ 5, with an exact McNemar p < 0.05** (for example 6–0 or 7–1 is insufficient only if p ≥ 0.05; 6–0 gives p = 0.03), at the halting step against loop 2, **and** no guard is violated against A0.
+- **An arm succeeds if,** over the 128 fixed items, **corrections − regressions ≥ 5, with an exact McNemar p < 0.05** (for example, 6 corrections against 0 regressions gives p = 0.03 and passes; 7 against 1 gives p = 0.07 and does not), at the halting step against loop 2, **and** no guard is violated against A0.
 - **An arm is stopped early** on NaN or divergence, or if its halting-step exact falls more than 5 items below A0 at a probe.
 - **If no arm succeeds:** "loop benefit not demonstrated under the tested conditions". The next step is a written proposal, for example a Q-conditioned objective or a change of architecture, not more training.
 - **Nothing in this pilot is a success on loss or confidence alone.**
