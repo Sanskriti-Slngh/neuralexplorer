@@ -105,3 +105,10 @@ Both follow from the open questions after 3 of 8 tasks: (i) is the answer right 
 - **Change, for every batch above 24 (only this task):** the 32 slots are processed as 2 × 16. Each half's loss is scaled by 16/32 and backpropagated, then one optimiser step is taken. The loss and gradient equal the full batch's, as tested (`test_micro_batch_accumulation_gives_the_full_batch_step`).
 - **What differs:** only the exploration random draws are taken per half, so the halting stream differs from an unsplit run. For this task, condition a runs through `diag.adapt_prefix(mode="full")` with accumulation, not `act.adapt_act`, so it is not bit-identical to Gate B's code.
 - **Recorded:** `batch` and `micro_batch` in each result.
+
+**Budget and safety (2027-01-01, user-approved):**
+- **Caps:** the total Mac cap is 16,500 s. The main run is capped at 14,700 s so that X1 and X2 keep 1,800 s; if the budget runs short, X1 and X2 take priority over unfinished adaptation units.
+- **After the split:** the process holds about 7.8 GB (15 GB while thrashing). The split-batch condition a took 407 s, as projected without thrashing.
+- **Watchdog:** a unit is stopped, with no relaunch, if it runs past its limit (700 s for an adaptation unit, 300 s for any other) or the process stays above 12 GB for three checks in a row. A crashed unit also stops the chain.
+- **No automatic budget increases.**
+- **Stochastic deviation, restated:** on task 6e02f1e3 only, exploration draws are taken per half-batch. Halting therefore follows a different random stream from an unsplit run, while the per-step loss and gradient are unchanged.

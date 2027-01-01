@@ -82,3 +82,7 @@
 {"t": "2027-01-01T01:35:56", "stage": "s1_diag_a", "s": 2719.7, "closes": "s1_diag_a@1798793436703062000", "status": "crashed: SystemExit: 143"}
 {"t": "2027-01-01T01:36:33", "stage": "s1_diag_micro_tests_start", "s": 0.0, "open": "s1_diag_micro_tests@1798796193790328000", "reserve": 60.0, "note": "gradient-accumulation test"}
 {"t": "2027-01-01T01:36:36", "stage": "s1_diag_micro_tests", "s": 2.4, "closes": "s1_diag_micro_tests@1798796193790328000", "status": "ok", "result": "8 passed in 2.06s"}
+{"t": "2027-01-01T01:37:04", "stage": "s1_diag_a_start", "s": 0.0, "open": "s1_diag_a@1798796224433333000", "reserve": 500.0, "uid": "6e02f1e3", "device": "mps"}
+{"t": "2027-01-01T01:43:51", "stage": "s1_diag_a", "s": 407.4, "closes": "s1_diag_a@1798796224433333000", "status": "ok", "unit_s": 407.4}
+{"t": "2027-01-01T01:43:51", "stage": "s1_diag_b_start", "s": 0.0, "open": "s1_diag_b@1798796631865979000", "reserve": 500.0, "uid": "6e02f1e3", "device": "mps"}
+{"t": "2027-01-01T01:45:59", "stage": "cap_raised", "s": 0.0, "note": "user approved total Mac cap 16,500 s; main run capped at 14,700 s so X1/X2 keep 1,800 s; X1/X2 take priority over unfinished adaptation units", "new_cap": 16500, "main_run_cap": 14700}
