@@ -11,3 +11,5 @@
 {"t": "2027-01-01T02:47:53", "stage": "v0_synthetic_e2e", "s": 10.2, "closes": "v0_synthetic_e2e@1798800463456435000", "status": "ok", "rc": 0}
 {"t": "2027-01-01T02:48:32", "stage": "v0_real_checks_start", "s": 0.0, "open": "v0_real_checks@1798800512119208000", "reserve": 400.0, "note": "real-data checks, S1-trunk init, timing (no training run)"}
 {"t": "2027-01-01T02:49:03", "stage": "v0_real_checks", "s": 31.0, "closes": "v0_real_checks@1798800512119208000", "status": "ok", "rc": 0}
+{"t": "2027-01-01T03:03:58", "stage": "v1_prep_tests_start", "s": 0.0, "open": "v1_prep_tests@1798801438108537000", "reserve": 200.0, "note": "V1 prep: v2 tests incl. exposure gate; profiler dry run on CPU with tiny settings"}
+{"t": "2027-01-01T03:04:43", "stage": "v1_prep_tests", "s": 45.5, "closes": "v1_prep_tests@1798801438108537000", "status": "ok", "result": "21 passed, 22 deselected in 4.81s", "profile_dry_rc": 0}

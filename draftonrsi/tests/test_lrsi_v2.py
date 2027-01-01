@@ -248,3 +248,18 @@ def test_real_v2_data_counts_buckets_and_separation():
     assert {t.bucket for t in mb} | {t.bucket for t in mv} == {11}
     with pytest.raises(V.LeakError):
         V.V2Sampler(mb + mv)
+
+
+def test_kill_rule_waits_for_minimum_exposure():
+    gate = V.v1_gate(0, min_passes=1.0, min_elapsed_s=600)
+    low = {"familiar": {"correct": {"exact_at_halt": 0.0}}, "heldout_familiar_rule": {"correct": {"exact_at_halt": 0.0}}}
+    assert gate(10, {**low, "passes": 0.5, "elapsed_s": 100}) == "continue"          # not enough exposure yet: never stops
+    assert gate(10, {**low, "passes": 1.0, "elapsed_s": 100}) == "stop"              # one pass reached, below 30%: stop
+    assert gate(10, {**low, "passes": 0.2, "elapsed_s": 600}) == "stop"              # time floor reached instead
+
+
+def test_exposure_is_counted(tasks, tmp_path):
+    tr = _tr(tasks, tmp_path)
+    m = tr.train_step()
+    assert tr.n_drawn == sum(batch for batch in [len(g["slots"].x) for g in tr.groups.values()]) and m["examples_drawn"] == tr.n_drawn
+    assert tr.n_pairs == sum(len(t.pairs) for t in tasks[0])

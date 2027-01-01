@@ -302,6 +302,8 @@ class V2Trainer:
         self.gen = torch.Generator().manual_seed(cfg.seed + 3)
         self.groups = {}
         self.step, self.log, self.t_compute = 0, [], 0.0
+        self.n_drawn = 0                                   # hold-one-pair-out examples drawn (training exposure)
+        self.n_pairs = sum(len(t.pairs) for t in tasks)   # one "pass" = n_pairs examples drawn
         self.data_sha = hashlib.sha256(json.dumps(sorted((t.source, t.uid) for t in tasks)).encode()).hexdigest()
 
     def _group(self, s):
@@ -322,6 +324,7 @@ class V2Trainer:
         if len(idx) == 0:
             return 0
         x, y, c, m = self.sampler.draw(s, len(idx))
+        self.n_drawn += len(idx)
         dev = self.device
         sl.x[idx], sl.y[idx] = x.to(dev), y.to(dev)
         g["ctx"][idx], g["mask"][idx] = c.to(dev), m.to(dev)
@@ -361,7 +364,8 @@ class V2Trainer:
             torch.cuda.synchronize()
         self.t_compute += time.perf_counter() - t0
         self.step += 1
-        m.update(step=self.step, bucket=s, loss=float(loss.detach()), lr=self.lr_at(self.step - 1))
+        m.update(step=self.step, bucket=s, loss=float(loss.detach()), lr=self.lr_at(self.step - 1), examples_drawn=self.n_drawn,
+                 passes=round(self.n_drawn / max(1, self.n_pairs), 4))
         return m
 
     # ------------------------------------------------------------ checkpoints
@@ -370,7 +374,7 @@ class V2Trainer:
                 "enc": self.enc.state_dict(), "ema": self.ema, "opt": self.opt.state_dict(), "sampler": self.sampler.state(),
                 "brng": self.brng.bit_generator.state, "gen": self.gen.get_state(), "torch_rng": torch.get_rng_state(),
                 "groups": {s: {"slots": g["slots"].state_dict(), "ctx": g["ctx"].cpu(), "mask": g["mask"].cpu()} for s, g in self.groups.items()},
-                "log": self.log, "t_compute": self.t_compute, "data_sha256": self.data_sha}
+                "log": self.log, "t_compute": self.t_compute, "data_sha256": self.data_sha, "n_drawn": self.n_drawn}
 
     def save(self, name="last.pt"):
         tmp = self.out / (name + ".tmp")
@@ -389,6 +393,7 @@ class V2Trainer:
             self.groups[int(s)] = {"slots": Slots.from_state(g["slots"], self.device), "ctx": g["ctx"].to(self.device),
                                    "mask": g["mask"].to(self.device)}
         self.log, self.t_compute = st["log"], st["t_compute"]
+        self.n_drawn = st.get("n_drawn", 0)
 
     def export(self, path):
         torch.save({"cfg": asdict(self.cfg), "init": self.init, "step": self.step, "data_sha256": self.data_sha,
@@ -403,7 +408,11 @@ class V2Trainer:
             if self.step % log_every == 0:
                 self.log.append(m); log(json.dumps(m))
             if probe_fn is not None and probe_every and self.step % probe_every == 0:
-                pr = probe_fn(self); pr["step"] = self.step; self.log.append({"probe": pr}); log(json.dumps({"probe": pr}))
+                tp = time.time()
+                pr = probe_fn(self)
+                pr.update(step=self.step, examples_drawn=self.n_drawn, passes=round(self.n_drawn / max(1, self.n_pairs), 4),
+                          elapsed_s=round(time.time() - t0, 1), probe_s=round(time.time() - tp, 1))
+                self.log.append({"probe": pr}); log(json.dumps({"probe": pr}))
                 if gate is not None and gate(self.step, pr) == "stop":
                     self.log.append({"stopped_by_gate": self.step}); log(f"stopped by gate at step {self.step}"); self.save(); break
             if self.step % ckpt_every == 0:
@@ -617,11 +626,18 @@ def probe(model, enc, items, all_tasks, n_eval=16, device="cpu", modes=("correct
 V1_TARGETS = {"familiar": 0.80, "heldout_familiar_rule": 0.50, "pilot_min": 0.30}
 
 
-def v1_gate(pilot_step, targets=V1_TARGETS):
-    """Kill rule for V1: at or after pilot_step, stop unless BOTH probes are >= pilot_min at the model's halting step."""
+def v1_gate(pilot_step=0, targets=V1_TARGETS, min_passes=None, min_elapsed_s=None):
+    """Kill rule for V1: once the minimum training exposure is reached -- step >= pilot_step and, if given, passes >= min_passes
+    (examples drawn / pairs in the training set) OR elapsed >= min_elapsed_s, whichever comes first -- stop unless BOTH probes
+    are >= pilot_min exact at the model's halting step."""
     def gate(step, pr):
         if step < pilot_step:
             return "continue"
+        if min_passes is not None or min_elapsed_s is not None:
+            reached = (min_passes is not None and pr.get("passes", 0.0) >= min_passes) or \
+                      (min_elapsed_s is not None and pr.get("elapsed_s", 0.0) >= min_elapsed_s)
+            if not reached:
+                return "continue"
         f = (pr.get("familiar") or {}).get("correct") or {}
         h = (pr.get("heldout_familiar_rule") or {}).get("correct") or {}
         ok = f.get("exact_at_halt", 0.0) >= targets["pilot_min"] and h.get("exact_at_halt", 0.0) >= targets["pilot_min"]

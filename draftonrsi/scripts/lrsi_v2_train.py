@@ -47,7 +47,9 @@ def main():
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--seconds", type=float, default=None)
     ap.add_argument("--probe-every", type=int, default=1000)
-    ap.add_argument("--pilot-step", type=int, default=4000)
+    ap.add_argument("--pilot-step", type=int, default=0)
+    ap.add_argument("--pilot-passes", type=float, default=None, help="minimum exposure (passes over the training pairs) before the kill rule")
+    ap.add_argument("--pilot-seconds", type=float, default=None, help="... or this much training wall time, whichever first")
     ap.add_argument("--n-probe", type=int, default=64)
     ap.add_argument("--probe-n-eval", type=int, default=16)
     ap.add_argument("--ckpt-every", type=int, default=1000)
@@ -83,14 +85,15 @@ def main():
         probe_fn = V.make_probe_fn(fam, hv, tasks, a.probe_n_eval)
         left = None if a.seconds is None else max(0.0, a.seconds - (time.time() - t0) - 60.0)
         tr.run(a.steps, seconds=left, ckpt_every=a.ckpt_every, log_every=a.log_every, probe_every=a.probe_every, probe_fn=probe_fn,
-               gate=V.v1_gate(a.pilot_step))
-        final = probe_fn(tr); final["step"] = tr.step
+               gate=V.v1_gate(a.pilot_step, min_passes=a.pilot_passes, min_elapsed_s=a.pilot_seconds))
+        final = probe_fn(tr); final.update(step=tr.step, examples_drawn=tr.n_drawn, passes=round(tr.n_drawn / max(1, tr.n_pairs), 4))
         verdict = V.v1_verdict(final)
         (out / "final_probe.json").write_text(json.dumps({"probe": final, "verdict": verdict, "targets": V.V1_TARGETS}, indent=1))
         print(json.dumps({"final_verdict": verdict, "step": tr.step}), flush=True)
         if a.export:
             tr.export(a.export); print(f"exported {a.export} at step {tr.step}", flush=True)
-        extra.update(steps_done=tr.step, compute_s=round(tr.t_compute, 1))
+        extra.update(steps_done=tr.step, compute_s=round(tr.t_compute, 1), examples_drawn=tr.n_drawn,
+                     passes=round(tr.n_drawn / max(1, tr.n_pairs), 4))
 
 
 if __name__ == "__main__":      # required: the Gate B evaluator uses a spawn-context process
