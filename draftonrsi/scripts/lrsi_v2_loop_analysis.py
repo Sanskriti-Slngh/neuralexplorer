@@ -53,7 +53,7 @@ def trace(model, enc, t, j, augs):
     for _ in range(N_STEPS):
         carry, r = model.step(carry, inj, cs)
         lg = r.logits.float()
-        sx = _s(lg.double().cpu()); p = (sx / sx.sum(-1, keepdim=True)).float()
+        sx = _s(lg.cpu().double()); p = (sx / sx.sum(-1, keepdim=True)).float()
         m = mask.cpu()
         top = p.topk(2, -1).values
         ent = -(p.clamp_min(1e-12).log() * p).sum(-1)

@@ -15,3 +15,9 @@
 {"t": "2027-01-01T03:04:43", "stage": "v1_prep_tests", "s": 45.5, "closes": "v1_prep_tests@1798801438108537000", "status": "ok", "result": "21 passed, 22 deselected in 4.81s", "profile_dry_rc": 0}
 {"t": "2027-01-01T04:00:25", "stage": "v1c_prep_tests_start", "s": 0.0, "open": "v1c_prep_tests@1798804825710114000", "reserve": 120.0, "note": "continuation prep: v2 tests incl. continuation gate, exposure target, per-item probes"}
 {"t": "2027-01-01T04:00:29", "stage": "v1c_prep_tests", "s": 4.1, "closes": "v1c_prep_tests@1798804825710114000", "status": "ok", "result": "22 passed in 3.75s"}
+{"t": "2027-01-01T15:35:16", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t68%; discharging; 6:05 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T15:35:16", "stage": "loop_analysis_start", "s": 0.0, "open": "loop_analysis@1798846516356094000", "reserve": 600.0, "note": "read-only loop analysis of the 5-pass checkpoint; user approved running on battery"}
+{"t": "2027-01-01T15:35:19", "stage": "loop_analysis", "s": 3.0, "closes": "loop_analysis@1798846516356094000", "status": "ok", "rc": 1}
+{"t": "2027-01-01T15:35:26", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t68%; discharging; 5:55 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T15:35:26", "stage": "loop_analysis_start", "s": 0.0, "open": "loop_analysis@1798846526340132000", "reserve": 600.0, "note": "rerun after the float64-on-MPS fix; user approved running on battery"}
+{"t": "2027-01-01T15:36:20", "stage": "loop_analysis", "s": 54.5, "closes": "loop_analysis@1798846526340132000", "status": "ok", "rc": 0}

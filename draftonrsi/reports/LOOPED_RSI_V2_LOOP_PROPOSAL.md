@@ -1,63 +1,97 @@
-# Why the recursive loops do not improve answers: investigation plan and proposed experiment (DRAFT, for review; nothing implemented or launched)
+# Why the recursive loops do not improve answers: findings and proposed experiment (for review; nothing implemented or launched)
 
-**Baseline, preserved unchanged:** the 5-pass checkpoint `runs_lrsi/v2/v1/base_v2_c.pt` (EMA, step 20,152) and `last.pt`, with the results in `reports/LOOPED_RSI_V2_V1C_REPORT.md`. No GPU, no ARC-AGI-1, no S2, no improvement head. The goal is not to force more loops, but to find out whether recurrent computation can produce measurable improvements that a future self-improvement head could learn from.
+**Baseline, preserved unchanged:** the 5-pass checkpoint `runs_lrsi/v2/v1/base_v2_c.pt` (EMA, step 20,152) and `last.pt`, with results in `reports/LOOPED_RSI_V2_V1C_REPORT.md`.
 
-## 1. What the existing logs already show (no new compute)
-- **Exact accuracy settles by loop 3–4 and then never changes.**
-  - Familiar: 0.52, 0.55, 0.52, then **0.50 at every loop from 4 to 16**.
-  - base_val: 0.42, 0.44, 0.42, then **0.44 from loop 4 to 16**.
-  - The same holds under both pairing controls: flat at 0.05/0.08 and 0.00.
-- **Probe loss is flat from loop 1:** familiar 0.162 → 0.163, base_val 0.217 → 0.224.
-- **Halting:**
-  - The mean halting step in training fell from 12.2 (steps 6k–8k) to 9.1 (steps ≥ 16k).
-  - Among halted training slots, the Q-head's sign matches correctness 80% of the time, and 38% of halted slots are exact.
-  - At the probe, the halting step beats loop 16 on familiar examples (0.531 against 0.50), so halting carries some information.
-- **Not logged:** whether predictions and internal states change between loops, the Q-head's calibration per loop, confidence, and consistency across augmentations. These need the read-only analysis in §2.
+**Analysis:** `scripts/lrsi_v2_loop_analysis.py` → `runs_lrsi/v2/loop_analysis.json`. Read-only, no training; the same fixed 64 familiar + 64 base_val items as the continuation. The identity augmentation is used for every item, plus 8 augmentations on 32 items per probe for consistency. It ran on battery with the user's approval and was logged: 51 s of Mac time, plus a 3 s first attempt that failed on a float64 conversion on MPS and was fixed.
 
-## 2. Read-only analysis (ready; to run on AC power; no training)
-`scripts/lrsi_v2_loop_analysis.py` runs on the preserved checkpoint with the same fixed 64 + 64 probe items, in about 3–5 Mac minutes (estimate). Per loop it measures:
-1. **Predictions:** exact, valid, whether the decoded grid changed from the previous loop, the share of cells changed, and the per-item path (always wrong / right by loop 2 / becomes right after loop 2 / right then lost / fluctuating).
-2. **Hidden states** (z_H, z_L on grid tokens): cosine with the previous loop, relative change ‖z_t − z_{t−1}‖ / ‖z_{t−1}‖, and cosine with loop 16, to detect a fixed point and when it is reached.
-3. **Q-head:** the q logit per loop, the share with q > 0 per loop, AUROC of q_t for exact_t, P(exact | q > 0) against P(exact | q ≤ 0), and the halting-step histogram. This shows whether it learned a real decision or a default.
-4. **Deep supervision:** the loop-1 to final ratio of accuracy and loss, and how fast the states converge (combined with §3's structural reasons).
-5. **Confidence and consistency:** mean max probability, margin and entropy on target cells per loop. On 32 items per probe, with 8 augmentations: agreement with the modal grid and vote exactness per loop.
+## Findings, per question
 
-## 3. Structural hypotheses (the analysis will support or reject each; none is assumed)
-- **H-fixed-point.** The carry is detached between supervision steps, so each step is trained on its own to output the answer from whatever state it receives; nothing rewards a state for being a good *starting point for the next loop*. The cheapest solution is to answer at loop 1 and map states to a fixed point.
-  - Predicts: cosine(z_t, z_{t−1}) → about 1 and relative change → about 0 within 2–4 loops; grid changes → 0.
-- **H-equal-weight.** Every loop's loss counts equally, so loop 1 must already be right.
-  - Predicts: the loop-1 loss is close to the final loss (observed: 0.162 against 0.163).
-- **H-halting-pressure.** The Q-head is trained on "exact now", and slots halt when q > 0. An early correct answer frees the slot; a later improvement earns nothing.
-  - Predicts: a falling halting step over training (observed: 12.2 → 9.1) and q concentrated in early loops.
-- **H-within-step.** Each loop already runs 3 H cycles × 6 L cycles (18 level passes), so the refinement may happen *inside* loop 1, leaving the between-loop recursion nothing to do.
-  - Predicts: loop 1 ≈ the final loop (observed: 0.52 against 0.50).
+Each list gives values at loops 1 / 2 / 3 / 4 / 8 / 16; familiar first, then base_val.
 
-## 4. Proposed objective and minimal experiment (final version after §2; the arms may be pruned by the analysis)
+**1. Do the predictions change across loops?** Only in the first two or three loops. No wrong answer is ever fixed later.
+- Share of items whose predicted grid changed from the previous loop: — / 0.25 / 0.08 / 0.05 / 0.02 / 0.02, and — / 0.25 / 0.08 / 0.03 / 0.02 / 0.02.
+- Share of cells changed: — / 0.054 / 0.015 / 0.008 / 0.003 / 0.001.
+- Exact accuracy: 0.52 / 0.55 / 0.52 / 0.50 / 0.50 / 0.50, and 0.42 / 0.44 / 0.42 / 0.44 / 0.44 / 0.44.
+- **Per-item paths over all 128 items:**
 
-All arms **fine-tune from the preserved 5-pass checkpoint** on the same ARC-Mini `base` data, for the same number of steps, with the same fixed probes. Batch 64 (the Mac memory limit measured in V0) in every arm, including the control. Only the objective differs.
+  | path | familiar | base_val |
+  |---|---|---|
+  | right by loop 2 and kept | 32 | 27 |
+  | always wrong | 28 | 35 |
+  | right, then lost by loop 16 | 4 | 1 |
+  | fluctuating | 0 | 1 |
+  | **becomes right after loop 2** | **0** | **0** |
 
-| arm | objective | what it tests |
+  **Corrections after loop 2: 0. Regressions: 5.** Later loops never fix a wrong answer, and occasionally break a right one.
+
+**2. Do the hidden states change?** They converge to a fixed point within about 3–4 loops.
+- Cosine of z_H with the previous loop: — / 0.973 / 0.998 / 0.999 / 1.000 / 1.000.
+- Relative change ‖Δz_H‖ / ‖z_H‖: — / 0.19 / 0.04 / 0.016 / 0.004 / 0.003. z_L follows the same course (0.20 → 0.005), and base_val is the same.
+- Cosine with loop 16: already 0.97 at loop 1 and 0.996 at loop 2.
+
+**3. Is the Q-head learning useful halting decisions?** Yes. It is a strong correctness detector, but its decision falls at loop 1.
+- AUROC of q for exactness: **0.94–0.96** (familiar) and **0.88–0.94** (base_val) at every loop.
+- P(exact | q > 0) = **0.87** against P(exact | q ≤ 0) = **0.08** (familiar); **0.74** against **0.11** (base_val). The share with q > 0 is about 0.55 from loop 2 onward.
+- Halting is **bimodal:** at loop 1 (30 and 25 items) or never, running to loop 16 (29 and 28 items), with only a few in between. The Q-head decides "done" or "not done" at once. For the items it marks as not done (over 90% of them wrong), the extra loops change nothing.
+- **This is not a default; it is informative.** It is also a signal a future improvement head could use: the model largely knows when it is wrong.
+
+**4. Does deep supervision at every loop push the model to answer immediately?** The evidence fits, though it does not prove a cause.
+- Loop-1 accuracy about equals the final accuracy (0.52 against 0.50), and loop-1 loss about equals the final loss (0.162 against 0.163).
+- The states converge by loop 3–4.
+- Structurally, the carry is detached between loops, so each loop is trained only to output the answer from the state it receives. No gradient rewards a state for being a better starting point for the next loop. A fixed point that answers at once is the simplest solution to this objective.
+- Causation needs the experiment below.
+
+**5. Do later loops improve confidence, consistency or representations?** Only at loop 2, and barely.
+- Mean max probability on target cells: 0.922 / 0.928 / 0.928 / … / 0.928. Margin: 0.871 → 0.880. Entropy: 0.224 → 0.209, all settled by loop 2.
+- Agreement across the 8 augmentations slightly **decreases:** 0.73 / 0.72 / 0.70 / … / 0.70 (base_val 0.67 → 0.64).
+- Vote exact: 0.56 / 0.62 / 0.62 / 0.59 / … / 0.59 (base_val 0.44 / 0.47 / … / 0.47).
+- Representation change beyond loop 4 is below 1%.
+
+**Status of the hypotheses:**
+- **Fixed point:** supported. The states stop moving by loop 3–4; there are 0 corrections and 5 regressions.
+- **Equal-weight supervision:** consistent with the data, but not separable from the fixed-point effect.
+- **Halting pressure:** partly supported. Halting is decided at loop 1, and "not done" items get no useful later computation.
+- **Refinement happens within loop 1:** consistent. Loop 1 already reaches about 95% of the best accuracy.
+
+## What this means for the RSI design
+The model has a usable *self-assessment* signal (Q AUROC about 0.9–0.96) but **no corrective dynamics.** Once it knows an answer is wrong, the recursion has no way to improve it. A future improvement head needs loops that can change a wrong answer, and a trajectory that tells it whether a change helped. Neither exists in the baseline. The experiment below asks whether a different objective creates them, without forcing extra loops.
+
+## Proposed minimal experiment (Mac-only pilot)
+
+All arms fine-tune from the preserved 5-pass checkpoint on ARC-Mini `base`, with the same data, number of steps and fixed probes, and batch 64 (the Mac memory limit measured in V0) in every arm. Only the objective differs.
+
+| arm | objective | targets |
 |---|---|---|
-| **A0, control** | the current objective, continued unchanged | the effect of the extra training itself |
-| **A1, two-loop credit** | truncated backpropagation through **two consecutive loops**. The loss of loop t+1 also sends gradient into loop t's computation, so a state is rewarded for helping the *next* loop. Nothing forces extra loops: if loop 1 is already right, the best state is simply a stable one | H-fixed-point (credit assignment across loops) |
-| **A2, late-weighted supervision** | loop weights rising from 0.25 (loop 1) to 1.0 (loop 4 onward), normalised to the same total. Early answers count for less, but are not forbidden | H-equal-weight |
+| **A0, control** | the current objective, continued | the effect of extra training itself |
+| **A1, two-loop credit (primary)** | each optimiser step runs **two consecutive supervision steps without detaching the carry between them**; the loss is the mean of the two steps' losses, and halting is applied after each as now. The second loop's error trains the first loop's computation, so a state is rewarded for being a good starting point. It does not force extra loops: if loop 1 is right, a stable state is optimal | the fixed-point cause: no credit across loops |
+| **A2, late-weighted supervision (secondary)** | the per-loop loss weight rises from 0.25 at loop 1 to 1.0 from loop 4 on, normalised to the same mean. The carry stays detached | equal-weight pressure alone |
 
-- **Optional A3** (A1 + A2): only if both A1 and A2 pass on their own.
-- **No-retraining ablation:** every checkpoint is also evaluated at 1, 2, 4, 8 and 16 loops (read from the per-loop curves).
+- **Implementation notes:**
+  - A1 has about 2× the compute per optimiser step, and its memory is expected near the Mac's thrashing point at batch 64. If the timing check shows more than 9 GB, it runs as 2 × 32 micro-batches (the same loss and gradient, as tested for the S1 diagnostic).
+  - A1 and A2 leave the Q-head target unchanged (exact at the current loop).
+- **Not included:** a Q-head "continue if improvable" target, or more loops. Both would be the next step only if A1 creates corrections.
 
-**Metrics**, on the fixed 64 + 64 items, EMA weights, at the halting step unless stated:
-- **Primary, loop gain:** exact@halt − exact@loop 1, and exact@16 − exact@2, per probe; the number of items that *become right after loop 2*, against those right at loop 2 and later lost.
-- **Secondary:** the §2 measurements per loop (state change and convergence loop, cells changed, confidence, margin, entropy, augmentation consistency and vote exact, Q-head AUROC and halting histogram).
-- **Learnable trajectory signal** (the point of the exercise, for a future improvement head): the AUROC with which per-loop features (the change in confidence and in state between loops, the q trend) predict (a) final correctness and (b) whether an item improves after loop 2.
-- **Guards:** halting-step exact not below A0 by more than 3 items (paired); pairing gaps ≥ 0.10; valid ≥ 0.95.
+## Evaluation metrics (fixed 64 + 64 items, EMA; the same analysis script)
+- **Primary, corrections and regressions:** items wrong at loop 2 and right at the halting step and at loop 16, against items right at loop 2 and wrong later. Baseline: **0 corrections, 5 regressions.**
+- **Accuracy:** exact at the halting step, at loops 1, 2, 4 and 16 (the no-retraining loop-count ablation), and the 8-augmentation vote.
+- **Dynamics:** state change after loop 2, especially for items the Q-head marks "not done" (q ≤ 0), where change is wanted, against items marked "done", where stability is wanted; the loop at which states converge; cells changed per loop.
+- **Self-assessment and trajectory signal for a future head:**
+  - Q AUROC and the halting histogram;
+  - whether per-loop changes (state change, confidence change after loop 2) predict **which items get corrected** (AUROC, reported only if at least 5 corrections exist).
+- **Guards:**
+  - halting-step exact not below A0 by more than 3 items (paired);
+  - pairing gaps ≥ 0.10;
+  - valid ≥ 0.95;
+  - Q AUROC ≥ 0.85.
 
-**Stopping and decision criteria, fixed before any run:**
-- **An arm succeeds if** on at least one probe it shows a loop gain of **≥ 3 items becoming right after loop 2, with ≤ 1 lost** (paired, p < 0.05 against its own loop 2), **and** no guard is violated.
-- **An arm is stopped early if** it produces NaN or divergence, or its halting-step exact falls more than 5 items below A0 at any probe.
-- **If no arm succeeds:** "loop benefit not demonstrated under the tested conditions". The next step is a written proposal, not more training.
+## Stopping and decision criteria (fixed before any run)
+- **An arm succeeds if,** over the 128 fixed items, **corrections − regressions ≥ 5, with an exact McNemar p < 0.05** (for example 6–0 or 7–1 is insufficient only if p ≥ 0.05; 6–0 gives p = 0.03), at the halting step against loop 2, **and** no guard is violated against A0.
+- **An arm is stopped early** on NaN or divergence, or if its halting-step exact falls more than 5 items below A0 at a probe.
+- **If no arm succeeds:** "loop benefit not demonstrated under the tested conditions". The next step is a written proposal, for example a Q-conditioned objective or a change of architecture, not more training.
+- **Nothing in this pilot is a success on loss or confidence alone.**
 
-**Mac pilot size (estimate, to be confirmed by a 20-step timing at the start):**
-- A0 and A2 at 0.85 s per step, A1 at about 1.7 s per step (two loops backpropagated), batch 64.
-- 1,500 steps per arm, with probes at 500, 1,000 and 1,500 steps (about 3 minutes each).
-- About 25 min each for A0 and A2, about 45 min for A1: **about 1.6 h of Mac time** in total, plus the §2 analysis.
-- This is fine-tuning exposure of about 0.08 passes. It tests whether the objective *changes loop behaviour*, not final accuracy.
+## Pilot size and budget (estimates; a 20-step timing per arm comes first)
+- Each arm: 1,500 fine-tuning steps at batch 64, with probes and the analysis at steps 500, 1,000 and 1,500 (about 1 minute each, as measured).
+- Per-step cost: A0 and A2 about 0.85 s, A1 about 1.7 s.
+- **Total: about 1.5 h of Mac time** (A0 and A2 about 23 minutes each, A1 about 45 minutes, plus about 6 minutes of probes). On AC power unless you approve battery again.
+- Exposure is about 0.08 passes per arm. This tests whether the objective **changes the loop dynamics**; it is not a final accuracy test.
