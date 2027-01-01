@@ -1,0 +1,5 @@
+{"t": "2027-01-01T02:39:21", "stage": "v0_budget", "s": 0.0, "note": "user-approved V0: at most 1,800 Mac-s, no training", "cap": 1800}
+{"t": "2027-01-01T02:44:23", "stage": "v0_tests_start", "s": 0.0, "open": "v0_tests@1798800263128532000", "reserve": 240.0, "note": "V2 tests + S0/S1/diag/fix suites"}
+{"t": "2027-01-01T02:44:44", "stage": "v0_tests", "s": 21.5, "closes": "v0_tests@1798800263128532000", "status": "ok", "result": "1 failed, 50 passed, 1 warning in 21.06s"}
+{"t": "2027-01-01T02:44:56", "stage": "v0_tests_start", "s": 0.0, "open": "v0_tests@1798800296869957000", "reserve": 240.0, "note": "rerun after the static allow-list entry for v2.py"}
+{"t": "2027-01-01T02:45:42", "stage": "v0_tests", "s": 45.5, "closes": "v0_tests@1798800296869957000", "status": "ok", "result": "73 passed, 1 warning in 45.14s"}

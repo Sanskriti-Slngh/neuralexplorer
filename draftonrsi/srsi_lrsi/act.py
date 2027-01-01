@@ -96,12 +96,12 @@ def autocast_ctx(device, bf16):
     return torch.autocast(device_type="cuda" if str(device).startswith("cuda") else "cpu", dtype=torch.bfloat16)
 
 
-def act_step(model, slots, prefix, n_max, train=True, explore=0.1, gen=None, bf16=False):
+def act_step(model, slots, prefix, n_max, train=True, explore=0.1, gen=None, bf16=False, cs=None):
     """One deep-supervision step for all slots. prefix: [B, emb_len, d] (differentiable). Returns (loss, metrics); updates slots
-    in place (carry detached, steps, halted)."""
+    in place (carry detached, steps, halted). cs: optional (cos, sin) at explicit positions (bucketed sequences, srsi_lrsi.v2)."""
     with autocast_ctx(slots.x.device, bf16):
         inj = model.embed_inputs(slots.x, prefix)
-        (zH, zL), rec = model.step((slots.zH, slots.zL), inj)
+        (zH, zL), rec = model.step((slots.zH, slots.zL), inj, cs)
         ce, mask = stablemax_ce(rec.logits.float(), slots.y)
     count = mask.sum(-1).clamp_min(1)
     lm = (ce.sum(-1) / count)                                            # per sequence

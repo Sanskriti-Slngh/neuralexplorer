@@ -2,7 +2,7 @@
 
 make_stores(root) writes:
   root/arcagi1/visible/{training,dev}.jsonl.gz, root/arcagi1/privileged/{training,dev}.jsonl.gz
-  root/arcmini/visible/base.jsonl.gz, root/arcmini/privileged/base.jsonl.gz, root/arcmini/manifest.json
+  root/arcmini/visible/{base,base_val}.jsonl.gz, root/arcmini/privileged/{base,base_val}.jsonl.gz, root/arcmini/manifest.json
   root/split.json  (dev ids, plus confirm ids that exist in no store)
 Tasks are simple rules on random grids: identity, horizontal flip, transpose, colour swap 1 <-> 2, recolour non-zero to 3.
 """
@@ -59,6 +59,14 @@ def make_stores(root, n_train=20, n_dev=6, n_mini=40, seed=0):
         priv.append({"uid": uid, "target": tests[0][1]})
     _w(root / "arcmini" / "visible" / "base.jsonl.gz", vis)
     _w(root / "arcmini" / "privileged" / "base.jsonl.gz", priv)
+    vis, priv = [], []                                   # base_val: new instances of the same rules (v2 probe split)
+    for i in range(max(1, n_mini // 4)):
+        demos, tests = _task(rng, names[i % len(names)], 3, 1)
+        uid = f"mval{i:04d}"
+        vis.append({"uid": uid, "demos": demos, "query": tests[0][0]})
+        priv.append({"uid": uid, "target": tests[0][1], "family": names[i % len(names)]})
+    _w(root / "arcmini" / "visible" / "base_val.jsonl.gz", vis)
+    _w(root / "arcmini" / "privileged" / "base_val.jsonl.gz", priv)
     man = {"files": {f"{k}/base.jsonl.gz": hashlib.sha256((root / "arcmini" / k / "base.jsonl.gz").read_bytes()).hexdigest()
                      for k in ("visible", "privileged")}}
     (root / "arcmini" / "manifest.json").write_text(json.dumps(man))

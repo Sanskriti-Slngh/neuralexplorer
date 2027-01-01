@@ -85,8 +85,9 @@ def test_01_learner_never_sees_test_outputs(base_run):
     assert not bad, bad
     # evaluator: scores; metatrain / pretrain: TRAINING-partition targets only (refuse others); ingest: writes the stores;
     # gateb: passes the development targets path to the evaluator PROCESS (its prediction step opens none: test_lrsi_s1 audit);
-    # synthetic: writes synthetic test stores
-    allowed = {"evaluator.py", "metatrain.py", "ingest_arcagi1.py", "pretrain.py", "gateb.py", "synthetic.py"}
+    # synthetic: writes synthetic test stores; v2: TRAINING-partition targets (ARC-AGI-1 training, ARC-Mini base) and the
+    # user-approved ARC-Mini base_val probe targets; refuses development/confirmation ids and other ARC-Mini splits (test_lrsi_v2)
+    allowed = {"evaluator.py", "metatrain.py", "ingest_arcagi1.py", "pretrain.py", "gateb.py", "synthetic.py", "v2.py"}
     for f in PKG.glob("*.py"):
         tree = ast.parse(f.read_text())
         docs = {id(n.body[0].value) for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef))

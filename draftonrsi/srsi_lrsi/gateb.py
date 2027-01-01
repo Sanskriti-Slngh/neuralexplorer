@@ -58,8 +58,11 @@ def categories(task, n_demos_file):
 
 
 class GateB:
-    def __init__(self, model, out_dir, split, arcagi1_root=ARCAGI1_ROOT, cfg=None, device="cpu", protocol="heldout", uids=None):
-        self.model, self.out, self.device, self.protocol = model, Path(out_dir), device, protocol
+    def __init__(self, model, out_dir, split, arcagi1_root=ARCAGI1_ROOT, cfg=None, device="cpu", protocol="heldout", uids=None,
+                 solver=None):
+        """solver: optional callable(task) -> (A0 attempts, A1 attempts, info) replacing the S1 prefix solver (used by the v2 base,
+        srsi_lrsi.v2); tasks, held-out split, storage and scoring are unchanged."""
+        self.model, self.out, self.device, self.protocol, self.solver = model, Path(out_dir), device, protocol, solver
         self.out.mkdir(parents=True, exist_ok=True)
         self.cfg = {**DEFAULT, **(cfg or {})}
         sp = json.loads(Path(split).read_text())
@@ -104,17 +107,23 @@ class GateB:
             t = self.src.load(uid)
             vote = augmentations(c["n_aug_vote"], seed_of("gateb-vote", uid))
             t0 = time.perf_counter()
-            phi0 = m.phi0.value.detach()
-            a0 = solve_act(m, phi0, t.test_inputs, vote, c["n_eval"], dev, c["bf16"])
-            t1 = time.perf_counter()
-            e, alog = adapt_act(m, t.demos, augmentations(c["n_aug_adapt"], seed_of("gateb-adapt", uid)), c["K"], c["batch"], c["lr"],
-                                c["n_max"], seed_of("gateb-sampler", uid), dev, c["bf16"])
-            t2 = time.perf_counter()
-            a1 = solve_act(m, e, t.test_inputs, vote, c["n_eval"], dev, c["bf16"])
-            t3 = time.perf_counter()
+            if self.solver is not None:
+                a0, a1, info = self.solver(t)
+                t1 = t2 = t3 = time.perf_counter()
+                alog, esha = {"lm": [float("nan"), float("nan")]}, info.get("e_sha256", "")
+            else:
+                phi0 = m.phi0.value.detach()
+                a0 = solve_act(m, phi0, t.test_inputs, vote, c["n_eval"], dev, c["bf16"])
+                t1 = time.perf_counter()
+                e, alog = adapt_act(m, t.demos, augmentations(c["n_aug_adapt"], seed_of("gateb-adapt", uid)), c["K"], c["batch"], c["lr"],
+                                    c["n_max"], seed_of("gateb-sampler", uid), dev, c["bf16"])
+                t2 = time.perf_counter()
+                a1 = solve_act(m, e, t.test_inputs, vote, c["n_eval"], dev, c["bf16"])
+                t3 = time.perf_counter()
+                esha = hashlib.sha256(e.cpu().numpy().tobytes()).hexdigest()
             rec = {"uid": uid, "protocol": self.protocol, "cfg": run_cfg, "task_digest": _digest(t), "n_demos_used": len(t.demos),
                    "categories": categories(t, self.n_demos_file[uid]), "A0": _enc(a0), "A1": _enc(a1),
-                   "adapt_lm_first_last": [alog["lm"][0], alog["lm"][-1]], "e_sha256": hashlib.sha256(e.cpu().numpy().tobytes()).hexdigest(),
+                   "adapt_lm_first_last": [alog["lm"][0], alog["lm"][-1]], "e_sha256": esha,
                    "seconds": {"A0": t1 - t0, "adapt": t2 - t1, "A1_solve": t3 - t2}}
             with open(self.pred_path, "a") as f:
                 f.write(json.dumps(rec) + "\n")
@@ -124,7 +133,8 @@ class GateB:
 
     def prediction_cfg(self):
         """The configuration predictions are made with (stored in every prediction record; the report takes its config from these)."""
-        return {**self.cfg, "device": str(self.device), "torch": torch.__version__}
+        return {**self.cfg, "device": str(self.device), "torch": torch.__version__,
+                "solver": getattr(self.solver, "name", None if self.solver is None else "custom")}
 
     def score(self, privileged=None, seed=20261231, n_boot=10000):
         """Score the stored predictions in the evaluator process; statistics and the gate decision."""

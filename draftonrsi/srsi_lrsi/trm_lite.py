@@ -122,10 +122,10 @@ class Block(nn.Module):
         self.gate_up = Editable(c.d, 2 * inter)
         self.down = Editable(inter, c.d)
 
-    def forward(self, x, rot: Rotary):
+    def forward(self, x, rot: Rotary, cs=None):
         B, L, _ = x.shape
         q, k, v = self.qkv(x).view(B, L, 3, self.c.heads, self.hd).unbind(2)
-        cos, sin = rot.cos[:L, None, :], rot.sin[:L, None, :]
+        cos, sin = (rot.cos[:L, None, :], rot.sin[:L, None, :]) if cs is None else cs
         q, k = q * cos + _rot_half(q) * sin, k * cos + _rot_half(k) * sin
         a = F.scaled_dot_product_attention(q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2))
         x = rms_norm(x + self.o(a.transpose(1, 2).reshape(B, L, -1)), self.c.eps)
@@ -175,14 +175,19 @@ class TRMLite(nn.Module):
         return self.editable()[:-1]
 
     # ------------------------------------------------------------ recursion
-    def _level(self, h, inj):
+    def _level(self, h, inj, cs=None):
         h = h + inj
         for b in self.blocks:
-            h = b(h, self.rot)
+            h = b(h, self.rot, cs)
         return h
 
-    def init_carry(self, B, device):
-        L = self.c.seq + self.c.emb_len
+    def rope_at(self, pos):
+        """(cos, sin) at explicit position ids [L] (shared by the batch). Bucketed grids (srsi_lrsi.v2) keep the positions their
+        cells have on the full side x side canvas, so a trunk trained on the full canvas sees the same positional relations."""
+        return self.rot.cos[pos][:, None, :], self.rot.sin[pos][:, None, :]
+
+    def init_carry(self, B, device, L=None):
+        L = L or (self.c.seq + self.c.emb_len)
         return (self.H_init.to(device).expand(B, L, -1).clone(), self.L_init.to(device).expand(B, L, -1).clone())
 
     def embed_inputs(self, tokens, prefix):
@@ -192,17 +197,18 @@ class TRMLite(nn.Module):
             prefix = prefix.expand(tokens.shape[0], -1, -1)
         return math.sqrt(self.c.d) * torch.cat([prefix, e], dim=1)
 
-    def step(self, carry, inj):
-        """One deep-supervision step (TRM inner forward): H_cycles - 1 cycles without gradient, then one with gradient."""
+    def step(self, carry, inj, cs=None):
+        """One deep-supervision step (TRM inner forward): H_cycles - 1 cycles without gradient, then one with gradient.
+        cs: optional (cos, sin) from rope_at (bucketed sequences); None = positions 0..L-1 (unchanged behaviour)."""
         zH, zL = carry
         with torch.no_grad():
             for _ in range(self.c.H_cycles - 1):
                 for _ in range(self.c.L_cycles):
-                    zL = self._level(zL, zH + inj)
-                zH = self._level(zH, zL)
+                    zL = self._level(zL, zH + inj, cs)
+                zH = self._level(zH, zL, cs)
         for _ in range(self.c.L_cycles):
-            zL = self._level(zL, zH + inj)
-        zH = self._level(zH, zL)
+            zL = self._level(zL, zH + inj, cs)
+        zH = self._level(zH, zL, cs)
         E = self.c.emb_len
         rec = StepRecord(logits=self.lm_head(zH[:, E:]), q_halt=self.q_head(zH[:, 0])[:, 0],
                          zH=zH[:, E:].mean(1), zL=zL[:, E:].mean(1))
@@ -211,13 +217,15 @@ class TRMLite(nn.Module):
     def forward(self, tokens, prefix, n_steps=None):
         return self.run(tokens, prefix, n_steps)
 
-    def run(self, tokens, prefix, n_steps=None):
-        """All deep-supervision steps -> [StepRecord]. Gradients flow within each step (carry detached), as in TRM."""
+    def run(self, tokens, prefix, n_steps=None, pos=None):
+        """All deep-supervision steps -> [StepRecord]. Gradients flow within each step (carry detached), as in TRM.
+        pos: optional position ids [emb_len + tokens.shape[1]] (bucketed sequences)."""
         inj = self.embed_inputs(tokens, prefix)
-        carry = self.init_carry(tokens.shape[0], tokens.device)
+        cs = None if pos is None else self.rope_at(pos)
+        carry = self.init_carry(tokens.shape[0], tokens.device, inj.shape[1])
         recs = []
         for _ in range(n_steps or self.c.n_sup):
-            carry, r = self.step(carry, inj)
+            carry, r = self.step(carry, inj, cs)
             recs.append(r)
         return recs
 
