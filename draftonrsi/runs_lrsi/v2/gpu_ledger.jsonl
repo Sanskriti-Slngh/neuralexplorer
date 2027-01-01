@@ -3,3 +3,9 @@
 {"t": "2027-01-01T11:12:32", "stage": "v2_v1_instance_tests", "s": 6.5, "note": "19 passed 1 skipped, before the profile (ran outside the guard; charged by its measured time)"}
 {"t": "2027-01-01T11:12:34", "stage": "v2_train_arcmini_start", "s": 0.0, "open": "v2_train_arcmini@1798801954768079953", "reserve": 2532.0}
 {"t": "2027-01-01T11:38:30", "stage": "v2_train_arcmini", "s": 1556.1, "closes": "v2_train_arcmini@1798801954768079953", "status": "ok", "steps_done": 6000, "compute_s": 1176.5, "examples_drawn": 110696, "passes": 1.2032}
+{"t": "2027-01-01T22:16:52", "stage": "v2_v1c_instance_tests", "s": 7.1, "note": "21 passed 1 skipped before the continuation (outside the guard; charged by measured time)"}
+{"t": "2027-01-01T22:16:54", "stage": "v2_train_arcmini_start", "s": 0.0, "open": "v2_train_arcmini@1798841814969161307", "reserve": 5300.0}
+{"t": "2027-01-01T22:17:04", "stage": "v2_train_arcmini", "s": 9.3, "closes": "v2_train_arcmini@1798841814969161307", "status": "crashed: TypeError: RNG state must be a torch.ByteTensor"}
+{"t": "2027-01-01T22:18:59", "stage": "v2_v1c_resume_check", "s": 8.8, "note": "resume fix verified on GPU: load + one step on a throwaway copy, not saved"}
+{"t": "2027-01-01T22:19:01", "stage": "v2_train_arcmini_start", "s": 0.0, "open": "v2_train_arcmini@1798841941390523613", "reserve": 5300.0}
+{"t": "2027-01-01T23:18:23", "stage": "v2_train_arcmini", "s": 3562.5, "closes": "v2_train_arcmini@1798841941390523613", "status": "ok", "steps_done": 20152, "compute_s": 3906.1, "examples_drawn": 460019, "passes": 5.0002}

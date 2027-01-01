@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/lrsi/scripts/lrsi_v2_train.py", line 113, in <module>
+    main()
+  File "/root/lrsi/scripts/lrsi_v2_train.py", line 89, in main
+    tr.load(out / "last.pt"); print(f"resumed at step {tr.step}", flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/lrsi/srsi_lrsi/v2.py", line 390, in load
+    self.gen.set_state(st["gen"]); torch.set_rng_state(st["torch_rng"]); self.init = st["init"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: RNG state must be a torch.ByteTensor
