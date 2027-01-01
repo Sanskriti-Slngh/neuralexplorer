@@ -1,0 +1,50 @@
+[
+ {
+  "uid": "a740d043",
+  "store_index": 258,
+  "n_demos": 3,
+  "n_tests": 1
+ },
+ {
+  "uid": "41e4d17e",
+  "store_index": 93,
+  "n_demos": 2,
+  "n_tests": 1
+ },
+ {
+  "uid": "a9f96cdd",
+  "store_index": 265,
+  "n_demos": 4,
+  "n_tests": 1
+ },
+ {
+  "uid": "6e02f1e3",
+  "store_index": 166,
+  "n_demos": 5,
+  "n_tests": 1
+ },
+ {
+  "uid": "29ec7d0e",
+  "store_index": 60,
+  "n_demos": 4,
+  "n_tests": 1
+ },
+ {
+  "uid": "56ff96f3",
+  "store_index": 131,
+  "n_demos": 4,
+  "n_tests": 1
+ },
+ {
+  "uid": "a1570a43",
+  "store_index": 244,
+  "n_demos": 4,
+  "n_tests": 1
+ },
+ {
+  "uid": "5ad4f10b",
+  "store_index": 133,
+  "n_demos": 3,
+  "n_tests": 1
+ }
+]

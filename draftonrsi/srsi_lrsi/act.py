@@ -36,7 +36,11 @@ def _s(x, eps=1e-30):
 
 def stablemax_ce(logits, labels):
     """Per-cell stablemax cross-entropy (TRM, ARC loss) in float64; PAD label cells are ignored (TRM ignore_label_id = 0).
-    -> (per-cell loss [B, L], mask [B, L])."""
+    -> (per-cell loss [B, L], mask [B, L]). MPS has no float64: there the loss is computed on the CPU (autograd crosses devices)
+    and returned as float32 on MPS; CPU and CUDA behaviour is unchanged."""
+    if logits.device.type == "mps":
+        ce, mask = stablemax_ce(logits.cpu(), labels.cpu())
+        return ce.float().to(logits.device), mask.to(logits.device)
     sx = _s(logits.to(torch.float64))
     logp = torch.log(sx / sx.sum(-1, keepdim=True))
     mask = labels != PAD

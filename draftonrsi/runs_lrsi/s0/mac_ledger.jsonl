@@ -29,3 +29,5 @@
 {"t": "2026-12-31T15:40:29", "stage": "tests", "s": 42, "note": "S1 + S0 suites after launch fixes (on battery, user-approved)"}
 {"t": "2026-12-31T23:53:27", "stage": "s1_fix_tests_start", "s": 0.0, "open": "s1_fix_tests@1798790007598136000", "reserve": 150.0, "note": "S1 engineering fixes: new tests + S0/S1 suites"}
 {"t": "2026-12-31T23:54:10", "stage": "s1_fix_tests", "s": 43.2, "closes": "s1_fix_tests@1798790007598136000", "status": "ok", "result": "47 passed, 1 warning in 42.75s"}
+{"t": "2026-12-31T23:57:37", "stage": "s1_diag_tests_verify_start", "s": 0.0, "open": "s1_diag_tests_verify@1798790257868501000", "reserve": 150.0, "note": "diag tests + S1 suite + S0 test_01 + verify-only"}
+{"t": "2026-12-31T23:57:55", "stage": "s1_diag_tests_verify", "s": 17.5, "closes": "s1_diag_tests_verify@1798790257868501000", "status": "ok", "result": "22 passed, 22 deselected, 1 warning in 16.01s", "verify": 0}
