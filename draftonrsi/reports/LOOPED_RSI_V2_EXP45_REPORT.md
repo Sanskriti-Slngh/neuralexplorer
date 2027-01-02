@@ -61,7 +61,7 @@
 ## Answers
 - **Does structured memory help at equal compute?** No. At equal training wall time and matched inference time it is **2.1 points worse** (p < 0.001), with a lower generation ceiling (−1.8) and worse results on the previously missing families (−5.0).
 - **At equal exposure?** About the same as the control: +0.65, not significant. The equal-compute deficit is mostly that the memory arm is **slower:** it saw 1.25 fewer passes in the same time and pays 9% more per inference.
-- **Does the cross-attention use the demonstrations?** **No evidence that it does.** Replacing the memory with shuffled input–output pairs or another task's demonstrations (prefix unchanged) changes accuracy by ±0.14 points (1–4 tasks out of 1,380). The read did learn non-zero weights (output-projection norm 2.1, from 0). But its contribution does not depend on demonstration content, and a query-only memory of the same size (5b) performs as well as or better than it.
+- **Does the cross-attention use the demonstrations?** **No evidence that it does.** Replacing the memory with shuffled input–output pairs or another task's demonstrations (prefix unchanged) changes accuracy by ±0.14 points (1–4 tasks out of 1,380). The read did learn non-zero weights (output-projection norm 2.1, from 0). But its contribution does not depend on demonstration content, and a query-only memory of the same size (5b) performs as well as or better than it. *Caveat: its queries have no position or context; see "Limitation of the memory design" below.*
 - **Previously missing capabilities:**
   - still missing in both arms: cond_recolor (vote 0.00 / 0.02, though its oracle is 0.42 / 0.55), repeat_k (0.00 / 0.05), legend (0.32 / 0.32) and seq2 (0.32 / 0.28);
   - improved in both arms relative to the 5-pass model on `base_val`: panel_mirror (0.87 for A5), geom (0.42) and select_crop (0.47), which points to **exposure** rather than memory;
@@ -70,5 +70,29 @@
 - **Selection gap:** about 9–10 points in every arm, unchanged by the memory.
 
 ## Notes (descriptive, not preregistered)
-- The continued-training control at 9.6 passes reaches 0.715 (q-weighted vote at 24 views) on `base_fresh2`. On `base_fresh`, a different fresh draw of the same generator, the 5-pass model reached 0.586. Both are fresh instances of the same 23 families, so the **+13 points is attributable to about 4.6 more passes of ordinary training.** This is the largest effect measured in the V2 line, and it comes from exposure, not from an architectural change.
-- The single-view accuracy barely changed (about 0.59), while the vote gained. The extra training mostly made different views agree on correct answers.
+*Corrected 2027-01-02. The first version said single-view accuracy "barely changed (about 0.59)". That was wrong: the 5-pass model's single-view accuracy on `base_fresh` is **0.4935** (`runs_lrsi/v2/selector/results.json`, `qvote_by_views/1`). The corrected comparison follows.*
+
+**5-pass model on `base_fresh` against the 9.6-pass control (arm 5) on `base_fresh2`.** Both sets are 1,380 fresh draws of the same 23 families; the views and 2 loops are the same. The sets themselves differ, so this is descriptive, not a paired test.
+
+| quantity | 5 passes (`base_fresh`) | 9.6 passes (`base_fresh2`) | Δ points |
+|---|---|---|---|
+| single view | 0.4935 | 0.5862 | **+9.3** |
+| q-weighted vote at 24 views | 0.5862 | 0.7152 | **+12.9** |
+| oracle at 24 views | 0.7051 | 0.8087 | +10.4 |
+| selection gap at 24 views | 0.119 | 0.094 | −2.5 |
+
+- About 4.6 more passes of ordinary training raised single-view accuracy, the vote and the generation ceiling together. This is the largest effect measured in the V2 line, and it comes from exposure, not from an architectural change.
+- The extra training did not only make views agree: individual predictions improved by about 9 points.
+- The selection gap shrank a little.
+
+## Limitation of the memory design (affects how far the negative result reaches)
+The read's **queries carry neither position nor context.**
+- In `srsi_lrsi/v2.py:161`, the query is `model.embed(x_tokens) * sqrt(d)`: only the colour embedding of each query-grid cell. `nn.MultiheadAttention` adds no positional encoding, and no rotary position is applied.
+- The query is not conditioned on the trunk's recurrent state. The read happens once, before the loop, and is added to the injection (`v2.py:411`). It is not recomputed per loop from the current prediction.
+- So **every cell of the same colour issues an identical query and receives an identical memory vector.** Whatever the demonstrations contain, the read can only learn a per-task map from colour to an additive vector.
+- The keys are position-aware (the encoder's RoPE blocks), but a position-free query cannot select a *location* in them.
+
+The mechanism could not, in principle, retrieve the spatial or relational content that the missing families (repeat_k, seq2, legend, cond_recolor, select_crop) need. The null result of the shuffled and mismatched controls therefore shows that *this* read did not use the demonstrations. **It does not show that structured demonstration memory in general cannot help.** A read with positional, state-conditioned queries, recomputed per loop, was not tested. Per the decision of 2027-01-02, no further architecture experiments are planned.
+
+## Status (2027-01-02)
+The V2 backbone investigation is **closed**. The working backbone is the plain 9.6-pass checkpoint, `runs_lrsi/v2/exp45/arm_5/final.pt` (arm 5, 12,114 extra steps; no memory module). The original 5-pass checkpoint stays preserved, read-only.
