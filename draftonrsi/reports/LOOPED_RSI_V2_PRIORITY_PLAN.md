@@ -64,3 +64,35 @@
 - **First environment:** ARC-Mini `base` streams, judged on `base_val`. ARC-AGI-1 only later.
 - **Measurement:** future-task accuracy and corrections against a frozen base and against matched ordinary training (experiment 5's recipe). Trajectory and no-trajectory head ablations become meaningful only if experiment 2 shows views or loops carry information.
 - A separate design document, with compute, comes before anything is built.
+
+## Amendment (2027-01-01, approved by the user before any run): implemented in `scripts/lrsi_v2_eval_full.py`
+
+**Approved:** experiments 1–3, on AC power, at most **2,700 additional Mac-seconds**; no GPU, no persistent weight change, no architecture change, no experiments 4–6.
+
+1. **Views against loops at equal recursive steps.**
+   - Strategies V views × L loops with V·L = 16: **1×16, 2×8, 4×4, 8×2**. V = the first V of each task's 8 seeded views (the identity first); L = the loop whose predictions are read. References: 8×16 and 1×2.
+   - Each strategy reports:
+     - the vote over views at loop L (top-1 and top-2);
+     - the vote over each view's own halting step capped at L (unrounded q > 0);
+     - selection by the most confident view (max q at loop L).
+   - Paired McNemar tests against 1×16.
+   - **Actual compute** is measured separately (Phase T): each strategy is run directly (V views batched, L loops) on 64 fixed tasks, and wall time is reported per task and relative to 1×16.
+2. **Oracles separate generation from selection.**
+   - **oracle_final:** some view's loop-L answer is correct.
+   - **oracle_generate:** a correct answer appears anywhere the strategy computed (any view, any loop ≤ L).
+   - **The selection gaps** are oracle − vote top-1.
+   - The oracles measure whether the model *can generate* a correct answer; the votes and confidence selection measure whether it *can select* one. The oracles are never reported as performance.
+3. **Experiment 3 records demonstration loss.**
+   - Before and after refinement: hold-one-out loss on the visible demonstrations (each predicted from the other two, identity view, loop 16 and the halting loop), demonstration exactness, and query loss and exactness.
+   - Reported: Spearman correlation of Δ demonstration loss with Δ query loss, and the query-accuracy change on the tasks whose demonstration exactness rose. This is **whether a better demonstration fit translates into better generalisation**.
+4. **Uncertain tasks** are selected with the **unrounded** q (identity view, at its halting loop; q ≤ 0). All q values are stored unrounded.
+5. **Cumulative budget.**
+   - The cap is anchored once in the v2 Mac ledger at first launch: an `eval_full_budget` entry with cap_abs = ledger total + 2,700 s = **8,248.6 s**.
+   - Every phase reserves exactly what remains and stops itself 30 s before it runs out. A restart reuses the anchor. A crash is charged by its measured time, and an unclosed entry (hard kill) counts at its full reserve, so interruptions cannot exceed the cap.
+   - Phase B visits its tasks in a seeded order that interleaves families, so an early stop leaves a balanced partial sample. Coverage is reported.
+6. **Per-family results and all per-item predictions are kept:**
+   - Phase A, per task: every predicted grid (deduplicated, with a [loop][view] index), the target, exact and valid flags, unrounded q per [loop][view], and the halting loops;
+   - Phase B, per task: the predicted query and demonstration grids before and after, with losses;
+   - the per-family and per-level breakdown for every strategy, and for experiment 3's corrections.
+   - Files: `runs_lrsi/v2/eval_full/{phaseA.jsonl, phaseT.json, phaseB.jsonl, phaseB_selection.json, summary.json}`.
+- **Smoke test** (3 tasks, 7.7 s, charged to the same budget): every path ran. Measured about 0.9 s per Phase A task and about 2.5–3.5 s per Phase B task, so Phase B may be cut short by the budget. If so, that is reported.
