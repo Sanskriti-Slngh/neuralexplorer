@@ -119,3 +119,23 @@
 - **First self-improvement test:** a frozen S-demo selector against an online-updated one, on a stream of `base_val` tasks in a fixed order, with accuracy on *future* tasks (never on tasks already used for updates). This is the design's N2-style comparison at small scale.
 - **Toward the improvement head:** the selector's outputs (which views are right, which families are never generated, where demonstration consistency fails) become inputs for the learned improvement head (experiment 6), which proposes edits to the *base model*.
 - **Constraint:** D5 (no pseudo-labels into base-model training) stays in force unless you change it. Selector learning uses demonstration labels, which are real visible labels, not pseudo-labels of queries.
+
+## Step 0: preregistration (2027-01-01, approved by the user; written before the run)
+**Scope:** read-only, at most 600 Mac-s on AC power, no training. Experiments 4–5 and selector training stay pending.
+
+**Measurement:** `scripts/lrsi_v2_demo_consistency.py`.
+- For every `base_val` task, each visible demonstration j is predicted from the **other two** (j excluded from its own context by index; asserted).
+- Under the same 8 seeded views and 2 loops as the candidates.
+- Per view: leave-one-out exactness and loss at loop 2, averaged over the 3 demonstrations.
+- **Candidate features:** dc_exact and dc_loss, averaged over the views giving the candidate (also the max over views, and the sum).
+- **Compute:** timed in the same run (32 tasks): the 8×2 query pass, 16×2 and 32×2 query passes, and the demonstration-consistency pass. The extra cost is expressed as an equivalent number of added views.
+
+**Analyses, fixed now** (all reported separately for the 520 mixed tasks and for all 1,380 tasks):
+1. Within-task AUROC of dc_exact and of −dc_loss for candidate correctness.
+2. **Added information beyond the q-weighted vote (R3):**
+   - (a) among within-task candidate pairs that R3 orders wrongly, how often dc orders them correctly;
+   - (b) three combination rules, defined here before any result: **R8** = R3 × (0.5 + dc_exact); **R9** = dc_exact first, R3 as tie-break; **R10** = R3 first, dc_exact as tie-break. Plus the same three with −dc_loss in place of dc_exact (R8L, R9L, R10L).
+3. On the 135 vote misses: how often the correct candidate has the highest dc (strictly, or tied), and how often R8–R10 pick it.
+4. **Overturns:** on tasks where the vote is right, how many each rule changes to a wrong answer. Reported as gained / lost against the vote and against R3, with McNemar tests.
+5. Loss against exactness: AUROC and rule accuracy, dc_loss against dc_exact.
+6. The measured extra seconds per task, and the equivalent number of additional views from the 8 / 16 / 32-view timing curve.
