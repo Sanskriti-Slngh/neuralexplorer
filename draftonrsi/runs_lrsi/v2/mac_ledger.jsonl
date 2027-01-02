@@ -85,3 +85,6 @@
 {"t": "2027-01-01T21:27:44", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t100%; discharging; 9:00 remaining present: true", "note": "user-approved run on battery"}
 {"t": "2027-01-01T21:27:44", "stage": "gate_cv_start", "s": 0.0, "open": "gate_cv@1798867664493867000", "reserve": 586.6}
 {"t": "2027-01-01T21:28:20", "stage": "gate_cv", "s": 35.7, "closes": "gate_cv@1798867664493867000", "status": "ok"}
+{"t": "2027-01-01T21:28:47", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t100%; discharging; 8:50 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T21:28:47", "stage": "exp45_fresh_data_start", "s": 0.0, "open": "exp45_fresh_data@1798867727849928000", "reserve": 300.0}
+{"t": "2027-01-01T21:28:50", "stage": "exp45_fresh_data", "s": 2.8, "closes": "exp45_fresh_data@1798867727849928000", "status": "ok", "rc": 0}
