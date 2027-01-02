@@ -41,9 +41,23 @@ def main():
             seen_h.add(content_hash(v)); seen_qt.add(json.dumps([v["query"], priv[v["uid"]]["target"]]))
     out = {"manifest": {"generator": "srsi-arcmini-v3 make_episode (draftonrsi_arc, read-only)", "exclusions": man["exclusions"],
                         "determinism_check_episodes": checked, "files": {}, "counts": {}, "dropped_duplicates": {}}}
-    for part, n in (("base_fresh", 60), ("selector_train", N_TRAIN)):
+    parts = [("base_fresh", 60, fams), ("selector_train", N_TRAIN, fams)]
+    if len(sys.argv) > 2 and sys.argv[2] == "exp45":                    # experiments 4-5: a new single-use set + unfamiliar-rule draws
+        meta_fams = sorted({f for (f, st), p in F.PARTITION.items() if p == "metatrain"})
+        parts = [("base_fresh2", 60, fams), ("metatrain_fresh", 100, meta_fams)]
+        for fp in ("base_fresh", "selector_train"):                    # earlier fresh partitions are excluded too
+            vis0 = read_jsonl_gz(OUT / "visible" / f"{fp}.jsonl.gz"); priv0 = {r["uid"]: r for r in read_jsonl_gz(OUT / "privileged" / f"{fp}.jsonl.gz")}
+            for v in vis0:
+                seen_h.add(content_hash(v)); seen_qt.add(json.dumps([v["query"], priv0[v["uid"]]["target"]]))
+        mv = read_jsonl_gz(SRC / "visible" / "metatrain.jsonl.gz"); mp = {r["uid"]: r for r in read_jsonl_gz(SRC / "privileged" / "metatrain.jsonl.gz")}
+        for v in mv:
+            seen_h.add(content_hash(v)); seen_qt.add(json.dumps([v["query"], mp[v["uid"]]["target"]]))
+        man_path = OUT / "manifest_exp45.json"
+    else:
+        man_path = OUT / "manifest.json"
+    for part, n, famlist in parts:
         vis, priv, dup = [], [], 0
-        for f in fams:
+        for f in famlist:
             got, i = 0, 0
             while got < n:
                 r = make_episode(f, "base", (part, i)); i += 1
@@ -56,7 +70,7 @@ def main():
         out["manifest"]["files"][f"visible/{part}.jsonl.gz"] = write_jsonl_gz(OUT / "visible" / f"{part}.jsonl.gz", vis)
         out["manifest"]["files"][f"privileged/{part}.jsonl.gz"] = write_jsonl_gz(OUT / "privileged" / f"{part}.jsonl.gz", priv)
         out["manifest"]["counts"][part] = len(vis); out["manifest"]["dropped_duplicates"][part] = dup
-    (OUT / "manifest.json").write_text(json.dumps(out["manifest"], indent=1))
+    man_path.write_text(json.dumps(out["manifest"], indent=1))
     print(json.dumps(out["manifest"], indent=1))
 
 if __name__ == "__main__":

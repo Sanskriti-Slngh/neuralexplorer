@@ -74,3 +74,4 @@
 {"t": "2027-01-01T20:52:41", "stage": "selector_evaluate", "s": 10.4, "closes": "selector_evaluate@1798865551546477000", "status": "ok"}
 {"t": "2027-01-01T20:52:42", "stage": "selector_mismatch_start", "s": 0.0, "open": "selector_mismatch@1798865562643096000", "reserve": 1246.4}
 {"t": "2027-01-01T20:52:45", "stage": "selector_mismatch", "s": 3.0, "closes": "selector_mismatch@1798865562643096000", "status": "ok"}
+{"t": "2027-01-01T21:19:35", "stage": "gate_cv_budget", "s": 0.0, "cap_abs": 11313.5, "note": "user-approved 600 Mac-s: gate cross-validation on cached selector_train"}

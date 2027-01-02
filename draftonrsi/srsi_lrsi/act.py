@@ -97,13 +97,16 @@ def autocast_ctx(device, bf16):
 
 
 def act_step(model, slots, prefix, n_max, train=True, explore=0.1, gen=None, bf16=False, cs=None, detach=True, weight=None,
-             straight_through=False):
+             straight_through=False, inj_add=None):
     """One deep-supervision step for all slots. prefix: [B, emb_len, d] (differentiable). Returns (loss, metrics); updates slots
     in place (carry detached, steps, halted). cs: optional (cos, sin) at explicit positions (bucketed sequences, srsi_lrsi.v2).
     Loop-pilot options (defaults = unchanged behaviour): detach=False keeps the carry's graph; straight_through passes gradient
     across the step's no-gradient cycles (model.step); weight [B] weights each slot's loss (LM and Q terms), normalised by its sum."""
     with autocast_ctx(slots.x.device, bf16):
         inj = model.embed_inputs(slots.x, prefix)
+        if inj_add is not None:                                   # experiments 4 / 5b: the memory read, added to the grid injection
+            E = model.c.emb_len
+            inj = torch.cat([inj[:, :E], inj[:, E:] + inj_add.to(inj.dtype)], 1)
         (zH, zL), rec = model.step((slots.zH, slots.zL), inj, cs, detach=detach, straight_through=straight_through)
         ce, mask = stablemax_ce(rec.logits.float(), slots.y)
     count = mask.sum(-1).clamp_min(1)

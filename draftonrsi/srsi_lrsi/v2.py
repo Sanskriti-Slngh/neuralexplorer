@@ -37,7 +37,7 @@ from torch import nn
 
 from srsi_lrsi.act import Slots, act_step, autocast_ctx, stablemax_ce
 from srsi_lrsi.fast_state import D8, apply_aug, invert_aug
-from srsi_lrsi.trm_lite import PAD, Block, TRMConfig, TRMLite, decode_grid, encode_grid
+from srsi_lrsi.trm_lite import PAD, Block, TRMConfig, TRMLite, decode_grid, encode_grid, rms_norm
 
 BUCKETS = (11, 16, 21, 31)
 CANVAS = 31
@@ -93,8 +93,8 @@ class DemoEncoder(nn.Module):
         finally:
             g.__exit__(None, None, None)
 
-    def forward(self, model: TRMLite, ctx, mask, s):
-        """ctx [B, n, 2, s*s] long (input, output tokens); mask [B, n] bool (real pairs) -> [B, d]."""
+    def tokens(self, model: TRMLite, ctx, s):
+        """Per-pair, per-cell encoder outputs: ctx [B, n, 2, s*s] -> (x [B*n, L, d], cell mask [B*n, L, 1])."""
         B, n, _, L = ctx.shape
         e = model.embed(ctx) * math.sqrt(self.c.d)                           # [B, n, 2, L, d]
         x = self.fuse(torch.cat([e[:, :, 0], e[:, :, 1]], -1)).reshape(B * n, L, self.c.d)
@@ -102,11 +102,64 @@ class DemoEncoder(nn.Module):
         for b in self.blocks:
             x = b(x, model.rot, cs)
         cell = ((ctx[:, :, 0] != PAD) | (ctx[:, :, 1] != PAD)).reshape(B * n, L, 1).to(x.dtype)
+        return x, cell
+
+    def forward(self, model: TRMLite, ctx, mask, s):
+        """ctx [B, n, 2, s*s] long (input, output tokens); mask [B, n] bool (real pairs) -> [B, d]."""
+        B, n, _, L = ctx.shape
+        x, cell = self.tokens(model, ctx, s)
         pair = (x * cell).sum(1) / cell.sum(1).clamp_min(1)                  # [B*n, d]
         pair = pair.view(B, n, -1)
         m = mask.to(pair.dtype)[..., None]
         task = (pair * m).sum(1) / m.sum(1).clamp_min(1)
         return self.out(task)
+
+
+class MemoryRead(nn.Module):
+    """Experiments 4 / 5b: one cross-attention read from the query grid's tokens to a memory of encoder tokens (per pair and
+    cell, with a learned pair-index embedding). Its output projection is ZERO-INITIALISED, so a model with a fresh MemoryRead
+    computes exactly what it computed without one (training starts at the loaded checkpoint)."""
+
+    def __init__(self, c: TRMConfig, max_pairs=8, seed=3):
+        super().__init__()
+        g = torch.random.fork_rng(); g.__enter__()
+        try:
+            torch.manual_seed(seed)
+            self.c = c
+            self.pair = nn.Embedding(max_pairs, c.d)
+            self.attn = nn.MultiheadAttention(c.d, c.heads, batch_first=True)
+            self.out = nn.Linear(c.d, c.d, bias=False)
+            with torch.no_grad():
+                self.out.weight.zero_()
+        finally:
+            g.__exit__(None, None, None)
+
+    def forward(self, q, mem, valid):
+        """q [B, L, d] (query-grid token embeddings), mem [B, M, d], valid [B, M] bool -> [B, L, d]."""
+        qn, mn = rms_norm(q, self.c.eps), rms_norm(mem, self.c.eps)
+        a, _ = self.attn(qn, mn, mn, key_padding_mask=~valid)
+        return self.out(a)
+
+
+def memory_tokens(model, enc, mem, ctx, mask, s):
+    """Memory for experiment 4: the encoder's per-pair, per-cell outputs of the context pairs (+ pair index) and validity."""
+    B, n, _, L = ctx.shape
+    x, cell = enc.tokens(model, ctx, s)
+    x = x.view(B, n, L, -1) + mem.pair(torch.arange(n, device=ctx.device))[None, :, None, :]
+    valid = (cell.view(B, n, L) > 0) & mask[:, :, None]
+    return x.reshape(B, n * L, -1), valid.reshape(B, n * L)
+
+
+def memory_add(model, enc, mem, kind, x_tokens, ctx, mask, s):
+    """The injection addition [B, L, d] for the query tokens x_tokens [B, L]: kind 'demos' (experiment 4) reads the context pairs;
+    kind 'query' (5b, parameter- and compute-matched control) reads a memory built the same way from the pair (query, query), so
+    it has the same parameters and cost but no demonstration content."""
+    if kind == "query":
+        ctx = torch.stack([x_tokens, x_tokens], 1)[:, None]                    # [B, 1, 2, L]
+        mask = torch.ones(x_tokens.shape[0], 1, dtype=torch.bool, device=x_tokens.device)
+    M, valid = memory_tokens(model, enc, mem, ctx, mask, s)
+    q = model.embed(x_tokens) * math.sqrt(model.c.d)
+    return mem(q, M, valid)
 
 
 def prefix_from(model, v):
@@ -268,6 +321,7 @@ class V2Config:
     bf16: bool = False
     seed: int = 0
     objective: str = "base"             # loop pilot: "base" (A0), "two_loop" (A1), "late_weight" (A2)
+    memory: str = "none"                # experiments 4 / 5b: "none" (5, control), "demos" (4), "query" (5b)
     micro: int = 0                      # two_loop: slots per micro-batch (0 = whole batch); same loss and gradient
 
     def trm(self):
@@ -296,8 +350,14 @@ class V2Trainer:
         self.enc = DemoEncoder(cfg.trm(), cfg.enc_layers, seed=cfg.seed + 1).to(device)
         self.params = list(self.model.parameters()) + list(self.enc.parameters())
         self.opt = torch.optim.AdamW(self.params, lr=cfg.lr, betas=(0.9, 0.95), weight_decay=cfg.wd)
+        self.mem, self.opt_mem = None, None
+        if cfg.memory != "none":                             # new parameters get their own optimiser, so the loaded one is intact
+            self.mem = MemoryRead(cfg.trm()).to(device)
+            self.opt_mem = torch.optim.AdamW(self.mem.parameters(), lr=cfg.lr, betas=(0.9, 0.95), weight_decay=cfg.wd)
         self.ema = {"model": {k: v.detach().clone().float() for k, v in self.model.state_dict().items()},
                     "enc": {k: v.detach().clone().float() for k, v in self.enc.state_dict().items()}}
+        if self.mem is not None:
+            self.ema["mem"] = {k: v.detach().clone().float() for k, v in self.mem.state_dict().items()}
         self.sampler = V2Sampler(tasks, cfg.p_arcagi1, cfg.max_ctx, cfg.seed)
         self.weights = self.sampler.bucket_weights()
         self.brng = np.random.default_rng(cfg.seed + 2)
@@ -345,8 +405,12 @@ class V2Trainer:
         w = None
         if weighted:                                             # A2: loop t (1-based) weighted min(1, 0.25 t), normalised
             w = torch.clamp(0.25 * (g["slots"].steps.float() + 1), max=1.0)
+        add = None
+        if self.mem is not None:
+            with autocast_ctx(self.device, self.cfg.bf16):
+                add = memory_add(self.model, self.enc, self.mem, self.cfg.memory, g["slots"].x, g["ctx"], g["mask"], s)
         loss, m = act_step(self.model, g["slots"], prefix, self.cfg.n_max, train=True, explore=self.cfg.explore, gen=self.gen,
-                           bf16=self.cfg.bf16, cs=cs, weight=w)
+                           bf16=self.cfg.bf16, cs=cs, weight=w, inj_add=add)
         loss.backward()
         m["cross_loop_grad"] = 0.0
         return m
@@ -395,9 +459,11 @@ class V2Trainer:
         g = self._group(s)
         self._refill(s, g)
         cs = self.model.rope_at(seq_positions(s, self.cfg.trm().emb_len).to(self.device))
-        for gr in self.opt.param_groups:
-            gr["lr"] = self.lr_at(self.step)
-        self.opt.zero_grad(set_to_none=True)
+        for o in (self.opt, self.opt_mem):
+            if o is not None:
+                for gr in o.param_groups:
+                    gr["lr"] = self.lr_at(self.step)
+                o.zero_grad(set_to_none=True)
         if self.cfg.objective == "two_loop":
             m = self._loss_two_loop(g, s, cs)
         elif self.cfg.objective in ("base", "late_weight"):
@@ -407,10 +473,15 @@ class V2Trainer:
         loss = torch.tensor(m["lm"] + 0.5 * m["q_loss"])
         m["grad_norm_trunk"] = float(torch.nn.utils.clip_grad_norm_(list(self.model.parameters()), float("inf")))
         m["grad_norm_encoder"] = float(torch.nn.utils.clip_grad_norm_(list(self.enc.parameters()), float("inf")))
-        torch.nn.utils.clip_grad_norm_(self.params, 1.0)
+        allp = self.params + ([] if self.mem is None else list(self.mem.parameters()))
+        if self.mem is not None:
+            m["grad_norm_memory"] = float(torch.nn.utils.clip_grad_norm_(list(self.mem.parameters()), float("inf")))
+        torch.nn.utils.clip_grad_norm_(allp, 1.0)
         self.opt.step()
+        if self.opt_mem is not None:
+            self.opt_mem.step()
         with torch.no_grad():
-            for name, mod in (("model", self.model), ("enc", self.enc)):
+            for name, mod in (("model", self.model), ("enc", self.enc)) + ((("mem", self.mem),) if self.mem is not None else ()):
                 for k, val in mod.state_dict().items():
                     if val.dtype.is_floating_point:
                         self.ema[name][k].mul_(self.cfg.ema).add_(val.float(), alpha=1 - self.cfg.ema)
@@ -430,7 +501,8 @@ class V2Trainer:
                 "enc": self.enc.state_dict(), "ema": self.ema, "opt": self.opt.state_dict(), "sampler": self.sampler.state(),
                 "brng": self.brng.bit_generator.state, "gen": self.gen.get_state(), "torch_rng": torch.get_rng_state(),
                 "groups": {s: {"slots": g["slots"].state_dict(), "ctx": g["ctx"].cpu(), "mask": g["mask"].cpu()} for s, g in self.groups.items()},
-                "log": self.log, "t_compute": self.t_compute, "data_sha256": self.data_sha, "n_drawn": self.n_drawn}
+                "log": self.log, "t_compute": self.t_compute, "data_sha256": self.data_sha, "n_drawn": self.n_drawn,
+                "mem": None if self.mem is None else self.mem.state_dict(), "opt_mem": None if self.opt_mem is None else self.opt_mem.state_dict()}
 
     def save(self, name="last.pt"):
         tmp = self.out / (name + ".tmp")
@@ -444,7 +516,12 @@ class V2Trainer:
         if st["data_sha256"] != self.data_sha:
             raise RuntimeError("checkpoint was trained on a different task set")
         self.step = st["step"]; self.model.load_state_dict(st["model"]); self.enc.load_state_dict(st["enc"])
-        self.ema = {name: {k: v.to(self.device) for k, v in d.items()} for name, d in st["ema"].items()}
+        self.ema = {name: {k: v.to(self.device) for k, v in d.items()} for name, d in st["ema"].items() if name != "mem" or self.mem is not None}
+        if self.mem is not None:                              # a checkpoint without memory (the 5-pass base): keep the fresh zero-init
+            if st.get("mem") is not None:
+                self.mem.load_state_dict(st["mem"]); self.opt_mem.load_state_dict(st["opt_mem"])
+            if "mem" not in self.ema:
+                self.ema["mem"] = {k: v.detach().clone().float() for k, v in self.mem.state_dict().items()}
         self.opt.load_state_dict(st["opt"]); self.sampler.set_state(st["sampler"]); self.brng.bit_generator.state = st["brng"]
         self.gen.set_state(st["gen"].cpu()); torch.set_rng_state(st["torch_rng"].cpu()); self.init = st["init"]
         self.groups = {}
@@ -456,7 +533,8 @@ class V2Trainer:
 
     def export(self, path):
         torch.save({"cfg": asdict(self.cfg), "init": self.init, "step": self.step, "data_sha256": self.data_sha,
-                    "model": {k: v.cpu() for k, v in self.ema["model"].items()}, "enc": {k: v.cpu() for k, v in self.ema["enc"].items()}}, path)
+                    "model": {k: v.cpu() for k, v in self.ema["model"].items()}, "enc": {k: v.cpu() for k, v in self.ema["enc"].items()},
+                    "mem": None if self.mem is None else {k: v.cpu() for k, v in self.ema["mem"].items()}}, path)
 
     def run(self, steps, seconds=None, ckpt_every=1000, log_every=100, probe_every=None, probe_fn=None, gate=None, log=print,
             max_draws=None, probe_at_start=False):
@@ -781,3 +859,16 @@ def paired_change(before, after):
     n = g + l
     p = 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, k) for k in range(0, min(g, l) + 1)) / 2 ** n)
     return {"gained": g, "lost": l, "p_mcnemar": round(p, 4)}
+
+
+
+def load_v2_mem(path, device="cpu"):
+    """An exported v2 base with its (optional) memory read: (model, encoder, memory or None, memory kind, checkpoint dict)."""
+    ck = torch.load(path, map_location="cpu", weights_only=False)
+    cfg = V2Config(**{k: v for k, v in ck["cfg"].items() if k in V2Config.__dataclass_fields__})
+    m = TRMLite(cfg.trm()); m.load_state_dict(ck["model"])
+    e = DemoEncoder(cfg.trm(), cfg.enc_layers); e.load_state_dict(ck["enc"])
+    mem = None
+    if ck.get("mem") is not None:
+        mem = MemoryRead(cfg.trm()); mem.load_state_dict(ck["mem"]); mem = mem.to(device).eval()
+    return m.to(device).eval(), e.to(device).eval(), mem, cfg.memory, ck
