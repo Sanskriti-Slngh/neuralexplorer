@@ -1,0 +1,24 @@
+{
+ "1x16": {
+  "s_per_task": 0.1313,
+  "relative_to_1x16": 1.0
+ },
+ "2x8": {
+  "s_per_task": 0.1094,
+  "relative_to_1x16": 0.833
+ },
+ "4x4": {
+  "s_per_task": 0.0989,
+  "relative_to_1x16": 0.753
+ },
+ "8x2": {
+  "s_per_task": 0.0978,
+  "relative_to_1x16": 0.745
+ },
+ "8x16": {
+  "s_per_task": 0.7043,
+  "relative_to_1x16": 5.364
+ },
+ "n_tasks": 64,
+ "note": "wall time on the Mac (MPS), single process; includes the encoder pass per view"
+}
