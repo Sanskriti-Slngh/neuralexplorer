@@ -1,0 +1,26 @@
+{
+ "generator": "srsi-arcmini-v3 make_episode (draftonrsi_arc, read-only)",
+ "exclusions": {
+  "geom": [
+   "('dmirror', '9dfd6313')"
+  ],
+  "objwise": [
+   "(('recolor', 1), 'd2abd087')"
+  ]
+ },
+ "determinism_check_episodes": 69,
+ "files": {
+  "visible/base_fresh.jsonl.gz": "4a0113af948d9bfc44e7ddabfe49b4eaeb2fe3c502136fcbfa1ce65411c4c03f",
+  "privileged/base_fresh.jsonl.gz": "7945dfaabc8df240cf02708c0f62a4e226b90a197b1e89f4357b540fcf0ea6c0",
+  "visible/selector_train.jsonl.gz": "ee5748ecc7b39fec9dabf7b2cde20b6aed338f3adc1835d216c3c617bdec2844",
+  "privileged/selector_train.jsonl.gz": "8406e06b996138405221dcba907a002daff185d0edd945e739269de4d5632c1d"
+ },
+ "counts": {
+  "base_fresh": 1380,
+  "selector_train": 3450
+ },
+ "dropped_duplicates": {
+  "base_fresh": 4,
+  "selector_train": 9
+ }
+}

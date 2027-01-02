@@ -49,3 +49,8 @@
 {"t": "2027-01-01T19:26:28", "stage": "views35_budget", "s": 0.0, "cap_abs": 8420.4, "note": "35-view comparison, read-only (user asked to run it; 720 s cap)"}
 {"t": "2027-01-01T19:26:28", "stage": "views35_start", "s": 0.0, "open": "views35@1798860388715638000", "reserve": 720.0}
 {"t": "2027-01-01T19:37:30", "stage": "views35", "s": 661.5, "closes": "views35@1798860388715638000", "status": "ok", "done": 1380, "s_per_task": 0.4793}
+{"t": "2027-01-01T20:09:19", "stage": "selector_budget", "s": 0.0, "cap_abs": 11961.9, "note": "user-approved 3,600 Mac-s cumulative for the selector experiment (data generation, candidates, training, single evaluation)"}
+{"t": "2027-01-01T20:09:19", "stage": "selector_fresh_data_start", "s": 0.0, "open": "selector_fresh_data@1798862959886496000", "reserve": 300.0}
+{"t": "2027-01-01T20:09:25", "stage": "selector_fresh_data", "s": 5.2, "closes": "selector_fresh_data@1798862959886496000", "status": "ok", "rc": 0}
+{"t": "2027-01-01T20:11:18", "stage": "selector_tests_start", "s": 0.0, "open": "selector_tests@1798863078903147000", "reserve": 120.0}
+{"t": "2027-01-01T20:11:22", "stage": "selector_tests", "s": 3.3, "closes": "selector_tests@1798863078903147000", "status": "ok", "result": "4 passed, 22 deselected in 2.91s"}
