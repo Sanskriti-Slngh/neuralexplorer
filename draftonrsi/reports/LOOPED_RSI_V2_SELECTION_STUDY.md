@@ -194,3 +194,32 @@
 - Demonstration consistency carries **real but mostly redundant** within-task information. Its best form (the best view's leave-one-out loss, AUROC 0.83) is no better than the vote count (0.83) and below the q-weighted vote (0.87).
 - It identifies a correct minority answer in about half of the vote misses, but would overturn about 22–24% of correct answers if used alone. The preregistered combinations add **+0.2 points, not significant** (10 / 7 against R3).
 - At the price of about 27 extra views, the fixed-rule evidence does **not** justify it yet. Whether a *learned* selector could use it nonlinearly, or whether spending the same compute on about 35 views simply does better, is untested. The more-views accuracy has not been measured; only its timing has.
+
+## More-views control: 35 views × 2 loops (2027-01-01)
+**Run:** read-only, all 1,380 tasks, 661.5 s of the 720 s cap (0.479 s per task), no training.
+- The views are the same seeded list extended, so the first 8 are exactly Phase A's. This run's 8×2 vote reproduces Phase A exactly (0.5572, 0 disagreements).
+- Data: `runs_lrsi/v2/eval_full/views35.jsonl`. Analysis: `scripts/lrsi_v2_views35_analysis.py` → `runs_lrsi/v2/views35_analysis.json`.
+
+| views × 2 loops | vote | q-weighted vote | oracle (some view right) | selection gap (oracle − q-weighted) |
+|---|---|---|---|---|
+| 8 | 0.557 | 0.575 | 0.655 | 0.080 |
+| 16 | 0.571 | 0.594 | 0.687 | 0.093 |
+| 24 | 0.576 | **0.599** | 0.712 | 0.113 |
+| 35 | 0.581 | **0.599** | 0.722 | 0.122 |
+| 8 + demonstration consistency (R8), the same compute as 35 views | — | 0.577 | 0.655 | — |
+
+**Paired comparisons (McNemar):**
+- **Matched compute:** 35×2 q-weighted vote against 8×2 R8 (with demonstration consistency): **47 gained / 16 lost, p = 0.0001, +2.3 points.**
+- **Matched compute, plain vote:** 35×2 vote against 8×2 R8: 41 / 35, p = 0.57. No difference.
+- 35×2 q-weighted vote against 8×2 R3: 49 / 15, p < 0.001.
+- 16×2 q-weighted vote against 8×2 R3: 42 / 15, p = 0.0005 (+2.0 points), at measured 1.7× the 8×2 query time, **cheaper than demonstration consistency**.
+- 35×2 vote against 8×2 vote: 51 / 18, p = 0.0001.
+
+**Reading:**
+- **At matched compute, spending the demonstration-consistency budget on more views is better:** +2.3 points with the q-weighted vote.
+- **Accuracy saturates at about 24 views** (0.599), but the **oracle keeps rising** (0.655 → 0.722), so the **selection gap widens to 12.2 points at 35 views.** More views generate more correct answers than any simple rule can pick.
+- **Per family:**
+  - the largest gains over 8×2 R3 are exemplar 0.35 → 0.48, colmap 0.47 → 0.57, select_crop 0.23 → 0.32 and panel_mirror 0.28 → 0.35;
+  - **cond_recolor's oracle rises from 0.07 (8 views) to 0.32 (35 views)** while its selected accuracy stays 0. Some "never generated" answers do appear with enough views, but are never picked;
+  - count_bar's oracle is 0.85 against 0.40 selected.
+- Experiments 4–5 and selector training remain pending.

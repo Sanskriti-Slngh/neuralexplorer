@@ -46,3 +46,6 @@
 {"t": "2027-01-01T19:03:57", "stage": "selection_step0_budget", "s": 0.0, "cap_abs": 7833.6, "note": "user-approved 600 Mac-s (step 0, read-only)"}
 {"t": "2027-01-01T19:03:58", "stage": "selection_step0_start", "s": 0.0, "open": "selection_step0@1798859038104358000", "reserve": 600.0}
 {"t": "2027-01-01T19:11:44", "stage": "selection_step0", "s": 466.8, "closes": "selection_step0@1798859038104358000", "status": "ok", "done": 1380}
+{"t": "2027-01-01T19:26:28", "stage": "views35_budget", "s": 0.0, "cap_abs": 8420.4, "note": "35-view comparison, read-only (user asked to run it; 720 s cap)"}
+{"t": "2027-01-01T19:26:28", "stage": "views35_start", "s": 0.0, "open": "views35@1798860388715638000", "reserve": 720.0}
+{"t": "2027-01-01T19:37:30", "stage": "views35", "s": 661.5, "closes": "views35@1798860388715638000", "status": "ok", "done": 1380, "s_per_task": 0.4793}
