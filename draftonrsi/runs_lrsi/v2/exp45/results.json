@@ -1,0 +1,1675 @@
+{
+ "summaries": {
+  "A4@24": {
+   "single": 0.5877,
+   "qvote": 0.6964,
+   "oracle": 0.7935,
+   "selection_gap": 0.0971,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.9,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.55,
+     "qvote": 0.85,
+     "oracle": 1.0
+    },
+    "cond_recolor": {
+     "single": 0.067,
+     "qvote": 0.0,
+     "oracle": 0.417
+    },
+    "count_bar": {
+     "single": 0.5,
+     "qvote": 0.483,
+     "oracle": 0.883
+    },
+    "exemplar": {
+     "single": 0.45,
+     "qvote": 0.717,
+     "oracle": 0.867
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.283,
+     "qvote": 0.4,
+     "oracle": 0.4
+    },
+    "gravity": {
+     "single": 0.7,
+     "qvote": 0.817,
+     "oracle": 0.9
+    },
+    "legend": {
+     "single": 0.283,
+     "qvote": 0.317,
+     "oracle": 0.367
+    },
+    "objwise": {
+     "single": 0.633,
+     "qvote": 0.7,
+     "oracle": 0.767
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.933,
+     "oracle": 0.967
+    },
+    "outline": {
+     "single": 0.9,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.25,
+     "qvote": 0.733,
+     "oracle": 0.867
+    },
+    "periodic": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.817,
+     "qvote": 0.917,
+     "oracle": 0.95
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.933,
+     "oracle": 1.0
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.0,
+     "oracle": 0.017
+    },
+    "scale": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.233,
+     "qvote": 0.35,
+     "oracle": 0.617
+    },
+    "select_pred": {
+     "single": 0.85,
+     "qvote": 0.967,
+     "oracle": 1.0
+    },
+    "seq2": {
+     "single": 0.25,
+     "qvote": 0.317,
+     "oracle": 0.317
+    },
+    "sym_complete": {
+     "single": 0.383,
+     "qvote": 0.683,
+     "oracle": 0.917
+    },
+    "translate": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A4@8": {
+   "single": 0.5877,
+   "qvote": 0.6739,
+   "oracle": 0.7558,
+   "selection_gap": 0.0819,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.8,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.55,
+     "qvote": 0.733,
+     "oracle": 0.967
+    },
+    "cond_recolor": {
+     "single": 0.067,
+     "qvote": 0.0,
+     "oracle": 0.233
+    },
+    "count_bar": {
+     "single": 0.5,
+     "qvote": 0.5,
+     "oracle": 0.8
+    },
+    "exemplar": {
+     "single": 0.45,
+     "qvote": 0.667,
+     "oracle": 0.7
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.283,
+     "qvote": 0.4,
+     "oracle": 0.4
+    },
+    "gravity": {
+     "single": 0.7,
+     "qvote": 0.817,
+     "oracle": 0.883
+    },
+    "legend": {
+     "single": 0.283,
+     "qvote": 0.317,
+     "oracle": 0.35
+    },
+    "objwise": {
+     "single": 0.633,
+     "qvote": 0.717,
+     "oracle": 0.767
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.9,
+     "oracle": 0.95
+    },
+    "outline": {
+     "single": 0.9,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.25,
+     "qvote": 0.6,
+     "oracle": 0.75
+    },
+    "periodic": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.817,
+     "qvote": 0.883,
+     "oracle": 0.917
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.917,
+     "oracle": 0.983
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.0,
+     "oracle": 0.0
+    },
+    "scale": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.233,
+     "qvote": 0.3,
+     "oracle": 0.533
+    },
+    "select_pred": {
+     "single": 0.85,
+     "qvote": 0.983,
+     "oracle": 0.983
+    },
+    "seq2": {
+     "single": 0.25,
+     "qvote": 0.283,
+     "oracle": 0.3
+    },
+    "sym_complete": {
+     "single": 0.383,
+     "qvote": 0.683,
+     "oracle": 0.867
+    },
+    "translate": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A5@matched": {
+   "single": 0.5862,
+   "qvote": 0.7174,
+   "oracle": 0.8116,
+   "selection_gap": 0.0942,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.917,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.583,
+     "qvote": 0.933,
+     "oracle": 0.983
+    },
+    "cond_recolor": {
+     "single": 0.0,
+     "qvote": 0.017,
+     "oracle": 0.55
+    },
+    "count_bar": {
+     "single": 0.533,
+     "qvote": 0.483,
+     "oracle": 0.85
+    },
+    "exemplar": {
+     "single": 0.467,
+     "qvote": 0.733,
+     "oracle": 0.867
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.3,
+     "qvote": 0.417,
+     "oracle": 0.45
+    },
+    "gravity": {
+     "single": 0.617,
+     "qvote": 0.817,
+     "oracle": 0.9
+    },
+    "legend": {
+     "single": 0.317,
+     "qvote": 0.317,
+     "oracle": 0.367
+    },
+    "objwise": {
+     "single": 0.667,
+     "qvote": 0.733,
+     "oracle": 0.817
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.95,
+     "oracle": 0.95
+    },
+    "outline": {
+     "single": 0.75,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.117,
+     "qvote": 0.867,
+     "oracle": 0.917
+    },
+    "periodic": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.833,
+     "qvote": 0.917,
+     "oracle": 1.0
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.933,
+     "oracle": 0.967
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.05,
+     "oracle": 0.133
+    },
+    "scale": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.383,
+     "qvote": 0.467,
+     "oracle": 0.7
+    },
+    "select_pred": {
+     "single": 0.933,
+     "qvote": 0.967,
+     "oracle": 1.0
+    },
+    "seq2": {
+     "single": 0.233,
+     "qvote": 0.283,
+     "oracle": 0.283
+    },
+    "sym_complete": {
+     "single": 0.35,
+     "qvote": 0.7,
+     "oracle": 0.933
+    },
+    "translate": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A5@matched8": {
+   "single": 0.5862,
+   "qvote": 0.7007,
+   "oracle": 0.7768,
+   "selection_gap": 0.0761,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.85,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.583,
+     "qvote": 0.8,
+     "oracle": 0.95
+    },
+    "cond_recolor": {
+     "single": 0.0,
+     "qvote": 0.033,
+     "oracle": 0.3
+    },
+    "count_bar": {
+     "single": 0.533,
+     "qvote": 0.517,
+     "oracle": 0.817
+    },
+    "exemplar": {
+     "single": 0.467,
+     "qvote": 0.683,
+     "oracle": 0.767
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.3,
+     "qvote": 0.4,
+     "oracle": 0.433
+    },
+    "gravity": {
+     "single": 0.617,
+     "qvote": 0.833,
+     "oracle": 0.9
+    },
+    "legend": {
+     "single": 0.317,
+     "qvote": 0.317,
+     "oracle": 0.333
+    },
+    "objwise": {
+     "single": 0.667,
+     "qvote": 0.733,
+     "oracle": 0.767
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.933,
+     "oracle": 0.933
+    },
+    "outline": {
+     "single": 0.75,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.117,
+     "qvote": 0.783,
+     "oracle": 0.867
+    },
+    "periodic": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.833,
+     "qvote": 0.917,
+     "oracle": 0.95
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.933,
+     "oracle": 0.967
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.033,
+     "oracle": 0.05
+    },
+    "scale": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.383,
+     "qvote": 0.4,
+     "oracle": 0.683
+    },
+    "select_pred": {
+     "single": 0.933,
+     "qvote": 0.967,
+     "oracle": 0.983
+    },
+    "seq2": {
+     "single": 0.233,
+     "qvote": 0.283,
+     "oracle": 0.283
+    },
+    "sym_complete": {
+     "single": 0.35,
+     "qvote": 0.7,
+     "oracle": 0.883
+    },
+    "translate": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A5@24": {
+   "single": 0.5862,
+   "qvote": 0.7152,
+   "oracle": 0.8087,
+   "selection_gap": 0.0935,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.917,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.583,
+     "qvote": 0.933,
+     "oracle": 0.983
+    },
+    "cond_recolor": {
+     "single": 0.0,
+     "qvote": 0.017,
+     "oracle": 0.517
+    },
+    "count_bar": {
+     "single": 0.533,
+     "qvote": 0.5,
+     "oracle": 0.85
+    },
+    "exemplar": {
+     "single": 0.467,
+     "qvote": 0.75,
+     "oracle": 0.867
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.3,
+     "qvote": 0.4,
+     "oracle": 0.45
+    },
+    "gravity": {
+     "single": 0.617,
+     "qvote": 0.833,
+     "oracle": 0.9
+    },
+    "legend": {
+     "single": 0.317,
+     "qvote": 0.317,
+     "oracle": 0.367
+    },
+    "objwise": {
+     "single": 0.667,
+     "qvote": 0.733,
+     "oracle": 0.817
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.95,
+     "oracle": 0.95
+    },
+    "outline": {
+     "single": 0.75,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.117,
+     "qvote": 0.833,
+     "oracle": 0.917
+    },
+    "periodic": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.833,
+     "qvote": 0.917,
+     "oracle": 0.983
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.917,
+     "oracle": 0.967
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.05,
+     "oracle": 0.117
+    },
+    "scale": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.383,
+     "qvote": 0.45,
+     "oracle": 0.7
+    },
+    "select_pred": {
+     "single": 0.933,
+     "qvote": 0.967,
+     "oracle": 1.0
+    },
+    "seq2": {
+     "single": 0.233,
+     "qvote": 0.283,
+     "oracle": 0.283
+    },
+    "sym_complete": {
+     "single": 0.35,
+     "qvote": 0.683,
+     "oracle": 0.933
+    },
+    "translate": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A5@35": {
+   "single": 0.5862,
+   "qvote": 0.7196,
+   "oracle": 0.8203,
+   "selection_gap": 0.1007,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.917,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.583,
+     "qvote": 0.933,
+     "oracle": 1.0
+    },
+    "cond_recolor": {
+     "single": 0.0,
+     "qvote": 0.017,
+     "oracle": 0.583
+    },
+    "count_bar": {
+     "single": 0.533,
+     "qvote": 0.5,
+     "oracle": 0.867
+    },
+    "exemplar": {
+     "single": 0.467,
+     "qvote": 0.767,
+     "oracle": 0.883
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.3,
+     "qvote": 0.417,
+     "oracle": 0.45
+    },
+    "gravity": {
+     "single": 0.617,
+     "qvote": 0.833,
+     "oracle": 0.9
+    },
+    "legend": {
+     "single": 0.317,
+     "qvote": 0.317,
+     "oracle": 0.417
+    },
+    "objwise": {
+     "single": 0.667,
+     "qvote": 0.75,
+     "oracle": 0.833
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.933,
+     "oracle": 0.95
+    },
+    "outline": {
+     "single": 0.75,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.117,
+     "qvote": 0.867,
+     "oracle": 0.917
+    },
+    "periodic": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.833,
+     "qvote": 0.917,
+     "oracle": 1.0
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.933,
+     "oracle": 0.983
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.033,
+     "oracle": 0.15
+    },
+    "scale": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.383,
+     "qvote": 0.467,
+     "oracle": 0.7
+    },
+    "select_pred": {
+     "single": 0.933,
+     "qvote": 0.967,
+     "oracle": 1.0
+    },
+    "seq2": {
+     "single": 0.233,
+     "qvote": 0.3,
+     "oracle": 0.3
+    },
+    "sym_complete": {
+     "single": 0.35,
+     "qvote": 0.683,
+     "oracle": 0.933
+    },
+    "translate": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A5b@24": {
+   "single": 0.5891,
+   "qvote": 0.7196,
+   "oracle": 0.8116,
+   "selection_gap": 0.092,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.917,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.683,
+     "qvote": 0.917,
+     "oracle": 1.0
+    },
+    "cond_recolor": {
+     "single": 0.15,
+     "qvote": 0.117,
+     "oracle": 0.683
+    },
+    "count_bar": {
+     "single": 0.433,
+     "qvote": 0.5,
+     "oracle": 0.883
+    },
+    "exemplar": {
+     "single": 0.483,
+     "qvote": 0.817,
+     "oracle": 0.9
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.25,
+     "qvote": 0.433,
+     "oracle": 0.45
+    },
+    "gravity": {
+     "single": 0.683,
+     "qvote": 0.8,
+     "oracle": 0.883
+    },
+    "legend": {
+     "single": 0.3,
+     "qvote": 0.333,
+     "oracle": 0.383
+    },
+    "objwise": {
+     "single": 0.65,
+     "qvote": 0.733,
+     "oracle": 0.767
+    },
+    "objwise2": {
+     "single": 0.85,
+     "qvote": 0.933,
+     "oracle": 0.95
+    },
+    "outline": {
+     "single": 0.867,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.1,
+     "qvote": 0.817,
+     "oracle": 0.883
+    },
+    "periodic": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.8,
+     "qvote": 0.917,
+     "oracle": 0.967
+    },
+    "ray_border": {
+     "single": 0.867,
+     "qvote": 0.933,
+     "oracle": 0.983
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.0,
+     "oracle": 0.033
+    },
+    "scale": {
+     "single": 0.967,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.35,
+     "qvote": 0.467,
+     "oracle": 0.683
+    },
+    "select_pred": {
+     "single": 0.8,
+     "qvote": 0.95,
+     "oracle": 1.0
+    },
+    "seq2": {
+     "single": 0.267,
+     "qvote": 0.3,
+     "oracle": 0.317
+    },
+    "sym_complete": {
+     "single": 0.333,
+     "qvote": 0.667,
+     "oracle": 0.9
+    },
+    "translate": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A5eq@24": {
+   "single": 0.5688,
+   "qvote": 0.6899,
+   "oracle": 0.7855,
+   "selection_gap": 0.0956,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.717,
+     "qvote": 0.883,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.583,
+     "qvote": 0.85,
+     "oracle": 0.983
+    },
+    "cond_recolor": {
+     "single": 0.017,
+     "qvote": 0.0,
+     "oracle": 0.25
+    },
+    "count_bar": {
+     "single": 0.4,
+     "qvote": 0.45,
+     "oracle": 0.85
+    },
+    "exemplar": {
+     "single": 0.467,
+     "qvote": 0.75,
+     "oracle": 0.867
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.25,
+     "qvote": 0.4,
+     "oracle": 0.433
+    },
+    "gravity": {
+     "single": 0.667,
+     "qvote": 0.8,
+     "oracle": 0.917
+    },
+    "legend": {
+     "single": 0.317,
+     "qvote": 0.317,
+     "oracle": 0.417
+    },
+    "objwise": {
+     "single": 0.633,
+     "qvote": 0.683,
+     "oracle": 0.767
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.883,
+     "oracle": 0.95
+    },
+    "outline": {
+     "single": 0.817,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.167,
+     "qvote": 0.667,
+     "oracle": 0.833
+    },
+    "periodic": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.767,
+     "qvote": 0.917,
+     "oracle": 0.95
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.933,
+     "oracle": 0.967
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.033,
+     "oracle": 0.05
+    },
+    "scale": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.233,
+     "qvote": 0.35,
+     "oracle": 0.683
+    },
+    "select_pred": {
+     "single": 0.867,
+     "qvote": 0.983,
+     "oracle": 0.983
+    },
+    "seq2": {
+     "single": 0.233,
+     "qvote": 0.283,
+     "oracle": 0.283
+    },
+    "sym_complete": {
+     "single": 0.35,
+     "qvote": 0.683,
+     "oracle": 0.883
+    },
+    "translate": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A4@8_shuffled": {
+   "single": 0.5862,
+   "qvote": 0.6754,
+   "oracle": 0.7558,
+   "selection_gap": 0.0804,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.8,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.55,
+     "qvote": 0.733,
+     "oracle": 0.967
+    },
+    "cond_recolor": {
+     "single": 0.067,
+     "qvote": 0.0,
+     "oracle": 0.25
+    },
+    "count_bar": {
+     "single": 0.5,
+     "qvote": 0.5,
+     "oracle": 0.8
+    },
+    "exemplar": {
+     "single": 0.45,
+     "qvote": 0.65,
+     "oracle": 0.683
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.283,
+     "qvote": 0.4,
+     "oracle": 0.4
+    },
+    "gravity": {
+     "single": 0.7,
+     "qvote": 0.817,
+     "oracle": 0.883
+    },
+    "legend": {
+     "single": 0.283,
+     "qvote": 0.317,
+     "oracle": 0.35
+    },
+    "objwise": {
+     "single": 0.633,
+     "qvote": 0.717,
+     "oracle": 0.767
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.9,
+     "oracle": 0.95
+    },
+    "outline": {
+     "single": 0.9,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.25,
+     "qvote": 0.6,
+     "oracle": 0.733
+    },
+    "periodic": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.8,
+     "qvote": 0.883,
+     "oracle": 0.917
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.917,
+     "oracle": 0.983
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.0,
+     "oracle": 0.0
+    },
+    "scale": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.217,
+     "qvote": 0.317,
+     "oracle": 0.533
+    },
+    "select_pred": {
+     "single": 0.85,
+     "qvote": 0.983,
+     "oracle": 0.983
+    },
+    "seq2": {
+     "single": 0.25,
+     "qvote": 0.3,
+     "oracle": 0.317
+    },
+    "sym_complete": {
+     "single": 0.383,
+     "qvote": 0.7,
+     "oracle": 0.867
+    },
+    "translate": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "A4@8_mismatched": {
+   "single": 0.5877,
+   "qvote": 0.6725,
+   "oracle": 0.7565,
+   "selection_gap": 0.084,
+   "n": 1380,
+   "per_family": {
+    "boolean": {
+     "single": 0.733,
+     "qvote": 0.8,
+     "oracle": 1.0
+    },
+    "colmap": {
+     "single": 0.55,
+     "qvote": 0.733,
+     "oracle": 0.967
+    },
+    "cond_recolor": {
+     "single": 0.067,
+     "qvote": 0.0,
+     "oracle": 0.283
+    },
+    "count_bar": {
+     "single": 0.5,
+     "qvote": 0.467,
+     "oracle": 0.8
+    },
+    "exemplar": {
+     "single": 0.45,
+     "qvote": 0.65,
+     "oracle": 0.683
+    },
+    "fill_enclosed": {
+     "single": 1.0,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "geom": {
+     "single": 0.267,
+     "qvote": 0.4,
+     "oracle": 0.4
+    },
+    "gravity": {
+     "single": 0.7,
+     "qvote": 0.833,
+     "oracle": 0.883
+    },
+    "legend": {
+     "single": 0.283,
+     "qvote": 0.317,
+     "oracle": 0.35
+    },
+    "objwise": {
+     "single": 0.633,
+     "qvote": 0.717,
+     "oracle": 0.767
+    },
+    "objwise2": {
+     "single": 0.817,
+     "qvote": 0.9,
+     "oracle": 0.95
+    },
+    "outline": {
+     "single": 0.9,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "panel_mirror": {
+     "single": 0.25,
+     "qvote": 0.6,
+     "oracle": 0.733
+    },
+    "periodic": {
+     "single": 0.95,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "propagate_short": {
+     "single": 0.817,
+     "qvote": 0.883,
+     "oracle": 0.917
+    },
+    "ray_border": {
+     "single": 0.9,
+     "qvote": 0.917,
+     "oracle": 0.983
+    },
+    "repeat_k": {
+     "single": 0.0,
+     "qvote": 0.0,
+     "oracle": 0.0
+    },
+    "scale": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    },
+    "select_crop": {
+     "single": 0.25,
+     "qvote": 0.283,
+     "oracle": 0.517
+    },
+    "select_pred": {
+     "single": 0.85,
+     "qvote": 0.983,
+     "oracle": 0.983
+    },
+    "seq2": {
+     "single": 0.233,
+     "qvote": 0.3,
+     "oracle": 0.317
+    },
+    "sym_complete": {
+     "single": 0.4,
+     "qvote": 0.683,
+     "oracle": 0.867
+    },
+    "translate": {
+     "single": 0.983,
+     "qvote": 1.0,
+     "oracle": 1.0
+    }
+   }
+  },
+  "meta_A4@24": {
+   "single": 0.0133,
+   "qvote": 0.0333,
+   "oracle": 0.1033,
+   "selection_gap": 0.07,
+   "n": 300,
+   "per_family": {
+    "cond_global": {
+     "single": 0.01,
+     "qvote": 0.03,
+     "oracle": 0.06
+    },
+    "dilate_k": {
+     "single": 0.0,
+     "qvote": 0.0,
+     "oracle": 0.0
+    },
+    "odd_one_out": {
+     "single": 0.03,
+     "qvote": 0.07,
+     "oracle": 0.25
+    }
+   }
+  },
+  "meta_A5@matched": {
+   "single": 0.0167,
+   "qvote": 0.0633,
+   "oracle": 0.17,
+   "selection_gap": 0.1067,
+   "n": 300,
+   "per_family": {
+    "cond_global": {
+     "single": 0.02,
+     "qvote": 0.1,
+     "oracle": 0.14
+    },
+    "dilate_k": {
+     "single": 0.0,
+     "qvote": 0.0,
+     "oracle": 0.0
+    },
+    "odd_one_out": {
+     "single": 0.03,
+     "qvote": 0.09,
+     "oracle": 0.37
+    }
+   }
+  },
+  "meta_A5b@24": {
+   "single": 0.0233,
+   "qvote": 0.0567,
+   "oracle": 0.1467,
+   "selection_gap": 0.09,
+   "n": 300,
+   "per_family": {
+    "cond_global": {
+     "single": 0.02,
+     "qvote": 0.07,
+     "oracle": 0.11
+    },
+    "dilate_k": {
+     "single": 0.0,
+     "qvote": 0.0,
+     "oracle": 0.0
+    },
+    "odd_one_out": {
+     "single": 0.05,
+     "qvote": 0.1,
+     "oracle": 0.33
+    }
+   }
+  }
+ },
+ "matched_views": {
+  "A5_for_A4_24": 27,
+  "A5_for_A4_8": 11
+ },
+ "primary": {
+  "a": "A4@24",
+  "b": "A5@matched",
+  "metric": "qvote",
+  "n": 1380,
+  "acc_a": 0.6964,
+  "acc_b": 0.7174,
+  "delta_points": -2.1,
+  "gains": 20,
+  "regressions": 49,
+  "p": 0.0006361729964503618,
+  "per_family_net": {
+   "boolean": -1,
+   "colmap": -5,
+   "cond_recolor": -1,
+   "count_bar": 0,
+   "exemplar": -1,
+   "fill_enclosed": 0,
+   "geom": -1,
+   "gravity": 0,
+   "legend": 0,
+   "objwise": -2,
+   "objwise2": -1,
+   "outline": 0,
+   "panel_mirror": -8,
+   "periodic": 0,
+   "propagate_short": 0,
+   "ray_border": 0,
+   "repeat_k": -3,
+   "scale": 0,
+   "select_crop": -7,
+   "select_pred": 0,
+   "seq2": 2,
+   "sym_complete": -1,
+   "translate": 0
+  },
+  "worst_family_net": -8,
+  "success": false
+ },
+ "secondary": {
+  "A4_vs_A5b": {
+   "a": "A4@24",
+   "b": "A5b@24",
+   "metric": "qvote",
+   "n": 1380,
+   "acc_a": 0.6964,
+   "acc_b": 0.7196,
+   "delta_points": -2.32,
+   "gains": 18,
+   "regressions": 50,
+   "p": 0.00013083876154198454,
+   "per_family_net": {
+    "boolean": -1,
+    "colmap": -4,
+    "cond_recolor": -7,
+    "count_bar": -1,
+    "exemplar": -6,
+    "fill_enclosed": 0,
+    "geom": -2,
+    "gravity": 1,
+    "legend": -1,
+    "objwise": -2,
+    "objwise2": 0,
+    "outline": 0,
+    "panel_mirror": -5,
+    "periodic": 0,
+    "propagate_short": 0,
+    "ray_border": 0,
+    "repeat_k": 0,
+    "scale": 0,
+    "select_crop": -7,
+    "select_pred": 1,
+    "seq2": 1,
+    "sym_complete": 1,
+    "translate": 0
+   },
+   "worst_family_net": -7,
+   "p_holm": 0.0012
+  },
+  "oracle_A4_vs_A5": {
+   "a": "A4@24",
+   "b": "A5@matched",
+   "metric": "oracle",
+   "n": 1380,
+   "acc_a": 0.7935,
+   "acc_b": 0.8116,
+   "delta_points": -1.81,
+   "gains": 24,
+   "regressions": 49,
+   "p": 0.004626293921895511,
+   "per_family_net": {
+    "boolean": 0,
+    "colmap": 1,
+    "cond_recolor": -8,
+    "count_bar": 2,
+    "exemplar": 0,
+    "fill_enclosed": 0,
+    "geom": -3,
+    "gravity": 0,
+    "legend": 0,
+    "objwise": -3,
+    "objwise2": 1,
+    "outline": 0,
+    "panel_mirror": -3,
+    "periodic": 0,
+    "propagate_short": -3,
+    "ray_border": 2,
+    "repeat_k": -7,
+    "scale": 0,
+    "select_crop": -5,
+    "select_pred": 0,
+    "seq2": 2,
+    "sym_complete": -1,
+    "translate": 0
+   },
+   "worst_family_net": -8,
+   "p_holm": 0.0324
+  },
+  "single_A4_vs_A5": {
+   "a": "A4@24",
+   "b": "A5@24",
+   "metric": "single",
+   "n": 1380,
+   "acc_a": 0.5877,
+   "acc_b": 0.5862,
+   "delta_points": 0.14,
+   "gains": 68,
+   "regressions": 66,
+   "p": 0.9312017456335958,
+   "per_family_net": {
+    "boolean": 0,
+    "colmap": -2,
+    "cond_recolor": 4,
+    "count_bar": -2,
+    "exemplar": -1,
+    "fill_enclosed": 0,
+    "geom": -1,
+    "gravity": 5,
+    "legend": -2,
+    "objwise": -2,
+    "objwise2": 0,
+    "outline": 9,
+    "panel_mirror": 8,
+    "periodic": -3,
+    "propagate_short": -1,
+    "ray_border": 0,
+    "repeat_k": 0,
+    "scale": -1,
+    "select_crop": -9,
+    "select_pred": -5,
+    "seq2": 1,
+    "sym_complete": 2,
+    "translate": 2
+   },
+   "worst_family_net": -9,
+   "p_holm": 1.0
+  },
+  "missing_families_A4_vs_A5": {
+   "a": "A4@24",
+   "b": "A5@matched",
+   "metric": "qvote",
+   "n": 360,
+   "acc_a": 0.3,
+   "acc_b": 0.35,
+   "delta_points": -5.0,
+   "gains": 7,
+   "regressions": 25,
+   "p": 0.0021024015732109547,
+   "per_family_net": {
+    "cond_recolor": -1,
+    "geom": -1,
+    "panel_mirror": -8,
+    "repeat_k": -3,
+    "select_crop": -7,
+    "seq2": 2
+   },
+   "worst_family_net": -8,
+   "p_holm": 0.0168
+  },
+  "unfamiliar_A4_vs_A5": {
+   "a": "meta_A4@24",
+   "b": "meta_A5@matched",
+   "metric": "qvote",
+   "n": 300,
+   "acc_a": 0.0333,
+   "acc_b": 0.0633,
+   "delta_points": -3.0,
+   "gains": 3,
+   "regressions": 12,
+   "p": 0.03515625,
+   "per_family_net": {
+    "cond_global": -7,
+    "dilate_k": 0,
+    "odd_one_out": -2
+   },
+   "worst_family_net": -7,
+   "p_holm": 0.2109
+  },
+  "equal_exposure_A4_vs_A5eq": {
+   "a": "A4@24",
+   "b": "A5eq@24",
+   "metric": "qvote",
+   "n": 1380,
+   "acc_a": 0.6964,
+   "acc_b": 0.6899,
+   "delta_points": 0.65,
+   "gains": 27,
+   "regressions": 18,
+   "p": 0.23269319190831084,
+   "per_family_net": {
+    "boolean": 1,
+    "colmap": 0,
+    "cond_recolor": 0,
+    "count_bar": 2,
+    "exemplar": -2,
+    "fill_enclosed": 0,
+    "geom": 0,
+    "gravity": 1,
+    "legend": 0,
+    "objwise": 1,
+    "objwise2": 3,
+    "outline": 0,
+    "panel_mirror": 4,
+    "periodic": 0,
+    "propagate_short": 0,
+    "ray_border": 0,
+    "repeat_k": -2,
+    "scale": 0,
+    "select_crop": 0,
+    "select_pred": -1,
+    "seq2": 2,
+    "sym_complete": 0,
+    "translate": 0
+   },
+   "worst_family_net": -2,
+   "p_holm": 1.0
+  },
+  "memory_use_shuffled": {
+   "a": "A4@8",
+   "b": "A4@8_shuffled",
+   "metric": "qvote",
+   "n": 1380,
+   "acc_a": 0.6739,
+   "acc_b": 0.6754,
+   "delta_points": -0.14,
+   "gains": 1,
+   "regressions": 3,
+   "p": 0.625,
+   "per_family_net": {
+    "boolean": 0,
+    "colmap": 0,
+    "cond_recolor": 0,
+    "count_bar": 0,
+    "exemplar": 1,
+    "fill_enclosed": 0,
+    "geom": 0,
+    "gravity": 0,
+    "legend": 0,
+    "objwise": 0,
+    "objwise2": 0,
+    "outline": 0,
+    "panel_mirror": 0,
+    "periodic": 0,
+    "propagate_short": 0,
+    "ray_border": 0,
+    "repeat_k": 0,
+    "scale": 0,
+    "select_crop": -1,
+    "select_pred": 0,
+    "seq2": -1,
+    "sym_complete": -1,
+    "translate": 0
+   },
+   "worst_family_net": -1,
+   "p_holm": 1.0
+  },
+  "memory_use_mismatched": {
+   "a": "A4@8",
+   "b": "A4@8_mismatched",
+   "metric": "qvote",
+   "n": 1380,
+   "acc_a": 0.6739,
+   "acc_b": 0.6725,
+   "delta_points": 0.14,
+   "gains": 4,
+   "regressions": 2,
+   "p": 0.6875,
+   "per_family_net": {
+    "boolean": 0,
+    "colmap": 0,
+    "cond_recolor": 0,
+    "count_bar": 2,
+    "exemplar": 1,
+    "fill_enclosed": 0,
+    "geom": 0,
+    "gravity": -1,
+    "legend": 0,
+    "objwise": 0,
+    "objwise2": 0,
+    "outline": 0,
+    "panel_mirror": 0,
+    "periodic": 0,
+    "propagate_short": 0,
+    "ray_border": 0,
+    "repeat_k": 0,
+    "scale": 0,
+    "select_crop": 1,
+    "select_pred": 0,
+    "seq2": -1,
+    "sym_complete": 0,
+    "translate": 0
+   },
+   "worst_family_net": -1,
+   "p_holm": 1.0
+  },
+  "A5b_vs_A5": {
+   "a": "A5b@24",
+   "b": "A5@matched",
+   "metric": "qvote",
+   "n": 1380,
+   "acc_a": 0.7196,
+   "acc_b": 0.7174,
+   "delta_points": 0.22,
+   "gains": 31,
+   "regressions": 28,
+   "p": 0.7948436539828609,
+   "per_family_net": {
+    "boolean": 0,
+    "colmap": -1,
+    "cond_recolor": 6,
+    "count_bar": 1,
+    "exemplar": 5,
+    "fill_enclosed": 0,
+    "geom": 1,
+    "gravity": -1,
+    "legend": 1,
+    "objwise": 0,
+    "objwise2": -1,
+    "outline": 0,
+    "panel_mirror": -3,
+    "periodic": 0,
+    "propagate_short": 0,
+    "ray_border": 0,
+    "repeat_k": -3,
+    "scale": 0,
+    "select_crop": 0,
+    "select_pred": -1,
+    "seq2": 1,
+    "sym_complete": -2,
+    "translate": 0
+   },
+   "worst_family_net": -3,
+   "p_holm": 1.0
+  }
+ }
+}
