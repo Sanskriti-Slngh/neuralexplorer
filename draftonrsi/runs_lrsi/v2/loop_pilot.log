@@ -1,0 +1,8 @@
+[A0] timing: 0.885 s per optimiser step (1 supervision step(s) each)
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi_lrsi/draftonrsi/scripts/lrsi_v2_loop_pilot.py", line 184, in <module>
+    main()
+  File "/Users/sanskritisingh/experiments/exp2/draftonrsi_lrsi/draftonrsi/scripts/lrsi_v2_loop_pilot.py", line 153, in main
+    (d / "analysis_ema_sup%d.json" % sup).write_text(json.dumps(an))
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+TypeError: unsupported operand type(s) for %: 'PosixPath' and 'int'

@@ -114,3 +114,9 @@ All arms fine-tune from the preserved 5-pass checkpoint on ARC-Mini `base`, with
   - for success, the preregistered guards: not more than 3 items below A0; pairing gaps ≥ 0.10; valid ≥ 0.95; Q AUROC ≥ 0.85.
 - **Outputs:** `runs_lrsi/v2/loop_pilot/<arm>/`. The baseline (`runs_lrsi/v2/v1/`) is only read; its hashes are recorded (`base_v2_c.pt` cd6a8a0c…, `last.pt` 70b739db…) and are rechecked after the pilot.
 - **Budget:** v2 Mac ledger, cumulative cap = ledger total at launch + 5,700 s (1.5 h plus 10 minutes of margin). Each arm runs under `budget.guarded` with AC power required.
+
+**Pilot launch notes (2027-01-01, before any completed arm):**
+- **Tests:** 67 passed on battery under the user's approval (43 s).
+- **First launch crashed in A0 at its first probe** (750 supervision steps): a path-formatting bug in the result writer (`d / "…%d" % n`). The crash was charged at 711.1 s; no arm completed. The probe data it had written are kept in `runs_lrsi/v2/loop_pilot_crashed_A0/` and are not used. A0 restarts from the identical start. The reporting code was checked on the real analysis structure of the baseline before the relaunch.
+- **Reporting note, added before any pilot result:** the preregistered "corrections at the halting step against loop 2" counts an item that halts *at loop 1* with a right answer and is wrong at loop 2 as a "correction". That is not a later-loop improvement; the baseline has one such item (halting step: 1 correction, 1 regression; against loop 16: 0 corrections, 3 regressions). The preregistered counts remain the criterion. A variant counting only items whose halting step is after loop 2 is reported beside them, and labelled.
+- **Measured A0 step time on the Mac:** 0.885 s per optimiser step at batch 64.

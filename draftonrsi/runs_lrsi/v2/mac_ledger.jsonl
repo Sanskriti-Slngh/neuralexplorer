@@ -21,3 +21,9 @@
 {"t": "2027-01-01T15:35:26", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t68%; discharging; 5:55 remaining present: true", "note": "user-approved run on battery"}
 {"t": "2027-01-01T15:35:26", "stage": "loop_analysis_start", "s": 0.0, "open": "loop_analysis@1798846526340132000", "reserve": 600.0, "note": "rerun after the float64-on-MPS fix; user approved running on battery"}
 {"t": "2027-01-01T15:36:20", "stage": "loop_analysis", "s": 54.5, "closes": "loop_analysis@1798846526340132000", "status": "ok", "rc": 0}
+{"t": "2027-01-01T16:11:08", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t62%; discharging; 6:07 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T16:11:08", "stage": "loop_pilot_tests_start", "s": 0.0, "open": "loop_pilot_tests@1798848668290637000", "reserve": 240.0, "note": "pilot tests (v2 + S1 + S0 static); user approved battery"}
+{"t": "2027-01-01T16:11:51", "stage": "loop_pilot_tests", "s": 43.5, "closes": "loop_pilot_tests@1798848668290637000", "status": "ok", "result": "67 passed, 1 warning in 43.04s"}
+{"t": "2027-01-01T16:12:01", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t61%; discharging; 5:47 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T16:12:01", "stage": "loop_pilot_A0_start", "s": 0.0, "open": "loop_pilot_A0@1798848721780501000", "reserve": 2400.0, "objective": "base"}
+{"t": "2027-01-01T16:23:52", "stage": "loop_pilot_A0", "s": 711.1, "closes": "loop_pilot_A0@1798848721780501000", "status": "crashed: TypeError: unsupported operand type(s) for %: 'PosixPath' and 'int'"}

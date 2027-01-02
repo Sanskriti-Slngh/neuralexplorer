@@ -150,7 +150,7 @@ def main():
                             stopped = f"halting-step exact more than 5 items below A0 at supervision step {sup}"
                     probes.append(pr)
                     (d / "probes.json").write_text(json.dumps(probes, indent=1))
-                    (d / "analysis_ema_sup%d.json" % sup).write_text(json.dumps(an))
+                    (d / ("analysis_ema_sup%d.json" % sup)).write_text(json.dumps(an))
                     c = pr["ema"]["combined_128"]["halt"]
                     print(f"[{arm}] probe sup {sup}: fam halt {pr['ema']['familiar']['exact_at_halt']:.3f} val halt "
                           f"{pr['ema']['heldout_familiar_rule']['exact_at_halt']:.3f} corrections/regressions (halt, 128) "
