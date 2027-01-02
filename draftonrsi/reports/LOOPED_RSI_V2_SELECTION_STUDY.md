@@ -1,0 +1,121 @@
+# View-selection study: read-only analysis and a proposed learned-selector experiment (2027-01-01)
+
+**Status:**
+- The analysis is read-only over the recorded predictions of experiments 1–3 (`scripts/lrsi_v2_selection_analysis.py` → `runs_lrsi/v2/selection_analysis.json`; about 1 s of CPU, no model run).
+- The selector experiment is **proposed only**: no training, no GPU. Experiments 4–5 stay pending.
+
+**Setting:**
+- The 8-views × 2-loops strategy on all 1,380 `base_val` tasks. Candidates are the distinct loop-2 answers of the 8 views.
+- **Oracle (some candidate correct) 0.655; vote 0.557; gap 0.098** (135 tasks).
+- **Task types:**
+  - all candidates wrong: 476 (34%), which no selector can fix;
+  - a single candidate that is correct: 384 (28%);
+  - **mixed**, with at least one correct and one wrong candidate: 520 (38%). Only these can be helped by selection.
+- All features are label-free (computable at deployment). Rules R0–R7 were fixed before looking at results. The per-family rule choice is 2-fold cross-validated over tasks.
+
+## 1. Within-task confidence ranking (on the 520 mixed tasks)
+
+| feature of a candidate | within-task AUROC (correct against wrong candidates) | picks a correct candidate (top-1) |
+|---|---|---|
+| **q-weighted vote** (Σ σ(q) over its views) | **0.871** | **0.787** |
+| support over the 16 (view, loop ≤ 2) predictions | 0.843 | 0.756 |
+| max q at loop 2 | 0.843 | 0.721 |
+| stability-weighted vote | 0.838 | 0.744 |
+| vote count | 0.831 | 0.740 |
+| mean q at loop 2 / loop 1 | 0.734 / 0.728 | 0.577 / 0.575 |
+| loop-1 → loop-2 stability | 0.633 | 0.508 |
+| confidence change q₂ − q₁ | 0.628 | 0.458 |
+| long-run stability over 16 loops (needs 8× the compute; reference only) | 0.640 | 0.498 |
+
+- **Reading:** correctness *is* predictable within a task. **Agreement weighted by confidence** is the best label-free ranker (AUROC 0.87). Confidence alone is weaker when averaged (0.73), and better as a maximum (0.84).
+- **Stability and confidence change carry little** (0.63), and long-run stability over 16 loops adds nothing, consistent with the loops being frozen.
+
+## 2. Where the correct answer sits when the vote is wrong (135 tasks)
+- **Unique answer** (given by one view only): **52 (39%)**.
+- **Second most common:** **51 (38%)**.
+- **Tied with the winner** (lost the tie-break): **32 (24%)**.
+- **Correct candidate's vote count:** 1 view 64, 2 views 46, 3 views 20, 4 views 5. The winner often has 4–6 votes.
+- So the correct answer is usually a minority, not a near-miss. Better tie-breaking alone could fix up to 24% of the gap.
+
+## 3. Trajectory stability, confidence change, agreement
+- Across all candidates, pooled over tasks, AUROC: q-weighted vote 0.952, support 0.919, count 0.910, max q 0.931, stability 0.772, Δq 0.678.
+- **Within tasks** (what selection needs; §1): **agreement and max confidence predict correctness; stability and confidence change barely do.**
+
+## 4. Do different families need different selection rules?
+- **Descriptively, the best rule differs by family:**
+  - q-weighted vote is best for sym_complete (0.42 → 0.63) and colmap;
+  - max-q is best for count_bar, exemplar, panel_mirror and boolean (0.88 → 1.00);
+  - support is best for select_crop, select_pred and objwise.
+- **But choosing the rule per family, cross-validated, gives 0.571** (32 gained / 13 lost against the vote, p = 0.007). That recovers 14.1% of the gap, **no better than the single q-weighted rule** (17.8%).
+- **With 60 tasks per family, family-specific rules do not beat one shared rule out of sample.** Families differ mainly in **oracle headroom:**
+  - count_bar 0.43 against 0.73, sym_complete, colmap, exemplar and select_crop: large;
+  - seq2, legend, repeat_k and cond_recolor: none, since the right answer is never generated.
+
+## 5. How much of the 9.8-point gap simple deployable rules recover
+
+| rule (fixed in advance) | accuracy | share of gap recovered | against vote (gained / lost, p) |
+|---|---|---|---|
+| R0 vote | 0.557 | 0 | — |
+| **R3 q-weighted vote** | **0.575** | **17.8%** | **39 / 15, p = 0.0015** |
+| R4 support over loops 1–2 | 0.563 | 5.9% | 18 / 10, p = 0.18 |
+| R5 vote, then mean q | 0.560 | 3.0% | 11 / 7, p = 0.48 |
+| R6 stability-weighted vote | 0.559 | 1.5% | 10 / 8 |
+| R7 vote if repeated, else max q | 0.560 | 3.0% | 11 / 7 |
+| R2 max of max q | 0.550 | −7% | 48 / 58 |
+| R1 max of mean q | 0.496 | −63% | 50 / 135 |
+| per-family rule choice (2-fold CV) | 0.571 | 14.1% | 32 / 13, p = 0.007 |
+
+- **Reading:** simple rules recover **at most about 18%** of the gap (+1.7 points). Confidence on its own *hurts* (R1): it is informative only when combined with agreement.
+
+## 6. Could demonstration consistency give label-free feedback for a selector?
+- **Available now** (identity view, the 373 experiment-3 tasks, before refinement; not a random sample):
+  - the share of visible demonstrations the model reproduces hold-one-out predicts query correctness with **AUROC 0.81**; negative demonstration loss gives 0.81. On the same tasks, q gives 0.87;
+  - **P(query correct | all 3 demonstrations reproduced) = 0.75** (n = 51), against **0.22** otherwise.
+- **Reading:** demonstration consistency is a strong *task-level* correctness signal computed from visible data only, with no query label. It comes close to the learned Q-head without being trained for it.
+- **Not yet measured:** whether it discriminates *between views within a task*, which is what selection needs. That requires running the hold-one-out demonstrations under each of the 8 views, about 7 Mac minutes of inference (§7, step 0).
+- **Why it matters for learning:** it provides **labels without query labels.** Each visible demonstration can be treated as a pseudo-query (context = the other demonstrations), with its known output labelling the candidates. That is a self-supervised training signal available at deployment.
+
+---
+
+## 7. Proposed learned-selector experiment (for review; nothing run)
+
+**Selector S_ω:** a small permutation-invariant scorer over a task's candidates: a 2-layer MLP on per-candidate features, then a softmax within the task. It chooses top-1 and top-2 answers. It adds about 10⁴ parameters and does not touch the base model.
+
+**Candidate features (label-free):**
+- those of §1: count, q statistics at loops 1 and 2, Δq, stability, support, the identity flag;
+- **per-view demonstration consistency** (the hold-one-out exactness and loss of each view's reasoning on the visible demonstrations, aggregated over the views giving the candidate);
+- cheap **task-consistency checks** on the candidate grid: an output shape consistent with the demonstrations' input → output shape relation, and colours that appear in the demonstration outputs or the query input.
+
+**Training regimes** (two, compared; this is the RSI-relevant comparison):
+- **S-sup:** query labels of ARC-Mini **`base` training tasks** (legitimate training labels). A fixed sample of 3,000 `base` tasks, with candidates generated by the 5-pass model exactly as at evaluation.
+- **S-demo:** **no query labels at all.** Episodes are built from visible demonstrations only: each demonstration becomes the target, the others the context, and candidates are labelled by the known demonstration output. This signal is available at deployment on any task.
+- **Caveat:** `base` tasks were seen in pretraining, so S-sup's candidate distribution is more accurate than `base_val`'s. S-demo sees each task's own difficulty. This shift is one reason to compare the two.
+
+**Independent evaluation:**
+- All 1,380 `base_val` tasks, **never used for training, tuning or model selection**. S_ω's hyperparameters are fixed in advance and early stopping uses a held-out part of the `base` tasks.
+- Reported per family and per level. Paired McNemar against the vote and against R3.
+
+**Matched-compute controls:**
+1. **Same candidates, no extra compute:** R0 vote, R3 q-weighted vote, a random candidate, and the oracle.
+2. **Same extra compute spent on more views:** per-view demonstration consistency costs about 3 demonstrations × 8 views × 2 loops, roughly 3× the 8×2 query pass. The control spends that measured wall time on more views instead (for example 24–32 views × 2 loops, with R0 and R3). If more views are as good, the selector is not worth its compute.
+3. **Ablations:** S-sup and S-demo without the demonstration-consistency features, and without the task-consistency features.
+
+**Success (fixed before any run):**
+- S_ω recovers **≥ 35% of the gap** (≥ +3.4 points over the vote) on `base_val`, with p < 0.05;
+- **and** it beats both R3 and the more-views control at matched measured wall time;
+- **and** no family is worse than the vote by more than 2 tasks net.
+- The S-demo result is reported whether or not S-sup succeeds. If no version passes: "not demonstrated under the tested conditions".
+
+**Steps and Mac compute (estimates; no GPU):**
+- **Step 0, read-only:** per-view hold-one-out demonstration consistency on all 1,380 `base_val` tasks (about 7 min). This answers §6 *within task* before anything is trained.
+- **Step 1:** candidates and features for 3,000 `base` tasks (query and demonstrations, about 20 min).
+- **Step 2:** train S-sup and S-demo (seconds to minutes, CPU).
+- **Step 3:** the more-views control on `base_val` (about 6 min).
+- **Total about 35–40 Mac minutes**, under a ledger-anchored cap as before.
+
+## 8. Pathway to persistent self-improvement
+- **The selector as the first self-improving component:** S_ω is a small, separate, persistent module. S-demo's training signal (demonstration hold-one-out correctness) is **label-free and available on every new task**. Its weights can therefore be **updated online after each task**: the visible demonstrations give new labelled episodes.
+- **Each update is a candidate persistent edit.** It is accepted only if the **separate-process verifier** (required before S2) confirms it on held-out demonstrations in the V/E roles, and it is committed through the S0 `VersionStore` with exact revert. That is the smallest complete instance of the RSI loop: propose an edit from experience, verify it independently, persist it.
+- **First self-improvement test:** a frozen S-demo selector against an online-updated one, on a stream of `base_val` tasks in a fixed order, with accuracy on *future* tasks (never on tasks already used for updates). This is the design's N2-style comparison at small scale.
+- **Toward the improvement head:** the selector's outputs (which views are right, which families are never generated, where demonstration consistency fails) become inputs for the learned improvement head (experiment 6), which proposes edits to the *base model*.
+- **Constraint:** D5 (no pseudo-labels into base-model training) stays in force unless you change it. Selector learning uses demonstration labels, which are real visible labels, not pseudo-labels of queries.

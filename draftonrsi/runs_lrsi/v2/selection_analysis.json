@@ -1,0 +1,439 @@
+{
+ "n_tasks": 1380,
+ "strategy": "8x2",
+ "oracle_final": 0.6551,
+ "vote": 0.5572,
+ "gap": 0.0978,
+ "n_mixed_tasks": 520,
+ "n_tasks_by_type": {
+  "all_candidates_wrong": 476,
+  "single_correct_candidate_only": 384,
+  "mixed": 520
+ },
+ "within_task_feature_ranking_mixed": {
+  "count": {
+   "within_task_auroc": 0.8309,
+   "top1_on_mixed": 0.7404
+  },
+  "mean_q2": {
+   "within_task_auroc": 0.7343,
+   "top1_on_mixed": 0.5769
+  },
+  "max_q2": {
+   "within_task_auroc": 0.843,
+   "top1_on_mixed": 0.7212
+  },
+  "mean_q1": {
+   "within_task_auroc": 0.7282,
+   "top1_on_mixed": 0.575
+  },
+  "dq": {
+   "within_task_auroc": 0.6278,
+   "top1_on_mixed": 0.4577
+  },
+  "stab12": {
+   "within_task_auroc": 0.6326,
+   "top1_on_mixed": 0.5077
+  },
+  "support": {
+   "within_task_auroc": 0.843,
+   "top1_on_mixed": 0.7558
+  },
+  "qvote": {
+   "within_task_auroc": 0.8705,
+   "top1_on_mixed": 0.7865
+  },
+  "stabvote": {
+   "within_task_auroc": 0.8384,
+   "top1_on_mixed": 0.7442
+  },
+  "longrun_ref": {
+   "within_task_auroc": 0.6404,
+   "top1_on_mixed": 0.4981
+  }
+ },
+ "pooled_candidate_auroc_all_tasks": {
+  "count": 0.9096,
+  "mean_q2": 0.9111,
+  "max_q2": 0.9312,
+  "mean_q1": 0.9054,
+  "dq": 0.6776,
+  "stab12": 0.7715,
+  "support": 0.919,
+  "qvote": 0.9519,
+  "stabvote": 0.9174,
+  "longrun_ref": 0.7544
+ },
+ "vote_misses": {
+  "n": 135,
+  "correct_candidate_position": {
+   "unique_answer": 52,
+   "second_most_common": 51,
+   "tied_with_winner": 32
+  },
+  "winner_count_dist": {
+   "2": 27,
+   "3": 21,
+   "6": 14,
+   "1": 12,
+   "5": 24,
+   "4": 33,
+   "7": 4
+  },
+  "correct_count_dist": {
+   "1": 64,
+   "2": 46,
+   "3": 20,
+   "4": 5
+  }
+ },
+ "rules": {
+  "R0_vote": {
+   "accuracy": 0.5572,
+   "gap_recovered": 0.0,
+   "vs_vote": {
+    "gained": 0,
+    "lost": 0,
+    "p_mcnemar": 1.0
+   }
+  },
+  "R1_max_mean_q": {
+   "accuracy": 0.4957,
+   "gap_recovered": -0.63,
+   "vs_vote": {
+    "gained": 50,
+    "lost": 135,
+    "p_mcnemar": 0.0
+   }
+  },
+  "R2_max_max_q": {
+   "accuracy": 0.55,
+   "gap_recovered": -0.074,
+   "vs_vote": {
+    "gained": 48,
+    "lost": 58,
+    "p_mcnemar": 0.3821
+   }
+  },
+  "R3_q_weighted_vote": {
+   "accuracy": 0.5746,
+   "gap_recovered": 0.178,
+   "vs_vote": {
+    "gained": 39,
+    "lost": 15,
+    "p_mcnemar": 0.0015
+   }
+  },
+  "R4_support_loops12": {
+   "accuracy": 0.563,
+   "gap_recovered": 0.059,
+   "vs_vote": {
+    "gained": 18,
+    "lost": 10,
+    "p_mcnemar": 0.1849
+   }
+  },
+  "R5_vote_then_q": {
+   "accuracy": 0.5601,
+   "gap_recovered": 0.03,
+   "vs_vote": {
+    "gained": 11,
+    "lost": 7,
+    "p_mcnemar": 0.4807
+   }
+  },
+  "R6_stability_weighted_vote": {
+   "accuracy": 0.5587,
+   "gap_recovered": 0.015,
+   "vs_vote": {
+    "gained": 10,
+    "lost": 8,
+    "p_mcnemar": 0.8145
+   }
+  },
+  "R7_vote_if_repeated_else_q": {
+   "accuracy": 0.5601,
+   "gap_recovered": 0.03,
+   "vs_vote": {
+    "gained": 11,
+    "lost": 7,
+    "p_mcnemar": 0.4807
+   }
+  }
+ },
+ "per_family_rule_accuracy": {
+  "boolean": {
+   "R0_vote": 0.8833,
+   "R1_max_mean_q": 0.9833,
+   "R2_max_max_q": 1.0,
+   "R3_q_weighted_vote": 0.9167,
+   "R4_support_loops12": 0.9,
+   "R5_vote_then_q": 0.9,
+   "R6_stability_weighted_vote": 0.9,
+   "R7_vote_if_repeated_else_q": 0.9,
+   "oracle": 1.0
+  },
+  "colmap": {
+   "R0_vote": 0.4333,
+   "R1_max_mean_q": 0.2833,
+   "R2_max_max_q": 0.35,
+   "R3_q_weighted_vote": 0.4667,
+   "R4_support_loops12": 0.4667,
+   "R5_vote_then_q": 0.4333,
+   "R6_stability_weighted_vote": 0.4333,
+   "R7_vote_if_repeated_else_q": 0.4333,
+   "oracle": 0.7
+  },
+  "cond_recolor": {
+   "R0_vote": 0.0,
+   "R1_max_mean_q": 0.0167,
+   "R2_max_max_q": 0.0,
+   "R3_q_weighted_vote": 0.0,
+   "R4_support_loops12": 0.0,
+   "R5_vote_then_q": 0.0,
+   "R6_stability_weighted_vote": 0.0,
+   "R7_vote_if_repeated_else_q": 0.0,
+   "oracle": 0.0667
+  },
+  "count_bar": {
+   "R0_vote": 0.4333,
+   "R1_max_mean_q": 0.3333,
+   "R2_max_max_q": 0.45,
+   "R3_q_weighted_vote": 0.4333,
+   "R4_support_loops12": 0.4333,
+   "R5_vote_then_q": 0.4333,
+   "R6_stability_weighted_vote": 0.4333,
+   "R7_vote_if_repeated_else_q": 0.4333,
+   "oracle": 0.7333
+  },
+  "exemplar": {
+   "R0_vote": 0.2667,
+   "R1_max_mean_q": 0.2667,
+   "R2_max_max_q": 0.35,
+   "R3_q_weighted_vote": 0.35,
+   "R4_support_loops12": 0.3333,
+   "R5_vote_then_q": 0.2667,
+   "R6_stability_weighted_vote": 0.3,
+   "R7_vote_if_repeated_else_q": 0.2667,
+   "oracle": 0.4667
+  },
+  "fill_enclosed": {
+   "R0_vote": 1.0,
+   "R1_max_mean_q": 0.9833,
+   "R2_max_max_q": 0.9833,
+   "R3_q_weighted_vote": 1.0,
+   "R4_support_loops12": 1.0,
+   "R5_vote_then_q": 1.0,
+   "R6_stability_weighted_vote": 1.0,
+   "R7_vote_if_repeated_else_q": 1.0,
+   "oracle": 1.0
+  },
+  "geom": {
+   "R0_vote": 0.1333,
+   "R1_max_mean_q": 0.1667,
+   "R2_max_max_q": 0.1667,
+   "R3_q_weighted_vote": 0.1667,
+   "R4_support_loops12": 0.1333,
+   "R5_vote_then_q": 0.1333,
+   "R6_stability_weighted_vote": 0.1333,
+   "R7_vote_if_repeated_else_q": 0.1333,
+   "oracle": 0.2167
+  },
+  "gravity": {
+   "R0_vote": 0.55,
+   "R1_max_mean_q": 0.5,
+   "R2_max_max_q": 0.5333,
+   "R3_q_weighted_vote": 0.5333,
+   "R4_support_loops12": 0.5167,
+   "R5_vote_then_q": 0.55,
+   "R6_stability_weighted_vote": 0.5333,
+   "R7_vote_if_repeated_else_q": 0.55,
+   "oracle": 0.6333
+  },
+  "legend": {
+   "R0_vote": 0.35,
+   "R1_max_mean_q": 0.3333,
+   "R2_max_max_q": 0.35,
+   "R3_q_weighted_vote": 0.35,
+   "R4_support_loops12": 0.35,
+   "R5_vote_then_q": 0.35,
+   "R6_stability_weighted_vote": 0.35,
+   "R7_vote_if_repeated_else_q": 0.35,
+   "oracle": 0.3667
+  },
+  "objwise": {
+   "R0_vote": 0.6667,
+   "R1_max_mean_q": 0.5667,
+   "R2_max_max_q": 0.6167,
+   "R3_q_weighted_vote": 0.6833,
+   "R4_support_loops12": 0.7,
+   "R5_vote_then_q": 0.6667,
+   "R6_stability_weighted_vote": 0.6833,
+   "R7_vote_if_repeated_else_q": 0.6667,
+   "oracle": 0.7667
+  },
+  "objwise2": {
+   "R0_vote": 0.8833,
+   "R1_max_mean_q": 0.7167,
+   "R2_max_max_q": 0.7833,
+   "R3_q_weighted_vote": 0.85,
+   "R4_support_loops12": 0.85,
+   "R5_vote_then_q": 0.8667,
+   "R6_stability_weighted_vote": 0.85,
+   "R7_vote_if_repeated_else_q": 0.8667,
+   "oracle": 0.9333
+  },
+  "outline": {
+   "R0_vote": 1.0,
+   "R1_max_mean_q": 0.8333,
+   "R2_max_max_q": 0.9833,
+   "R3_q_weighted_vote": 1.0,
+   "R4_support_loops12": 1.0,
+   "R5_vote_then_q": 1.0,
+   "R6_stability_weighted_vote": 1.0,
+   "R7_vote_if_repeated_else_q": 1.0,
+   "oracle": 1.0
+  },
+  "panel_mirror": {
+   "R0_vote": 0.25,
+   "R1_max_mean_q": 0.1833,
+   "R2_max_max_q": 0.3,
+   "R3_q_weighted_vote": 0.2833,
+   "R4_support_loops12": 0.2833,
+   "R5_vote_then_q": 0.2833,
+   "R6_stability_weighted_vote": 0.2667,
+   "R7_vote_if_repeated_else_q": 0.2833,
+   "oracle": 0.4
+  },
+  "periodic": {
+   "R0_vote": 1.0,
+   "R1_max_mean_q": 0.8167,
+   "R2_max_max_q": 0.9,
+   "R3_q_weighted_vote": 1.0,
+   "R4_support_loops12": 1.0,
+   "R5_vote_then_q": 1.0,
+   "R6_stability_weighted_vote": 1.0,
+   "R7_vote_if_repeated_else_q": 1.0,
+   "oracle": 1.0
+  },
+  "propagate_short": {
+   "R0_vote": 0.7833,
+   "R1_max_mean_q": 0.7,
+   "R2_max_max_q": 0.7667,
+   "R3_q_weighted_vote": 0.8,
+   "R4_support_loops12": 0.7833,
+   "R5_vote_then_q": 0.8,
+   "R6_stability_weighted_vote": 0.7833,
+   "R7_vote_if_repeated_else_q": 0.8,
+   "oracle": 0.85
+  },
+  "ray_border": {
+   "R0_vote": 0.7,
+   "R1_max_mean_q": 0.5833,
+   "R2_max_max_q": 0.6667,
+   "R3_q_weighted_vote": 0.6833,
+   "R4_support_loops12": 0.6833,
+   "R5_vote_then_q": 0.6833,
+   "R6_stability_weighted_vote": 0.6833,
+   "R7_vote_if_repeated_else_q": 0.6833,
+   "oracle": 0.7
+  },
+  "repeat_k": {
+   "R0_vote": 0.0,
+   "R1_max_mean_q": 0.0167,
+   "R2_max_max_q": 0.0167,
+   "R3_q_weighted_vote": 0.0167,
+   "R4_support_loops12": 0.0,
+   "R5_vote_then_q": 0.0167,
+   "R6_stability_weighted_vote": 0.0,
+   "R7_vote_if_repeated_else_q": 0.0167,
+   "oracle": 0.0167
+  },
+  "scale": {
+   "R0_vote": 0.9833,
+   "R1_max_mean_q": 0.95,
+   "R2_max_max_q": 0.9833,
+   "R3_q_weighted_vote": 0.9833,
+   "R4_support_loops12": 0.9833,
+   "R5_vote_then_q": 0.9833,
+   "R6_stability_weighted_vote": 0.9833,
+   "R7_vote_if_repeated_else_q": 0.9833,
+   "oracle": 1.0
+  },
+  "select_crop": {
+   "R0_vote": 0.2333,
+   "R1_max_mean_q": 0.1333,
+   "R2_max_max_q": 0.1833,
+   "R3_q_weighted_vote": 0.2333,
+   "R4_support_loops12": 0.25,
+   "R5_vote_then_q": 0.25,
+   "R6_stability_weighted_vote": 0.25,
+   "R7_vote_if_repeated_else_q": 0.25,
+   "oracle": 0.4167
+  },
+  "select_pred": {
+   "R0_vote": 0.7333,
+   "R1_max_mean_q": 0.55,
+   "R2_max_max_q": 0.6333,
+   "R3_q_weighted_vote": 0.7167,
+   "R4_support_loops12": 0.75,
+   "R5_vote_then_q": 0.7,
+   "R6_stability_weighted_vote": 0.7333,
+   "R7_vote_if_repeated_else_q": 0.7,
+   "oracle": 0.8833
+  },
+  "seq2": {
+   "R0_vote": 0.1833,
+   "R1_max_mean_q": 0.1,
+   "R2_max_max_q": 0.1667,
+   "R3_q_weighted_vote": 0.1833,
+   "R4_support_loops12": 0.1667,
+   "R5_vote_then_q": 0.1833,
+   "R6_stability_weighted_vote": 0.1667,
+   "R7_vote_if_repeated_else_q": 0.1833,
+   "oracle": 0.1833
+  },
+  "sym_complete": {
+   "R0_vote": 0.4167,
+   "R1_max_mean_q": 0.5833,
+   "R2_max_max_q": 0.55,
+   "R3_q_weighted_vote": 0.6333,
+   "R4_support_loops12": 0.4333,
+   "R5_vote_then_q": 0.45,
+   "R6_stability_weighted_vote": 0.4333,
+   "R7_vote_if_repeated_else_q": 0.45,
+   "oracle": 0.7333
+  },
+  "translate": {
+   "R0_vote": 0.9333,
+   "R1_max_mean_q": 0.8,
+   "R2_max_max_q": 0.9167,
+   "R3_q_weighted_vote": 0.9333,
+   "R4_support_loops12": 0.9333,
+   "R5_vote_then_q": 0.9333,
+   "R6_stability_weighted_vote": 0.9333,
+   "R7_vote_if_repeated_else_q": 0.9333,
+   "oracle": 1.0
+  }
+ },
+ "per_family_rule_choice_cv": {
+  "accuracy": 0.571,
+  "gap_recovered": 0.141,
+  "vs_vote": {
+   "gained": 32,
+   "lost": 13,
+   "p_mcnemar": 0.0066
+  },
+  "note": "2-fold over tasks; the rule is chosen per family on one fold and scored on the other"
+ },
+ "demo_consistency_identity_view": {
+  "n_tasks": 373,
+  "note": "373 experiment-3 tasks (271 uncertain + 102 confident, so not a random sample); identity view only",
+  "auroc_demo_exact_for_query_exact": 0.8134,
+  "auroc_neg_demo_loss_for_query_exact": 0.8113,
+  "auroc_q_for_query_exact_same_tasks": 0.8664,
+  "p_query_exact_if_all_demos_reproduced": 0.7451,
+  "p_query_exact_otherwise": 0.2174,
+  "n_all_demos_reproduced": 51
+ }
+}
