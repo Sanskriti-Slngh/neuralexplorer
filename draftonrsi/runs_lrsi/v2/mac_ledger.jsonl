@@ -43,3 +43,6 @@
 {"t": "2027-01-01T18:29:57", "stage": "eval_full_phaseT", "s": 73.1, "closes": "eval_full_phaseT@1798856924431905000", "status": "ok", "timing": {"1x16": {"s_per_task": 0.1313, "relative_to_1x16": 1.0}, "2x8": {"s_per_task": 0.1094, "relative_to_1x16": 0.833}, "4x4": {"s_per_task": 0.0989, "relative_to_1x16": 0.753}, "8x2": {"s_per_task": 0.0978, "relative_to_1x16": 0.745}, "8x16": {"s_per_task": 0.7043, "relative_to_1x16": 5.364}, "n_tasks": 64, "note": "wall time on the Mac (MPS), single process; includes the encoder pass per view"}}
 {"t": "2027-01-01T18:29:57", "stage": "eval_full_phaseB_start", "s": 0.0, "open": "eval_full_phaseB@1798856997519506000", "reserve": 1669.9}
 {"t": "2027-01-01T18:40:52", "stage": "eval_full_phaseB", "s": 654.9, "closes": "eval_full_phaseB@1798856997519506000", "status": "ok", "phaseB_done": 373, "phaseB_selected": 373}
+{"t": "2027-01-01T19:03:57", "stage": "selection_step0_budget", "s": 0.0, "cap_abs": 7833.6, "note": "user-approved 600 Mac-s (step 0, read-only)"}
+{"t": "2027-01-01T19:03:58", "stage": "selection_step0_start", "s": 0.0, "open": "selection_step0@1798859038104358000", "reserve": 600.0}
+{"t": "2027-01-01T19:11:44", "stage": "selection_step0", "s": 466.8, "closes": "selection_step0@1798859038104358000", "status": "ok", "done": 1380}

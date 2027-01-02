@@ -1,0 +1,10 @@
+{
+ "s_per_task": {
+  "query_8x2": 0.1093,
+  "query_16x2": 0.1902,
+  "query_32x2": 0.3731,
+  "demo_consistency_8x2": 0.2923
+ },
+ "n_tasks": 32,
+ "device": "mps"
+}

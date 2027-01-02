@@ -139,3 +139,58 @@
 4. **Overturns:** on tasks where the vote is right, how many each rule changes to a wrong answer. Reported as gained / lost against the vote and against R3, with McNemar tests.
 5. Loss against exactness: AUROC and rule accuracy, dc_loss against dc_exact.
 6. The measured extra seconds per task, and the equivalent number of additional views from the 8 / 16 / 32-view timing curve.
+
+## Step 0: results (2027-01-01)
+**Run:** all 1,380 tasks in **466 of the 600 approved Mac-s** (ledger-anchored cap 7,834 s; ended at 7,700). No training.
+- Each evaluated demonstration was excluded from its own context (asserted for every demonstration).
+- Data: `runs_lrsi/v2/eval_full/demo_consistency.jsonl` (per task: per view and per demonstration, exactness and loss); `demo_consistency_timing.json`.
+- Analysis: `scripts/lrsi_v2_step0_analysis.py` → `runs_lrsi/v2/selection_step0.json`.
+
+**1. Within-task AUROC for candidate correctness** (the 520 mixed tasks; within-task values are only defined where a task has both kinds of candidate):
+
+| feature | within-task AUROC | pooled AUROC, mixed tasks | pooled AUROC, all tasks |
+|---|---|---|---|
+| demonstration exactness (mean over the candidate's views) | 0.649 | 0.669 | 0.834 |
+| −demonstration loss (mean) | 0.680 | 0.622 | 0.812 |
+| demonstration exactness (best view) | 0.731 | 0.734 | 0.866 |
+| **−demonstration loss (best view)** | **0.830** | 0.680 | 0.850 |
+| q-weighted vote (R3), for comparison | **0.871** | 0.872 | 0.952 |
+| vote count, for comparison | 0.831 | 0.878 | 0.910 |
+
+- Pooled values over all tasks are inflated by differences in difficulty *between* tasks. For selection only the within-task column counts.
+
+**2. Information beyond the q-weighted vote:**
+- **Pairs R3 orders wrongly** (183 pairs of a correct and a wrong candidate, the wrong one scored ≥ by R3): −demonstration loss orders **64%** of them correctly; demonstration exactness 44%, with 35% ties.
+- **The preregistered combinations add almost nothing over R3** (all 1,380 tasks):
+
+| rule | accuracy | gap recovered | against vote (gained / lost) | against R3 (gained / lost, p) |
+|---|---|---|---|---|
+| R3 q-weighted vote | 0.5746 | 17.8% | 39 / 15 | — |
+| **R8** R3 × (0.5 + demonstration exactness) | **0.5768** | **20.0%** | 46 / 19 | 10 / 7, p = 0.63 |
+| R8L R3 × exp(−demonstration loss) | 0.5761 | 19.3% | 42 / 16 | 4 / 2, p = 0.69 |
+| R10 / R10L R3, then demonstration tie-break | 0.5746 | 17.8% | 39 / 15 | 0 / 0 |
+| R9 / R9L demonstration first, then R3 | 0.494 / 0.478 | −65% / −82% | 65 / 153, 71 / 181 | 39 / 151, 48 / 182 |
+| demonstration consistency only (exactness / loss) | 0.478 / 0.478 | −81% / −82% | 58 / 167, 71 / 181 | — |
+
+**3. Correct minority answers when the vote is wrong (135 tasks):**
+- The correct candidate has the highest −demonstration loss **strictly in 71 (53%)**. It has the highest demonstration exactness strictly in 49 (36%) and tied in 45.
+- Rules led by demonstration consistency pick the right answer in 58–71 of these 135, against 39 for R3.
+
+**4. Overturned correct answers** (769 tasks where the vote was right):
+- demonstration consistency only: **167 (exactness) and 181 (loss)**; R9 / R9L: 153 / 181;
+- against **15 for R3**, 19 for R8 and 16 for R8L.
+- Demonstration consistency recovers many minority answers, but it overturns far more correct majority answers than it fixes.
+
+**5. Loss against exactness:** demonstration **loss is more informative** than exact demonstration accuracy.
+- Within-task AUROC 0.68 against 0.65 (mean over views), 0.83 against 0.73 (best view).
+- 64% against 44% of R3's misordered pairs.
+- On its own, though, it overturns even more correct answers.
+
+**6. Compute (measured in the same run, 32 tasks, MPS):**
+- The demonstration-consistency pass takes **0.292 s per task, 2.67× the 8×2 query pass** (0.109 s). 16×2 takes 0.190 s and 32×2 0.373 s.
+- At a marginal 0.011 s per extra view, the demonstration pass costs the same as **about 27 additional views** (roughly 35 views × 2 loops in total).
+
+**Reading (no new experiment started):**
+- Demonstration consistency carries **real but mostly redundant** within-task information. Its best form (the best view's leave-one-out loss, AUROC 0.83) is no better than the vote count (0.83) and below the q-weighted vote (0.87).
+- It identifies a correct minority answer in about half of the vote misses, but would overturn about 22–24% of correct answers if used alone. The preregistered combinations add **+0.2 points, not significant** (10 / 7 against R3).
+- At the price of about 27 extra views, the fixed-rule evidence does **not** justify it yet. Whether a *learned* selector could use it nonlinearly, or whether spending the same compute on about 35 views simply does better, is untested. The more-views accuracy has not been measured; only its timing has.
