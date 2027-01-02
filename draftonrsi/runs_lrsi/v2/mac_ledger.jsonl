@@ -88,3 +88,9 @@
 {"t": "2027-01-01T21:28:47", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t100%; discharging; 8:50 remaining present: true", "note": "user-approved run on battery"}
 {"t": "2027-01-01T21:28:47", "stage": "exp45_fresh_data_start", "s": 0.0, "open": "exp45_fresh_data@1798867727849928000", "reserve": 300.0}
 {"t": "2027-01-01T21:28:50", "stage": "exp45_fresh_data", "s": 2.8, "closes": "exp45_fresh_data@1798867727849928000", "status": "ok", "rc": 0}
+{"t": "2027-01-01T23:35:19", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t72%; discharging; 5:18 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T23:35:19", "stage": "exp45_timing_start", "s": 0.0, "open": "exp45_timing@1798875319898556000", "reserve": 4148.1}
+{"t": "2027-01-01T23:36:44", "stage": "exp45_timing", "s": 84.6, "closes": "exp45_timing@1798875319898556000", "status": "ok"}
+{"t": "2027-01-01T23:36:45", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t70%; discharging; 4:58 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T23:36:45", "stage": "exp45_freeze_start", "s": 0.0, "open": "exp45_freeze@1798875405570881000", "reserve": 4063.5}
+{"t": "2027-01-01T23:36:45", "stage": "exp45_freeze", "s": 0.0, "closes": "exp45_freeze@1798875405570881000", "status": "ok"}

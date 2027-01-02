@@ -1,0 +1,91 @@
+{
+ "checkpoints": {
+  "A4": "539ac3012045f2b228e187c3a409f72404510f1d191865c452ab4b2d24828125",
+  "A5": "e92e41d5c5b647211be6b8b54e674189454e0a175c5468452e135a91e809f3e1",
+  "A5b": "600c24757906e913b5cf4e52efb7b88915f69163bfb3a8b01380461c4304ec99",
+  "A5eq": "d3223546542645ee892736f8475dbade2710ebce31547c627ae1f2b5517f5384"
+ },
+ "train_info": {
+  "4": {
+   "arm": "4",
+   "memory": "demos",
+   "steps_this_run": 8992,
+   "drawn_this_run": 309257,
+   "final_step": 29144,
+   "final_drawn": 769276,
+   "passes_total": 8.3617,
+   "wall_s": 2400.2,
+   "s_per_step": 0.2669,
+   "params_added": 330752
+  },
+  "5": {
+   "arm": "5",
+   "memory": "none",
+   "steps_this_run": 12114,
+   "drawn_this_run": 424197,
+   "final_step": 32266,
+   "final_drawn": 884216,
+   "passes_total": 9.611,
+   "wall_s": 2400.2,
+   "s_per_step": 0.1981,
+   "params_added": 0
+  },
+  "5b": {
+   "arm": "5b",
+   "memory": "query",
+   "steps_this_run": 11200,
+   "drawn_this_run": 392325,
+   "final_step": 31352,
+   "final_drawn": 852344,
+   "passes_total": 9.2646,
+   "wall_s": 2400.4,
+   "s_per_step": 0.2143,
+   "params_added": 330752
+  }
+ },
+ "snapshot": {
+  "step": 29263,
+  "examples_drawn": 769299,
+  "target": 769276
+ },
+ "timing": {
+  "A4": {
+   "8": 0.129,
+   "24": 0.3225,
+   "35": 0.4498
+  },
+  "A5": {
+   "8": 0.0928,
+   "24": 0.2954,
+   "35": 0.4208
+  },
+  "A5b": {
+   "8": 0.0956,
+   "24": 0.3231,
+   "35": 0.4973
+  }
+ },
+ "matched_A5_views_for_A4_24": 27,
+ "matched_A5_views_for_A4_8": 11,
+ "missing_families": [
+  "cond_recolor",
+  "repeat_k",
+  "geom",
+  "select_crop",
+  "seq2",
+  "panel_mirror"
+ ],
+ "primary": "A4 @24 q-weighted vote vs A5 @matched views, base_fresh2, exact; success >= +2.0 points, McNemar p < 0.05, no family below -3 net",
+ "secondary": [
+  "A4@24 vs A5b@24 (q-weighted vote)",
+  "oracle A4@24 vs A5@matched",
+  "single view A4 vs A5",
+  "missing families A4@24 vs A5@matched",
+  "metatrain_fresh A4@24 vs A5@matched",
+  "equal exposure A4@24 vs A5eq@24",
+  "A4@8 vs A4@8 shuffled memory",
+  "A4@8 vs A4@8 mismatched memory",
+  "A5b@24 vs A5@matched"
+ ],
+ "correction": "Holm-Bonferroni over the 9 secondaries, family-wise alpha 0.05"
+}
