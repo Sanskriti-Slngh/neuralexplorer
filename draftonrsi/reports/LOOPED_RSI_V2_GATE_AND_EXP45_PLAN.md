@@ -87,3 +87,20 @@
 | GPU training: arm 4 + arm 5 at 40 minutes each, plus profile, setup and idle | RTX 4090 | about 1.6 h, **about $0.75** (with 5b: about 2.3 h, about $1.05) |
 | evaluation candidates on `base_fresh2`: 2 arms × 1,380 tasks × up to 35 views (+ matched views), 2 loops | Mac | about 25 Mac minutes (with 5b: about 37) |
 | analysis and report | Mac | minutes |
+
+## Result: gate cross-validation (2027-01-01; `runs_lrsi/v2/selector/gate_cv.json`; about 35 s of Mac time on battery, user-approved)
+**Setup:** out-of-fold over 2,300 `selector_train` tasks at 24 views. 275 fixable failures and 682 unfixable. The out-of-fold replacement was correct on 50.9% of fixable tasks.
+
+| method | accuracy | against the q-weighted vote at 25 (matched) | against ranker only | override rate / precision | failure AUROC | fixable vs correct | **fixable vs unfixable** | positive-gain AUROC |
+|---|---|---|---|---|---|---|---|---|
+| q-weighted vote at 25 | 0.5883 | — | — | — | — | — | — | — |
+| ranker only | 0.5926 | +0.43 (31 / 21, p = 0.21) | — | — | — | — | — | — |
+| G0, binary, unfixable masked | 0.5791 | −0.91 (74 / 95, p_holm 0.57) | **−1.35 (47 / 78, p_holm 0.042)** | 32% / 10.8% | 0.939 | 0.938 | **0.373** | 0.709 |
+| G1, three-class | 0.5865 | −0.17 (51 / 55) | −0.61 (27 / 41) | 27% / 9.1% | 0.937 | 0.934 | **0.510** | 0.747 |
+| G2, expected gain | 0.5861 | −0.22 (54 / 59) | −0.65 (32 / 47) | 24% / 10.6% | 0.783 | 0.738 | 0.497 | 0.632 |
+
+- **None is meaningful** by the preregistered rule (≥ +1.0 point over both, Holm p < 0.05 on each).
+- The original gate (G0) is significantly **worse** than ranking alone (p_holm 0.042), confirming the design flaw.
+- Training on all three outcomes (G1) or on the replacement's expected gain (G2) **removes the inversion** (fixable vs unfixable 0.37 → 0.50). But it cannot separate fixable from unfixable failures **above chance**, so it removes G0's harm without adding benefit.
+- Ranking alone remains the best selector, and it is not significantly better than the matched-compute vote. This is consistent with the `base_fresh` result (+1.0, p = 0.098).
+- **Conclusion:** better gate objectives do not recover the selection gap from these features.

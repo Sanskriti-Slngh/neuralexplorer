@@ -27,22 +27,25 @@ def test_zero_init_memory_changes_nothing_at_start(tasks, tmp_path):
         mb = b.train_step()
     assert mb["grad_norm_memory"] > 0 and b.mem.out.weight.abs().sum() > 0      # the memory read learns
 
+def _add(b, kind, t, demos):
+    ctx = V._enc_ctx(demos, augmentations(1, 0)[0], t.bucket)
+    x = torch.tensor(V.encode_grid(t.pairs[-1][0], t.bucket))[None]
+    with torch.no_grad():
+        return V.memory_add(b.model, b.enc, b.mem, kind, x, ctx, torch.ones(1, ctx.shape[1], dtype=torch.bool), t.bucket)
+
 def test_query_memory_ignores_demonstrations(tasks, tmp_path):
     b = tr(tasks, tmp_path / "q", memory="query")
     torch.nn.init.normal_(b.mem.out.weight, 0, 0.1)
-    t, u = tasks[0], tasks[5]; augs = augmentations(2, 0)
-    x = t.pairs[-1][0]
-    r1 = X.gen_eval(b.model, b.enc, b.mem, "query", t.pairs[:-1], x, augs, t.bucket, "cpu")
-    r2 = X.gen_eval(b.model, b.enc, b.mem, "query", t.pairs[:-1], x, augs, t.bucket, "cpu", mem_demos=u.pairs[:-1])
-    assert np.allclose(r1["q"], r2["q"]) and np.array_equal(r1["pred"], r2["pred"])  # memory content depends on the query only
+    t, u = tasks[0], tasks[5]
+    a1, a2 = _add(b, "query", t, t.pairs[:-1]), _add(b, "query", t, u.pairs[:-1])
+    assert a1.abs().sum() > 0 and torch.equal(a1, a2)                     # depends on the query only
 
 def test_demo_memory_uses_the_memory_demonstrations(tasks, tmp_path):
     b = tr(tasks, tmp_path / "d", memory="demos")
     torch.nn.init.normal_(b.mem.out.weight, 0, 0.5)
-    t, u = tasks[0], tasks[5]; augs = augmentations(2, 0)
-    r1 = X.gen_eval(b.model, b.enc, b.mem, "demos", t.pairs[:-1], t.pairs[-1][0], augs, t.bucket, "cpu")
-    r2 = X.gen_eval(b.model, b.enc, b.mem, "demos", t.pairs[:-1], t.pairs[-1][0], augs, t.bucket, "cpu", mem_demos=u.pairs[:-1])
-    assert not np.allclose(r1["q"], r2["q"])
+    t, u = tasks[0], tasks[5]
+    a1, a2 = _add(b, "demos", t, t.pairs[:-1]), _add(b, "demos", t, u.pairs[:-1])
+    assert a1.abs().sum() > 0 and not torch.allclose(a1, a2)              # depends on the memory's demonstrations
 
 def test_load_a_memoryless_checkpoint_into_a_memory_trainer_and_resume_exactly(tasks, tmp_path):
     a = tr(tasks, tmp_path / "a", memory="none")
@@ -50,7 +53,7 @@ def test_load_a_memoryless_checkpoint_into_a_memory_trainer_and_resume_exactly(t
         a.train_step()
     a.save("base.pt")
     b = tr(tasks, tmp_path / "b", memory="demos"); b.load(tmp_path / "a" / "base.pt")
-    assert float(b.mem.out.weight.abs().sum()) == 0 and "mem" in b.ema
+    assert float(b.mem.out.weight.detach().abs().sum()) == 0 and "mem" in b.ema
     for _ in range(2):
         b.train_step()
     b.save("mid.pt")

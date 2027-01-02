@@ -1,0 +1,105 @@
+{
+ "n_tasks": 2300,
+ "views": 24,
+ "oracle24": 0.7035,
+ "accuracy": {
+  "qvote24": 0.5839,
+  "qvote25_matched": 0.5883,
+  "rank_only": 0.5926,
+  "G0": 0.5791,
+  "G1": 0.5865,
+  "G2": 0.5861
+ },
+ "rho_mean": null,
+ "comparisons": {
+  "G0": {
+   "vs_qvote25": {
+    "gained": 74,
+    "lost": 95,
+    "delta_points": -0.91,
+    "p": 0.12368263020457373,
+    "p_holm": 0.5713
+   },
+   "vs_rank_only": {
+    "gained": 47,
+    "lost": 78,
+    "delta_points": -1.35,
+    "p": 0.007047316542566132,
+    "p_holm": 0.0423
+   },
+   "override_rate": 0.3217,
+   "override_precision": 0.1081,
+   "headroom_recovered_pct": -7.9,
+   "meaningful": false
+  },
+  "G1": {
+   "vs_qvote25": {
+    "gained": 51,
+    "lost": 55,
+    "delta_points": -0.17,
+    "p": 0.7709189909371138,
+    "p_holm": 1.0
+   },
+   "vs_rank_only": {
+    "gained": 27,
+    "lost": 41,
+    "delta_points": -0.61,
+    "p": 0.11425430684992328,
+    "p_holm": 0.5713
+   },
+   "override_rate": 0.2739,
+   "override_precision": 0.0905,
+   "headroom_recovered_pct": -1.5,
+   "meaningful": false
+  },
+  "G2": {
+   "vs_qvote25": {
+    "gained": 54,
+    "lost": 59,
+    "delta_points": -0.22,
+    "p": 0.7068822614919528,
+    "p_holm": 1.0
+   },
+   "vs_rank_only": {
+    "gained": 32,
+    "lost": 47,
+    "delta_points": -0.65,
+    "p": 0.11466035574580126,
+    "p_holm": 0.5713
+   },
+   "override_rate": 0.2417,
+   "override_precision": 0.1061,
+   "headroom_recovered_pct": -1.9,
+   "meaningful": false
+  }
+ },
+ "components": {
+  "G0": {
+   "failure_auroc": 0.9388,
+   "fixable_vs_correct_auroc": 0.938,
+   "fixable_vs_unfixable_auroc": 0.3726,
+   "positive_gain_auroc": 0.7087
+  },
+  "G1": {
+   "failure_auroc": 0.9368,
+   "fixable_vs_correct_auroc": 0.934,
+   "fixable_vs_unfixable_auroc": 0.5104,
+   "positive_gain_auroc": 0.7469
+  },
+  "G2": {
+   "failure_auroc": 0.7833,
+   "fixable_vs_correct_auroc": 0.7377,
+   "fixable_vs_unfixable_auroc": 0.4967,
+   "positive_gain_auroc": 0.6318
+  }
+ },
+ "rank_only_vs_qvote25": {
+  "gained": 31,
+  "lost": 21,
+  "delta_points": 0.43,
+  "p": 0.21160856876151612
+ },
+ "fixable_tasks": 275,
+ "unfixable_tasks": 682,
+ "replacement_correct_on_fixable_oof": 0.5091
+}

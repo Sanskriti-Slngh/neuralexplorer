@@ -75,3 +75,13 @@
 {"t": "2027-01-01T20:52:42", "stage": "selector_mismatch_start", "s": 0.0, "open": "selector_mismatch@1798865562643096000", "reserve": 1246.4}
 {"t": "2027-01-01T20:52:45", "stage": "selector_mismatch", "s": 3.0, "closes": "selector_mismatch@1798865562643096000", "status": "ok"}
 {"t": "2027-01-01T21:19:35", "stage": "gate_cv_budget", "s": 0.0, "cap_abs": 11313.5, "note": "user-approved 600 Mac-s: gate cross-validation on cached selector_train"}
+{"t": "2027-01-01T21:27:04", "stage": "exp45_mac_budget", "s": 0.0, "cap_abs": 14913.5, "note": "user-approved 4,200 Mac-s for experiments 4/5/5b (checks, fresh data, evaluation); user approved running on battery"}
+{"t": "2027-01-01T21:27:04", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t100%; discharging; 9:00 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T21:27:04", "stage": "exp45_tests_start", "s": 0.0, "open": "exp45_tests@1798867624633388000", "reserve": 240.0, "note": "memory + v2 + selector + S0 static tests"}
+{"t": "2027-01-01T21:27:10", "stage": "exp45_tests", "s": 6.2, "closes": "exp45_tests@1798867624633388000", "status": "ok", "result": "1 failed, 37 passed, 22 deselected, 1 warning in 5.78s"}
+{"t": "2027-01-01T21:27:26", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t100%; discharging; 9:00 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T21:27:26", "stage": "exp45_tests_start", "s": 0.0, "open": "exp45_tests@1798867646507737000", "reserve": 240.0, "note": "rerun after fixing the two memory tests"}
+{"t": "2027-01-01T21:27:32", "stage": "exp45_tests", "s": 6.2, "closes": "exp45_tests@1798867646507737000", "status": "ok", "result": "38 passed, 22 deselected in 5.86s"}
+{"t": "2027-01-01T21:27:44", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t100%; discharging; 9:00 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T21:27:44", "stage": "gate_cv_start", "s": 0.0, "open": "gate_cv@1798867664493867000", "reserve": 586.6}
+{"t": "2027-01-01T21:28:20", "stage": "gate_cv", "s": 35.7, "closes": "gate_cv@1798867664493867000", "status": "ok"}
