@@ -525,3 +525,37 @@ Total ≈ 11,400 s ≈ 3.2 h; **≈ 3.9 h ≈ $1.75 with margin** (pessimistic �
 6. **Stage D** (ARC-AGI-1 development stream): deferred unless Stage C is H+ or H-r.
 
 Still not authorised, and not requested here: the improvement head, the verifier implementation, pseudo-labels, architecture or selector experiments, and any use of sealed data.
+
+---
+
+## Amendment 1 (2027-01-02, before any implementation ran)
+
+**Approved:** the full plan and the §5 thresholds; **Stage A only** (Mac cap 2,400 s, AC power only). The GPU cap is $4.50, pending your review and a credit check. No GPU launch.
+
+1. **Persistence against P1 at matched compute.**
+   - On the stream, P1, P2 and P3 spend identical compute per task (K steps on D_t, then Π₀). So **OA(P3) − OA(P1)** over the same stream tasks is the total-compute-matched comparison. It is promoted to secondary #10, computed per block and on each block's second half.
+   - On probes, the per-probe-compute-matched comparison is **Π₁ at θ_T (P3) against Π₁ at θ₀ (P1)**, already secondary #3. P3's stream cost is reported beside it.
+   - P3 under Π₀ against P1 is reported only with both compute totals.
+   - P1's lr is chosen in Stage B by the same rule as P3's, under Π₁ on pilot probes. P1 has no warm-up, because K = 8 is shorter than the 20-step warm-up.
+2. **Zero-shot transfer separated from subsequent learning.**
+   - For the second family B of each rotation: **ZS_B** = A(Δ_{T/2}; U_B) − A(0; U_B), measured before any B task, and **Learn_B** = A(Δ_T; U_B) − A(Δ_{T/2}; U_B).
+   - For the held-out C: FT₀ (zero-shot, Π₀), and the **adaptation increment** [A(Δ_T; U_C, Π₁) − A(Δ_T; U_C, Π₀)] − [A(0; U_C, Π₁) − A(0; U_C, Π₀)].
+   - These replace the single FT₁ number, and no gain is reported as a sum of the two.
+3. **Retention outcomes have three states.** From the 95% CI of Ret (and of NewRet):
+   - **retained** if the lower bound ≥ −2 points;
+   - **forgetting demonstrated** if the upper bound < −2 points;
+   - **inconclusive** otherwise. An inconclusive result is flagged "detectable loss" if the upper bound < 0.
+
+   S2 passes only if the outcome is "retained". Verdict H-r needs "forgetting demonstrated"; an inconclusive retention gives the verdict "H+/H-r undetermined".
+4. **Repeated probe identities.** The same probe task is scored in several runs: each U_f^fin in 2 rotations as a stream family and in 1 as held out; F^fin in every run. So the unit of analysis is the **probe identity**.
+   - For each arm pair, d_p is the mean paired difference over the runs in which probe p appears.
+   - Tests are sign-flip permutation tests over distinct identities (10,000 flips), with CIs from a bootstrap over identities. This replaces the stratified McNemar over pooled observations.
+   - Rotation-level signs are still reported.
+   - Power is recomputed on distinct identities: 450 unfamiliar and 690 familiar. The minimum detectable acquisition rises to about ±5 points (the +10 threshold is kept). The retention bound under a true 0 is about −1.4 points, which still clears the −2 margin.
+5. **The overfit check is a diagnostic.** A B1 failure, at rank 8 or at rank 32, is reported as "did not overfit under the tested optimisation settings". It is not evidence of insufficient capacity, and it does not stop the study by itself. The B3 attainability gate alone decides whether Stage C runs.
+6. **Saved for future RSI work** (every updating arm):
+   - per update step: loss terms, lr, clip factor and, per adapted matrix, the gradient norm, update norm, ‖ΔW‖_F, and the Adam first-moment norm and second-moment mean;
+   - per task: demonstration loss before and after, the exact change of the flat adapter vector as a 1,024-dimensional signed count-sketch (the seed is recorded), and its cosine with the previous task's change and with the running total;
+   - the full adapter and AdamW state at every monitor checkpoint.
+
+   This is the trajectory record that §6's level 1–3 tests and drift diagnostics will need.
