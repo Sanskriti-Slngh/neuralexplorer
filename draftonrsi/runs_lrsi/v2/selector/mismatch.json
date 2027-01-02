@@ -1,0 +1,38 @@
+{
+ "selector_train_fresh": {
+  "24": {
+   "n_tasks": 2300,
+   "qvote_acc": 0.5839,
+   "oracle": 0.7035,
+   "fixable_rate": 0.1196,
+   "mean_candidates": 5.98,
+   "mean_winner_q": -0.825
+  },
+  "35": {
+   "n_tasks": 2300,
+   "qvote_acc": 0.5922,
+   "oracle": 0.7165,
+   "fixable_rate": 0.1243,
+   "mean_candidates": 7.61,
+   "mean_winner_q": -0.835
+  }
+ },
+ "base_seen": {
+  "24": {
+   "n_tasks": 230,
+   "qvote_acc": 0.5913,
+   "oracle": 0.7043,
+   "fixable_rate": 0.113,
+   "mean_candidates": 6.64,
+   "mean_winner_q": -0.691
+  },
+  "35": {
+   "n_tasks": 230,
+   "qvote_acc": 0.613,
+   "oracle": 0.7261,
+   "fixable_rate": 0.113,
+   "mean_candidates": 8.5,
+   "mean_winner_q": -0.7
+  }
+ }
+}

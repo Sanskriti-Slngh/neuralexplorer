@@ -1,0 +1,168 @@
+{
+ "primary": {
+  "views": 24,
+  "mode": "both",
+  "matched_qvote_views": 25,
+  "accuracy": 0.5891,
+  "matched_qvote_accuracy": 0.5877,
+  "delta_points": 0.14,
+  "corrections": 30,
+  "regressions": 28,
+  "p_mcnemar": 0.8956832138895903,
+  "oracle_headroom_recovered_pct": 1.2,
+  "oracle": 0.7051,
+  "worst_family_net": -4,
+  "per_level_accuracy": {
+   "1": 0.7167,
+   "2": 0.5292,
+   "3": 0.5833,
+   "4": 0.3167,
+   "5": 0.3583
+  },
+  "success": false
+ },
+ "secondary": {
+  "S_sup_FRT_both@8": {
+   "accuracy": 0.5826,
+   "matched_qvote_accuracy": 0.5826,
+   "delta_points": 0.0,
+   "corrections": 21,
+   "regressions": 21,
+   "p_mcnemar": 1.0,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 0.0
+  },
+  "S_sup_FRT_both@16": {
+   "accuracy": 0.5833,
+   "matched_qvote_accuracy": 0.5855,
+   "delta_points": -0.22,
+   "corrections": 32,
+   "regressions": 35,
+   "p_mcnemar": 0.807194691367025,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": -2.1
+  },
+  "S_sup_FRT_both@35": {
+   "accuracy": 0.6014,
+   "matched_qvote_accuracy": 0.5942,
+   "delta_points": 0.72,
+   "corrections": 25,
+   "regressions": 15,
+   "p_mcnemar": 0.1538599441628321,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 5.8
+  },
+  "S_demo_FRT_both@24": {
+   "accuracy": 0.5884,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.07,
+   "corrections": 11,
+   "regressions": 10,
+   "p_mcnemar": 1.0,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 0.6
+  },
+  "S_sup_FRT_rank@24": {
+   "accuracy": 0.5978,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 1.01,
+   "corrections": 38,
+   "regressions": 24,
+   "p_mcnemar": 0.09795444051950737,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 8.6
+  },
+  "S_sup_FRT_gate@24": {
+   "accuracy": 0.5899,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.22,
+   "corrections": 32,
+   "regressions": 29,
+   "p_mcnemar": 0.798152627305718,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 1.9
+  },
+  "S_sup_F_both@24": {
+   "accuracy": 0.5891,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.14,
+   "corrections": 10,
+   "regressions": 8,
+   "p_mcnemar": 0.8145294189453125,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 1.2
+  },
+  "S_sup_R_both@24": {
+   "accuracy": 0.5884,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.07,
+   "corrections": 9,
+   "regressions": 8,
+   "p_mcnemar": 1.0,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 0.6
+  },
+  "S_sup_T_both@24": {
+   "accuracy": 0.5877,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.0,
+   "corrections": 6,
+   "regressions": 6,
+   "p_mcnemar": 1.0,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 0.0
+  },
+  "S_sup_FR_both@24": {
+   "accuracy": 0.5891,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.14,
+   "corrections": 17,
+   "regressions": 15,
+   "p_mcnemar": 0.860050065908581,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 1.2
+  },
+  "S_sup_FT_both@24": {
+   "accuracy": 0.5899,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.22,
+   "corrections": 37,
+   "regressions": 34,
+   "p_mcnemar": 0.8125886494061618,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 1.9
+  },
+  "B1_clogit@24": {
+   "accuracy": 0.5906,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.29,
+   "corrections": 10,
+   "regressions": 6,
+   "p_mcnemar": 0.454498291015625,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 2.5
+  },
+  "B2_rule@24": {
+   "accuracy": 0.5877,
+   "matched_qvote_accuracy": 0.5877,
+   "delta_points": 0.0,
+   "corrections": 10,
+   "regressions": 10,
+   "p_mcnemar": 1.0,
+   "p_holm": 1.0,
+   "oracle_headroom_recovered_pct": 0.0
+  }
+ },
+ "components": {
+  "vote_failure_detection_auroc": 0.9395547897016706,
+  "fixable_vs_correct_auroc": 0.9433507190448913,
+  "fixable_vs_unfixable_auroc": 0.38348714568226766,
+  "n_fixable": 164,
+  "n_correct_winner": 809,
+  "n_unfixable": 407,
+  "replacement_top1_on_fixable": 0.5427,
+  "replacement_within_task_auroc": 0.7641,
+  "override_rate": 0.2406,
+  "override_precision": 0.0843
+ }
+}

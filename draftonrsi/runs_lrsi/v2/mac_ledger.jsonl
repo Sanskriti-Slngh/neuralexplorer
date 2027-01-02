@@ -70,3 +70,7 @@
 {"t": "2027-01-01T20:52:00", "stage": "selector_evaluate_dry", "s": 2.4, "closes": "selector_evaluate_dry@1798865518564500000", "status": "crashed: RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead."}
 {"t": "2027-01-01T20:52:10", "stage": "selector_evaluate_dry_start", "s": 0.0, "open": "selector_evaluate_dry@1798865530057622000", "reserve": 1259.6}
 {"t": "2027-01-01T20:52:12", "stage": "selector_evaluate_dry", "s": 2.8, "closes": "selector_evaluate_dry@1798865530057622000", "status": "ok"}
+{"t": "2027-01-01T20:52:31", "stage": "selector_evaluate_start", "s": 0.0, "open": "selector_evaluate@1798865551546477000", "reserve": 1256.8}
+{"t": "2027-01-01T20:52:41", "stage": "selector_evaluate", "s": 10.4, "closes": "selector_evaluate@1798865551546477000", "status": "ok"}
+{"t": "2027-01-01T20:52:42", "stage": "selector_mismatch_start", "s": 0.0, "open": "selector_mismatch@1798865562643096000", "reserve": 1246.4}
+{"t": "2027-01-01T20:52:45", "stage": "selector_mismatch", "s": 3.0, "closes": "selector_mismatch@1798865562643096000", "status": "ok"}
