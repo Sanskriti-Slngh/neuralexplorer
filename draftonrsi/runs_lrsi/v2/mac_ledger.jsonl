@@ -94,3 +94,15 @@
 {"t": "2027-01-01T23:36:45", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t70%; discharging; 4:58 remaining present: true", "note": "user-approved run on battery"}
 {"t": "2027-01-01T23:36:45", "stage": "exp45_freeze_start", "s": 0.0, "open": "exp45_freeze@1798875405570881000", "reserve": 4063.5}
 {"t": "2027-01-01T23:36:45", "stage": "exp45_freeze", "s": 0.0, "closes": "exp45_freeze@1798875405570881000", "status": "ok"}
+{"t": "2027-01-01T23:37:00", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t70%; discharging; 4:58 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T23:37:00", "stage": "exp45_candidates_dry_start", "s": 0.0, "open": "exp45_candidates_dry@1798875420847681000", "reserve": 4063.5}
+{"t": "2027-01-01T23:37:45", "stage": "exp45_candidates_dry", "s": 44.9, "closes": "exp45_candidates_dry@1798875420847681000", "status": "crashed: KeyError: '065d6eb086e14fa2'"}
+{"t": "2027-01-01T23:37:46", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t69%; discharging; 4:38 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T23:37:46", "stage": "exp45_evaluate_dry_start", "s": 0.0, "open": "exp45_evaluate_dry@1798875466478210000", "reserve": 4018.6}
+{"t": "2027-01-01T23:37:46", "stage": "exp45_evaluate_dry", "s": 0.2, "closes": "exp45_evaluate_dry@1798875466478210000", "status": "crashed: FileNotFoundError: [Errno 2] No such file or directory: '/Users/sanskritisingh/experiments/exp2/draftonrsi_lrsi/draftonrsi/runs_lrsi/v2/exp45/dry_cand_A4_base_fresh2_8_mismatched.pt'"}
+{"t": "2027-01-01T23:38:02", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t69%; discharging; 4:38 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T23:38:02", "stage": "exp45_candidates_dry_start", "s": 0.0, "open": "exp45_candidates_dry@1798875482849819000", "reserve": 4018.4}
+{"t": "2027-01-01T23:39:23", "stage": "exp45_candidates_dry", "s": 80.8, "closes": "exp45_candidates_dry@1798875482849819000", "status": "ok"}
+{"t": "2027-01-01T23:39:24", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t68%; discharging; 4:18 remaining present: true", "note": "user-approved run on battery"}
+{"t": "2027-01-01T23:39:24", "stage": "exp45_evaluate_dry_start", "s": 0.0, "open": "exp45_evaluate_dry@1798875564596840000", "reserve": 3937.6}
+{"t": "2027-01-01T23:39:24", "stage": "exp45_evaluate_dry", "s": 0.2, "closes": "exp45_evaluate_dry@1798875564596840000", "status": "ok"}

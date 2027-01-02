@@ -45,7 +45,7 @@ def visible(part):
     g = lambda x: np.asarray(x, np.int8)
     rows = read(FRESH / "visible" / f"{real(part)}.jsonl.gz")
     if DRY and part in ("base_fresh2", "metatrain_fresh"):
-        rows = rows[:30]
+        rows = rows[::max(1, len(rows) // 30)][:30]                       # spread over families
     return [{"uid": r["uid"], "demos": [(g(a), g(b)) for a, b in r["demos"]], "query": g(r["query"])} for r in rows]
 
 
@@ -93,7 +93,13 @@ def stage_candidates(a, dev, deadline):
         if len(done) == len(tasks):
             continue
         m, e, mem, kind = load(arm, dev)
-        partner = mismatched_partner(tasks, {r["uid"]: r["family"] for r in read(FRESH / "privileged" / f"{real(part)}.jsonl.gz")}) if ctl == "mismatched" else None
+        if ctl == "mismatched":                                             # partners searched over the WHOLE partition
+            fam_all = {r["uid"]: r["family"] for r in read(FRESH / "privileged" / f"{real(part)}.jsonl.gz")}
+            g = lambda x: np.asarray(x, np.int8)
+            full = [{"uid": r["uid"], "demos": [(g(a_), g(b_)) for a_, b_ in r["demos"]], "query": g(r["query"])} for r in read(FRESH / "visible" / f"{real(part)}.jsonl.gz")]
+            pf = mismatched_partner(full, fam_all); partner = {t["uid"]: pf[t["uid"]] for t in tasks}
+        else:
+            partner = None
         t0 = time.time()
         for t in tasks:
             if t["uid"] in done:
