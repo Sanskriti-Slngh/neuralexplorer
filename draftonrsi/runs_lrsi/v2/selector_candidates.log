@@ -1,0 +1,21 @@
+[base_fresh] 250 (106s)
+[base_fresh] 500 (219s)
+[base_fresh] 750 (338s)
+[base_fresh] 1000 (457s)
+[base_fresh] 1250 (573s)
+[base_fresh] {'records': 1380, 'new': 1380, 's_per_record': 0.4579}
+[selector_train] 250 (114s)
+[selector_train] 500 (222s)
+[selector_train] 750 (330s)
+[selector_train] 1000 (441s)
+[selector_train] 1250 (556s)
+[selector_train] 1500 (669s)
+[selector_train] 1750 (781s)
+[selector_train] 2000 (894s)
+[selector_train] 2250 (1005s)
+[selector_train] {'records': 2300, 'new': 2300, 's_per_record': 0.4467}
+[selector_demo] 250 (115s)
+[selector_demo] 500 (239s)
+[selector_demo] 750 (353s)
+[selector_demo] {'records': 828, 'new': 828, 's_per_record': 0.4702}
+[base_seen] {'records': 230, 'new': 230, 's_per_record': 0.4719}

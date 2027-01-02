@@ -54,3 +54,19 @@
 {"t": "2027-01-01T20:09:25", "stage": "selector_fresh_data", "s": 5.2, "closes": "selector_fresh_data@1798862959886496000", "status": "ok", "rc": 0}
 {"t": "2027-01-01T20:11:18", "stage": "selector_tests_start", "s": 0.0, "open": "selector_tests@1798863078903147000", "reserve": 120.0}
 {"t": "2027-01-01T20:11:22", "stage": "selector_tests", "s": 3.3, "closes": "selector_tests@1798863078903147000", "status": "ok", "result": "4 passed, 22 deselected in 2.91s"}
+{"t": "2027-01-01T20:12:06", "stage": "selector_cand_timing_start", "s": 0.0, "open": "selector_cand_timing@1798863126928502000", "reserve": 3591.5}
+{"t": "2027-01-01T20:12:49", "stage": "selector_cand_timing", "s": 42.8, "closes": "selector_cand_timing@1798863126928502000", "status": "ok", "timing": {"8": 0.1201, "16": 0.2061, "24": 0.3003, "28": 0.3345, "32": 0.3914, "35": 0.4254}}
+{"t": "2027-01-01T20:13:05", "stage": "selector_cand_base_fresh_start", "s": 0.0, "open": "selector_cand_base_fresh@1798863185077165000", "reserve": 2498.7}
+{"t": "2027-01-01T20:23:37", "stage": "selector_cand_base_fresh", "s": 632.0, "closes": "selector_cand_base_fresh@1798863185077165000", "status": "ok", "records": 1380, "new": 1380, "s_per_record": 0.4579}
+{"t": "2027-01-01T20:23:37", "stage": "selector_cand_selector_train_start", "s": 0.0, "open": "selector_cand_selector_train@1798863817098276000", "reserve": 1866.7}
+{"t": "2027-01-01T20:40:44", "stage": "selector_cand_selector_train", "s": 1027.6, "closes": "selector_cand_selector_train@1798863817098276000", "status": "ok", "records": 2300, "new": 2300, "s_per_record": 0.4467}
+{"t": "2027-01-01T20:41:02", "stage": "selector_cand_selector_demo_start", "s": 0.0, "open": "selector_cand_selector_demo@1798864862893463000", "reserve": 1189.1}
+{"t": "2027-01-01T20:47:32", "stage": "selector_cand_selector_demo", "s": 389.4, "closes": "selector_cand_selector_demo@1798864862893463000", "status": "ok", "records": 828, "new": 828, "s_per_record": 0.4702}
+{"t": "2027-01-01T20:47:32", "stage": "selector_cand_base_seen_start", "s": 0.0, "open": "selector_cand_base_seen@1798865252365803000", "reserve": 799.7}
+{"t": "2027-01-01T20:49:21", "stage": "selector_cand_base_seen", "s": 109.5, "closes": "selector_cand_base_seen@1798865252365803000", "status": "ok", "records": 230, "new": 230, "s_per_record": 0.4719}
+{"t": "2027-01-01T20:49:34", "stage": "selector_train_start", "s": 0.0, "open": "selector_train@1798865374415220000", "reserve": 1385.2}
+{"t": "2027-01-01T20:51:37", "stage": "selector_train", "s": 123.2, "closes": "selector_train@1798865374415220000", "status": "ok"}
+{"t": "2027-01-01T20:51:58", "stage": "selector_evaluate_dry_start", "s": 0.0, "open": "selector_evaluate_dry@1798865518564500000", "reserve": 1262.0}
+{"t": "2027-01-01T20:52:00", "stage": "selector_evaluate_dry", "s": 2.4, "closes": "selector_evaluate_dry@1798865518564500000", "status": "crashed: RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead."}
+{"t": "2027-01-01T20:52:10", "stage": "selector_evaluate_dry_start", "s": 0.0, "open": "selector_evaluate_dry@1798865530057622000", "reserve": 1259.6}
+{"t": "2027-01-01T20:52:12", "stage": "selector_evaluate_dry", "s": 2.8, "closes": "selector_evaluate_dry@1798865530057622000", "status": "ok"}

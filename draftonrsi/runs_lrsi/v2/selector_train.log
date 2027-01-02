@@ -1,0 +1,55 @@
+selector_train: 2070 train / 230 val tasks; 8280 / 920 items
+S_sup_FRT
+  seed 0: best val loss 0.5798 after 9 epochs
+  seed 1: best val loss 0.5505 after 7 epochs
+  seed 2: best val loss 0.5912 after 9 epochs
+S_sup_F
+  seed 0: best val loss 0.6268 after 8 epochs
+  seed 1: best val loss 0.6111 after 13 epochs
+  seed 2: best val loss 0.6323 after 13 epochs
+S_sup_R
+  seed 0: best val loss 0.6476 after 6 epochs
+  seed 1: best val loss 0.6470 after 7 epochs
+  seed 2: best val loss 0.6677 after 6 epochs
+S_sup_T
+  seed 0: best val loss 0.6771 after 7 epochs
+  seed 1: best val loss 0.6608 after 7 epochs
+  seed 2: best val loss 0.6439 after 12 epochs
+S_sup_FR
+  seed 0: best val loss 0.6046 after 9 epochs
+  seed 1: best val loss 0.6122 after 7 epochs
+  seed 2: best val loss 0.5969 after 6 epochs
+S_sup_FT
+  seed 0: best val loss 0.6314 after 11 epochs
+  seed 1: best val loss 0.5644 after 11 epochs
+  seed 2: best val loss 0.5972 after 8 epochs
+B1_clogit
+  seed 0: best val loss 0.4317 after 30 epochs
+  seed 1: best val loss 0.4300 after 30 epochs
+  seed 2: best val loss 0.4302 after 30 epochs
+S_demo: 3036 / 276 demonstration items
+  seed 0: best val loss 0.7225 after 7 epochs
+  seed 1: best val loss 0.7630 after 8 epochs
+  seed 2: best val loss 0.8192 after 5 epochs
+{
+ "matched_views": {
+  "8": 9,
+  "16": 17,
+  "24": 25,
+  "35": 35
+ },
+ "selector_overhead_s_per_task": 0.00074,
+ "val_qvote": {
+  "8": 0.5739130434782609,
+  "16": 0.5826086956521739,
+  "24": 0.6,
+  "35": 0.6130434782608696
+ },
+ "B2_tau1": {
+  "8": -7.71462703704834,
+  "16": -7.71462703704834,
+  "24": -3.107061066627503,
+  "35": -3.107061066627503
+ }
+}
+ 
