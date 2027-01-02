@@ -1,0 +1,12 @@
+{
+ "arm": "5",
+ "memory": "none",
+ "steps_this_run": 12114,
+ "drawn_this_run": 424197,
+ "final_step": 32266,
+ "final_drawn": 884216,
+ "passes_total": 9.611,
+ "wall_s": 2400.2,
+ "s_per_step": 0.1981,
+ "params_added": 0
+}

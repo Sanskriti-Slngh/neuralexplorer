@@ -1,0 +1,12 @@
+{
+ "arm": "4",
+ "memory": "demos",
+ "steps_this_run": 8992,
+ "drawn_this_run": 309257,
+ "final_step": 29144,
+ "final_drawn": 769276,
+ "passes_total": 8.3617,
+ "wall_s": 2400.2,
+ "s_per_step": 0.2669,
+ "params_added": 330752
+}
