@@ -6,3 +6,16 @@ Traceback (most recent call last):
     (d / "analysis_ema_sup%d.json" % sup).write_text(json.dumps(an))
      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
 TypeError: unsupported operand type(s) for %: 'PosixPath' and 'int'
+[A0] timing: 0.908 s per optimiser step (1 supervision step(s) each)
+[A0] probe sup 750: fam halt 0.453 val halt 0.453 corrections/regressions (halt, 128) 3/2 p=1.0 vs_A0 None
+[A0] probe sup 1500: fam halt 0.500 val halt 0.391 corrections/regressions (halt, 128) 3/2 p=1.0 vs_A0 None
+[A0] done: {"sup_steps": 1500, "opt_steps": 1500, "stopped": null, "wall_s": 1590.3, "cross_loop_grad_mean": 0.0}
+[A1] timing: 1.542 s per optimiser step (2 supervision step(s) each)
+[A1] probe sup 750: fam halt 0.500 val halt 0.406 corrections/regressions (halt, 128) 2/2 p=1.0 vs_A0 {'gained': 5, 'lost': 5}
+[A1] probe sup 1500: fam halt 0.453 val halt 0.438 corrections/regressions (halt, 128) 4/4 p=1.0 vs_A0 {'gained': 7, 'lost': 7}
+[A1] done: {"sup_steps": 1500, "opt_steps": 750, "stopped": null, "wall_s": 1373.2, "cross_loop_grad_mean": 0.008072297732966641}
+[A2] timing: 0.925 s per optimiser step (1 supervision step(s) each)
+[A2] probe sup 750: fam halt 0.469 val halt 0.375 corrections/regressions (halt, 128) 6/5 p=1.0 vs_A0 {'gained': 4, 'lost': 8}
+[A2] probe sup 1500: fam halt 0.406 val halt 0.422 corrections/regressions (halt, 128) 5/5 p=1.0 vs_A0 {'gained': 5, 'lost': 9}
+[A2] done: {"sup_steps": 1500, "opt_steps": 1500, "stopped": null, "wall_s": 1604.1, "cross_loop_grad_mean": 0.0}
+pilot complete at Fri Jan  1 17:43:56 PST 2027

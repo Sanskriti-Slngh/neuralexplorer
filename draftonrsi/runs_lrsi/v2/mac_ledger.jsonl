@@ -27,3 +27,10 @@
 {"t": "2027-01-01T16:12:01", "stage": "battery_exception", "s": 0.0, "battery": "-InternalBattery-0 (id=22675555)\t61%; discharging; 5:47 remaining present: true", "note": "user-approved run on battery"}
 {"t": "2027-01-01T16:12:01", "stage": "loop_pilot_A0_start", "s": 0.0, "open": "loop_pilot_A0@1798848721780501000", "reserve": 2400.0, "objective": "base"}
 {"t": "2027-01-01T16:23:52", "stage": "loop_pilot_A0", "s": 711.1, "closes": "loop_pilot_A0@1798848721780501000", "status": "crashed: TypeError: unsupported operand type(s) for %: 'PosixPath' and 'int'"}
+{"t": "2027-01-01T16:27:36", "stage": "loop_pilot_A0_start", "s": 0.0, "open": "loop_pilot_A0@1798849656425135000", "reserve": 1800.0, "objective": "base"}
+{"t": "2027-01-01T16:54:08", "stage": "loop_pilot_A0", "s": 1591.7, "closes": "loop_pilot_A0@1798849656425135000", "status": "ok", "sup_steps": 1500, "stopped": null}
+{"t": "2027-01-01T16:54:08", "stage": "loop_pilot_A1_start", "s": 0.0, "open": "loop_pilot_A1@1798851248178551000", "reserve": 1800.0, "objective": "two_loop"}
+{"t": "2027-01-01T16:57:11", "stage": "cap_raised", "s": 0.0, "note": "user approved about 12 extra Mac minutes to replace the crashed first A0 run: loop-pilot cap 5,968 -> 6,700 s", "new_cap": 6700}
+{"t": "2027-01-01T17:17:01", "stage": "loop_pilot_A1", "s": 1373.6, "closes": "loop_pilot_A1@1798851248178551000", "status": "ok", "sup_steps": 1500, "stopped": null}
+{"t": "2027-01-01T17:17:01", "stage": "loop_pilot_A2_start", "s": 0.0, "open": "loop_pilot_A2@1798852621853947000", "reserve": 1800.0, "objective": "late_weight"}
+{"t": "2027-01-01T17:43:46", "stage": "loop_pilot_A2", "s": 1604.4, "closes": "loop_pilot_A2@1798852621853947000", "status": "ok", "sup_steps": 1500, "stopped": null}

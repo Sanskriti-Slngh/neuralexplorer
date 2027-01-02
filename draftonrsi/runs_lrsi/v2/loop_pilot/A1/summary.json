@@ -1,0 +1,295 @@
+{
+ "arm": "A1",
+ "objective": "two_loop",
+ "cfg": {
+  "batch31": 64,
+  "objective": "two_loop",
+  "micro": 32,
+  "lr": 0.0001,
+  "n_max": 16
+ },
+ "sup_steps": 1500,
+ "opt_steps": 750,
+ "examples_drawn_in_pilot": 9738,
+ "timing_s_per_opt_step": 1.5421046376228333,
+ "stopped": null,
+ "wall_s": 1373.2,
+ "final_ema": {
+  "familiar": {
+   "exact_loop": {
+    "1": 0.4688,
+    "2": 0.5,
+    "4": 0.4844,
+    "16": 0.4844
+   },
+   "exact_at_halt": 0.453125,
+   "valid_loop16": 0.9844,
+   "q_auroc_loop1": 0.921,
+   "q_auroc_loop16": 0.95,
+   "p_exact_q_pos": 0.859,
+   "p_exact_q_nonpos": 0.009,
+   "halt_hist": {
+    "16": 28,
+    "2": 1,
+    "1": 34,
+    "3": 1
+   },
+   "relH_loop2_4_16": [
+    0.1875,
+    0.0139,
+    0.0029
+   ],
+   "cells_changed_loop2_4_16": [
+    0.0648,
+    0.0072,
+    0.001
+   ],
+   "conf_loop1_16": [
+    0.9197,
+    0.9258
+   ],
+   "vote_exact_loop1_2_16": [
+    0.5938,
+    0.6562,
+    0.625
+   ],
+   "categories": {
+    "always_wrong": 30,
+    "right_by_loop2": 30,
+    "right_then_lost": 3,
+    "fluctuates": 1
+   },
+   "corrections": {
+    "halt": {
+     "corrections": 1,
+     "regressions": 4,
+     "net": -3,
+     "p_mcnemar": 0.375
+    },
+    "loop16": {
+     "corrections": 1,
+     "regressions": 2,
+     "net": -1,
+     "p_mcnemar": 1.0
+    }
+   }
+  },
+  "heldout_familiar_rule": {
+   "exact_loop": {
+    "1": 0.4531,
+    "2": 0.3906,
+    "4": 0.4219,
+    "16": 0.4062
+   },
+   "exact_at_halt": 0.4375,
+   "valid_loop16": 0.9844,
+   "q_auroc_loop1": 0.914,
+   "q_auroc_loop16": 0.877,
+   "p_exact_q_pos": 0.68,
+   "p_exact_q_nonpos": 0.139,
+   "halt_hist": {
+    "16": 31,
+    "1": 21,
+    "2": 11,
+    "5": 1
+   },
+   "relH_loop2_4_16": [
+    0.1892,
+    0.0161,
+    0.0047
+   ],
+   "cells_changed_loop2_4_16": [
+    0.0511,
+    0.0068,
+    0.0018
+   ],
+   "conf_loop1_16": [
+    0.9177,
+    0.9249
+   ],
+   "vote_exact_loop1_2_16": [
+    0.4062,
+    0.4688,
+    0.4375
+   ],
+   "categories": {
+    "right_by_loop2": 25,
+    "always_wrong": 33,
+    "right_then_lost": 5,
+    "fluctuates": 1
+   },
+   "corrections": {
+    "halt": {
+     "corrections": 3,
+     "regressions": 0,
+     "net": 3,
+     "p_mcnemar": 0.25
+    },
+    "loop16": {
+     "corrections": 1,
+     "regressions": 0,
+     "net": 1,
+     "p_mcnemar": 1.0
+    }
+   }
+  },
+  "combined_128": {
+   "halt": {
+    "corrections": 4,
+    "regressions": 4,
+    "net": 0,
+    "p_mcnemar": 1.0
+   },
+   "loop16": {
+    "corrections": 2,
+    "regressions": 2,
+    "net": 0,
+    "p_mcnemar": 1.0
+   }
+  }
+ },
+ "final_live": {
+  "familiar": {
+   "exact_loop": {
+    "1": 0.2812,
+    "2": 0.2656,
+    "4": 0.25,
+    "16": 0.25
+   },
+   "exact_at_halt": 0.265625,
+   "valid_loop16": 0.9844,
+   "q_auroc_loop1": 0.825,
+   "q_auroc_loop16": 0.885,
+   "p_exact_q_pos": 0.555,
+   "p_exact_q_nonpos": 0.039,
+   "halt_hist": {
+    "16": 36,
+    "1": 22,
+    "2": 5,
+    "3": 1
+   },
+   "relH_loop2_4_16": [
+    0.2266,
+    0.0266,
+    0.0076
+   ],
+   "cells_changed_loop2_4_16": [
+    0.0664,
+    0.0108,
+    0.0035
+   ],
+   "conf_loop1_16": [
+    0.9097,
+    0.9197
+   ],
+   "vote_exact_loop1_2_16": [
+    0.5,
+    0.5625,
+    0.5312
+   ],
+   "categories": {
+    "always_wrong": 44,
+    "right_by_loop2": 16,
+    "right_then_lost": 4
+   },
+   "corrections": {
+    "halt": {
+     "corrections": 1,
+     "regressions": 1,
+     "net": 0,
+     "p_mcnemar": 1.0
+    },
+    "loop16": {
+     "corrections": 0,
+     "regressions": 1,
+     "net": -1,
+     "p_mcnemar": 1.0
+    }
+   }
+  },
+  "heldout_familiar_rule": {
+   "exact_loop": {
+    "1": 0.2344,
+    "2": 0.2344,
+    "4": 0.2344,
+    "16": 0.2188
+   },
+   "exact_at_halt": 0.25,
+   "valid_loop16": 0.9844,
+   "q_auroc_loop1": 0.891,
+   "q_auroc_loop16": 0.864,
+   "p_exact_q_pos": 0.579,
+   "p_exact_q_nonpos": 0.051,
+   "halt_hist": {
+    "16": 42,
+    "1": 18,
+    "2": 3,
+    "3": 1
+   },
+   "relH_loop2_4_16": [
+    0.2143,
+    0.025,
+    0.0034
+   ],
+   "cells_changed_loop2_4_16": [
+    0.0635,
+    0.0123,
+    0.0013
+   ],
+   "conf_loop1_16": [
+    0.9023,
+    0.9114
+   ],
+   "vote_exact_loop1_2_16": [
+    0.2812,
+    0.3438,
+    0.375
+   ],
+   "categories": {
+    "always_wrong": 48,
+    "right_by_loop2": 14,
+    "right_then_lost": 2
+   },
+   "corrections": {
+    "halt": {
+     "corrections": 1,
+     "regressions": 0,
+     "net": 1,
+     "p_mcnemar": 1.0
+    },
+    "loop16": {
+     "corrections": 0,
+     "regressions": 1,
+     "net": -1,
+     "p_mcnemar": 1.0
+    }
+   }
+  },
+  "combined_128": {
+   "halt": {
+    "corrections": 2,
+    "regressions": 1,
+    "net": 1,
+    "p_mcnemar": 1.0
+   },
+   "loop16": {
+    "corrections": 0,
+    "regressions": 2,
+    "net": -2,
+    "p_mcnemar": 0.5
+   }
+  }
+ },
+ "pairing_gap_ema": {
+  "familiar": {
+   "shuffled_outputs": 0.40625,
+   "other_task": 0.453125
+  },
+  "heldout_familiar_rule": {
+   "shuffled_outputs": 0.328125,
+   "other_task": 0.4375
+  }
+ },
+ "cross_loop_grad_mean": 0.008072297732966641,
+ "grad_norm_trunk_mean": 1.6307660023371378
+}
